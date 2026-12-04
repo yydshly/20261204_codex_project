@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按年代读中国历史上的代表性军队，检索军队与战事，比较战力来源、战绩和局限。">
+  <title>中国历代强军 · 世界兴盛史</title>
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/016-world-prosperity-timeline/chinese-armies.html">
+  <link rel="stylesheet" href="styles.css">
+  <script src="chinese-armies-data.js" defer></script>
+  <script src="case-overview-data.js" defer></script>
+  <script src="case-classroom-data.js" defer></script>
+  <script src="case-evidence-data.js" defer></script>
+  <script src="case-evidence.js" defer></script>
+  <script src="chinese-armies.js" defer></script>
+  <script src="voice-guide-data.js" defer></script>
+  <script src="voice-guide-audio.js" defer></script>
+  <script src="voice-guide.js" defer></script>
+  <script src="case-classroom-audio.js" defer></script>
+  <script src="case-narration.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#army-timeline">跳到专题时间线</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 9.4h20M6 22.6h20"/></svg>
+        <span>世界兴盛史</span>
+      </a>
+      <nav class="main-nav" aria-label="站点导航">
+        <a href="index.html#timeline">世界时间线</a>
+        <a href="index.html#military-cases">全球军事案例</a>
+        <a href="#huo-qubing-film">霍去病短片</a>
+        <a href="#voice-guide">语音讲解</a>
+        <a href="#army-reading">专题对读</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/#project-016">研究总库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="army-hero" aria-labelledby="army-title">
+      <div class="wrap">
+        <p class="hero-period">战国 <span></span> 1970年代</p>
+        <h1 id="army-title">中国历代强军</h1>
+        <p>从魏武卒到新中国现代国防起步，按年代看军队靠什么形成战斗力、实际做成了什么，以及优势在哪些条件下会改变。</p>
+      </div>
+    </section>
+
+    <section class="wrap timeline-section" id="army-timeline" aria-labelledby="army-timeline-title">
+      <header class="section-heading">
+        <div>
+          <h2 id="army-timeline-title">按年代读军队与战绩</h2>
+          <p>按战事起始时间排列。先认识这支军队和它做过的事，再读战力来源、战场经过与代价。</p>
+        </div>
+        <span class="section-total" id="army-total"></span>
+      </header>
+      <section class="voice-guide" id="voice-guide" data-voice-guide="china" aria-labelledby="voice-guide-title"></section>
+      <nav class="era-picker army-eras" aria-label="中国军事时代目录">
+        <a href="#qin-han"><span>约前5世纪末—前119年</span><strong>战国与西汉</strong><span class="army-era-count"></span></a>
+        <a href="#han-sui"><span>73—589年</span><strong>东汉至隋</strong><span class="army-era-count"></span></a>
+        <a href="#tang-yuan"><span>629—1279年</span><strong>唐宋与蒙元</strong><span class="army-era-count"></span></a>
+        <a href="#ming-qing"><span>1367—1895年</span><strong>明清</strong><span class="army-era-count"></span></a>
+        <a href="#modern-cn"><span>1926—1970年代</span><strong>近现代</strong><span class="army-era-count"></span></a>
+      </nav>
+      <form class="filters army-filters" id="army-filters" role="search" aria-label="查找军队案例">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <span class="visually-hidden">搜索军队、人物、战役或地点</span>
+          <input id="army-search" type="search" placeholder="搜索军队、人物、战役或地点" autocomplete="off">
+        </label>
+        <label class="select-field"><span class="visually-hidden">按能力筛选</span><select id="army-topic"><option value="">全部能力线索</option></select></label>
+        <button type="reset" class="plain-button">清除筛选</button>
+      </form>
+      <div class="timeline-meta">
+        <p class="filter-count" id="army-results" role="status"></p>
+        <a href="#army-reading">按问题对读</a>
+      </div>
+      <p class="empty" id="army-empty" hidden>没有匹配的案例。可以更换关键词，或清除筛选。</p>
+
+      <section class="chapter" id="qin-han" aria-labelledby="qin-han-title">
+        <header class="chapter-heading">
+          <span class="chapter-period">约前5世纪末—前119年</span>
+          <h3 id="qin-han-title">战国与西汉</h3>
+          <p>从中原、关中到北方草原，魏武卒参加魏国争霸，秦军灭六国，西汉骑兵多次远征。三支军队怎样选兵，又怎样补充人马和粮食？</p>
+        </header>
+        <div class="chapter-cases" data-army-era="qin-han"></div>
+      </section>
+      <section class="chapter" id="han-sui" aria-labelledby="han-sui-title">
+        <header class="chapter-heading">
+          <span class="chapter-period">73—589年</span>
+          <h3 id="han-sui-title">东汉至隋</h3>
+          <p>从西域到长江，班超在西域建立联系，北府兵参加淝水之战，隋军渡江灭陈。当地盟友、城防和跨区调度分别起了什么作用？</p>
+        </header>
+        <div class="chapter-cases" data-army-era="han-sui"></div>
+      </section>
+      <section class="chapter" id="tang-yuan" aria-labelledby="tang-yuan-title">
+        <header class="chapter-heading">
+          <span class="chapter-period">629—1279年</span>
+          <h3 id="tang-yuan-title">唐宋与蒙元</h3>
+          <p>从北方草原到长江和海上，唐军远征东突厥，南宋军队收复襄阳一带，元军最终灭宋。不同战场要求军队解决什么问题？</p>
+        </header>
+        <div class="chapter-cases" data-army-era="tang-yuan"></div>
+      </section>
+      <section class="chapter" id="ming-qing" aria-labelledby="ming-qing-title">
+        <header class="chapter-heading">
+          <span class="chapter-period">1367—1895年</span>
+          <h3 id="ming-qing-title">明清</h3>
+          <p>从戚家军和郑氏水师的沿海作战，读到左宗棠督办西征和北洋海军的蒸汽舰队。各处怎样获得兵员、军饷和运输？</p>
+        </header>
+        <div class="chapter-cases" data-army-era="ming-qing"></div>
+      </section>
+      <section class="chapter" id="modern-cn" aria-labelledby="modern-cn-title">
+        <header class="chapter-heading">
+          <span class="chapter-period">1926—1970年代</span>
+          <h3 id="modern-cn-title">近现代</h3>
+          <p>从北伐到朝鲜战争，再到“两弹一星”奠定现代国防战略底座。组织动员、后方支持与科研突破怎样改变了中国军力？</p>
+        </header>
+        <div class="chapter-cases" data-army-era="modern-cn"></div>
+      </section>
+
+      <noscript><p>需要浏览器启用 JavaScript 才能显示时间线条目。</p></noscript>
+    </section>
+
+    <section class="army-reading" id="army-reading" aria-labelledby="army-reading-title">
+      <div class="wrap">
+        <header class="section-heading"><div><h2 id="army-reading-title">按同一问题对读</h2><p>沿链接回到各自的年代，细看战力来源与战果。</p></div></header>
+        <div class="army-reading-grid">
+          <article><h3>先问强在哪，再问能维持多久</h3><p>魏武卒靠选练和待遇留住精兵，秦军靠郡县反复集结，西汉骑兵靠精选人马跑得远。三者分别要解决留人、再动员和远距离行动的问题。</p><p class="army-reading-links"><a href="#army-wei">魏武卒</a><a href="#army-qin">秦军</a><a href="#army-han-cavalry">霍去病所部</a></p></article>
+          <article><h3>远征怎么持续（西北三部曲）</h3><p>西汉骑兵靠精选人马与郡县补给，康乾西征靠军机处、军台驿站与边地屯田，晚清西征靠跨省协饷、借款和长线粮运。三者共同揭示如何把内地资源持续送到千里之外。</p><p class="army-reading-links"><a href="#army-han-cavalry">西汉骑兵</a><a href="#army-qing-dzungar">康乾平准军</a><a href="#army-zuo-west">晚清西征军</a></p></article>
+          <article><h3>守军如何限制对手</h3><p>川陕军借山地与入蜀通道发挥防御优势，宁远守军利用城防和火炮，两者都改变了对手能发挥的能力。</p><p class="army-reading-links"><a href="#army-song-wu">南宋川陕军</a><a href="#army-ningyuan">宁远守军</a></p></article>
+          <article><h3>水上作战靠什么</h3><p>蒙元攻宋要把陆上兵力与江河水军结合，郑氏水师则借贸易和港口，把大批人员及物资送过海峡。</p><p class="army-reading-links"><a href="#army-yuan-navy">蒙元水军</a><a href="#army-zheng-navy">郑氏水师</a></p></article>
+          <article><h3>从远洋投送到持续海权</h3><p>对读郑和舰队、郑氏水师与北洋海军。造得出大船只是第一步，有没有商业回血、维修基地和近代工业底座，决定了舰队能维持多久。</p><p class="army-reading-links"><a href="#army-zheng-he">郑和舰队</a><a href="#army-zheng-navy">郑氏水师</a><a href="#army-beiyang">北洋海军</a><a href="index.html#case-self-strengthening">洋务厂局与工业背景</a></p></article>
+          <article><h3>抗战的正面与敌后</h3><p>台儿庄需要阵地坚守和多部支援，八路军的敌后持续作战则依靠根据地与地方协作。两者应放回各自战区理解。</p><p class="army-reading-links"><a href="#army-taierzhuang">台儿庄战役部队</a><a href="#army-eighth-route">抗战时期八路军</a></p></article>
+        </div>
+      </div>
+    </section>
+
+    <template id="army-entry">
+      <article class="case army-card">
+        <header class="army-card-heading">
+          <span class="case-date" data-field="period"></span>
+          <div>
+            <span class="case-area" data-field="kind"></span>
+            <h4 class="case-name"><a class="army-permalink" data-field="name"></a></h4>
+          </div>
+        </header>
+        <section class="case-orientation case-orientation-army" data-narration-step="0">
+          <header>
+            <h5>先看总览</h5>
+            <button class="button button-outline case-narration-trigger" type="button" data-narrate>听讲解</button>
+          </header>
+          <dl class="case-orientation-facts">
+            <div><dt>什么时候</dt><dd data-field="period"></dd></div>
+            <div><dt>是谁</dt><dd data-overview-field="subject"></dd></div>
+            <div><dt>在哪儿</dt><dd data-overview-field="place"></dd></div>
+            <div><dt>做了什么</dt><dd data-overview-field="result"></dd></div>
+          </dl>
+        </section>
+        <dl class="army-facts">
+          <div><dt>强在哪 · 为什么</dt><dd data-field="strength"></dd></div>
+          <div><dt>战场经过与结果</dt><dd data-field="record"></dd></div>
+        </dl>
+        <section class="case-example" data-narration-step="1">
+          <h5>用一场战事看强项</h5>
+          <p data-classroom-example></p>
+        </section>
+        <p class="army-limit"><strong>局限与代价</strong> <span data-field="limit"></span></p>
+        <p class="case-takeaway" data-narration-step="2"><strong>一句话记住</strong> <span data-classroom-takeaway></span></p>
+        <div data-case-evidence></div>
+        <footer class="army-card-footer">
+          <details class="army-sources">
+            <summary>史料与研究</summary>
+            <ul class="source-links"></ul>
+          </details>
+          <a class="army-context" hidden>查看世界时间线中的背景</a>
+        </footer>
+      </article>
+    </template>
+    <template id="huo-qubing-film-template">
+      <section class="army-film" id="huo-qubing-film" aria-labelledby="huo-qubing-film-title">
+        <h5 id="huo-qubing-film-title">霍去病的骑兵为什么能打那么远？</h5>
+        <p>66 秒短片 · 疆域导览与远征情境 · MiniMax 普通话</p>
+        <video controls playsinline preload="none" width="1280" height="720" data-case-video
+          poster="assets/video/huo-qubing-ending-v6-poster.jpg" aria-labelledby="huo-qubing-film-title">
+          <source src="assets/video/huo-qubing-ending-v6.mp4" type="video/mp4">
+          <a href="assets/video/huo-qubing-ending-v6.mp4">打开霍去病短片</a>
+        </video>
+        <div class="army-film-links">
+          <a href="https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7111" target="_blank" rel="noopener noreferrer">《史记》卷一一一原文</a>
+          <a href="https://home.olemiss.edu/~gg/hstrymap/lishidit.htm" target="_blank" rel="noopener noreferrer">汉匈疆域参考</a>
+          <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/" target="_blank" rel="noopener noreferrer">地图底图来源</a>
+        </div>
+      </section>
+    </template>
+  </main>
+
+  <footer class="mastfoot">
+    <div class="wrap">
+      <a href="index.html">世界兴盛史</a>
+      <nav class="footer-links" aria-label="页脚导航"><a href="index.html#approach">我们的理解</a><a href="https://yydshly.github.io/20261204_codex_project/012-huaxia-conflicts/">关联阅读 · 华夏对抗史</a><a href="https://yydshly.github.io/20261204_codex_project/#project-016">研究总库</a><a href="#top">回到页首</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

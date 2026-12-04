@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿世界历史时间线追问各时代为什么兴盛，以及军队如何获得兵员、军费和持续作战能力。">
+  <title>兴盛从何而来 · 世界历史时间线</title>
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/016-world-prosperity-timeline/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="history.js" defer></script>
+  <script src="case-analysis.js" defer></script>
+  <script src="case-overview-data.js" defer></script>
+  <script src="huaxia-cases.js" defer></script>
+  <script src="case-classroom-data.js" defer></script>
+  <script src="case-evidence-data.js" defer></script>
+  <script src="case-evidence.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="voice-guide-data.js" defer></script>
+  <script src="voice-guide-audio.js" defer></script>
+  <script src="voice-guide.js" defer></script>
+  <script src="case-classroom-audio.js" defer></script>
+  <script src="case-narration.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#timeline">跳到时间线</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 9.4h20M6 22.6h20"/></svg>
+        <span>世界兴盛史</span>
+      </a>
+      <nav class="main-nav" aria-label="站点导航">
+        <a href="#timeline">时间线</a>
+        <a href="#huaxia">华夏主线</a>
+        <a href="chinese-armies.html">中国强军</a>
+        <a href="#voice-guide">语音讲解</a>
+        <a href="#compare">案例对读</a>
+        <a href="#approach">我们的理解</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/#project-016">研究总库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="hero-period">公元前3500年 <span></span> 2010年代</p>
+          <h1 id="hero-title">兴盛从何而来</h1>
+          <p class="hero-deck">一个时代为什么兴盛？军队凭什么能打、能打多久？沿时间线看资源如何变成生产力和作战能力。</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#timeline">进入时间线</a>
+            <a class="button button-ghost" href="#huaxia">沿华夏主线读</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/consummation-of-empire.jpg" width="1151" height="770" alt="托马斯·科尔想象中的古典港城，临水建筑、船只与人群相连">
+          <figcaption><a href="https://emuseum.nyhistory.org/objects/54911/the-course-of-empire-the-consummation-of-empire" target="_blank" rel="noopener noreferrer">托马斯·科尔《帝国的历程：鼎盛》</a> · 1836 · 寓意画</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="approach" class="wrap project-approach" aria-labelledby="approach-title">
+      <header class="section-heading"><div><h2 id="approach-title">我们的理解</h2><p>沿年代读关键转折，从具体例子追问兴盛的条件、过程和边界。</p></div></header>
+      <div class="approach-grid">
+        <article><h3>资源怎样变成治理能力</h3><p>从良渚的水利、乌鲁克的账目到宋代的江南货运和税源，追踪粮食、市场与制度怎样互相支持。</p></article>
+        <article><h3>军队为什么能长期作战</h3><p>从选兵、编制和指挥追到供给与地形。秦军的连续动员、西汉的骑兵远征和南宋的水上防务各有支撑条件。</p></article>
+        <article><h3>一条结论由什么证据支撑</h3><p>把战绩、成因和局限分别连到史料，追问谁承担成本、优势何时失效，以及不同案例的数据能否对照。</p></article>
+      </div>
+      <nav class="project-links" aria-label="关联阅读">
+        <a href="https://yydshly.github.io/20261204_codex_project/005-huaxia-chronicle/">华夏纪事 · 接读中国通史</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/012-huaxia-conflicts/">华夏对抗史 · 从战事对照地图</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/009-money-timeline/#timeline">钱的来路 · 对读货币与财政</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/">中国疆域变迁 · 对读地理条件</a>
+        <a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/016-world-prosperity-timeline">项目整理说明</a>
+      </nav>
+    </section>
+
+    <section id="timeline" class="wrap timeline-section" aria-labelledby="timeline-title">
+      <header class="section-heading">
+        <div><h2 id="timeline-title">世界历史时间线</h2><p>沿华夏主线从良渚读到改革开放，也可以把同一时期的各地放在一起读。</p></div>
+        <span class="section-total" id="total-cases"></span>
+      </header>
+      <div class="timeline-scope" id="huaxia" role="group" aria-label="选择历史主线">
+        <button class="button button-outline" type="button" data-timeline-scope="world" aria-pressed="true">世界时间线</button>
+        <button class="button button-outline" type="button" data-timeline-scope="huaxia" aria-pressed="false">华夏主线</button>
+      </div>
+      <section class="voice-guide" id="voice-guide" data-voice-guide="world" aria-labelledby="voice-guide-title"></section>
+      <div class="era-picker" id="era-picker" role="group" aria-label="筛选历史时期"></div>
+
+      <div id="military-cases"></div>
+      <form class="filters" id="filters" role="search">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <span class="visually-hidden">搜索历史案例</span>
+          <input id="search" type="search" placeholder="搜索案例、政策或机制" autocomplete="off">
+        </label>
+        <label class="select-field"><span class="visually-hidden">按地区筛选</span><select id="region"><option value="">全部地区</option></select></label>
+        <label class="select-field"><span class="visually-hidden">按主题筛选</span><select id="theme"><option value="">全部主题</option></select></label>
+        <button type="reset" class="plain-button" id="reset">清除筛选</button>
+      </form>
+      <div class="timeline-meta">
+        <p class="filter-count" id="result-count" role="status"></p>
+        <div><a href="#military-cases">军事案例</a><a href="chinese-armies.html">中国历代强军专题</a></div>
+      </div>
+      <div id="chronicle"></div>
+      <noscript><p>此时间线需要浏览器启用 JavaScript，时间线数据随项目一起保存。</p></noscript>
+    </section>
+
+    <section id="compare" class="compare-section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div><h2 id="compare-title">把两个案例放在一起读</h2><p>对照兴盛机制，比较兵员、军费、战场优势和失效条件。</p></div>
+        </header>
+        <div class="presets" id="presets" role="group" aria-label="推荐对读"></div>
+        <div class="pair-controls">
+          <label>案例一 <select id="compare-a"></select></label>
+          <label>案例二 <select id="compare-b"></select></label>
+        </div>
+        <div id="comparison" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="films" class="wrap project-films" aria-labelledby="films-title">
+      <header class="section-heading">
+        <div><h2 id="films-title">影像导读</h2><p>先看情境，再回到案例里的账目、制度和证据。</p></div>
+        <a href="chinese-armies.html#huo-qubing-film">中国强军专题 · 霍去病短片</a>
+      </header>
+      <div class="project-film-grid">
+        <article id="song-hook">
+          <h3>宋朝开场 · 钱和兵从哪来</h3>
+          <p>30 秒有声样片，以雨夜战船、运河和账本引出南宋如何维持江防。</p>
+          <video controls preload="none" playsinline poster="video-pipeline/song-hyperframes/poster.jpg" aria-label="宋朝 30 秒有声开场">
+            <source src="video-pipeline/song-hyperframes/song-hook-30s-voiced.mp4" type="video/mp4">
+            <a href="video-pipeline/song-hyperframes/song-hook-30s-voiced.mp4">打开宋朝开场视频</a>
+          </video>
+          <p class="film-note">开场含情景演绎。财政图比较同一统计口径下的现钱收入。</p>
+        </article>
+        <article id="song-cinema">
+          <h3>宋朝解读 · 从江南财赋到长江防务</h3>
+          <p>75 秒专题短片，沿真实地形、馆藏图像和财政账本说明这套体系怎样运转。</p>
+          <video controls preload="none" playsinline poster="video-pipeline/song-cinema/poster.jpg" aria-label="宋朝 75 秒专题短片">
+            <source src="video-pipeline/song-cinema/song-cinema-1080p.mp4" type="video/mp4">
+            <a href="video-pipeline/song-cinema/song-cinema-1080p.mp4">打开宋朝专题短片</a>
+          </video>
+          <p class="film-note"><a href="#case-song">回到宋朝案例，查看结论与史料</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sources" class="wrap sources-section" aria-labelledby="sources-title">
+      <header class="section-heading"><div><h2 id="sources-title">资料索引</h2><p>按案例回查考古论文、历史档案、馆藏资料和研究报告。</p></div></header>
+      <details class="source-index">
+        <summary>浏览全部参考资料 <span id="source-count"></span></summary>
+        <div id="source-groups"></div>
+      </details>
+      <p class="scope-note">各阶段的起止时间是观察窗口，古代日期多为约数。跨时代对读以机制为线索，人口、收入和公共服务等资料的口径因时代而异。</p>
+    </section>
+  </main>
+
+  <footer class="mastfoot">
+    <div class="wrap">
+      <span>世界兴盛史 · 研究库 016</span>
+      <nav class="footer-links" aria-label="页脚导航"><a href="#films">影像导读</a><a href="#sources">资料索引</a><a href="https://yydshly.github.io/20261204_codex_project/#project-016">研究总库</a><a href="#top">回到页首</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
