@@ -356,7 +356,10 @@ window.transitionLate = [
     neighbors: [
       { name: "廓尔喀与西藏", date: "1788—1792年", text: "廓尔喀军队两次进入西藏，清廷派军入藏，1792年战争结束。边地远征在前，川楚陕跨省战事在后，朝廷须连续支付不同方向的运输和作战开支。" },
     ],
-    read: [{ label: "清廷怎样调度边地财赋", href: "../index.html#chapter/research-qing-governing-frontiers" }],
+    read: [
+      { label: "清廷怎样调度边地财赋", href: "../index.html#chapter/research-qing-governing-frontiers" },
+      { label: "川楚陕战事如何影响居民生计与地方筹粮", href: "../../001-disaster-governance-timeline/index.html#event/white-lotus-war-livelihood-1798" },
+    ],
     sources: [
       { label: "中研院史语所藏《川楚事例文武官生名次全录》", href: "https://museum.sinica.edu.tw/exhibition/132/item/1155/" },
       { label: "镇坪县志所载清代川楚陕战事", href: "https://www.zhp.gov.cn/UploadFiles/akjyhfj63/file/20250430/20250430120345_5203.pdf#page=22" },
@@ -416,6 +419,7 @@ window.transitionLate = [
     ],
     read: [
       { label: "从虎门销烟读到五口通商", href: "../index.html#moment/late-first-opium-war" },
+      { label: "《华夏意难平》· 林则徐的译稿怎样交到魏源手里", href: "../yinanping/index.html#emotion-story-emotion-ed-wei-yuan" },
     ],
     sources: [
       { label: "Stephen Platt《帝国黄昏：鸦片战争的起源》", href: "https://penguinrandomhouselibrary.com/book/?isbn=9780345803023", kind: "research" },

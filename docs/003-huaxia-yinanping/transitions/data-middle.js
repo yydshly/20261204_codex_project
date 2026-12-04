@@ -1364,6 +1364,7 @@ window.transitionMiddle = [
     ],
     read: [
       { label: '戚继光如何组织乡勇', href: '../index.html#moment/ming-qi-jiguang' },
+      { label: '《华夏意难平》· 戚继光怎样让乡勇互相接应', href: '../yinanping/index.html#emotion-story-guard-mq-taizhou' },
       { label: '嘉靖海防到隆庆开海', href: '../index.html#chapter/research-ming-maritime-trade' },
     ],
     sources: [

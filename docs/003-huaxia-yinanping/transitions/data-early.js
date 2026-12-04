@@ -1372,6 +1372,7 @@ window.transitionEarly = [
     ],
     debate: [
       { by: "冯渝杰", view: "区分起事前后，认为黄巾早期以宗教救劫和太平理想动员，行动目标随着政治环境变化而改变。", source: { label: "《“致太平”思潮与黄巾初起动机考》", href: "https://www.xsyk021.com/fileXSYK/journal/article/xsyk/2018/5/PDF/20180513.pdf#page=1" } },
+      { by: "林富士", view: "将疾疫与民众求医、宗教活动的变化相联系，指出还要结合其他政治与社会条件，才能解释宗教团体如何发展。", source: { label: "《东汉晚期的疾疫与宗教》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98d64879b018d7c79601b0884" } },
       { by: "冯渝杰", view: "从郑玄及地方士人观察汉末秩序如何在官府之外重建，解释地方社会在政治危机中的选择。", source: { label: "《从黄巾拜郑玄看汉末隐逸与地方秩序的重建》", href: "https://www.lhp.sdu.edu.cn/info/1043/1928.htm" } },
     ],
     date: "公元184—207年",
@@ -1390,6 +1391,7 @@ window.transitionEarly = [
     ],
     read: [
       { label: "汉代灾疫对照 · 西汉末青州旱疫", href: "../../001-disaster-governance-timeline/index.html#event/han-qingzhou-drought-epidemic-2" },
+      { label: "东汉末的疾疫、官府巡行医药与地方结社", href: "../../001-disaster-governance-timeline/index.html#event/eastern-han-epidemics-179-185" },
       { label: "黄巾起事与东汉末局", href: "../index.html#moment/yellow-turban-movement" },
       { label: "东汉地方军政怎样重组", href: "../index.html#chapter/research-eastern-han" },
     ],
