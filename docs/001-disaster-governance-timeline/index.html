@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132e29">
+  <meta name="description" content="先看自然过程、人为系统和社会处境的风险全景，再按年代读灾害、公共工程、治理及恢复。">
+  <title>天灾与治理 · 中外减灾史时间线</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="timeline-data.js" defer></script>
+  <script src="era-evolution-data.js" defer></script>
+  <script src="geo-zones-data.js" defer></script>
+  <script src="timeline-series.js" defer></script>
+  <script src="timeline-places.js" defer></script>
+  <script src="water-sites-data.js" defer></script>
+  <script src="reading-tracks.js" defer></script>
+  <script src="disaster-chains-data.js" defer></script>
+  <script src="overview-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#evolution-overview">跳到演变总览</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>天灾与治理</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#evolution-overview">整体演变</a>
+        <a href="#timeline">历史长卷</a>
+        <a href="#perspectives">地理与灾害链</a>
+        <a href="#engineering-hub">工程与治水</a>
+        <a href="#governance">治理与史料</a>
+        <button class="sources-trigger" type="button" data-open-sources>史料索引</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-dates">约公元前 3100 年至 2026 年</p>
+          <h1 id="hero-title">天灾与治理</h1>
+          <p class="hero-subtitle">一部中外灾害治理史</p>
+          <p class="hero-intro">从江河与海岸到城市与工业社会，沿年代追踪人们面对的危险、采取的办法，以及这些选择的实际结果。</p>
+          <div class="hero-actions">
+            <a class="hero-action" href="#evolution-overview">先看五千年脉络 <span aria-hidden="true">↓</span></a>
+            <a class="hero-secondary" href="#places">按地方找问题 <span aria-hidden="true">↘</span></a>
+            <a class="hero-secondary" href="#overview">风险全景 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <figure class="hero-plate">
+          <img class="hero-image" src="assets/river-diversion.webp" alt="山间上涨的岷江被一道弯曲的石堤分成两股水流" width="2022" height="778" fetchpriority="high">
+          <figcaption>岷江分流景观 <span>AI 示意</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="evolution-overview" id="evolution-overview" aria-labelledby="evolution-title" tabindex="-1">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="evolution-title">从整体看：五千年自然灾害与应对演变</h2>
+            <p>从保住田地和粮食，到维持供电、供水、就医和通信，减灾要保护的日常生活不断变化。</p>
+          </div>
+        </div>
+        <p class="evolution-swipe">横向滑动，查看各时期 <span aria-hidden="true">↔</span></p>
+        <ol class="evolution-periods" id="evolution-periods" role="list"></ol>
+      </div>
+    </section>
+
+    <section class="wrap timeline-section" id="timeline" aria-labelledby="timeline-title" tabindex="-1">
+      <div class="section-header timeline-header">
+        <div>
+          <h2 id="timeline-title">历史长卷</h2>
+          <div class="timeline-meta">
+            <div class="timeline-modes" role="group" aria-label="时间线显示模式">
+              <button id="mode-natural" type="button" aria-pressed="true">自然灾害主线</button>
+              <button id="mode-all" type="button" aria-pressed="false">全部条目与延伸专题</button>
+            </div>
+            <p id="result-count" role="status"></p>
+            <button id="clear-overview" type="button" hidden>退出专题筛选</button>
+            <a href="#places">按地方读</a>
+            <a href="#perspectives">地理与灾害链</a>
+            <a href="#engineering-hub">工程与治水</a>
+            <a href="#coverage">查看覆盖盘点</a>
+          </div>
+        </div>
+        <div class="timeline-actions">
+          <div class="mobile-era">
+            <label class="sr-only" for="era-select">跳到年代</label>
+            <select id="era-select"></select>
+          </div>
+          <button id="toggle-tools" type="button" aria-expanded="false" aria-controls="research-tools">
+            <span class="search-icon" aria-hidden="true"></span>查找与筛选 <kbd aria-hidden="true">/</kbd>
+          </button>
+        </div>
+      </div>
+      <section class="timeline-distribution" id="distribution" aria-labelledby="distribution-title">
+        <header>
+          <h3 id="distribution-title">当前结果分布</h3>
+          <p>按时期跳读，或选灾种筛选。同一事件可计入多个灾种。</p>
+        </header>
+        <div class="distribution-grid">
+          <section aria-labelledby="distribution-eras-title">
+            <h4 id="distribution-eras-title">五个时期</h4>
+            <ul id="distribution-eras" class="distribution-list" role="list" aria-labelledby="distribution-eras-title"></ul>
+          </section>
+          <section aria-labelledby="distribution-hazards-title">
+            <h4 id="distribution-hazards-title">八类主要自然灾种</h4>
+            <ul id="distribution-hazards" class="distribution-list" role="list" aria-labelledby="distribution-hazards-title"></ul>
+          </section>
+        </div>
+      </section>
+      <div id="research-tools" class="research-tools" hidden>
+        <div class="research-search">
+          <form id="search-form" role="search" aria-label="查找时间线事件">
+            <label class="search-box" for="search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <span class="sr-only">搜索时间线事件</span>
+              <input type="search" id="search" autocomplete="off" placeholder="搜索地点、灾害或措施">
+            </label>
+          </form>
+          <button id="clear-filters" type="button" hidden>清除筛选</button>
+        </div>
+        <div class="filter-bar">
+          <p class="filter-label" id="hazard-label">按主题</p>
+          <div id="hazard-nav" class="filter-controls" role="group" aria-labelledby="hazard-label"></div>
+        </div>
+      </div>
+      <section class="timeline-places" id="places" aria-label="按地方查治理史" tabindex="-1">
+        <details id="place-directory">
+          <summary>哪些地方反复遇到哪些问题</summary>
+          <nav class="place-grid" id="place-grid" aria-label="选择地方"></nav>
+        </details>
+        <section class="place-profile" id="place-profile" aria-labelledby="place-title" hidden>
+          <h3 id="place-title"></h3>
+          <dl id="place-details"></dl>
+          <div id="place-start" class="place-start"></div>
+        </section>
+      </section>
+      <section class="timeline-series" aria-labelledby="timeline-series-title">
+        <h3 id="timeline-series-title">沿同一条治理线读</h3>
+        <nav id="series-nav" aria-labelledby="timeline-series-title"></nav>
+        <p class="series-note" id="series-note" hidden></p>
+      </section>
+      <div class="timeline-layout">
+        <aside class="era-rail" aria-labelledby="era-title">
+          <h3 id="era-title">年代目录</h3>
+          <nav id="era-nav" aria-label="跳到历史时期"></nav>
+          <a class="rail-topic" href="#tracks">主题串读 <span aria-hidden="true">↘</span></a>
+        </aside>
+        <div id="events-list" class="timeline-stream"></div>
+      </div>
+      <noscript><p>启用浏览器的 JavaScript 即可阅读时间线和查看史料出处。</p></noscript>
+    </section>
+
+    <section id="perspectives" aria-label="地理与灾害链" tabindex="-1">
+      <section class="geo-overview" id="geo-zones" aria-labelledby="geo-title" tabindex="-1">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <h2 id="geo-title">自然地理风险带</h2>
+              <p>为什么同类灾害反复发生在一些地方？选择一个地理带，按年代看中外案例。跨带事件可以在多个地理带中对读。</p>
+            </div>
+          </div>
+          <ul class="geo-grid" id="geo-grid" role="list"></ul>
+        </div>
+      </section>
+
+      <section class="disaster-chains" id="disaster-chains" aria-labelledby="chains-title" tabindex="-1">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <h2 id="chains-title">灾害连锁</h2>
+              <p>从最初的自然冲击，看到次生灾害、公共服务中断和灾后恢复。每条链对读不同年代和地点的案例，箭头表示可能的传导过程。</p>
+            </div>
+          </div>
+          <div id="chain-nav" class="chain-nav" role="group" aria-label="选择灾害链"></div>
+          <div id="chain-detail" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="overview-title">灾害与社会风险全景</h2>
+            <p>从危险怎样发生，到谁最容易受到影响，以及社会怎样预防、应对和恢复。</p>
+          </div>
+        </div>
+        <dl class="overview-lenses">
+          <div><dt>自然过程</dt><dd>风雨、水旱、地震等怎样作用于住地、农田和设施。</dd></div>
+          <div><dt>人为系统</dt><dd>工程、工业、用地和公共服务怎样降低风险，或使损失扩大。</dd></div>
+          <div><dt>社会处境</dt><dd>谁收到预警，谁能撤离，谁能得到救济、赔偿并恢复生活。</dd></div>
+        </dl>
+        <p id="overview-branch-count" class="overview-branch-count"></p>
+        <div id="overview-domains" class="overview-domains"></div>
+        <section id="domain-audit" class="domain-audit" aria-labelledby="domain-audit-title" hidden>
+          <div class="domain-audit-header">
+            <h3 id="domain-audit-title" tabindex="-1"></h3>
+            <button id="close-domain-audit" type="button">收起支线</button>
+          </div>
+          <ul id="domain-audit-list" class="domain-audit-list"></ul>
+        </section>
+        <p class="overview-note">领域参照联合国减灾署与国际科学理事会的危险分类。支线也追踪灾害如何传导、各类人怎样恢复。一个节点可跨领域，例如地震、海啸和核事故可以同时发生。 <a href="https://www.preventionweb.net/drr-glossary/hips" target="_blank" rel="noopener noreferrer">国际危险分类</a> · <a href="#event/tohoku-earthquake">东日本复合灾害</a></p>
+        <nav class="overview-route" aria-label="横向阅读路径">
+          <a href="#timeline">从古至今的时间线</a>
+          <a href="#engineering-hub">工程与治水专题</a>
+          <a href="#series/terrain-crossings">天险、桥隧与复通</a>
+          <a href="#series/daily-life-recovery">灾后怎样恢复日常生活</a>
+          <a href="#governance">治理八个环节</a>
+          <a href="#historical-sources">从史籍查漏</a>
+          <a href="#coverage">单案支线与效果盘点</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="tracks" id="tracks" aria-labelledby="tracks-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="tracks-title">主题串读</h2>
+            <p>沿着同一类问题，看不同时代改变了什么。</p>
+          </div>
+        </div>
+        <div id="track-nav" class="track-nav" role="group" aria-label="选择串读主题"></div>
+        <div id="track-detail" class="track-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="engineering-hub" id="engineering-hub" aria-labelledby="engineering-title" tabindex="-1">
+      <div class="wrap">
+        <header class="section-header">
+          <div>
+            <h2 id="engineering-title">工程与治水</h2>
+            <p>按防护方式、修缮过程、治水成效与现址对读中外工程。</p>
+          </div>
+        </header>
+        <div class="engineering-tabs" id="engineering-tabs" role="tablist" aria-label="工程与治水专题" hidden>
+          <button type="button" role="tab" id="engineering-tab-barriers" aria-controls="barriers" aria-selected="true" tabindex="0">工程对读</button>
+          <button type="button" role="tab" id="engineering-tab-repairs" aria-controls="repairs" aria-selected="false" tabindex="-1">重大修缮</button>
+          <button type="button" role="tab" id="engineering-tab-water-legacy" aria-controls="water-legacy" aria-selected="false" tabindex="-1">治水价值</button>
+          <button type="button" role="tab" id="engineering-tab-water-sites" aria-controls="water-sites" aria-selected="false" tabindex="-1">水利现址</button>
+          <button type="button" role="tab" id="engineering-tab-water-systems" aria-controls="water-systems" aria-selected="false" tabindex="-1">坎儿井与水利</button>
+        </div>
+        <section class="engineering-panel comparisons" id="barriers" role="tabpanel" aria-labelledby="engineering-tab-barriers" tabindex="0">
+          <div class="section-header">
+            <div>
+              <h3 id="barriers-title">工程对读</h3>
+              <p>从钱塘江海塘出发，看长堤、城墙、活动闸和林草防护带怎样发挥作用。</p>
+            </div>
+          </div>
+
+          <section class="river-study" id="qiantang" aria-labelledby="qiantang-title" tabindex="-1">
+            <div class="river-study-copy">
+              <h4 id="qiantang-title">钱塘江海塘</h4>
+              <p>同一条江，面对的难题一直在变。早期要挡潮护城，清代要年年修塘。近现代要随河床冲淤调整防线，也要处理塘后的雨水和塘外的观潮安全。</p>
+              <a class="river-study-more" href="#water-legacy">看海塘今天怎样运行</a>
+              <a class="river-study-more" href="#series/qiantang-coast">沿年代读钱塘江防潮</a>
+            </div>
+            <ol class="river-reading">
+              <li><span>910年</span><a href="#event/qiantang-wuyue-seawall">吴越筑塘，护住杭州江岸</a></li>
+              <li><span>1762—1789年</span><a href="#event/haining-seawall-maintenance">海宁换塘，确立岁修经费</a></li>
+              <li><span>1950年代</span><a href="#event/qiantang-south-bank-dike">南岸修堤，旧塘退居备堤</a></li>
+              <li><span>1998—2008年</span><a href="#event/qiantang-standard-seawall">北岸险段建标准海塘</a></li>
+              <li><span>2007年起</span><a href="#event/qiantang-tidal-warning">潮汐预警与通航、观潮联动</a></li>
+              <li><span>2023—2026年</span><a href="#event/qiantang-shangsi-seawall">上泗提标，兼顾排涝和江滩</a></li>
+            </ol>
+          </section>
+
+          <section class="barrier-examples" aria-labelledby="barrier-examples-title">
+            <h4 id="barrier-examples-title">和长城怎么比？还有哪些例子？</h4>
+            <p class="comparison-intro">长城面对陆上边防和通行，海塘面对潮水、波浪与冲刷。两者可以对读沿线怎样分段、关口怎样管理、平时由谁维护，以及某个地段失效后还有哪些措施可用。</p>
+            <div class="comparison-grid">
+              <article>
+                <h5>长线防护与通行</h5>
+                <p>中国长城和哈德良长城都借地形构成边界，并通过关口管理来往。沿线地形、边界变迁和日常管理会改变工程的作用。</p>
+                <div class="comparison-links"><a href="#event/great-wall-of-china">中国长城</a><a href="#event/hadrians-wall">哈德良长城</a></div>
+              </article>
+              <article>
+                <h5>墙外挡水，墙内排水</h5>
+                <p>赣州城墙挡外江洪水，福寿沟与沟塘排蓄城内雨水，水窗应对倒灌。防线和排水需要配合。</p>
+                <div class="comparison-links"><a href="#event/ganzhou-city-wall-drainage">赣州古城墙与福寿沟</a></div>
+              </article>
+              <article>
+                <h5>平时开放，高潮时闭合</h5>
+                <p>泰晤士河和威尼斯的活动闸平时留出水道，危险潮位时关闭。运行还要兼顾通航、维护和水体交换。</p>
+                <div class="comparison-links"><a href="#event/thames-barrier">泰晤士河屏障</a><a href="#event/venice-mose">威尼斯 MOSE</a></div>
+              </article>
+              <article>
+                <h5>让沙滩与沙丘缓冲海浪</h5>
+                <p>荷兰的沙引擎利用风浪和潮流将砂送到周围岸滩。成效要看岸滩和沙丘的长期变化。</p>
+                <div class="comparison-links"><a href="#event/dutch-sand-motor">荷兰沙引擎</a></div>
+              </article>
+              <article>
+                <h5>用林草降低风沙影响</h5>
+                <p>三北防护林靠植被减风、护土。林草能否长期生长，要看当地水资源与持续管护。</p>
+                <div class="comparison-links"><a href="#event/three-north-shelterbelt">三北防护林</a></div>
+              </article>
+              <article>
+                <h5>给洪水留出空间</h5>
+                <p>荷兰拓宽河道、恢复部分洪泛空间，让高水有更多出路。居民安排、土地用途和河道维护也要随之调整。</p>
+                <div class="comparison-links"><a href="#event/room-for-river">为河流留出空间</a></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="engineering-panel repairs" id="repairs" role="tabpanel" aria-labelledby="engineering-tab-repairs" tabindex="0">
+          <div class="section-header">
+            <div>
+              <h3 id="repairs-title">重大修缮与长期维护</h3>
+              <p>从平时保养到灾后复运，追踪什么坏了、怎样修、修后恢复了什么。</p>
+            </div>
+          </div>
+
+          <section class="hexi-reading" id="hexi" aria-labelledby="hexi-title" tabindex="-1">
+            <div class="hexi-intro">
+              <h4 id="hexi-title">河西走廊与汉长城</h4>
+              <p>西汉的塞墙、关隘和驿站留下了边地通行与管理的证据。石羊河、黑河、疏勒河滋养的绿洲，则让我们看见聚落对水的依赖。近现代还要面对荒漠化、风沙、崖体病害和土遗址老化。</p>
+              <p>黑河沿线的故事继续延伸到内蒙古额济纳。汉长城遗址、明代嘉峪关关城和莫高窟分别追踪各自的营建与保护过程。</p>
+              <a href="https://huanghejg.mee.gov.cn/ywgznew/202109/t20210927_954202.html" target="_blank" rel="noopener noreferrer">河西走廊三条内陆河的区域资料</a>
+            </div>
+            <ol class="hexi-sequence" aria-label="河西走廊历史节点">
+              <li><span>约前111年</span><a href="#event/hexi-han-wall-yumen">汉长城、玉门关与边地通行</a></li>
+              <li><span>汉代</span><a href="#event/xuanquan-han-post-records">悬泉置保存的驿站账目与简牍</a></li>
+              <li><span>970年</span><a href="#event/mogao-cave427-renewal">莫高窟第427窟留下的重修题记</a></li>
+              <li><span>1372年起</span><a href="#event/jiayuguan-ming-construction">明代嘉峪关关城营建与增修</a></li>
+              <li><span>1944年起</span><a href="#event/mogao-cliff-and-sand-protection">莫高窟的崖体与风沙治理</a></li>
+              <li><span>2000年起</span><a href="#event/heihe-ejina-water-allocation">黑河分水与下游额济纳</a></li>
+              <li><span>2007年起</span><a href="#event/shiyang-minqin-qingtu">石羊河治理与青土湖补水</a></li>
+              <li><span>2012年起</span><a href="#event/jiayuguan-pass-restoration">嘉峪关关城修缮与监测</a></li>
+              <li><span>2016年起</span><a href="#event/shule-river-ecological-restoration">疏勒河生态输水与河道恢复</a></li>
+              <li><span>2017年起</span><a href="#event/qilian-ecological-restoration">祁连山保护区修复与生态流量</a></li>
+              <li><span>2019—2024年</span><a href="#event/dunhuang-han-wall-emergency-reinforcement">敦煌与玉门市长城遗址抢险加固</a></li>
+              <li><span>2022年3月</span><a href="#event/maquanwan-han-textile-conservation">马圈湾汉代出土纺织品修复</a></li>
+            </ol>
+          </section>
+
+          <section class="repair-examples" aria-labelledby="repair-examples-title">
+            <h4 id="repair-examples-title">六类工作，怎样看成效？</h4>
+            <div class="repair-grid">
+              <article>
+                <h5>岁修与日常管护</h5>
+                <p>安排清淤、巡查和维修经费。看每季能否继续引水、行洪或安全使用。</p>
+                <div class="repair-links"><a href="#event/dujiangyan-seasonal-repairs">都江堰岁修</a><a href="#event/haining-seawall-maintenance">海宁海塘</a></div>
+              </article>
+              <article>
+                <h5>遗址本体加固</h5>
+                <p>先记录墙体、桥身和材料的现状，再稳定危险部位，保留可考的历史痕迹。</p>
+                <div class="repair-links"><a href="#event/jiankou-research-restoration">箭扣长城</a><a href="#event/zhaozhou-bridge-restoration">赵州桥</a><a href="#event/luoyang-bridge-restoration">泉州洛阳桥</a></div>
+              </article>
+              <article>
+                <h5>灾后抢修与复运</h5>
+                <p>先查安全、抢通要紧的服务，再看复运日期和恢复范围。</p>
+                <div class="repair-links"><a href="#event/tay-rail-bridge-rebuilding">泰河铁路桥</a><a href="#event/minneapolis-i35w-bridge">明尼阿波利斯公路桥</a><a href="#event/mostar-bridge-reconstruction">莫斯塔尔战后重建</a></div>
+              </article>
+              <article>
+                <h5>分期修复与重新开放</h5>
+                <p>修完一个主体、开放一个区域和全部竣工是不同的里程碑。</p>
+                <div class="repair-links"><a href="#event/dujiangyan-quake-recovery">青城山与二王庙</a><a href="#event/kumamoto-castle-earthquake">熊本城</a><a href="#event/notre-dame-fire-restoration">巴黎圣母院</a><a href="#event/pingnan-wanan-bridge-restoration">屏南万安桥</a></div>
+              </article>
+              <article>
+                <h5>搬迁抢救与受损档案</h5>
+                <p>场址受威胁时可迁建，受损文献则需分批保存、修复并恢复查阅。</p>
+                <div class="repair-links"><a href="#event/nubian-monuments-relocation">阿布辛贝神庙</a><a href="#event/florence-flood-book-restoration">佛罗伦萨水灾后的馆藏</a><a href="#event/maquanwan-han-textile-conservation">马圈湾出土纺织品</a></div>
+              </article>
+              <article>
+                <h5>修复水系与生态功能</h5>
+                <p>河道通水、恢复航运、地下水回升和湿地稳定，需要分别看实测记录。</p>
+                <div class="repair-links"><a href="#event/grand-canal-reconnected">京杭大运河贯通补水</a><a href="#event/turpan-karez-conservation">吐鲁番坎儿井</a><a href="#event/shule-river-ecological-restoration">疏勒河</a></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="engineering-panel water-legacy" id="water-legacy" role="tabpanel" aria-labelledby="engineering-tab-water-legacy" tabindex="0">
+          <div class="section-header">
+            <div>
+              <h3 id="water-legacy-title">治水的价值怎样留到今天</h3>
+              <p>从当初要解决的水患和缺水，追到今天安全、用水和公共空间怎样运转，以及哪些工作仍须年年做。</p>
+              <div class="water-case-links"><a href="#water-sites">按年代查工程现址与留存 ↓</a><a href="#series/minjiang-irrigation">在主线读都江堰沿革</a></div>
+            </div>
+          </div>
+          <div class="water-legacy-stories">
+            <article>
+              <h4>钱塘江海塘</h4>
+              <p class="water-legacy-role">挡潮、护城与塘后排水</p>
+              <ol class="water-legacy-sequence">
+                <li><a href="#event/qiantang-wuyue-seawall">910 年 · 吴越修捍海塘</a></li>
+                <li><a href="#event/yanguan-fish-scale-seawall-1720">1720 年起 · 盐官鱼鳞石塘</a></li>
+                <li><a href="#event/haining-seawall-maintenance">1762 年起 · 海宁换塘和岁修</a></li>
+                <li><a href="#event/qiantang-standard-seawall">1998 年起 · 北岸险段加固</a></li>
+                <li><a href="#event/qiantang-shangsi-seawall">2023 年起 · 上泗提标和排涝</a></li>
+              </ol>
+              <dl class="water-legacy-result">
+                <div><dt>今天怎样使用</dt><dd>海塘承接江潮防御，闸站排出塘后积水。上泗一期约 5.5 公里验收，设计防潮标准由 50 年一遇提至 100 年一遇，部分绿道已开放。</dd></div>
+                <div><dt>靠什么维持</dt><dd>要测河床冲淤、检修塘脚和闸泵，并在潮前发预警、巡查观潮地段。遇到强潮后的实际水位与损失还需持续记录。</dd></div>
+              </dl>
+              <div class="water-case-links"><a href="#qiantang">完整海塘年表</a><a href="#event/qiantang-tidal-warning">潮汐预警怎样运行</a></div>
+            </article>
+            <article>
+              <h4>成都平原的都江堰</h4>
+              <p class="water-legacy-role">把岷江水分给灌区</p>
+              <ol class="water-legacy-sequence">
+                <li><a href="#event/dujiangyan">约前 256 年 · 分水、泄洪与排沙</a></li>
+                <li><a href="#event/dujiangyan-seasonal-repairs">1949—1950 年 · 赶在春灌前岁修</a></li>
+                <li><a href="#event/dujiangyan-irrigation-modernization">2021 年起 · 更新现代灌区</a></li>
+              </ol>
+              <dl class="water-legacy-result">
+                <div><dt>今天怎样使用</dt><dd>现代灌区把水送到成都平原及周边，2025 年灌溉面积约 1,165 万亩。这个规模来自古代渠首和历代扩建、水库与现代渠网的共同运行。</dd></div>
+                <div><dt>靠什么维持</dt><dd>枯水期分段清淤检修，春灌前蓄水并排定用水时序。灌区末端、丘陵用水、生活和生态用水需要统筹。</dd></div>
+              </dl>
+              <div class="water-case-links"><a href="#event/dujiangyan-quake-recovery">震后修复与复开</a><a href="#event/dujiangyan-irrigation-modernization">灌面和实际供水记录</a></div>
+            </article>
+            <article>
+              <h4>成都府南河与锦江</h4>
+              <p class="water-legacy-role">治污、排涝与亲水空间</p>
+              <ol class="water-legacy-sequence">
+                <li><a href="#event/chengdu-funan-jinjiang-restoration">1993 年起 · 河道综合整治</a></li>
+                <li>2017 年后 · 全流域继续治污</li>
+                <li>2022 年 · 活水公园翻修开放</li>
+              </ol>
+              <dl class="water-legacy-result">
+                <div><dt>今天怎样使用</dt><dd>河道承担行洪排水，沿岸有公园。成都 2025 年的报告记载，黄龙溪断面从 2016 年的劣Ⅴ类改善到连续 59 个月达Ⅲ类及以上。</dd></div>
+                <div><dt>靠什么维持</dt><dd>水质依赖持续截污、污水处理和上下游协作。断面数据有地点和时段，整治搬迁后的生活恢复仍需逐户追踪。</dd></div>
+              </dl>
+              <div class="water-case-links"><a href="#event/chengdu-funan-jinjiang-restoration">府南河治理、安置及水质证据</a></div>
+            </article>
+          </div>
+          <h4 class="water-legacy-compare-title">按今天的用途对读</h4>
+          <div class="water-system-grid">
+            <article>
+              <h5>古渠和新渠怎样保灌溉</h5>
+              <p>宁夏秦汉渠管理范围内约 108 万亩农田灌溉有据。红旗渠受损渠段经修复，涉及约 1.5 万亩农田用水。</p>
+              <div class="water-case-links"><a href="#event/ningxia-yellow-river-irrigation-2021">宁夏引黄灌区</a><a href="#event/red-flag-canal-1960">红旗渠</a></div>
+            </article>
+            <article>
+              <h5>古航道今天承担什么</h5>
+              <p>灵渠南渠恢复了 12.5 公里河段的全年通航。京杭大运河通过跨省补水恢复水流连通，各段可否通航另查。</p>
+              <div class="water-case-links"><a href="#event/lingqu-canal-214-bce">广西灵渠</a><a href="#event/grand-canal-reconnected">京杭大运河</a></div>
+            </article>
+            <article>
+              <h5>跨地区保城市饮水</h5>
+              <p>东江水占香港食水供应约七至八成。珠江口补淡依靠枯水期上下游水库接力，为取水口争取抽取淡水的时间。</p>
+              <div class="water-case-links"><a href="#event/dongjiang-hong-kong-water-1963">东江供港</a><a href="#event/pearl-river-salinity-2004">珠江压咸补淡</a></div>
+            </article>
+            <article>
+              <h5>城市河湖怎样保持水质</h5>
+              <p>杭州西湖从疏浚保用水，发展到从钱塘江补水、进水预处理和水质监测。湖面、堤岸与水质要分别管护。</p>
+              <div class="water-case-links"><a href="#event/west-lake-su-shi-dredging-1090">苏轼疏浚西湖</a><a href="#event/west-lake-water-renewal-1986">现代西湖引配水</a></div>
+            </article>
+            <article>
+              <h5>给洪水留出路</h5>
+              <p>莆田木兰溪从堰坝灌溉走向流域防洪，荷兰为河流留出行洪空间。比较改造后哪里能过水、邻近居住和用地怎么调整。</p>
+              <div class="water-case-links"><a href="#event/mulan-river-flood-governance-1999">福建木兰溪</a><a href="#event/room-for-river">荷兰退堤行洪</a></div>
+            </article>
+            <article>
+              <h5>下游生态能否恢复</h5>
+              <p>黑河跨省分水后，东居延海重新有水。荷兰沙引擎观察十年后的岸滩和沙丘。用长期记录查证生态与防护变化。</p>
+              <div class="water-case-links"><a href="#event/heihe-ejina-water-allocation">黑河与东居延海</a><a href="#event/dutch-sand-motor">荷兰沙引擎</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="engineering-panel water-sites" id="water-sites" role="tabpanel" aria-labelledby="engineering-tab-water-sites" tabindex="0">
+          <div class="section-header">
+            <div>
+              <h3 id="water-sites-title">水利工程今天在哪里</h3>
+              <p>沿兴建、修缮或复通的年代找现址，看哪些工程还在挡潮、分水或排涝，哪些部位留在了今天的河道、村镇与遗址里。</p>
+            </div>
+          </div>
+          <div class="water-sites-toolbar">
+            <div id="water-site-filters" class="water-site-filters" role="group" aria-label="按留存状态筛选"></div>
+            <p id="water-site-count" class="water-site-count" role="status"></p>
+          </div>
+          <div class="water-site-grid" id="water-site-list"></div>
+        </section>
+
+        <section class="engineering-panel water-systems" id="water-systems" role="tabpanel" aria-labelledby="engineering-tab-water-systems" tabindex="0">
+          <div class="section-header">
+            <div>
+              <h3 id="water-systems-title">坎儿井和同类水利</h3>
+              <p>顺着水走一遍。看水从哪里来，在哪里蓄存，怎样送到田地和聚落，谁来分水和维护。</p>
+            </div>
+          </div>
+          <div class="water-system-grid">
+            <article>
+              <h4>接水与输水</h4>
+              <p>吐鲁番和伊朗有地下引水；阿曼的不同系统还利用泉水或地表水。水源变化和沟渠损坏都会影响末端。</p>
+              <div class="water-case-links"><a href="#event/turpan-karez-conservation">吐鲁番坎儿井</a><a href="#event/persian-qanat-water-rights">波斯坎儿井</a><a href="#event/oman-aflaj-water-governance">阿曼阿夫拉吉</a></div>
+            </article>
+            <article>
+              <h4>蓄水与旱季保供</h4>
+              <p>阶梯井让用水人接近水面，连串水塘能够拦蓄季节性来水。能储多少水、旱季能用多久，要看水源和维护。</p>
+              <div class="water-case-links"><a href="#event/india-rani-ki-vav-stepwell">印度阶梯井</a><a href="#event/sri-lanka-tank-cascade">斯里兰卡水塘群</a></div>
+            </article>
+            <article>
+              <h4>涵养与灌溉</h4>
+              <p>从上游林地、水源到下游梯田和灌区，维护要沿水路往上追，也要看田里的实际供水。</p>
+              <div class="water-case-links"><a href="#event/hani-terraces-forest-water">红河哈尼梯田</a><a href="#event/dujiangyan">都江堰</a></div>
+            </article>
+            <article>
+              <h4>分水与共同管护</h4>
+              <p>水到达渠口以后，还要靠配额、轮水、记录和维修把安排执行下去。</p>
+              <div class="water-case-links"><a href="#event/bali-subak-water-cooperation">巴厘岛苏巴克</a><a href="#event/algeria-foggara-water-measurers">阿尔及利亚福加拉</a></div>
+            </article>
+            <article>
+              <h4>饮水安全与排水</h4>
+              <p>进入聚落后，饮用水要防污染，雨水和污水也需要安全出路。结果可以从水质、疾病与积涝分别核对。</p>
+              <div class="water-case-links"><a href="#event/london-cholera-water">伦敦供水与排污</a><a href="#event/ganzhou-city-wall-drainage">赣州福寿沟</a></div>
+            </article>
+            <article>
+              <h4>调度与恢复</h4>
+              <p>旱期和生态修复要同时观察上游取水、下游来水和多年变化。</p>
+              <div class="water-case-links"><a href="#event/heihe-ejina-water-allocation">黑河分水</a><a href="#event/shule-river-ecological-restoration">疏勒河下游输水</a></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="governance" id="governance" aria-labelledby="governance-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="governance-title">从历史案例看治理全过程</h2>
+            <p>从识别风险到复盘整改，每一步怎样做、保护什么、如何检查成效。</p>
+          </div>
+        </div>
+        <div class="stage-layout">
+          <div id="stage-nav" class="stage-nav" role="group" aria-label="选择治理阶段"></div>
+          <div id="stage-detail" class="stage-detail" aria-live="polite"></div>
+        </div>
+        <div class="fairness-note">
+          <h3>谁得到保护，谁承担代价？</h3>
+          <p>分洪可以保护下游城市，分洪区居民也需要及时获知风险并获得安置与补偿。重建既要统计交付的住房，也要追踪何时能返家、复学和恢复收入，以及新住址是否更安全。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="historical-sources" id="historical-sources" aria-labelledby="historical-sources-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="historical-sources-title">从史籍查漏</h2>
+            <p>从记载灾情的篇章找到时间和地点，再用列传、奏报、方志或亲历记录追查治理如何实施、后来又发生了什么。</p>
+          </div>
+        </div>
+        <ol class="source-reading-method" role="list">
+          <li><strong>找灾情</strong> 在本纪、五行志和地方灾祥中按年号、地点查水旱、地震或虫疫。</li>
+          <li><strong>追措施</strong> 在河渠志、食货志、列传和实录中查谁主张、谁执行，以及钱粮和人力从何处来。</li>
+          <li><strong>核结果</strong> 查下一年、修成后的通行复核、账目和地方记载。没有后续史料时保留缺口。</li>
+        </ol>
+        <div class="water-system-grid">
+          <article>
+            <h3>治河、分洪与受益地区</h3>
+            <p>先查《史记》卷二十九《河渠书》和《汉书》卷二十九《沟洫志》。沿“决、塞、分渠、复决”查第一次抢堵、决策争议、工程后河道变化及不同地区的损益。</p>
+            <div class="water-case-links"><a href="https://zh.wikisource.org/zh-hans/%E6%BC%A2%E6%9B%B8/%E5%8D%B7029" target="_blank" rel="noopener noreferrer">《沟洫志》原文</a><a href="#event/huzi-yellow-river-breach">瓠子决河</a><a href="#event/han-tunshi-river-debate">屯氏河与再决</a></div>
+          </article>
+          <article>
+            <h3>备荒、粮价与救济谁能领到</h3>
+            <p>以董煟《救荒活民书》整理的检灾、平价卖粮、发粮、赈贷和缓征为检索线索。再对读曾巩的越州救灾记，核对不同人群实际能获得什么。</p>
+            <div class="water-case-links"><a href="https://www.shidianguji.com/book/NA02338/chapter/1kcj4yovljklm" target="_blank" rel="noopener noreferrer">《救荒活民书》卷二</a><a href="#event/han-qingzhou-drought-epidemic-2">青州旱蝗后的安置</a><a href="#event/song-yuezhou-relief-1075">越州粮药与赈济</a></div>
+          </article>
+          <article>
+            <h3>旧工程怎样复修，农户怎样复耕</h3>
+            <p>从《汉书》卷八十九《循吏传》查南阳水约，再读《宋史》卷四百二十六和《玉海》卷二十二。对照分水、修渠、授田和购买耕牛的贷款。</p>
+            <div class="water-case-links"><a href="https://www.shidianguji.com/book/JDLS0068/chapter/1lw9gflx5q78u" target="_blank" rel="noopener noreferrer">《玉海》卷二十二</a><a href="#event/han-nanyang-water-allocation">南阳水约</a><a href="#event/song-tangzhou-irrigation-recovery">唐州复修与授田</a></div>
+          </article>
+          <article>
+            <h3>虫害反复和收成变化</h3>
+            <p>《宋史》卷六十二可按年查蝗情、官粮交换和次年再发。《齐民要术》的收种、种谷各篇可提出备种与复种的问题，采用范围和收成还要从地方记录查证。</p>
+            <div class="water-case-links"><a href="https://www.shidianguji.com/zh/book/LS0020/chapter/LS0020_124" target="_blank" rel="noopener noreferrer">《宋史·五行志》</a><a href="https://zh.wikisource.org/zh-hans/%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93" target="_blank" rel="noopener noreferrer">《齐民要术》目录</a><a href="#event/song-locust-grain-exchange-1215">江淮以粟易蝗</a></div>
+          </article>
+          <article>
+            <h3>奏报、现场复核与地方负担</h3>
+            <p>《康熙朝实录》卷一百三十四记载中河现场查验。沿“商船、漕船、水深”追查实际使用，再用地方河工和钱粮档案查淹田、岁修与赔偿。</p>
+            <div class="water-case-links"><a href="https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E6%9C%9D%E5%AF%A6%E9%8C%84/%E5%8D%B7%E4%B9%8B%E4%B8%80%E7%99%BE%E4%B8%89%E5%8D%81%E5%9B%9B" target="_blank" rel="noopener noreferrer">《康熙朝实录》原文</a><a href="#event/jin-fu-middle-canal-1677">清代中河通航</a><a href="#event/haining-seawall-maintenance">海宁海塘岁修</a></div>
+          </article>
+          <article>
+            <h3>国外怎样记录同类问题</h3>
+            <p>用普林尼书信和考古对照火山灾害，用拉古萨议会法令与后续设施核查早期港口检疫，用江户火灾图文和重建记录对读城市消防。</p>
+            <div class="water-case-links"><a href="#event/vesuvius-pliny-rescue-79">维苏威与普林尼书信</a><a href="#event/ragusa-quarantine-1377">拉古萨检疫</a><a href="#event/edo-meireki-fire-1657">江户明历大火</a></div>
+          </article>
+          <article>
+            <h3>用围志和报刊核实修堤进度</h3>
+            <p>《桑园围志》同时写下海舟堡移筑、新基完工和旧基后来的溃决。《申报》则按县记录1933年工赈人数和各段堵口进度。沿同一区域前后追读，可以查到完工之后还有哪些险段和住户需要帮助。</p>
+            <div class="water-case-links"><a href="#event/sangyuanwei-haizhou-retreat-1612">桑园围退线筑堤</a><a href="#event/lankao-yellow-river-work-relief-1933">兰封、考城工赈</a></div>
+          </article>
+        </div>
+        <p class="historical-sources-note">同一事件被不同书籍转录时，先核对它们是否来自同一份文书。史书所载的数目保留原口径，完工、实际使用和多年减损分别核查。</p>
+      </div>
+    </section>
+
+    <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <h2 id="coverage-title">覆盖盘点</h2>
+            <p>逐条查阅八个领域。案例数量按站内代表节点计算，后续效果按支线最需要验证的结果判断。</p>
+          </div>
+        </div>
+        <div class="coverage-review">
+          <section class="review-block" aria-labelledby="single-case-title">
+            <h3 id="single-case-title">单案支线的补充进度</h3>
+            <p id="single-case-count"></p>
+            <details open>
+              <summary>查看当前单案清单</summary>
+              <div id="review-current-single" class="review-grid"></div>
+            </details>
+            <details open>
+              <summary>读本次补齐的四条支线</summary>
+              <div id="review-recent-comparisons" class="review-grid"></div>
+            </details>
+            <details>
+              <summary>查看最初盘点的单案与补充结果</summary>
+              <div id="review-original-single" class="review-grid"></div>
+            </details>
+          </section>
+          <section class="review-block" aria-labelledby="followup-title">
+            <h3 id="followup-title">哪些支线缺关键后续效果</h3>
+            <p id="followup-count"></p>
+            <details>
+              <summary>按领域查看缺什么结果</summary>
+              <div id="review-followup" class="review-grid"></div>
+            </details>
+          </section>
+          <section class="review-block" aria-labelledby="introduced-title">
+            <h3 id="introduced-title">补入全景的整条支线</h3>
+            <p id="introduced-count"></p>
+            <details>
+              <summary>查看新增支线及相关年代</summary>
+              <div id="review-introduced" class="review-grid"></div>
+            </details>
+          </section>
+        </div>
+        <div class="section-header coverage-scenarios"><h3>还有哪些场景需要补齐</h3></div>
+        <div class="coverage-grid">
+          <article>
+            <h4>古代地方如何把命令变成行动</h4>
+            <p>良渚与吴哥有工程和沉积，五夫社仓有归还账目。汉唐村落、明清边疆、海岛与少数民族地区仍缺普通家庭、埠头和乡镇的记录。</p>
+          </article>
+          <article>
+            <h4>第二次受灾时能否少受损失</h4>
+            <p>桑园围有新堤完工与旧基再溃记录，鄱阳湖有单退圩实际进洪。芦山医院同一次地震中，新隔震楼和旧楼留下了可比较的震害结果。水位、居民损失和多次过洪后的维护成本仍需查。</p>
+            <div class="water-case-links"><a href="#place/foshan-sangyuanwei">读桑园围沿革</a><a href="#place/poyang-lake-floodplain">读鄱阳湖分洪</a><a href="#event/lushan-hospital-earthquake-recovery-2013">读芦山医院</a></div>
+          </article>
+          <article>
+            <h4>恢复能否抵达负担最重的人</h4>
+            <p>现在能对读北川师生复课、汶川和北川家庭生活恢复、涿州到户补偿个案及秋播。租户和未参保家庭得到多少、慢病患者能否持续就医、学生能否持续出勤，仍缺跟踪。</p>
+            <div class="water-case-links"><a href="#series/daily-life-recovery">沿时间线读日常生活恢复</a><a href="#place/baoding-zhuozhou-floodplain">按地方读保定与涿州</a></div>
+          </article>
+          <article>
+            <h4>风险是否转移到了别处</h4>
+            <p>河口补淡和工业搬迁之后，还需追踪上游分水、下游盐化、废物接收地及农田污染。测量范围要覆盖原址和承接地。</p>
+          </article>
+          <article>
+            <h4>备用服务能否撑到恢复</h4>
+            <p>楼层供水、冷链、透析、挂号、支付和公共授时各有末端环节。还缺备用通道真正投入后哪些居民使用、持续多久的记录。</p>
+          </article>
+          <article>
+            <h4>哪些地区还缺可对读的案例</h4>
+            <p>前现代美洲、撒哈拉以南非洲与南亚仍偏少。国内缺旱区县乡、海岛和高寒牧区的成组案例。</p>
+          </article>
+          <article>
+            <h4>桥或隧道通了，整条线路能否保持通行</h4>
+            <p>独龙江同一条公路可以对读抢通便道、灾后复电、送达考卷及随后再断道。柞水有绕行和单幅保通记录。其他地区仍缺备用路实际车流及村镇恢复补给的先后。</p>
+            <div class="water-case-links"><a href="#series/terrain-crossings">在主线对读桥隧与复通</a><a href="#place/dulongjiang-corridor">按地方读独龙江</a></div>
+          </article>
+          <article>
+            <h4>选线以后，有哪些新风险</h4>
+            <p>重庆歌乐山已有施工到堵水后的地下水位曲线，贵州德江有处治段衬砌水压，大兴安岭有冻土换填后两年路面记录。还缺逐村泉井流量、弃渣下游与寒区路网的连续观测。</p>
+            <div class="water-case-links"><a href="#event/gele-mountain-rail-tunnel-groundwater-2001">读歌乐山地下水变化</a><a href="#event/dejiang-karst-tunnel-2021">读德江隧道治涌水</a><a href="#event/g111-daxinganling-permafrost-road-2019">读京漠公路冻土观测</a></div>
+          </article>
+          <article>
+            <h4>工程投入使用后，得到了多少安全收益</h4>
+            <p>区分设计通行能力、真实车流、演练和事故处置。事故计数还要对照历年车流量、严重程度与统计路段，才能判断不同工程的长期表现。</p>
+          </article>
+        </div>
+        <div class="coverage-followup">
+          <div>
+            <h3>前次补齐的六条支线</h3>
+            <ul class="coverage-links">
+              <li><a href="#domain/chemical/legacy-exposure">遗留污染地块与多代暴露</a> · 洛夫运河的迁居、修复和长期随访</li>
+              <li><a href="#domain/biological/vectors">媒介性疾病与灾后卫生</a> · 巴基斯坦洪灾后的流动医疗和疟疾变化</li>
+              <li><a href="#domain/biological/shared-surveillance">人畜共患风险与跨部门监测</a> · 纽约把动物监测与患者报告合并研判</li>
+              <li><a href="#domain/technological/essential-logistics">食品、药品与燃料供应</a> · 卡特里娜救灾物资与玛丽亚药品短缺</li>
+              <li><a href="#domain/extraterrestrial/satellite-continuity">卫星服务中断与地面替代</a> · 银河四号故障与备用通信</li>
+              <li><a href="#domain/extraterrestrial/historical-observation">历史天象与风险辨识</a> · 北宋客星档案与通古斯地面调查</li>
+            </ul>
+          </div>
+          <div>
+            <h3>已有案例接下来要核对什么</h3>
+            <ul class="coverage-pending">
+              <li>遗留污染地块周边曾暴露的居民怎样获得多年健康服务与补偿。</li>
+              <li>水厂复开之后家庭是否恢复用水，医院复电后透析、居家照护和偏远社区服务恢复用了多久。</li>
+              <li>备用通道能否维持紧急呼叫、电子支付和定位授时，以及上游调配的药品、燃料何时抵达社区。</li>
+              <li>预警发出后谁能及时撤离，免疫和心理支持能否覆盖日常难以获得服务的人。</li>
+              <li>逐段对照汉长城等线性遗址的修缮档案、验收范围和修后复测。</li>
+            </ul>
+          </div>
+        </div>
+        <nav class="overview-route" aria-label="继续追踪原有支线">
+          <a href="#domain/biological/animal-epidemics">动物疫病</a>
+          <a href="#domain/biological/crop-diseases">作物病害</a>
+          <a href="#domain/technological/lifelines">公共服务连锁失灵</a>
+          <a href="#domain/technological/terrain-corridors">山地通行、长隧道与线路安全</a>
+          <a href="#domain/societal/return-housing">住房与返乡</a>
+          <a href="#domain/societal/livelihoods">就业与生计</a>
+        </nav>
+        <p class="coverage-source">对照资料 <a href="https://www.undrr.org/publication/documents-and-publications/hazard-information-profiles-hips-2025-version" target="_blank" rel="noopener noreferrer">联合国减灾署与国际科学理事会《危险信息概况》</a> · <a href="https://www.undrr.org/global-disaster-related-statistics-framework-faqs" target="_blank" rel="noopener noreferrer">全球灾害统计框架</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>以中国为主线，穿插全球代表性案例。跨年事件按起点排列，后续结果在同一条目追踪。资料整理至 2026 年 12 月。</p>
+    <nav aria-label="页尾导航"><a href="../index.html#project-index">项目总索引</a><a href="#repairs">重大修缮</a><a href="#coverage">覆盖盘点</a><a href="#governance">治理全过程</a><a href="#top">回到页首 <span aria-hidden="true">↑</span></a></nav>
+  </footer>
+
+  <dialog id="sources-dialog" class="dialog sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-top"><h2 id="sources-title">史料索引</h2><button class="dialog-close" type="button" data-close-sources aria-label="关闭史料索引">×</button></div>
+    <label class="search-box source-search-box" for="source-search">
+      <span class="search-icon" aria-hidden="true"></span>
+      <span class="sr-only">按事件或出处名称搜索史料</span>
+      <input type="search" id="source-search" autocomplete="off" placeholder="搜索事件或出处名称">
+    </label>
+    <div id="source-list"></div>
+  </dialog>
+</body>
+</html>

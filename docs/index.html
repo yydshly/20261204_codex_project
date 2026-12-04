@@ -1,15 +1,63 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GitHub 开源项目研究库 · Web 演示</title>
-  </head>
-  <body>
-    <main>
-      <h1>GitHub 开源项目研究库</h1>
-      <p>已发布的 Web 演示可从仓库首页的对应研究条目进入。</p>
-      <p><a href="https://github.com/yydshly/20261204_codex_project#项目索引">查看项目索引</a></p>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163329">
+  <meta name="description" content="研究项目的在线索引。首个子项目以时间线整理中外天灾与灾害治理。">
+  <title>项目索引 · GitHub 开源项目研究库</title>
+  <style>
+    :root { color-scheme: light; color: #24352d; background: #f7f3e9; font: 16px/1.7 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #9a6542; outline-offset: 4px; }
+    .wrap { width: min(70rem, 100% - 2rem); margin-inline: auto; }
+    .masthead { padding-block: 1rem; border-bottom: 1px solid #d8d0bc; }
+    .masthead .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+    .masthead a { font-size: .9rem; }
+    main { padding-block: clamp(2rem, 6vw, 4rem); }
+    h1, h2, p { margin: 0; }
+    h1, h2 { color: #163329; font-family: "Songti SC", SimSun, serif; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }
+    .project { display: grid; grid-template-columns: 1.05fr 1fr; margin-top: 1.3rem; background: #fffdf7; border-top: 3px solid #2b5947; border-inline: 1px solid #d8d0bc; border-bottom: 1px solid #d8d0bc; }
+    .project img { display: block; width: 100%; height: 100%; min-height: 16rem; object-fit: cover; }
+    .project-copy { padding: clamp(1rem, 3vw, 2rem); }
+    .project-number { color: #785137; font-size: .87rem; }
+    .project h2 { margin-block: .2rem .55rem; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.25; }
+    .project p + p { margin-top: .7rem; }
+    .details { color: #465b4d; font-size: .9rem; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1rem; }
+    .primary { padding: .5rem .8rem; color: #fffdf7; background: #214b3d; border-radius: .2rem; text-decoration: none; }
+    .primary:hover { background: #163329; text-decoration: underline; }
+    @media (max-width: 46rem) {
+      .project { grid-template-columns: 1fr; }
+      .project img { min-height: 0; aspect-ratio: 2.6; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <strong>GitHub 开源项目研究库</strong>
+      <a href="https://github.com/yydshly/20261204_codex_project#项目索引">仓库索引表</a>
+    </div>
+  </header>
+  <main class="wrap" id="project-index">
+    <h1>项目索引</h1>
+    <article class="project" aria-labelledby="project-001-title">
+      <img src="./001-disaster-governance-timeline/assets/river-diversion.webp" width="2022" height="778" alt="表现岷江分流与沿岸地形的 AI 示意图">
+      <div class="project-copy">
+        <p class="project-number">子项目 001</p>
+        <h2 id="project-001-title">天灾与治理</h2>
+        <p>以时间线为主线，整理中外自然灾害及复合灾害的成因、影响、应对和治理成效。可以沿年代阅读，也可以从地理风险带、灾害链和水利工程切入。</p>
+        <p class="details">五个历史时期 · 361 个事件节点 · 七个地理风险带</p>
+        <div class="actions">
+          <a class="primary" href="./001-disaster-governance-timeline/">打开时间线</a>
+          <a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/001-disaster-governance-timeline">查看整理说明</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
 </html>
