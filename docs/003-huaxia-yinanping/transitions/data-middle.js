@@ -2,6 +2,10 @@ window.transitionMiddle = [
   {
     id: 'zhu-wen-later-liang',
     year: 907,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "后梁以禅位接唐官号，军府实际支配条件先已具备" },
+    ],
     date: '907—923年',
     title: '唐廷交出帝位，汴州军镇成为后梁',
     people: ['朱温', '李柷', '李存勖'],
@@ -29,6 +33,10 @@ window.transitionMiddle = [
   {
     id: 'later-tang-wei-mutiny',
     year: 926,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "中枢重理赋收却不能及时发足军饷" },
+    ],
     date: '923—926年',
     title: '后唐接连得地，军饷却跟不上军队',
     people: ['李存勖', '李嗣源', '孔谦'],
@@ -54,6 +62,10 @@ window.transitionMiddle = [
   {
     id: 'shi-jingtang-khitan',
     year: 936,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "石敬瑭争取契丹援助，以燕云和岁输为代价" },
+    ],
     date: '936—947年',
     title: '后唐内争把燕云划入契丹',
     people: ['石敬瑭', '耶律德光', '石重贵', '刘知远'],
@@ -81,6 +93,10 @@ window.transitionMiddle = [
   {
     id: 'guo-wei-later-zhou-northern-han',
     year: 951,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "后汉朝廷清洗将领，开封与河东各立兵政中心" },
+    ],
     date: '950—954年',
     title: '后汉宫廷清洗使开封与河东再次分开',
     people: ['郭威', '刘承祐', '刘崇', '柴荣'],
@@ -106,6 +122,10 @@ window.transitionMiddle = [
   {
     id: 'chai-rong-huai-river',
     year: 954,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "后周整军后取得江北州县与渡口" },
+    ],
     date: '954—959年',
     title: '后周从整军走向淮南',
     people: ['柴荣', '李璟'],
@@ -132,6 +152,10 @@ window.transitionMiddle = [
   {
     id: 'five-dynasties-to-song',
     year: 960,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "宋把调兵和供饷权逐步集中到朝廷" },
+    ],
     date: '960—974年',
     title: '从五代十国到北宋',
     people: ['赵匡胤'],
@@ -160,6 +184,10 @@ window.transitionMiddle = [
   {
     id: 'li-yu-jinling-wuyue',
     year: 975,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "以两种方式接入旧州县和册籍" },
+    ],
     date: '958—979年',
     title: '南唐失去金陵，吴越以交割州县回应北宋扩张',
     people: ['李煜', '赵匡胤', '钱俶', '赵光义'],
@@ -187,6 +215,10 @@ window.transitionMiddle = [
   {
     id: 'song-liao-xia',
     year: 1004,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "岁币、边界与往来规则减少宋辽长期出兵" },
+    ],
     date: '1004—1042年',
     title: '宋辽议和，边界进入条约秩序',
     people: ['赵恒', '萧绰', '曹利用', '耶律隆绪'],
@@ -213,6 +245,10 @@ window.transitionMiddle = [
   {
     id: 'li-yuanhao-xixia',
     year: 1038,
+    phase: "founding",
+    factors: [
+      { type: "frontier", direction: "rise", note: "西夏借河西交通和党项兵源建立朝廷" },
+    ],
     date: '1038—1044年',
     title: '西夏在宋辽之间建立自己的朝廷',
     people: ['李元昊', '赵祯'],
@@ -239,6 +275,10 @@ window.transitionMiddle = [
   {
     id: 'fu-bi-liao-increase-payment',
     year: 1042,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "宋为避免两线交战向辽增加岁币" },
+    ],
     date: '1042—1044年',
     title: '辽借西北战事重开宋辽谈判',
     people: ['富弼', '刘六符', '耶律宗真', '赵祯'],
@@ -264,6 +304,14 @@ window.transitionMiddle = [
   {
     id: 'wang-anshi-green-sprouts',
     year: 1069,
+    phase: "crisis",
+    factors: [
+      { type: "reform", direction: "mixed", note: "青苗贷可缓急，地方摊派也带来负担" },
+    ],
+    debate: [
+      { by: "Paul Jakov Smith", view: "追踪常平仓如何转作信贷本金，以及改革派与反对者怎样判断胥吏强制和旧制度失效的问题。", source: { label: "《宋代国家与社会秩序》所收新法研究", href: "https://publishing.cdlib.org/ucpressebooks/public/book/ordering-the-world-approaches-to-state-and-society-in-sung-dynasty-china.html" } },
+      { by: "Linda Walton", view: "把新法放在西夏战争与十一世纪两轮改革中观察，着重说明国家干预的扩大及其政治后果。", source: { label: "《中国中古后期·多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946" } },
+    ],
     date: '1069—1086年',
     title: '北宋的新法走进州县',
     people: ['王安石', '赵顼', '韩琦'],
@@ -290,6 +338,10 @@ window.transitionMiddle = [
   {
     id: 'yuanyou-service-law-reversal',
     year: 1086,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "改回差役重新分配服役时间与钱款" },
+    ],
     date: '1085—1094年',
     title: '官府雇役改回差役，地方又要重排人户',
     people: ['司马光', '苏轼', '高太皇太后', '赵煦'],
@@ -316,6 +368,10 @@ window.transitionMiddle = [
   {
     id: 'aguda-jin-and-jingkang',
     year: 1115,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "女真动员部众，取辽州镇以接纳降附者" },
+    ],
     date: '1115—1120年',
     title: '女真建金，辽的东北控制开始松动',
     people: ['完颜阿骨打'],
@@ -342,6 +398,10 @@ window.transitionMiddle = [
   {
     id: 'song-jin-maritime-alliance',
     year: 1120,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "灭辽合作后缺少能兑现的分地与安全安排" },
+    ],
     date: '1118—1127年',
     title: '以金攻辽的协定，无法规定战后一切',
     people: ['赵佶', '赵良嗣', '完颜阿骨打', '完颜晟'],
@@ -367,6 +427,15 @@ window.transitionMiddle = [
   {
     id: 'southern-song-and-jin',
     year: 1127,
+    phase: "handover",
+    factors: [
+      { type: "transport", direction: "rise", note: "依江淮和东南漕运重组朝廷" },
+      { type: "military", direction: "decline", note: "北宋失去京师与可以机动的部队" },
+    ],
+    debate: [
+      { by: "Valerie Hansen", view: "从联金灭辽失败后的交战解释靖康，重视宋军面对金军骑兵时的组织与战力差距。", source: { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13" } },
+      { by: "Linda Walton", view: "把危机置于宋、辽、金之间的力量重组，说明辽的覆亡如何让宋失去过去的北方政治格局。", source: { label: "《中国中古后期·多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946" } },
+    ],
     date: '1127—1138年',
     title: '南宋在迁徙中重建朝廷',
     people: ['赵构', '李清照', '韩世忠'],
@@ -396,6 +465,11 @@ window.transitionMiddle = [
   {
     id: 'yue-fei-shaoxing-pact',
     year: 1140,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "和议划定边界并转入支付岁币" },
+      { type: "military", direction: "mixed", note: "朝廷收军权同时压缩诸将抗金空间" },
+    ],
     date: '1140—1153年',
     title: '宋金划界，南北各自维持新秩序',
     people: ['岳飞', '赵构', '秦桧', '完颜宗弼'],
@@ -422,6 +496,10 @@ window.transitionMiddle = [
   {
     id: 'longxing-campaign-fu-li',
     year: 1163,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "北伐补给与诸将协同不足，兵败后再议和" },
+    ],
     date: '1161—1165年',
     title: '南宋试图改变和议，符离失利后重订边界关系',
     people: ['赵昚', '张浚', '李显忠', '完颜雍'],
@@ -447,6 +525,14 @@ window.transitionMiddle = [
   {
     id: 'southern-song-huizi-inflation',
     year: 1205,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "增加会子应付军费，持券人受折兑影响" },
+    ],
+    debate: [
+      { by: "管汉晖、钱盛", view: "以回赎制度解释纸币何以初期稳定，并以军费需求解释何时发生超发与通胀。", source: { label: "《宋代纸币的运行机制：本位、回赎、战争与通胀》", href: "https://ccj.pku.edu.cn/Article/info?aid=184493744" } },
+      { by: "Richard von Glahn", view: "从纸币、银与铜钱的分工解释货币结构的改变，指出银逐渐承担储值与纸币准备的功能。", source: { label: "《十二至十三世纪多重货币流通区与纸币本位的形成》", href: "https://www.humanosphere.cseas.kyoto-u.ac.jp/en/article.php/20080624.html" } },
+    ],
     date: '1205—1209年及其后',
     title: '开禧备战与会子失价，军费开始消耗纸币信用',
     people: ['赵扩', '韩侂胄', '陈自强', '贾似道'],
@@ -474,6 +560,10 @@ window.transitionMiddle = [
   {
     id: 'temujin-steppe-union',
     year: 1206,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "重新安排诸部兵力，建立持续远征的组织" },
+    ],
     date: '1206—1229年',
     title: '蒙古统一诸部，西夏受到持续进攻',
     people: ['铁木真', '窝阔台'],
@@ -501,6 +591,10 @@ window.transitionMiddle = [
   {
     id: 'cai-zhou-duanping-strains',
     year: 1234,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "宋蒙因灭金合兵，战后争夺河南州军" },
+    ],
     date: '1233—1235年',
     title: '宋蒙合围蔡州，失去共同对手后旋即争地',
     people: ['赵昀', '孟珙', '赵葵', '完颜守绪'],
@@ -527,6 +621,10 @@ window.transitionMiddle = [
   {
     id: 'kublai-dali-and-succession',
     year: 1253,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "接收大理后利用旧首领维持州县" },
+    ],
     date: '1253—1264年',
     title: '大理易主，蒙古内部的汗位也发生争夺',
     people: ['忽必烈', '段兴智', '蒙哥', '阿里不哥'],
@@ -554,6 +652,10 @@ window.transitionMiddle = [
   {
     id: 'xiangyang-han-river-cutoff',
     year: 1273,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "襄樊粮路受阻，长江上游防地失去屏障" },
+    ],
     date: '1268—1273年',
     title: '襄樊失守让南宋不得不另守长江',
     people: ['吕文焕', '阿术', '刘整', '忽必烈'],
@@ -580,6 +682,11 @@ window.transitionMiddle = [
   {
     id: 'kublai-southern-song-ends',
     year: 1279,
+    phase: "handover",
+    factors: [
+      { type: "military", direction: "decline", note: "南宋退海后缺少长期维持官署的供给" },
+      { type: "legitimacy", direction: "rise", note: "忽必烈定元国号并逐步接收州县" },
+    ],
     date: '1276—1279年',
     title: '忽必烈建立元朝，南宋从临安退到海上',
     people: ['忽必烈', '伯颜', '陆秀夫', '赵昺'],
@@ -607,6 +714,10 @@ window.transitionMiddle = [
   {
     id: 'mongol-yuan',
     year: 1293,
+    phase: "consolidation",
+    factors: [
+      { type: "transport", direction: "rise", note: "海运和通惠河将东南财赋接到大都" },
+    ],
     date: '1293年—14世纪前期',
     title: '元朝依靠海运、运河与行省维持大都',
     people: ['忽必烈', '郭守敬'],
@@ -634,6 +745,10 @@ window.transitionMiddle = [
   {
     id: 'yuan-imperial-exams',
     year: 1315,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "科举增加取士渠道，不同群体的名额和入仕办法有别" },
+    ],
     date: '1313—1315年',
     title: '科举加入元朝选官，官署仍有多套用人办法',
     people: ['元仁宗', '程钜夫', '护都答儿', '张起岩'],
@@ -659,6 +774,10 @@ window.transitionMiddle = [
   {
     id: 'yuan-two-capitals-war',
     year: 1328,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "两都分别动员宗王和军队争夺继承" },
+    ],
     date: '1328—1329年',
     title: '两都原为轮驻而设，继承争议让它们各出一道命令',
     people: ['燕帖木儿', '倒剌沙', '图帖睦尔', '和世㻋'],
@@ -684,6 +803,15 @@ window.transitionMiddle = [
   {
     id: 'jia-lu-river-red-turbans',
     year: 1351,
+    phase: "collapse",
+    factors: [
+      { type: "climate", direction: "decline", note: "黄河决口破坏田地和漕路" },
+      { type: "fiscal", direction: "decline", note: "河工和军费加重地方人役与物力支出" },
+    ],
+    debate: [
+      { by: "John Dardess", view: "把元末覆亡放回顺帝朝的政治过程，追踪危机如何经由朝廷与地方军事化逐渐扩大。", source: { label: "《剑桥中国史·顺帝与元朝的终结》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/shunti-and-the-end-of-yuan-rule-in-china/9103B8F5F75E8F19C5D17D9221CFCB10" } },
+      { by: "管汉晖等", view: "从新整理的数据出发，发现在维持银本位和转向信用发行后，战争压力对发行的影响有所不同。", source: { label: "《元代纸币的兴衰》", href: "https://doi.org/10.1111/ehr.13305" } },
+    ],
     date: '1351—1368年',
     title: '元末治河遇上动员危机，多路武装争夺州县',
     people: ['贾鲁', '脱脱', '刘福通', '朱元璋'],
@@ -712,6 +840,10 @@ window.transitionMiddle = [
   {
     id: 'ming-consolidation',
     year: 1368,
+    phase: "founding",
+    factors: [
+      { type: "land", direction: "rise", note: "黄册和里甲让明廷重新掌握家产与赋役" },
+    ],
     date: '1368—1398年',
     title: '明初接收州县，再把田宅与差役编入册籍',
     people: ['朱元璋'],
@@ -738,6 +870,11 @@ window.transitionMiddle = [
   {
     id: 'zhu-di-jingnan-and-capital',
     year: 1399,
+    phase: "handover",
+    factors: [
+      { type: "succession", direction: "decline", note: "宗藩掌护卫与地方军力，削藩引发夺位" },
+      { type: "transport", direction: "mixed", note: "北京便于经营北边，对漕粮更依赖" },
+    ],
     date: '1399—1421年',
     title: '藩王夺位，明廷的政治中心移向北京',
     people: ['朱允炆', '朱棣'],
@@ -764,6 +901,10 @@ window.transitionMiddle = [
   {
     id: 'zheng-he-indian-ocean',
     year: 1405,
+    phase: "peak",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "出使借助长期经营的港口和海上关系" },
+    ],
     date: '1405—1433年',
     title: '明廷沿海路开展外交，原有港市继续运作',
     people: ['郑和', '王景弘', '朱棣'],
@@ -791,6 +932,10 @@ window.transitionMiddle = [
   {
     id: 'yu-qian-beijing-defense',
     year: 1449,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "rise", note: "调军保京师，重新组织防务与后援" },
+    ],
     date: '1449—1450年',
     title: '皇帝被俘，北京重新组织守备和朝廷',
     people: ['于谦', '朱祁镇', '朱祁钰', '也先'],
@@ -817,6 +962,10 @@ window.transitionMiddle = [
   {
     id: 'tianshun-restoration',
     year: 1457,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇位复辟使此前守城时的合作转为清洗" },
+    ],
     date: '1450—1457年',
     title: '北京守住以后，两个皇帝带来继承难题',
     people: ['朱祁镇', '朱祁钰', '石亨', '于谦'],
@@ -843,6 +992,10 @@ window.transitionMiddle = [
   {
     id: 'ye-qi-salt-frontier-grain',
     year: 1492,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "折银便于集中开支，实粮转由市场采购" },
+    ],
     date: '15世纪末—16世纪初',
     title: '盐引改收银两，朝廷要重新安排边粮',
     people: ['叶淇'],
@@ -869,6 +1022,10 @@ window.transitionMiddle = [
   {
     id: 'ming-cabinet-eunuch-silver',
     year: 1524,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "中枢批答和票拟调整，地方折银提高对白银供给的依赖" },
+    ],
     date: '1521年—16世纪中叶',
     title: '嘉靖以大礼议重排中枢，地方赋役逐步折银',
     people: ['朱厚熜', '杨廷和', '杨慎', '张璁'],
@@ -897,6 +1054,10 @@ window.transitionMiddle = [
   {
     id: 'qi-jiguang-coastal-defense',
     year: 1559,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "招募营兵和调整守备，使地方可长期练兵" },
+    ],
     date: '1559—1567年',
     title: '东南处理海上冲突，边防与贸易同时调整',
     people: ['戚继光'],
@@ -923,6 +1084,10 @@ window.transitionMiddle = [
   {
     id: 'longqing-mongol-treaty',
     year: 1571,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "定出封贡和互市办法以减少北边动员" },
+    ],
     date: '1550—1571年',
     title: '北边从反复用兵转向封贡互市',
     people: ['俺答汗', '王崇古', '高拱', '把汉那吉'],
@@ -948,6 +1113,10 @@ window.transitionMiddle = [
   {
     id: 'zhang-juzheng-fiscal-registers',
     year: 1572,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "清丈田地与核对旧册改善征收" },
+    ],
     date: '1572—1582年',
     title: '万历初年查清田亩，用银两核算更多赋役',
     people: ['张居正', '朱翊钧'],
@@ -975,6 +1144,10 @@ window.transitionMiddle = [
   {
     id: 'late-ming-crisis',
     year: 1592,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "援朝制约日本扩张，也增加地方钱粮负担" },
+    ],
     date: '1592—1598年',
     title: '明廷援朝，跨境战争长期依赖州县调度',
     people: ['李如松', '柳成龙', '李元翼', '丰臣秀吉'],
@@ -1001,6 +1174,14 @@ window.transitionMiddle = [
   {
     id: 'late-ming-mine-tax-and-factions',
     year: 1599,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "宫中征税绕开常额，商民负担与官场冲突加重" },
+    ],
+    debate: [
+      { by: "黄仁宇", view: "从既定财政簿册、定额和跨区调拨解释官僚财政运转的掣肘，为理解另开征收渠道提供制度背景。", source: { label: "《十六世纪明代的税收与政府财政》", href: "https://www.cambridge.org/core/books/taxation-and-governmental-finance-in-sixteenth-century-ming-china/DA19199DB9C4A141C4185C67647D69D8" } },
+      { by: "赵连稳", view: "用山东矿税监个案讨论征收如何干扰地方，并对仅用战费和宫殿工程解释派遣税使提出异议。", source: { label: "《明万历年间矿税监乱鲁述略》", href: "https://qlxk.cbpt.cnki.net/portal/journal/portal/client/paper/d747f165bc8c9223dfc5d6966365374d" } },
+    ],
     date: '1599—1604年',
     title: '万历让内官征收矿税，江南税争激化',
     people: ['朱翊钧', '孙隆', '曹时聘', '葛贤', '顾宪成'],
@@ -1025,6 +1206,10 @@ window.transitionMiddle = [
   {
     id: 'nurhaci-hong-taiji-rise',
     year: 1616,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "用旗制整合领兵、征粮与接纳降附者" },
+    ],
     date: '1616—1618年',
     title: '后金建国，部众与城镇进入新的征调体系',
     people: ['努尔哈赤', '皇太极', '代善'],
@@ -1053,6 +1238,11 @@ window.transitionMiddle = [
   {
     id: 'sarhu-military-tax',
     year: 1619,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "多路会合失利令明失去辽东防守主动" },
+      { type: "fiscal", direction: "decline", note: "常年加派由更多民户承担" },
+    ],
     date: '1618—1622年',
     title: '萨尔浒失利以后，辽东防务转成长年加派',
     people: ['杨镐', '努尔哈赤', '李汝华', '姜弘立'],
@@ -1079,6 +1269,10 @@ window.transitionMiddle = [
   {
     id: 'namhansanseong-royal-choice',
     year: 1637,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "朝鲜换用与清朝的外交名分以保本国官署" },
+    ],
     date: '1627—1637年',
     title: '朝鲜在清、明之间重新安排朝贡与边防',
     people: ['李倧', '崔鸣吉', '金尚宪', '皇太极'],
@@ -1105,6 +1299,10 @@ window.transitionMiddle = [
   {
     id: 'songjin-siege',
     year: 1642,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "围城后远方粮饷和援兵无法及时到达" },
+    ],
     date: '1640—1642年',
     title: '锦州失援，明廷难以同时维持内外战线',
     people: ['洪承畴', '祖大寿', '皇太极', '朱由检'],
@@ -1131,6 +1329,16 @@ window.transitionMiddle = [
   {
     id: 'li-zicheng-dashun',
     year: 1643,
+    phase: "collapse",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期军费和赈济压力削弱明廷可支配财赋" },
+      { type: "military", direction: "decline", note: "京师失守后地方不再遵同一道号令" },
+      { type: "climate", direction: "decline", note: "旱灾放大缺粮和流亡" },
+    ],
+    debate: [
+      { by: "Chen 等", view: "根据树轮重建，把持续严重干旱视为加重粮食危机和军事压力的条件之一。", source: { label: "《环太平洋严重干旱与1644年北京失守》", href: "https://pubmed.ncbi.nlm.nih.gov/38811339/" } },
+      { by: "Richard von Glahn", view: "质疑把白银流入减少视为明亡的充分解释，强调重新检验货币证据与具体地区的财政条件。", source: { label: "《十七世纪中国货币危机的神话与现实》", href: "https://www.cambridge.org/core/journals/journal-of-economic-history/article/myth-and-reality-of-chinas-seventeenthcentury-monetary-crisis/051515B7767AB41D91ED213342A6E348" } },
+    ],
     date: '1643—1644年',
     title: '起事军接管城池，明失其都，大顺也未能守住',
     people: ['李自成', '孙传庭', '朱由检', '张献忠'],

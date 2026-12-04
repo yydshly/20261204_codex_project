@@ -2,6 +2,10 @@ window.transitionEarly = [
   {
     id: "early-states",
     year: -1900,
+    phase: "consolidation",
+    factors: [
+      { type: "economy", direction: "rise", note: "作坊集中工匠和原料" },
+    ],
     date: "约公元前1900—前16世纪",
     title: "从早期都邑到早商城网",
     people: [],
@@ -29,6 +33,10 @@ window.transitionEarly = [
   {
     id: "zhengzhou-bronze-workshops",
     year: -1600,
+    phase: "consolidation",
+    factors: [
+      { type: "economy", direction: "rise", note: "城垣外形成规模更大的铸铜工场" },
+    ],
     date: "约公元前1600—前1400年",
     title: "早商扩大都邑和冶铸生产",
     people: [],
@@ -56,6 +64,10 @@ window.transitionEarly = [
   {
     id: "shang-fuhao",
     year: -1250,
+    phase: "peak",
+    factors: [
+      { type: "military", direction: "rise", note: "王室可以调集妇好等将领和军队" },
+    ],
     date: "约公元前13—前12世纪初",
     title: "武丁朝的王室、祭祀与征伐",
     people: ["妇好", "武丁"],
@@ -83,6 +95,11 @@ window.transitionEarly = [
   {
     id: "shang-eastern-campaigns",
     year: -1080,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "东征反复牵动商末的兵员与供给" },
+      { type: "frontier", direction: "mixed", note: "周人在渭水流域集结力量" },
+    ],
     date: "公元前11世纪晚商末期",
     title: "商末出征东方，渭水流域的周同时壮大",
     people: ["小臣艅"],
@@ -110,6 +127,11 @@ window.transitionEarly = [
   {
     id: "western-zhou",
     year: -1046,
+    phase: "founding",
+    factors: [
+      { type: "reform", direction: "rise", note: "克商后以封国管理旧地" },
+      { type: "legitimacy", direction: "rise", note: "周王借承继仪式与册命建立号令" },
+    ],
     date: "约公元前1046—前841年",
     title: "周人克商，以封国联结地方",
     people: ["周武王", "周公旦", "周成王"],
@@ -137,6 +159,11 @@ window.transitionEarly = [
   {
     id: "zhou-li-gonghe",
     year: -841,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "王出奔后只能由朝臣维持王室" },
+      { type: "economy", direction: "decline", note: "限制山林川泽收益引起冲突" },
+    ],
     date: "公元前841—前828年前后",
     title: "西周王权遇阻，共和维持王室运转",
     people: ["周厉王", "周宣王"],
@@ -165,6 +192,10 @@ window.transitionEarly = [
   {
     id: "zhou-eastward-story",
     year: -770,
+    phase: "handover",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "借诸侯护送东迁并重新布置防务" },
+    ],
     date: "公元前771—前770年前后",
     title: "周室转向洛邑，诸侯成为支柱",
     people: ["周平王", "周幽王", "晋文侯", "秦襄公"],
@@ -190,6 +221,10 @@ window.transitionEarly = [
   {
     id: "qi-kuiqiu-alliance",
     year: -651,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "会盟让诸侯能分担边境和继承争端" },
+    ],
     date: "公元前651—前643年及其后",
     title: "春秋会盟与诸侯竞争",
     people: ["齐桓公", "管仲"],
@@ -216,6 +251,11 @@ window.transitionEarly = [
   {
     id: "jin-chengpu-balance",
     year: -632,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "晋楚以结盟争取中间地带" },
+      { type: "military", direction: "mixed", note: "会战胜负改变诸侯选边" },
+    ],
     date: "公元前633—前632年及其后",
     title: "晋援宋取得盟主地位，晋楚进入长期竞争",
     people: ["晋文公", "楚成王", "子玉"],
@@ -242,6 +282,11 @@ window.transitionEarly = [
   {
     id: "wu-yue-jiangnan-rise",
     year: -482,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "吴军北上使本土守卫薄弱" },
+      { type: "transport", direction: "mixed", note: "江河交通既支撑北上也限制回援" },
+    ],
     date: "公元前494—前473年",
     title: "吴北上争盟，越利用吴军远出夺回主动",
     people: ["夫差", "勾践", "晋定公", "伍子胥"],
@@ -269,6 +314,11 @@ window.transitionEarly = [
   {
     id: "jin-three-families",
     year: -403,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "卿族各有城地和部伍" },
+      { type: "legitimacy", direction: "mixed", note: "王室认可已经分割的权力" },
+    ],
     date: "公元前453—前376年",
     title: "晋国的军政权力分移，韩赵魏获得诸侯名分",
     people: ["周威烈王", "赵襄子", "韩康子", "魏桓子"],
@@ -296,6 +346,11 @@ window.transitionEarly = [
   {
     id: "early-warring-reforms",
     year: -400,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "魏以收储和出粜缓和粮价" },
+      { type: "bureaucracy", direction: "mixed", note: "楚改官爵受到旧贵族反对" },
+    ],
     date: "公元前5世纪末至前4世纪初",
     title: "魏管粮价，楚整顿官爵，战国诸侯开始改旧制",
     people: ["魏文侯", "李悝", "吴起", "楚悼王"],
@@ -323,6 +378,10 @@ window.transitionEarly = [
   {
     id: "shang-yang-measure",
     year: -344,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "秦用县、计量和军功标准组织人力" },
+    ],
     date: "约公元前356—前338年",
     title: "秦用县、户籍和量器扩充国力",
     people: ["商鞅", "秦孝公"],
@@ -349,6 +408,10 @@ window.transitionEarly = [
   {
     id: "warring-states",
     year: -316,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "rise", note: "取巴蜀增加粮地和向楚进兵的支点" },
+    ],
     date: "公元前316—前230年",
     title: "秦向关中之外扩张",
     people: ["秦惠文王", "司马错", "张仪", "李冰"],
@@ -376,6 +439,10 @@ window.transitionEarly = [
   {
     id: "changping-and-qin-conquest",
     year: -260,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "mixed", note: "长期相持消耗粮道与兵员，赵军最终断粮" },
+    ],
     date: "公元前262—前257年及其后",
     title: "长平争的是粮道和兵员，胜后的秦军也受制于列国",
     people: ["秦昭襄王", "赵孝成王", "白起", "廉颇", "赵括", "范雎"],
@@ -403,6 +470,10 @@ window.transitionEarly = [
   {
     id: "qin-unification-edict",
     year: -221,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "郡县官署和统一度量支撑征收" },
+    ],
     date: "公元前230—前221年",
     title: "秦灭六国，建立统一的郡县帝国",
     people: ["嬴政", "李斯", "王翦"],
@@ -429,6 +500,10 @@ window.transitionEarly = [
   {
     id: "qin-transition",
     year: -214,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "持续征发与地方办事能力失衡" },
+    ],
     date: "公元前221—前210年",
     title: "秦的郡县日常与帝国崩解",
     people: ["县丞殷", "嬴政", "赵佗"],
@@ -456,6 +531,15 @@ window.transitionEarly = [
   {
     id: "qin-daze-commands-break",
     year: -209,
+    phase: "collapse",
+    factors: [
+      { type: "succession", direction: "decline", note: "始皇死后的继位更改损伤中枢" },
+      { type: "military", direction: "decline", note: "戍卒起事后基层无法维持号令" },
+    ],
+    debate: [
+      { by: "Chun Fung Tong", view: "从统一后国家权力如何落实到地方追问秦亡，把速亡放进治理能力与扩张之间的张力来理解。", source: { label: "《早期帝国中国的国家权力与治理》", href: "https://www.jstor.org/stable/jj.18530822" } },
+      { by: "Maxim Korolkov", view: "从刑徒劳役的管理成本与劳动力调配方式理解秦汉制度变迁，说明动员能力强也会带来持续的运行成本。", source: { label: "《从刑徒帝国到劳力市场》", href: "https://www1.ihp.sinica.edu.tw/storage/publish5L/03_Asia_v37%2C_pt1_Korolkov.pdf#page=1" } },
+    ],
     date: "公元前210—前207年",
     title: "继承风波叠加大泽乡起事，秦廷失去多个地方的号令",
     people: ["秦二世", "赵高", "陈胜", "吴广"],
@@ -482,6 +566,11 @@ window.transitionEarly = [
   {
     id: "chu-han-gaixia",
     year: -202,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "刘邦使盟友兵力形成合围" },
+      { type: "transport", direction: "rise", note: "关中粮道维持长期用兵" },
+    ],
     date: "公元前206—前202年",
     title: "楚汉争霸与西汉建立",
     people: ["刘邦", "项羽", "韩信", "萧何"],
@@ -508,6 +597,11 @@ window.transitionEarly = [
   {
     id: "han-transition",
     year: -154,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "减轻徭役使户口和财政恢复" },
+      { type: "military", direction: "mixed", note: "地方分封后又收回王国实权" },
+    ],
     date: "公元前180—前141年",
     title: "文景恢复与七国之乱",
     people: ["周亚夫", "刘濞", "汉景帝", "汉文帝"],
@@ -533,6 +627,11 @@ window.transitionEarly = [
   {
     id: "han-wudi-tui-en-and-mobei",
     year: -127,
+    phase: "peak",
+    factors: [
+      { type: "succession", direction: "rise", note: "推恩用封邑分配逐代分散大国" },
+      { type: "frontier", direction: "mixed", note: "经营河套和漠北增加守备开支" },
+    ],
     date: "公元前127—前119年",
     title: "推恩分邑，北边出兵，汉武帝把朝廷权力推向两处",
     people: ["汉武帝", "主父偃", "卫青", "霍去病"],
@@ -560,6 +659,10 @@ window.transitionEarly = [
   {
     id: "zhang-qian-hexicorridor",
     year: -126,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "rise", note: "河西设郡连接西域往来和边防" },
+    ],
     date: "公元前2世纪后半叶—前1世纪",
     title: "汉经营河西与中亚往来",
     people: ["张骞", "汉武帝", "霍去病"],
@@ -587,6 +690,10 @@ window.transitionEarly = [
   {
     id: "han-salt-iron-debate",
     year: -81,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "盐铁官营支边，同时增加民间经营限制" },
+    ],
     date: "公元前87—前77年",
     title: "武帝之后改议财政，边费仍牵制减负",
     people: ["汉昭帝", "桑弘羊", "霍光"],
@@ -614,6 +721,10 @@ window.transitionEarly = [
   {
     id: "han-wang-family-power",
     year: -33,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "王氏借太后和大将军职位控制任官" },
+    ],
     date: "公元前33—前7年",
     title: "成帝即位，王氏把宫中信任变成官位与军政资源",
     people: ["汉成帝", "王政君", "王凤", "王莽"],
@@ -639,6 +750,15 @@ window.transitionEarly = [
   {
     id: "wang-mang-coinage",
     year: 14,
+    phase: "collapse",
+    factors: [
+      { type: "reform", direction: "decline", note: "频改货币与田制加重州县的执行负担" },
+      { type: "climate", direction: "decline", note: "灾荒与流亡使助赈和征收更困难" },
+    ],
+    debate: [
+      { by: "Michael Loewe", view: "在新莽的政治史中考察掌权、改制与汉室复兴，把币制改革放回土地、行政和地方反抗的背景。", source: { label: "《剑桥中国史·王莽与汉室复兴》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/wang-mang-the-restoration-of-the-han-dynasty-and-later-han/48EC19985183F5A65A477CB7133E8D80" } },
+      { by: "冯渝杰", view: "从天命观与汉帝国的神圣秩序切入，观察复古语言如何为汉、新之间的政权交替提供解释。", source: { label: "《神器有命：汉帝国的神圣性格及其崩解》", href: "https://history.sdu.edu.cn/info/1032/4946.htm" } },
+    ],
     date: "公元9—23年",
     title: "王莽改制与新朝瓦解",
     people: ["王莽", "刘玄"],
@@ -665,6 +785,11 @@ window.transitionEarly = [
   {
     id: "guangwu-luoyang",
     year: 25,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "刘秀恢复郡县文书并因地安排行政" },
+      { type: "military", direction: "rise", note: "分化各方武装后逐步归并地方" },
+    ],
     date: "公元25—57年",
     title: "刘秀重建汉廷与东汉立国",
     people: ["刘秀", "邓禹", "公孙述"],
@@ -690,6 +815,10 @@ window.transitionEarly = [
   {
     id: "ban-chao-western-regions",
     year: 91,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "重建西域关系同时承担长期驻守的成本" },
+    ],
     date: "73—107年",
     title: "东汉重建西域联系，扩展也带来驻守负担",
     people: ["班超", "徐幹", "甘英"],
@@ -713,6 +842,10 @@ window.transitionEarly = [
   {
     id: "eastern-han-consorts-eunuchs",
     year: 159,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "mixed", note: "皇帝借近侍罢梁冀，封赏又使内廷得势" },
+    ],
     date: "146—159年及其后",
     title: "桓帝借宦官除梁冀，宫中传令和任用权重新分配",
     people: ["汉桓帝", "梁冀", "梁皇后", "单超", "具瑗"],
@@ -739,6 +872,10 @@ window.transitionEarly = [
   {
     id: "eastern-han-partisan-prohibitions",
     year: 166,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "decline", note: "党锢限制士人任官并缩窄朝省合作" },
+    ],
     date: "166—184年",
     title: "两次党锢缩窄朝廷与州郡士人的合作",
     people: ["汉桓帝", "汉灵帝", "李膺", "段颎"],
@@ -765,6 +902,15 @@ window.transitionEarly = [
   {
     id: "yellow-turban-mobilization",
     year: 184,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "平乱放大州郡自行募兵的权力" },
+      { type: "legitimacy", direction: "decline", note: "基层组织难以继续接受统一号令" },
+    ],
+    debate: [
+      { by: "冯渝杰", view: "区分起事前后，认为黄巾早期以宗教救劫和太平理想动员，行动目标随着政治环境变化而改变。", source: { label: "《“致太平”思潮与黄巾初起动机考》", href: "https://www.xsyk021.com/fileXSYK/journal/article/xsyk/2018/5/PDF/20180513.pdf#page=1" } },
+      { by: "冯渝杰", view: "从郑玄及地方士人观察汉末秩序如何在官府之外重建，解释地方社会在政治危机中的选择。", source: { label: "《从黄巾拜郑玄看汉末隐逸与地方秩序的重建》", href: "https://www.lhp.sdu.edu.cn/info/1043/1928.htm" } },
+    ],
     date: "公元184—207年",
     title: "黄巾起事与州郡掌兵",
     people: ["张角", "汉灵帝", "董卓", "曹操"],
@@ -791,6 +937,10 @@ window.transitionEarly = [
   {
     id: "red-cliffs-coalition",
     year: 208,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "孙刘合作挡住曹军并延续地方自主" },
+    ],
     date: "公元208—219年",
     title: "赤壁之后，三方分据江河",
     people: ["曹操", "孙权", "刘备", "周瑜"],
@@ -817,6 +967,10 @@ window.transitionEarly = [
   {
     id: "three-states-foundations",
     year: 220,
+    phase: "division",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "汉魏禅让与吴蜀立国各自重定名分" },
+    ],
     date: "220—229年",
     title: "曹魏代汉，三方由割据走向立国",
     question: "同一套汉朝名号，为什么再也不能把各地纳入一个朝廷？",
@@ -845,6 +999,10 @@ window.transitionEarly = [
   {
     id: "zhuge-wuzhang-grain",
     year: 234,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "蜀地运粮距离限制长期远征" },
+    ],
     date: "223—234年",
     title: "蜀汉如何维持对魏的长期用兵",
     question: "粮食运得越远，蜀汉越难把出兵变成可以长期维持的局面。诸葛亮怎样应对？",
@@ -871,6 +1029,11 @@ window.transitionEarly = [
   {
     id: "sima-gate-wei",
     year: 249,
+    phase: "handover",
+    factors: [
+      { type: "military", direction: "decline", note: "掌禁兵者能左右废立" },
+      { type: "succession", direction: "decline", note: "皇族逐渐失去接班主动权" },
+    ],
     date: "249—266年",
     title: "司马氏从掌兵到接过魏廷",
     question: "洛阳的一次夺权，如何进一步改变三国的力量对比？",
@@ -897,6 +1060,10 @@ window.transitionEarly = [
   {
     id: "shu-han-qiao-zhou-debate",
     year: 257,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "攻守同时耗费蜀地粮饷与人力" },
+    ],
     date: "250年代至263年",
     title: "蜀汉在继续北伐与保全民力之间争论",
     people: ["姜维", "谯周", "陈祗", "刘禅"],
@@ -922,6 +1089,10 @@ window.transitionEarly = [
   {
     id: "north-south",
     year: 280,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "分封宗王和授军职维系地方，继承不稳时也能调兵争中央" },
+    ],
     date: "280—290年",
     title: "西晋统一后把地方兵力交给宗室",
     people: ["司马炎", "王濬", "孙皓"],
@@ -949,6 +1120,11 @@ window.transitionEarly = [
   {
     id: "western-jin-eight-princes",
     year: 291,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "宫廷权力争夺使各地宗室先后进军" },
+      { type: "military", direction: "decline", note: "军队转而依附诸王" },
+    ],
     date: "291—316年",
     title: "西晋宗室攻守京师，中央军令逐步失效",
     people: ["晋惠帝", "贾南风", "司马玮", "刘渊"],
@@ -975,6 +1151,15 @@ window.transitionEarly = [
   {
     id: "yongjia-and-southward-migration",
     year: 311,
+    phase: "collapse",
+    factors: [
+      { type: "land", direction: "decline", note: "洛阳失守与迁徙使旧官府失去人口" },
+      { type: "military", direction: "decline", note: "各地军镇难以奉行共同号令" },
+    ],
+    debate: [
+      { by: "吕春盛", view: "把南迁分成数次浪潮，指出抵达时间关系到侨姓门第能否跻身东晋政治中心。", source: { label: "《东晋时期“晚渡北人”的形成及其不遇的原因》", href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4" } },
+      { by: "史念海", view: "从北方并立政权之间的战争和迁徙着眼，补足单从南渡观察永嘉乱局容易忽略的北方人口流动。", source: { label: "《十六国时期各割据霸主的迁徙人口（上篇）》", href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887" } },
+    ],
     date: "311—330年前后",
     title: "永嘉陷洛后，南迁与留在北方的人各寻新的官府和军队",
     people: ["晋怀帝", "刘聪", "司马睿", "王导", "石勒", "张宾"],
@@ -1002,6 +1187,10 @@ window.transitionEarly = [
   {
     id: "former-qin-takes-ye",
     year: 370,
+    phase: "peak",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "王猛接收前燕州郡并选用关东官吏" },
+    ],
     date: "369—376年",
     title: "前秦接收前燕，从关中政权变成北方强国",
     people: ["苻坚", "王猛", "慕容垂", "桓温"],
@@ -1027,6 +1216,10 @@ window.transitionEarly = [
   {
     id: "fei-river-south-survives",
     year: 383,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "mixed", note: "前秦远征受挫，江南依托自己的驻军继续立足" },
+    ],
     date: "公元317—420年",
     title: "淝水之战维持南北并立",
     people: ["苻坚", "谢玄"],
@@ -1054,6 +1247,11 @@ window.transitionEarly = [
   {
     id: "liu-yu-southern-song",
     year: 420,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "rise", note: "依托平乱与北伐积累的声望接管建康" },
+      { type: "fiscal", direction: "rise", note: "免除旧欠以安定接收地区" },
+    ],
     date: "404—420年",
     title: "东晋的武将重组江南，刘宋开启南朝",
     question: "一位奉命恢复晋室的武将，为什么最终能够取代它？",
@@ -1081,6 +1279,11 @@ window.transitionEarly = [
   {
     id: "northern-wei-unifies-north",
     year: 439,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "镇戍与归附部落供兵，各地服役待遇有别" },
+      { type: "land", direction: "mixed", note: "宗主督护有利于先动员但不便核户" },
+    ],
     date: "429—465年及其后",
     title: "北魏接管河西，刘宋北伐受挫，南北各自整合",
     people: ["拓跋焘", "沮渠牧犍", "崔浩", "李顺", "刘义隆", "王玄谟", "刘骏", "戴法兴", "巢尚之"],
@@ -1115,6 +1318,10 @@ window.transitionEarly = [
   {
     id: "northern-wei-luoyang",
     year: 493,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "mixed", note: "迁洛和田户改制加强中原治理，也拉开朝廷与部分旧军镇的距离" },
+    ],
     date: "公元439—535年",
     title: "北魏从平城走向洛阳，又分为两魏",
     people: ["北魏孝文帝", "元羽", "拓跋珪"],
@@ -1141,6 +1348,11 @@ window.transitionEarly = [
   {
     id: "northern-wei-six-garrisons",
     year: 524,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "边镇缺粮与待遇失衡使旧驻军失序" },
+      { type: "land", direction: "decline", note: "降户与流民改投各军政集团" },
+    ],
     date: "523—534年",
     title: "六镇起事与流民重组把北魏拖入两套军政秩序",
     people: ["破六韩拔陵", "阿那瓌", "魏兰根", "高欢", "宇文泰"],
@@ -1169,6 +1381,10 @@ window.transitionEarly = [
   {
     id: "liang-chen-yuxin",
     year: 554,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "侯景及诸王争兵使建康和江陵先后失守" },
+    ],
     date: "548—557年",
     title: "侯景之乱折断梁廷，陈霸先在江南崛起",
     question: "都城失守之后，地方将领与邻近政权怎样竞争旧朝留下的人口、据点和名分？",
@@ -1196,6 +1412,10 @@ window.transitionEarly = [
   {
     id: "northern-zhou-defeats-qi",
     year: 577,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "关中军府支持北周接手北齐州县" },
+    ],
     date: "557—581年",
     title: "北周灭北齐，隋从扩大的北方政权起家",
     question: "北朝怎样从东西对峙走向统一，隋又继承了哪些兵力和地盘？",
@@ -1222,6 +1442,10 @@ window.transitionEarly = [
   {
     id: "sui-conquers-chen",
     year: 589,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "整合南北官署、田户与赋役办法" },
+    ],
     date: "公元581—604年",
     title: "隋建立，南北再度合并",
     people: ["杨坚", "韩擒虎", "杨广", "陈叔宝"],
@@ -1248,6 +1472,10 @@ window.transitionEarly = [
   {
     id: "sui-early-tang",
     year: 605,
+    phase: "peak",
+    factors: [
+      { type: "transport", direction: "mixed", note: "开河扩大转运能力，也使土木和远征征发集中" },
+    ],
     date: "公元605—613年",
     title: "运河扩张与隋末征发压力",
     people: ["杨广", "李渊"],
@@ -1275,6 +1503,15 @@ window.transitionEarly = [
   {
     id: "sui-liyang-rupture",
     year: 613,
+    phase: "collapse",
+    factors: [
+      { type: "transport", direction: "decline", note: "近畿军粮节点失守迫使远征撤回" },
+      { type: "military", direction: "decline", note: "外线与腹地争用同一批兵粮" },
+    ],
+    debate: [
+      { by: "Arthur F. Wright", view: "强调隋的统一重建为唐留下制度基础，可以将国号的速亡与行政制度的延续分开理解。", source: { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82" } },
+      { by: "Shao-yun Yang", view: "从东亚国际关系与高句丽战事切入，把连续征战的人力代价和国内反抗相联系，并追踪东突厥在隋唐之际的作用。", source: { label: "《初唐中国与世界》", href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5" } },
+    ],
     date: "612—617年",
     title: "前线与腹地争用兵粮，隋朝的动员秩序破裂",
     people: ["杨广", "杨玄感", "李密"],
@@ -1302,6 +1539,11 @@ window.transitionEarly = [
   {
     id: "li-yuan-founds-tang",
     year: 618,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "利用关中旧官署安定州县" },
+      { type: "military", direction: "rise", note: "重组军队并吸纳地方归附" },
+    ],
     date: "617—626年",
     title: "李渊从接管关中走向唐朝立国",
     people: ["李渊", "杨侑", "李世民", "窦建德"],
@@ -1326,6 +1568,10 @@ window.transitionEarly = [
   {
     id: "tang-zhenguan-weishui",
     year: 626,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "渭水订盟换得重组内地与边军的时间" },
+    ],
     date: "公元626—649年",
     title: "贞观立足，唐廷重新经营北方",
     people: ["李世民", "颉利可汗", "魏徵", "李靖"],
@@ -1352,6 +1598,10 @@ window.transitionEarly = [
   {
     id: "tang-gaozong-korean-frontier",
     year: 668,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "旧盟友转为争夺半岛州县的对手" },
+    ],
     date: "660—676年",
     title: "唐与新罗先合攻，战后争夺半岛州县",
     people: ["唐高宗", "李勣", "新罗文武王"],
@@ -1378,6 +1628,11 @@ window.transitionEarly = [
   {
     id: "wu-zhou-gold-slip",
     year: 700,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "武周与唐复辟都借礼仪和官号建立承认" },
+      { type: "succession", direction: "mixed", note: "继承的选择受宗族和近臣牵制" },
+    ],
     date: "公元690—705年",
     title: "武则天改唐为周，李唐随后复号",
     people: ["武则天", "李显", "张柬之", "胡超"],
@@ -1404,6 +1659,11 @@ window.transitionEarly = [
   {
     id: "kaiyuan-and-frontier",
     year: 713,
+    phase: "peak",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "常态化的考核和任用支撑治理" },
+      { type: "military", direction: "mixed", note: "边镇集兵提高响应能力" },
+    ],
     date: "公元713—755年",
     title: "开元治理与天宝重镇",
     people: ["李隆基", "姚崇", "安禄山"],
@@ -1429,6 +1689,10 @@ window.transitionEarly = [
   {
     id: "talas-and-frontier-overstretch",
     year: 751,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "吐蕃、西域和东北的防务争用人财" },
+    ],
     date: "750—755年",
     title: "盛唐边镇多线用兵，远地联盟开始显露限度",
     people: ["高仙芝", "李嗣业", "安禄山"],
@@ -1454,6 +1718,15 @@ window.transitionEarly = [
   {
     id: "late-tang",
     year: 757,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "安史战后需以原将留守换取停战" },
+      { type: "fiscal", direction: "mixed", note: "东南转运支撑朝廷，征收和上供权发生变化" },
+    ],
+    debate: [
+      { by: "Edwin G. Pulleyblank", view: "从边军的规模、边将的升迁与朝廷政治关系解释安禄山何以获得足够力量起兵。", source: { label: "《伊朗百科全书·安禄山》", href: "https://www.iranicaonline.org/articles/an-lu-shan-frontier-general/" } },
+      { by: "Denis Twitchett", view: "把乱后财政看成中央与地方之间的妥协，指出不同地区的自治程度有差别。", source: { label: "《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1" } },
+    ],
     date: "公元755—763年及战后",
     title: "安史之乱后，唐廷重组军费与税赋",
     people: ["安禄山", "郭子仪", "李俶"],
@@ -1483,6 +1756,10 @@ window.transitionEarly = [
   {
     id: "tang-tibetan-hexi-loss",
     year: 763,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "西北守军东调后，河西和陇右相继失守" },
+    ],
     date: "763年—8世纪80年代",
     title: "吐蕃进入长安，唐的西北守备退近关中",
     people: ["李俶", "郭子仪", "程元振", "高晖"],
@@ -1510,6 +1787,10 @@ window.transitionEarly = [
   {
     id: "tang-two-tax-adjustment",
     year: 780,
+    phase: "crisis",
+    factors: [
+      { type: "reform", direction: "mixed", note: "依现居贫富计征利于重建簿籍，地方留使额仍需约束" },
+    ],
     date: "780—784年",
     title: "德宗改两税筹钱，地方军政仍有独立的资源",
     people: ["唐德宗", "杨炎"],
@@ -1535,6 +1816,10 @@ window.transitionEarly = [
   {
     id: "yuanhe-huaixi-recovery",
     year: 817,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "朝廷先后调动诸镇围攻并收回淮西任命" },
+    ],
     date: "814—822年",
     title: "唐廷一度压住强镇，地方军权随后回涨",
     people: ["唐宪宗", "李愬", "裴度", "吴元济"],
@@ -1559,6 +1844,10 @@ window.transitionEarly = [
   {
     id: "tang-ganlu-and-factionalism",
     year: 835,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇帝无法独立保障宫门、诏令和禁军" },
+    ],
     date: "834—840年",
     title: "甘露之变中，唐文宗未能收回禁军与宫门",
     people: ["唐文宗", "李训", "郑注", "仇士良", "鱼弘志", "李德裕", "李宗闵"],
@@ -1585,6 +1874,10 @@ window.transitionEarly = [
   {
     id: "tang-huangchao-salt-smugglers",
     year: 875,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "饥荒与起事造成江淮漕运反复受扰" },
+    ],
     date: "874—880年",
     title: "曹濮起兵威胁漕运，唐廷为保江淮粮线反复调兵",
     people: ["王仙芝", "黄巢", "唐僖宗", "郑畋", "高骈"],
@@ -1613,6 +1906,15 @@ window.transitionEarly = [
   {
     id: "huang-chao-and-tang-end",
     year: 881,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "朝廷失都后须靠军镇收复，各镇势力扩大" },
+      { type: "bureaucracy", direction: "decline", note: "士人任官网络受到战乱破坏" },
+    ],
+    debate: [
+      { by: "Nicolas Tackett", view: "用墓志与家族地理追查精英网络在晚唐暴力中受损的过程，解释王朝终结为何也是社会结构的转折。", source: { label: "《中古中国精英的转型》", href: "https://history.berkeley.edu/sites/default/files/tackett_dissertation.pdf" } },
+      { by: "Michael T. Dalby", view: "从中央朝廷的权力关系观察晚唐危机，追问宰相、皇帝和宫廷势力能否维持共同决策。", source: { label: "《剑桥中国史·晚唐宫廷政治》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/court-politics-in-late-tang-times/5E02519B15F4EA535A91E12E8CD7E477" } },
+    ],
     date: "公元875—880年代",
     title: "黄巢入长安，军镇接管唐末秩序",
     people: ["黄巢", "唐僖宗", "朱温", "李克用"],
@@ -1640,6 +1942,10 @@ window.transitionEarly = [
   {
     id: "tang-court-moved-luoyang",
     year: 904,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "朱温取得中枢军事与宫廷保护权" },
+    ],
     date: "901—907年",
     title: "朝廷被迁出关中，诏命与禁军落到朱温手里",
     people: ["唐昭宗", "朱温", "李茂贞", "李柷"],

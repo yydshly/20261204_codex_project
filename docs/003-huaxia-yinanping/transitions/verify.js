@@ -118,6 +118,28 @@ function verify() {
   const handoverIds = [...unique(ids(handovers), 'handovers')];
   const periodIds = [...unique(ids(periods), 'periods')];
 
+  const analysis = data.transitionAnalysis;
+  const requiredDebates = new Set([
+    'qin-daze-commands-break',
+    'wang-mang-coinage',
+    'yellow-turban-mobilization',
+    'yongjia-and-southward-migration',
+    'sui-liyang-rupture',
+    'late-tang',
+    'huang-chao-and-tang-end',
+    'wang-anshi-green-sprouts',
+    'southern-song-and-jin',
+    'southern-song-huizi-inflation',
+    'jia-lu-river-red-turbans',
+    'late-ming-mine-tax-and-factions',
+    'li-zicheng-dashun',
+    'qing-consolidation',
+    'sino-japanese-war-shimonoseki',
+    'wuchang-uprising-abdication',
+  ]);
+  for (const id of requiredDebates) check(entryIds.has(id), `required debate: missing story ${id}`);
+  const nonempty = (value) => typeof value === 'string' && !!value.trim();
+
   const storyFields = ['date', 'title', 'question', 'sceneDate', 'sceneTitle', 'scene', 'rise', 'choice', 'turn', 'handoff'];
   for (const part of pairs) {
     const rows = data['transition' + part];
@@ -126,6 +148,24 @@ function verify() {
       for (const field of storyFields) check(typeof row[field] === 'string' && row[field].trim(), `${row.id}: missing ${field}`);
       for (const field of ['people', 'neighbors', 'read', 'sources']) check(Array.isArray(row[field]), `${row.id}: missing ${field}`);
       unique(row.people, `${row.id} people`);
+      check(Object.hasOwn(analysis.phases, row.phase), `${row.id}: invalid phase`);
+      const hasFactors = Array.isArray(row.factors) && row.factors.length >= 1 && row.factors.length <= 3;
+      check(hasFactors, `${row.id}: expected one to three factors`);
+      if (hasFactors) {
+        unique(row.factors.map(({ type }) => type), `${row.id} factor types`);
+        for (const { type, direction, note } of row.factors) {
+          check(Object.hasOwn(analysis.factors, type), `${row.id}: invalid factor type ${type}`);
+          check(Object.hasOwn(analysis.directions, direction), `${row.id}: invalid factor direction ${direction}`);
+          check(nonempty(note), `${row.id}: missing factor note`);
+        }
+      }
+      if (requiredDebates.has(row.id)) {
+        check(Array.isArray(row.debate) && row.debate.length >= 2, `${row.id}: needs at least two interpretations`);
+      }
+      for (const { by, view, source } of row.debate ?? []) {
+        check(nonempty(by) && nonempty(view) && nonempty(source?.label) && /^https:\/\//.test(source?.href ?? ''),
+          `${row.id}: incomplete research interpretation`);
+      }
     });
   }
   unique(handovers.map(({ entry }) => entry), 'handover story assignments');

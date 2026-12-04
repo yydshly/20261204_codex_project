@@ -1,0 +1,30 @@
+window.transitionAnalysis = {
+  phases: {
+    founding: "开国",
+    consolidation: "巩固",
+    peak: "鼎盛",
+    crisis: "危机",
+    collapse: "崩溃",
+    division: "分立",
+    handover: "交接",
+  },
+  factors: {
+    military: "兵权与军制",
+    fiscal: "财政与赋役",
+    succession: "继承与宫廷",
+    bureaucracy: "选官与官僚",
+    land: "土地户籍与流民",
+    frontier: "边疆与并立政权",
+    diplomacy: "和议与互市",
+    transport: "运输与补给",
+    climate: "气候、灾害与疫病",
+    legitimacy: "正统与合法性",
+    economy: "经济重心与市场",
+    reform: "制度改革",
+  },
+  directions: {
+    rise: "有利于兴起",
+    decline: "加重衰落",
+    mixed: "影响有利有弊",
+  },
+};

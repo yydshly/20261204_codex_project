@@ -2,6 +2,15 @@ window.transitionLate = [
   {
     id: "qing-consolidation",
     year: 1644,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "接用旧官署、官吏和文书以维持日常治理" },
+      { type: "military", direction: "mixed", note: "降将掌兵利于扩展也形成藩镇实力" },
+    ],
+    debate: [
+      { by: "Frederic Wakeman", view: "用多方政治和社会材料研究清的接管，着眼于军队、降附者和地方精英怎样重组统治。", source: { label: "《洪业：清朝开国史》", href: "https://www.ucpress.edu/books/the-great-enterprise-volume-1/hardcover" } },
+      { by: "Timothy Brook", view: "从元明的气候低谷比较长期环境压力，为解释接管时继承的人口和供给危机提供另一层背景。", source: { label: "《九个低谷：元明气候史》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/nine-sloughs-profiling-the-climate-history-of-the-yuan-and-ming-dynasties-12601644/DA1645CAA478E868C91AB3BBEB8BC58F" } },
+    ],
     date: "1644年",
     title: "清廷入关，在北京重建中央",
     question: "进入一座都城之后，怎样继续接管各地？",
@@ -28,6 +37,11 @@ window.transitionLate = [
   {
     id: "southern-ming-yangzhou",
     year: 1645,
+    phase: "division",
+    factors: [
+      { type: "succession", direction: "decline", note: "南明中枢缺乏一致的接班与交接安排" },
+      { type: "military", direction: "decline", note: "地方队伍各自掌饷，难以长期协作" },
+    ],
     date: "1645—1662年",
     title: "弘光覆亡后，南明在闽浙与西南延续",
     question: "南明几支力量能各守一地，为何难以维持共同朝廷？",
@@ -51,6 +65,10 @@ window.transitionLate = [
   {
     id: "zheng-chenggong-taiwan",
     year: 1661,
+    phase: "founding",
+    factors: [
+      { type: "transport", direction: "rise", note: "把海上运输和人户迁移接到台湾据地" },
+    ],
     date: "1661—1662年",
     title: "郑氏从闽海转向台湾",
     question: "失去在大陆扩展的机会后，郑氏怎样维持军队和贸易？",
@@ -74,6 +92,10 @@ window.transitionLate = [
   {
     id: "kangxi-three-feudatories",
     year: 1673,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "藩王独立调兵筹饷，撤藩决议引发战争" },
+    ],
     date: "1673—1681年",
     title: "旧盟友掌兵自重，清廷与三藩决裂",
     question: "借地方武力建立政权之后，怎样收回兵权与财权？",
@@ -98,6 +120,10 @@ window.transitionLate = [
   {
     id: "shi-lang-penghu",
     year: 1683,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "接用旧港口与府城，再设县治理" },
+    ],
     date: "1683—1684年",
     title: "郑氏归降，清廷在台湾设置府县",
     question: "一场海战胜利如何转换为岛上的行政安排？",
@@ -121,6 +147,10 @@ window.transitionLate = [
   {
     id: "kangxi-nerchinsk",
     year: 1689,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "以议界和交涉减少东北长期交战" },
+    ],
     date: "1685—1689年",
     title: "清俄把东北部分边界写进条约",
     question: "围绕据点的竞争，怎样变成约定边界与通商的外交议程？",
@@ -144,6 +174,10 @@ window.transitionLate = [
   {
     id: "yongzheng-land-tax",
     year: 1723,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "丁银逐步并入地赋，减少对单独核丁的依赖" },
+    ],
     date: "1723—1735年",
     title: "丁银渐入地赋，地方财政重新核算",
     question: "把旧人丁税摊到田上，会改变谁向官府缴税？",
@@ -167,6 +201,10 @@ window.transitionLate = [
   {
     id: "qing-grand-council-and-population",
     year: 1732,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "军机处和奏折缩短传报，基层承办人手依旧有限" },
+    ],
     date: "1729—1790年",
     title: "军机处缩短中枢办事路径，州县面对人口扩张",
     question: "皇帝更快收到报告并发出指令以后，州县有多少人手与经费把事情办下去？",
@@ -196,6 +234,10 @@ window.transitionLate = [
   {
     id: "qianlong-yili",
     year: 1755,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "驻军、屯田与转运建立西北治理，也产生常年军费" },
+    ],
     date: "1755—1762年",
     title: "清廷卷入内亚争位，继而在伊犁驻军",
     question: "一次借兵夺位，为什么演变为整个地区的军政重组？",
@@ -223,6 +265,10 @@ window.transitionLate = [
   {
     id: "qianlong-canton-rules",
     year: 1757,
+    phase: "peak",
+    factors: [
+      { type: "economy", direction: "mixed", note: "将西洋商船的往来集中到广州，并依靠指定行商" },
+    ],
     date: "1755—1760年",
     title: "广州贸易扩张，清廷把西洋商船集中在一处管理",
     question: "外贸越兴盛，乾隆为什么反而收窄西洋船的停靠范围？",
@@ -249,6 +295,10 @@ window.transitionLate = [
   {
     id: "macartney-trade-petitions",
     year: 1793,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "双方没有议定新口岸与常驻交涉办法" },
+    ],
     date: "1792—1793年",
     title: "交易仍在增长，英清却未议成新的往来方式",
     question: "一次有礼物、有接见的外交使命，为什么没能改变贸易规则？",
@@ -276,6 +326,10 @@ window.transitionLate = [
   {
     id: "qing-fiscal-pressure",
     year: 1798,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期用兵推动捐输和捐纳，常额不能覆盖支出" },
+    ],
     date: "1796—1804年",
     title: "川楚陕战事使清廷另开筹饷渠道",
     question: "跨省战争拖长时，朝廷怎样找到额外的钱粮？",
@@ -300,6 +354,10 @@ window.transitionLate = [
   {
     id: "jiaqing-palace-1813",
     year: 1813,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "decline", note: "宫门守卫与地方预警失灵" },
+    ],
     date: "1813—1814年",
     title: "宫门遇袭暴露日常防务与地方管治的漏洞",
     question: "川楚陕平乱后，为什么连北京附近仍能出现新的跨地区动员？",
@@ -326,6 +384,10 @@ window.transitionLate = [
   {
     id: "qing-treaty-ports",
     year: 1839,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "清廷有限海防难以挡住沿海沿江的战争" },
+    ],
     date: "1839—1842年",
     title: "禁烟交涉从广州扩大成沿海与沿江战争",
     question: "一场禁烟交涉为什么变成国与国之间的战争？",
@@ -351,6 +413,10 @@ window.transitionLate = [
   {
     id: "nanking-treaty-1842",
     year: 1842,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "战败条约限制贸易与关税安排" },
+    ],
     date: "1842—1844年",
     title: "战败后开放五口，口岸规则逐渐由条约约定",
     question: "《南京条约》改变了哪几道官府原来能掌握的手续？",
@@ -377,6 +443,10 @@ window.transitionLate = [
   {
     id: "taiping-tianjing",
     year: 1853,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "mixed", note: "清廷借地方军恢复统治，也将军费组织交给督抚" },
+    ],
     date: "1851—1864年",
     title: "太平天国与清廷争夺长江流域",
     question: "清廷为什么要让地方大员募集自己的军队？",
@@ -404,6 +474,10 @@ window.transitionLate = [
   {
     id: "beijing-treaty-1860",
     year: 1860,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "京师受兵迫使留守官员接受新增条约条件" },
+    ],
     date: "1856—1860年",
     title: "再战抵及北京，恭亲王留京与英法议约",
     question: "清廷为何一边迁离北京，一边接受把新权利写进续约？",
@@ -430,6 +504,10 @@ window.transitionLate = [
   {
     id: "xinyou-tongzhi-reorganization",
     year: 1861,
+    phase: "handover",
+    factors: [
+      { type: "succession", direction: "mixed", note: "两宫更换顾命班底，联合亲王与地方督抚" },
+    ],
     date: "1861—1864年",
     title: "朝廷重组辅政，把办外交和办洋务连接起来",
     question: "宫廷收回顾命大臣的权力之后，为何仍要依靠督抚？",
@@ -457,6 +535,10 @@ window.transitionLate = [
   {
     id: "fuzhou-shipyard",
     year: 1866,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "造船、学堂和翻译人员形成长期机构" },
+    ],
     date: "1866—1869年",
     title: "洋务督抚把造船与育才办成长期机构",
     question: "从买到一艘船到自己造船，官府需要重新组织哪些人和事？",
@@ -481,6 +563,10 @@ window.transitionLate = [
   {
     id: "ili-treaty-renegotiation",
     year: 1881,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "以使臣改约取回部分被占地区并付出赔款" },
+    ],
     date: "1871—1884年",
     title: "海防与塞防并举，伊犁由改约而非直接交战解决",
     question: "清廷为什么否决原约，又肯出更多偿款换取新界？",
@@ -508,6 +594,10 @@ window.transitionLate = [
   {
     id: "sino-french-war-fuzhou-vietnam",
     year: 1884,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "陆海战场的成果难以转化为同样的外交条件" },
+    ],
     date: "1884—1885年",
     title: "越南争端打到马尾，清廷在陆海胜负不一时议和",
     question: "陆军在一处获胜后，清廷为什么依然退出越南？",
@@ -534,6 +624,15 @@ window.transitionLate = [
   {
     id: "sino-japanese-war-shimonoseki",
     year: 1894,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "新式军备难以弥补陆海指挥和补给脱节" },
+      { type: "diplomacy", direction: "decline", note: "割地赔款改变对外关系与财政压力" },
+    ],
+    debate: [
+      { by: "Benjamin A. Elman", view: "反对把甲午败绩直接等同于自强项目没有技术产出，区分技术建设与制度协调、战时运用。", source: { label: "《海战与中国自强改革的成败》", href: "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/naval-warfare-and-the-refraction-of-chinas-selfstrengthening-reforms-into-scientific-and-technological-failure-18651895/2DA618E4320055E8EA2488B97A4A2DDD" } },
+      { by: "S. C. M. Paine", view: "从朝鲜与列强的关系以及议和格局观察清、日两国战略选择和战后力量变化。", source: { label: "《甲午战争·战后东亚外交的新阶段》", href: "https://www.cambridge.org/core/books/abs/sinojapanese-war-of-18941895/settlement-the-modern-era-in-far-eastern-diplomacy/3EEE202A07650FC19FB3DEDFA80027A7" } },
+    ],
     date: "1894—1895年",
     title: "甲午战败改变清朝在东亚的处境",
     question: "朝鲜的政局为何会把清朝和日本推向战争？",
@@ -558,6 +657,10 @@ window.transitionLate = [
   {
     id: "guangxu-hundred-days",
     year: 1898,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇帝缺少落实人事和动员军队的权力" },
+    ],
     date: "1895—1898年",
     title: "光绪推行新政，宫廷权力冲突使变法中止",
     question: "改革写成诏令之后，谁掌握实施这些命令的权力？",
@@ -581,6 +684,10 @@ window.transitionLate = [
   {
     id: "boxer-protocol-reform-budget",
     year: 1901,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期赔款占用新政所需经常财源" },
+    ],
     date: "1900—1902年",
     title: "占领与赔款之后，清廷在长期财政承诺下推行新政",
     question: "清廷为何同时接受长期偿款，又给地方布置新的改制开支？",
@@ -607,6 +714,10 @@ window.transitionLate = [
   {
     id: "qing-to-republic",
     year: 1905,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "废科举转向新学堂，旧有入仕路径重定" },
+    ],
     date: "1902—1906年",
     title: "新政停止旧考试，学堂成为新的选官方式",
     question: "从科举转到学校之后，哪一层政府要负担改制成本？",
@@ -631,6 +742,10 @@ window.transitionLate = [
   {
     id: "qing-constitutional-timetable",
     year: 1908,
+    phase: "crisis",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "开国会迟早及内阁问责引发地方质疑" },
+    ],
     date: "1906—1911年",
     title: "预备立宪留下地方议政空间，也使时间表成为争执",
     question: "清廷为何同时提出开国会，又保留如此广泛的皇权？",
@@ -657,6 +772,15 @@ window.transitionLate = [
   {
     id: "wuchang-uprising-abdication",
     year: 1911,
+    phase: "collapse",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "各省脱离后朝廷难再维持统一名义" },
+      { type: "military", direction: "decline", note: "朝廷不能独立调动有力的军队" },
+    ],
+    debate: [
+      { by: "Joseph Esherick", view: "以两湖地方研究追踪新政与革命动员如何相互作用，说明省内政治条件影响起义后的响应方式。", source: { label: "《改革与革命：中国1911年湖南和湖北》", href: "https://press.umich.edu/Books/R/Reform-and-Revolution-in-China" } },
+      { by: "Mary Backus Rankin", view: "从国家与社会的关系切入，认为革命打断了清廷原先把官僚权、文化象征与强制力量联系起来的方式，改变了地方组织行动的空间。", source: { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA" } },
+    ],
     date: "1911—1912年初",
     title: "各省脱离清廷，南北谈判决定帝号去留",
     question: "一场新军起事如何在数月内改变全国政体？",
@@ -681,6 +805,10 @@ window.transitionLate = [
   {
     id: "republic-wars-and-1949",
     year: 1912,
+    phase: "founding",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "临时约法为新政府定规则，现实军政关系尚未整合" },
+    ],
     date: "1912—1913年",
     title: "共和约法写下权力边界，机关与地方开始磨合",
     question: "新政府写下的权力边界，靠什么才能生效？",
@@ -705,6 +833,10 @@ window.transitionLate = [
   {
     id: "republic-parliament-and-loan",
     year: 1913,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "大借款绕过国会，削弱议会约束行政的能力" },
+    ],
     date: "1913—1914年",
     title: "枪案、外债和解散国会，让纸面共和失去制衡",
     question: "同在共和规则之下，为什么争议最终由军队和行政命令决定？",
@@ -731,6 +863,10 @@ window.transitionLate = [
   {
     id: "cai-e-national-protection",
     year: 1915,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "称帝与护国战争引发各地重新分兵" },
+    ],
     date: "1915—1916年",
     title: "称帝与护国战争使中央再度分裂",
     question: "袁世凯控制中央机关，为何仍不能在各地恢复帝制？",
@@ -754,6 +890,10 @@ window.transitionLate = [
   {
     id: "may-fourth-paris",
     year: 1919,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "列强安排山东权益使巴黎交涉受挫" },
+    ],
     date: "1919—1921年",
     title: "山东交涉引起跨城市动员与结社",
     question: "巴黎的外交争议，怎样变成国内不同人群的共同议题？",
@@ -781,6 +921,10 @@ window.transitionLate = [
   {
     id: "northern-expedition-nanjing",
     year: 1926,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "北伐扩展中央号令，各军仍能以原部协商条件" },
+    ],
     date: "1924—1927年初",
     title: "广州联盟沿长江北进，动员扩展到军队以外",
     question: "一支从广州北上的军队，怎样改变多个地方政权的归属？",
@@ -805,6 +949,10 @@ window.transitionLate = [
   {
     id: "nationalist-communist-split-1927",
     year: 1927,
+    phase: "division",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "联盟破裂后各方改用不同的政治与军事组织" },
+    ],
     date: "1927—1928年",
     title: "北伐中的联盟断裂，军事统一与政治分裂同时推进",
     question: "共同推进北伐的军队、工人组织和政党，为什么很快开始相互争夺？",
@@ -831,6 +979,10 @@ window.transitionLate = [
   {
     id: "mukden-northeast-occupation",
     year: 1931,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "日本占领东北并重新安排当地行政" },
+    ],
     date: "1931—1936年",
     title: "关东军侵占东北，地区危机逼近全国",
     question: "南京名义统一以后，为何仍难守住东北？",
@@ -855,6 +1007,10 @@ window.transitionLate = [
   {
     id: "republic-warlords-and-fabi",
     year: 1935,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "法币有利于集中经费支付和银行结算" },
+    ],
     date: "1934—1936年",
     title: "南京以法币集中金融，地方政军关系仍须协商",
     question: "中央能改变纳税与交易用的货币，能否同时把各省财源和军队纳入共同安排？",
@@ -883,6 +1039,10 @@ window.transitionLate = [
   {
     id: "xian-negotiations",
     year: 1936,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "政治交涉改动战争优先次序，留下共同抗日余地" },
+    ],
     date: "1934—1937年",
     title: "西安事变把停止内战摆上谈判桌",
     question: "日本的扩张怎样让原本相互交战的军政力量开始接触？",
@@ -908,6 +1068,10 @@ window.transitionLate = [
   {
     id: "marco-polo-bridge-and-wartime",
     year: 1937,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "mixed", note: "战时内迁维持后方工厂与运输，也让民众负担转移" },
+    ],
     date: "1937—1945年",
     title: "全面抗战使各地进入长期动员",
     question: "冲突扩大以后，军队、学校和居民如何维持运转？",
@@ -935,6 +1099,10 @@ window.transitionLate = [
   {
     id: "cairo-and-postwar-settlement",
     year: 1943,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "联合作战打开外交空间，具体接收仍需交涉" },
+    ],
     date: "1942—1945年",
     title: "抗战进入盟军战区，战后接收开始成为外交议题",
     question: "中国还在作战，蒋介石为什么已经把战后领土与接收摆上会议桌？",
@@ -962,6 +1130,10 @@ window.transitionLate = [
   {
     id: "chongqing-talks-civil-war",
     year: 1945,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "军队整编与驻地不同意，谈判无法制止交战" },
+    ],
     date: "1945—1949年初",
     title: "重庆协商遇阻，军政竞争转入全面内战",
     question: "文件写下和平原则之后，为何双方仍无法安排军队和地方权力？",
@@ -986,6 +1158,10 @@ window.transitionLate = [
   {
     id: "civil-war-land-reform-mobilization",
     year: 1947,
+    phase: "crisis",
+    factors: [
+      { type: "land", direction: "mixed", note: "重分土地改变乡村合作，征粮、运输和征募也形成负担" },
+    ],
     date: "1947—1949年初",
     title: "解放区重分土地，乡村承担供给和兵员补充",
     question: "战后农村怎样承担供粮、支前和征募，两方推行的制度又怎样改变农户的处境？",
@@ -1020,6 +1196,10 @@ window.transitionLate = [
   {
     id: "gold-yuan-war-finance",
     year: 1948,
+    phase: "collapse",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "战费挤压财政，增发与限价使新币失信" },
+    ],
     date: "1948—1949年",
     title: "币制改革未稳住物价，内战压力传到储户和商户",
     question: "政府换发新币并规定限价，商民为什么仍难用新币购买和储蓄？",
@@ -1046,6 +1226,10 @@ window.transitionLate = [
   {
     id: "prc-founding-1949",
     year: 1949,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "以接收机关、人员和票据恢复城市治理" },
+    ],
     date: "1949年",
     title: "中华人民共和国成立，两岸进入长期分治",
     question: "战后更替如何从军事接管转为建立全国性的政府机构？",
