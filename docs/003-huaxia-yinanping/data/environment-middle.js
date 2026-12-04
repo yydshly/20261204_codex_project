@@ -1,5 +1,7 @@
 window.HISTORY_ENVIRONMENT.push({
   sources: {
+    eYuanRiver: ["《古今图书集成·山川典》引《元史·河渠志》与顺帝本纪","https://cnkgraph.com/Book/%E5%AD%90%E9%83%A8/%E9%A1%9E%E6%9B%B8%E9%A1%9E/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90.%E6%96%B9%E8%BC%BF%E5%BD%99%E7%B7%A8.%E5%B1%B1%E5%B7%9D%E5%85%B8/14357/KR7a0007_233"],
+    eJialuWorks: ["尉氏县政府地方资料｜贾鲁治河与工程地方记忆","https://www.wschina.gov.cn/kfswsxwz/c00353/pc/content/content_1911963219593609216.html"],
     hmWangJing: ["《后汉书》卷七十六《王景传》", "https://zh.wikisource.org/wiki/後漢書/卷76#王景"],
     hmHanYellowLand: ["王尚义《两汉时期黄河水患与中游土地利用之关系》", "https://www.geog.com.cn/CN/abstract/article/0375-5444/19105"],
     hmHanYellowTan: ["谭其骧《何以黄河在东汉以后会出现一个长期安流的局面》", "https://xsyk.cbpt.cnki.net/portal/journal/portal/client/paper/b624a6ab710f9f9e102af4224fd4dc36"],
@@ -18,6 +20,50 @@ window.HISTORY_ENVIRONMENT.push({
     hmYuanSeismic: ["徐岳仁等《1303年洪洞地震宏观震中修订的新证据》", "https://www.dzdz.ac.cn/article/2018/0253-4967-40-5-945.html"]
   },
   records: [
+    {
+      "id": "environment-yuan-jialu-yellow-river",
+      "era": "yuan",
+      "title": "元末黄河决口，贾鲁怎样组织治河",
+      "date": "1344年决口，1351年大修",
+      startYear: 1344,
+      "place": "白茅堤及黄河下游，今豫东、鲁西南等地",
+      "themes": [
+        "洪水与水利",
+        "气候与生态"
+      ],
+      "condition": {
+        "text": "白茅堤等处决口后，漫流影响受灾州县，也侵扰运道。原堤、旧河道与实际行水位置已出现偏离。",
+        "sources": [
+          "eYuanRiver",
+          "eJialuWorks"
+        ]
+      },
+      "impact": {
+        "text": "田地与住房遭淹，运河和盐场受威胁。工程开办后，史书又记大量民工与戍兵应役，治理的劳力成本落到被调发地区。",
+        "sources": [
+          "eYuanRiver",
+          "eJialuWorks"
+        ]
+      },
+      "response": {
+        "text": "贾鲁提出只防北岸和疏塞并举两策。脱脱支持后者，元廷1351年征发民夫和军士，先疏通河道，再堵决筑堤。",
+        "sources": [
+          "eYuanRiver"
+        ]
+      },
+      "legacy": {
+        "text": "当年工程告成，朝廷设置河防提举司。洪水、工程征发与同年红巾军兴起可同读，仍要分别追查各地动员的条件。",
+        "sources": [
+          "eYuanRiver",
+          "eJialuWorks"
+        ]
+      },
+      "limits": "正史记录了朝廷的工程与征发总数。各县实到人数、工程后逐年水势及河工家庭的开销，还需另查。",
+      "gaps": [
+        "待补具体受灾村落的复耕、迁居记录与县级征夫名册。",
+        "待并读河道沉积和历次决口的位置变化。"
+      ]
+    },
     {
       id: "environment-eastern-han-yellow-river",
       era: "qin-han",
@@ -179,6 +225,7 @@ window.HISTORY_ENVIRONMENT.push({
       era: "yuan",
       title: "元代洪洞地震与灾后修屋",
       date: "1303年地震，1304—1305年赈济与重建记录",
+      startYear: 1303,
       place: "山西平阳、太原及今霍州、灵石一带",
       themes: ["地震与重建"],
       condition: {
