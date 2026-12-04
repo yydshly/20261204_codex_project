@@ -473,7 +473,9 @@
     timeline.innerHTML = periods.map((period, index) =>
       '<details class="guard-period"' + (period.id ? ' id="' + escape(period.id) + '"' : "") +
       (active || index === 0 ? " open" : "") + '><summary><strong>' + escape(period.title) +
-      (period.continued ? "（续）" : "") + '</strong><span>' + period.entries.length + '篇</span></summary><ol>' +
+      (period.continued ? "（续）" : "") + '</strong><span>' + period.entries.length + '篇</span></summary>' +
+      (period.era.id === "modern" && period.id ?
+        '<p class="modern-selection-note">本时期以可读的档案、馆藏、正式出版物和公开文件为起点，收录建设与公共救助，也记录灾难、离散、制度变化及个人权利遭受损害的经历。纪念材料用于说明后人如何接续，案件结果依可查文件交代。涉及当事人和亲属的经历，写到可靠记录可以支持的地方。</p>' : "") + '<ol>' +
       period.entries.map(entry =>
         '<li class="emotion-preview"><p class="thread-date">' + escape(entry.date) + '</p><h3><a href="' +
         escape(emotionAnchor(entry.record)) + '">' + escape(entry.record.title) +
@@ -573,6 +575,8 @@
     const backgroundLinks = renderEmotionComparisons(record) +
       '<a href="' + anchor(record) + '">查看资料库原条目</a><a href="' + periodAnchor(record.era) +
       '">时代背景 · ' + escape(record.era.title) + '</a>';
+    const relatedDisaster = record.id === "emotion-v4-tangshan-earthquake" ?
+      '<a href="../../001-disaster-governance-timeline/#event/tangshan-earthquake">对读 001 · 唐山地震与灾害治理</a>' : "";
     const references = guideRefs(record.refs);
     element("story-reader-content").innerHTML =
       '<header><p class="story-reader-date">' + escape(entry?.date || record.date) + evidenceBadge(entry) +
@@ -591,7 +595,7 @@
       renderMemory(record.memory) +
       (entry ? '<dl class="story-source-context">' + renderEmotionMemory(entry) + '</dl>' +
         renderEmotionRelations(entry) : '') +
-      '<p class="related-links">' + backgroundLinks + '</p>' + references + '</details>';
+      '<p class="related-links">' + backgroundLinks + relatedDisaster + '</p>' + references + '</details>';
     reader.dataset.story = record.id;
     if (!reader.open) reader.showModal();
     reader.scrollTop = 0;
