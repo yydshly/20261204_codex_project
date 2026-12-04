@@ -221,6 +221,7 @@ window.transitionLate = [
       { name: "准噶尔与清廷的西北战事", date: "1729—1730年代", text: "准噶尔仍控制重要草原、绿洲和商路。清军从多处筹运物资、递送军报，西北一线的战事促使中枢改用更便于密议的办事方式。" },
     ],
     read: [
+      { label: "京畿热灾与官署应对", href: "../../001-disaster-governance-timeline/index.html#event/qing-northern-heat-1743" },
       { label: "清代怎样调度边地与财政", href: "../index.html#chapter/research-qing-governing-frontiers" },
       { label: "继续读伊犁驻防", href: "#qianlong-yili" },
     ],
@@ -585,6 +586,7 @@ window.transitionLate = [
       { name: "俄属中亚与伊犁居民", date: "1871—1884年", text: "俄国在中亚扩张时占领伊犁，随后将割留地和迁居选择写入新约。部分居民移往俄境，边界调整的不只是两国地图，还改变了居民住地和往来条件。" },
     ],
     read: [
+      { label: "同一时期的财政压力 · 华北丁戊奇荒", href: "../../001-disaster-governance-timeline/index.html#event/north-china-famine" },
       { label: "看清代西北地图的管辖变化", href: "../geography/index.html#chapter/qing-northwest" },
       { label: "洋务海防与经费从哪里来", href: "../index.html#chapter/research-late-qing-industry-and-defense" },
     ],
@@ -1156,6 +1158,8 @@ window.transitionLate = [
       { name: "东南亚与太平洋战事", date: "1941—1945年", text: "日本扩大东南亚侵略并对英美开战后，中国战场与同盟国的太平洋、缅甸等战事更加紧密地相连。外部运输通道受战事影响，人员、援助与物资供应需要多地协调。" },
     ],
     read: [
+      { label: "军需与民粮 · 河南饥荒", href: "../../001-disaster-governance-timeline/index.html#event/henan-famine-1942" },
+      { label: "花园口决堤与民众迁移", href: "../../001-disaster-governance-timeline/index.html#event/huayuankou-flood" },
       { label: "从东北抵抗到全面抗战", href: "../index.html#chapter/research-republic-invasion-and-society" },
       { label: "南京安全区留下的救助记录", href: "../index.html#moment/republic-nanjing-safety-zone" },
     ],

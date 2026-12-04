@@ -21,6 +21,7 @@ window.transitionEarly = [
       { name: "长江中游的盘龙城", date: "约公元前16—前14世纪", text: "盘龙城出现夯土建筑、墓地和一批青铜礼器。部分器形与郑州商城相近，两地之间可能有器物流通、工艺传播或人员往来。当地遗存还可帮助辨认这种联系如何进入长江中游。" },
     ],
     read: [
+      { label: "对读更早的良渚水工与聚落协作", href: "../../001-disaster-governance-timeline/index.html#event/liangzhu-waterworks-3100-bce" },
       { label: "夏代文献与二里头都邑", href: "../index.html#chapter/xia-erlitou-evidence" },
       { label: "商代早期的城址与作坊", href: "../index.html#chapter/early-shang-network" },
     ],
@@ -53,7 +54,7 @@ window.transitionEarly = [
     ],
     read: [
       { label: "郑州、偃师及区域城网", href: "../index.html#chapter/early-shang-network" },
-      { label: "对读《技艺研究室》 · 殷墟作坊怎样用分块陶范铸铜", href: "https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#bronze-piece-mold" },
+      { label: "对读《技艺研究室》 · 殷墟作坊怎样用分块陶范铸铜", href: "../../002-craft-timeline/craft/society.html#bronze-piece-mold" },
     ],
     sources: [
       { label: "河南省文物考古研究院郑州商城作坊布局资料", href: "https://www.hnswwkgyjy.cn/NewsView.php?News_ID=2746" },
@@ -148,6 +149,7 @@ window.transitionEarly = [
       { name: "燕国在燕山南麓建城", date: "西周早期", text: "今北京房山琉璃河出现城垣和贵族墓地。出土克罍铭文记周王命克到燕地任侯，也写及接管当地土地和管理机构。北方封国由此成为周王室经略远地的一个据点。" },
     ],
     read: [
+      { label: "商周交替中的比干与伯夷、叔齐", href: "../yinanping/index.html#emotion-story-emotion-exp-bigan-boyi" },
       { label: "西周的封授、都邑与王权", href: "../index.html#chapter/western-zhou-grants-and-rituals" },
       { label: "利簋上的武王克商", href: "../index.html#moment/muye-li-gui" },
     ],
@@ -545,6 +547,7 @@ window.transitionEarly = [
       { name: "齐、鲁与江淮水路", date: "公元前486—前482年", text: "吴凿沟通江淮，能从长江下游向淮北运兵运粮。艾陵战后，吴有争取鲁等国支持的筹码，齐和晋也有调动兵力、重新结盟的理由。" },
     ],
     read: [
+      { label: "伍员劝谏与夫差的选择", href: "../yinanping/index.html#emotion-story-emotion-hero-wu-zixu" },
       { label: "春秋会盟怎样扩大或转移权力", href: "../index.html#chapter/spring-autumn-leagues" },
       { label: "接读晋国卿族怎样接过城邑与军队", href: "#jin-three-families" },
     ],
@@ -594,6 +597,7 @@ window.transitionEarly = [
       }
     ],
     read: [
+      { label: "从吴国方面看越国崛起", href: "../yinanping/index.html#emotion-story-emotion-hero-wu-zixu" },
       {
         label: "吴北上争盟，越利用吴军远出夺回主动",
         href: "#wu-yue-jiangnan-rise"
@@ -700,6 +704,7 @@ window.transitionEarly = [
       { name: "魏国控制黄河西岸", date: "公元前4世纪中叶", text: "魏国此前取得河西一带，与秦长期争夺。秦在改革中向河西用兵，既要面对魏等国的军事压力，也在战争中检验新军功和动员办法。" },
     ],
     read: [
+      { label: "度量衡如何支持交易和交接", href: "../../002-craft-timeline/craft/technique-ledger.html#log-weights" },
       { label: "商鞅在秦国改制", href: "../index.html#moment/shang-yang-reforms" },
       { label: "战国各国怎样经营县与财赋", href: "../index.html#chapter/warring-states-administration" },
     ],
@@ -730,6 +735,7 @@ window.transitionEarly = [
       { name: "巴蜀与成都平原", date: "公元前316年及前3世纪中叶", text: "巴、蜀原有各自政权。秦兼并后在当地设置官府，稍后李冰主持都江堰分水，改善成都平原一部分田地的灌溉。粮食收益随着渠道建设和历代维护逐步扩大。" },
     ],
     read: [
+      { label: "都江堰的分水和营建技术", href: "../../002-craft-timeline/craft/society.html#dujiangyan" },
       { label: "战国兼并与秦的制度调整", href: "../index.html#chapter/warring-states-consolidation" },
       { label: "都江堰怎样改变成都平原", href: "../yinanping/entries/dujiangyan.html" },
     ],
@@ -860,6 +866,7 @@ window.transitionEarly = [
       { name: "旧赵与河北驻军", date: "公元前209—前207年", text: "秦故地以外，有势力借赵国旧名组织军队。秦军北上围巨鹿时，楚援军与其他诸侯军也到达河北。关中朝廷同时面对多处恢复旧国名号、各自掌兵的对手。" },
     ],
     read: [
+      { label: "沙丘诏书与秦廷内部处境", href: "../yinanping/index.html#emotion-story-emotion-treachery-zhao-gao" },
       { label: "大泽乡起事与秦法的不同材料", href: "../index.html#moment/dazexiang-uprising" },
     ],
     sources: [
@@ -954,6 +961,7 @@ window.transitionEarly = [
       { name: "匈奴与河套走廊", date: "公元前127—前119年", text: "秦以来所谓河南地在河套黄河大弯以南，和后来常说的中原河南有别。汉在此置郡并组织移民后，匈奴仍从其他方向入边。守河套、争河西与深入漠北各需要不同的供给。" },
     ],
     read: [
+      { label: "同朝对读 · 关东水灾、开仓和迁置", href: "../../001-disaster-governance-timeline/index.html#event/han-guandong-displaced-relief-119bce" },
       { label: "从七国之乱并读推恩", href: "#decision-early-empires" },
       { label: "西汉的郡国、边地与财赋", href: "../index.html#chapter/research-western-han" },
     ],
@@ -986,6 +994,7 @@ window.transitionEarly = [
       { name: "大月氏在中亚立足", date: "公元前2世纪", text: "月氏从河西一带辗转迁往中亚，在大夏以北建立新的控制中心。对张骞而言，它已经是会依自身利益作选择的邻国，这也解释了汉的军事设想为什么落空。" },
     ],
     read: [
+      { label: "与张骞同行的甘父怎样找食物", href: "../yinanping/index.html#emotion-story-civilian-han-ganfu" },
       { label: "张骞两次出使西域", href: "../index.html#moment/zhang-qian-west" },
       { label: "西汉怎样组织边地、驿路和财赋", href: "../index.html#chapter/research-western-han" },
     ],
@@ -1363,6 +1372,7 @@ window.transitionEarly = [
       { name: "凉州的军政压力", date: "公元184年后", text: "凉州几乎同时发生武装冲突，边地军队持续动员。董卓正是由这一西北军事体系进入中原，边区将领和首都权力因而直接碰到一起。" },
     ],
     read: [
+      { label: "汉代灾疫对照 · 西汉末青州旱疫", href: "../../001-disaster-governance-timeline/index.html#event/han-qingzhou-drought-epidemic-2" },
       { label: "黄巾起事与东汉末局", href: "../index.html#moment/yellow-turban-movement" },
       { label: "东汉地方军政怎样重组", href: "../index.html#chapter/research-eastern-han" },
     ],
@@ -1456,6 +1466,7 @@ window.transitionEarly = [
       { name: "长江中下游的孙吴", date: "228—234年", text: "吴军在石亭击败魏军，随后孙权称帝。234年吴也出兵淮南、襄阳等方向。魏须同时调度西线和东线防务，吴则始终没有夺取合肥这一北进要点。" },
     ],
     read: [
+      { label: "五丈原附近的军士与居民", href: "../yinanping/index.html#emotion-story-guard-ancient-wuzhangyuan" },
       { label: "诸葛亮从隆中走进蜀汉丞相府", href: "../index.html#moment/zhuge-liang-shu-han" },
       { label: "诸葛亮去世后蜀汉如何运转", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
@@ -1517,6 +1528,7 @@ window.transitionEarly = [
       { name: "淮南的魏吴战线", date: "257—258年", text: "魏将诸葛诞在寿春起事，吴派军接应。魏须把兵力用于淮南，姜维据此再从西面出兵。两个战场的动向影响彼此，但寿春失守后蜀并未得到持久的外部支援。" },
     ],
     read: [
+      { label: "诸葛亮身后，蜀汉怎样守住巴蜀", href: "../yinanping/index.html#emotion-story-expansion-shu-han-successors" },
       { label: "诸葛亮去世后蜀汉怎样治理和守边", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
     sources: [
@@ -1613,6 +1625,7 @@ window.transitionEarly = [
       { name: "荆襄、长江下游与北方坞壁", date: "4世纪前期", text: "南渡各家能经过不同河道进入荆襄、淮南与长江下游。未南迁者也有自筑坞堡、投靠新政权和转往辽西等选择，各地史料能追踪的人群和路线不同。迁徙为两边都留下重编户籍与调度粮食的任务。" },
     ],
     read: [
+      { label: "永嘉陷洛前后的饥荒", href: "../../001-disaster-governance-timeline/index.html#event/yongjia-luoyang-famine-311" },
       { label: "读永嘉之后的移民、侨置与土断", href: "../index.html#chapter/research-medieval-migration-registers" },
       { label: "读建康开局怎样借北来与本地士人立足", href: "#opening-western-to-eastern-jin" },
     ],
@@ -1662,6 +1675,7 @@ window.transitionEarly = [
       }
     ],
     read: [
+      { label: "西晋旧制中的徐扬水灾巡行赈贷", href: "../../001-disaster-governance-timeline/index.html#event/jin-xuyang-flood-relief-295" },
       {
         label: "永嘉陷洛后，南迁与留在北方的人各寻新的官府和军队",
         href: "#yongjia-and-southward-migration"
@@ -1980,6 +1994,8 @@ window.transitionEarly = [
       }
     ],
     read: [
+      { label: "南齐建都后 · 建康水灾与市场", href: "../../001-disaster-governance-timeline/index.html#event/southern-qi-capital-flood-market-487" },
+      { label: "南齐吴兴与义兴赈粮", href: "../../001-disaster-governance-timeline/index.html#event/southern-qi-wuxing-grain-relief-488" },
       {
         label: "东晋的武将重组江南，刘宋开启南朝",
         href: "#liu-yu-southern-song"
@@ -2238,6 +2254,8 @@ window.transitionEarly = [
       { name: "高句丽抵挡隋军", date: "公元612—614年", text: "高句丽依托辽东和朝鲜半岛北部城防同隋军周旋。隋几次向东北用兵，庞大的征调与战争损失让国内已经吃紧的州县更难维持。" },
     ],
     read: [
+      { label: "大运河之前 · 隋文帝分道巡察水利", href: "../../001-disaster-governance-timeline/index.html#event/sui-watercourse-survey-598" },
+      { label: "水工怎样维持长期运行", href: "../../002-craft-timeline/craft/society.html#trail-water" },
       { label: "隋怎样重新统一南北", href: "../index.html#chapter/research-sui-reunification" },
       { label: "唐初到盛唐怎样组织两京和地方", href: "../index.html#chapter/research-early-high-tang" },
     ],
@@ -2275,6 +2293,7 @@ window.transitionEarly = [
       { name: "辽东和高句丽", date: "612—614年", text: "高句丽凭借城防和长期作战承受隋的连续进攻，守住主要领地。隋廷一边调粮赴辽东，一边应对洛阳危局，原来隔开的边境和腹地被同一批兵员、物资牵在一起。" },
     ],
     read: [
+      { label: "粮食收发点怎样交接并记账", href: "../../002-craft-timeline/craft/technique-ledger.html#log-grain" },
       { label: "隋代运河与南北征发", href: "../index.html#moment/sui-grand-canal" },
       { label: "隋朝统一后的户口和军政", href: "../index.html#chapter/research-sui-reunification" },
     ],
@@ -2430,6 +2449,7 @@ window.transitionEarly = [
       { name: "东北边地的契丹、奚", date: "公元8世纪前半叶", text: "唐在东北同契丹、奚各部反复交战和议和。前线长期需要兵力和马匹，这也是平卢、范阳等边镇权重上升的地缘条件。" },
     ],
     read: [
+      { label: "开元河北水灾与调粮", href: "../../001-disaster-governance-timeline/index.html#event/tang-hebei-flood-relief-727" },
       { label: "初唐两京与盛唐边镇", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [

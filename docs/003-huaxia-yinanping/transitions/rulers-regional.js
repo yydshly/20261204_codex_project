@@ -181,6 +181,7 @@ window.rulerJudgments = [
     title: '李斯与赵高 · 看谁能控制诏书', date: '公元前210—前208年',
     text: '李斯推动统一后的郡县制度。《史记》又记他在沙丘参与更改继承安排，后来遭赵高构陷而死。赵高能借近侍身份接触胡亥、控制消息与问罪，用人失去制衡。一个人的政绩和他在继承危机中的选择可以分别判断。',
     links: [
+      { label: "李斯与赵高 · 沙丘传诏", href: "../yinanping/index.html#emotion-story-emotion-treachery-zhao-gao" },
       { label: '《史记》卷八十七·李斯列传', href: 'https://zh.wikisource.org/wiki/史記/卷087' },
       { label: '读秦廷号令怎样失灵', href: 'index.html#qin-daze-commands-break' }
     ]
@@ -200,6 +201,7 @@ window.rulerJudgments = [
     title: '诸葛亮 · 忠诚、内政与北伐的限度', date: '223—234年',
     text: '刘备死后诸葛亮受托辅佐刘禅，整顿蜀地官吏、供给军粮，并恢复与吴的关系。陈寿的本传肯定他的行政才能，也记下北伐未能达到目标。评价忠诚可看他如何承担托孤，评价战事还得看地形、兵粮和对手。',
     links: [
+      { label: "诸葛亮屯田与五丈原的将士", href: "../yinanping/index.html#emotion-story-guard-ancient-wuzhangyuan" },
       { label: '《三国志》卷三十五·诸葛亮传', href: 'https://zh.wikisource.org/wiki/三國志/卷35' },
       { label: '读五丈原的军粮约束', href: 'index.html#zhuge-wuzhang-grain' }
     ]
@@ -244,6 +246,8 @@ window.rulerJudgments = [
     title: '岳飞与秦桧 · 谁定和议，谁推动冤案', date: '1140—1142年',
     text: '岳飞组织军队守御、主张继续北进，后世以其为忠将。《宋史》将秦桧列入《奸臣传》，记其打压反对者并推动岳飞案。赵构掌握罢兵和议和的决策权。边境停战的财政判断、收军权和处死岳飞，各有决定者与后果。',
     links: [
+      { label: "岳飞班师 · 送粮的人往哪里去", href: "../yinanping/index.html#emotion-story-return-yue-fei-withdrawal" },
+      { label: "秦桧与岳飞案的文书", href: "../yinanping/index.html#emotion-story-emotion-treachery-qin-hui" },
       { label: '《宋史》卷三六五·岳飞传', href: 'https://zh.wikisource.org/wiki/宋史/卷365' },
       { label: '《宋史》卷四七三·秦桧传', href: 'https://zh.wikisource.org/wiki/宋史/卷473' },
       { label: '读南宋收兵权与议和', href: 'index.html#yue-fei-shaoxing-pact' }
@@ -263,6 +267,8 @@ window.rulerJudgments = [
     title: '于谦 · 守住北京之后为何被处死', date: '1449—1457年',
     text: '英宗被俘后，于谦反对南迁，调兵守住北京，景泰朝让他主持防务。英宗复位后，石亨、徐有贞等人以谋立外藩等罪名推动处死于谦。《明史》记下守城功绩与翻案过程，由此可看清军事表现和政治指控各从何来。',
     links: [
+      { label: "于谦与守城的北京军民", href: "../yinanping/index.html#emotion-story-guard-middle-yu-qian-beijing" },
+      { label: "于谦出事后，为什么要查他的家", href: "../yinanping/index.html#emotion-story-emotion-treachery-duomen" },
       { label: '《明史》卷一七〇·于谦传', href: 'https://zh.wikisource.org/wiki/明史/卷170' },
       { label: '读夺门之变与英宗复位', href: 'index.html#tianshun-restoration' }
     ]
@@ -272,6 +278,7 @@ window.rulerJudgments = [
     title: '严嵩与海瑞 · 嘉靖朝的进言要经过谁', date: '1540年代—1566年',
     text: '《明史》把严嵩列入《奸臣传》，详记父子借用人和奏事排斥异己。海瑞上疏指出嘉靖长期修斋和政事失弛，随后下狱。看两人如何进言，也要看嘉靖怎样授予内阁权力、处置向他提出异议的人。',
     links: [
+      { label: "海瑞怎样上疏，身后怎样被纪念", href: "../yinanping/index.html#emotion-story-emotion-exp-hai-rui" },
       { label: '《明史》卷三〇八·严嵩传', href: 'https://zh.wikisource.org/wiki/明史/卷308' },
       { label: '《明史》卷二二六·海瑞传', href: 'https://zh.wikisource.org/wiki/明史/卷226' }
     ]
@@ -281,6 +288,7 @@ window.rulerJudgments = [
     title: '张居正 · 清查田赋的成效和成本', date: '1572—1582年',
     text: '万历初年皇帝年幼，张居正得到李太后、冯保支持，借考成追查地方任务、推动清丈田亩。实际征收还要靠督抚和州县执行。死后朝廷清算他的家人，财政措施及其执行处境也需要逐项回看。',
     links: [
+      { label: "张居正身后何以追夺和查抄", href: "../yinanping/index.html#emotion-story-emotion-horizon-zhang-juzheng" },
       { label: '《明史》卷二一三·张居正传', href: 'https://zh.wikisource.org/wiki/明史/卷213' },
       { label: '读清丈田亩怎样改变税簿', href: 'index.html#zhang-juzheng-fiscal-registers' }
     ]
@@ -290,6 +298,8 @@ window.rulerJudgments = [
     title: '袁崇焕与毛文龙 · 守边有功也要问军令', date: '1626—1630年',
     text: '《明史》记袁崇焕守宁远，也记他杀毛文龙后增饷安抚原部。辽东将领各有兵马和补给，崇祯能改任督师、问罪，却难迅速重建地方指挥。两人的功过须分开看具体守备、朝廷授权和处理同僚的做法。',
     links: [
+      { label: "袁崇焕在宁远守城时谁管粮", href: "../yinanping/index.html#emotion-story-guard-mq-ningyuan" },
+      { label: "后人如何守护袁崇焕墓", href: "../yinanping/index.html#emotion-story-emotion-folk-she-guardian" },
       { label: '《明史》卷二五九·袁崇焕、毛文龙传', href: 'https://zh.wikisource.org/zh-hans/明史/卷259' },
       { label: '读辽东军费如何牵动明廷财政', href: 'index.html#sarhu-military-tax' }
     ]
@@ -310,6 +320,7 @@ window.rulerJudgments = [
     title: '李鸿章 · 谁能决定战与和的条件', date: '1894—1895年',
     text: '李鸿章长期筹办北洋海防，甲午战败后又奉清廷之命赴日议和。他可以就条款交涉，清廷有最后的批准权，日方则用战场优势施压。读这段经历时，可以分别追查他在备战、开战与签约各阶段的权力和责任。',
     links: [
+      { label: "李鸿章赴马关谈判的原条目", href: "../yinanping/index.html#record-late-sino-japanese-war" },
       { label: '《清史稿》卷四一一·李鸿章传', href: 'https://zh.wikisource.org/wiki/清史稿/卷411' },
       { label: '读甲午战败与台湾交割', href: 'index.html#sino-japanese-war-shimonoseki' }
     ]

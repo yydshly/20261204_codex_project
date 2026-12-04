@@ -101,6 +101,21 @@ function chronologyAnchors() {
   return output;
 }
 
+function yinanpingAnchors(file) {
+  const markup = read(file);
+  const context = { window: {} };
+  for (const [, src, inline] of markup.matchAll(/<script(?:\s+[^>]*?\bsrc="([^"]+)")?[^>]*>([\s\S]*?)<\/script>/g)) {
+    if (src === 'timeline.js' || src === 'connections.js') continue;
+    if (src) run(path.join(path.dirname(file), src), context);
+    else vm.runInNewContext(inline, context, { timeout: 5000 });
+  }
+  return new Set([
+    ...htmlIds(markup),
+    ...[...context.window.HUAXIA_CHRONOLOGY.recordsByEra.values()].flat().map(({ id }) => `record-${id}`),
+    ...context.window.HUAXIA_EMOTION_STORIES.map(({ record }) => `emotion-story-${record}`),
+  ]);
+}
+
 function verify() {
   const context = { window: {} };
   for (const name of fs.readdirSync(here).filter((name) => name.endsWith('.js'))) {
@@ -237,6 +252,8 @@ function verify() {
   }
 
   anchors.set(pagePaths.chronicle, chronologyAnchors());
+  const yinanpingPage = path.join(site, 'yinanping', 'index.html');
+  anchors.set(yinanpingPage, yinanpingAnchors(yinanpingPage));
   const disasterDirectory = path.join(path.dirname(site), '001-disaster-governance-timeline');
   const disasterContext = { window: {} };
   run(path.join(disasterDirectory, 'timeline-data.js'), disasterContext);

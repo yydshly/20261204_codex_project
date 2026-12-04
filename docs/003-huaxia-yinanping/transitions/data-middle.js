@@ -393,6 +393,7 @@ window.transitionMiddle = [
       { name: '宋在西北继续用兵', date: '1070—1080年代', text: '从熙河开边到后来对西夏的战事，北宋试图扩大西部控制，军队和边地民众长期依赖粮运。西北战争有自己的边地动因，也检验了熙宁、元丰年间的征调能力。' },
     ],
     read: [
+      { label: "熙宁年间 · 越州用地方仓储赈济", href: "../../001-disaster-governance-timeline/index.html#event/song-yuezhou-relief-1075" },
       { label: '青苗与免役怎样走到县里', href: '../index.html#moment/wang-anshi-reforms' },
       { label: '五代到宋的税粮与差役', href: '../index.html#reading/guided-five-song-tax-service' },
     ],
@@ -552,6 +553,8 @@ window.transitionMiddle = [
       { name: '金在燕京建设中都', date: '1153年起', text: '完颜亮迁都燕京，将其改称中都。金廷要向新都供粮并营建官署，同时用华北各地的制度和人口维护长期统治。宋金对峙的另一侧也在重组都城和财政。' },
     ],
     read: [
+      { label: "岳飞奉诏班师与送粮居民", href: "../yinanping/index.html#emotion-story-return-yue-fei-withdrawal" },
+      { label: "岳飞案中的公文和决策者", href: "../yinanping/index.html#emotion-story-emotion-treachery-qin-hui" },
       { label: '岳飞、宋金战事与议和', href: '../index.html#moment/yue-fei-southern-song' },
       { label: '金中都怎样运作', href: '../index.html#chapter/expansion-jin-zhongdu' },
     ],
@@ -615,6 +618,7 @@ window.transitionMiddle = [
       { name: '金朝边防与草原变化', date: '1205—1208年', text: '金在1205年就宋军增加边戍等事提出交涉，开战后又抵挡和反击。与此同时，蒙古诸部正走向统一。宋金议和只缓和两国之间的战事，金在北边另有新的压力。' },
     ],
     read: [
+      { label: "交换、记账与跨地流通", href: "../../002-craft-timeline/craft/society.html#trail-trade" },
       { label: '南宋、金和战与边界的变化', href: '../index.html#chapter/research-southern-song-jin' },
       { label: '从蔡州之战看宋、金、蒙古的关系', href: '#cai-zhou-duanping-strains' },
     ],
@@ -866,6 +870,8 @@ window.transitionMiddle = [
       { name: '高丽迁都与议和', date: '1231—1270年', text: '蒙古军多次入侵，高丽朝廷于1232年移到江华岛继续抵抗，1259年议和，1270年迁回开京。高丽王室继续管理本国，其王位与外事随后更深卷入元廷政治。' },
     ],
     read: [
+      { label: "同代对读 · 元廷常平仓与义仓", href: "../../001-disaster-governance-timeline/index.html#event/yuan-granary-price-stabilization-1269" },
+      { label: "河桥、码头与货物转运", href: "../../002-craft-timeline/craft/technique-ledger.html#log-port" },
       { label: '从多国并立到元的疆域图', href: '../geography/index.html#chapter/yuan-unification' },
       { label: '元代户计、税粮和差役', href: '../index.html#reading/guided-yuan-household-tax-service' },
     ],
@@ -960,8 +966,9 @@ window.transitionMiddle = [
       { name: '北迁的元廷保留草原力量', date: '1368年后', text: '元廷退出大都后先退往上都，继而继续北移。明朝接收原元的许多州县，原元宫廷与部众仍在草原存在。明朝的北线战争因此延续。' },
     ],
     read: [
+      { label: "1344年白茅堤决口", href: "../../001-disaster-governance-timeline/index.html#event/yuan-baima-levee-breach-1344" },
       { label: '红巾起事与元明易代', href: '../index.html#moment/yuan-to-ming-transition' },
-      { label: '对读《天灾与治理》 · 贾鲁怎样疏河、复航与合龙', href: 'https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/yuan-jialu-yellow-river-1351' },
+      { label: '对读《天灾与治理》 · 贾鲁怎样疏河、复航与合龙', href: '../../001-disaster-governance-timeline/index.html#event/yuan-jialu-yellow-river-1351' },
       { label: '朱元璋如何并起', href: '../yinanping/entries/ming-founding.html' },
     ],
     sources: [
@@ -993,6 +1000,7 @@ window.transitionMiddle = [
       { name: '云南接收与地方土司', date: '1381年起', text: '明军攻取云南后，设置卫所和地方官署，同时保留、调整许多既有地方权力。中央册籍、军事移驻与土司管理在同一地区并存，不同人口接入新秩序的方式各异。' },
     ],
     read: [
+      { label: "洪武年间 · 河南河决后的救济", href: "../../001-disaster-governance-timeline/index.html#event/ming-henan-breach-relief-1381" },
       { label: '朱元璋如何建立明朝', href: '../yinanping/entries/ming-founding.html' },
       { label: '明初怎样重建军政与赋役', href: '../index.html#chapter/research-ming-state-and-registers' },
     ],
@@ -1113,6 +1121,7 @@ window.transitionMiddle = [
       { name: '满剌加在海峡兴起', date: '15世纪初', text: '满剌加接通南海与印度洋，自行经营跨区港口与贸易，也与明廷互派使节。这个海峡节点给船队提供补给和交涉条件，受益于各方长期在此停船和交换货物。' },
     ],
     read: [
+      { label: "窑场怎样连到海船与市舶机构", href: "../../002-craft-timeline/craft/society.html#quanzhou" },
       { label: '郑和、王景弘和船队分工', href: '../index.html#moment/ming-zheng-he' },
       { label: '官船远航如何接到民间港市', href: '../index.html#chapter/research-ming-maritime-trade' },
     ],
@@ -1206,6 +1215,7 @@ window.transitionMiddle = [
       { name: '瓦剌势力壮大', date: '15世纪中叶', text: '也先把瓦剌力量推进到多个草原区域，并通过与明朝互市和贡使往来取得物资。明廷与瓦剌的冲突和谈判联系着双方的威望、贸易安排和边境动员。' },
     ],
     read: [
+      { label: "北京守城时军民怎样稳住局面", href: "../yinanping/index.html#emotion-story-guard-middle-yu-qian-beijing" },
       { label: '从北迁后的北京看军政中心', href: '../index.html#moment/ming-forbidden-city' },
     ],
     sources: [
@@ -1236,6 +1246,7 @@ window.transitionMiddle = [
       { name: '瓦剌送还明英宗', date: '1450年', text: '也先在北京战事和交涉后送还朱祁镇。被俘的皇帝不再是瓦剌手中的谈判资源，却令明廷同时安置现任和回归的旧君，危机因而从境外又转回宫廷。' },
     ],
     read: [
+      { label: "于谦被问罪与抄家", href: "../yinanping/index.html#emotion-story-emotion-treachery-duomen" },
       { label: '明初军政与州县制度', href: '../index.html#chapter/research-ming-state-and-registers' },
     ],
     sources: [
@@ -1296,6 +1307,8 @@ window.transitionMiddle = [
       { name: '日本银矿与东南沿海海商', date: '1530—1550年代', text: '日本银矿增产，明朝沿海的商人从海上贸易取得白银。地方赋役折银在此之前已有积累，海上流入扩大了银的来源，沿海交易也仍受禁令和地方实际条件约束。' },
     ],
     read: [
+      { label: "海瑞上《治安疏》及身后", href: "../yinanping/index.html#emotion-story-emotion-exp-hai-rui" },
+      { label: "白银跨洲流动的开采与铸币环节", href: "../../002-craft-timeline/craft/society.html#potosi" },
       { label: '明代的户籍、清丈与赋役折银', href: '../index.html#reading/guided-ming-registers-whip-tax' },
       { label: '从万历初年看内阁拟答与司礼监批红', href: 'rulers.html#power-wanli-zhang-feng' },
     ],
@@ -1387,6 +1400,9 @@ window.transitionMiddle = [
       { name: '月港的海外贸易与白银流入', date: '16世纪后半叶', text: '福建商船往来东南亚，明代沿海市场接入更广的白银和货物流通。内地折银纳税后，能否取得银两、用什么价格把粮布换成银两，影响实际赋税负担。' },
     ],
     read: [
+      { label: "张居正身后追夺与籍家", href: "../yinanping/index.html#emotion-story-emotion-horizon-zhang-juzheng" },
+      { label: "程大位与商人珠算对账", href: "../../002-craft-timeline/craft/society.html#cheng-dawei" },
+      { label: "织造和染整如何跨地交接", href: "../../002-craft-timeline/craft/technique-ledger.html#textile-cotton" },
       { label: '张居正怎样重查田亩', href: '../index.html#moment/ming-zhang-juzheng' },
       { label: '从黄册到一条鞭法', href: '../index.html#reading/guided-ming-registers-whip-tax' },
     ],
@@ -1418,6 +1434,8 @@ window.transitionMiddle = [
       { name: '日本与朝鲜的壬辰战争', date: '1592—1598年', text: '丰臣秀吉结束日本战国割据后出兵朝鲜。朝鲜水军、地方义兵与明朝援军共同抵抗，日本军队于1598年退出。朝鲜遭遇战争破坏，明廷也承受多年跨境调兵和运粮的支出。' },
     ],
     read: [
+      { label: "旱蝗和流民", href: "../../001-disaster-governance-timeline/index.html#event/late-ming-drought-locusts-1637" },
+      { label: "开封水灾及后续重建", href: "../../001-disaster-governance-timeline/index.html#event/kaifeng-walled-city-rebuild-1642" },
       { label: '明末财政、边防与起义', href: '../index.html#chapter/research-late-ming-crisis' },
       { label: '清军入关前后的疆域图', href: '../geography/index.html#chapter/ming-qing' },
     ],
@@ -1574,6 +1592,7 @@ window.transitionMiddle = [
       { name: '中原的李自成部扩大', date: '1640—1642年', text: '李自成在河南持续扩张，多次进攻开封。辽东需要钱粮时，中原同样需要驻防及救济。两处压力落到同一个中央和州县体系，使临时调军难以成为长期办法。' },
     ],
     read: [
+      { label: "宁远与觉华岛 · 比较辽东防线的处境", href: "../yinanping/index.html#emotion-story-guard-mq-ningyuan" },
       { label: '明末关外战事与内地起事', href: '../index.html#chapter/research-late-ming-crisis' },
     ],
     sources: [
@@ -1610,6 +1629,8 @@ window.transitionMiddle = [
       { name: '张献忠转入四川建立大西', date: '1644年', text: '与李自成同时，张献忠进入四川，在成都建立大西。明廷失去北京以后，长江上游、江南和关内分别出现新的军政归属。新政权必须分别处理，与一次简单的都城交接不同。' },
     ],
     read: [
+      { label: "1643年北京疫病", href: "../../001-disaster-governance-timeline/index.html#event/late-ming-beijing-epidemic-1643" },
+      { label: "援军未到时崇祯的选择", href: "../yinanping/index.html#emotion-story-emotion-sent-chongzhen" },
       { label: '财政、边防与明末起事', href: '../index.html#chapter/research-late-ming-crisis' },
       { label: '明清更替时不同地方的归属', href: '../geography/index.html#chapter/ming-qing' },
     ],
