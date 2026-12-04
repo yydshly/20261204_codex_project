@@ -14,6 +14,7 @@
 | 006 | [思想经纬](./projects/006-sixiang-timeline/) | 从史前聚落到当代，沿中国思想史时间线读学派的争论、传承与变化。用原典和真实案例追踪思想怎样影响社会，并与海外同期思想对读，联系今天的实际问题。 | 已发布 | [打开思想时间线](https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline) |
 | 007 | [华夏文明创新与社会跃迁](./projects/007-huaxia-innovation-timeline/)（《华夏纪事》子项目） | 从早期农业聚落读到数字时代，用九个阶段、77 条展签追踪制度、技艺和观念怎样运转，如何改变生产、生活与参与机会。可按七个领域对读，每条展签附出处。 | 已发布 | [打开创新时间线](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#timeline) · [跨时代对照](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#insights) |
 | 008 | [艺术、思想与发现](./projects/008-art-civilization-chronicle/) | 从史前到 21 世纪，沿 12 个时期读中国和海外的 1000 个案例。追踪作品、思想和研究怎样被翻译、改写、演出、教授或采用，又怎样改变人的表达、日常生活与公共制度。每项附出处和证据边界。 | 已发布 | [打开年代长卷](https://yydshly.github.io/20261204_codex_project/008-art-civilization-chronicle/#timeline) · [专题追读](https://yydshly.github.io/20261204_codex_project/008-art-civilization-chronicle/#guides) |
+| 009 | [钱的来路 · 中外货币史](./projects/009-money-timeline/) | 沿七个时期看钱从早期计价、金银铜钱和纸钞走到银行账户、手机支付与数字货币。用中外同期案例和实物说明每次为什么变、钱怎么发行和验真、旧钱怎样换回，以及普通人如何付款、找零和收款。 | 已发布 | [打开货币时间线](https://yydshly.github.io/20261204_codex_project/009-money-timeline/#timeline) · [我们的理解](https://yydshly.github.io/20261204_codex_project/009-money-timeline/#approach) |
 
 [在线项目索引](https://yydshly.github.io/20261204_codex_project/#project-index)
 

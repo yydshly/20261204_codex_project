@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b23">
+  <meta name="description" content="沿七个时期读中外货币史。从早期计价、金银铜钱和纸钞，到钱庄、银行账户、手机支付与数字货币。用实物、场景、流程和同期史料看人们怎样用钱。">
+  <title>钱的来路 · 中外货币史</title>
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/009-money-timeline/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261205-project">
+  <link rel="stylesheet" href="research.css?v=20261203-reading">
+  <link rel="stylesheet" href="timeline.css?v=20261203-scenes-seven">
+  <link rel="stylesheet" href="money-landscape.css?v=20261203-exhibits">
+  <link rel="stylesheet" href="transfer.css">
+  <script src="data-china.js?v=20261203-reading" defer></script>
+  <script src="data-world.js?v=20261203-reading" defer></script>
+  <script src="data-exhibits.js?v=20261203-exhibits" defer></script>
+  <script src="data-circulation.js" defer></script>
+  <script src="data-exchanges.js" defer></script>
+  <script src="data-money-landscape-early.js" defer></script>
+  <script src="data-money-landscape-medieval.js" defer></script>
+  <script src="data-money-landscape-late.js" defer></script>
+  <script src="data-money-landscape-modern.js" defer></script>
+  <script src="data-money-shapes.js" defer></script>
+  <script src="data-money-diagram-early.js?v=20261203-exhibits" defer></script>
+  <script src="data-money-diagram-middle.js?v=20261203-exhibits" defer></script>
+  <script src="data-money-diagram-recent.js?v=20261203-exhibits" defer></script>
+  <script src="data-money-scenes.js?v=20261203-scenes-seven" defer></script>
+  <script src="app.js?v=20261203-scenes-seven" defer></script>
+  <script src="research.js" defer></script>
+  <script src="transfer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">跳到历史时间线</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">币史手记</a>
+      <nav aria-label="主导航">
+        <a class="main-link" href="#timeline">历史时间线</a>
+        <button class="nav-link" data-open="sources">史料索引</button>
+        <button class="guide-button" data-open="guide"><span data-icon="book"></span>阅读指南</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-engraving" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="timeline-range">约公元前 7500 年至今</p>
+          <h1 id="hero-title">钱的来路</h1>
+          <p>从海贝、铸币和纸钞，到银行存款与数字货币。<br class="desktop-break">沿中外时间线，看人们用什么钱、怎样付出去、为什么愿意收。</p>
+          <div class="hero-actions">
+            <a href="#origins" class="enter"><span data-icon="route"></span>从铸币以前读起</a>
+            <a href="#approach" class="hero-approach">我们的理解</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/coin-study.webp" alt="一枚有方孔的中国铜钱，与一枚带侧面人像的地中海古银币并置" width="1536" height="1024" fetchpriority="high">
+          <figcaption>方孔铜钱与肖像银币 <b>·</b> AI 形制示意</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-bar">
+        <div>
+          <h2 id="timeline-title">中外货币时间线</h2>
+          <p>从一笔日常买卖读起。看看价钱怎么写、付款时交出什么，以及收款人最后拿到什么。各期的中外案例都附有史料。</p>
+        </div>
+        <button class="timeline-search" type="button" data-open="sources" data-search-mode="events"><span data-icon="search"></span>查找事件</button>
+      </div>
+      <label class="timeline-jump" for="stage-jump">跳转年代或专题 <span class="select-shell"><select id="stage-jump"></select></span></label>
+      <div class="timeline-layout">
+        <aside class="timeline-sidebar" aria-label="年代与专题">
+          <nav id="era-nav" aria-label="年代目录"></nav>
+        </aside>
+        <div class="timeline-stream" id="chapters"></div>
+      </div>
+      <noscript>请启用浏览器的 JavaScript 以阅读中外货币史时间线。</noscript>
+    </section>
+
+    <section class="wrap project-approach" id="approach" aria-labelledby="approach-title">
+      <h2 id="approach-title">我们的理解</h2>
+      <p class="approach-lead">用一笔买卖读钱的历史。每到一个时期，先问价钱怎样算、付款交出什么、收款怎样确认到手，再看是什么促成了改变。</p>
+      <dl class="approach-questions">
+        <div>
+          <dt>什么东西能用来付钱？</dt>
+          <dd>在铸币出现以前，人们已用谷物计价、用泥板记账。后来铜钱可以数，银块通常要过秤，纸票还要看谁签发、能否兑付。不同形式可以在同一个市场并用。<a href="#origins-evidence">看早期证据</a></dd>
+        </div>
+        <div>
+          <dt>钱为什么换，换了谁能用？</dt>
+          <dd>零钱不足、携带不便或旧钱难以辨认，都会促成新做法。新钱到了柜台，还要看商家是否愿收、怎样找零、旧币能否换回。<a href="#exchange-renminbi-euro-followup">看换币交接实录</a></dd>
+        </div>
+        <div>
+          <dt>一笔钱怎样从甲地到乙地？</dt>
+          <dd>票号分号核对汇票，银行通过账户记账，手机能发出付款指令。每换一种办法，就重新问谁收钱、谁对账、收款人怎样确认到账。<a href="#payment-flow">对照三种收款流程</a></dd>
+        </div>
+      </dl>
+      <p class="approach-evidence">同一时期选取中外可查的案例对读。日期、数字和原始口径随案例标出，史料缺失处注明。馆藏实物、AI 复原和演示用的假设金额均有标记。</p>
+      <nav class="approach-links" aria-label="项目与关联阅读">
+        <strong>关联阅读</strong>
+        <a href="https://yydshly.github.io/20261204_codex_project/005-huaxia-chronicle/#household-and-tax">华夏纪事 · 一家人怎样交税服役</a>
+        <a href="https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#timeline">华夏文明 · 创新与社会跃迁</a>
+        <a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/009-money-timeline">项目整理说明</a>
+      </nav>
+    </section>
+
+    <template id="chapter-topics">
+      <section class="inset-topic" id="origins-evidence" tabindex="-1" aria-labelledby="origins-evidence-title">
+        <h4 id="origins-evidence-title">怎样判断一件古物有没有当过钱？</h4>
+        <p>出土物品和交易文书提供不同的证据。</p>
+        <details class="topic-disclosure"><summary>展开证据说明</summary><p>随葬品或饰物能说明某种材料受到重视。交易记录、价格或债务文书能更直接地说明它有没有用于支付。现存最早的材料能告诉我们某种做法在当时已经出现。</p></details>
+      </section>
+      <section class="inset-topic" id="paper-small-change" tabindex="-1" aria-labelledby="paper-small-change-title">
+        <h4 id="paper-small-change-title">银钱不够时，纸票能补上吗？</h4>
+        <p>1853 年清廷借纸票支付官款。1862 年美国把纸票印成小额面值来补零钱。两地的票到了柜台，要解决的麻烦各不相同。</p>
+        <details class="topic-disclosure">
+          <summary>对照新票面额、柜台收取和后来兑付</summary>
+          <div class="exchange-cases">
+            <article class="exchange-case china">
+              <p class="exchange-date">1853 年起</p>
+              <h5>清朝 · 户部官票与大清宝钞</h5>
+              <dl>
+                <div><dt>为什么印纸票</dt><dd>军饷吃紧，银钱也难调运。清廷印发两种票，官票按银两计，宝钞按制钱文数计。章程定官票银 <strong>1 两折宝钞 2,000 文</strong>，指定税课和官款准按五成搭交纸票。</dd></div>
+                <div><dt>收下能不能换成银钱</dt><dd>官票票面写了兑付银钱。军营随饷发票时，有官员上报王庆坨没有银钱大铺。1854 年王茂荫上奏提议兑给现银、现钱，同年有商人获准在京城开设兑付铺面。各地柜台的接受率缺少统计。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-xianfeng-paper-notes">回看咸丰纸票节点</a></li>
+                <li><a href="https://www.shidianguji.com/book/7514228422403424293/chapter/1l8awq21xgtuq" target="_blank" rel="noopener noreferrer">《顺天府志》所收咸丰上谕和章程</a></li>
+                <li><a href="https://img.dpm.org.cn/Uploads/pdf/1949/T00005_00.pdf#page=1" target="_blank" rel="noopener noreferrer">故宫博物院 · 官票和宝钞实物</a></li>
+                <li><a href="https://www.dswxyjy.org.cn/n1/2019/0617/c427184-31157978.html" target="_blank" rel="noopener noreferrer">王茂荫《再议钞法折》引文</a></li>
+              </ul>
+            </article>
+            <article class="exchange-case world">
+              <p class="exchange-date">1862 年 8 月 21 日起</p>
+              <h5>美国 · 小额零钱纸票</h5>
+              <dl>
+                <div><dt>为什么印成几美分</dt><dd>内战中硬币短缺。联邦财政部让纸票填补小额现金的缺口，首期发出 <strong>5、10、25、50 美分</strong>四种邮票式纸票，能用于小额结账。印钞局估计首期制成票的面额合计约 2,022 万美元，统计的是制成的票。</dd></div>
+                <div><dt>硬币供应恢复后怎么办</dt><dd>1876 年 4 月 17 日，国会授权通过地方国库分支和公共存款机构，用小额银币等值收兑纸票。7 月的联合决议规定，财政部收取用来缴纳联邦款项的这类纸票后，按规定回收销毁。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-us-fractional-currency">回看美国零钱纸票节点</a></li>
+                <li><a href="https://www.bep.gov/media/1076/download?inline=#page=2" target="_blank" rel="noopener noreferrer">美国财政部印钞局 · 首期面额、日期和产量</a></li>
+                <li><a href="https://americanhistory.si.edu/collections/object/nmah_1590356" target="_blank" rel="noopener noreferrer">史密森尼学会 · 首期纸票实物</a></li>
+                <li><a href="https://www.govinfo.gov/content/pkg/STATUTE-19/pdf/STATUTE-19-Pg33.pdf" target="_blank" rel="noopener noreferrer">美国国会 · 1876 年 4 月收兑规定</a></li>
+                <li><a href="https://www.govinfo.gov/content/pkg/STATUTE-19/pdf/STATUTE-19-Pg215-2.pdf#page=1" target="_blank" rel="noopener noreferrer">美国国会 · 1876 年 7 月注销规定</a></li>
+              </ul>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section class="inset-topic" id="silver-by-count" tabindex="-1" aria-labelledby="silver-by-count-title">
+        <h4 id="silver-by-count-title">白银怎样从过秤到按枚收付？</h4>
+        <p>银锭要核重量和成色。商家收熟悉的银币时可以按枚算。银币种类并用的年月里，两种办法常在同一市场碰到。</p>
+        <details class="topic-disclosure">
+          <summary>看称银秤、验银戳、机铸银元和旧账换算</summary>
+          <ol class="topic-journey">
+            <li>
+              <span class="topic-date">19 世纪</span>
+              <div>
+                <h5>收银先过秤，收陌生银币还要验</h5>
+                <p>银两按重量和成色核算。大英博物馆并列展出便携称银秤与一枚 1862 年铸造、后来打上中文验银戳的墨西哥八里亚尔银币。验银留下的记号和铸币厂打出的面文，都能帮助经手的人判断这枚钱。</p>
+                <p class="topic-case-links"><a class="research-link" href="https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf#page=111" target="_blank" rel="noopener noreferrer">大英博物馆 · 称银秤与验银戳实物</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="topic-date">1882—1890 年</span>
+              <div>
+                <h5>同年代的三种机器铸银币</h5>
+                <p>可并看日本 1882 年一圆、墨西哥 1889 年八里亚尔和广东 1890 年机铸银元。广东银元标「库平七钱二分」，大英博物馆所录这一枚实测 <strong>26.94 克</strong>。币面写法说明规格，单枚实测说明该件藏品重量。要确认不同银币在同一家店换多少，还需当地账簿或报价。</p>
+                <p class="topic-case-links"><a class="research-link" href="#event-east-asian-silver-coins">日本和墨西哥银币</a><a class="research-link" href="#event-guangdong-silver-dollar">广东机铸银元</a><a class="research-link" href="https://www.britishmuseum.org/sites/default/files/2021-05/large_print_guide_room_67_korea.pdf#page=116" target="_blank" rel="noopener noreferrer">三地藏品图录</a><a class="research-link" href="https://researchonline.rca.ac.uk/6085/1/China_s_1800s_FINAL.pdf#page=167" target="_blank" rel="noopener noreferrer">广东银元实物测量 · 图 151a</a></p>
+              </div>
+            </li>
+            <li>
+              <span class="topic-date">1933 年 4 月</span>
+              <div>
+                <h5>连契约、票据和旧账一起改用元</h5>
+                <p>财政部 4 月 5 日发布告，自 4 月 6 日起公私收付与新立契约等一律改用银币。上海旧账按规元银<strong>每 7 钱 1 分 5 厘折银币 1 元</strong>，外地先按 4 月 5 日当地对上海的汇价折合规元。《申报》记载，上海钱庄和银行停开银两票据，已开出的票则在背面注明折合多少银元。</p>
+                <p class="topic-case-links"><a class="research-link" href="#event-silver-dollar-reform">回到废两改元节点</a><a class="research-link" href="https://zh.wikisource.org/zh-hans/%E7%94%B3%E5%A0%B1/1933/04/06" target="_blank" rel="noopener noreferrer">1933 年 4 月 6 日《申报》· 财政部电文与上海换账记录</a></p>
+              </div>
+            </li>
+          </ol>
+        </details>
+      </section>
+      <section class="inset-topic" id="banking" tabindex="-1" aria-labelledby="banking-title">
+        <h4 id="banking-title">从凭票兑款到银行账户</h4>
+        <p>钱庄、票号和新式银行曾长期并存。沿着商人付货款、居民存零钱这两件事，看凭证交给谁、账在哪里结清。</p>
+        <details class="topic-disclosure">
+          <summary>展开同期对照、邮储数据与机构沿革</summary>
+          <div id="banking-comparisons"></div>
+          <div class="institution-grid" id="banking-cards"></div>
+          <details class="research-note">
+            <summary>拿着庄票和票号汇票，分别去哪儿收款？</summary>
+            <p>1916 年《申报》记载，上海商户可以拿庄票结货款，收票人再看约定是即期取款，还是等几天。平遥票号的汇票则写明异地兑付安排，收款人到约定的分号支银，分号核对密押再付款。</p>
+            <p><a class="research-link" href="#event-shanghai-zhuangpiao">查《申报》中的庄票</a> · <a class="research-link" href="#event-rishengchang">查日昇昌的异地汇兑</a></p>
+          </details>
+          <p class="topic-case-links"><a class="research-link" href="#payment-flow">接着读：一笔异地款怎样从凭票领到手机到账</a></p>
+        </details>
+      </section>
+      <section class="inset-topic" id="wartime-currency" tabindex="-1" aria-labelledby="wartime-currency-title">
+        <h4 id="wartime-currency-title">战时，手里的钱在哪里还能用？</h4>
+        <p>抗战中的陕甘宁边区和日占时期的菲律宾，都出现了在特定地区使用的纸票。居民拿到一张票，要弄清楚谁发的、哪里认它、停用后谁接收。</p>
+        <details class="topic-disclosure">
+          <summary>对照发行、找零与旧票收兑</summary>
+          <div class="exchange-cases">
+            <article class="exchange-case china">
+              <p class="exchange-date">1941 年 2 月 18 日至 1945 年</p>
+              <h5>中国 · 陕甘宁边区</h5>
+              <dl>
+                <div><dt>居民拿到什么</dt><dd>边区此前缺小额法币，曾用光华商店代价券找零。封锁加剧后，边区停止法币在区内流通，于 1941 年 2 月 18 日公告首发 <strong>1、5、10 元</strong>边币。</dd></div>
+                <div><dt>旧券去哪儿</dt><dd>2 月 22 日训令要求逐步收回光华券。1942 年政府文件记载，仍有人把光华券当法币拿去兑换。政府再次说明旧券与边币同值，由边区银行接收。延安设交换所挂牌，供办理出区交易所需的货币兑换。</dd></div>
+                <div><dt>后来又换了什么</dt><dd>1944 年 7 月 1 日，边区贸易公司商业流通券开始与边币并用。1945 年 6 月 1 日，商业流通券成为边区本位货币。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-shaan-gan-ning-border-currency">回看边币发行节点</a></li>
+                <li><a href="https://www.12371.cn/2025/07/23/ARTI1753240928342983.shtml" target="_blank" rel="noopener noreferrer">中国共产党历史展览馆 · 首发与旧券收回</a></li>
+                <li><a href="https://www.marxists.org/chinese/pdf/history_of_international/china/14.5.pdf#page=144" target="_blank" rel="noopener noreferrer">陕甘宁边区政府文件 · 光华券兑换通知</a></li>
+                <li><a href="https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923612034547624.pdf#page=188" target="_blank" rel="noopener noreferrer">《陕西省志·金融志》· 商业流通券</a></li>
+              </ul>
+            </article>
+            <article class="exchange-case world">
+              <p class="exchange-date">1942—1945 年发行，战后登记收兑</p>
+              <h5>菲律宾 · 地方应急纸票</h5>
+              <dl>
+                <div><dt>居民拿到什么</dt><dd>日占期间，一些省、市镇的货币委员会印发应急券，供地方支付。伊利诺伊大学博物馆收有高山省阿帕尧 1942—1943 年间的 <strong>1 比索</strong>应急票。</dd></div>
+                <div><dt>旧券去哪儿</dt><dd>1944 年 11 月 18 日的行政命令在已解放地区启用「胜利比索」。战前国库券可等值兑换，获授权的地方应急券要核验，日军票与未经授权的地方券停止作为法定支付手段。</dd></div>
+                <div><dt>等到战后还能换吗</dt><dd>1946 年法律要求持券人登记并交存。1949 年法案规定，已登记、获核准的部分早期发行券按面额兑付，另一些合资格券按金额分段，其中首 500 比索全额兑付。实际领款时，要把登记交存凭证交给相应的省、市或镇司库。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-philippine-guerrilla-notes">回看菲律宾地方券节点</a></li>
+                <li><a href="https://www.spurlock.illinois.edu/collections/search-collection/details.php?a=1992.23.1662" target="_blank" rel="noopener noreferrer">伊利诺伊大学博物馆 · 1 比索实物</a></li>
+                <li><a href="https://lawphil.net/executive/execord/eo1944/eo_25_1944.html" target="_blank" rel="noopener noreferrer">菲律宾 · 1944 年第 25 号行政命令</a></li>
+                <li><a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/9524" target="_blank" rel="noopener noreferrer">菲律宾 · 1946 年登记法</a></li>
+                <li><a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/25138" target="_blank" rel="noopener noreferrer">菲律宾 · 1949 年第 369 号收兑法</a></li>
+              </ul>
+            </article>
+          </div>
+          <p class="topic-intro">存世纸票和公告能核对票面和收兑规则。各地商家的实际接受率、回收旧券的最终处置，现有材料缺少直接记录。</p>
+        </details>
+      </section>
+      <section class="inset-topic" id="renminbi-series" tabindex="-1" aria-labelledby="renminbi-series-title">
+        <h4 id="renminbi-series-title">五套人民币怎样接续发行？</h4>
+        <p>从各地旧币换成第一套人民币，到后来的同面额换版。发行、停用和停兑各有自己的日期。</p>
+        <details class="topic-disclosure">
+          <summary>对照五套人民币的发行、并用与退市</summary>
+          <ol class="topic-journey">
+            <li><span class="topic-date">1948 年起</span><div><h5>第一套逐步进入各地</h5><p>先在部分解放区发行，各地旧币按规定比价逐步收兑。1951 年 4 月，东北币按 9.5 元折 1 元第一套人民币，新旧票券暂时并用。进关火车乘客可在山海关换小额旧券，联合办事处保留到 4 月底。</p><p class="topic-case-links"><a class="research-link" href="#event-first-renminbi">首发布告</a><a class="research-link" href="#event-northeast-currency-exchange">东北收兑</a><a class="research-link" href="https://cn.govopendata.com/renminribao/1951/04/05/1/" target="_blank" rel="noopener noreferrer">《人民日报》· 山海关小额兑换安排</a></p></div></li>
+            <li><span class="topic-date">1955 年起</span><div><h5>第二套把 1 万旧元换成 1 新元</h5><p>现金、存款和标价同时按比价折算。第一套分券别停用、停兑，5 万和 1 万元旧券先退出，其余券别随后收兑。</p><p class="topic-case-links"><a class="research-link" href="#event-renminbi-redenomination">第二套发行命令</a><a class="research-link" href="#exchange-renminbi-franc-followup">看首日找零与停兑日期</a></p></div></li>
+            <li><span class="topic-date">1962 年起</span><div><h5>第三套与第二套等值并用</h5><p>先发一角纸币，随后陆续投放不同面额。1980 年追加四种硬币。2000 年 7 月 1 日，第三套结束市场流通。</p><p class="topic-case-links"><a class="research-link" href="#event-third-renminbi">第三套首发</a><a class="research-link" href="#exchange-renminbi-australia">与澳大利亚十进制换币对读</a><a class="research-link" href="#event-third-rmb-withdrawal">退市与舟山补兑</a></p></div></li>
+            <li><span class="topic-date">1987 年起</span><div><h5>第四套先发 50 元和 5 角</h5><p>银行在日常支款时投放新版，原有票券仍等值使用。2018 年公告所列部分第四套券别退出，集中兑换结束后改由指定网点办理。</p><p class="topic-case-links"><a class="research-link" href="#event-fourth-renminbi">第四套发行通告</a><a class="research-link" href="#event-fourth-rmb-withdrawal">部分券别退市</a></p></div></li>
+            <li><span class="topic-date">1999 年起</span><div><h5>第五套从新版百元券发起</h5><p>随后陆续投放其他面额，又有 2019 年等版次更新。2019 年版与仍在流通的同面额人民币等值使用。</p><p class="topic-case-links"><a class="research-link" href="#event-fifth-renminbi">第五套发行令</a><a class="research-link" href="#event-renminbi-2019">2019 年更新公告</a></p></div></li>
+          </ol>
+        </details>
+      </section>
+      <section class="inset-topic" id="purchasing-power" tabindex="-1" aria-labelledby="purchasing-power-title">
+        <h4 id="purchasing-power-title">同一份钱，能买多少米？</h4>
+        <p>从上海收兑旧币读到萧山米价，再用 1955 年换版和中英购粮凭证解释人们手里的钱能做什么。</p>
+        <details class="topic-disclosure">
+          <summary>展开人民币流通、米价与换版</summary>
+          <p class="topic-intro">1949 年 5 月，上海开始用人民币计价并收兑金圆券。银行随即恢复票据交换和存贷款等业务。人们改用人民币付账之后，钱能买多少依然取决于当天的市价。</p>
+          <p class="topic-case-links"><a class="research-link" href="#event-shanghai-rmb-adoption">查上海收兑旧币</a><a class="research-link" href="#event-value-linked-bond">看 1950 年的折实公债</a><a class="research-link" href="#bank-money">看利率怎样影响借款和物价</a></p>
+          <div class="data-card topic-evidence">
+            <h5 id="xiaoshan-price-title">1949 年萧山大米价格</h5>
+            <p id="xiaoshan-price-scope">同一地方史记录，每 50 公斤大米以第一套人民币计价。原表述未注明品种和批零渠道。</p>
+            <table aria-labelledby="xiaoshan-price-title" aria-describedby="xiaoshan-price-scope">
+              <thead><tr><th scope="col">日期</th><th scope="col">价格（旧人民币元）</th></tr></thead>
+              <tbody><tr><th scope="row">5 月 12 日</th><td>2,400</td></tr><tr><th scope="row">7 月 18 日</th><td>29,333</td></tr><tr><th scope="row">8 月 15 日</th><td>18,000</td></tr><tr><th scope="row">9 月 29 日</th><td>16,000</td></tr><tr><th scope="row">11 月 25 日</th><td>61,333</td></tr></tbody>
+            </table>
+            <p class="data-reading">固定拿 2,400 旧元，按这些报价折算，5 月 12 日可买 50 公斤，7 月 18 日约可买 4.09 公斤。这是按市价比例算出的购买量。</p>
+            <p>当地史料记下了物资短缺和初夏洪涝。这组价格也记录到夏季回落、入冬再涨的过程。</p>
+            <ul class="data-sources"><li><a class="research-link" href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2243/site/attach/0/ab967ed1e73743c4bf5355f992c8a967.pdf#page=24" target="_blank" rel="noopener noreferrer">《中国共产党萧山历史》印页 024</a></li></ul>
+          </div>
+          <div class="topic-reading"><h5>1955 年，工资和标价一起换单位</h5><p>新人民币 1 元折合旧币 1 万元。假设一份工资是 30 万旧元，一份米标价 3 万旧元，换版后账上分别写作 30 元和 3 元。按同一比例换算，买这份米都占工资的 10%。</p><p class="topic-case-links"><a class="research-link" href="#event-renminbi-redenomination">查财政部换版记录</a><a class="research-link" href="https://mzj.sh.gov.cn/lnb-xw/20241224/f5eb83e11b3a44f696db25baea0f4237.html" target="_blank" rel="noopener noreferrer">看一户上海人家的旧元与新元账簿</a></p></div>
+          <div class="banking-case quote-pair">
+            <h5>1954—1955 年，有钱之后还需要什么？</h5>
+            <div class="banking-case-pair">
+              <div><span class="region-label china">中国 · 1955 年</span><p>市镇居民到指定粮店买定量供应的粮食，要凭供应证。符合条件的外出人员可用全国粮票。货币用来按价付款，票证说明能买的资格和数量。</p><a class="research-link" href="#event-grain-ration-coupons">查市镇粮食供应凭证办法</a></div>
+              <div><span class="region-label world">英国 · 1954 年</span><p>英国撤销肉类等剩余食品配给。此前，配给资格限制了家庭能买多少。取消后，家庭可按商店的供货和价格购买。</p><a class="research-link" href="#event-uk-rationing-ends">查英国废止配给法令</a></div>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="inset-topic" id="bank-money" tabindex="-1" aria-labelledby="bank-money-title">
+        <h4 id="bank-money-title">银行怎样创造存款？</h4>
+        <p>用一笔 100 元的示例贷款，追踪存款的产生、跨行转移和还本。</p>
+        <details class="topic-disclosure">
+          <summary>打开 100 元贷款演示</summary>
+          <div class="lesson">
+            <div class="lesson-steps" role="group" aria-label="选择存款变化步骤">
+              <button type="button" data-step="0" aria-pressed="true">发放贷款</button>
+              <button type="button" data-step="1" aria-pressed="false">跨行付款</button>
+              <button type="button" data-step="2" aria-pressed="false">归还本金</button>
+            </div>
+            <div id="lesson-result" aria-live="polite"></div>
+          </div>
+          <div class="topic-reading bank-constraints">
+            <h5>银行为什么不能无限放贷？</h5>
+            <p>基础货币包括央行发行的现金和银行存在央行的准备金。这里的准备金可以理解为银行之间在央行账上结账用的钱。</p>
+            <dl>
+              <div><dt>跨行付款要结账</dt><dd>借款人把钱付给其他银行的客户时，放贷银行需要可用的结算资金，也要留出能应付提款的流动资金。</dd></div>
+              <div><dt>坏账要有人承担</dt><dd>借款可能收不回来。银行要评估能不能收回，还须按监管要求保有吸收损失的资本，并满足流动性要求。</dd></div>
+              <div><dt>利率改变借款成本</dt><dd>央行会根据物价等情况调整政策利率，影响银行和客户的借款成本。物价涨得过快时，加息通常会让借款和支出降温。</dd></div>
+            </dl>
+            <p class="topic-case-links"><a class="research-link" href="#event-bank-of-england">回看早期银行与金属兑付</a><a class="research-link" href="https://www.bankofengland.co.uk/speech/2024/may/andrew-bailey-lecture-london-school-of-economics-charles-goodhart" target="_blank" rel="noopener noreferrer">英格兰银行 · 准备金怎样用于结算</a><a class="research-link" href="#purchasing-power">看物价怎样改变一笔钱能买多少米</a></p>
+          </div>
+          <a class="index-source" href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener noreferrer">英格兰银行《现代经济中的货币创造》</a>
+        </details>
+      </section>
+      <section class="inset-topic" id="card-payments" tabindex="-1" aria-labelledby="card-payments-title">
+        <h4 id="card-payments-title">银行卡怎样走到商店柜台？</h4>
+        <p>拿着银行卡，可以先取钞票再付，也可以在受理该卡的店里直接付款。后一种由银行和支付网络结算货款。</p>
+        <details class="topic-disclosure">
+          <summary>对照 1986 年中国长城卡与美国 Discover</summary>
+          <div class="exchange-cases">
+            <article class="exchange-case china">
+              <p class="exchange-date">1986 年 10 月 · 中国</p>
+              <h5>中国银行长城卡</h5>
+              <dl>
+                <div><dt>怎样推广</dt><dd>中行先在北京试发，10 月开始推广以人民币统一结算的长城信用卡。要在店里用卡，还要找到特约商户。</dd></div>
+                <div><dt>柜台怎样确认</dt><dd>一位亲历者回忆，早期收银员用压卡机把凸起的卡号拓在单据上，电话向银行取授权码，再请顾客签字。中行大事记记载，1988 年开始向签约商户提供电子交易受理终端。</dd></div>
+                <div><dt>哪些店能收</dt><dd>受理长城信用卡的商户由 1988 年的 <strong>1,638 家</strong>增加到 1992 年末的 <strong>11,233 家</strong>。同一时点长城系列发卡量为 60.63 万张，包含提款卡等多种产品。统计范围为中国银行自身业务。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-great-wall-card">长城卡推广节点</a></li>
+                <li><a href="https://www.boc.cn/aboutboc/ab7/200809/t20080926_6896.html" target="_blank" rel="noopener noreferrer">中国银行 · 发行与商户受理统计</a></li>
+                <li><a href="https://www.boc.cn/aboutboc/ab5/201107/t20110728_1479809.html" target="_blank" rel="noopener noreferrer">中国银行 · 人民币结算与电子受理终端</a></li>
+                <li><a href="https://www.chinawriter.com.cn/n1/2023/1019/c418954-40098987.html" target="_blank" rel="noopener noreferrer">张仲全回忆 · 柜台压卡、电话授权和签字</a></li>
+              </ul>
+            </article>
+            <article class="exchange-case world">
+              <p class="exchange-date">1986 年 3 月 · 美国</p>
+              <h5>Discover 信用卡</h5>
+              <dl>
+                <div><dt>怎样推广</dt><dd>西尔斯在 1985 年先做地区试点，次年 3 月向全国发卡。用免年费和消费返现吸引顾客，并以较低受理费争取商户。</dd></div>
+                <div><dt>柜台怎样确认</dt><dd>在受理商户购物时，交易由 Discover 的系统授权和结算，顾客之后向发卡方还账单。柜台验的是这笔购买能否获批。</dd></div>
+                <div><dt>发出了多少张卡</dt><dd>美国联邦上诉法院的判决记载，1991 年约已发出 <strong>2,400 万张</strong> Discover 卡。这是发卡数，能刷卡的商户和实际交易笔数需另查。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-discover-card">Discover 全国发行节点</a></li>
+                <li><a href="https://www.sec.gov/Archives/edgar/data/894329/000095013702002406/c69080ex99.txt" target="_blank" rel="noopener noreferrer">Discover 招募说明书 · 全国发卡与结算网络</a></li>
+                <li><a href="https://www.govinfo.gov/content/pkg/USCOURTS-ca10-93-04105/pdf/USCOURTS-ca10-93-04105-0.pdf#page=6" target="_blank" rel="noopener noreferrer">美国联邦第十巡回上诉法院 · 推广方式与发卡数</a></li>
+                <li><a href="https://www.justice.gov/sites/default/files/atr/legacy/2006/11/03/p-1234.pdf#page=28" target="_blank" rel="noopener noreferrer">美国司法部诉讼材料 · 交易授权与清算</a></li>
+              </ul>
+            </article>
+          </div>
+          <div class="topic-reading quote-pair">
+            <h5>同一笔购物，钱从哪里出？</h5>
+            <ul>
+              <li><strong>取现再付。</strong> 钱先从个人存款账户取成钞票，再在店里交现金。</li>
+              <li><strong>借记卡消费。</strong> 从个人存款账户扣款，由机构结算到商家。</li>
+              <li><strong>信用卡消费。</strong> 购物使用发卡方给的信用额度，顾客收到对账单后按约还款。</li>
+            </ul>
+            <p>以上是三种常见操作。中行材料能核对早期长城卡的发行和受理范围。各地柜台的使用调查、不同版次的完整申领和还款条款尚需更多档案。</p>
+            <p class="topic-case-links"><a class="research-link" href="#event-zhuhai-atm">珠海提款卡</a><a class="research-link" href="#event-unionpay">银行卡跨行联网</a><a class="research-link" href="#event-qr-payments">扫码付款</a><a class="research-link" href="https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/" target="_blank" rel="noopener noreferrer">美国消费者金融保护局 · 借记与信用</a></p>
+          </div>
+        </details>
+      </section>
+      <section class="inset-topic" id="banking-life" tabindex="-1" aria-labelledby="banking-life-title">
+        <h4 id="banking-life-title">工资怎样走进银行账户？</h4>
+        <p>从单位代发工资，到 ATM、网银和手机银行，跟着普通人的账户看银行怎样数字化。</p>
+        <details class="topic-disclosure">
+          <summary>展开银行账户进入日常生活的过程</summary>
+          <ol class="topic-journey">
+            <li><span class="topic-date">1980 年代起</span><div><h5>工资直接记进账户</h5><p>1984 年人民银行专门行使央行职能，工商信贷和储蓄业务由新成立的工商银行承接。此后部分企业委托银行发工资，职工可以查余额、按需取现。英国家庭也经历了从现金发薪向支票或账户转账的变化。</p><p class="topic-case-links"><a class="research-link" href="#event-pboc-central-bank">央行与商业银行的分工</a><a class="research-link" href="#event-icbc-payroll">中国代发工资档案</a><a class="research-link" href="#event-uk-payroll-bank">英国发薪方式调查</a></p></div></li>
+            <li><span class="topic-date">2001—2002 年</span><div><h5>离开柜台也能用存款</h5><p>有了联网的账户，ATM 可以读取余额并发钞，网银可以用账户汇款或缴费。中国银联成立后，跨行联网又把更多银行卡和商户的收款终端接起来。</p><p class="topic-case-links"><a class="research-link" href="#event-china-online-banking">工行 2001 年年报</a><a class="research-link" href="#event-unionpay">银行卡跨行联网</a></p></div></li>
+            <li><span class="topic-date">2008 年起</span><div><h5>网银互通，付款入口再搬到手机</h5><p>英国和中国先后上线新的跨行支付系统，让银行更快传递付款指令。进入手机银行之后，人们在屏幕上查余额、授权付款，银行和清算网络继续负责扣款、入账和机构间结算。</p><p class="topic-case-links"><a class="research-link" href="#event-faster-payments">英国 Faster Payments</a><a class="research-link" href="#event-ibps-launch">中国网银跨行清算</a><a class="research-link" href="#payment-flow">看这笔款怎样到账</a></p></div></li>
+          </ol>
+          <div class="banking-case">
+            <h5>接近同一时期的两份发薪记录</h5>
+            <div class="banking-case-pair">
+              <div><span class="region-label china">中国 · 工商银行</span><p>工行全年代发工资额从 1989 年的 <strong>50 亿元</strong>增至 2002 年的 <strong>4,935 亿元</strong>。2002 年服务 6,459 万名职工，金额为名义人民币，统计范围是工行自身业务。</p><a class="research-link" href="#event-icbc-payroll">查工行统计</a></div>
+              <div><span class="region-label world">英国 · 雇员调查</span><p>英国以现金领工资的雇员占比从 1970 年代末的<strong>过半</strong>降至 2003 年的 <strong>7%</strong>。其他发薪渠道包括支票和账户转账。</p><a class="research-link" href="#event-uk-payroll-bank">查英国调查</a></div>
+            </div>
+          </div>
+          <p class="topic-intro">工行记录衡量一家银行的代发规模，英国调查衡量现金领薪比重。两份资料各自说明发薪习惯怎样变。</p>
+        </details>
+      </section>
+      <section class="inset-topic" id="platform-payment" tabindex="-1" aria-labelledby="platform-payment-title">
+        <h4 id="platform-payment-title">网购付了款，商家什么时候收到？</h4>
+        <p>沿一笔淘宝担保交易，分清买家扣款、平台放款和机构间清算。</p>
+        <details class="topic-disclosure">
+          <summary>展开网购付款流程与同期对照</summary>
+          <p class="topic-intro">淘宝在 2003 年上线担保交易。以下三步以阿里巴巴 2014 年招股书披露的典型流程为例。</p>
+          <ol class="topic-journey">
+            <li><span class="topic-date">买家下单</span><div><h5>买家授权付款</h5><p>买家选择支付宝余额、银行卡或网上银行等方式付款。平台先把款项置于担保安排下，卖家看到已付款的通知后发货。</p></div></li>
+            <li><span class="topic-date">收货之前</span><div><h5>平台跟踪订单和这笔款</h5><p>钱先交了，商家还没收到这笔货款。平台按订单状态管理放款条件，让买家有时间检查商品。</p></div></li>
+            <li><span class="topic-date">收货之后</span><div><h5>符合条件后，平台放款给卖家</h5><p>买家验货确认，或约定期限内未提出异议，款项才按规则释放给卖家。卖家提现到银行账户又是一步。</p></div></li>
+          </ol>
+          <p class="topic-case-links"><a class="research-link" href="#event-alipay-escrow">查淘宝担保交易节点</a><a class="research-link" href="https://www.sec.gov/Archives/edgar/data/1577552/000119312514184994/d709111df1.htm" target="_blank" rel="noopener noreferrer">阿里巴巴招股书第 165 页</a></p>
+          <div class="banking-case">
+            <h5>2002—2003 年，平台怎样帮陌生人网上交易？</h5>
+            <div class="banking-case-pair">
+              <div><span class="region-label china">中国 · 淘宝担保交易</span><p>先保管款项，按收货确认等订单条件放款。这里解决的是买家担心先付款却收不到货的问题。</p><a class="research-link" href="#event-alipay-escrow">查淘宝节点</a></div>
+              <div><span class="region-label world">美国 · eBay 与 PayPal</span><p>PayPal 当时允许通过电子邮件地址收款。用余额或信用卡付款，收款人的 PayPal 余额通常很快入账。电子支票则要等银行系统处理。收取平台余额之后，还可申请转到银行账户。</p><a class="research-link" href="#event-ebay-paypal">查并购档案与支付说明</a></div>
+            </div>
+          </div>
+          <div class="topic-reading"><h5>支付平台背后，机构之间怎样对账？</h5><p>手机把付款入口带到网店和柜台之外。2018 年，许多涉及银行账户的非银行支付业务改由网联或银联处理。平台依订单规则决定何时放款，清算机构则在银行与支付机构之间传递指令和处理清算。</p><p>按人民银行当时披露，截至 2018 年末，支付机构与银行间合作开展的支付业务中，99% 已经由网联或银联处理。</p><p class="topic-case-links"><a class="research-link" href="#event-alipay-mobile">早期手机支付</a><a class="research-link" href="#event-payment-licenses">支付机构管理办法</a><a class="research-link" href="#event-netsunion-clearing">查清算迁移与数据口径</a></p></div>
+        </details>
+      </section>
+      <section class="inset-topic" id="crypto-origins" tabindex="-1" aria-labelledby="crypto-origins-title">
+        <h4 id="crypto-origins-title">加密货币是怎么来的？</h4>
+        <p>银行把自己的账接入网络。同一时期，研究者还在问，能否由网络参与者共同验证一笔付款。</p>
+        <details class="topic-disclosure">
+          <summary>展开从电子现金到比特币、智能合约和稳定币的来路</summary>
+          <ol class="topic-journey">
+            <li><span class="topic-date">1982—2002 年</span><div><h5>先有隐私、时间记录和计算成本的问题</h5><p>查姆设想由银行签发带现金式隐私的电子凭证。另一批研究者给数字文件设计可验证的时间记录，Adam Back 则用计算成本限制垃圾邮件等滥用。比特币论文后来引用了时间戳和 Hashcash 两项研究。</p><p class="topic-case-links"><a class="research-link" href="#event-chaum-ecash">查姆的电子现金</a><a class="research-link" href="#event-digital-timestamps">数字时间戳</a><a class="research-link" href="https://inet.haw-hamburg.de/teaching/ws-2018-19/technik-und-technologie-vernetzter-systeme/papers/hashcash2002.pdf#page=1" target="_blank" rel="noopener noreferrer">Hashcash 论文</a></p></div></li>
+            <li><span class="topic-date">2008—2009 年</span><div><h5>比特币试图让网络防止同一笔钱花两次</h5><p>如果同一笔资产同时被发给两个人，网络要能分辨哪笔有效。数字签名用来验证授权，公开交易记录和工作量证明让网络能核对交易顺序。这套机制处理记录和转移，市场上的价格仍由交易决定。</p><p class="topic-case-links"><a class="research-link" href="#event-bitcoin-proposal">2008 年提出方案</a><a class="research-link" href="#event-bitcoin">2009 年首版程序</a><a class="research-link" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">比特币白皮书</a></p></div></li>
+            <li><span class="topic-date">2015 年</span><div><h5>以太坊让账本也能按条件执行程序</h5><p>开发者可以把条件写进智能合约，例如满足链上的约定后再转移代币。由此，同一个网络能够承载不同的资产和应用。</p><p class="topic-case-links"><a class="research-link" href="#event-ethereum-launch">看以太坊上线节点</a><a class="research-link" href="https://ethereum.org/whitepaper/" target="_blank" rel="noopener noreferrer">以太坊白皮书</a></p></div></li>
+            <li><span class="topic-date">2018—2023 年</span><div><h5>稳定币尝试把代币价格拉回熟悉的货币单位</h5><p>以 USDC 为例，代币在链上转移，发行方用链外储备支持兑付，目标是一枚对应一美元。2023 年部分储备所在的硅谷银行被接管，USDC 的市场价格一度跌破 0.90 美元。要理解它值多少，还要看发行人能否履行兑付承诺。</p><p class="topic-case-links"><a class="research-link" href="#event-usdc-stablecoin">2018 年发行</a><a class="research-link" href="#event-usdc-depeg">2023 年价格波动</a></p></div></li>
+          </ol>
+          <div class="topic-reading"><h5>各地怎样给它定位？</h5><p>2013 年中国五部门文件将比特币定义为特定虚拟商品。2014 年美国国税局说明，联邦税务按财产处理文件所指的虚拟货币。两份文件分别回答了当时的货币地位和税务处理问题。</p><p class="topic-case-links"><a class="research-link" href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2013/art_d7241872221f43708e47fd30ac30eac0.html" target="_blank" rel="noopener noreferrer">中国五部门 2013 年文件</a><a class="research-link" href="https://www.irs.gov/pub/irs-drop/n-14-21.pdf#page=2" target="_blank" rel="noopener noreferrer">美国国税局 2014 年说明</a></p></div>
+          <div class="topic-reading"><h5>人们实际拿它做什么？</h5><p>美联储 2025 年调查中，<strong>9%</strong> 的美国成年人过去一年买入或作为投资持有过加密资产，<strong>2%</strong> 用它消费或付款。两项可以同时选择。这组数据反映美国受访者的使用情况。</p><p class="topic-case-links"><a class="research-link" href="https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf#page=60" target="_blank" rel="noopener noreferrer">查美联储调查表 33</a><a class="research-link" href="#digital-money">对照手机支付、数字人民币和加密资产</a></p></div>
+        </details>
+      </section>
+      <section class="inset-topic" id="payment-flow" tabindex="-1" aria-labelledby="payment-flow-title">
+        <h4 id="payment-flow-title">一笔异地款怎样到手？</h4>
+        <p>从交白银到用手机号汇款。切换年代，先看当时为什么要改，再点节点，对照两地的钱从哪出、谁对账、收款人怎么拿到。</p>
+        <details class="topic-disclosure">
+          <summary>打开中外汇款流程图</summary>
+          <div class="flow-compare" id="transfer-flow"></div>
+          <p class="topic-case-links"><a class="research-link" href="#payment-return">看付款后怎样追回</a><a class="research-link" href="#banking">回看钱庄、票号和银行</a><a class="research-link" href="#cross-border-flow">看跨境汇款怎样换汇</a><a class="research-link" href="#money-data">看日常数字付款调查</a></p>
+        </details>
+        <div class="exchange-subsection" id="payment-return" tabindex="-1">
+          <details class="topic-disclosure">
+            <summary>钱已经转出，出错或受骗后怎样退回？</summary>
+            <p class="topic-intro">转账完成后，收款人可以主动退钱。涉嫌诈骗时，还要经过核查、止付或冻结，再从可返还的款项中退回。对照 2021 年巴西 Pix 与 2022 年中国的处理路径。</p>
+            <ol class="topic-journey">
+              <li>
+                <span class="topic-date">1. 发起核查</span>
+                <div class="exchange-cases">
+                  <article class="exchange-case china"><h5>中国 · 公安受理</h5><p>转账人报告涉嫌电信网络诈骗，提供付款凭证供公安查询资金流向。银行和支付机构配合公安依法采取措施。</p></article>
+                  <article class="exchange-case world"><h5>巴西 · 付款机构受理</h5><p>付款人向自己的银行或支付机构反映情况。符合条件的，由机构通过 Pix 发起特别退回流程。该机制启用时也覆盖部分系统故障。</p></article>
+                </div>
+              </li>
+              <li>
+                <span class="topic-date">2. 尝试拦住资金</span>
+                <div class="exchange-cases">
+                  <article class="exchange-case china"><h5>中国 · 公安决定，机构协助</h5><p>公安机关可按规定紧急止付、快速冻结。冻结后查清资金流向，逐笔核对该返给谁、返多少。</p></article>
+                  <article class="exchange-case world"><h5>巴西 · 支付机构核查</h5><p>收款方机构按规则冻结查得到的可用款项并核查，确认符合退回条件后启动扣款退回。</p></article>
+                </div>
+              </li>
+              <li>
+                <span class="topic-date">3. 返还到付款方</span>
+                <div class="exchange-cases">
+                  <article class="exchange-case china"><h5>中国 · 银行按决定返还</h5><p>办理返还的银行按公安机关的决定，把认定属于受害人的冻结款项汇至指定账户。辽宁省公安厅通报 2024 年全省返还被骗资金 <strong>2.3 亿元</strong>，这是当地全年追赃返还额。</p></article>
+                  <article class="exchange-case world"><h5>巴西 · 经 Pix 原渠道退回</h5><p>符合规定的款项由收款方机构退给付款方。返还多少取决于能否找到可用资金，余额不足时可能只退回一部分。</p></article>
+                </div>
+              </li>
+            </ol>
+            <div class="topic-reading">
+              <h5>预约撤销和到账后退回发生在不同时间</h5>
+              <p>据巴西央行早期报告，预约的 Pix 转账可以在结算日前取消。已经完成的普通误转，可由收款人主动发起全额或部分退回。涉嫌诈骗和系统故障适用各自的查核条件。</p>
+              <p class="topic-case-links"><a class="research-link" href="#event-pix-special-return">巴西 2021 年节点</a><a class="research-link" href="#event-anti-fraud-fund-return">中国 2022 年节点</a><a class="research-link" href="https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2023.pdf#page=11" target="_blank" rel="noopener noreferrer">巴西央行 · 早期预约撤销规则</a><a class="research-link" href="https://www.bcb.gov.br/detalhenoticia/554/noticia" target="_blank" rel="noopener noreferrer">巴西央行 · 特别退回与主动退回</a><a class="research-link" href="https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca" target="_blank" rel="noopener noreferrer">巴西央行 · 核查与部分退回</a><a class="research-link" href="https://ncqsh.nc.gov.cn/ncqsh/qshbmlzyj4/201802/6ed7f7ba8dc54fb0ab29de5e579c0675.shtml" target="_blank" rel="noopener noreferrer">中国 · 冻结资金返还规定</a><a class="research-link" href="https://www.ln.gov.cn/web/spzb/2025nxwfbh/2025010714341029769/index.shtml" target="_blank" rel="noopener noreferrer">辽宁省公安厅 · 2024 年返还额</a></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="inset-topic" id="cross-border-flow" tabindex="-1" aria-labelledby="cross-border-title">
+        <h4 id="cross-border-title">跨境汇 200 美元，收款人拿到多少？</h4>
+        <p>用同一采价窗口、同样从银行账户付款和收款的两份历史报价，看看账单上的手续费和汇率差价。</p>
+        <details class="topic-disclosure">
+          <summary>展开跨境付款、换汇和收款</summary>
+          <ol class="topic-journey">
+            <li><span class="topic-date">美国发起</span><div><h5>付款人选择本金、渠道和收款方式</h5><p>以下两份报价均从银行账户线上发起，汇款本金为 200 美元，收款端是中国境内的银行账户。</p></div></li>
+            <li><span class="topic-date">中间换汇</span><div><h5>汇款机构按报价汇率兑换</h5><p>汇率决定每美元能换多少人民币。遇到两家银行没有直接账户关系时，代理行（帮两地银行转款结账的中间银行）可参与办理。一些跨境银行付款用 SWIFT 安全传送付款指令，实际资金由参与机构在各自账簿或结算系统内划转。这里两份报价的具体报文路径未披露。</p><p><a class="research-link" href="https://www.swift.com/about-us/who-we-are/what-swift" target="_blank" rel="noopener noreferrer">SWIFT · 付款指令怎样传送</a></p></div></li>
+            <li><span class="topic-date">中国收款</span><div><h5>收款账户记入人民币</h5><p>收款侧按实际使用的汇率和适用费用入账。收款金额取决于换了多少本金、用了什么汇率，以及收款端是否扣费。</p></div></li>
+          </ol>
+          <div class="banking-case quote-pair">
+            <h5>世界银行 2025 年 8 月 13—20 日历史报价</h5>
+            <div class="banking-case-pair">
+              <div><h6>Western Union</h6><dl><dt>手续费</dt><dd>1.99 美元</dd><dt>报价汇率（人民币元／美元）</dt><dd>7.12</dd><dt>汇率差价</dt><dd>0.85%</dd><dt>总成本</dt><dd><strong>3.69 美元</strong></dd><dt>估算入账</dt><dd>约 1,424 元</dd></dl><p>原表时效类别为 3—5 天。</p></div>
+              <div><h6>Remitly</h6><dl><dt>手续费</dt><dd>1.99 美元</dd><dt>报价汇率（人民币元／美元）</dt><dd>7.11</dd><dt>汇率差价</dt><dd>1.00%</dd><dt>总成本</dt><dd><strong>3.99 美元</strong></dd><dt>估算入账</dt><dd>约 1,422 元</dd></dl><p>原表时效类别为 3—5 天。</p></div>
+            </div>
+          </div>
+          <div class="topic-reading"><h5>手续费相同，总成本为什么不同？</h5><p>两份报价的市场参考汇率都显示为每美元 7.18 元。世界银行把明示手续费和按汇率差价折算的成本加在一起。以第一笔为例，200 美元 × 0.85% 约为 1.70 美元，加上 1.99 美元手续费，得到原表的 3.69 美元。</p><p>估算入账按页面显示的汇率计算，假设 200 美元全额兑换、手续费另付、收款端无额外扣费。这两份数据是当时的报价样本。</p><p class="topic-case-links"><a class="research-link" href="https://remittanceprices.worldbank.org/corridor/United-States/China" target="_blank" rel="noopener noreferrer">The World Bank, Remittance Prices Worldwide</a><a class="research-link" href="https://remittanceprices.worldbank.org/methodology" target="_blank" rel="noopener noreferrer">查费用口径</a><a class="research-link" href="https://www.bis.org/publications/payments-without-borders" target="_blank" rel="noopener noreferrer">国际清算银行 · 跨境支付</a><a class="research-link" href="#event-renminbi-exchange-rate">回看人民币汇率并轨</a></p></div>
+        </details>
+      </section>
+      <section class="inset-topic" id="digital-money" tabindex="-1" aria-labelledby="digital-title">
+        <h4 id="digital-title">同样用手机，付的是哪种钱？</h4>
+        <p>扫码是发出付款指令。打开钱包看到的余额，可能是人民币，也可能是稳定币或比特币。</p>
+        <details class="topic-disclosure">
+          <summary>展开四种形式与各地进展</summary>
+          <p class="topic-intro">同在 2020 年 10 月，深圳罗湖向中签市民发放数字人民币红包，巴哈马启动面向全国的沙元推广。两者的介绍分别给出试点对象和推出范围。</p>
+          <details class="research-note">
+            <summary>有了手机支付，央行为什么还要试数字货币？</summary>
+            <p><strong>中国</strong>　人民银行 2021 年白皮书把移动支付普及、现金使用环境变化和全球稳定币发展列入研发背景。当时希望给数字生活提供数字形式的现金，探索更安全、更普惠的零售支付基础设施。</p>
+            <p><strong>巴哈马</strong>　部分岛屿人口稀疏，开设和维持实体银行网点成本高。巴哈马央行希望用数字钱包扩展服务，先从埃克苏马岛试起。</p>
+            <p><a class="research-link" href="https://www.pbc.gov.cn/en/3688110/3688172/4157443/4293696/2021072014364791207.pdf#page=3" target="_blank" rel="noopener noreferrer">人民银行 2021 年白皮书（英文版）</a> · <a class="research-link" href="https://cdn.centralbankbahamas.com/tenantcbob_prod/assets/documents/2019-12-25-02-18-11-Project-Sanddollar-1773691377-0U04fT.pdf#page=3" target="_blank" rel="noopener noreferrer">巴哈马央行《沙元项目》</a></p>
+            <p><strong>为什么 2026 年又改了规则？</strong>　人民银行总结试点时指出，商业银行已承担钱包运营和合规责任。调整银行类机构钱包的负债归属，是为了让银行承担的责任与享有的权利相匹配。</p>
+            <p><a class="research-link" href="#event-digital-yuan-interest">看计息规则的变化</a> · <a class="research-link" href="https://www.pcac.org.cn/pcac/xyjj/mtgz/wzbd/2026102118594961473/index.html" target="_blank" rel="noopener noreferrer">人民银行副行长陆磊对调整理由的说明</a></p>
+          </details>
+          <p class="topic-case-links"><a class="research-link" href="#event-digital-yuan-pilot">深圳罗湖试点</a><a class="research-link" href="#event-sand-dollar">巴哈马沙元推广</a></p>
+          <div class="digital-grid" id="digital-cards"></div>
+          <h5 class="subsection-title">四地法定数字货币的进展</h5>
+          <div class="project-grid" id="digital-projects"></div>
+        </details>
+      </section>
+      <section class="inset-topic" id="cash-and-digital" tabindex="-1" aria-labelledby="cash-and-digital-title">
+        <h4 id="cash-and-digital-title">数字支付普及后，现金怎么继续用？</h4>
+        <p>中国和挪威都给实体交易保留了现金支付办法。两地对人工柜台、自助场所和零钱有各自的规定。</p>
+        <details class="topic-disclosure">
+          <summary>对照柜台收现、找零和故障时的办法</summary>
+          <div class="exchange-cases">
+            <article class="exchange-case china">
+              <p class="exchange-date">2026 年 2 月 1 日起</p>
+              <h5>中国</h5>
+              <dl>
+                <div><dt>柜台怎么收</dt><dd>人工收款、面对面服务和具备当面收款条件的线下交付应支持现金支付。支持现金的商家应合理备付零钱。</dd></div>
+                <div><dt>扫码用不了怎么办</dt><dd>无人值守或自助服务须在醒目位置标明现金收取或转换方式与联系电话。遇到不能用手机支付、网络或设备故障，应以适当方式满足现金付款需求。</dd></div>
+                <div><dt>实际怎样备零钱</dt><dd>大连在 2024 年 5 月 6 日披露，已累计发放 <strong>10 万余个</strong>现金零钱包，其中出租车司机领取 <strong>1.2 万余个</strong>。这是当地备付服务的发放量。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-china-cash-services">回看 2026 年现金服务节点</a></li>
+                <li><a href="https://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/2026/issue_12606/202603/content_7061752.html" target="_blank" rel="noopener noreferrer">国务院公报 · 第 4、5、8 条</a></li>
+                <li><a href="https://www.safe.gov.cn/dalian/2024/0506/2122.html" target="_blank" rel="noopener noreferrer">国家外汇管理局大连市分局 · 零钱包实际发放</a></li>
+              </ul>
+            </article>
+            <article class="exchange-case world">
+              <p class="exchange-date">2024 年 10 月 1 日起</p>
+              <h5>挪威</h5>
+              <dl>
+                <div><dt>柜台怎么收</dt><dd>向消费者常设营业、现场或邻近可用其他方式结账的场所，应提供现金选项。有零钱就应找零，钞票面额明显不相称时除外。售货机、无人值守场所和超过 2 万克朗的付款等有例外。</dd></div>
+                <div><dt>终端断开怎么办</dt><dd>挪威央行建议，常用和备用收银系统都应能收现金，并各备零钱。能离线处理的卡终端还可暂存交易，恢复连接后再提交。</dd></div>
+                <div><dt>现场付款怎样分布</dt><dd>挪威央行在 2026 年春访问 2,000 人，询问最近一笔付款。在调查记录的现场付款里，按笔数计现金占 <strong>3%</strong>、实体卡占 59%、手机占 37%。</dd></div>
+              </dl>
+              <ul class="exchange-sources">
+                <li><a href="#event-norway-cash-payments">回看 2024 年现金支付节点</a></li>
+                <li><a href="https://www.norges-bank.no/en/topics/notes-and-coins/the-right-to-pay-cash" target="_blank" rel="noopener noreferrer">挪威央行 · 现金支付规则与适用范围</a></li>
+                <li><a href="https://www.norges-bank.no/en/topics/payment-system/Self-preparedness-for-receipt-of-payments/" target="_blank" rel="noopener noreferrer">挪威央行 · 商户收款应急指引</a></li>
+                <li><a href="https://www.norges-bank.no/en/news-events/publications/retail-payment-services/retail-payment-services-2025/web-report-retail-payment-services-2025/" target="_blank" rel="noopener noreferrer">挪威央行 · 2026 年春零售付款调查，图 18、20</a></li>
+              </ul>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section class="inset-topic data-section" id="money-data" tabindex="-1" aria-labelledby="data-title">
+        <h4 id="data-title">从历史走到今天，数据怎么比较？</h4>
+        <p>从普通人进店付款到各地支付系统的处理量，每组数字都标明调查时间、单位、统计范围和出处。</p>
+        <details class="topic-disclosure">
+          <summary>查看实际数据</summary>
+          <div id="data-controls" class="data-controls" role="group" aria-label="选择数据指标"></div>
+          <div id="data-panel"></div>
+        </details>
+      </section>
+    </template>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand small" href="#top"><img src="assets/mark.svg" alt="" width="24" height="24">币史手记</a>
+      <span>资料整理至 2026 年 12 月 3 日</span>
+      <nav class="footer-actions" aria-label="页脚导航">
+        <button class="footer-link" data-open="sources">查阅史料索引</button>
+        <a class="footer-link" href="https://yydshly.github.io/20261204_codex_project/#project-009">研究库项目索引</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="sources" class="sources" role="dialog" aria-modal="true" aria-labelledby="sources-title">
+    <div class="dialog-head"><h2 id="sources-title">史料索引</h2><button class="close" aria-label="关闭史料索引" data-close><span data-icon="close"></span></button></div>
+    <div class="source-tools">
+      <label class="search"><span data-icon="search"></span><input id="source-query" type="search" placeholder="搜索事件、地点或来源" aria-label="搜索事件、地点或来源"></label>
+      <span class="select-shell"><select id="source-region" aria-label="按地区筛选史料"><option value="all">全部地区</option><option value="china">中国</option><option value="world">世界其他地区</option></select></span>
+      <span class="select-shell"><select id="source-era" aria-label="按时期筛选史料"><option value="all">全部时期</option></select></span>
+    </div>
+    <p id="source-count" class="source-count" role="status"></p>
+    <div class="source-results" id="source-list"></div>
+  </dialog>
+  <dialog id="guide" class="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">阅读指南</h2><button class="close" aria-label="关闭阅读指南" data-close><span data-icon="close"></span></button></div>
+    <div class="guide-body">
+      <h3>顺着一笔买卖读货币史</h3><p>先看那个年代的人手里有什么钱，碰到什么麻烦，又想出了什么新办法。每期都能展开「发行、管理、防伪与流通」。遇到「换币实录」，可以对照两地的商家怎样收款、居民为什么接受或迟疑、哪里曾缺零钱，以及后来怎样调整。</p>
+      <h3>一笔买卖里的三个问题</h3>
+      <dl><dt>价钱怎么写？</dt><dd>古人可以用一定量的大麦给一块土地计价。</dd><dt>付出去的是什么？</dt><dd>铜钱和纸钞可以当面交付。从银行账户转账时，付款账户扣款，收款账户入账。</dd><dt>这笔钱怎样到手？</dt><dd>票号汇票可以去异地分号兑付。今天，刷卡和扫码可以发出付款指令，收款人再看自己的账户是否入账。</dd></dl>
+      <h3>查事件、找出处</h3><p>「查找事件」按关键词、地区和时期跳转到时间线。「史料索引」可直接查文献、档案或馆藏原页。藏品断代及历史记载存在不确定性时，日期保留“约”或年代范围。世界其他地区选取有史料可查的代表案例。</p>
+    </div>
+  </dialog>
+</body>
+</html>
