@@ -21,7 +21,7 @@ window.HISTORY_VALUE.push({
       ],
       links: [
         { label: '从种田和兵役回看列国变法', href: '#value/spring-warring' },
-        { label: '接着读秦汉户籍、缴粮和入仓', href: '#reading/guided-qin-register-grain' },
+        { label: '从战国秦的编户读到申报垦地', href: '#reading/guided-warring-registers-land' },
       ],
     },
   ],

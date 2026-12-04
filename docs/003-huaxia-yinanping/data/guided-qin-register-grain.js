@@ -1,5 +1,8 @@
 window.HISTORY_GUIDED.push({
   sources: {
+    dShangYang: ["《史记·商君列传》｜什伍、军功与县制的叙述","https://zh.wikisource.org/wiki/史記/卷068"],
+    dQinLandStudies: ["张进等《秦汉土地制度研究》｜授田、赐田与田租","https://www.nopss.gov.cn/n1/2024/0509/c373410-40232174.html"],
+    dLiyeLandPetitions: ["《中州学刊》｜里耶秦简所见民户谒垦文书","https://zzxk1979.cn/Uploads/PdfFile/2020-07-24/5f1aa63cba591.pdf#page=129"],
     qhHouseholdBoard: ["深圳博物馆《小城故事》展览图录｜里耶户籍简 K27 图版", "https://cdn1.shenzhenmuseum.com/userfiles/uploadFile/20240428083556.pdf#page=14"],
     qhHouseholdReading: ["张荣强｜秦代迁陵县南阳里户版研究", "https://m.cgl.org.cn/auto/dbfile/file?db=171029&fid=3181c&fname=%E6%B9%96%E5%8D%97%E9%87%8C%E8%80%B6%E6%89%80%E5%87%BA%E2%80%9C%E7%A7%A6%E4%BB%A3%E8%BF%81%E9%99%B5%E5%8E%BF%E5%8D%97%E9%98%B3%E9%87%8C%E6%88%B7%E7%89%88%E2%80%9D%E7%A0%94%E7%A9%B6&rid=202780#page=1"],
     qhQinTaxResearch: ["代国玺《历史研究》｜秦及汉初田租征收和计量问题新探", "https://www.rdfybk.com/qw/DownPdf?id=835816#page=1"],
@@ -10,9 +13,72 @@ window.HISTORY_GUIDED.push({
   },
   cards: [
     {
+      "id": "guided-warring-registers-land",
+      "era": "spring-warring",
+      "gapId": "gap-law-in-practice-by-locality",
+      "topic": "户籍与授田",
+      "layout": "flow",
+      "title": "从编户到申请垦地",
+      "period": "战国秦至秦统一初期",
+      "lead": "把商鞅变法的传世叙述，与秦简里的授田、户版和申报记录并读。",
+      "summary": "先辨认登记的是谁，再看怎样申报一块田，最后追田亩与缴纳项目怎样入账。",
+      "notice": "睡虎地和里耶简牍所见时代晚于商鞅，个别记录还属于统一后的秦县。",
+      "steps": [
+        {
+          "label": "登记",
+          "title": "户里有哪些人",
+          "brief": "《史记》记什伍编管，里耶户版实际写下家庭成员。",
+          "role": "秦国乡里、县吏和户内成员",
+          "evidenceLabel": "看列传与木版释读",
+          "detail": "《史记》把什伍、连坐和按军功授爵列在变法叙事中。晚得多的迁陵户版可读到户人、爵位、成年男女、子女及部分依附人口。这两类材料分别说明政策叙事和后来的登记业务。",
+          "sources": [
+            "dShangYang",
+            "qhHouseholdReading"
+          ]
+        },
+        {
+          "label": "申请垦地",
+          "title": "报地点、面积与耕作意愿",
+          "brief": "里耶简里有士伍申请开垦草地，也有寡妇申报原桑地。",
+          "role": "申请人、里典、乡与田官",
+          "evidenceLabel": "看谒垦简",
+          "detail": "有的文书记某人申请田地多少亩、在哪一处、能否持续耕作，经办人另外留下转报。寡妇的申请说明当地留有女性以本人名义申报的个案，档案无法直接给出所有申请最终获准的比例。",
+          "sources": [
+            "dLiyeLandPetitions",
+            "dQinLandStudies"
+          ]
+        },
+        {
+          "label": "缴纳与查账",
+          "title": "按经办事项分记人、田和应纳物",
+          "brief": "睡虎地《田律》留下按受田面积收刍、稿的办法。",
+          "role": "田户、县乡经办人与仓方",
+          "evidenceLabel": "看《田律》图版",
+          "detail": "律文以受田面积核算草料和秸秆。里耶的田亩申报、户版、田租粮券各有经手人。县里可以凭各类记录追查面积与缴纳；现有文书只在少数情形能把同一案的几道手续对上。",
+          "sources": [
+            "qhGranaryLaw",
+            "dQinLandStudies",
+            "dLiyeLandPetitions"
+          ]
+        }
+      ],
+      "limits": "西周与春秋的封授叙事大多从王室、诸侯或贵族的角度留下。到战国秦末和统一后的秦县，现有材料才让读者看清若干地方手续。授田范围、产权性质及各地执行仍需比较。",
+      "links": [
+        {
+          "label": "商鞅在秦国怎样变法",
+          "href": "#chapter/warring-states-administration"
+        },
+        {
+          "label": "继续读秦县田租怎样入仓",
+          "href": "#reading/guided-qin-register-grain"
+        }
+      ]
+    },
+    {
       id: "guided-qin-register-grain",
       gapId: "gap-grain-prices-and-public-finance",
       era: "qin-han",
+      follows: "guided-warring-registers-land",
       topic: "户籍与粮仓",
       layout: "flow",
       title: "从户籍到县仓，一批田租怎么走",
