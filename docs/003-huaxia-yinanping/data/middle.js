@@ -1,6 +1,26 @@
 /* 秦汉至元。日期是事件、文本成书或器物所处的年代。 */
 window.HISTORY_PARTS.push({
   sources: {
+    cymRedTurban: ["陈邦瞻《元史纪事本末》卷二十四｜颍州起事、韩林儿与龙凤建号","https://www.shidianguji.com/zh/book/CADAL11203017/chapter/1lkjy7ckgdiq7"],
+    cymYuanRiver: ["《元史·河渠志》卷六十六｜黄河决口、贾鲁治河与用工","https://zh.wikisource.org/wiki/元史/卷066"],
+    cymYuanNotes: ["《元史·食货志》卷九十三｜中统钞、至元钞与折算","https://zh.wikisource.org/wiki/元史/卷093"],
+    cymProvinceGeo: ["《元史·地理志》卷五十八｜中书省腹里与行省的区分","https://zh.wikisource.org/wiki/元史/卷058"],
+    cymProvinceOffices: ["《元史·百官志》卷九十一｜行中书省的职责、江淮与江浙沿革","https://zh.wikisource.org/wiki/元史/卷091"],
+    cZhouCanalStudy: ["Cho Jong-sung｜后周世宗开浚汴河的背景","https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003378030"],
+    cZhouTransport: ["《资治通鉴》卷二百九十四｜显德五年浚汴河等河道","https://zh.wikisource.org/wiki/資治通鑑/卷294"],
+    cZhouCapital: ["《资治通鉴》卷二百九十二｜显德二年扩筑开封外城","https://zh.wikisource.org/wiki/資治通鑑/卷292"],
+    cFiveMo: ["《故宫博物院院刊》｜考古学视野下的燕云十六州：鄚州城","https://www.dpm.org.cn/Uploads/File/2023/07/19/u64b7500e18409.pdf#page=1"],
+    cFiveShi: ["《资治通鉴》卷二百八十｜石敬瑭求援、立晋","https://zh.wikisource.org/wiki/資治通鑑/卷280"],
+    cLiangJingStudy: ["《清华中文学报》｜侯景之乱中建康城的失守与破坏","https://cl.site.nthu.edu.tw/var/file/401/1401/img/1346/185326491.pdf#page=23"],
+    cLiangJing: ["《资治通鉴》卷一百六十一｜侯景渡江与围台城","https://zh.wikisource.org/wiki/資治通鑑/卷161"],
+    cWeiFieldsStudy: ["张金龙｜《北魏均田制颁行时间再议》","https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ytdxxb-zxsh/ytdx2014/1405pdf/1405015.pdf#page=1"],
+    cWeiFields: ["《魏书·食货志》｜均田令、三长与课调","https://zh.wikisource.org/wiki/魏書/卷110"],
+    cJinFortresses: ["《中国历史地理论丛》｜永嘉乱离与流人坞壁材料","https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887"],
+    cJinLiuYuan: ["《晋书》卷一百一｜刘渊建汉","https://zh.wikisource.org/wiki/晉書/卷101"],
+    cJinLiTe: ["《晋书》卷一百二十｜李特与入蜀流民","https://zh.wikisource.org/wiki/晉書/卷120"],
+    cJinYongjiaStudy: ["《文史哲》｜司马越与永嘉之乱","https://ccj.pku.edu.cn/article/info?aid=271015126"],
+    cJinLuoyang: ["《资治通鉴》卷八十七｜洛阳告急与永嘉之乱","https://zh.wikisource.org/wiki/資治通鑑/卷087"],
+    cJinPrinces: ["《资治通鉴》卷八十六｜诸王交战与晋廷分裂","https://zh.wikisource.org/wiki/資治通鑑/卷086"],
     midSecondLiyeDispatch: ["简牍释读｜张显成、唐强对里耶秦简义陵用度文书的缀合与流转复原","https://wxs.swu.edu.cn/info/1025/1455.htm"],
     midSecondTerracottaExcavation: ["发掘访谈｜秦始皇帝陵博物院二号坑跪射俑及原有彩绘","https://www.bmy.com.cn/news/news/1424.html"],
     midSecondSimaHanshu: ["传世史书｜《汉书·司马迁传》太史家学、李陵案与《报任安书》","https://zh.wikisource.org/wiki/漢書/卷062"],
@@ -237,6 +257,20 @@ window.HISTORY_PARTS.push({
           sources: ['midThree', 'midSecondCeladonPigsty'], tags: ['青瓷', '手工业', '生活', '考古']
         },
         {
+          id: "jin-princes-yongjia", date: "公元291年—311年", title: "从八王之乱到洛阳失守", type: "历史事件",
+          lead: "宗室争权消耗了京师兵力，永嘉年间的征援也未能保住洛阳。",
+          story: "晋武帝去世后，宗室和朝臣争夺掌握皇帝与军队的权力。成都王司马颖、河间王司马颙、东海王司马越等先后调兵，州郡面对互相冲突的命令。司马越得势后，朝廷内部仍相争。311年洛阳缺粮、援军迟滞，刘聪的汉军攻入京师。百姓有人离开乡里，有人依托坞壁自守，逃难路线随各地战况变化。",
+          value: "西晋覆亡有宗室内战、军队离散和地方力量崛起等多重原因。洛阳失守与316年长安陷落也是两个相继发生的节点。",
+          sources: ["cJinPrinces","cJinLuoyang","cJinYongjiaStudy","cJinFortresses"], tags: ["八王之乱","永嘉之乱","司马越","洛阳"]
+        },
+        {
+          id: "sixteen-kingdoms-beginnings", date: "公元304年起", title: "成都与并州出现新政权", type: "历史事件",
+          lead: "李雄在成都称王，刘渊在并州称汉王，西晋治下出现新的权力中心。",
+          story: "关陇灾荒和战乱推动流民入蜀。晋官催促流民返乡，李特等组织抵抗。其子李雄据成都，304年称成都王，后来称帝。同年，刘渊在并州联合旧部称汉王，调用汉朝的政治名号争取支持。新政权能控制多大范围，取决于是否掌握城邑、流民与地方武装，居民则面临迁徙、归附或继续避乱的选择。",
+          value: "十六国是后世对若干政权的归纳。并读成汉与刘渊的汉，有助于理解不同地区各自从何处取得兵员、粮食和政治支持。",
+          sources: ["cJinLiTe","cJinLiuYuan","cJinFortresses"], tags: ["十六国","李雄","刘渊","成汉","流民"]
+        },
+        {
           id: 'eastern-jin-migration', date: '公元4世纪初起', title: '渡江之后，建康成为都城', type: '历史事件',
           lead: '北方战乱使许多家庭渡过长江，迁入地也因此发生变化。',
           story: '西晋内争和北方战乱使统治失稳，司马睿渡江后以建康为政治中心，317年建立东晋，次年称帝。迁入江南的人中有士族，也有农民和工匠。安置、编户与争取土地带来矛盾，移民与本地社会的长期交织也带动了部分地区的开发。',
@@ -258,6 +292,13 @@ window.HISTORY_PARTS.push({
           sources: ['midYungang', 'midThree'], tags: ['北魏', '平城', '云冈石窟', '佛教', '交流']
         },
         {
+          id: "northern-wei-fields-three-heads", date: "公元485年—486年前后", title: "北魏怎样授田和查户", type: "历史事件",
+          lead: "朝廷试着按人丁授田，又借邻、里、党三级组织落实户籍与课调。",
+          story: "北魏朝廷面对百姓依附豪强、户口难查的问题。《魏书·食货志》记太和九年下诏均田，并载十年李冲建议五家立邻长、五邻立里长、五里立党长。露田和桑田有不同的归还与承继规则，地少处还允许调整。登记后，国家可按家庭人口和地区产物计算粮、绢或布的负担。《魏书》各篇对三长推行年代的说法仍有差别。",
+          value: "把制度条文和推行时序分开读，才能理解北朝至隋唐怎样经由乡里把田地、编户和税役连在一起。",
+          sources: ["cWeiFields","cWeiFieldsStudy"], tags: ["均田制","三长制","孝文帝","李冲","户籍"]
+        },
+        {
           id: 'xiaowen-luoyang', date: '公元493年起', title: '孝文帝迁都与制度调整', type: '历史人物',
           lead: '都城从平城移到洛阳，也把宫廷带入一场深刻的制度变化。',
           story: '北魏孝文帝推动迁洛，并调整朝廷语言、冠服、姓氏和贵族婚姻等制度。拓跋皇族改姓元，洛阳墓志所见的一些姓氏和官职可以与传世史书对照。宫廷变革为不同人群参与共同政治秩序创造条件，也改变了他们原有的利益与身份。',
@@ -277,6 +318,13 @@ window.HISTORY_PARTS.push({
           story: '贾思勰整理北方农业生产经验，汇集前代著作与生产实践，编成《齐民要术》。书中既讲随时令耕作、选育种子和畜养，也记酒、酱等加工方法。世代耕作与操作积累下来的诀窍，通过这部书得以保存下来。',
           value: '农书让普通生产者的经验进入文献，并展示了一套随土壤、气候和材料调整的技术知识。',
           sources: ['midAgriculture', 'midThree'], tags: ['贾思勰', '农业', '饮食', '技术', '文献']
+        },
+        {
+          id: "hou-jing-siege-jiankang", date: "公元548年—552年", title: "侯景围台城，建康陷入饥困", type: "历史事件",
+          lead: "梁廷接纳的东魏降将起兵后，借内应渡江并围困建康宫城。",
+          story: "侯景在北朝权力斗争中失势，投奔梁朝。梁廷接纳他，后来又恢复与东魏交涉。侯景起兵，临贺王萧正德暗中提供渡江船只。朝廷在采石交接守军时出现空当，侯景遂进围台城。549年台城失守，城中居民与守军承受缺粮和疫病。直到552年，王僧辩、陈霸先等才结束侯景对建康的占据。",
+          value: "这场变局把接纳降将的政治选择、宗室失和与渡口守备连了起来，毁坏也波及都城的府署、宫城与居民生计。",
+          sources: ["cLiangJing","cLiangJingStudy"], tags: ["侯景","梁武帝","建康","台城","东魏"]
         }
       ]
     },
@@ -413,6 +461,13 @@ window.HISTORY_PARTS.push({
           sources: ['midSong', 'midDali'], tags: ['辽', '耶律阿保机', '大理国', '段思平', '并立']
         },
         {
+          id: "later-jin-sixteen-prefectures", date: "公元936年议割，938年交割", title: "石敬瑭以十六州换契丹援兵", type: "历史事件",
+          lead: "太原被围时，石敬瑭以割地作为契丹出兵的条件之一。",
+          story: "后唐出兵围石敬瑭于太原，石敬瑭向耶律德光求援。契丹军击败围军并支持其建立后晋。936年结盟时承诺让出的十六州，到938年交割。山前、山后各州原有城邑、军镇和交通联系继续存在，驻军和州县的归属却因交割改变。鄚州等城的考古材料可帮助辨认转属后的城址与地方生活。",
+          value: "把求援、立国和实际交割分开，可理解短期的皇位争夺怎样改变后晋、契丹和后来宋朝的边防条件。",
+          sources: ["cFiveShi","cFiveMo"], tags: ["燕云十六州","石敬瑭","耶律德光","后晋","契丹"]
+        },
+        {
           id: 'southern-tang-arts', date: '公元937年—975年', title: '南唐的一场夜宴', type: '社会文化',
           lead: '一幅画卷用屏风隔开五幕，留下南唐城市上层的室内世界。',
           story: '以金陵为都的南唐是十国之一。传为顾闳中所作的《韩熙载夜宴图》，今存故宫本为后世摹本。画卷把听乐、击鼓观舞、歇息和送客等场景串联起来。画家奉命探访的缘起在后世著录中有不同说法，画中人物、器具和乐器仍提供了观察材料。',
@@ -425,6 +480,13 @@ window.HISTORY_PARTS.push({
           story: '后周世宗柴荣继位后整顿军队，征战南唐，后周逐步控制淮南地区。与扩展控制范围相伴的还有对都城、财政与行政的经营。他在位时间很短，959年去世，幼主继位。次年赵匡胤发动兵变，接管了后周已经聚集起来的兵力和资源。',
           value: '五代的制度与军政积累直接影响宋的形成。把两朝连起来，可以看见改朝换代中的承接关系。',
           sources: ['midOldFive', 'midSongFounder', 'midTang'], tags: ['后周', '柴荣', '淮南', '北宋']
+        },
+        {
+          id: "later-zhou-kaifeng-waterways", date: "公元955年—958年", title: "后周扩筑开封、重开汴河", type: "历史事件",
+          lead: "都城容纳更多居民与仓场，河道接上了淮南的运粮路线。",
+          story: "开封旧城拥挤，955年柴荣下令标出新城，官府先划街道、仓场和营署，居民在余地建屋，城外墓葬也受新界限制。诏令要求利用农闲施工。后周取得淮南部分地区后，958年再开浚汴河等水道，利于漕粮北运。城墙和河道用了不同的工役，却共同决定物资怎样进城。",
+          value: "开封的扩城与运输安排给宋都留下了基础，也提示读者追问仓场、民居与工程征役怎样在一座城市分配。",
+          sources: ["cZhouCapital","cZhouTransport","cZhouCanalStudy"], tags: ["后周","柴荣","开封","汴河","漕运"]
         }
       ]
     },
@@ -562,6 +624,13 @@ window.HISTORY_PARTS.push({
           sources: ['midSong', 'midXanadu', 'midDadu'], tags: ['忽必烈', '元大都', '元上都', '行省', '南宋']
         },
         {
+          id: "yuan-provincial-administration", date: "13世纪后期", title: "元朝怎样用行省管理地方", type: "历史事件",
+          lead: "跨州县的钱粮、驻军和漕运，需要一层能统筹的机构。",
+          story: "行中书省早先多为征战而设，忽必烈时逐渐承担常设地方事务。江淮行省在扬州建立，后来移治杭州，又因江北部分地区改隶河南而调整辖界。行省承办钱粮、军务与漕运，大都周边的腹里则由中书省直辖。",
+          value: "行省让朝廷能经由区域机构汇总跨路州县事务。治所和辖区仍会调整，元代也存在中书省直辖和其他安排，可用来理解后世省级治理的来历。",
+          sources: ["cymProvinceOffices","cymProvinceGeo"], tags: ["行省","中书省","钱粮","地方治理"]
+        },
+        {
           id: 'guo-shoujing-calendar', date: '公元1280年成历，1281年施行', title: '郭守敬等编成《授时历》', type: '历史人物',
           lead: '同一套历法背后，有观测仪器、不同地区的数据和多人分工。',
           story: '元朝组织改历，郭守敬、王恂、许衡等参与。参与者制作仪器、观测天象、校核资料，再根据实测结果推算节气与历日。新历于1280年告成，次年施行。观测留下的数据和记载如今仍可以被研究者用于重算和复核。',
@@ -569,11 +638,11 @@ window.HISTORY_PARTS.push({
           sources: ['midGuo', 'midSecondGuoYuanshi'], tags: ['郭守敬', '王恂', '许衡', '授时历', '天文', '技术']
         },
         {
-          id: 'yuan-paper-money', date: '公元1287年起', title: '至元宝钞在各路通行', type: '考古发现',
-          lead: '纸钞上的票面、印章和防伪条例，合在一起才是一张钱。',
-          story: '早期中统钞贬值后，元廷于1287年发行至元通行宝钞。留存的实物印有面额、主管机构和防伪条款，一些文字还记录用钞交纳赋税等规定。统一发行便于跨地区支付，人们愿以多大价值接受纸钞，仍随财政和发行变化。',
-          value: '票面文字提供了货币制度的直接证据，也让日常交易的便利与信用危机能放在同一机制中理解。',
-          sources: ['midCash', 'midSecondYuanCurrency'], tags: ['宝钞', '纸币', '财政', '贸易']
+          id: 'yuan-paper-money', date: "公元1287年起", title: "至元宝钞在各路通行", type: "考古发现",
+          lead: "在萨迦寺发现的元代纸钞，让官定币值有了可直接核对的实物。",
+          story: "元廷先发行中统钞，1287年又行至元通行宝钞，规定新旧钞的兑换关系。国博所藏纸钞来自萨迦寺，实物标有面额与官署，钞法亦规定了赋税、兑换等事项。各地认可的市价仍随发行与市场变化而不同。",
+          value: "纸钞能降低大宗款项的携带成本，也使纳税、储蓄和日常交易受到币值变动影响。票面和钞法能说明官定规则，还须地方账价才能看出实际购买力。",
+          sources: ["midCash","cymYuanNotes"], tags: ["宝钞","纸币","财政","贸易"]
         },
         {
           id: 'yuan-grand-canal', date: '公元13世纪后期', title: '运河改道，把南粮送进大都', type: '历史事件',
@@ -602,6 +671,13 @@ window.HISTORY_PARTS.push({
           story: '元代景德镇的青花瓷在白瓷胎上绘饰后施透明釉烧制。工匠把花卉、动物、人物和不同来源的装饰图案安排在器身上，器物在本地和海外都能见到。不同产地的原料、窑工技艺和订制者的选择，共同影响青花的外观和形制。',
           value: '青花反映生产端与消费者之间的联系。比较窑址、馆藏和海外遗存，可以追踪工艺和审美如何跨地区流动。',
           sources: ['midPorcelain', 'midQuanzhou'], tags: ['青花瓷', '景德镇', '瓷器', '手工业', '贸易']
+        },
+        {
+          id: "yuan-red-turban-organization", date: "1351—1355年", title: "红巾军怎样从颍州起事走到亳州立国", type: "历史事件",
+          lead: "地方起事需要筹措人粮，也需要让不同队伍接受一套号令。",
+          story: "1351年元廷征集军民，由贾鲁主持治河。同年韩山童谋起事被捕，刘福通等在颍州举兵，以红巾为号。1355年他们在亳州立韩林儿，建号宋、用龙凤年号，并任命丞相等官。沿淮各地另有不同武装，组织和归属持续变化。",
+          value: "水患和大规模役作构成起事的背景，首领、旗号和任命则解释部分队伍如何组织起来。治河与起事同时发生，仍须结合地方材料判断各处参与原因。",
+          sources: ["cymYuanRiver","cymRedTurban"], tags: ["刘福通","韩林儿","红巾军","治河","龙凤"]
         },
         {
           id: 'yuan-to-ming-transition', date: '公元1351年—1368年', title: '红巾军起事与元明易代', type: '历史事件',
