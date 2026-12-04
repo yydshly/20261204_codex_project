@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从步行、畜力和舟车到自行车、铁路、汽车、航空与航天。沿时间线读动力、机械与运输网络怎样改变出行，关联古代运输场景、自行车详史和交通史图览。">
+  <meta name="theme-color" content="#f6f3eb">
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/013-transport-timeline/">
+  <title>交通的来路 · 人类移动史时间线</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
+  <script src="exhibit-links.js" defer></script>
+  <script src="./mobility-exhibit/value-topics.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">跳到时间线</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="交通的来路，回到页首">
+        <span class="brand-mark" aria-hidden="true">↗</span><span>交通的来路</span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#timeline">时间线</a>
+        <a href="#connections">技术传承</a>
+        <a href="#approach">我们的理解</a>
+        <a href="./mobility-exhibit/index.html#overview">交通史图览 <span aria-hidden="true">↗</span></a>
+        <a href="./bicycle-timeline/index.html">自行车详史 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-overline">人类移动史</p>
+          <h1 id="hero-title">交通的来路</h1>
+          <p class="hero-subtitle">从步行到飞行</p>
+          <p class="hero-intro">从牛马、舟船到自行车、汽车和飞机。沿年代看人们试过哪些办法，又怎样把它们用到新的交通工具上。</p>
+          <a class="hero-action" href="#timeline">进入时间线 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-caption">跨年代交通工具示意图</p>
+      </div>
+    </section>
+
+    <section class="wrap timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-title-row">
+            <h2 id="timeline-title">交通发展时间线</h2>
+            <span class="total"><span id="hero-count"></span> 个节点</span>
+          </div>
+          <p>六类交通共用一条年代轴，可按类型或年代浏览。</p>
+        </div>
+        <form id="timeline-search" role="search" aria-label="查找时间线事件">
+          <label class="search-label" for="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">搜索事件</span>
+            <input id="search" type="search" placeholder="搜索事件、人物或技术" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </form>
+      </div>
+
+      <div class="filter-bar">
+        <nav id="track-filters" class="track-filters" aria-label="按交通类型筛选"></nav>
+        <div class="filter-controls">
+          <button id="milestone-filter" type="button" aria-pressed="false" aria-controls="events-list">只看关键节点</button>
+          <div class="effect-control" hidden>
+            <label for="effect-filter">运输效果</label>
+            <select id="effect-filter" aria-describedby="effect-description"><option value="all">全部效果</option></select>
+          </div>
+        </div>
+      </div>
+      <p class="effect-description" id="effect-description" hidden></p>
+      <div class="reading-layout">
+        <aside class="era-rail" aria-labelledby="era-title">
+          <h3 id="era-title">年代导航</h3>
+          <nav id="era-nav" aria-label="按年代筛选"></nav>
+        </aside>
+        <div class="reading-layout-main">
+          <div class="events-column">
+            <div class="result-bar">
+              <p id="result-count" role="status"></p>
+              <div class="result-actions">
+                <button id="expand-details" type="button" aria-controls="events-list" aria-expanded="false">展开全部详情</button>
+                <button id="clear-filters" type="button" hidden>清除筛选</button>
+              </div>
+            </div>
+            <div id="events-list"></div>
+          </div>
+          <aside id="event-detail" class="detail-panel" aria-label="事件详情"></aside>
+        </div>
+      </div>
+      <noscript><p>启用浏览器的 JavaScript 即可阅读时间线。</p></noscript>
+    </section>
+
+    <section id="connections" class="connections" aria-labelledby="connections-title">
+      <div class="wrap">
+        <h2 id="connections-title">技术怎样传下去</h2>
+        <div class="connection-grid">
+          <article class="connection-card" data-track="cycle">
+            <h3>小轮怎么还能跑快？</h3>
+            <p>前轮直驱时，脚踏一圈等于前轮一圈。链条和大小齿盘改变了这个比例，车轮和座位都可以做得更低。</p>
+            <div class="connection-links">
+              <a href="#event/high-wheel">大前轮</a><span aria-hidden="true">→</span><a href="#event/lawson">后轮链传动</a><span aria-hidden="true">→</span><a href="#event/rover">安全自行车</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="road">
+            <h3>早期汽车从哪里找零件？</h3>
+            <p>本茨用了现成的自行车零件。福特的早期四轮车把马车式座椅和自行车链条装在了同一辆车上。</p>
+            <div class="connection-links">
+              <a href="#event/benz">本茨三轮车</a><span aria-hidden="true">·</span><a href="#event/ford-quadricycle">福特四轮车</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="air">
+            <h3>自行车链条怎样到了天上？</h3>
+            <p>莱特兄弟用风洞和滑翔试验研究飞行，再用工坊熟悉的链条和链轮把发动机动力送到两副螺旋桨。</p>
+            <div class="connection-links">
+              <a href="#event/rover">自行车传动</a><span aria-hidden="true">→</span><a href="#event/wright">飞行者号</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="rail">
+            <h3>同样的蒸汽怎样推动不同工具？</h3>
+            <p>道路车把蒸汽机的力送到车轮，机车用它牵引轨道上的车辆，蒸汽船让桨轮持续拨水。</p>
+            <div class="connection-links">
+              <a href="#event/cugnot">蒸汽道路车</a><span aria-hidden="true">·</span><a href="#event/steam-rail">蒸汽机车</a><span aria-hidden="true">·</span><a href="#event/steamship">蒸汽船</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="water">
+            <h3>一段路怎样接到下一段？</h3>
+            <p>运河连通分段水路，定期马车把换马站带进客运班次。集装箱让货物整箱换装，综合枢纽则让不同班次的旅客在一处换乘。</p>
+            <div class="connection-links">
+              <a href="#event/grand-canal">运河航道</a><span aria-hidden="true">·</span><a href="#event/stagecoach">定期马车</a><span aria-hidden="true">·</span><a href="#event/container">集装箱联运</a><span aria-hidden="true">·</span><a href="#event/network">综合枢纽</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="road">
+            <h3>动力电池怎样重回汽车？</h3>
+            <p>早期电动车适合城市短程，受电池重量和补能条件制约。后来电机可辅助踩踏，也可与汽油机配合。锂电池、电控和充电设施的发展，又让纯电成为量产方案。</p>
+            <div class="connection-links">
+              <a href="#event/competing-motors">早期电动车</a><span aria-hidden="true">·</span><a href="#event/pedal-assist">电助力自行车</a><span aria-hidden="true">·</span><a href="#event/electric-return">油电混动</a><span aria-hidden="true">·</span><a href="#event/electric-now">现代纯电</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="approach" class="connections approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <h2 id="approach-title">我们的理解</h2>
+        <p class="approach-intro">交通工具怎样改变一段旅程，取决于人从哪里取得动力、怎样把力变成可控制的运动，以及到哪里换人、换车或转货。沿这三个问题，可以把古代运输、近代机械和今天的交通网络放在一起读。</p>
+        <div class="connection-grid">
+          <article class="connection-card" data-track="early">
+            <h3>先看这一程要怎么走</h3>
+            <p>山路运粮、平地运货、过河与远航，对路宽、载量和停靠条件的要求各不相同。肩挑、驮运、轮车与船往往分别负责最合适的一段。图览用场景图说明在哪里分装、卸货和接力。</p>
+            <div class="connection-links">
+              <a href="./mobility-exhibit/#ancient-scenarios">对照四种古代场景</a>
+              <a href="./mobility-exhibit/#story-wood-ox">读木牛流马的记载与疑点</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="cycle">
+            <h3>拆开动力和机械看变化</h3>
+            <p>脚蹬地、前轮直驱和后轮链传动分别改变了骑手怎样发力、车轮怎样转。读到摩托、汽车与飞机时，还可以追踪发动机或电机怎样通过传动、车轮或螺旋桨改变运动。</p>
+            <div class="connection-links">
+              <a href="./bicycle-timeline/#timeline">追踪自行车的早期试验</a>
+              <a href="./mobility-exhibit/#motion-principles">比较动力与机械原理</a>
+            </div>
+          </article>
+          <article class="connection-card" data-track="rail">
+            <h3>看方案在什么条件下成立</h3>
+            <p>试验能证明一种做法可行，普及还要看成本、安全、道路和补能。短期兴起的做法与地方专长也有价值。到了班车、集装箱和换乘枢纽，价值还取决于下一段能否顺利接上。</p>
+            <div class="connection-links">
+              <a href="./mobility-exhibit/#branches">看曾兴起的方案与地方分支</a>
+              <a href="./mobility-exhibit/#ideas">看创意及其验证条件</a>
+              <a href="../010-world-technology-timeline/#event/stockton-darlington-railway">对读世界科技史的早期铁路</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <nav class="footer-guide" id="guide" aria-label="专题导览">
+      <h2>专题导览</h2>
+      <ul>
+        <li><a href="./mobility-exhibit/index.html#vehicles">四类车怎么变 <span aria-hidden="true">↗</span></a></li>
+        <li><a href="./mobility-exhibit/index.html#branches">分支与去向 <span aria-hidden="true">↗</span></a></li>
+        <li><a href="./mobility-exhibit/index.html#ideas">创意与启发 <span aria-hidden="true">↗</span></a></li>
+        <li><a href="./mobility-exhibit/index.html#ancient-scenarios">古代场景 <span aria-hidden="true">↗</span></a></li>
+        <li><a href="./mobility-exhibit/index.html#atlas">交通图录 <span aria-hidden="true">↗</span></a></li>
+        <li><a href="../#project-013">研究库项目索引 <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+    <div class="footer-meta">
+      <p>史前年代按现有考古证据标注。跨多年事件按起点排列。出处随各条事件附列。</p>
+      <a href="#top">回到页首 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

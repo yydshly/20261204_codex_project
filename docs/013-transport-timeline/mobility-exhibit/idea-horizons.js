@@ -1,0 +1,61 @@
+window.MOBILITY_IDEA_HORIZONS = [
+  {
+    id: 'aerial-screw', year: 1488, date: '约 1487—1489 年的手稿', era: 'routes', track: 'air',
+    title: '达·芬奇画下空气螺旋',
+    lead: '达·芬奇把螺丝钻入材料的动作借到飞行上，设想让一片螺旋面在空气中旋转并带动装置上升。',
+    how: '在竖轴周围撑起螺旋形亚麻布面，转动整片布面。达·芬奇想检验空气能否像螺丝遇到的材料一样，对旋转装置产生向上的作用。',
+    effect: '这幅图纸把旋转产生升力当作独立问题。现存手稿记录了构想，博物馆的复原模型则让人看清螺旋面、竖轴和底座的关系。载人起飞还要解决动力、重量与控制。',
+    caption: '螺旋形布面围绕竖轴，底下是支架和圆形平台。图示呈现手稿构想。',
+    status: '图纸与构想',
+    clue: '法兰西学会图书馆保存了手稿 B 第 83 叶背面的原图。意大利芬奇市的达·芬奇博物馆收藏了一件 1938 年依据手稿制作的模型。',
+    sources: [
+      {label: '法兰西学会图书馆 · 手稿 B 与空气螺旋原图', url: 'https://minerva.bibliotheque-institutdefrance.fr/expositions/exhibitions/2-carnet-b2'},
+      {label: '芬奇市达·芬奇博物馆 · 空气螺旋复原模型', url: 'https://museoleonardiano.it/en/opera/aerial-screw/'},
+    ],
+    idea: {
+      direction: 'layout', stage: '图纸',
+      question: '把升力交给一片旋转的曲面，装置能向上离地吗？',
+      lesson: '可以用新的结构重新提问升力从哪里来，手稿所证实的是构想，能否载人飞行还需验证。',
+    },
+  },
+  {
+    id: 'rotor-ship', year: 1924, date: '1924 年基尔实船试航', era: 'scale', track: 'water',
+    title: '两根旋转圆筒接过船帆的工作',
+    lead: '德国工程师安东·弗莱特纳与哥廷根空气动力研究团队合作，把两根旋转圆筒装上布考号（Buckau），试着用海风推船。',
+    how: '电机让圆筒转动。从侧方吹来的风经过圆筒时，会产生与来风方向大致垂直的力，这就是马格努斯效应。选对转向，其中一部分力就能把船向前推。',
+    effect: '实船试航验证了圆筒可以借风推进。布考号保留了机械动力，风况不合适时仍靠发动机。后来一些货船和渡轮把旋筒用作主机的辅助推进。',
+    caption: '甲板上两根高圆筒就是旋筒帆。和布帆相比，它们借风的动作发生在筒面转动时。',
+    status: '试验',
+    clue: '德国航空航天中心保存了风洞试验与布考号试航的照片。德国海事博物馆档案还记录了它改装前后的布置和保留的辅助动力。',
+    sources: [
+      {label: '德国航空航天中心 · 哥廷根风洞、布考号与 1924 年试航', url: 'https://www.dlr.de/en/media/publications/magazines/all-digital-magazines/dlrmagazine-177/a-voyage-of-rotating-cylinders'},
+      {label: '德国海事博物馆 · 船体改装及留存的动力装置', url: 'https://ww2.dsm.museum/DBSchiff/pdf_files/reuss_flettner_rotorschiffe.pdf'},
+      {label: '欧盟 CORDIS · 现代船舶旋筒帆辅助主机的试验', url: 'https://cordis.europa.eu/article/id/293961-mechanical-sails-can-help-decarbonise-the-oceans'},
+    ],
+    idea: {
+      direction: 'energy', stage: '全尺寸试航',
+      question: '能不能用少量电力转动圆筒，让侧风承担一部分推进？',
+      lesson: '可以把环境能源接入船舶动力，实际节能需要结合船型、航线风况与主机负荷测量。',
+    },
+  },
+  {
+    id: 'space-elevator', year: 1960, date: '1960 年公开构想，2000 年 NASA 发布研讨成果', era: 'scale', track: 'space',
+    title: '把进入轨道设想成走一条固定线路',
+    lead: '尤里·阿尔楚塔诺夫在 1960 年公开描述了从赤道通往地球静止轨道的缆索。运载舱可以沿同一条线反复攀升。',
+    how: '经典构想把缆索下端系在赤道附近，上端伸过地球静止轨道，并用外侧配重为缆索保持张力。攀爬舱沿缆索运送货物。',
+    effect: '构想把重复运输的任务交给一套长期使用的设施。地球太空电梯仍处在概念与可行性研究阶段，长缆索的强度和自重、部署维护以及轨道碎片都是工程难题。',
+    caption: '这是地球太空电梯构想图。很细的缆索从赤道附近通往太空，攀爬舱沿线移动。',
+    status: '图纸与构想',
+    clue: 'NASA 技术报告回顾了 1960 年的方案，另一份报告总结了 1999 年研讨会的研究问题。',
+    sources: [
+      {label: 'NASA 技术报告档案 · 阿尔楚塔诺夫的 1960 年构想', url: 'https://ntrs.nasa.gov/api/citations/19840013539/downloads/19840013539.pdf#page=9'},
+      {label: 'NASA · 太空电梯研讨成果报告，2000 年', url: 'https://ntrs.nasa.gov/citations/20000105202'},
+      {label: '大林组技术研究所 · 缆索材料、振动与攀爬舱研究', url: 'https://www.obayashi.co.jp/technology/shoho/085/2021_085_01.pdf'},
+    ],
+    idea: {
+      direction: 'flow', stage: '概念研究',
+      question: '能否把一次次单独发射的运送任务，改成沿固定线路反复运输？',
+      lesson: '重用线路能重排运输系统的成本和难题，地球太空电梯仍需要用材料与设施的工程证据验证这个设想。',
+    },
+  },
+];

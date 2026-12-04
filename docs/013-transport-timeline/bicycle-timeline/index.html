@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="从德莱斯跑步机到现代自行车。沿年代追踪车架、传动、轮胎、制动、车型与电助力，逐项阅读实物、专利与技术变迁。">
+  <title>自行车的来路 · 自行车发展时间线</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="events-early.js" defer></script>
+  <script src="events-middle.js" defer></script>
+  <script src="events-modern.js" defer></script>
+  <script src="guides.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">跳到发展时间线</a>
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>自行车的来路</span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#timeline">时间线</a>
+        <a href="#parts">部件演进</a>
+        <a href="#products">车型对照</a>
+        <a href="#sources">史料索引</a>
+        <a href="../mobility-exhibit/index.html#vehicle-bicycle">自行车演变图解 <span aria-hidden="true">↗</span></a>
+        <a href="../mobility-exhibit/index.html#collection-cycles">两轮图录 <span aria-hidden="true">↗</span></a>
+        <a href="../index.html" class="parent-link">交通总览 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">自行车发展史</p>
+          <h1 id="hero-title">自行车的来路</h1>
+          <p class="hero-subtitle">从脚蹬地，到今天的整车</p>
+          <p class="hero-intro">为什么前轮曾越做越大？链条怎样让车座降下来？沿着发明、试验和量产的年代，看今天一辆自行车上的零件是怎么来的。</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#timeline">从头读时间线 <span aria-hidden="true">↓</span></a>
+            <a class="secondary-link" href="#parts">按部件追踪 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="hero-caption">跨年代自行车示意图</p>
+      </div>
+    </section>
+
+    <section id="timeline" class="wrap section timeline-section" aria-labelledby="timeline-title" tabindex="-1">
+      <div class="timeline-toolbar">
+        <div>
+          <h2 id="timeline-title">发展时间线</h2>
+          <p class="section-summary" id="timeline-intro">按年代看整车如何成形，也可只追一类部件。</p>
+        </div>
+        <form id="timeline-search" role="search" aria-label="搜索时间线">
+          <label class="search-box" for="search">
+            <span class="search-mark" aria-hidden="true"></span><span class="sr-only">搜索事件、部件或人物</span>
+            <input id="search" type="search" placeholder="搜索链条、轮胎、飞鸽…" autocomplete="off" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </form>
+      </div>
+      <div class="filter-bar">
+        <nav id="topic-nav" class="topic-nav" aria-label="按部件和主题筛选"></nav>
+        <button id="key-filter" class="topic-filter" type="button" aria-pressed="false">只看关键节点</button>
+      </div>
+
+      <div class="reading-grid">
+        <aside class="era-sidebar" aria-labelledby="era-label">
+          <h3 id="era-label">年代导航</h3>
+          <nav id="era-nav" aria-label="按年代筛选"></nav>
+        </aside>
+        <div class="reading-content">
+          <div class="event-column">
+            <div class="result-bar"><p id="result-count" role="status" aria-live="polite"></p><button id="clear-filters" type="button" hidden>清除筛选</button></div>
+            <div id="events"></div>
+          </div>
+          <aside id="event-detail" class="event-detail" aria-label="事件详情"></aside>
+        </div>
+      </div>
+      <noscript><p>请启用浏览器的 JavaScript 来阅读、筛选和检索时间线。</p></noscript>
+    </section>
+
+    <section id="parts" class="section parts" aria-labelledby="parts-title">
+      <div class="wrap">
+        <h2 id="parts-title">部件是怎样演进的？</h2>
+        <p class="section-summary">沿一个问题追踪几代设计，再回到今天的整车。</p>
+        <div class="part-layout">
+          <nav id="part-tabs" class="part-tabs" aria-label="选择部件或主题"></nav>
+          <div id="part-view" class="part-view"></div>
+        </div>
+        <section class="gear-lab" aria-labelledby="gear-title">
+          <div>
+            <h3 id="gear-title">试一试，脚踏一圈能走多远？</h3>
+            <p>直驱轮跟着脚踏转一圈。链传动通过前后齿数改变后轮转数，所以小轮也能用较高齿比提速。</p>
+            <div id="gear-presets" class="gear-presets" aria-label="对照几种骑法">
+              <button type="button" data-gear="direct">大轮直驱</button>
+              <button type="button" data-gear="road">链传动巡航</button>
+              <button type="button" data-gear="climb">链传动爬坡</button>
+            </div>
+          </div>
+          <div class="gear-controls">
+            <label>前齿盘齿数<input id="front-teeth" type="number" min="20" max="64" value="42" inputmode="numeric"></label>
+            <label>后齿轮齿数<input id="rear-teeth" type="number" min="9" max="60" value="18" inputmode="numeric"></label>
+            <label>驱动轮周长（米）<input id="wheel-circumference" type="number" min="0.8" max="5" step="0.01" value="2.1" inputmode="decimal"></label>
+            <output id="gear-output" for="front-teeth rear-teeth wheel-circumference" aria-live="polite"></output>
+            <p class="gear-note">按驱动轮有效周长估算，忽略滑移和变形。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="products" class="wrap section products" aria-labelledby="products-title">
+      <h2 id="products-title">今天的自行车怎样组合这些部件？</h2>
+      <p class="section-summary">同一套基础结构，怎样为路况、速度、收纳和载重做不同取舍。</p>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <section id="sources" class="section sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 id="sources-title">史料索引</h2>
+        <p class="section-summary">事件详情附逐条出处。专利说明方案何时被提出，馆藏和产业记录可以继续查什么时候造出来、什么时候开始使用。</p>
+        <details class="sources-index">
+          <summary id="sources-toggle">展开出处目录</summary>
+          <ul id="sources-list"></ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>节点按年代排列。间距不代表年数，首创、专利、量产和普及分别标注。</p>
+    <a href="#top">回到页首 ↑</a>
+  </footer>
+</body>
+</html>

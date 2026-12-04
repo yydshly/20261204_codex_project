@@ -1,0 +1,61 @@
+window.MOBILITY_IDEA_LAND = [
+  {
+    id: 'moving-walkway-paris', year: 1900, date: '1900 年巴黎世界博览会', era: 'machines', track: 'human',
+    title: '让人行道带着人向前走',
+    lead: '巴黎世博会把人流送上一条连续移动的高架步道，访客踏上去就能跟着走。',
+    how: '固定走道旁并排设置慢、快两条连续移动的平台，速度分别约为每小时 4.2 和 8.5 公里。乘客可以先踏上慢带，再跨到快带。',
+    effect: '两档速度让乘客分步跨过速度差，一条持续运行的通道就能沿展区接送访客。跨上或离开移动面仍要求保持平衡，混行时也要留出通行空间。',
+    caption: '固定走道旁是并排的快慢平台。观察乘客如何从静止地面逐步进入移动的人流。',
+    status: '投入使用',
+    clue: '法国国家图书馆编目中的世博照片明确记录了双速步道，美国国会图书馆保存了从移动平台上拍摄的同期影片。',
+    sources: [
+      {label: '法国国家图书馆 · 巴黎世博双速移动步道照片', url: 'https://catalogue.bnf.fr/ark:/12148/cb38496941j'},
+      {label: '美国国会图书馆 · 从移动步道上拍摄的同期影片', url: 'https://www.loc.gov/item/00694265/'},
+      {label: '法国图卢兹学区 · 1900 年巴黎世博史料与平台速度', url: 'https://pedagogie.ac-toulouse.fr/hgemc/system/files/2023-05/Exposition-virtuelle-de-Paris-en-1900%20ressources.pdf#page=3'},
+    ],
+    idea: {
+      direction: 'flow', stage: '展会临时开放',
+      question: '人流能不能直接搭上连续运行的通道，借两个速度分步加速？',
+      lesson: '速度差可以拆成几步，世博开放证明两档平台能接送访客，推广时还要处理上下平台与拥挤处的人流。',
+    },
+  },
+  {
+    id: 'dymaxion', year: 1933, date: '1933 年首辆样车完成', era: 'scale', track: 'road',
+    title: '长车身也能靠一只后轮转向',
+    lead: '巴克敏斯特·富勒和团队把转向、驱动和装载重新安排，造出能行驶的戴马克松三轮车。',
+    how: '细长的流线车身下，前方两轮负责驱动，中线上的单个后轮负责转向。发动机布置在车身中后部，座舱向车头延伸。',
+    effect: '低速时，后轮大角度转向让长车身可以在较小空间内掉头，也改变了车尾扫过的范围。项目共造出三辆样车。',
+    caption: '车身前宽后窄。两只前轮承担驱动，居中的单后轮是转向轮。',
+    status: '试验',
+    clue: '富勒的专利画出了三轮布局和后轮的转向范围。莱恩汽车博物馆梳理了三辆样车的建造及项目停摆。',
+    sources: [
+      {label: '巴克敏斯特·富勒研究所 · 三轮布局与后轮转向', url: 'https://www.bfi.org/about-fuller/big-ideas/dymaxion-car/'},
+      {label: '美国专利 2,101,057 · 富勒汽车原始图纸', url: 'https://patents.google.com/patent/US2101057A/en'},
+      {label: '莱恩汽车博物馆 · 1933 年戴马克松样车与复原', url: 'https://www.lanemotormuseum.org/collection/cars/item/dymaxion-replica-1933/'},
+    ],
+    idea: {
+      direction: 'layout', stage: '可行驶样车',
+      question: '能不能把转向交给单个后轮，让长车身保留乘坐空间，同时在狭窄地点掉头？',
+      lesson: '重排转向轮和驱动轮可以改变车身布局，低速灵活性和不同车速下的稳定性需要分别验证。',
+    },
+  },
+  {
+    id: 'white-bicycle', year: 1965, date: '1965 年 7 月街头发布', era: 'scale', track: 'human',
+    title: '把一辆自行车交给下一位路人',
+    lead: '阿姆斯特丹 Provo 运动提出白色自行车计划，设想把市中心的短途单车交通变成可随手借用的服务。',
+    how: '倡议者把自行车涂成白色，作为公共借用的标记，设想借车人骑到目的地后把车留给下一人。',
+    effect: '倡议把街道上的汽车空间和短途出行摆上公共议程。参与者回忆，早期摆出的白车被警方扣走，街头尝试没有发展成稳定的市政服务。',
+    caption: '白色车身是可供公众借用的标记。车留在街上，下一位路人可以接着骑。',
+    status: '文献记载',
+    clue: 'Provo 成员罗尔·范·德伊恩记录了 7 月在斯派广场发布白车、警方扣车及方案随后公开阐释的过程，荷兰国立博物馆保存了相关活动照片。',
+    sources: [
+      {label: '荷兰文学数字图书馆 · Provo 成员回忆与 1965 年年表', url: 'https://www.dbnl.org/tekst/duyn002prov01_01/duyn002prov01_01_0004.php'},
+      {label: '荷兰国立博物馆 · 白色自行车活动照片', url: 'https://id.rijksmuseum.nl/200101789'},
+    ],
+    idea: {
+      direction: 'flow', stage: '街头倡议',
+      question: '一辆自行车能不能由路人接力借用，服务市中心的短途出行？',
+      lesson: '公开标记能让路人识别可借车辆，要把这种构想办成持续服务，还得解决车辆保管、维修和投放。',
+    },
+  },
+];

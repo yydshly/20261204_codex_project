@@ -20,6 +20,7 @@
 | [技艺研究室 · 印刷工艺](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/print.html) | 和《金刚经》节点对读，补看如何制版、刷印和重复制作。 |
 | [天灾与治理 · 都江堰岁修](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs) | 从分水与排沙的设计接着看枯水期检修、清淤和春灌安排。 |
 | [钱的来路 · 异地收款流程](https://yydshly.github.io/20261204_codex_project/009-money-timeline/#payment-flow) | 对读手机通信和支付接口怎样衔接授权、对账与最终到账。 |
+| [交通的来路 · 技术传承](https://yydshly.github.io/20261204_codex_project/013-transport-timeline/#connections) | 从蒸汽动力的跨工具应用读到公共铁路、定班运输与联运。 |
 
 ## 源码与维护
 

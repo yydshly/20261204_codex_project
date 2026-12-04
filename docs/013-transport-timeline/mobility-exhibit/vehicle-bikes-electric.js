@@ -1,0 +1,58 @@
+window.MOBILITY_VEHICLE_BIKES_ELECTRIC = [
+  {
+    id: 'drais-four-wheels', year: 1813, date: '1813 年巴登特许申请', era: 'power', track: 'human',
+    title: '德莱斯先试让双脚带动四轮车',
+    lead: '在 1817 年试骑两轮跑步机之前，德莱斯已探索怎样以人力驱动一辆双人四轮车。',
+    how: '1813 年的申请描述了两个人如何配合。前座借竖杆控制方向，后座用脚转动做成曲柄的后轴。',
+    effect: '四轮车留出两个座位，将转向与出力交给不同的人。德莱斯后来还探索过单人蹬地的两轮车，前后轮走在同一条线上，车身可以更窄。',
+    caption: '这张结构示意图按文字描述呈现四轮、双人乘坐和后轴传动。',
+    status: '文献记载',
+    clue: '德意志博物馆刊物梳理了 1813 年巴登特许申请留下的文字描述。文字交代了两人的分工，车辆外形以示意呈现。',
+    sources: [
+      {label: '德意志博物馆 · 德莱斯早期四轮车及 1813 年特许申请', url: 'https://www.deutsches-museum.de/assets/Verlag/Download/Kultur_und_Technik/1993/Kultur_Technik_1993_Heft1.pdf#page=16'},
+      {label: '德意志博物馆 · 1817 年公开的两轮跑步机', url: 'https://www.deutsches-museum.de/museum/verlag/publikation/balanceakte'},
+    ],
+  },
+  {
+    id: 'lawson-bicyclette', year: 1879, date: '1879 年馆藏车与改进专利', era: 'machines', track: 'human',
+    title: '用链条驱动后轮，前轮仍然大',
+    lead: '英国的哈里·劳森把后轮链传动做进可以购买的自行车。他的 Bicyclette 仍保留了较大的前轮。',
+    how: '脚踏曲柄放在车架下部，踩转后经滚子链带动后轮。车把通过连杆转动前叉，让前轮负责转向。',
+    effect: '链条让脚踏位置和驱动轮尺寸可以分别设计。后来大小接近的车轮与后轮链传动结合，形成安全自行车的布局。',
+    caption: '结构示意按馆藏资料绘制。顺着车架下方的链条从脚踏看到后轮。',
+    imageKind: '结构示意',
+    status: '投入使用',
+    clue: '英国科学博物馆集团的馆藏记录标明实车造于 1879 年，并列出两轮尺寸和链传动部件。',
+    sources: [
+      {label: '英国科学博物馆集团 · 劳森 1879 年 Bicyclette 实车', url: 'https://collection.sciencemuseumgroup.org.uk/objects/co25832/lawson-bicyclette-1879'},
+    ],
+  },
+  {
+    id: 'bolton-e-bike', year: 1895, date: '1895 年 12 月 31 日美国专利公布', era: 'machines', track: 'road',
+    title: '把电机装进自行车后轮',
+    lead: '奥格登·博尔顿的美国专利给出一种电动两轮车布局。后轮轮毂里装电机，电池悬在车架上。',
+    how: '电池经导线供电，车把上的调节器控制电流。轮毂内的电机直接带动车轮。',
+    effect: '把驱动集中在轮毂内，可以省去电机与后轮之间的外置传动。专利文献能核对这套布局，实际骑行表现和量产情况仍待佐证。',
+    caption: '按专利布局绘制的构想示意。留意后轮中央的电机和车架中间的电池。',
+    status: '图纸与构想',
+    clue: '专利的侧视图和文字标明了轮毂内的电机、电池和车把调节器的位置。',
+    sources: [
+      {label: '美国专利 US552271A · 博尔顿电动自行车图纸和说明', url: 'https://patents.google.com/patent/US552271A/en'},
+    ],
+  },
+  {
+    id: 'gogoro-battery-swap', year: 2015, date: '2015 年在台湾上市并启用换电服务', era: 'modern', track: 'road',
+    title: '骑到站点，换一组电池继续走',
+    lead: 'Gogoro 在台北推出电动踏板摩托车时，也投入运营配套的电池交换站。',
+    how: '骑手从座下取出电池，插入换电柜，再领取可用电池装回车上。换下的电池留在柜中充电，等待下一次交换。',
+    effect: '骑手在站点短暂停留即可补能。日常能否用得顺，要看沿途有没有站点、车辆与电池是否兼容，以及柜中是否有足够的可用电池。',
+    caption: '留意电动踏板摩托车掀起的座垫、带提手的电池和换电柜上的格口。',
+    status: '投入使用',
+    clue: '企业资料记录了 2015 年车辆交付与换电网络上线。其操作说明还展示了从车上取出电池到柜中换领的过程。',
+    sources: [
+      {label: 'Gogoro · 2015 年首批交付与换电网络启动回顾', url: 'https://www.gogoro.com/news/200m-battery-swaps-400k-subscribers-gogoro-network/'},
+      {label: 'Gogoro 台湾 · 台北早期换电站运营记录', url: 'https://www.gogoro.com/tw/news/2017-09-07-400-gostation/'},
+      {label: 'Gogoro · GoStation 与车载电池的交换说明', url: 'https://www.gogoro.com/product-information/'},
+    ],
+  },
+];
