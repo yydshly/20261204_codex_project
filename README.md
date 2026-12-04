@@ -11,6 +11,7 @@
 | 003 | [华夏意难平](./projects/003-huaxia-yinanping/)（《华夏纪事》子项目） | 以时间线为主线，整理商周至当代的兴盛、转折和意难平。从人物和百姓的处境读他们为何这样选择、谁受影响，以及后来谁记住并接续。每篇先看简介，再读故事与史料。 | 已发布 | [打开故事时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotions) |
 | 004 | [华夏兴衰更替](./projects/004-huaxia-transitions/)（《华夏纪事》子项目） | 从早期都邑沿时间线读到 1949 年，用关键人物、史事和并立地图追问政权怎样筹钱粮、调军队、用官吏，旧政权为何失势，新政权怎样接手，又继承和改变了什么。 | 已发布 | [打开兴衰时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/transitions/) · [项目导读](https://yydshly.github.io/20261204_codex_project/004-huaxia-transitions/) |
 | 005 | [华夏纪事](./projects/005-huaxia-chronicle/) | 以通史时间线为主线，从早期人族与史前遗址读到当代。纵向看时代变化，横向读人物抉择、治理、农业与经济、战事、环境和普通人生活。先读要点，再展开史料与证据限度。 | 已发布 | [打开通史时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#era-map) · [项目导读](https://yydshly.github.io/20261204_codex_project/005-huaxia-chronicle/) |
+| 006 | [思想经纬](./projects/006-sixiang-timeline/) | 从史前聚落到当代，沿中国思想史时间线读学派的争论、传承与变化。用原典和真实案例追踪思想怎样影响社会，并与海外同期思想对读，联系今天的实际问题。 | 已发布 | [打开思想时间线](https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline) |
 
 [在线项目索引](https://yydshly.github.io/20261204_codex_project/#project-index)
 
