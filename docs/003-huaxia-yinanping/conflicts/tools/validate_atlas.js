@@ -9,7 +9,8 @@ const page = read('index.html');
 const context = vm.createContext({window: {}});
 vm.runInContext(page.match(/<script>(window\.ConflictAtlas[^<]+)<\/script>/)[1], context);
 const dataScript = /^(?:periods-config|data-|expansion-|theater-|study-|guide-|figures-|counterpoints-|control-shapes)/;
-for (const [, file] of page.matchAll(/<script defer src="([^"]+)"/g)) {
+for (const [, source] of page.matchAll(/<script defer src="([^"]+)"/g)) {
+  const [file] = source.split(/[?#]/, 1);
   const script = new vm.Script(read(file), {filename: file});
   if (dataScript.test(file) || file.endsWith('/basemap.js')) script.runInContext(context);
 }
