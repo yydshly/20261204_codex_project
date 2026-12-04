@@ -109,6 +109,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       ],
       memory: { label: "古辞、唐人拟作与北朝帐籍", text: "古歌、韦元甫拟作和西魏帐籍分别提供文学与制度线索。府兵形成的纪年用作联读锚点。", sources: ["folkMulanPoem", "folkMulanWang", "folkMulanArmy"] },
       emotion: {
+        evidence: "literature",
         protagonists: [{ name: "木兰（诗中人物）", role: "士卒", gender: "female", group: "unknown" }, { name: "瓜州具名住户", role: "平民", gender: "unknown", group: "西魏" }],
         visit: [{ name: "湖北黄冈（黄冈木兰祠文献所指区域）", coords: [114.872, 30.453], note: "祠记所涉地区，木兰诗中行程及事迹发生地不可考。", source: "folkMulanLang" }],
         tones: ["admiration", "longing", "relief"], motifs: ["home-and-country", "ordinary-courage"], question: "军书一到，凭一家人的什么办法，才能有人出征，也有人留在家里？", stakes: "征发使远行和养老同时落到一户人家。诗人把回家后的第一顿饭也写了进去。", value: "诗里的担当能让人想到千千万万被征发的家庭和没留下名字的照料者。", memory: "郭茂倩把两个版本编入《乐府诗集》，后人得以分开读。", debate: "木兰是文学与传说人物，身世、从军年代、作诗年代及异文均有争论。古歌无法确证她属于西魏府兵，帐籍也没有这个人物。",

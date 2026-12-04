@@ -404,9 +404,14 @@
         '">生成引文卡</button>' : "") + (showComparisons ? renderEmotionComparisons(record) : "") + '</div>';
   }
 
+  function evidenceBadge(entry) {
+    const label = { legend: "传说", literature: "文学与戏曲" }[entry?.evidence];
+    return label ? ' <span class="evidence-badge">' + label + '</span>' : "";
+  }
+
   function emotionStoryLink(record) {
     const href = record.sections?.length ? emotionAnchor(record) : destination(record);
-    return '<a href="' + escape(href) + '">' + escape(record.title) + '</a>';
+    return '<a href="' + escape(href) + '">' + escape(record.title) + '</a>' + evidenceBadge(emotionByRecord.get(record.id));
   }
 
   function yearsBetween(from, to) {
@@ -472,7 +477,7 @@
       period.entries.map(entry =>
         '<li class="emotion-preview"><p class="thread-date">' + escape(entry.date) + '</p><h3><a href="' +
         escape(emotionAnchor(entry.record)) + '">' + escape(entry.record.title) +
-        '</a></h3><p class="emotion-question">' + escape(entry.question) + '</p><p class="emotion-lead">' +
+        '</a>' + evidenceBadge(entry) + '</h3><p class="emotion-question">' + escape(entry.question) + '</p><p class="emotion-lead">' +
         escape(entry.record.lead) + '</p><ul class="emotion-labels" aria-label="感受与母题">' +
         emotionLabels(entry).map(label => '<li>' + escape(label) + '</li>').join("") + '</ul>' +
         renderEmotionActions(entry) + '</li>',
@@ -526,7 +531,7 @@
     if (!entry) return "";
     return '<section class="record-evidence record-emotion"><h4>' + escape(entry.question) +
       '</h4><p class="emotion-tones">' +
-      escape(emotionLabels(entry).join(" · ")) + '</p>' + renderEmotionQuote(entry.quote) + '<dl>' +
+      escape(emotionLabels(entry).join(" · ")) + evidenceBadge(entry) + '</p>' + renderEmotionQuote(entry.quote) + '<dl>' +
       '<dt>当时的处境</dt><dd>' + escape(entry.stakes) + '</dd>' +
       '<dt>留下的价值与追问</dt><dd>' + escape(entry.value) + '</dd>' +
       renderEmotionMemory(entry) + '</dl>' + renderEmotionLegacy(entry.legacy) +
@@ -570,7 +575,7 @@
       '">时代背景 · ' + escape(record.era.title) + '</a>';
     const references = guideRefs(record.refs);
     element("story-reader-content").innerHTML =
-      '<header><p class="story-reader-date">' + escape(entry?.date || record.date) +
+      '<header><p class="story-reader-date">' + escape(entry?.date || record.date) + evidenceBadge(entry) +
       '</p><h2 id="story-reader-title" tabindex="-1">' + escape(record.title) + '</h2></header>' +
       renderEmotionQuote(entry?.quote, false) +
       '<div class="story-reader-body">' + sections.map(section =>

@@ -47,6 +47,7 @@ const coreThreads = new Map([
   ["emotions-v4-early", 14],
   ["emotions-v4-middle", 17],
   ["emotions-v4-late", 16],
+  ["emotions-v4-legends", 6],
 ]);
 const expansionThreads = ["emotions-expansion-early", "emotions-expansion-late", "emotions-sentiment-panorama",
   "emotions-frontier-legacy", "emotions-echoes-and-dreams", "emotions-folk-ordinary"];
@@ -161,6 +162,8 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
   assert(new Set(entry.sources.map(key => HUAXIA_CHRONOLOGY.sources.get(key)[1].split("#")[0])).size >= 2,
     id + " 缺少两个可区分的出处");
   checkStoryMetadata(entry, id, entry.year ?? record.year ?? record.civilian?.year);
+  assert(entry.evidence === undefined || ["history", "legend", "literature"].includes(entry.evidence),
+    id + " 的证据分类无效");
   assert(entry.legacy, id + " 缺少后世回响");
   for (const field of legacyFields) assert(nonempty(entry.legacy[field]), id + " 缺少传承字段 " + field);
   for (const field of ["honors", "laterVoices"]) {
@@ -229,7 +232,11 @@ for (const id of ["return-yue-fei-withdrawal", "guard-middle-yu-qian-beijing", "
 for (const id of ["su-shi-huangzhou-writing", "guard-medieval-chanzhou", "perspective-dujiangyan"]) {
   assert(seen.has(id), "复用的篇目未接入时间主线 " + id);
 }
-assert.equal(journeys.size, 12, "策展路线数与规划不符");
+assert.equal(journeys.size, 13, "策展路线数与规划不符");
+const legendJourney = HUAXIA_EMOTION_JOURNEYS.find(journey => journey.id === "legend-and-opera");
+assert(legendJourney && legendJourney.records.length >= 6 && legendJourney.records.every(id =>
+  ["legend", "literature"].includes(HUAXIA_EMOTION_STORIES.find(story => story.record === id)?.evidence)),
+"传说路线缺少体裁标注");
 for (const id of ["late-justice", "what-was-lost", "homes-across-water", "friends-who-remember", "mourning-a-spouse"]) {
   const journey = HUAXIA_EMOTION_JOURNEYS.find(candidate => candidate.id === id);
   assert(journey && journey.records.length >= 5 && journey.records.length <= 10, id + " 路线应有 5—10 篇");

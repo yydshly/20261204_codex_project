@@ -59,6 +59,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "civilian-spring-qi-liang-wife", tones: ["grief", "anger"],
+    evidence: "legend",
     protagonists: [{ name: "杞梁", role: "士卒", gender: "male", group: "齐" }, { name: "杞梁妻", role: "女性家属", gender: "female", group: "齐" }],
     visit: [{ name: "莒县一带", coords: [118.837, 35.579], note: "传世记载的莒地今址参照，故事不同文献写法需分别读。", source: "reviewMengZuo" }],
     motifs: ["home-and-country","ordinary-courage"],

@@ -84,4 +84,11 @@ window.HUAXIA_EMOTION_JOURNEYS.push(
     records: ["emotion-v4-su-shi-wang-fu", "emotion-v4-lu-you-shen-garden", "li-qingzhao-jinshi",
       "emotion-v4-gui-youguang", "emotion-v4-nalan-lushi", "civilian-qing-chen-yun", "emotion-hero-lin-juemin"],
   },
+  {
+    id: "legend-and-opera",
+    title: "传说与戏曲里的意难平",
+    lead: "从最早可见的文字出发，再看地方讲述与戏曲怎样改写失去、昭雪和相聚。篇目注明传说或文学的层次。",
+    records: ["emotion-v4-niulang-zhinu", "emotion-v4-zhao-orphan", "emotion-v4-jingwei",
+      "emotion-v4-kuafu", "emotion-folk-mulan-fubing", "emotion-v4-liang-zhu", "emotion-v4-dou-e"],
+  },
 );

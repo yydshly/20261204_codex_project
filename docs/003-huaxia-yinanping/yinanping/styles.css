@@ -292,6 +292,7 @@ body:has(.story-reader[open]) { overflow: hidden; }
 .emotion-map-lake { fill: #b6cfca; }
 .emotion-map-pin { cursor: pointer; }
 .emotion-map-pin text { fill: #443b2d; font: 700 23px var(--serif); paint-order: stroke; stroke: #f9eed7; stroke-width: 4; stroke-linejoin: round; }
+.evidence-badge { display: inline-block; margin-inline-start: .35rem; padding: .1rem .42rem; border: 1px solid #9a560b; border-radius: .2rem; background: #fbedcf; color: #633400; font-size: .78rem; font-weight: 700; vertical-align: middle; }
 .emotion-map-grid { fill: none; stroke: #a3b9b6; stroke-width: 1; }
 .emotion-map-visit .emotion-map-dot { fill: #28606a; }
 .emotion-map-visit:focus .emotion-map-dot, .emotion-map-visit.is-selected .emotion-map-dot { fill: #143c43; r: 6; }
