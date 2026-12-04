@@ -1,0 +1,22 @@
+{
+  "v4HomeVoice": {
+    "url": "https://ndweb.iis.sinica.edu.tw/TWM/Public/content/story/collectable.jsp?pk=187",
+    "status": "ok",
+    "note": "人工打开并确认标题及正文"
+  },
+  "v4HomeChang": {
+    "url": "https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189",
+    "status": "ok",
+    "note": "人工打开并确认标题及正文"
+  },
+  "v4YuPoem": {
+    "url": "https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
+    "status": "ok",
+    "note": "人工打开并确认标题及正文"
+  },
+  "v4XinMing": {
+    "url": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+    "status": "ok",
+    "note": "人工打开并确认标题及正文"
+  }
+}

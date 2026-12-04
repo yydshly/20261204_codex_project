@@ -1,0 +1,37 @@
+{
+  "emotion-v4-veterans-return": {
+    "quote": "想回家，怎么办？",
+    "url": "https://ndweb.iis.sinica.edu.tw/TWM/Public/content/story/collectable.jsp?pk=187",
+    "mark": "variant",
+    "actual": "想回家，怎麼辦？",
+    "note": "中央研究院藏传单的标题，标点和繁简对照。"
+  },
+  "emotion-v4-gao-feng-tongguan": {
+    "quote": "臣死之后，望陛下不轻此贼，无忘臣言。",
+    "url": "https://zh.wikisource.org/wiki/遺表_(封常清)",
+    "mark": "variant",
+    "actual": "臣死之後，望陛下不輕此賊，無忘臣言。",
+    "note": "《全唐文》与《旧唐书》所载字句一致，现按《全唐文》的句断著录。"
+  },
+  "emotion-v4-yu-you-ren": {
+    "quote": "望我故乡。",
+    "url": "https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
+    "mark": "variant",
+    "actual": "望我故鄉；",
+    "note": "监察档案展特辑第 187 页，繁简和句读有别。"
+  },
+  "emotion-v4-zheng-sixiao": {
+    "quote": "大宋孤臣郑思肖百拜封",
+    "url": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+    "mark": "exact",
+    "actual": "大宋孤臣郑思肖百拜封",
+    "note": "碑记所引铁函内题。简体版本与页面引文一致。"
+  },
+  "emotion-modern-yu-min": {
+    "quote": "钱先生与我的这次谈话，改变、决定了我此后的人生道路。",
+    "url": "https://www.bjb.cas.cn/tbzt2016/dnzt/sd/jdwz/202006/t20200603_5601995.html",
+    "mark": "exact",
+    "actual": "钱先生与我的这次谈话，改变、决定了我此后的人生道路。",
+    "note": "中国科学院北京分院刊录的本人口述《艰辛的岁月，时代的使命》。"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "emotion-v4-zheng-sixiao": [
+    {
+      "field": "section.2",
+      "text": "明崇祯十一年，苏州承天寺浚井，旧记称有人从井中启出多重密封的铁函。",
+      "mark": "consistent",
+      "evidence": "陈宗之《承天寺藏书并碑阴记》 https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+      "note": "正文记戊寅仲冬。以年号标明，未把网页题注误写的崇祯十七年当作正文。"
+    },
+    {
+      "field": "section.2",
+      "text": "陈宗之在1640年所作碑阴记中记下题签及取书、议刻的经过。",
+      "mark": "consistent",
+      "evidence": "陈宗之《承天寺藏书并碑阴记》 https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+      "note": "正文及末署互证。"
+    },
+    {
+      "field": "legacy.laterVoices",
+      "text": "晚明陈宗之记启函、题签与刊刻缘起。",
+      "mark": "consistent",
+      "evidence": "陈宗之《承天寺藏书并碑阴记》 https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+      "note": "据碑记落款。"
+    },
+    {
+      "field": "section.1",
+      "text": "何时成书、哪些文字能确证出自郑氏，历来有争论。",
+      "mark": "disputed",
+      "evidence": "《出版史上的“另类”图书》 https://cbkx.whu.edu.cn/jwk3/cbkx/CN/article/downloadArticleFile.do?attachType=PDF&id=106#page=3",
+      "note": "正文已说明《心史》作者和成书时间存在争议。"
+    }
+  ],
+  "emotion-v4-veterans-return": [
+    {
+      "field": "section.2",
+      "text": "据常州市台办回忆，周纯娟于1987年11月2日一早赴台北红十字会登记，当天办妥手续；",
+      "mark": "consistent",
+      "evidence": "两岸亲情跨海来——两岸开放初期常州市对台工作回忆 https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189",
+      "note": "常州台办回忆第一小节。"
+    },
+    {
+      "field": "section.2",
+      "text": "王灿金则于1988年1月26日随返乡探亲团回到常州。",
+      "mark": "consistent",
+      "evidence": "两岸亲情跨海来——两岸开放初期常州市对台工作回忆 https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189",
+      "note": "常州台办回忆第二小节。"
+    },
+    {
+      "field": "legacy.laterVoices",
+      "text": "地方工作人员把一名退伍老兵和办理最早一批手续的探亲者写进回忆。",
+      "mark": "consistent",
+      "evidence": "两岸亲情跨海来——两岸开放初期常州市对台工作回忆 https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189",
+      "note": "两个个案见文章第一部分。"
+    }
+  ],
+  "emotion-v4-yu-you-ren": [
+    {
+      "field": "section.2",
+      "text": "他于1964年病逝，实际葬在台北大屯山一带。",
+      "mark": "consistent",
+      "evidence": "监察院《中华民国精彩100：监察档案展特辑》· 于右任《望大陆》 https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
+      "note": "专书列 1964 年病逝及阳明山国家公园墓址。"
+    },
+    {
+      "field": "section.2",
+      "text": "相关记录还载有他对于安葬方位的想法。",
+      "mark": "consistent",
+      "evidence": "监察院《中华民国精彩100：监察档案展特辑》· 于右任《望大陆》 https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
+      "note": "诗明确写葬所与眺望故乡。"
+    }
+  ],
+  "emotion-v4-gao-feng-tongguan": [
+    {
+      "field": "section.2",
+      "text": "临刑时他再把遗表交边令诚，请皇帝重看对手的实力。",
+      "mark": "consistent",
+      "evidence": "《旧唐书·封常清传》 https://zh.wikisource.org/zh-hans/舊唐書/卷104",
+      "note": "史传记付表与「望陛下不轻此贼」。"
+    },
+    {
+      "field": "legacy.laterVoices",
+      "text": "《旧唐书》兼录高仙芝与封常清的传记和遗表。",
+      "mark": "consistent",
+      "evidence": "《旧唐书》卷一〇四 https://zh.wikisource.org/zh-hans/舊唐書/卷104",
+      "note": "保留史传与遗表两种可读出处。"
+    }
+  ]
+}
