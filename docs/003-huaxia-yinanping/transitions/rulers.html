@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿年代查历代君主与并立政权，读藩王、宦官与权臣怎样制约皇帝，并在地图上看各方的据点、易手、粮道和治理。">
+  <meta name="theme-color" content="#251c16">
+  <title>历代君主与并立政权 · 华夏兴衰更替</title>
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rulers.css">
+  <link rel="stylesheet" href="../geography/territory-map.css">
+  <link rel="stylesheet" href="history-map.css">
+  <script defer src="rulers-early.js"></script>
+  <script defer src="rulers-middle.js"></script>
+  <script defer src="rulers-late.js"></script>
+  <script defer src="rulers-regional.js"></script>
+  <script defer src="power-early.js"></script>
+  <script defer src="power-middle.js"></script>
+  <script defer src="power-late.js"></script>
+  <script defer src="map-early.js"></script>
+  <script defer src="map-middle.js"></script>
+  <script defer src="map-late.js"></script>
+  <script defer src="../geography/territory-shapes.js"></script>
+  <script defer src="../geography/territory-qin-shapes.js"></script>
+  <script defer src="../geography/territory-chapters.js?v=3"></script>
+  <script defer src="../geography/territory-map.js"></script>
+  <script defer src="history-map.js"></script>
+  <script defer src="rulers.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reigns">跳到君主目录</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="index.html">← 华夏兴衰更替</a>
+      <nav aria-label="相关专题">
+        <a href="index.html#challenge-index">各时代的难题</a>
+        <a href="index.html#handover-index">交接与开局</a>
+        <a href="#power-reading">皇帝与实权</a>
+        <a href="#judgments">臣子与史评</a>
+        <a href="../index.html#value/index">开国与奠基人物</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell ruler-reader">
+    <header class="ruler-intro">
+      <p class="hero-period">从秦统一到清末民初</p>
+      <h1>历代君主与并立政权</h1>
+      <p>从每位君主接手时的局面读起，看谁能调兵、筹饷和任官。同一年可以并读各个政权怎样守城、运粮、征税和管理州县。</p>
+    </header>
+    <section class="ruler-count" aria-labelledby="count-heading">
+      <h2 id="count-heading">历代有多少皇帝</h2>
+      <dl id="ruler-totals" class="ruler-totals"></dl>
+      <details class="count-method">
+        <summary>人数怎样算</summary>
+        <p>“在位称帝”从秦始皇确立皇帝称号算起，计入目录内可核实实际即帝位的君主，复辟或由王、可汗转称帝均按同一人计算。“其他君主”记录以国王、国主、赞普、可汗等名号在位的人。“名位另列”单独计数，包括称帝有争议者、部分摄政和未践祚者。</p>
+        <p>各政权附有纪年和史料。同一政权有时分期列出，如北宋和南宋，所以政权组数是阅读分组。地方自立、朝廷册封和后世追尊各有史料界限，人数随收录与称号口径变动。夏商周君主可接到母站资料阅读。</p>
+        <a href="../index.html#value/index">查先秦开国人物与其他奠基者</a>
+      </details>
+    </section>
+    <section id="reigns" aria-labelledby="reigns-heading">
+      <div class="ruler-controls">
+        <h2 id="reigns-heading">沿年代查在位君主</h2>
+        <form id="year-form">
+          <label for="ruler-year">并读某一年</label>
+          <div>
+            <input id="ruler-year" type="number" min="-221" max="1917" step="1" placeholder="例如 1115" aria-describedby="year-hint">
+            <button type="submit">查同年</button>
+          </div>
+          <p id="year-hint">公元前用负数。下方十个例子可读同年地图。</p>
+        </form>
+        <div class="ruler-field">
+          <label for="ruler-regime">选择政权</label>
+          <select id="ruler-regime"><option value="">全部政权</option></select>
+        </div>
+        <div class="ruler-field" role="search" aria-label="搜索君主、人物与施政">
+          <label for="ruler-query">搜索君主、人物与施政</label>
+          <input id="ruler-query" type="search" placeholder="例如 诸葛亮、度田、漕运" autocomplete="off">
+        </div>
+        <div id="ruler-examples" class="ruler-examples" aria-label="并立时期的例子"></div>
+        <div id="ruler-year-reading" class="ruler-year-reading" hidden></div>
+        <div id="ruler-year-government" hidden></div>
+        <div class="timeline-status">
+          <p id="ruler-status" role="status"></p>
+          <button id="ruler-clear" class="clear-filters" type="button" hidden>清除筛选</button>
+        </div>
+      </div>
+      <div id="ruler-directory"></div>
+      <noscript><p>请启用 JavaScript 来查阅本地目录。</p></noscript>
+    </section>
+    <section class="power-reading" id="power-reading" aria-labelledby="power-heading">
+      <div class="power-head">
+        <div>
+          <h2 id="power-heading">皇帝手里的权力</h2>
+          <p>从史事看藩王、宦官、外戚和将帅怎样取得实权，皇帝还能靠谁把命令办下去。</p>
+        </div>
+        <div class="ruler-field">
+          <label for="power-topic">按约束来源查找</label>
+          <select id="power-topic"><option value="">全部案例</option></select>
+        </div>
+      </div>
+      <nav id="power-tracks" class="power-tracks" aria-label="按权力关系串读"></nav>
+      <p id="power-count" class="power-count" role="status"></p>
+      <div id="power-cases"></div>
+    </section>
+    <section class="ruler-judgments" id="judgments" aria-labelledby="judgments-heading">
+      <h2 id="judgments-heading">史书怎样评忠臣、奸臣</h2>
+      <p>把当时做过的事和后人给的名声对读，也看朝廷为什么任用他们、他们手里有什么权力。</p>
+      <div id="judgment-cases"></div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a href="index.html">← 返回兴衰时间线</a>
+    <a href="#reigns">回到君主目录 ↑</a>
+  </footer>
+</body>
+</html>

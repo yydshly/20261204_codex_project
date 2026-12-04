@@ -1,0 +1,51 @@
+window.HUAXIA_EMOTION_JOURNEYS.push(
+  {
+    id: "holding-a-frontier",
+    title: "远地有人等回信",
+    lead: "读边军、使者、海岛移民与值守民兵，跟着回信、粮食和轮换看坚持怎样维持。",
+    records: ["garrison-ban-chao-return", "garrison-tang-anxi-beiting", "emotion-horizon-zhang-yichao",
+      "civilian-late-liaodong-refugees", "guard-mq-western-campaign", "civilian-modern-kaishan-island"],
+  },
+  {
+    id: "letters-and-farewells",
+    title: "家书、祭文与来不及再见的人",
+    lead: "家书写给一人，祭文写给已亡者。按原来入狱、流徙、出征和写信的时间读。",
+    records: ["civilian-qin-family-letter", "city-changshan", "emotion-early-liu-liu-farewell", "li-qingzhao-jinshi",
+      "emotion-hero-xia-wanchun", "emotion-hero-lin-juemin", "emotion-hero-zhao-yiman", "expedition-burma"],
+  },
+  {
+    id: "trust-and-collapse",
+    title: "谁还能说真话，谁等不到救兵",
+    lead: "把劝谏受阻、兵败失期、援军未到和冤案放回当时不同的职权、程序与军令。",
+    records: ["emotion-hero-wu-zixu", "emotion-hero-li-guang", "emotion-hero-hulu-guang", "city-suiyang",
+      "return-yue-fei-withdrawal", "emotion-treachery-qin-hui", "emotion-treachery-duomen", "guard-mq-ningyuan", "emotion-hero-lu-xiangsheng"],
+  },
+  {
+    id: "unfinished-work",
+    title: "志业没能做完，后来谁接过了它",
+    lead: "从削藩、北伐到赋税和新学，按人们当时做成的事来读未竟之志。",
+    records: ["emotion-horizon-chao-cuo", "guard-ancient-huo-qu-bing", "guard-ancient-wuzhangyuan", "emotion-horizon-chai-rong",
+      "emotion-hero-zong-ze", "emotion-hero-xin-qiji", "emotion-horizon-zhang-juzheng", "emotion-horizon-tan-sitong"],
+  },
+  {
+    id: "keeping-the-record",
+    title: "乱世里，谁让文字和物件留下来",
+    lead: "亲手写史、默书、装箱押运、给壁画留底稿。顺着留下的东西认识在场的人。",
+    records: ["sima-qian-shiji", "emotion-horizon-cai-wenji", "du-fu-poems-of-upheaval", "emotion-horizon-palace-relics",
+      "civilian-republic-nanjing-evidence-album", "emotion-horizon-chang-shuhong", "emotion-modern-guo-yonghuai", "emotion-modern-chen-typesetting"],
+  },
+  {
+    id: "people-keep-their-homeland",
+    title: "朝廷已忘，民间未忘：从河西父老到太行八字军与台湾义军",
+    lead: "从中原坞堡、河西父老、太行守土者读到乙未台湾，看看各地人怎样安置家人、维系乡里，又怎样留下自己对这段日子的讲述。",
+    records: ["emotion-ed-northern-forts", "emotion-fl-hehuang-elders", "emotion-fl-cao-yijin",
+      "emotion-ed-bazi-army", "emotion-ed-taiwan-1895"],
+  },
+  {
+    id: "dreams-across-centuries",
+    title: "跨越千年的圆梦接力：从流民图到杂交水稻，从沉舰到深蓝",
+    lead: "顺着灾民图像、家书、遗物与工程档案，看过往的赈济难题、海防记忆和代际建设。成果的来路由各篇具体交代。",
+    records: ["emotion-middle-zheng-refugees", "emotion-late-qing-iron-tears", "emotion-hero-deng-shichang",
+      "civilian-republic-henan-famine-railway", "emotion-ed-saihanba-hongqi", "emotion-ed-yuan-longping", "emotion-modern-huang-xuhua"],
+  },
+);

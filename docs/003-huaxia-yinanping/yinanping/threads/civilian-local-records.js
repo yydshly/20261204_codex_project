@@ -1,0 +1,80 @@
+window.HUAXIA_THREADS.push({
+  id: "civilian-zheng-public-life",
+  title: "郑国乡校里的人怎样议政",
+  lead: "从郑人在乡校议论政事写起，再看当政者如何处理批评，以及唐代韩愈为什么重讲这件事。",
+  sources: {
+    folkZhengZuo: ["《春秋左传正义》卷四十 · 襄公三十一年乡校及政事记载", "https://zh.wikisource.org/zh-hans/春秋左傳正義/卷40#襄公三十有一年传"],
+    folkZhengText: ["《左传读本》襄公三十一年 · 日本国立公文书馆藏刊本影像", "https://upload.wikimedia.org/wikipedia/commons/3/38/NAJDA-275-0008_%E5%B7%A6%E4%BC%9D%E8%AA%AD%E6%9C%AC3.pdf#page=89"],
+    folkZhengHan: ["韩愈《子产不毁乡校颂》 · 《全唐文》卷五四七", "https://zh.wikisource.org/zh-hant/子產不毀鄉校頌"],
+  },
+  chapters: [
+    {
+      id: "civilian-spring-zheng-xiangxiao",
+      year: -542,
+      era: "spring-warring",
+      date: "前542年 · 《左传》系于鲁襄公三十一年",
+      guard: false,
+      title: "郑人在乡校说政事，子产把批评留了下来",
+      brief: "郑人到乡校聚会，议论执政得失。然明提议毁掉乡校，子产则主张留下这个场所，从人们称许和不满的事里判断政事。",
+      places: ["郑国"],
+      people: ["子产", "然明", "韩愈"],
+      viewpoints: ["到乡校聚会的郑人", "郑国执政者", "后世读者"],
+      civilian: {
+        name: "到乡校议论政事的郑人",
+        text: "《左传》记郑人到乡校聚会，议论执政的好坏。这是可辨认的群体行动。记载留下了执政者的回应，乡校里发言者的姓名与原话没有保存。",
+        sources: ["folkZhengZuo", "folkZhengText"],
+      },
+      sections: [
+        { title: "执政者处理诸侯关系，郑人也在议论施政", text: "《左传》同段先记郑国在应对诸侯事务时，依不同才能安排谋划、决断和出使，接着记郑人到乡校议论执政。杜预旧注把这里的乡校解释为乡里的学校。原文能确定人们会在那里相聚、谈论政事，参加者平常从事什么职业、乡校面对哪些人开放，没有记载。", sources: ["folkZhengZuo"] },
+        { title: "有人要毁掉它，子产愿意听下去", text: "然明问是否毁掉乡校。按《左传》记述，子产说，人们赞许的事可以继续做，不赞许的事可以作调整，把他们视为老师。他把强行压下怨言比作堵水，认为积到决堤会伤害更多人。传中记下的是怎样对待街巷里传来的议论，具体改了哪一项政令，尚无这段故事能够证实。", sources: ["folkZhengZuo", "folkZhengText"] },
+        { title: "后来人从这场争论里记住了什么", text: "《左传》以孔子肯定子产收尾，把讨论放进对执政者能否体察人的判断。唐代韩愈又写《子产不毁乡校颂》，用这件事劝当政者让意见传到上面。韩文反映后世怎样读这一段史事。真正使讨论发生的那些郑人，仍只能从原书开头简短的一笔里寻找。", sources: ["folkZhengZuo", "folkZhengHan"] },
+      ],
+      memory: {
+        label: "《左传》、旧刊本与唐人文章",
+        text: "韩愈写颂，把郑国乡校的故事带进唐代的议论。《左传》刻印传抄，使郑人聚会评议的行动也保存下来。当地人是否另有纪念这些无名发言者的记录，仍缺可查材料。",
+        sources: ["folkZhengText", "folkZhengHan"],
+      },
+      refs: ["spring-autumn-leagues", "early-thought-manuscripts"],
+    },
+  ],
+}, {
+  id: "civilian-shu-painters",
+  title: "后蜀画院与一幅传给孩子的画稿",
+  lead: "一件有题字的画稿和北宋画史留下了蜀地画工的师承、父子传艺与改朝换代后的迁徙。",
+  sources: {
+    folkHuangScroll: ["故宫博物院 · 黄筌《写生珍禽图》实物与题字", "https://www.dpm.org.cn/collection/paint/228361.html"],
+    folkHuangShu: ["黄休复《益州名画录》卷上 · 黄筌、刁处士及欧阳炯记", "https://zh.wikisource.org/zh-hans/益州名畫録_(四庫全書本)/卷上"],
+    folkHuangSons: ["黄休复《益州名画录》卷中 · 黄居宝、黄居寀", "https://zh.wikisource.org/zh-hant/益州名畫録_(四庫全書本)/卷中"],
+    folkHuangResearch: ["上海博物馆 · 《写生珍禽图》的考证及“徐黄”风格辨", "https://www.shanghaimuseum.net/mu/asset1/20150521/903cdcd7-2d75-4e7e-b1f0-73e85b4d85e5.pdf#page=86"],
+  },
+  chapters: [
+    {
+      id: "civilian-five-huang-painters",
+      year: 944,
+      era: "five-dynasties",
+      date: "944年后蜀画鹤，兼及965年蜀亡；传子画稿确年未定",
+      guard: false,
+      title: "黄筌留了一卷画，角落注明交给孩子练习",
+      brief: "成都画家黄筌跟刁处士等前辈学画，后来在后蜀画院供职。故宫所藏画卷的角落留下一行小字，画稿要交给儿子黄居宝习画。",
+      places: ["成都", "后蜀宫廷", "汴梁"],
+      people: ["黄筌", "刁处士", "孙位", "李昇", "黄居宝", "黄居寀", "欧阳炯"],
+      viewpoints: ["成都画工", "学画者", "画院艺匠", "随政权更替迁徙的人"],
+      civilian: {
+        name: "画工黄筌、刁处士与接手画稿的黄居宝",
+        text: "《益州名画录》记刁处士入蜀后教黄筌画竹石花鸟。故宫藏卷左下的题字，注明稿本是留给次子黄居宝练习的。",
+        sources: ["folkHuangShu", "folkHuangScroll", "folkHuangSons"],
+      },
+      sections: [
+        { title: "一门手艺怎样进到后蜀画院", text: "黄休复记黄筌是成都人，刁处士入蜀后教他画竹石花鸟，他还取法孙位的龙水松石、李昇的山水竹树。黄筌随后在后蜀画院任职。944年，淮南送来几只活鹤，后蜀宫廷命他画在殿壁上。地方画工通过学艺和供职可以接到什么工作，画史为这一家保留了实例。", sources: ["folkHuangShu", "folkHuangScroll"] },
+        { title: "一行小字交代画稿要给谁", text: "故宫藏《写生珍禽图》在绢上分别画二十四只鸟、虫和龟，动物各有姿态，左下写着「付子居宝习」。馆方据此将它解释为给黄居宝练习的稿本。《益州名画录》记黄居宝后来也任翰林待诏，并写到他画太湖石时的个人笔法。画上没有确切纪年，也没有留下注明这次练习如何进行的其他记录。", sources: ["folkHuangScroll", "folkHuangSons", "folkHuangResearch"] },
+        { title: "政权换了，画工与画样去了哪里", text: "965年宋灭后蜀，黄筌和宫中其他艺匠离开成都，到了汴梁。画史也记黄筌另一子黄居寀赴京，后来在宋廷供职。作品有些随外交交往流出，有些通过后世收藏传到今天。已知的是这一家和若干艺匠的去向，其余同行者的姓名与安家情况还缺材料。", sources: ["folkHuangScroll", "folkHuangSons"] },
+      ],
+      memory: {
+        label: "宫廷画卷与北宋蜀地画史",
+        text: "故宫留存父亲要交给儿子的画稿，北宋《益州名画录》记下几位教师和两个儿子。两类材料对读，传艺能落到人名、画样与做工的地方。",
+        sources: ["folkHuangScroll", "folkHuangShu", "folkHuangSons"],
+      },
+      refs: ["guard-five-chengdu", "expansion-five-shu", "southern-tang-arts"],
+    },
+  ],
+});

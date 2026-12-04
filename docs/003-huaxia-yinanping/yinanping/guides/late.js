@@ -1,0 +1,286 @@
+window.HUAXIA_GUIDES.push({
+  "ming": {
+    lead: "明朝从元末战争中建立，先以户籍、田籍重组地方，再以两京、运河和海路调动资源。商贸、出版与生产技术的发展延续到明末，和辽东战事、军饷危机在同一时代并存。",
+    stages: [
+      {
+        title: "1368年起 · 从应天开国，到各地接收",
+        brief: "明初的户籍、田籍和州县组织，让新朝能逐户落实粮税和差役。",
+        text: "朱元璋在应天称帝，明军同年进入大都，元廷北退。新朝接着争夺和接收各地，设置府州县及卫所。1380年胡惟庸案后，丞相与中书省被撤，六部直接对皇帝负责。此后赋役黄册登记户口和负担，田籍写明田块与业主，中央政权由此能经县乡寻找缴纳粮税和承担差役的人。",
+        refs: ["ming-founding", "guard-mq-xu-da", "research-ming-state-and-registers", "feature-ming-founding"],
+      },
+      {
+        title: "1399—1421年 · 夺位、迁都与南粮北运",
+        brief: "朱棣迁都北京后，南方漕粮长期支撑北方朝廷、驻军和城市。",
+        text: "建文朝削减部分藩王势力，燕王朱棣从北平起兵，1402年进入南京并即位，建文帝去向至今难以确证。朱棣在北方营建都城，建材和劳力由多地征调，1421年正式迁都。南京保有陪都职能，运河和漕粮长期供给北京朝廷及驻军。宫殿竣工之后，粮运、仓储与城市供给渐成常年事务。",
+        refs: ["research-ming-state-and-registers", "ming-forbidden-city"],
+      },
+      {
+        title: "1403—1433年 · 国家编书与远洋",
+        brief: "永乐朝汇集文献，郑和船队借季风与沿途港口远航印度洋。",
+        text: "永乐朝组织编纂《永乐大典》，抄录各类典籍，将文献大量汇集起来。郑和等奉命远航，船队多次经过东南亚抵达印度洋，部分航程到达非洲东岸。行程依靠季风、港口补给、翻译和当地往来。沿船队碑刻和随行者的记载，可以看到朝廷任务如何由船员、官员及各地港口共同完成。",
+        refs: ["ming-yongle-dadian", "ming-zheng-he", "research-ming-maritime-trade"],
+      },
+      {
+        title: "1449年 · 土木之变后调粮守北京",
+        brief: "英宗被俘，朝廷决定留守北京。于谦在调兵、运粮之外，还请求把附郭住户迁入城中。",
+        text: "土木之变使明军遭到重创，明英宗被俘。于谦参与处置守城所需的粮运与兵力。居民也进入史书的叙述，有迁入城中的奏请，也有土城一带的居民在战事中出手的记载。于谦日后被杀、得到平反，京城与杭州先后留下纪念他的场所。",
+        refs: ["guard-middle-yu-qian-beijing"],
+      },
+      {
+        title: "16世纪中叶 · 海防、开港与商人",
+        brief: "月港有限开放后，申领文引的商船带动了工匠生计及腹地供货。",
+        text: "嘉靖年间，受限制的民间贸易与海上武装、海外商人和地方势力相互交织，沿海居民既依靠航运，也面临袭扰。戚继光在浙江招募乡民，组织训练后投入浙闽作战。隆庆初年，福建月港有限开放，商船可依规定申领文引、缴纳饷税，船主、工匠和腹地供货者随港口经营获得新的机会。",
+        refs: ["ming-qi-jiguang", "official-qi-coastal", "guard-mq-taizhou", "research-ming-maritime-trade", "hexi-ming-jiayuguan"],
+      },
+      {
+        title: "1570—1630年代 · 银税、工场与知识",
+        brief: "折银纳税让农户更受银价影响，工匠的生产经验也通过书籍流传。",
+        text: "张居正推动清丈和赋役整顿。多地将赋税与差役合并折银，官府更便于核收，纳税家庭也更受本地银价与商品行情影响。景德镇御器厂分工烧造，部分官府订单交给民窑承担。李时珍编纂《本草纲目》，宋应星后来在《天工开物》中记录种植、纺织和冶炼，生产经验经书籍流传。",
+        refs: ["ming-zhang-juzheng", "research-late-ming-crisis", "ming-li-shizhen", "expansion-ming-workshops-and-craft-knowledge", "jiangnan-suzhou-loom-work"],
+      },
+      {
+        title: "1592—1598年 · 明军赴朝鲜作战",
+        brief: "日本出兵朝鲜后，明军赴援。战事持续多年，朝鲜地方社会也要筹粮和重建。",
+        text: "1592年，日本军进入朝鲜王朝辖境，朝鲜向明朝请求援兵。明军与朝鲜方面协作，1593年收复平壤。1597年战事再起，直到次年日军撤离。将领传记记下的是派兵、交接和得失，朝鲜的奏报还留下战后如何修复民居、安置军队以及向哪里筹粮的问题。出征者背后有跨地的供给，当地居民也要在战事间隙重新生活。",
+        refs: ["expedition-imjin"],
+      },
+      {
+        title: "1619—1644年 · 辽东战事与北京失守",
+        brief: "辽东战败拖累明廷军需，内地起义扩大，大顺军最终进入北京。",
+        text: "1619年明军在萨尔浒一带战败，多地仍需承担后续调兵与军粮运输。松锦战败后，关外据点与援军进一步受损。与此同时，李自成等内地起义军扩大，军费、粮运和地方征发彼此牵动。1644年大顺军进入北京，崇祯自缢，南京及西南等地还存在明朝官署、军队及后续抵抗。",
+        refs: ["guard-mq-ningyuan", "research-late-ming-crisis", "civilian-ming-suzhou-five", "research-qing-conquest-and-southern-ming", "civilian-ming-liu-jingting", "civilian-ming-wu-youxing"],
+      },
+    ],
+    human: {
+      brief: "迁都、清丈和海贸带来的负担与机会，因一个人靠什么谋生而异。",
+      text: "朱棣迁都要人运粮、砌城、搬木料。张居正清丈时，田主、佃户和无田人承担赋役的情形各异。沿海人则会在渔业、运货、贸易和受征募之间求生。鱼鳞清册列出地块，海澄商人的陈情写出对舟运的依赖，窑址和《天工开物》留下工匠分工。把这些材料放在一起，才看得见同一朝代下不同的生活。",
+      refs: ["research-ming-state-and-registers", "research-late-ming-crisis", "research-ming-maritime-trade", "expansion-ming-workshops-and-craft-knowledge"],
+    },
+  },
+  "qing": {
+    lead: "从山海关和北京读到扬州、西南与台湾，清朝是在不同战事中逐地建立管辖的。到了康雍乾时期，奏折、税制、边贸和文化编纂扩大朝廷的治理能力，各地为这种秩序付出的代价也不同。",
+    stages: [
+      {
+        title: "1644—1645年 · 北京换主，战事向南",
+        brief: "清军由北京继续南下，战火、剃发和圈地改变了许多居民的处境。",
+        text: "清朝在入关前已在东北建立。北京被大顺军夺取后，吴三桂与多尔衮所率清军联手在山海关击败大顺，清廷随后迁都北京。次年清军攻破扬州，大批城民被杀，南京的弘光政权也告败亡。圈地、剃发和战场推进改变了普通人的土地使用、人身安全及迁居选择。",
+        refs: ["qing-transition", "research-qing-conquest-and-southern-ming", "city-yangzhou", "guard-mq-jiangyin"],
+      },
+      {
+        title: "1645—1684年 · 南明、郑氏与台湾",
+        brief: "南明在多地继续抵抗，郑氏经营台湾，清廷在澎湖取胜后设台湾府。",
+        text: "弘光败后，南明不同政权在闽浙、西南等地先后出现。永历政权得到部分原大顺、大西力量支持，后退入缅甸，1662年永历帝被杀。郑成功渡海逐退荷兰东印度公司，郑氏后继者继续经营台湾。1683年清军在澎湖取胜，郑氏归降，翌年清廷设台湾府，岛内垦殖和治理随之调整。",
+        refs: ["research-qing-conquest-and-southern-ming", "qing-zheng-taiwan", "guard-mq-zeelandia", "guard-late-penghu"],
+      },
+      {
+        title: "1689—18世纪前期 · 边界、奏折与地税",
+        brief: "清俄以条约划定部分边界，清廷也用奏折和地税调整地方治理。",
+        text: "黑龙江流域冲突之后，清俄于1689年订立《尼布楚条约》，部分边界和交往规则进入多语约文。康熙、雍正朝逐步发展直达皇帝的奏折渠道。各地也渐次将按人丁征收的部分税额并入地赋，朝廷调整了征税办法。田主与佃户实际承担多少，还受土地关系和地方执行方式影响。",
+        refs: ["guard-mq-albazin", "qing-nerchinsk", "qing-land-tax", "research-qing-governing-frontiers", "life-qing-huizhou-deed", "civilian-qing-gu-erniang"],
+      },
+      {
+        title: "18世纪中叶 · 边疆战争与口岸规则",
+        brief: "准噶尔战事造成人口损失，同期广州口岸形成新的外贸分工。",
+        text: "阿睦尔撒纳在准噶尔内争中先借助清军，随后与清廷决裂。清军进占伊犁等地，准噶尔汗国瓦解，战争带来重大人口损失和迁徙。清廷继续设置驻防机构。与此同期，1757年起，欧美商船贸易主要集中到广州，行商居中经办，外销瓷工坊在海外订货和本地制作之间形成分工。",
+        refs: ["research-qing-governing-frontiers", "qing-canton-trade", "qing-tang-ying"],
+      },
+      {
+        title: "18世纪后半叶 · 书从内府、书坊与家庭流通",
+        brief: "宫廷征书与删禁并行，小说和女性诗文也经手稿、书坊与选集流传。",
+        text: "乾隆朝征集典籍、编成《四库全书》，保存了大量资料，编纂过程中也有书被撤去、删改或禁毁。民间另有传抄、选诗和刻书渠道。《红楼梦》从手抄流传到1791年有印本，文字异同留下不同传播路径。女性诗歌选集还保存部分作者身份、交往和日常经验。",
+        refs: ["qing-siku", "qing-red-chamber", "expansion-qing-womens-writing-networks", "civilian-qing-chen-yun"],
+      },
+      {
+        title: "1786—1788年 · 台湾多地起事，诸罗围城",
+        brief: "林爽文部围诸罗，柴大纪守城，援军有来自大陆的官军，也有在地乡勇。",
+        text: "台湾西部战事扩展后，诸罗长期遭到围困。福康安等渡海领兵来援，各地居民有的起事、有的组织乡勇，也有家庭逃避战事。战后的奏恤与新埔一带收葬祭祀留下不同记录，从中可以追问各个乡里怎样应对这场战争，又怎样纪念死去的人。",
+        refs: ["guard-mq-zhuluo", "civilian-qing-anli-water"],
+      },
+      {
+        title: "嘉庆至道光初年 · 运河遇阻与试行海运",
+        brief: "河道决口和漕粮延误促成海运试行，农户和水运从业者各有得失。",
+        text: "黄河决口、河道淤塞会同时危及沿岸民居和北上粮船。粮运延误以后，地方官须安排修堤、疏浚、临时储粮及船队接续。1826年，江苏漕粮试用海船运向天津，旧河道和海路后来仍按运情并用。朝廷重新计算运费与风险时，河港水手、海港装卸工和缴粮农户也各有得失。",
+        refs: ["expansion-qing-canal-floods-and-grain", "civilian-qing-wuxi-relief"],
+      },
+    ],
+    human: {
+      brief: "诗文写下女性的交往，砚台和家人回忆还留下制砚与刺绣的日常。",
+      text: "明清易代后，王端淑把前人和同时代女性的诗文编成总集，1667年有刊本。一个多世纪后，席佩兰等人的诗随唱和与选集流传，道光年间恽珠的选集又保留一些作者的小传。另一类材料留下妇女凭手艺劳动的线索。顾二娘的姓名见于砚台款识，沈复也记过妻子陈芸如何用刺绣补贴家用。行当、工钱和家中开销，从这些不同的实物和记述里逐渐显出来。",
+      refs: ["expansion-qing-womens-writing-networks", "civilian-qing-gu-erniang", "civilian-qing-chen-yun"],
+    },
+  },
+  "late-qing": {
+    lead: "晚清的条约口岸由战争打开，长江内战和地方军事力量的扩张又改变了朝廷对各省的依赖。船政、铁路、学校和报纸逐步成长，战败则加重财政压力，推动改革、立宪与革命先后走到台前。",
+    stages: [
+      {
+        title: "1839—1842年 · 虎门销烟与五口通商",
+        brief: "清廷战败签订《南京条约》，五口由此按新规则开放对外贸易。",
+        text: "林则徐赴广东查禁鸦片并在虎门销烟。英国发动战争，军队从海岸进入长江，清廷战败后签订《南京条约》。广州、厦门、福州、宁波、上海五口开放，香港岛割让，清廷同时承担赔款等款项。口岸的规则随附加协定而变，外商、地方官和本地商民开始在不同管辖条件下交易。",
+        refs: ["late-first-opium-war", "guard-mq-sanyuanli", "guard-late-dinghai", "research-late-qing-treaty-ports"],
+      },
+      {
+        title: "1851—1864年 · 长江内战与英法再度侵攻",
+        brief: "长江流域的内战与英法侵略相继加剧，战火、断粮和疫病迫使许多人离乡。",
+        text: "太平军在广西起兵，1853年进入南京并建都天京，与依靠地方军队崛起的清军长期对抗。内战尚在持续时，英法相继出兵，1860年联军劫掠圆明园，英军纵火，北京条约体系随之扩大外国特权。直到1864年天京陷落，长江流域不少家庭已因战争、粮食中断、疫病而失散或迁离。",
+        refs: ["late-taiping", "late-yuanmingyuan", "research-late-qing-treaty-ports"],
+      },
+      {
+        title: "1860—1880年代 · 翻译、造船、矿业和通信",
+        brief: "近代船厂、矿山与电报需要设备，也依赖本地技工和翻译人员。",
+        text: "清廷筹办同文馆训练翻译。江南制造、福州船政等厂局引进设备并培养技术人员。稍后轮船、矿业与电报逐步接起新的运输和消息网络，部分项目动员商股或由商人经办。装备能否运行，取决于本地技工、翻译、维护费用和组织。各地进入工业化网络的速度也因此有明显差异。",
+        refs: ["late-self-strengthening", "research-late-qing-industry-and-defense", "official-zuo-xinjiang", "guard-mq-western-campaign", "guard-mq-tamsui", "guard-mq-zhennan", "jiangnan-shanghai-making-and-translating"],
+      },
+      {
+        title: "1872—1890年代 · 定期报纸扩大消息和讨论",
+        brief: "定期出版的报纸把政务、商情与变法主张送到更多城市读者面前。",
+        text: "《申报》1872年在上海创刊，把政务、市面新闻、商情和广告按日送到读者面前。19世纪90年代，《时务报》并列刊登译报、京外消息与政论，读者由此可接触外部制度和变法主张。报馆背后还有印工、稿件与经销商共同维持刊期，消息的传布开始与城市商业和结社发生更紧密联系。",
+        refs: ["expansion-late-qing-press-public-life"],
+      },
+      {
+        title: "1894—1898年 · 甲午战败与百日维新",
+        brief: "甲午战败加重改革压力，百日维新遇到政变，京师大学堂继续筹办。",
+        text: "中日因朝鲜局势开战，战事从海上延至辽东、山东。1895年清廷签订《马关条约》，承担赔款，割让台湾及澎湖等地，并给予日本新的经济权利。战败后，改革议论进入朝廷。1898年光绪帝颁诏调整行政和学制，政变后谭嗣同等被处决，多项措施中止，京师大学堂得以继续筹办。",
+        refs: ["late-sino-japanese-war", "guard-mq-liugongdao", "late-hundred-days", "research-late-qing-constitutional-change"],
+      },
+      {
+        title: "1900—1909年 · 庚子危机后重办教育与交通",
+        brief: "科举停办、新学堂开设和京张铁路建设，逐渐扩充求学和就业路径。",
+        text: "义和团运动与八国联军侵华使华北陷入战乱，清廷被迫签订《辛丑条约》。随后推行的新政涉及军制、行政与教育，各地设立学校，1905年下令自次年起停办科举。詹天佑主持京张铁路工程，1909年通车。新的职业与升学路径逐渐扩充，各地能否取得师资、资金和工程人员则不相同。",
+        refs: ["guard-modern-beitang", "research-late-qing-constitutional-change", "late-end-examinations", "late-jingzhang", "hexi-dunhuang-manuscripts"],
+      },
+      {
+        title: "1906—1912年 · 立宪、革命与清帝退位",
+        brief: "武昌起义后多省脱离清廷，南北交涉促成退位，军政权力仍待交接。",
+        text: "朝廷宣布预备立宪，后来颁布《钦定宪法大纲》，皇帝仍保有广泛权力。立宪团体、革命组织、新军和地方工商人士各自行动。1911年武昌起义后多省脱离清廷。南京临时政府于次年元旦成立，南北经协商继续处理军政与交接，2月12日清帝退位。这些安排开启共和，也留下如何组织实际权力的问题。",
+        refs: ["late-wuchang", "guard-modern-wuchang-relief", "research-late-qing-constitutional-change", "republic-attempt"],
+      },
+    ],
+    human: {
+      brief: "秋瑾用《中国女报》讨论女学，办刊与求学的机会也受家境和地方条件影响。",
+      text: "报纸的变化能读到秋瑾。1907年，她在上海办《中国女报》，把女学、翻译、调查、新闻和社会活动放到同一份刊物里。另一条线是科举停办后，新学堂和师范逐渐提供新的受教、教书机会。刊物和教育章程能证明机会开始出现，个人能否走到这一步还取决于家境、已有教育和地方资源。",
+      refs: ["expansion-late-qing-press-public-life", "late-end-examinations", "research-late-qing-constitutional-change"],
+    },
+  },
+  "republic": {
+    lead: "从临时约法到北伐和南京国民政府，共和制度的建立屡受军政冲突影响。城市出现新的职业、报刊和政治组织。日本侵略继而改变全国社会，战后受降和接收又迅速转入内战。",
+    stages: [
+      {
+        title: "1912—1916年 · 共和成立与制度试验",
+        brief: "《临时约法》确立共和框架，袁世凯称帝受阻，地方军政势力仍在。",
+        text: "南京临时政府成立，临时参议院通过《中华民国临时约法》，规定行政、立法及公民权利。袁世凯继任临时大总统后逐步压缩政党和议会空间，随后尝试称帝。云南等地发起护国运动，袁取消帝制计划。中央权力重新分配，各地军事力量仍各有地盘和财源，宪法条文须面对不同的实际权力。",
+        refs: ["republic-attempt", "research-republic-constitution-and-mobilization"],
+      },
+      {
+        title: "1915—1921年 · 报刊讨论与五四运动",
+        brief: "报刊扩大公共议论，五四运动从北京学生扩展到多地商人和工人。",
+        text: "《新青年》等刊物传播白话文，围绕文学、科学和社会制度展开争论。巴黎和会处理山东问题引发五四运动，行动由北京学生扩展到多地工人、商人，罢课、罢工与罢市相继出现。1921年，中国共产党成立。刊物、学校、工厂和社团成为不同群体认识彼此、讨论和参与公共事务的场所。",
+        refs: ["republic-new-youth", "republic-may-fourth", "republic-ccp-first-congress"],
+      },
+      {
+        title: "1924—1928年 · 北伐、合作破裂与名义统一",
+        brief: "北伐推进期间国共分裂，南京取得名义统一，地方军政势力仍有实力。",
+        text: "国共合作以广州为据点，黄埔军校培养军事干部，国民革命军于1926年北伐。进军与部分地区的农民、工人运动相互影响。1927年国共分裂，清共中共产党人和工会参与者被捕或杀害。次年北伐军进入北京，东北易帜，南京国民政府获得名义上的全国统一，地方军政势力仍长期保有实力。",
+        refs: ["research-republic-constitution-and-mobilization", "expansion-republic-cotton-workers", "life-shanghai-laundry-workers", "civilian-modern-wuchang-1926"],
+      },
+      {
+        title: "1931—1937年 · 东北占领与华北危机",
+        brief: "从日军占领东北到卢沟桥事变，战争逐渐扩大，各地救亡行动随之发展。",
+        text: "九一八事变后，日本关东军控制东北主要城市，1932年扶植伪满洲国。部分军民在东北继续抵抗，也有居民迁往关内。日本对华北施加进一步军事与政治压力，各地救亡行动扩大。1937年卢沟桥事变后战争扩展到全国，国共第二次合作公开形成，不同地区进入不同的动员与抵抗格局。",
+        refs: ["republic-mukden", "guard-modern-shanghai-1932", "research-republic-invasion-and-society"],
+      },
+      {
+        title: "1937年起 · 屠杀、救助与向内地迁徙",
+        brief: "南京安全区留下救助记录，迁往内地的师生也要重新安排住处和物资。",
+        text: "日军攻陷南京后，平民和已解除武装的军人遭大规模杀戮，另有强奸、抢掠等暴行。安全区的收容、抗议信与日记留下了救助记录。沿海和华北一些学校、工厂向内地迁移，清华、北大、南开最终在昆明组建西南联大。战时课堂、生产和研究的延续依赖运输、住处及物资供应。",
+        refs: ["guard-modern-sihang", "republic-nanjing-safety-zone", "city-nanking", "guard-modern-taierzhuang", "guard-modern-yichang", "republic-southwest-university", "research-republic-invasion-and-society", "civilian-modern-nanshi-1937", "civilian-modern-tuyunguan", "civilian-republic-nanjing-evidence-album"],
+      },
+      {
+        title: "1941—1945年 · 盟国协作与受降",
+        brief: "盟国协作持续到日本投降，许多战争幸存者接着要重找住所和生计。",
+        text: "太平洋战争爆发后，中国抗战与美、英等同盟国军事协作加深。正面战场和敌后战场持续抵抗日军。1945年9月2日，日本代表正式签署投降书，战争在外交与法律层面结束。接收被占领城市、遣返人员、复课或迁回原籍仍需时间，很多幸存者首先要重新取得住所和生计。",
+        refs: ["research-republic-invasion-and-society", "guard-modern-hong-kong", "expedition-burma", "guard-modern-changde", "guard-late-hengyang", "research-republic-postwar-transition", "civilian-republic-henan-famine-railway"],
+      },
+      {
+        title: "1945—1949年 · 重庆谈判、内战与两岸分治",
+        brief: "国共谈判之后内战全面爆发，政权更替和两岸分治让不少家庭再次迁离。",
+        text: "抗战胜利后，国共在重庆谈判。双方虽一度达成协商与停战安排，仍围绕军队整编、地区控制和接收继续冲突，1946年全面内战爆发。辽沈、淮海、平津战役相继改变军力对比。1949年中华人民共和国在北京成立，国民党政权迁往台湾，两岸进入长期分治，不少家庭再次迁离。",
+        refs: ["republic-victory-and-civil-war", "guard-modern-huaihai", "guard-modern-beiping", "civilian-republic-qiu-huiying", "research-republic-postwar-transition", "modern-founding"],
+      },
+    ],
+    human: {
+      brief: "从家庭织户用机纺纱到棉纺工人罢工，工业成长改变了工作和劳资关系。",
+      text: "在大生纱厂，机器纺的纱仍供家庭织户使用。到1925年，上海棉纺工人又为裁员与劳动待遇发起罢工，顾正红在冲突中遭枪击身亡，随后运动扩至其他行业。从一个纱厂读到工人和家庭织户，能理解工业成长怎样造出新的工作，也怎样让工资、领班关系和厂规决定一个人的生活。",
+      refs: ["expansion-republic-cotton-workers", "research-republic-constitution-and-mobilization"],
+    },
+  },
+  "modern": {
+    lead: "1949年后，国家机构、社会立法和工业建设同时推进。饥荒及政治运动重创许多家庭。此后的教育恢复、改革开放、人口流动和科技建设又重排各地机会。本篇选录至2026年。",
+    stages: [
+      {
+        title: "1949—1954年 · 新国家、土地与家庭法律",
+        brief: "建国头几年，土地改革、婚姻立法和宪法陆续改变基层与家庭关系。",
+        text: "1949年，政协第一届全体会议通过具有临时宪法作用的《共同纲领》，中央人民政府在北京宣告成立。土地改革和基层政权建设陆续展开，1950年《婚姻法》规定婚姻自由等原则，触及旧有家庭关系。1954年，全国人大通过第一部宪法，国家机构的权限有了新的成文安排。",
+        refs: ["modern-founding", "modern-marriage-law", "research-prc-institutions-and-disruption", "civilian-modern-xigou", "civilian-modern-lin-zhiyuan"],
+      },
+      {
+        title: "1950—1953年 · 新中国面临朝鲜战争",
+        brief: "从志愿军入朝到停战，崔玉琴留下的实物记录了一名卫生兵的经历。",
+        text: "朝鲜战争爆发后，中国人民志愿军入朝。作战、医疗救护和物资运送让部队与后方持续投入。1953年的停战协定规定军事分界和战俘遣返等事务。志愿军卫生兵崔玉琴的证明、纪念章和照片，把这一段战争与一名参与者怎样出征、归来联系起来。",
+        refs: ["modern-korean-armistice", "guard-modern-hungnam", "guard-late-luo-shengjiao", "guard-modern-shangganling", "return-korean-armistice-repatriation", "modern-founding"],
+      },
+      {
+        title: "1953—1964年 · 工业建设、饥荒与技术工程",
+        brief: "工业建设带动工厂城市增长，浮夸报产和过高征购后来挤压农村口粮。",
+        text: "一五计划将资源集中到钢铁、机械、电力等行业，部分项目得到苏联技术和设备支持，产业工人和工厂城市随之增长。农业合作化与工商业改造同时改变生产关系。1958年后，大跃进与人民公社化迅速推进，浮夸报产和过高征购挤压农村口粮，1959至1961年发生大范围饥荒，随后政策逐步调整。1964年首次原子弹试验有铁路、后勤等岗位参与保障，可以从工作人员留下的讲述追查。",
+        refs: ["modern-first-five-year-plan", "modern-great-leap", "civilian-modern-duguima", "research-prc-institutions-and-disruption", "civilian-modern-dachen", "civilian-modern-everest-1960", "civilian-modern-first-atomic-train"],
+      },
+      {
+        title: "1966—1977年 · 政治运动、对外交往与教育恢复",
+        brief: "政治运动冲击教育和科研，恢复高考让许多离开学校的青年有了升学机会。",
+        text: "文化大革命长期冲击教育和科研，许多人遭到错误批判与迫害，部分城市青年被安排到农村和边疆。同期，1971年联合国大会通过中国代表权决议，屠呦呦等继续进行抗疟研究，1972年分离青蒿素结晶。1976年运动结束，1977年恢复高考，许多已经离开学校的青年重新成为考生。",
+        refs: ["modern-cultural-revolution", "modern-un-representation", "modern-tu-youyou", "modern-gaokao"],
+      },
+      {
+        title: "1978—1992年 · 包干到户、经济特区与人口流动",
+        brief: "农村承包制和特区发展改变了生计，人口流动也带来公共服务需求。",
+        text: "安徽、四川等地先有不同形式的农业试验，小岗村以合同重排各户生产责任。1978年底，工作重点转向现代化建设，家庭联产承包责任制渐次推广。深圳等特区引入投资、出口生产和就业机会，乡镇企业也在一些农村吸纳劳动力。地区间人员往来增多，住房、交通和公共服务随之面临新需求。",
+        refs: ["modern-rural-reform", "modern-shenzhen-sez", "research-reform-and-urbanization", "life-xiaogang-family-work", "civilian-modern-kaishan-island"],
+      },
+      {
+        title: "1992—2001年 · 市场规则、港澳回归与入世",
+        brief: "市场规则持续调整，港澳先后回归，入世又让外贸机会和竞争同时增加。",
+        text: "1992年提出建立社会主义市场经济体制，此后投资、就业和企业经营规则持续调整。中英、中葡分别通过谈判安排香港、澳门回归，两地在1997年与1999年先后建立特别行政区。2001年中国加入世贸组织，海外市场机会与国内行业竞争并至，地区、行业和个人承受的变化各有差别。",
+        refs: ["research-reform-and-urbanization", "modern-hong-kong-macao", "modern-wto", "research-current-century-institutions-and-science", "civilian-modern-minning-town"],
+      },
+      {
+        title: "21世纪初至2020年代 · 城镇化、教育与安置重建",
+        brief: "进城家庭要解决入学问题，灾后迁居的人还面临工作与照护的重新安排。",
+        text: "人口大量进入城市，居住地与户籍地分离影响随迁子女入学和家庭取得公共服务。九年义务教育已有法律基础，后来城乡逐步免除部分就学费用。2008年汶川地震造成严重伤亡和破坏，对口支援重建学校、道路与住房。对幸存者，迁居后的工作、亲邻关系和照护问题仍要继续安排。",
+        refs: ["research-current-century-institutions-and-science", "expansion-modern-compulsory-education", "modern-wenchuan-reconstruction", "guard-modern-yemen-evacuation", "civilian-modern-luohan", "civilian-modern-lu-yong", "civilian-modern-juba", "civilian-modern-flight-8633"],
+      },
+      {
+        title: "2019—2023年 · 公共卫生危机与家庭日常",
+        brief: "新冠疫情改变了出行、医疗和社区服务，地方记录有助于理解各地应对。",
+        text: "武汉报告早期病例后，新冠疫情迅速成为国际性公共卫生事件。2020年武汉对外通行一度受限，医疗、社区服务和物资供应需要同步调整。此后多次变更防控安排，2023年初转为乙类乙管。各地的交通通告与医院记录可以进一步说明政策如何落到不同城市和家庭。",
+        refs: ["modern-covid-response"],
+      },
+      {
+        title: "2020—2024年 · 公共技术扩大应用",
+        brief: "北斗提供定位服务，嫦娥六号带回月背样品供实验室研究。",
+        text: "北斗三号全球导航系统于2020年开通，卫星和地面设施提供定位与授时，交通、农业和测绘可据此改进工具。2024年，嫦娥六号依靠中继卫星在月球背面采样，返回实物进入实验室。两类工程的社会价值各异，一类要看日常应用能否落地，一类要看新样品能回答哪些关于月球演化的问题。",
+        refs: ["modern-beidou", "modern-change-six", "research-current-century-institutions-and-science", "hexi-dunhuang-conservation"],
+      },
+      {
+        title: "2025—2026年 · 照护、公共记忆与深空探测",
+        brief: "幼儿照护补贴写入政策，抗战纪念和天问二号推进留下同期记录。",
+        text: "育儿补贴方案公布，公共财政进一步参与幼儿家庭的照护开支。抗战胜利八十周年纪念让1945年的战事重新进入公共记忆。2026年公布的五年规划列出了后来几年的国家安排，天问二号也继续向目标小行星推进。文件写下政策预期，工程通报记录当时已走到的步骤。",
+        refs: ["recent-childcare-support", "recent-anti-fascist-victory-anniversary", "recent-fifteenth-plan", "recent-tianwen-launch", "recent-tianwen-arrival"],
+      },
+    ],
+    human: {
+      brief: "婚姻法律、承包合同和迁居记录，留下家庭权利、生计与照护的变化。",
+      text: "同一条改革和发展时间线上，可以对读三组不同的记录。《婚姻法》写明个人的婚姻权利，却仍要基层逐案落实。小岗村包干合同的手印留下农户的具体参与。城镇化普查和重建规划记下许多人怎样跨地生活，也提醒人去追问，谁能取得新的住房、教育和医疗，迁走以后又由谁照料亲属。",
+      refs: ["modern-marriage-law", "modern-rural-reform", "research-current-century-institutions-and-science", "expansion-modern-households-and-ageing"],
+    },
+  },
+});

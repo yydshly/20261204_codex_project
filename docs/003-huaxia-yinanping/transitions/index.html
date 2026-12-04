@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿时间线读从早期都邑到1949年的兴衰更替，追查各时期面对的治理难题，以及政权怎样失势、接管和改制。">
+  <meta name="theme-color" content="#251c16">
+  <title>华夏兴衰更替 · 华夏纪事</title>
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data-early.js"></script>
+  <script defer src="data-middle.js"></script>
+  <script defer src="data-late.js"></script>
+  <script defer src="handover-early.js"></script>
+  <script defer src="handover-middle.js"></script>
+  <script defer src="handover-late.js"></script>
+  <script defer src="opening-early.js"></script>
+  <script defer src="opening-early-later.js"></script>
+  <script defer src="opening-middle.js"></script>
+  <script defer src="opening-late.js"></script>
+  <script defer src="era-challenges.js"></script>
+  <script defer src="era-decisions.js"></script>
+  <script defer src="timeline.js"></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">跳到时间线</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../index.html#era-map">← 华夏纪事</a>
+      <nav aria-label="相关子项目">
+        <a href="../yinanping/index.html">华夏意难平</a>
+        <a href="../conflicts/index.html">华夏对抗史</a>
+        <a href="../geography/index.html">中国疆域变迁</a>
+        <a href="../geography/water.html">山河变迁</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-inner">
+        <p class="hero-period">约公元前1900年 — 1949年</p>
+        <h1 id="title">华夏兴衰更替</h1>
+        <p class="hero-description">沿年代读关键人物的选择。从旧政权失去钱粮和军队，读到新政权如何接管、站稳和改制，再看哪些难题在后来重新出现。</p>
+        <div class="hero-actions">
+          <a class="start" href="#origins">从早期国家读起 <span aria-hidden="true">↓</span></a>
+          <a class="hero-people" href="#challenge-index">各时代的难题</a>
+          <a class="hero-people" href="#handover-index">查政权交接</a>
+          <a class="hero-people" href="rulers.html">查历代君主</a>
+          <a class="hero-people" href="rulers.html#map--206">沿年代看地图</a>
+          <a class="hero-people" href="#person-filter">按人物串读</a>
+        </div>
+        <p class="hero-credit">古城场景 · 艺术示意</p>
+      </div>
+    </section>
+
+    <div class="shell reader">
+      <aside class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">年代目录</h2>
+        <nav id="era-links" aria-labelledby="contents-title"></nav>
+        <select id="era-jump" aria-labelledby="contents-title">
+          <option value="">选择一个时期</option>
+        </select>
+      </aside>
+
+      <section class="timeline" aria-labelledby="timeline">
+        <div class="reader-top">
+          <div>
+            <h2 id="timeline" tabindex="-1">历史时间线</h2>
+            <p>按史事年代向下读。段首的时间范围交代前因与后果，相邻时期有时会重叠。</p>
+          </div>
+          <fieldset class="view-choice">
+            <legend>阅读方式</legend>
+            <label><input type="radio" name="timeline-view" value="full" checked> 完整时间线</label>
+            <label><input type="radio" name="timeline-view" value="outline" id="outline-view"> 兴衰纲要</label>
+          </fieldset>
+          <div class="reader-controls">
+            <div class="search" role="search" aria-label="时间线检索">
+              <label for="timeline-search">搜索时间线</label>
+              <input type="search" id="timeline-search" placeholder="如 商鞅、推恩、土断" autocomplete="off">
+            </div>
+            <div class="jump">
+              <label for="person-filter">按人物串读</label>
+              <select id="person-filter">
+                <option value="">全部人物</option>
+              </select>
+            </div>
+            <div class="jump">
+              <label for="story-jump">直达史事</label>
+              <select id="story-jump">
+                <option value="">选择一段史事</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-status">
+          <p id="search-status" role="status"></p>
+          <button class="clear-filters" type="button" id="clear-filters" hidden>清除筛选</button>
+        </div>
+        <details class="challenge-index" id="challenge-index">
+          <summary>各时代的难题</summary>
+          <p>每个时期选一个贯穿主要转折的治理难题，沿年代看各方试过什么办法、解决了多少，又留下什么。并立政权从各自的处境读起。</p>
+          <figure class="era-overview" id="era-overview">
+            <figcaption>兴衰总览 <span>时期等宽。底色概括格局，圆点按交接在正文中的顺序排列。</span></figcaption>
+            <div class="era-overview-scroll" id="era-overview-strip"></div>
+            <ul id="era-overview-legend" role="list"></ul>
+          </figure>
+          <nav id="challenge-period-nav" aria-label="按年代查治理难题"><ol id="challenge-links" role="list"></ol></nav>
+          <section class="challenge-routes" id="challenge-routes" aria-labelledby="challenge-routes-title">
+            <h3 id="challenge-routes-title" tabindex="-1">按问题串读</h3>
+            <div id="challenge-route-list"></div>
+          </section>
+        </details>
+        <details class="handover-index" id="handover-index">
+          <summary>交接索引</summary>
+          <nav id="handover-links" aria-label="按年代查交接"></nav>
+        </details>
+        <div id="entries"></div>
+        <noscript><p>请启用 JavaScript 来展开本地时间线。</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <a href="../index.html#era-map">← 返回《华夏纪事》时间线</a>
+    <a href="../index.html#chapter/research-prc-institutions-and-disruption">延伸阅读 · 1949年以后</a>
+    <a href="#title">回到页首 ↑</a>
+  </footer>
+</body>
+</html>

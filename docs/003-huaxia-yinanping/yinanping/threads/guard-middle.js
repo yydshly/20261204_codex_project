@@ -1,0 +1,225 @@
+window.HUAXIA_THREADS.push({
+  id: "guard-middle",
+  title: "五代至明的守城与远征",
+  lead: "柴荣在高平重整军心，却在太原城下失去部分乡民的支持。近两个世纪后，又一批军民在太原等援。沿着这两段太原旧事，再看九州沿岸与北京城下的人如何备战、互助，以及谁留下了他们的记忆。",
+  sources: {
+    middleZhouBattle: ["《资治通鉴》卷二九一 · 高平战局、军中赏罚及北汉居民迎军与避军", "https://zh.wikisource.org/zh-hans/資治通鑑/卷291"],
+    middleZhouRetreat: ["《资治通鉴》卷二九二 · 后周自晋阳撤军及战后选练宿卫", "https://zh.wikisource.org/zh-hans/資治通鑑/卷292"],
+    middleSongSiege: ["《三朝北盟会编》卷五十三 · 太原陷落，附张孝纯书信和多种记述", "https://zh.wikisource.org/zh-hans/三朝北盟會編/卷053"],
+    middleSongRelief: ["《靖康要录》卷九 · 太原告急、各路救援及河东居民外逃", "https://zh.wikisource.org/zh-hans/靖康要錄_(四庫全書本)/卷09"],
+    middleHainingShrine: ["《海昌胜览》卷十一 · 安化王祠，南京图书馆藏影印", "https://upload.wikimedia.org/wikipedia/commons/3/3d/NJlib-WYYL-000452_%E6%B5%B7%E6%98%8C%E5%8B%9D%E8%A6%BD%E4%BA%8C%E5%8D%81%E5%8D%B7_%E7%AC%AC%E4%BA%94%E5%86%8A.pdf#page=6"],
+    middleHainingStele: ["《学箕初稿》所收《宋安化王祠碑》影印", "https://www.seiwa.ac.jp/seiwa_kanri/wp-content/uploads/2021/01/de89c96fe8ba608e2b2f859f61db8c87.pdf#page=58"],
+    middleYuanExpeditions: ["《元史》卷二〇八 · 高丽、日本两传与1281年出征者陈述", "https://zh.wikisource.org/zh-hans/元史/卷208"],
+    middleJapanScroll: ["皇居三之丸尚藏馆 · 馆藏《蒙古袭来绘词》", "https://collection.shozokan.nich.go.jp/object/SZK002942"],
+    middleFukuokaHeritage: ["福冈市 · 箱崎段元寇防垒考古与保护", "https://www.city.fukuoka.lg.jp/keizai/ds-suishin/life/genkoborui_hakozaki.html"],
+    middleFukuokaCityHistory: ["福冈市历史资料 · 博多港的历史", "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/port-history.html"],
+    middleMingYuQian: ["《明史》卷一七〇 · 于谦传，京师守御与身后平反", "https://zh.wikisource.org/zh-hans/明史/卷170#于謙"],
+    middleBeijingMemorial: ["首都博物馆 · 北京西裱褙胡同于谦祠及其祭祀记载", "https://www.capitalmuseum.org.cn/article/4bb73e6d63ee4f9593b55560f37d8dd9"],
+  },
+  chapters: [
+    {
+      id: "guard-middle-gaoping-taiyuan",
+      year: 954,
+      era: "five-dynasties",
+      date: "后周显德元年（954年）",
+      title: "高平胜了，后周为什么还是退离太原",
+      brief: "柴荣和将士在高平挽回败势。转攻晋阳后，曾主动送食物的北汉百姓因周军抢掠逃入山谷。",
+      places: ["高平", "巴公原", "晋阳（今山西太原一带）"],
+      people: ["柴荣", "刘崇", "赵匡胤", "张永德", "刘词", "王得中"],
+      viewpoints: ["后周宿卫与运粮役夫", "北汉乡民", "晋阳守军与家属"],
+      sections: [
+        {
+          title: "新君刚即位，军中就出现溃退",
+          text: "郭威去世后，柴荣继位不久，北汉刘崇便借契丹之援南下。柴荣亲征，两军在高平南面的巴公原相遇。后周将领樊爱能、何徽先退，部分士卒随即散走或投降。溃兵又抢掠辎重，运送军需的役夫惊散。此时对仍在阵中的人而言，最先要确定的是还有谁肯留下。",
+          sources: ["middleZhouBattle"],
+        },
+        {
+          title: "有人继续迎敌，战后也有人因溃退被杀",
+          text: "柴荣亲自督战，宿卫将领赵匡胤、张永德继续出战，刘词遇到南撤的将领劝阻，仍率后军赴战。后周最终取胜。柴荣斩杀樊爱能、何徽及一批军官，也按战功升迁将士，有的普通士卒获擢掌军。此后他选练宿卫。亲临危局、依军功擢人和以重刑震慑，都是当时重整军队的办法。",
+          sources: ["middleZhouBattle", "middleZhouRetreat"],
+        },
+        {
+          title: "从送食物到举家避兵",
+          text: "周军进入北汉境内时，有居民送来食物，诉说刘氏赋役沉重，愿帮助周军。围晋阳时，军中粮草不足，又发生抢掠，原先迎军的地方有人躲入山谷自保。柴荣下令禁掠，暂停征收当年租税，又征发邻近州县的百姓运粮。站在百姓一边看，给谁送粮和何时离家避兵，都关系着一家人能否活下去。",
+          sources: ["middleZhouBattle"],
+        },
+        {
+          title: "城里有人等援，城外的人也开始撑不住",
+          text: "北汉向契丹求援。使者王得中被周军俘获后仍拒绝交代援兵消息，《通鉴》记他提到老母尚在围城中，恐消息泄露后家国俱亡。他随后被杀。周军久攻不下，遇到连雨，士卒疲病，同契丹援兵交战又有损失，遂撤离，焚弃来不及运走的粮草。周军在高平取得的胜利，未能延续到晋阳城下。",
+          sources: ["middleZhouRetreat"],
+        },
+      ],
+      values: [
+        {
+          title: "勇气",
+          text: "主帅仍在、同袍仍在、后军也来了。高平的坚守有这些接得上的行动。王得中拒绝泄露援兵消息，则把另一边守军的选择和城中亲人的安危连在一起。",
+          sources: ["middleZhouBattle", "middleZhouRetreat"],
+        },
+        {
+          title: "军纪与照护",
+          text: "居民肯拿出食物，把信任交给了眼前的军队。军士抢掠之后，百姓转身入山求生。军纪落到乡民身上，首先是自家的存粮、家人和住处能否保全。",
+          sources: ["middleZhouBattle"],
+        },
+      ],
+      memory: {
+        label: "后世叙述",
+        text: "北宋成书的《资治通鉴》用宋太祖的称号回写当时还在后周当宿卫将的赵匡胤，也保存了北汉乡民由迎军到避军的经过。高平军功如何进入朝廷史书有迹可循，当地家庭如何传讲这场战事仍待地方材料。",
+        sources: ["middleZhouBattle", "middleZhouRetreat"],
+      },
+      refs: ["later-zhou-shizong", "expansion-later-zhou-capital", "research-five-dynasties-ten-kingdoms"],
+    },
+    {
+      id: "guard-middle-taiyuan-1126",
+      year: 1125,
+      era: "song-liao-jin",
+      date: "北宋宣和七年冬至靖康元年九月（1125—1126年）",
+      title: "太原一再告急，城里城外都在等援兵",
+      brief: "王禀、张孝纯守太原。递信的人带出了城中缺粮的实情，河东百姓在一次次援军消息里作出留下或逃难的决定。",
+      places: ["太原", "平定", "威胜军", "隆德府"],
+      people: ["王禀", "张孝纯", "完颜宗翰", "种师中"],
+      viewpoints: ["太原居民", "守军与递信者", "河东逃难家庭", "各路援军"],
+      sections: [
+        {
+          title: "议和到了城下，守城的人还要作决定",
+          text: "金军南下，完颜宗翰所部围住河东重镇太原。金方以宋廷已许割让太原为由要求开城，知府张孝纯和副总管王禀拒绝。《会编》引《封氏编年》记张孝纯曾以存粮和外援安定军民，还对他们提到保全家属。围得久了，他在给儿子张灏的信里已把太原比作等不到大夫的危重病人。",
+          sources: ["middleSongSiege", "middleSongRelief"],
+        },
+        {
+          title: "告急的人带出去的是全城的处境",
+          text: "《靖康要录》记，围困加深后，仍有人冒险出城报急，抵达外地时已饿得形销骨立。《会编》保存的张孝纯书信也写到兵民困乏，盼援军并进。有记载称居民被编入城守，城中贫富共食。谁自愿加入、谁被征发，现存叙述难以逐人辨明，食粮耗尽和军民都受饥的情形却见于数种材料。",
+          sources: ["middleSongSiege", "middleSongRelief"],
+        },
+        {
+          title: "城外的家庭也随战报起落",
+          text: "种师中率部驰援，战死于途中，各路救兵未能解围。《靖康要录》记汾州传出一次报捷，沿途州县有人设酒庆贺，以为快能见到太平。翌日援军受挫，汾州、威胜、隆德等地的居民又扶老携幼外逃。一场围城的安危，已经牵动了远离城墙、还要决定怎样带全家走的人。",
+          sources: ["middleSongRelief"],
+        },
+        {
+          title: "太原失守之后，王禀的最后一刻有不同记法",
+          text: "靖康元年九月，饥困的太原陷落，张孝纯被俘，王禀身死。《会编》同时保留了王禀负宋太宗画像投水和城破后自尽等不同记述，具体经过难以据此断定。其他记载写下守军无力、居民死伤以及城中多名官员殉难。读到具名者的结局，也还要记得史料中那些只留下群体称呼的人。",
+          sources: ["middleSongSiege"],
+        },
+      ],
+      values: [
+        {
+          title: "守家",
+          text: "军士和居民挨着同一场饥荒，城外的家人随战报选择去留。有人等援，有人带孩子与老人逃难，守住家人的办法随着处境改变。",
+          sources: ["middleSongSiege", "middleSongRelief"],
+        },
+        {
+          title: "勇气",
+          text: "有人从城里带出求援消息，有人接到消息后领兵赴援。当朝廷远在开封、城中饥病难言时，原本素不相识的人靠这些往返的行动才还有联系。",
+          sources: ["middleSongSiege", "middleSongRelief"],
+        },
+      ],
+      memory: {
+        label: "地方纪念",
+        text: "海宁安化王祠的碑记追记明弘治年间始建，并记有王氏后人参与修祠。海宁是王氏后人定居并纪念的地方，太原是围城发生地。《靖康小雅》和海宁碑记都采用负像赴水的说法，《三朝北盟会编》也保存了其他记法。太原居民怎样纪念此役仍待地方材料。",
+        sources: ["middleHainingShrine", "middleHainingStele", "middleSongSiege"],
+      },
+      refs: ["jin-jingkang-and-southern-song", "research-southern-song-jin"],
+    },
+    {
+      id: "guard-middle-yuan-japan",
+      year: 1274,
+      era: "yuan",
+      date: "元至元十一、十八年（1274、1281年，以第二次远征为主）",
+      title: "跨海的人怎样回家，博多的人怎样守家",
+      brief: "元廷第二次出兵日本，征发牵动高丽与江南。风暴之后有人被弃，博多沿岸的受损和重建也留下了记录。",
+      places: ["高丽", "江南", "平户岛", "九州博多湾"],
+      people: ["忽必烈", "范文虎", "忻都", "于阊", "竹崎季长"],
+      viewpoints: ["征发造船和运粮的人", "远征士卒", "九州御家人", "博多居民与商人"],
+      sections: [
+        {
+          title: "还没出海，造船运粮就已落到各地",
+          text: "数次通使未达成元廷所求，1274年元军第一次攻向日本，随后撤回。1281年再次出兵，来自高丽与江南的各部牵涉船只、人员和补给。《元史·高丽传》保留高丽使臣陈说此前兵疫后人力不足、恐造船不及期的话。官府的一道期限，落到当地就是造船、备粮、离家和等待归期。",
+          sources: ["middleYuanExpeditions"],
+        },
+        {
+          title: "两边的命令，分别到了将领和地方人的手里",
+          text: "忽必烈临行时提醒诸将不要彼此不和，又明言不可尽杀对方百姓。远征军的会合安排几经调整，主帅临行也因病更换。博多湾沿岸经历1274年战火后，幕府令九州各地分担修建石垒。竹崎季长后来让人把两次参战经过绘成图卷，留下九州武士如何讲述出战与功绩的一份当事人材料。",
+          sources: ["middleYuanExpeditions", "middleFukuokaHeritage", "middleJapanScroll"],
+        },
+        {
+          title: "船毁之后，被留下的人还要设法活着",
+          text: "《元史》同时保存将领和逃归者的陈述。将领把溃退部分归于下属离去，逃归的于阊则说诸将先择坚船离开，遗下士卒。留下的人推举一名百户主持，设法自救，仍遭袭击或被俘。两份叙述对责任的指向有别。风暴破坏船只之外，撤离时由谁照管失散和缺船的人，同样关系生死。",
+          sources: ["middleYuanExpeditions"],
+        },
+        {
+          title: "战事过后，海两边的人还要继续过日子",
+          text: "元廷后来再议造舟募兵，淮西宣慰使昂吉儿以民众已疲劳为由请求罢兵，后来未再发动同等规模的征日。福冈市的博多港历史记载，首度来袭使城镇受损，商船往来一度中断，日元贸易后来又恢复。出征、守岸与恢复通商发生在同一片海上，沿岸居民所面对的也包括失去和重建生计。",
+          sources: ["middleYuanExpeditions", "middleFukuokaCityHistory"],
+        },
+      ],
+      values: [
+        {
+          title: "守家",
+          text: "第一次遇袭之后，博多湾沿岸的防备由九州各地分担修筑。对依靠港口生活的人，战后商船能再往来也是恢复家园的一部分。",
+          sources: ["middleFukuokaHeritage", "middleFukuokaCityHistory"],
+        },
+        {
+          title: "军纪与照护",
+          text: "于阊说将领把士卒留在了岸上，士卒试着重新组织起来。落难时还有人肯接手、失散的人仍有人管，这些都关系到谁还有机会回家。",
+          sources: ["middleYuanExpeditions"],
+        },
+      ],
+      memory: {
+        label: "地方纪念",
+        text: "福冈市对九州大学发掘确认的箱崎段元寇防垒开展保护，公众可以从遗址追问谁曾修筑和维护。《蒙古袭来绘词》留下参战武士如何记自己的功劳。遗址和图卷各有来历，沿海普通居民的个人回忆仍较少。",
+        sources: ["middleFukuokaHeritage", "middleJapanScroll"],
+      },
+      refs: ["kublai-dadu-xanadu", "research-yuan-governance", "research-mongol-expansion"],
+    },
+    {
+      id: "guard-middle-yu-qian-beijing",
+      year: 1449,
+      era: "ming",
+      date: "明正统十四年（1449年，兼及1457年以后）",
+      title: "土木堡败后，北京城里的人怎样稳住阵脚",
+      brief: "英宗被俘，明廷决定留守北京。于谦请调军粮、安置附郭住户，战事逼近时也有居民出手，城守住后于谦却被处死。",
+      places: ["北京", "通州", "土木堡", "西裱褙胡同", "杭州"],
+      people: ["于谦", "朱祁钰", "朱祁镇", "也先", "王竑", "陈逵"],
+      viewpoints: ["京城及城郊居民", "调防与运粮军士", "兵部与朝廷", "收殓者及后来祭祀者"],
+      sections: [
+        {
+          title: "从南迁争论到决定留守",
+          text: "土木堡之败后，明英宗被瓦剌首领也先所部俘获，京师精锐损失严重。郕王朱祁钰监国时，徐珵主张南迁，于谦力主守京，援引宋朝南渡的旧事。留守意见获采纳后，他请求调两京及河南等地的兵力、沿海备倭军和数地运粮军进京。守都的决定有了朝廷支持，军民才有较明确的安排。",
+          sources: ["middleMingYuQian"],
+        },
+        {
+          title: "要动员守城，也得安置城外家庭",
+          text: "朱祁钰即位后，于谦奏请募兵、整修器械，并将靠近城郭的居民移入城中，令军队支领通州存粮。《明史》把安置居民和调兵粮一并写在守备安排里。关乎生计的迁移往往只记录下命令，多少人进城、各家怎样安顿仍难逐户追查。从这些行政动作至少能看到，当时有人把居民如何避兵列进了守城的事。",
+          sources: ["middleMingYuQian"],
+        },
+        {
+          title: "土城边一度失序，居民也伸了手",
+          text: "《明史》记北京城外一度因争功使队伍失序，副总兵武兴阵亡。瓦剌追到土城一带，有居民登上屋顶呼喊、投掷砖石，王竑等所率援军随后到达，来军退却。史书写到了那一处的居民怎样临时出手，也写到了士卒失去指挥的代价。参与者姓名及他们后来怎么生活，传记大多未载。",
+          sources: ["middleMingYuQian"],
+        },
+        {
+          title: "救城之功仍在，人却等不到平反",
+          text: "也先最终撤走。英宗次年返京，1457年复位后于谦被定罪处死。《明史》记指挥朵儿在死所祭他，挨打后翌日仍来，都督同知陈逵收殓遗骸，后来归葬杭州。成化初，其子于冕上疏申冤，朝廷给于谦复官赐祭，距离处死已过去数年。",
+          sources: ["middleMingYuQian"],
+        },
+      ],
+      values: [
+        {
+          title: "守家",
+          text: "有兵听令赶到，有人在朝中为城外住户请命，也有土城居民临危出手。居民如何避兵、士卒如何补上防线，在明朝史书的同一场守城里都有记录。",
+          sources: ["middleMingYuQian"],
+        },
+        {
+          title: "义气",
+          text: "于谦死后，朵儿接连祭奠，陈逵收殓遗骸。这是在平反以前已经发生的事，留下了身边人怎样承受压力，照应一个已被朝廷定罪的人。",
+          sources: ["middleMingYuQian"],
+        },
+      ],
+      memory: {
+        label: "地方纪念",
+        text: "北京西裱褙胡同于谦故宅旁保留于谦祠。首都博物馆记载，明代太常寺官员春秋来祭，清代魏源曾来并留下联语，今天有北京市文物保护身份。杭州墓旁另获赐旌功祠，《明史》记当地官员定期致祭。",
+        sources: ["middleBeijingMemorial", "middleMingYuQian"],
+      },
+      refs: ["ming-forbidden-city", "research-ming-state-and-registers"],
+    },
+  ],
+});

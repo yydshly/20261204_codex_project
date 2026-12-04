@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《华夏纪事》子项目。以时间线为主线整理商周至当代的兴盛、转折和意难平，从人物与百姓的处境、抉择读到后世回响，每篇附史料。">
+  <meta name="theme-color" content="#272b29">
+  <title>华夏意难平 · 华夏纪事</title>
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.HISTORY_PARTS = [];
+    window.HISTORY_RESEARCH = [];
+    window.HISTORY_CULTURE = [];
+    window.HISTORY_PERSPECTIVES = [];
+    window.HISTORY_EVIDENCE = [];
+    window.HISTORY_ENVIRONMENT = [];
+    window.HISTORY_GUIDED = [];
+    window.HUAXIA_GUIDES = [];
+    window.HUAXIA_THREADS = [];
+    window.HUAXIA_EMOTION_STORIES = [];
+    window.HUAXIA_EMOTION_JOURNEYS = [];
+    window.HUAXIA_ADD_EMOTION_THREAD = thread => {
+      window.HUAXIA_THREADS.push(thread);
+      for (const chapter of thread.chapters) {
+        const { emotion, id, sections, memory } = chapter;
+        window.HUAXIA_EMOTION_STORIES.push({
+          ...emotion,
+          record: id,
+          sources: [...new Set([
+            ...sections.flatMap(section => section.sources),
+            ...memory.sources,
+            ...(emotion.legacy?.sources || []),
+            ...(emotion.quote?.source ? [emotion.quote.source] : []),
+          ])],
+        });
+      }
+    };
+    window.HUAXIA_SCREEN_STORIES = [];
+    window.HUAXIA_SOURCE_REVIEWS = [];
+    window.HUAXIA_STORY_INDEX = {};
+  </script>
+  <script defer src="../data/early.js"></script>
+  <script defer src="../data/middle.js"></script>
+  <script defer src="../data/late.js"></script>
+  <script defer src="../data/research-context.js"></script>
+  <script defer src="../data/research-early.js"></script>
+  <script defer src="../data/research-middle.js"></script>
+  <script defer src="../data/research-late.js"></script>
+  <script defer src="../data/expansion-context.js"></script>
+  <script defer src="../data/expansion-early.js"></script>
+  <script defer src="../data/expansion-middle.js"></script>
+  <script defer src="../data/expansion-late.js"></script>
+  <script defer src="../data/culture-early.js"></script>
+  <script defer src="../data/culture-middle.js"></script>
+  <script defer src="../data/culture-late.js"></script>
+  <script defer src="../data/perspectives-early.js"></script>
+  <script defer src="../data/perspectives-spring.js"></script>
+  <script defer src="../data/perspectives-middle.js"></script>
+  <script defer src="../data/perspectives-late.js"></script>
+  <script defer src="../data/evidence-early.js"></script>
+  <script defer src="../data/evidence-spring.js"></script>
+  <script defer src="../data/evidence-middle.js"></script>
+  <script defer src="../data/evidence-late.js"></script>
+  <script defer src="../data/environment-early.js"></script>
+  <script defer src="../data/environment-middle.js"></script>
+  <script defer src="../data/environment-late.js"></script>
+  <script defer src="../data/environment-modern.js"></script>
+  <script defer src="../data/guided-qin-register-grain.js"></script>
+  <script defer src="../data/guided-jin-migration-rents.js"></script>
+  <script defer src="../data/guided-sui-tang-fields-tax.js"></script>
+  <script defer src="../data/guided-five-song-tax-service.js"></script>
+  <script defer src="../data/guided-yuan-household-tax-service.js"></script>
+  <script defer src="../data/guided-ming-registers-whip-tax.js"></script>
+  <script defer src="../data/guided-qing-land-poll-tax.js"></script>
+  <script defer src="../data/guided-late-qing-grain-receipts.js"></script>
+  <script defer src="../data/guided-republic-land-rent-tax.js"></script>
+  <script defer src="../data/guided-household.js"></script>
+  <script defer src="../data/guided-law.js"></script>
+  <script defer src="../data/guided-regions.js"></script>
+  <script defer src="guides/early.js"></script>
+  <script defer src="guides/middle.js"></script>
+  <script defer src="guides/late.js"></script>
+  <script defer src="guides/present.js"></script>
+  <script defer src="guides/guard-audit.js"></script>
+  <script defer src="threads/hexi.js"></script>
+  <script defer src="threads/jiangnan.js"></script>
+  <script defer src="threads/cities.js"></script>
+  <script defer src="threads/garrisons.js"></script>
+  <script defer src="threads/expeditions.js"></script>
+  <script defer src="threads/returns.js"></script>
+  <script defer src="threads/guard-early.js"></script>
+  <script defer src="threads/guard-middle.js"></script>
+  <script defer src="threads/guard-late.js"></script>
+  <script defer src="threads/guard-ancient-expansion.js"></script>
+  <script defer src="threads/guard-medieval-expansion.js"></script>
+  <script defer src="threads/guard-ming-qing-expansion.js"></script>
+  <script defer src="threads/guard-modern-expansion.js"></script>
+  <script defer src="threads/guard-five-north.js"></script>
+  <script defer src="threads/guard-five-south.js"></script>
+  <script defer src="threads/guard-yuan-campaigns.js"></script>
+  <script defer src="threads/guard-yuan-late.js"></script>
+  <script defer src="threads/community.js"></script>
+  <script defer src="threads/officials.js"></script>
+  <script defer src="threads/civilian-shimao.js"></script>
+  <script defer src="threads/civilian-yuding.js"></script>
+  <script defer src="threads/civilian-early.js"></script>
+  <script defer src="threads/civilian-ancient-lives.js"></script>
+  <script defer src="threads/civilian-additional.js"></script>
+  <script defer src="threads/civilian-local-voices.js"></script>
+  <script defer src="threads/civilian-local-records.js"></script>
+  <script defer src="threads/civilian-medieval.js"></script>
+  <script defer src="threads/civilian-dunhuang.js"></script>
+  <script defer src="threads/civilian-yuan-livelihood.js"></script>
+  <script defer src="threads/civilian-five-yuan.js"></script>
+  <script defer src="threads/civilian-qing-lives.js"></script>
+  <script defer src="threads/civilian-late.js"></script>
+  <script defer src="threads/civilian-modern.js"></script>
+  <script defer src="threads/screen-ancient.js"></script>
+  <script defer src="threads/screen-republic.js"></script>
+  <script defer src="threads/screen-modern.js"></script>
+  <script defer src="threads/screen-people.js"></script>
+  <script defer src="threads/screen-witnesses.js"></script>
+  <script defer src="threads/screen-emotions.js"></script>
+  <script defer src="threads/source-reviews.js"></script>
+  <script defer src="threads/emotions-early.js"></script>
+  <script defer src="threads/emotions-ancient-heroism.js"></script>
+  <script defer src="threads/emotions-middle.js"></script>
+  <script defer src="threads/emotions-late.js"></script>
+  <script defer src="threads/emotions-late-heroism.js"></script>
+  <script defer src="threads/emotions-modern.js"></script>
+  <script defer src="threads/emotions-modern-devotion.js"></script>
+  <script defer src="threads/emotions-loyalty-treachery.js"></script>
+  <script defer src="threads/emotions-horizons.js"></script>
+  <script defer src="threads/emotions-v3-branches.js"></script>
+  <script defer src="threads/emotions-expansion-early.js"></script>
+  <script defer src="threads/emotions-expansion-late.js"></script>
+  <script defer src="threads/emotions-sentiment-panorama.js"></script>
+  <script defer src="threads/emotions-frontier-legacy.js"></script>
+  <script defer src="threads/emotions-echoes-and-dreams.js"></script>
+  <script defer src="threads/emotions-folk-ordinary.js"></script>
+  <script defer src="threads/emotion-index.js"></script>
+  <script defer src="threads/emotion-classics.js"></script>
+  <script defer src="threads/emotion-legacy-enrichment.js"></script>
+  <script defer src="threads/emotion-journeys.js"></script>
+  <script defer src="threads/civilian-index.js"></script>
+  <script defer src="threads/story-index.js"></script>
+  <script defer src="chronology-data.js"></script>
+  <script defer src="connections.js"></script>
+  <script defer src="emotion-share.js"></script>
+  <script defer src="../geography/basemap.js"></script>
+  <script defer src="emotion-map.js"></script>
+  <script defer src="timeline.js"></script>
+  <noscript><style>#archive-library[hidden] { display: block !important; } #emotions, .view-switch { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#emotions">跳到时间主线</a>
+  <header class="masthead story-masthead">
+    <div class="wrap masthead-inner">
+      <a href="../index.html">← 华夏纪事</a>
+      <nav class="view-switch" aria-label="阅读视角">
+        <a href="#emotions" aria-current="page">时间主线</a>
+        <a href="#emotion-journeys">精选路线</a>
+        <a href="#emotion-map">山河地图</a>
+        <a href="#emotion-quote-wall">原声金句墙</a>
+        <a href="#archive-library">通史与资料库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero story-hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <h1 id="page-title">华夏意难平</h1>
+        <p>《华夏纪事》子项目。从商周读到当代，顺着年代看兴盛和转折怎样进入人的生活，谁留下、谁远行、谁后来接手。</p>
+      </div>
+    </section>
+
+    <section class="wrap emotion-home" id="emotions" data-view aria-labelledby="emotion-title">
+      <div class="section-head">
+        <h2 id="emotion-title">时间主线故事</h2>
+        <button type="button" class="text-button" id="emotion-toggle" aria-controls="emotion-timeline" hidden>展开全部简介</button>
+      </div>
+      <div class="emotion-controls">
+        <label for="emotion-tone">感受<select id="emotion-tone"><option value="">全部感受</option></select></label>
+        <label for="emotion-motif">母题<select id="emotion-motif"><option value="">全部母题</option></select></label>
+        <label for="emotion-era">时期<select id="emotion-era"><option value="">全部时期</option></select></label>
+        <button type="button" class="text-button" id="emotion-reset" hidden>清除筛选</button>
+        <div class="emotion-personal">
+          <label><input type="checkbox" id="emotion-favorites-only">只看已收藏</label>
+          <button type="button" class="text-button" id="emotion-random">随机读一段</button>
+        </div>
+      </div>
+      <p id="emotion-count" role="status"></p>
+      <p id="emotion-storage-status" role="status" hidden></p>
+      <div id="emotion-timeline" class="guard-timeline"></div>
+    </section>
+
+    <section class="wrap story-view" id="emotion-journeys" data-view hidden aria-labelledby="emotion-journeys-title">
+      <h2 id="emotion-journeys-title">精选路线</h2>
+      <div id="emotion-journey-list"></div>
+      <section id="emotion-branches" aria-labelledby="emotion-branches-title">
+        <h3 id="emotion-branches-title">诺言、行医与求学</h3>
+        <div id="emotion-branch-list"></div>
+      </section>
+    </section>
+
+    <section class="wrap story-view" id="emotion-map" data-view hidden aria-labelledby="emotion-map-title">
+      <div class="section-head">
+        <h2 id="emotion-map-title">山河意难平</h2>
+        <span id="emotion-map-count"></span>
+      </div>
+      <div class="emotion-map-controls">
+        <label for="emotion-map-place">地标 <select id="emotion-map-place"></select></label>
+        <div class="emotion-map-zoom" role="group" aria-label="地图缩放">
+          <button type="button" class="text-button" id="emotion-map-out">缩小</button>
+          <button type="button" class="text-button" id="emotion-map-in">放大</button>
+          <button type="button" class="text-button" id="emotion-map-reset">全图</button>
+        </div>
+      </div>
+      <div class="emotion-map-columns">
+        <svg id="emotion-map-svg" viewBox="0 0 900 620" role="group" aria-label="意难平故事地标地图"></svg>
+        <section id="emotion-map-stories" aria-labelledby="emotion-map-place-title">
+          <h3 id="emotion-map-place-title"></h3>
+          <p id="emotion-map-place-lead"></p>
+          <ol id="emotion-map-story-list"></ol>
+          <p id="emotion-map-place-source" hidden></p>
+        </section>
+      </div>
+      <p class="emotion-map-credit">底图为现代海岸与河湖示意。地标用来定位故事涉及的区域，有些地点是纪念地。<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">底图数据 · Natural Earth</a></p>
+    </section>
+
+    <section class="wrap story-view" id="emotion-quote-wall" data-view hidden aria-labelledby="emotion-quote-title">
+      <div class="section-head">
+        <h2 id="emotion-quote-title">原声金句墙</h2>
+        <span id="emotion-quote-count"></span>
+      </div>
+      <ol id="emotion-quote-list"></ol>
+    </section>
+
+    <div id="archive-library" data-view hidden aria-labelledby="archive-library-title">
+    <section class="wrap archive-entry" aria-labelledby="archive-library-title">
+      <h2 id="archive-library-title">通史与资料库</h2>
+      <p id="coverage"></p>
+      <nav class="guard-links" aria-label="资料库目录">
+        <a href="#overview">通史总览</a>
+        <a href="#timeline">历史时间线</a>
+        <a href="#civilian-stories">民间人物故事</a>
+        <a href="#guard-reading">守城与远征</a>
+        <a href="#source-reviews">史料对读</a>
+        <a href="#screen-stories">影视与诗文</a>
+        <a href="#threads">地方与人物</a>
+        <a href="#connections">人物与地名索引</a>
+        <a href="#featured">人物专篇</a>
+        <a href="#search">查找史事</a>
+      </nav>
+    </section>
+    <section class="wrap history-overview" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">一页读通史</h2>
+      <p class="overview-intro">先把六段连起来，再选一个时期，看这些变化是怎样一步步发生的。</p>
+      <ol class="overview-periods" role="list">
+        <li>
+          <p class="overview-date">史前至秦统一前</p>
+          <h3>从农耕聚落到诸侯竞争</h3>
+          <p>定居、农耕和城邑扩大了人群协作。商周的文字与礼制留下治理的痕迹。诸侯从争霸走向兼并，秦逐渐取得优势。</p>
+          <p class="overview-links"><a href="#period-human-origins">早期人类</a><a href="#period-neolithic">农耕与城邑</a><a href="#period-xia-shang-zhou">夏商与西周</a><a href="#period-spring-warring">诸侯争霸</a></p>
+        </li>
+        <li>
+          <p class="overview-date">前221年—907年</p>
+          <h3>帝国建立、分裂与再统一</h3>
+          <p>秦汉以郡县、户籍和道路经营远方。汉末以后，政权并立与人口迁徙重塑南北社会。隋再统一，唐的都城与边地又因水运、商贸和人员往来连得更紧。</p>
+          <p class="overview-links"><a href="#period-qin-han">秦汉</a><a href="#period-three-jin-north-south">三国两晋南北朝</a><a href="#period-sui-tang">隋唐</a></p>
+        </li>
+        <li>
+          <p class="overview-date">10世纪—1368年</p>
+          <h3>多国并立、城市繁荣与元朝建立</h3>
+          <p>五代与十国各有政治和经济中心。宋、辽、夏、金之间有战争、和议和贸易，城市与海港日益繁荣。蒙古扩张改变了各政权并立的格局。</p>
+          <p class="overview-links"><a href="#period-five-dynasties">五代十国</a><a href="#period-song-liao-jin">宋辽夏金</a><a href="#period-yuan">元朝</a></p>
+        </li>
+        <li>
+          <p class="overview-date">1368年—19世纪中叶</p>
+          <h3>重建王朝、扩展市场与边疆</h3>
+          <p>明初借册籍与垦荒重建地方，后来城镇、市场和出版业继续发展。清朝经过多场战争逐步建立管辖，边疆经营、人口增长和口岸贸易改变了各地生活。</p>
+          <p class="overview-links"><a href="#period-ming">明朝</a><a href="#period-qing">清前中期</a></p>
+        </li>
+        <li>
+          <p class="overview-date">19世纪中叶—1949年</p>
+          <h3>帝制结束，共和经历战争与重组</h3>
+          <p>晚清遭遇战争与条约压力，工厂、学校和报刊带来新的机会与政治参与。帝制结束后，共和制度经历曲折，抗战和内战再次改变政局与家庭的去向。</p>
+          <p class="overview-links"><a href="#period-late-qing">晚清</a><a href="#period-republic">民国时期</a></p>
+        </li>
+        <li>
+          <p class="overview-date">1949年以来</p>
+          <h3>建国、工业化与城乡生活的变化</h3>
+          <p>建国后，土地、家庭制度和工业相继改变，饥荒与政治运动也留下深刻代价。改革开放和城镇化重排了工作与居住，公共服务和科技建设继续改变日常生活。</p>
+          <p class="overview-links"><a href="#period-modern">中华人民共和国时期</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <div class="wrap content-grid">
+      <aside class="reference" id="period-index" aria-labelledby="reference-title" hidden>
+        <details id="period-directory" open>
+          <summary id="reference-title">按时期跳读</summary>
+          <nav aria-label="历史时期"><ol id="period-links"></ol></nav>
+        </details>
+      </aside>
+
+      <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <h2 id="timeline-title">历史时间线</h2>
+          <button type="button" class="text-button" id="toggle-guides" hidden>展开全部时期提要</button>
+        </div>
+        <p class="timeline-instruction">先看一个时期的起伏，再按阶段展开详细经过。想了解具体的人、制度或史料，可继续打开该时期的资料。</p>
+        <p class="timeline-extra"><a href="#emotions">按心情找故事</a> · <a href="#civilian-stories">顺时间线读民间故事</a> · <a href="#source-reviews">读各家史料</a> · <a href="#threads">沿地方、将臣或群体接着读</a> · <a href="#connections">查人物与地方</a></p>
+        <details class="archive-coverage" id="archive-coverage" hidden>
+          <summary>看各时期收了多少篇</summary>
+          <p>点时期名称看通史提要，点篇数看该时期的专题。同一篇可从多个专题读到。</p>
+          <table aria-label="各历史时期的收录篇数">
+            <thead><tr><th scope="col">时期</th><th scope="col">全部资料</th><th scope="col">情绪与故事</th><th scope="col">守城与远征</th><th scope="col">民间故事</th></tr></thead>
+            <tbody id="archive-coverage-rows"></tbody>
+          </table>
+        </details>
+        <div id="periods"></div>
+        <noscript><p>启用 JavaScript 可离线展开各时代导读和资料。<a href="#featured">直接读人物专篇</a></p></noscript>
+      </section>
+
+      <section class="guard-panel" id="civilian-stories" aria-labelledby="civilian-title">
+        <div class="section-head">
+          <h2 id="civilian-title">顺时间线读民间故事</h2>
+          <button type="button" class="text-button" id="civilian-toggle" hidden>展开全部简介</button>
+        </div>
+        <p id="civilian-sequence-note">先看年代和人物简介，再进入正文读当时的处境、他们做了什么，以及这些事后来由谁记住。</p>
+        <p>家书、契约、账簿、报刊和口述各自留下了一些人的名字。也有行动能查到、姓名已经失传的村民、船客和士卒。</p>
+        <div id="civilian-timeline" class="guard-timeline"></div>
+      </section>
+
+      <section class="guard-panel" id="source-reviews" aria-labelledby="source-title" hidden>
+        <div class="section-head">
+          <h2 id="source-title">沿时间线对读史料</h2>
+          <button type="button" class="text-button" id="source-toggle" hidden>展开全部简介</button>
+        </div>
+        <p id="source-sequence-note">从一个具体问题读起。看谁在何时留下材料、亲眼见到什么、哪些内容是后来传述，再看目前能确认到哪一步。</p>
+        <div id="source-timeline" class="guard-timeline"></div>
+        <details class="source-gaps" id="source-gaps">
+          <summary>哪些资料值得接着查</summary>
+          <ul id="source-gap-list"></ul>
+        </details>
+      </section>
+
+      <section class="guard-panel" id="screen-stories" aria-labelledby="screen-title" hidden>
+        <div class="section-head">
+          <h2 id="screen-title">从影视、诗文读回历史</h2>
+          <button type="button" class="text-button" id="screen-toggle" hidden>展开全部简介</button>
+        </div>
+        <p id="screen-sequence-note">按作品所涉史事的年代排列。每项附史实、作品讲法和两边的出处。<a href="#source-reviews">浏览史料对读</a></p>
+        <div id="screen-timeline" class="guard-timeline"></div>
+      </section>
+
+      <section class="guard-panel" id="guard-reading" aria-labelledby="guard-title">
+        <h2 id="guard-title">守城、远征与归来</h2>
+        <p>离家驻守边地、进入另一政权的辖境作战、留在本城护住乡里，看起来都是在战火中坚持。理解他们，要从当时的命令、道路和家园读起。</p>
+        <nav class="guard-links" aria-label="守城与远征专题">
+          <a href="#guard-sequence">按年代顺读</a>
+          <a href="#guard-values-title">留下的心气</a>
+          <a href="#guard-audit">各时期查漏</a>
+          <a href="#thread-garrisons">远戍与守城</a>
+          <a href="#thread-expeditions">在外作战</a>
+          <a href="#thread-returns">撤守、被俘与归来</a>
+          <a href="#thread-cities">孤城内外</a>
+        </nav>
+        <ol class="guard-questions">
+          <li><strong>人在什么处境</strong> 弄清城池由谁管、将领从哪里来、居民把哪里当家。守军能收到什么消息，有多少粮食和援助，决定了他们当时有哪些选择。</li>
+          <li><strong>那股心气怎样形成</strong> 从将领的承诺和做法看起。谁和士卒一起担风险，谁把粮食、照护或撤离安排落到了人身上？从具体行动理解信任从哪里来。</li>
+          <li><strong>军民怎样互相照应</strong> 追问谁送来粮食和消息，谁接应伤者和家属，谁承担征发、失家和流离。各人的经历可以同时存在。</li>
+          <li><strong>当地后来怎样记住</strong> 家书、碑刻、祠庙、口述和纪念馆出自不同的人和时代。读清谁在记、记住了谁，以及哪些人的声音没有传下来。</li>
+        </ol>
+        <section class="guard-sequence" id="guard-sequence" aria-labelledby="guard-sequence-title">
+          <div class="section-head">
+            <h3 id="guard-sequence-title">按年代读守城与远征</h3>
+            <button type="button" class="text-button" id="guard-toggle" hidden>展开全部简介</button>
+          </div>
+          <p id="guard-sequence-note">先读各时期简介，再进入正文，查当时的行动、事后留下的记忆及史料出处。</p>
+          <nav class="guard-links" id="guard-period-shortcuts" aria-label="五代十国与元朝简介"></nav>
+          <div id="guard-timeline" class="guard-timeline"></div>
+        </section>
+        <h3 id="guard-values-title">留下的心气</h3>
+        <p>把情绪落实到具体的人和事。行动见于哪份材料，受到帮助的是谁，后来又是谁把它讲给别人听？</p>
+        <div id="guard-values" class="guard-values" aria-labelledby="guard-values-title"></div>
+        <section class="guard-audit" id="guard-audit" aria-labelledby="guard-audit-title">
+          <h3 id="guard-audit-title">沿年代查漏</h3>
+          <p id="guard-audit-note">已写成的条目可直接读正文。各条列出找到的史料，也保留仍待核对的问题。</p>
+          <div id="guard-audit-list" class="guard-timeline"></div>
+        </section>
+      </section>
+
+      <section class="thread-panel" id="threads" aria-labelledby="thread-title" hidden>
+        <h2 id="thread-title">沿地方、人物和群体深读</h2>
+        <p>每条线索先交代它连接了哪些变化，逐篇展开可读经过和出处。</p>
+        <div class="thread-list" id="thread-list"></div>
+      </section>
+
+      <section class="connection-panel" id="connections" aria-labelledby="connections-title" hidden>
+        <h2 id="connections-title">查人物、地方与群体</h2>
+        <p>从史料留下的名字、地点和身份，找他们出现在哪些故事里。</p>
+        <form id="connection-form" class="archive-search" role="search" aria-labelledby="connections-title">
+          <label>查找<input id="connection-query" type="search" placeholder="如：诸葛亮、驿吏、敦煌"></label>
+          <label>类型<select id="connection-kind"><option value="">全部类型</option><option value="people">人物</option><option value="places">地方</option><option value="viewpoints">群体与身份</option></select></label>
+          <label>时期<select id="connection-era"><option value="">全部时期</option></select></label>
+        </form>
+        <p id="connection-status" role="status"></p>
+        <ol class="search-results connection-results" id="connection-results"></ol>
+        <button type="button" class="text-button" id="connection-more" hidden>显示更多条目</button>
+      </section>
+
+      <section class="featured" id="featured" aria-labelledby="featured-title">
+        <div class="section-head">
+          <h2 id="featured-title">人物专篇</h2>
+          <label class="filter" id="theme-filter" hidden>
+            <span>主题</span>
+            <select id="theme" aria-controls="entries">
+              <option value="all">全部</option>
+              <option value="growth">开国与兴盛</option>
+              <option value="loyalty">忠孝与名节</option>
+              <option value="war">国仇家恨</option>
+              <option value="relationships">爱恨情仇</option>
+            </select>
+          </label>
+        </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
+        <ol class="entries" id="entries">
+          <li data-themes="growth" data-era="spring-warring" data-after="li-bing-dujiangyan" data-person="李冰" data-place="都江堰、成都平原">
+            <span class="period"><strong>战国晚期</strong><span>约前3世纪中叶</span></span>
+            <div class="entry">
+              <h3><a href="entries/dujiangyan.html">都江堰怎样改变成都平原</a></h3>
+              <p>从秦入蜀和李冰治水读到后来的灌溉、粮食与水利维护，看一项工程怎样影响不同年代的人。</p>
+              <p class="tags">开国与兴盛</p>
+            </div>
+          </li>
+          <li data-themes="loyalty" data-era="qin-han" data-after="sima-qian-shiji" data-person="司马迁、李陵、汉武帝" data-place="长安">
+            <span class="period"><strong>前99年</strong><span>西汉 · 天汉二年</span></span>
+            <div class="entry">
+              <h3><a href="entries/sima-qian.html">司马迁为何要说那番话</a></h3>
+              <p>李陵降匈奴的消息传来，武帝问司马迁怎么看。读他的自序和书信，可以看见答话以前的他，也能看见答话以后他怎么过。</p>
+              <p class="tags">忠孝与名节</p>
+            </div>
+          </li>
+          <li data-themes="war loyalty" data-era="sui-tang" data-after="an-lushan-rebellion" data-person="颜真卿、颜季明、颜泉明、颜杲卿" data-place="常山、平原、蒲州">
+            <span class="period"><time datetime="0758">758年</time><span>唐 · 乾元元年</span></span>
+            <div class="entry">
+              <h3><a href="entries/yan-zhenqing.html">颜真卿为侄儿写下祭文</a></h3>
+              <p>读《祭侄文稿》，回到安史之乱中的常山，再看一个幸存的叔父怎样在祭文里记下失去的亲人。</p>
+              <p class="tags">国仇家恨 · 忠孝与名节</p>
+            </div>
+          </li>
+          <li data-themes="war relationships" data-era="song-liao-jin" data-after="jin-jingkang-and-southern-song" data-person="李清照、赵明诚" data-place="青州、建康、洪州">
+            <span class="period"><time datetime="1129">1129年</time><span>南宋 · 建炎三年</span></span>
+            <div class="entry">
+              <h3><a href="entries/li-qingzhao.html">李清照在战乱中守书</a></h3>
+              <p>从《金石录后序》读一对夫妻怎样共同校书、怎样在兵乱中搬运藏书，以及赵明诚死后，留下来的人怎样继续整理。</p>
+              <p class="tags">爱恨情仇 · 国仇家恨</p>
+            </div>
+          </li>
+          <li data-themes="growth" data-era="ming" data-after="ming-founding" data-person="朱元璋、朱标、朱允炆、朱棣" data-place="应天、临濠、北平">
+            <span class="period"><time datetime="1368">1368年起</time><span>明 · 洪武开国</span></span>
+            <div class="entry">
+              <h3><a href="entries/ming-founding.html">朱元璋开国以后，怎样把天下重新组织起来</a></h3>
+              <p>从元末贫困中的朱元璋走到应天开国，再看明初的田地、户籍和差役怎样进入一家人的生活。</p>
+              <p class="tags">开国与兴盛</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="search-panel" id="search" aria-labelledby="search-title" hidden>
+        <h2 id="search-title">查找史事</h2>
+        <form id="archive-search" class="archive-search" role="search" aria-labelledby="search-title">
+          <label>人名、地名或事件<input id="search-query" type="search" placeholder="如：开国、运河、王安石"></label>
+          <label>时期<select id="search-era" aria-label="按时期检索"><option value="">全部时期</option></select></label>
+          <label>资料类型<select id="search-category" aria-label="按资料类型检索"><option value="">全部资料</option></select></label>
+        </form>
+        <p id="search-status" role="status"></p>
+        <ol class="search-results" id="search-results" hidden></ol>
+        <button type="button" class="text-button" id="search-more" hidden>显示更多结果</button>
+      </section>
+
+      <section class="approach" id="approach" aria-labelledby="approach-title">
+        <h2 id="approach-title">编写方法</h2>
+        <p>每个时期从已有的前因和条件写起，记录建立、兴盛、转折与后续。人物专篇进一步追问，谁参与了这些变化，谁从中获得机会，谁承担了代价。</p>
+        <ol>
+          <li><strong>确定年代和地点。</strong>用关键转折作为时间线入口，在正文交代此前的经历与后来的结果。同年并存的政权按当年的地理和关系写。</li>
+          <li><strong>交代具体的社会处境。</strong>写清楚什么制度、战争、生计或亲属关系影响了当事人，谁下令、谁传信、谁在承担后果。</li>
+          <li><strong>留出人物当时的视野。</strong>顺着消息抵达和事情发生的先后，写他知道什么、重视什么、有哪些可证的选择。把后世知道的结果放在相应的时间节点。</li>
+          <li><strong>把情感交还给史料。</strong>用有出处的言语、行动、书信和遗物呈现场景，注明自述、后世记载与推断，保留史料的分歧和空白。</li>
+          <li><strong>追到接续的人。</strong>记录后世谁保存了家书、照料了遗孤、接续了工程，或重读了前人的选择。先说明实际发生的行动，有凭据时再写传承关系。</li>
+        </ol>
+        <h3>关联阅读</h3>
+        <ul>
+          <li>先读<a href="../index.html#era-map">《华夏纪事》的时代背景</a>，再回到本页按史事年份顺读。</li>
+          <li>读到<a href="#emotion-story-perspective-dujiangyan">都江堰的历代岁修</a>，可接着看<a href="../../001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs">《天灾与治理》的都江堰岁修记录</a>。</li>
+          <li>读到<a href="#emotion-story-emotion-folk-dunhuang-scribes">敦煌的书手与画工</a>，可接着看<a href="../../002-craft-timeline/#culture/culture-dunhuang-diamond-print">《技艺研究室》的敦煌雕版选读</a>。</li>
+        </ul>
+      </section>
+    </div>
+    </div>
+  </main>
+
+  <footer class="wrap footer"><a href="../index.html#era-map">回到《华夏纪事》</a><a href="#approach">编写方法与关联阅读</a><a href="../../#project-003">研究库项目索引</a><a href="#page-title">回页首 ↑</a></footer>
+  <dialog class="story-reader" id="story-reader" aria-labelledby="story-reader-title">
+    <div class="story-reader-bar">
+      <button type="button" class="text-button" id="story-reader-close">返回浏览</button>
+    </div>
+    <article id="story-reader-content"></article>
+  </dialog>
+  <dialog class="quote-card-dialog" id="emotion-share-dialog" aria-labelledby="emotion-share-title">
+    <form method="dialog" class="section-head">
+      <h2 id="emotion-share-title">引文分享卡</h2>
+      <button type="submit" class="text-button">关闭</button>
+    </form>
+    <canvas id="emotion-share-canvas" width="840" height="1120" role="img" hidden></canvas>
+    <p id="emotion-share-status" role="status"></p>
+    <div class="emotion-actions">
+      <a id="emotion-share-download" download hidden>下载 PNG</a>
+      <a id="emotion-share-source" hidden>查看引文出处</a>
+    </div>
+  </dialog>
+</body>
+</html>

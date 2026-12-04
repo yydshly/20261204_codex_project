@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- |
 | 001 | [天灾与治理](./projects/001-disaster-governance-timeline/) | 以时间线为主线，整理中外自然灾害及复合灾害的成因、影响、治理、成效与局限，串联地理风险带、灾害链和治水工程。 | 已发布 | [打开时间线](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/) |
 | 002 | [技艺研究室](./projects/002-craft-timeline/) | 以时间线为主线，从早期材料加工、工坊和工厂读到现代技术工种，沿 12 条技艺线追问做法为什么改变、影响了谁，并关联遗物、典籍、岗位与能力。 | 已发布 | [打开年代总览](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline) |
+| 003 | [华夏意难平](./projects/003-huaxia-yinanping/)（《华夏纪事》子项目） | 以时间线为主线，整理商周至当代的兴盛、转折和意难平。从人物和百姓的处境读他们为何这样选择、谁受影响，以及后来谁记住并接续。每篇先看简介，再读故事与史料。 | 已发布 | [打开故事时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotions) |
 
 [在线项目索引](https://yydshly.github.io/20261204_codex_project/#project-index)
 

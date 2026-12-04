@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#203f39">
+  <meta name="description" content="沿历史时间线对照疆域地图，读懂从商周到当代的分合、边疆治理与现代疆界。">
+  <title>中国疆域变迁 · 华夏纪事</title>
+  <link rel="icon" href="../assets/seal.svg">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="territory.css?v=35">
+  <link rel="stylesheet" href="territory-map.css?v=17">
+  <script defer src="basemap.js"></script>
+  <script defer src="territory-shapes.js"></script>
+  <script defer src="estuary-shapes.js"></script>
+  <script defer src="territory-qin-shapes.js?v=2"></script>
+  <script defer src="territory-era-northern-song-shapes.js"></script>
+  <script defer src="territory-era-northwest-shapes.js"></script>
+  <script defer src="territory-chapters.js?v=6"></script>
+  <script defer src="territory-modern.js?v=9"></script>
+  <script defer src="chapters.js"></script>
+  <script defer src="territory-events.js?v=8"></script>
+  <script defer src="territory-climate.js"></script>
+  <script defer src="territory-physical.js?v=5"></script>
+  <script defer src="territory-changes.js"></script>
+  <script defer src="territory-era-early-shapes.js"></script>
+  <script defer src="territory-era-early.js?v=8"></script>
+  <script defer src="territory-era-late-shapes.js?v=6"></script>
+  <script defer src="territory-era-late.js?v=2"></script>
+  <script defer src="territory-story.js?v=6"></script>
+  <script defer src="territory-context.js?v=9"></script>
+  <script defer src="territory-visuals.js?v=8"></script>
+  <script defer src="territory-modern-reference.js"></script>
+  <script defer src="territory-era-northern-song.js?v=8"></script>
+  <script defer src="territory-era-northwest.js?v=8"></script>
+  <script defer src="territory-map.js?v=36"></script>
+  <script defer src="cities-timeline.js"></script>
+  <script defer src="territory-city-panel.js?v=2"></script>
+  <script defer src="territory-guide-transition-shapes.js?v=6"></script>
+  <script defer src="territory-guide-transition-maps.js?v=4"></script>
+  <script defer src="territory-milestones.js?v=9"></script>
+  <script defer src="territory-postwar.js?v=6"></script>
+  <script defer src="territory-guide-data.js?v=18"></script>
+  <script defer src="territory-guide-context.js?v=6"></script>
+  <script defer src="territory-guide-audio.js?v=16"></script>
+  <script defer src="territory-guide-references.js?v=1"></script>
+  <script defer src="territory-guide-focus.js?v=12"></script>
+  <script defer src="territory-guide.js?v=14"></script>
+  <script defer src="territory.js?v=34"></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">跳到疆域时间线</a>
+  <header class="site-head"><div class="top-row">
+    <a class="brand" href="../index.html"><span class="seal" aria-hidden="true">史</span>华夏纪事</a>
+    <span id="header-act" class="brand-part"></span>
+    <nav aria-label="历史地理导航"><button type="button" id="chapter-index-toggle" aria-haspopup="dialog">历史节点</button><button type="button" id="voice-guide-toggle" aria-expanded="false" aria-controls="voice-guide">语音导览</button><a id="sources-link" href="#sources">地图出处</a><a class="site-water-link" href="water.html">水系专题</a></nav>
+  </div></header>
+  <main>
+    <section id="timeline" class="story-layout" aria-label="中国疆域时间线">
+      <section class="map-stage" aria-labelledby="atlas-title">
+        <header class="stage-toolbar">
+          <div class="stage-heading">
+            <h1 id="atlas-title">中国疆域变迁</h1>
+            <div class="stage-context">
+              <span id="stage-mode" class="stage-mode">疆域主线</span>
+              <p id="stage-year"></p>
+            </div>
+          </div>
+          <div class="stage-controls">
+            <div id="view-modes" role="group" aria-label="地图年份"></div>
+            <button type="button" id="chapter-demo" aria-pressed="false">▶ 看变化</button>
+            <button type="button" id="wipe-mode" aria-pressed="false" aria-controls="wipe-settings">卷帘对比</button>
+            <button type="button" id="compare" aria-expanded="false" aria-controls="reading-drawer">两图对读</button>
+            <button type="button" id="extent" aria-pressed="false">🔍 聚焦局部</button>
+            <button type="button" id="city-lens-toggle" aria-pressed="false" aria-controls="city-lens-panel">📍 一城看两千年</button>
+          </div>
+        </header>
+        <div id="wipe-settings" class="wipe-settings" hidden>
+          <label>左图 <select id="wipe-first"></select></label>
+          <label>右图 <select id="wipe-second"></select></label>
+          <input id="wipe-position" type="range" min="0" max="100" value="50" aria-label="卷帘分界位置">
+        </div>
+        <figure class="stage-figure">
+          <div class="stage-canvas" id="stage-canvas">
+            <svg id="territory-map" role="img" tabindex="0" aria-describedby="map-navigation-help"></svg>
+            <span id="map-navigation-help" class="visually-hidden">鼠标移到地图上可用滚轮缩放，也可用加号和减号。放大后可拖动地图，或用方向键平移。按零键复位。</span>
+            <div id="map-zoom" class="map-zoom" role="group" aria-label="地图缩放">
+              <button id="map-zoom-out" type="button" aria-label="缩小地图" disabled>−</button>
+              <output id="map-zoom-level" aria-label="地图缩放倍率">1×</output>
+              <button id="map-zoom-in" type="button" aria-label="放大地图">＋</button>
+              <button id="map-zoom-reset" type="button" aria-label="恢复地图视野与原滚动位置" disabled>复位</button>
+              <button id="guide-recenter" type="button" aria-describedby="guide-offscreen-status" hidden>回到讲解位置</button>
+            </div>
+            <span id="guide-offscreen-arrow" class="map-guide-arrow" aria-hidden="true" hidden><span>➜</span></span>
+            <span id="guide-offscreen-status" class="visually-hidden" aria-live="polite"></span>
+            <button id="map-era-toggle" class="map-era-toggle" type="button" aria-label="时代总览" aria-expanded="false" aria-controls="map-era-rail"><span id="map-era-current">时代</span></button>
+            <nav id="map-era-rail" class="map-era-rail" aria-label="时代总览">
+              <ol id="map-era-list" class="map-era-list"></ol>
+            </nav>
+            <details id="map-hud" class="map-hud" open aria-label="时代疆域标识">
+              <summary><span id="hud-trend" class="hud-trend"></span><strong id="hud-centre"></strong></summary>
+              <p id="hud-extent"></p>
+            </details>
+            <details id="map-layers" class="map-layers">
+              <summary>地图图层 <span id="layer-count"></span></summary>
+              <div class="layer-panel">
+                <label><input id="layer-era" type="checkbox" checked aria-controls="map-era-rail"> 时代总览</label>
+                <label><input id="layer-changes" type="checkbox" checked> 高亮本阶段变化</label>
+                <label><input id="layer-modern" type="checkbox" checked> 现代中国边界参照线</label>
+                <label><input id="layer-rain" type="checkbox"> 400 毫米农牧分界（现代参照）</label>
+                <label><input id="layer-rivers" type="checkbox"> 秦岭—淮河与大运河</label>
+                <label><input id="layer-passes" type="checkbox"> 关键关隘与山脉</label>
+                <div id="legend-details" class="layer-legend" aria-label="线条图例"></div>
+                <a href="#map-layer-sources">查看图层依据</a>
+              </div>
+            </details>
+            <div id="wipe-grip" class="wipe-grip" aria-hidden="true" hidden><span>‹ ›</span></div>
+            <div id="map-inspect" class="map-inspect" aria-live="polite" hidden>
+              <strong id="inspect-title"></strong><p id="inspect-owner"></p><p id="inspect-note"></p>
+            </div>
+          </div>
+          <figcaption class="stage-caption">
+            <div id="territory-legend" aria-label="地图图例"></div>
+            <div id="voice-guide-map-focus" class="voice-guide-map-focus" role="group" aria-label="地图讲解提示" hidden>
+              <div class="voice-guide-map-head">
+                <div><span class="voice-guide-focus-kicker">现在看</span><strong id="voice-guide-focus-name"></strong><span id="voice-guide-focus-hint"></span></div>
+                <button id="voice-guide-evidence-toggle" type="button" aria-haspopup="dialog" aria-controls="guide-evidence">本图依据</button>
+              </div>
+              <p id="voice-guide-map-caption" tabindex="0" aria-label="当前分镜字幕"></p>
+              <progress id="voice-guide-audio-progress" max="1" value="0" aria-label="当前语音段落进度"></progress>
+            </div>
+            <div class="stage-notes"><p id="stage-note" hidden></p><a id="canal-link" href="water.html#chapter/sui-canal" hidden>水系专题</a></div>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="chapter-flow" id="chapter-flow"></div>
+      <section id="city-lens-panel" class="city-lens-panel" aria-label="一城看两千年" hidden></section>
+      <section id="voice-guide" class="voice-guide-panel" aria-labelledby="voice-guide-title" hidden>
+        <header class="voice-guide-head"><h2 id="voice-guide-title" tabindex="-1">听地图讲疆域</h2><button type="button" id="voice-guide-close">返回疆域主线</button></header>
+        <div class="voice-guide-reading">
+          <div id="voice-guide-frames" class="voice-guide-frames" role="group" aria-label="本段地图指示" hidden></div>
+          <div class="voice-guide-current">
+            <h3 id="voice-guide-section"></h3>
+            <p class="voice-guide-stage"><strong id="voice-guide-phase"></strong><span>讲解年代 <span id="voice-guide-period"></span></span><span id="voice-guide-local-voice" hidden>临时本地配音</span></p>
+            <p class="voice-guide-where"><span>本段主线</span><strong id="voice-guide-location"></strong></p>
+            <div class="voice-guide-territory" aria-label="疆域对照">
+              <p><strong>疆域格局</strong><span id="voice-guide-territory-state"></span></p>
+              <p><strong>本段变化</strong><span id="voice-guide-territory-change"></span></p>
+            </div>
+            <dl id="voice-guide-glossary" class="voice-guide-glossary" aria-label="地名和人物释义" hidden></dl>
+            <p id="voice-guide-map-note" class="voice-guide-map-note" hidden></p>
+            <button type="button" id="voice-guide-transcript" aria-expanded="false" aria-controls="voice-guide-caption">查看全文</button>
+            <p id="voice-guide-caption"></p>
+          </div>
+          <p id="voice-guide-status" class="voice-guide-status" role="status" hidden></p>
+          <div class="voice-guide-player">
+            <div class="voice-guide-controls">
+              <button type="button" id="voice-guide-prev">上一段</button>
+              <button type="button" id="voice-guide-play">▶ 播放</button>
+              <button type="button" id="voice-guide-next">下一段</button>
+              <output id="voice-guide-progress" aria-label="导览段落"></output>
+            </div>
+            <div class="voice-guide-transport">
+              <input id="voice-guide-seek" type="range" min="0" max="0" value="0" step="0.01" aria-label="语音播放进度" disabled>
+              <output id="voice-guide-clock" for="voice-guide-seek">0:00 / 0:00</output>
+              <select id="voice-guide-rate" aria-label="语音播放倍速">
+                <option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+              </select>
+            </div>
+          </div>
+          <div class="voice-guide-shortcuts">
+            <button type="button" id="voice-guide-restart">从头听</button>
+            <button type="button" id="voice-guide-resume" hidden>继续上次</button>
+          </div>
+        </div>
+        <label class="voice-guide-step" for="voice-guide-step"><span>本幕段落</span><select id="voice-guide-step"></select></label>
+        <audio id="voice-guide-audio" preload="none"></audio>
+      </section>
+    </section>
+    <div class="wrap">
+      <section id="sources" class="sources">
+        <h2>这些疆域图怎么读</h2>
+        <p>卡片标明事件年代，图上另标资料对应的年份。各章在同一幅东亚全图中对照。浅灰虚线是现代陆地参照，旧界残影、斜纹和定位圈标出本阶段变化。鼠标移到地图上可用滚轮缩放，左下角也有「＋」「−」和「复位」。讲解会继续播放。「聚焦局部」可直达本章重点，港澳章另有珠江口小窗。</p>
+        <p>商周色块以遗址和都邑为依据，概示早期邦国的核心与联系范围。战国与秦的政权范围取自 Ian Remsen 公布的历史矢量图，后续历史政权轮廓主要取自 Cliopatria v0.2.1。陆地、河湖和地形底图取自 Natural Earth。</p>
+        <p>导览图中的虚边实色块概示势力核心或争夺地带。带年份的浅色虚线色块是前情参照，地图标题注明年例。用这些范围先辨认各方格局，再看箭头、点位和变色区域。</p>
+        <p>底部的 ◇ 标示精读节点。「静音速览」从当前章节向后演进，「从头播」回到商周。想听正在看的章节，点顶部「语音导览」。</p>
+        <div class="source-links"><a href="https://www.nature.com/articles/s41597-025-04516-9" target="_blank" rel="noopener">Cliopatria 研究论文</a><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">政权范围原始数据</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">历史图层 CC BY 4.0 许可</a><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/" target="_blank" rel="noopener">地形晕渲</a><a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/" target="_blank" rel="noopener">陆地与水系</a></div>
+        <p><a href="territory-data.md">查看图层署名、版本与处理记录</a></p>
+        <h3 id="map-layer-sources">地理图层与时代</h3>
+        <p>400 毫米线取 CHELSA 1981—2010 年均降水栅格作农牧过渡的现代参照。秦岭为山脊方向示意，淮河取现代河道，运河参考历代站点与遗存。历史界线所取的是各章可核对的河段和地理锚点。</p>
+        <div class="source-links"><a href="https://www.chelsa-climate.org/datasets/chelsa_bioclim" target="_blank" rel="noopener">CHELSA 年降水资料</a><a href="https://whc.unesco.org/en/list/1443/maps/" target="_blank" rel="noopener">大运河遗产点位</a><a href="water.html">阅读水系专题</a></div>
+      </section>
+      <footer><a href="../index.html">返回华夏纪事</a><a id="water-link" href="water.html">延伸阅读 · 水系变迁</a></footer>
+    </div>
+  </main>
+  <nav id="global-timeline" class="global-timeline" aria-label="全局时间轴">
+    <div class="time-grid">
+      <div class="time-play">
+        <button type="button" id="play-toggle" title="播放地图演进，不播放语音">▶ 静音速览</button>
+        <button type="button" id="play-restart">↺ 从头播</button>
+        <span class="time-guide-status">语音导览中</span>
+      </div>
+      <div class="time-status">
+        <p id="time-act"></p>
+        <output id="time-year"></output>
+      </div>
+      <div class="time-track" id="time-track">
+        <div class="act-groups" id="act-groups" aria-label="六幕"></div>
+        <div class="time-ticks" id="time-ticks" aria-label="章节刻度"></div>
+      </div>
+      <div class="time-steps">
+        <button type="button" id="prev">上一步</button>
+        <button type="button" id="next">下一步</button>
+      </div>
+    </div>
+    <div id="playback-strip" class="playback-strip" hidden>
+      <div class="playback-caption" aria-live="polite"><p id="playback-era"></p><p id="playback-shift"></p></div>
+      <label for="playback-speed">速度 <select id="playback-speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+    </div>
+  </nav>
+  <dialog id="guide-evidence" class="reading-drawer guide-evidence" aria-labelledby="guide-evidence-title">
+    <header class="drawer-head">
+      <div><p id="guide-evidence-period"></p><h2 id="guide-evidence-title">本图依据</h2></div>
+      <form method="dialog"><button class="guide-evidence-close" type="submit" autofocus>返回讲解</button></form>
+    </header>
+    <div class="drawer-scroll">
+      <p id="guide-evidence-reading"></p>
+      <ul id="guide-evidence-sources" class="evidence"></ul>
+      <p><a href="territory-data.md" target="_blank" rel="noopener">查看全站地图数据口径</a></p>
+    </div>
+  </dialog>
+  <dialog id="chapter-index" class="reading-drawer chapter-index" aria-labelledby="chapter-index-title">
+    <header class="drawer-head">
+      <h2 id="chapter-index-title">历史节点</h2>
+      <form method="dialog"><button type="submit">关闭</button></form>
+    </header>
+    <div class="drawer-scroll" id="chapter-index-list"></div>
+  </dialog>
+  <dialog id="reading-drawer" class="reading-drawer" aria-labelledby="drawer-title">
+    <header class="drawer-head">
+      <div><p>深入细读</p><h2 id="drawer-title"></h2></div>
+      <form method="dialog"><button type="submit" id="close-drawer">关闭</button></form>
+    </header>
+    <div class="drawer-scroll" id="drawer-scroll">
+      <p class="drawer-lead" id="lead"></p>
+      <section class="cause-effect" aria-label="疆域变化及影响">
+        <div><h3>疆域如何改变</h3><p id="cause"></p></div>
+        <div><h3>地方发生了什么</h3><p id="effect"></p></div>
+      </section>
+      <aside id="side-reading" class="territory-note"><h3 id="side-title"></h3><p id="side-text"></p><div id="side-link"></div></aside>
+      <section id="compare-reading" aria-labelledby="compare-title">
+        <div class="compare-heading"><h3 id="compare-title" tabindex="-1">两图对读</h3><div id="compare-modes" role="group" aria-label="选择对读年份"></div></div>
+        <div class="map-pair">
+          <figure class="territory-plate">
+            <h4 id="year-one"></h4><svg id="comparison-map-one" role="img"></svg><figcaption><div id="comparison-legend-one"></div><p id="reading-one"></p></figcaption>
+          </figure>
+          <figure class="territory-plate">
+            <h4 id="year-two"></h4><svg id="comparison-map-two" role="img"></svg><figcaption><div id="comparison-legend-two"></div><p id="reading-two"></p></figcaption>
+          </figure>
+        </div>
+      </section>
+      <details id="evidence" class="evidence"><summary>本章史料与地图读法</summary><p id="limits"></p><div id="overlay-notes"></div><ul id="chapter-sources"></ul></details>
+      <p id="related" class="drawer-related"></p>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 以查看历史疆域地图和时间线。</noscript>
+</body>
+</html>

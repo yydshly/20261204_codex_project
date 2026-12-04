@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211b17">
+  <meta name="description" content="沿历史时间线阅读从商周到近现代的代表故事，从各个节点追读人物、对手、战前战后地图与史料。">
+  <title>华夏对抗史 · 华夏纪事</title>
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../geography/territory-map.css">
+  <link rel="stylesheet" href="../timeline.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.ConflictAtlas = { events: [], studies: [], guides: [], people: [], relationships: [] };</script>
+  <script defer src="periods-config.js"></script>
+  <script defer src="../geography/basemap.js"></script>
+  <script defer src="../geography/territory-shapes.js"></script>
+  <script defer src="../geography/territory-qin-shapes.js"></script>
+  <script defer src="../geography/territory-chapters.js?v=3"></script>
+  <script defer src="../geography/territory-modern.js"></script>
+  <script defer src="../geography/territory-map.js"></script>
+  <script defer src="data-early.js"></script>
+  <script defer src="data-middle.js"></script>
+  <script defer src="data-late.js"></script>
+  <script defer src="data-campaigns.js"></script>
+  <script defer src="expansion-early.js"></script>
+  <script defer src="expansion-middle.js"></script>
+  <script defer src="expansion-late.js"></script>
+  <script defer src="data-context.js"></script>
+  <script defer src="theater-song.js"></script>
+  <script defer src="theater-ming-qing.js"></script>
+  <script defer src="theater-resistance.js"></script>
+  <script defer src="control-shapes.js"></script>
+  <script defer src="theater-context.js"></script>
+  <script defer src="study-song-west.js"></script>
+  <script defer src="study-southern-ming.js"></script>
+  <script defer src="study-late-qing-ports.js"></script>
+  <script defer src="study-north-china.js"></script>
+  <script defer src="study-resistance-handover.js"></script>
+  <script defer src="guide-early.js"></script>
+  <script defer src="guide-middle.js"></script>
+  <script defer src="guide-late.js"></script>
+  <script defer src="guide-themes.js"></script>
+  <script defer src="figures-early.js"></script>
+  <script defer src="figures-middle.js"></script>
+  <script defer src="figures-late.js"></script>
+  <script defer src="counterpoints-early.js"></script>
+  <script defer src="counterpoints-middle.js"></script>
+  <script defer src="counterpoints-late.js"></script>
+  <script defer src="counterpoints-additions.js"></script>
+  <script defer src="counterpoints-rivals.js"></script>
+  <script defer src="overview.js"></script>
+  <script defer src="figures.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="comparison.js"></script>
+  <script defer src="studies.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stories">跳到故事时间线</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../index.html"><span class="seal" aria-hidden="true">史</span> 华夏纪事</a>
+      <nav aria-label="专题导航">
+        <a href="#stories" aria-current="location">时间线</a>
+        <a href="#people-stories">人物与对读</a>
+        <a href="#atlas">地图档案</a>
+        <a href="#studies">分年核对</a>
+      </nav>
+      <form class="global-search" id="global-search" role="search" aria-label="全站快搜">
+        <label class="sr-only" for="global-query">搜索故事、人物、事件、分年专题</label>
+        <input type="search" id="global-query" placeholder="搜故事、人物、地点" autocomplete="off" aria-controls="global-results">
+        <div class="global-results" id="global-results" hidden>
+          <p id="global-status" role="status"></p>
+          <ul id="global-result-list"></ul>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-inner">
+        <div>
+          <h1 id="page-title">华夏对抗史</h1>
+          <p>从列国交锋、改朝换代，到抗日战争与战后重组。沿着时间线，看当时的人为何走到对立面、局势如何转折，战后又留下怎样的格局与边界。</p>
+        </div>
+        <a class="hero-guide" href="#stories">沿时间线阅读 ↓</a>
+      </div>
+    </section>
+
+    <section class="shell reading-guide" id="stories" aria-labelledby="guide-heading">
+      <div class="timeline-heading">
+        <div>
+          <h2 id="guide-heading" tabindex="-1">历史时间线</h2>
+          <p>沿年代往下读，从开战前的处境，读到人物的抉择和战后的管辖变化。</p>
+        </div>
+        <details class="timeline-overview" id="overview">
+          <summary>看全局脉络</summary>
+          <ol>
+            <li><a href="#read/origins">商周至隋唐五代</a><p>周代诸侯的竞争走向兼并，秦汉建立帝国。汉末以后长江、汉水和关中数度成为分合的枢纽，隋重新统一南北，唐转向经营多线边疆。</p></li>
+            <li><a href="#read/song-era">宋元至明清</a><p>宋辽夏金长期和战，蒙元通过征服重组政权格局。明清易代牵连辽东、关内起事、南明和海上据地，清廷又在西北长期经营。</p></li>
+            <li><a href="#read/late-qing">晚清至近现代</a><p>海防与通商口岸成为晚清的压力点，铁路和城市改变了争夺空间。抗战结束后各地陆续受降接管，内战和战后交涉继续改变实际管辖。</p></li>
+          </ol>
+          <div class="conflict-density" id="conflict-density" aria-label="各时期按故事类型分布"></div>
+          <ol class="overview-periods" id="overview-periods" aria-label="各时期故事数量"></ol>
+        </details>
+      </div>
+      <section class="reading-themes" id="reading-themes" aria-labelledby="theme-heading" hidden>
+        <div class="theme-controls">
+          <h3 id="theme-heading">沿线索读</h3>
+          <div id="theme-options" role="group" aria-labelledby="theme-heading"></div>
+        </div>
+        <div class="theme-path" id="theme-path" hidden>
+          <p id="theme-question"></p>
+          <button type="button" id="theme-filter" aria-pressed="false">只看这条线索</button>
+          <div id="theme-stories"></div>
+        </div>
+      </section>
+      <form class="timeline-filters" id="timeline-filters" role="search" aria-label="筛选历史时间线">
+        <div class="timeline-filter-options" role="group" aria-label="故事范围">
+          <button type="button" value="all" aria-pressed="true">全部</button>
+          <button type="button" value="external" aria-pressed="false">抗敌与外战</button>
+          <button type="button" value="detail" aria-pressed="false">可展开详读</button>
+        </div>
+        <label class="sr-only" for="timeline-query">在时间线内搜索</label>
+        <input id="timeline-query" type="search" placeholder="在时间线内搜年代、人物或地点" autocomplete="off">
+        <p id="timeline-filter-status" role="status"></p>
+        <div class="reading-resume" id="reading-resume" hidden>
+          <a id="reading-resume-link"></a>
+          <button id="reading-resume-clear" type="button" aria-label="清除继续阅读记录">清除</button>
+        </div>
+      </form>
+      <div class="timeline-layout" id="timeline-layout" hidden>
+        <aside class="timeline-sidebar" aria-label="时间线目录">
+          <h3 class="timeline-index-label">年代目录</h3>
+          <div class="timeline-index">
+            <nav class="timeline-index-group" id="guide-periods" aria-label="按时期跳读"></nav>
+            <nav class="timeline-index-group timeline-story-index" aria-labelledby="guide-story-index-title">
+              <h4 id="guide-story-index-title">本时期故事</h4>
+              <ol id="guide-story-links"></ol>
+            </nav>
+          </div>
+          <label class="timeline-jump"><span class="sr-only">跳读时期或故事</span><select id="timeline-jump">
+            <option value="">从时间线开头读</option>
+            <optgroup id="timeline-jump-periods" label="历史时期"></optgroup>
+            <optgroup id="timeline-jump-stories" label="本时期故事"></optgroup>
+          </select></label>
+        </aside>
+        <div class="timeline-stream" id="guide-stream"></div>
+      </div>
+      <noscript><p>启用 JavaScript 后可按时间线离线阅读故事。</p></noscript>
+    </section>
+
+    <details class="shell archive-disclosure" id="figure-browser">
+    <summary>查人物与对读</summary>
+    <section class="person-section" id="people-stories" aria-labelledby="person-section-title">
+      <h2 id="person-section-title">人物故事</h2>
+      <div class="person-intro">
+        <p>局势改变时，他们做了什么选择？沿着留下的诗文、书信、遗址和戏曲，看这些故事怎样流传到今天。</p>
+        <a id="person-pair-jump" href="#pair-stories" hidden>读对手与冲突 ↓</a>
+      </div>
+      <div id="person-browser" hidden>
+        <div class="person-filters" role="group" aria-label="筛选人物故事">
+          <label>找人物 <input type="search" id="person-query" placeholder="如岳飞、祭侄文稿" autocomplete="off"></label>
+          <label>时期 <select id="person-period"><option value="">全部时期</option></select></label>
+          <label>身份 <select id="person-role"><option value="">全部身份</option></select></label>
+        </div>
+        <div class="person-index-status">
+          <p id="person-count" role="status"></p>
+          <button type="button" class="text-button" id="person-reset" hidden>清除人物筛选</button>
+        </div>
+        <div class="person-reader" id="person-reader">
+          <nav class="person-index" aria-label="人物目录"><ul id="person-list"></ul></nav>
+          <article class="person-profile" aria-labelledby="person-name">
+            <p class="era-range" id="person-context"></p>
+            <h3 id="person-name" tabindex="-1"></h3>
+            <section aria-labelledby="person-story-title">
+              <h4 id="person-story-title"></h4>
+              <p id="person-story"></p>
+            </section>
+            <section class="person-legacy" aria-labelledby="person-legacy-title">
+              <h4 id="person-legacy-title">怎样流传到今天</h4>
+              <p id="person-legacy"></p>
+            </section>
+            <section class="person-pairs" id="person-pairs" aria-labelledby="person-pairs-title" hidden>
+              <h4 id="person-pairs-title">人物对读</h4>
+              <ul id="person-pair-list"></ul>
+            </section>
+            <details class="person-references" id="person-references">
+              <summary>查出处与后世说法</summary>
+              <p id="person-note"></p>
+              <ul id="person-sources"></ul>
+            </details>
+            <details class="person-references" id="person-event-references">
+              <summary>查相关事件与地图</summary>
+              <ul id="person-events"></ul>
+            </details>
+            <div class="person-reading-links">
+              <a id="person-guide"></a>
+              <a id="person-further-reading" hidden></a>
+            </div>
+            <ul class="person-links timeline-backlinks" id="person-timeline-links" aria-label="回到故事时间线" hidden></ul>
+            <nav class="person-adjacent" id="person-adjacent" aria-label="顺读人物故事">
+              <a id="person-previous" rel="prev" hidden></a>
+              <a id="person-next" rel="next" hidden></a>
+            </nav>
+          </article>
+        </div>
+      </div>
+      <noscript><p>启用 JavaScript 后可离线阅读人物故事。</p></noscript>
+    </section>
+
+    <section class="person-section" id="pair-stories" aria-labelledby="pair-section-title" hidden>
+      <h2 id="pair-section-title">对手与冲突</h2>
+      <p class="person-intro">把同一段故事里的人放在一起读，看看他们因何交手、怎样改变彼此的处境，以及谁在后世被写成了反派。</p>
+      <label class="pair-picker">选一组人物 <select id="pair-select"></select></label>
+      <article class="person-profile pair-profile" aria-labelledby="pair-title">
+        <p class="era-range" id="pair-context"></p>
+        <h3 id="pair-title" tabindex="-1"></h3>
+        <ul class="person-links" id="pair-people" aria-label="相关人物篇"></ul>
+        <section aria-label="冲突经过"><p id="pair-story"></p></section>
+        <section class="person-legacy" aria-labelledby="pair-legacy-title">
+          <h4 id="pair-legacy-title">后世怎样讲这段故事</h4>
+          <p id="pair-legacy"></p>
+        </section>
+        <details class="person-references" id="pair-references">
+          <summary>查史料与传承出处</summary>
+          <ul id="pair-sources"></ul>
+        </details>
+        <ul class="person-links timeline-backlinks" id="pair-timeline-links" aria-label="回到故事时间线" hidden></ul>
+      </article>
+    </section>
+    </details>
+
+    <details class="shell archive-disclosure" id="event-browser">
+      <summary>查事件年表与地图</summary>
+    <section class="atlas" id="atlas" aria-label="对抗史时间线与地图">
+      <div class="section-top">
+        <h2>事件地图与年表</h2>
+        <button type="button" class="text-button" id="reset-filters" hidden>清除筛选</button>
+      </div>
+      <dl class="archive-facts">
+        <div><dt>收录事件</dt><dd id="event-total">—</dd></div>
+        <div><dt>历史地点</dt><dd id="place-total">—</dd></div>
+        <div><dt>年代跨度</dt><dd id="period-range">—</dd></div>
+      </dl>
+      <div class="theater-chains">
+        <span>战事链</span>
+        <div id="theater-chains" class="periods" role="group" aria-label="按战事链阅读"></div>
+        <a class="text-link annual-jump" href="#studies">查看分年地点记录 ↓</a>
+      </div>
+      <div class="periods" id="periods" role="group" aria-label="按历史时期筛选"></div>
+      <form class="filters" role="search" aria-label="检索历史事件">
+        <label class="filter-search"><span>检索</span><input id="query" type="search" placeholder="事件、人名、地点" autocomplete="off"></label>
+        <label><span>朝代与政权</span><select id="dynasty"><option value="">全部朝代</option></select></label>
+        <label><span>冲突类型</span><select id="type"><option value="">全部类型</option></select></label>
+        <label><span>地理区域</span><select id="region"><option value="">全部区域</option></select></label>
+        <label><span>疆域结果</span><select id="change"><option value="">全部结果</option></select></label>
+      </form>
+
+      <div class="workspace">
+        <aside class="chronology" aria-label="事件年表">
+          <div class="list-head"><h3>事件年表</h3><span id="result-count" role="status"></span></div>
+          <ol class="event-list" id="event-list"></ol>
+          <div class="list-controls">
+            <button type="button" id="previous" aria-label="上一个事件">←</button>
+            <span id="position"></span>
+            <button type="button" id="next" aria-label="下一个事件">→</button>
+          </div>
+        </aside>
+
+        <div class="event-content" id="event-content" hidden>
+          <section class="map-panel panel" aria-labelledby="map-heading">
+            <header class="panel-head">
+              <div><p class="meta" id="map-region"></p><h3 id="map-heading">战场与要地</h3></div>
+              <div class="map-modes" role="group" aria-label="地图内容">
+                <button type="button" id="theater-mode" aria-pressed="true">地理定位</button>
+                <button type="button" id="compare-mode" aria-pressed="false" hidden>战前战后</button>
+                <button type="button" id="territory-mode" aria-pressed="false" hidden>疆域年图</button>
+              </div>
+            </header>
+            <div id="theater">
+              <div class="map-frame" id="theater-frame" aria-label="历史地理定位图" role="group">
+                <canvas id="map-base" aria-hidden="true"></canvas>
+                <div class="map-pins" id="map-pins"></div>
+                <div class="map-tools" role="group" aria-label="地图范围">
+                  <button type="button" id="zoom-in" aria-label="放大地图">+</button>
+                  <button type="button" id="zoom-out" aria-label="缩小地图">−</button>
+                  <button type="button" id="reset-map" aria-label="回到事件范围" title="回到事件范围">⌖</button>
+                </div>
+              </div>
+              <div class="map-caption">
+                <p role="status"><strong id="place-title"></strong> <span id="place-note"></span></p>
+                <button type="button" class="text-button" id="map-overview" aria-pressed="false">东亚全图</button>
+              </div>
+              <div class="place-options" id="place-options" role="group" aria-label="选择历史地点"></div>
+            </div>
+            <section id="comparison" aria-labelledby="map-heading" hidden>
+              <div class="compare-toolbar" id="compare-toolbar" hidden>
+                <span>对照时点</span>
+                <div class="map-years" role="group" aria-label="选择右图时点">
+                  <button type="button" id="compare-during" aria-pressed="false">战中</button>
+                  <button type="button" id="compare-after" aria-pressed="true">战后</button>
+                </div>
+              </div>
+              <div class="compare-plates">
+                <figure class="compare-plate" id="plate-before">
+                  <figcaption><strong id="compare-left-label">战前</strong><span class="compare-date"></span></figcaption>
+                  <div class="map-frame compare-frame" role="group" aria-label="战前地点图"><canvas aria-hidden="true"></canvas><div class="map-pins"></div></div>
+                  <p class="compare-summary"></p>
+                  <div class="layer-evidence" hidden></div>
+                </figure>
+                <figure class="compare-plate" id="plate-after">
+                  <figcaption><strong id="compare-right-label">战后</strong><span class="compare-date"></span></figcaption>
+                  <div class="map-frame compare-frame" role="group" aria-label="战后地点图"><canvas aria-hidden="true"></canvas><div class="map-pins"></div></div>
+                  <p class="compare-summary"></p>
+                  <div class="layer-evidence" hidden></div>
+                </figure>
+              </div>
+              <div class="compare-ledger">
+                <table>
+                  <caption>各地点的控制与管辖</caption>
+                  <thead><tr><th scope="col">地点</th><th scope="col" id="compare-left-column">战前</th><th scope="col" id="compare-column">战后</th></tr></thead>
+                  <tbody id="compare-rows"></tbody>
+                </table>
+                <p class="compare-note" id="compare-note"></p>
+              </div>
+            </section>
+            <div id="territory" hidden>
+              <div class="map-frame territory-frame"><svg id="territory-map"></svg></div>
+              <div class="territory-caption">
+                <div class="map-years" id="map-years" role="group" aria-label="切换疆域年图"></div>
+                <div id="territory-legend"></div>
+                <p id="territory-reading"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="brief panel" aria-labelledby="event-title">
+            <div class="event-meta"><span id="event-date"></span><span id="event-dynasty"></span><span id="event-type"></span></div>
+            <h3 id="event-title" tabindex="-1"></h3>
+            <p class="event-summary" id="event-summary"></p>
+            <ul class="person-links timeline-backlinks" id="event-story-links" aria-label="回到故事时间线" hidden></ul>
+            <div class="brief-section">
+              <h4>对抗势力</h4>
+              <ul class="sides" id="sides"></ul>
+            </div>
+            <div class="brief-section">
+              <h4>胜败与结果</h4><p id="outcome"></p>
+            </div>
+            <a class="text-link" id="territory-jump" href="#territory-change">查看疆域前后变化 ↓</a>
+          </section>
+
+          <article class="story panel" aria-label="事件详读">
+            <section id="territory-change" tabindex="-1" aria-labelledby="territory-heading">
+              <div class="story-heading"><h3 id="territory-heading">疆域与控制变化</h3><span class="change-label" id="change-kind"></span></div>
+              <div class="change-grid">
+                <div><h4>事前</h4><p id="before"></p></div>
+                <div><h4>事后</h4><p id="after"></p></div>
+              </div>
+              <a id="territory-link" class="text-link" hidden>打开相关疆域专题 ↗</a>
+              <button type="button" class="text-button" id="comparison-jump" hidden>打开战前战后对照图 ↑</button>
+              <ul class="related-list" id="event-study-links"></ul>
+            </section>
+            <section aria-labelledby="stages-heading">
+              <div class="story-heading"><h3 id="stages-heading">事件经过</h3></div>
+              <ol class="stages" id="stages"></ol>
+            </section>
+            <section id="related-events" aria-labelledby="related-heading" hidden>
+              <div class="story-heading"><h3 id="related-heading">相关战事与后续</h3></div>
+              <ul class="related-list" id="related-list"></ul>
+            </section>
+            <div class="analysis-grid">
+              <section aria-labelledby="people-heading">
+                <div class="story-heading"><h3 id="people-heading">关键人物</h3></div>
+                <dl class="people" id="people"></dl>
+                <ul class="person-links event-person-links" id="event-person-links" aria-label="延伸阅读人物故事" hidden></ul>
+              </section>
+              <section aria-labelledby="causes-heading">
+                <div class="story-heading"><h3 id="causes-heading">胜败关键原因</h3></div>
+                <ul class="causes" id="causes"></ul>
+              </section>
+            </div>
+            <section aria-labelledby="significance-heading">
+              <div class="story-heading"><h3 id="significance-heading">历史意义</h3></div>
+              <p id="significance"></p>
+            </section>
+            <section class="evidence" aria-labelledby="sources-heading">
+              <div class="story-heading"><h3 id="sources-heading">史料与读图说明</h3></div>
+              <p id="limits"></p>
+              <ul id="sources"></ul>
+            </section>
+          </article>
+        </div>
+
+        <div class="empty panel" id="empty" hidden>
+          <h3>没有找到匹配的事件</h3>
+          <p>试试缩短关键词，或放宽时期、地域和类型筛选。</p>
+        </div>
+      </div>
+      <noscript><p>请启用 JavaScript 浏览时间线和地图。启用后也可离线阅读。</p></noscript>
+    </section>
+    </details>
+
+    <details class="shell archive-disclosure" id="study-browser">
+      <summary>查逐地史料与分年记录</summary>
+    <section class="annual-study" id="studies" aria-labelledby="studies-title">
+      <div class="section-top"><h2 id="studies-title">分年核对</h2><a class="text-link" href="#atlas">返回事件年表 ↑</a></div>
+      <nav class="study-tabs" id="study-tabs" aria-label="分年专题"></nav>
+      <div class="panel study-panel" id="study-panel" hidden>
+        <header class="study-head">
+          <h3 id="study-title"></h3>
+          <p id="study-summary"></p>
+          <ul class="person-links timeline-backlinks" id="study-story-links" aria-label="回到故事时间线" hidden></ul>
+          <ul class="related-list" id="study-event-links" aria-label="相关战事"></ul>
+        </header>
+        <div class="study-controls">
+          <label><span>选看年份</span><select id="study-left-year"></select></label>
+          <label><span>对照年份</span><select id="study-right-year"></select></label>
+        </div>
+        <p class="study-method">地图显示各地点在所选年份的末条记录。灰点表示本专题暂无该年记录。点击地点可查看该年其余记录和逐条出处。</p>
+        <div class="study-map-pair" id="study-map-pair">
+          <figure class="study-plate" id="study-left-plate">
+            <figcaption></figcaption>
+            <div class="map-frame study-frame" role="group"><canvas aria-hidden="true"></canvas><div class="map-pins"></div></div>
+          </figure>
+          <figure class="study-plate" id="study-right-plate">
+            <figcaption></figcaption>
+            <div class="map-frame study-frame" role="group"><canvas aria-hidden="true"></canvas><div class="map-pins"></div></div>
+          </figure>
+        </div>
+        <div class="study-map-key"><ul id="study-legend" aria-label="所选年份的地点状态"></ul><p class="study-method"><span class="study-uncertain" aria-hidden="true"></span> 虚线圆圈表示定位或记载有保留。点位范围见各地说明。</p></div>
+        <div class="study-dossier">
+          <section class="study-sites" aria-labelledby="study-sites-title">
+            <h4 id="study-sites-title">地点索引</h4>
+            <ol id="study-sites"></ol>
+          </section>
+          <section class="study-evidence" id="study-evidence" tabindex="-1" aria-labelledby="study-location-title">
+            <h4 id="study-location-title"></h4>
+            <p id="study-location-note"></p>
+            <div class="study-observations" id="study-observations"></div>
+            <details id="study-other-years" hidden>
+              <summary>查看此地其他年份</summary>
+              <div id="study-other-records"></div>
+            </details>
+          </section>
+        </div>
+        <div class="study-archive" id="study-archive" hidden></div>
+      </div>
+    </section>
+    </details>
+
+    <section class="shell method" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">范围与来源</h2>
+      <div class="method-grid">
+        <div>
+          <h3>收录范围</h3>
+          <p>收录商周至近现代的主要战争、关键战役和边界后续。朝代筛选按条目的叙事背景归档，交战政权见各篇。持续补录地方战事、各战区和社会影响。</p>
+          <p>“对外战争”按交战时的政治关系使用。先秦列国、辽宋夏金等采用当时政权名称。“内外相连”用于多种关系同时作用的事件。地区按叙事重点归类，搜索可同时匹配其余地点。</p>
+        </div>
+        <div>
+          <h3>地图与史料</h3>
+          <p>战前战后图用同一范围标示地点。色面是注明出处与取样年份的区域重建，停战撤军线与条约界线各有图例。地点与轮廓的时间精度可能不同，以图旁的阶段说明为准。底图来自 Natural Earth。</p>
+          <p class="reference-links"><a href="README.md">研究范围与待补目录</a><a href="../geography/territory-data.md">疆域图层说明</a><a href="https://chgis.fas.harvard.edu/pages/intro/" target="_blank" rel="noopener">CHGIS</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="event-drawer" id="event-drawer" aria-labelledby="drawer-title">
+    <header class="drawer-header">
+      <div><p class="era-range" id="drawer-date"></p><h2 id="drawer-title"></h2></div>
+      <button type="button" id="drawer-close" autofocus>关闭</button>
+    </header>
+    <div class="drawer-intro">
+      <p id="drawer-summary"></p>
+      <a id="drawer-full" class="text-link">在完整档案中打开 ↗</a>
+    </div>
+    <div id="drawer-map"></div>
+  </dialog>
+  <footer class="footer"><div class="shell"><a href="../index.html">← 返回华夏纪事</a><a href="#stories">返回故事时间线 ↑</a></div></footer>
+</body>
+</html>

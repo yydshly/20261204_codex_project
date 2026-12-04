@@ -1,0 +1,92 @@
+.ruler-reader { padding-block: clamp(1.6rem, 5vw, 4rem) 2.5rem; }
+.ruler-intro { max-width: 56rem; margin-bottom: 1.55rem; }
+.ruler-intro .hero-period { color: var(--accent); }
+.ruler-intro h1 { margin: .3rem 0 .55rem; font: 700 clamp(2rem, 6vw, 4.15rem)/1.18 var(--serif); }
+.ruler-intro > p:last-child { max-width: 44rem; color: var(--muted); }
+.ruler-reader h2 { font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.35 var(--serif); }
+.ruler-count { padding: clamp(.8rem, 2.5vw, 1.45rem); background: var(--panel); border: 1px solid var(--edge); border-top: 2px solid var(--accent); }
+.ruler-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: .8rem; }
+.ruler-totals > div { display: flex; flex-direction: column-reverse; align-items: flex-start; padding-left: .72rem; border-left: 1px solid var(--edge); }
+.ruler-totals dt { color: var(--muted); font-size: .88rem; font-weight: 650; }
+.ruler-totals dd { color: var(--accent); font: 700 clamp(1.8rem, 5vw, 3rem)/1.13 var(--serif); font-variant-numeric: tabular-nums; }
+.count-method { margin-top: .8rem; font-size: .92rem; }
+.ruler-reader summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+.count-method p, .count-method a { margin-top: .38rem; }
+.ruler-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .75rem 1rem; margin-top: 1.8rem; }
+.ruler-controls h2, .ruler-examples, .ruler-year-reading, #ruler-year-government, .ruler-controls .timeline-status { grid-column: 1 / -1; }
+.ruler-controls label { display: block; margin-bottom: .22rem; color: var(--muted); font-size: .87rem; font-weight: 700; }
+.ruler-controls form > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .38rem; }
+.ruler-controls input, .ruler-controls select, .ruler-controls form button { min-height: 2.58rem; min-width: 0; width: 100%; border: 1px solid #ab9480; border-radius: 0; padding: .33rem .48rem; background: var(--panel); color: var(--ink); font: inherit; }
+.ruler-controls form button { background: var(--accent); color: #fff5e4; border-color: var(--accent); cursor: pointer; padding-inline: .62rem; white-space: nowrap; }
+#year-hint { margin-top: .24rem; color: var(--muted); font-size: .79rem; }
+.ruler-examples { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+.ruler-examples a { padding: .22rem .53rem; color: var(--accent); background: #efe5d8; border: 1px solid var(--edge); font-size: .85rem; text-decoration: none; }
+.ruler-examples a:hover, .ruler-examples a[aria-current="true"] { border-color: var(--accent); text-decoration: underline; }
+.ruler-year-reading { background: #efe5d8; border-left: 2px solid var(--accent); padding: .56rem .78rem; }
+.ruler-year-reading h3 { font: 700 1.05rem/1.48 var(--serif); }
+.ruler-year-reading p, .ruler-year-reading a { font-size: .89rem; }
+.year-sequence { margin-block: .45rem; padding-block: .36rem; border-block: 1px solid var(--edge); font-size: .87rem; }
+.year-sequence h4 { color: var(--accent); }
+.year-sequence ol, .year-sequence ul { margin-block: .25rem; padding-inline-start: 1.2rem; }
+.ruler-controls .timeline-status { margin: 0; }
+.ruler-regime { margin-top: .55rem; background: var(--panel); border: 1px solid var(--edge); scroll-margin-top: 1rem; }
+#ruler-directory.year-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .55rem; margin-top: .55rem; }
+.year-comparison .ruler-regime { margin-top: 0; }
+.year-comparison .ruler-cards { grid-template-columns: minmax(0, 1fr); }
+.ruler-regime > summary { padding: .6rem .8rem; overflow-wrap: anywhere; }
+.ruler-regime > summary span { color: var(--muted); font-size: .81rem; font-weight: 550; }
+.ruler-regime-body { padding: .65rem .8rem .8rem; border-top: 1px solid var(--edge); }
+.regime-note { margin-bottom: .55rem; color: var(--muted); font-size: .87rem; }
+.ruler-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.ruler-card { min-width: 0; padding: .7rem .76rem .75rem; border: 1px solid var(--edge); background: var(--paper); scroll-margin-top: 1rem; }
+.ruler-card:focus-within { border-color: var(--accent); }
+.ruler-card h3 { font: 700 1.24rem/1.45 var(--serif); }
+.ruler-card header p { color: var(--muted); font-size: .81rem; font-weight: 650; }
+.ruler-card dl { margin-top: .32rem; font-size: .91rem; }
+.ruler-card dl > div { display: grid; grid-template-columns: 4.45rem minmax(0, 1fr); gap: .38rem; padding-block: .18rem; }
+.ruler-card dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+.regime-links { margin-top: .7rem; font-size: .86rem; }
+.regime-links ul, .judgment-cards ul { margin-block: .2rem .1rem; padding-inline-start: 1.05rem; overflow-wrap: anywhere; }
+.ruler-power-links { margin-top: .42rem; padding-top: .38rem; border-top: 1px solid var(--edge); color: var(--accent); font-size: .86rem; }
+.ruler-power-links ul, .power-reading-links ul { margin-block: 0; padding-inline-start: 1.08rem; }
+.government-comparison, .power-case { background: var(--panel); border: 1px solid var(--edge); }
+.government-comparison { border-top: 2px solid var(--accent); }
+.government-comparison > summary, .power-case > summary { padding: .65rem .8rem; }
+.government-body, .power-case-body { padding: .75rem .8rem .85rem; border-top: 1px solid var(--edge); }
+.government-body > p { margin-bottom: .65rem; color: var(--muted); font-size: .9rem; }
+.government-body .ruler-card dl > div { grid-template-columns: 5.15rem minmax(0, 1fr); }
+.power-reading { margin-top: 2.15rem; scroll-margin-top: 1rem; }
+.power-head { display: grid; grid-template-columns: 1fr minmax(10rem, 13rem); align-items: end; gap: .65rem 1rem; }
+.power-head p { margin-top: .3rem; color: var(--muted); }
+.power-head label { display: block; font-size: .87rem; font-weight: 700; }
+.power-head select { width: 100%; min-height: 2.55rem; margin-top: .2rem; border: 1px solid #ab9480; background: var(--panel); color: var(--ink); font: inherit; }
+.power-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .38rem .72rem; margin-top: .85rem; }
+.power-tracks > div { padding: .5rem .65rem; background: #efe5d8; border-top: 1px solid var(--edge); }
+.power-tracks h3 { font-size: .9rem; }
+.power-tracks ul { display: flex; flex-wrap: wrap; gap: .12rem .55rem; margin: .15rem 0 0; padding: 0; list-style: none; font-size: .84rem; }
+.power-count { margin-top: .55rem; color: var(--muted); font-size: .86rem; }
+.power-case { margin-top: .55rem; scroll-margin-top: 1rem; }
+.power-case > summary > span { display: inline-block; margin-right: .5rem; color: var(--muted); font-size: .82rem; }
+.power-scene { padding-left: .7rem; border-left: 2px solid var(--accent); }
+.power-facts { margin-top: .45rem; font-size: .93rem; }
+.power-facts > div { display: grid; grid-template-columns: 7.7rem minmax(0, 1fr); gap: .18rem .65rem; padding-block: .4rem; border-bottom: 1px solid var(--edge); }
+.power-facts dt, .power-reading-links p { color: var(--accent); font-weight: 700; }
+.power-reading-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin-top: .65rem; font-size: .87rem; }
+.ruler-judgments { margin-top: 2.1rem; }
+.ruler-judgments > p { margin: .32rem 0 .7rem; color: var(--muted); }
+.judgment-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.judgment-cards > article { background: var(--panel); border: 1px solid var(--edge); padding: .7rem .8rem; }
+.judgment-cards h3 { font: 700 1.15rem/1.4 var(--serif); }
+.judgment-cards p, .judgment-cards li { font-size: .88rem; }
+.judgment-date { margin: .22rem 0; color: var(--accent); }
+@media (max-width: 760px) {
+  .ruler-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruler-controls form { grid-column: 1 / -1; }
+  #ruler-directory.year-comparison { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  .ruler-controls, .ruler-cards, .judgment-cards, .power-head, .power-reading-links, .power-tracks { grid-template-columns: minmax(0, 1fr); }
+  .ruler-card dl > div, .government-body .ruler-card dl > div, .power-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ruler-totals { gap: .4rem; }
+  .ruler-totals > div { padding-inline-start: .4rem; }
+}

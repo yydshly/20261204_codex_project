@@ -1,0 +1,258 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const here = __dirname;
+const site = path.dirname(here);
+const errors = [];
+const warnings = [];
+const check = (condition, message) => { if (!condition) errors.push(message); };
+const read = (file) => fs.readFileSync(file, 'utf8');
+const run = (file, context) => vm.runInNewContext(read(file), context, { filename: file, timeout: 5000 });
+const pairs = ['Early', 'Middle', 'Late'];
+const combine = (data, prefix, parts = pairs) => parts.flatMap((part) => data[prefix + part]);
+const ids = (rows) => rows.map(({ id }) => id);
+const same = (left, right) => left.length === right.length && left.every((key) => right.includes(key));
+
+function unique(values, owner) {
+  const seen = new Set();
+  for (const value of values) {
+    check((typeof value === 'string' && value.length) || Number.isFinite(value), `${owner}: empty identifier`);
+    check(!seen.has(value), `${owner}: duplicate ${value}`);
+    seen.add(value);
+  }
+  return seen;
+}
+
+function literal(file, name, opening, closing) {
+  const source = read(path.join(here, file));
+  const definition = source.indexOf(`const ${name} = `);
+  const start = source.indexOf(opening, definition);
+  const end = source.indexOf('\n  ' + closing, start);
+  if (definition < 0 || start < 0 || end < 0) throw new Error(`${file}: missing ${name} configuration`);
+  return vm.runInNewContext(`(${source.slice(start, end + '\n  '.length + closing.length)})`, {}, { timeout: 5000 });
+}
+
+function visitLinks(value, visit, owner) {
+  if (!value || typeof value !== 'object') return;
+  const prefix = value.id ? `${owner}/${value.id}` : owner;
+  if (typeof value.href === 'string') visit(value.href, prefix);
+  for (const child of Object.values(value)) visitLinks(child, visit, prefix);
+}
+
+const html = (file) => read(path.join(site, file));
+const htmlIds = (markup) => Array.from(markup.matchAll(/\bid=["']([^"']+)["']/g), ([, id]) => id);
+const pagePaths = {
+  timeline: path.join(here, 'index.html'),
+  rulers: path.join(here, 'rulers.html'),
+  chronicle: path.join(site, 'index.html'),
+  geography: path.join(site, 'geography', 'index.html')
+};
+const anchors = new Map();
+
+function verifyLink(href, from, owner) {
+  if (/^[a-z][a-z\d+.-]*:/i.test(href) || href.startsWith('//')) return;
+  const [rawFile, rawHash] = href.split('#');
+  const file = rawFile ? path.resolve(path.dirname(from), decodeURIComponent(rawFile.split('?')[0])) : from;
+  if (!fs.existsSync(file)) {
+    errors.push(`${owner}: missing file ${href}`);
+    return;
+  }
+  if (!rawHash) return;
+  const hash = decodeURIComponent(rawHash);
+  if (!anchors.has(file)) anchors.set(file, new Set(htmlIds(read(file))));
+  const year = /^year-(-?\d+)$/.exec(hash);
+  if (file === pagePaths.rulers && year) {
+    const limits = /id="ruler-year"[^>]+min="(-?\d+)"[^>]+max="(\d+)"/.exec(html('transitions/rulers.html'));
+    check(Number(year[1]) >= Number(limits?.[1]) && Number(year[1]) <= Number(limits?.[2]) && Number(year[1]) !== 0,
+      `${owner}: year outside directory ${href}`);
+    return;
+  }
+  check(anchors.get(file).has(hash), `${owner}: missing anchor ${href}`);
+}
+
+function chronologyAnchors() {
+  const page = html('index.html');
+  const context = { window: {} };
+  vm.runInNewContext(page.match(/<script>(window\.HISTORY_PARTS.+?)<\/script>/s)[1], context);
+  for (const [, src] of page.matchAll(/<script[^>]+src="([^"]+)"[^>]+data-history=/g)) {
+    run(path.join(site, src), context);
+  }
+  const data = context.window;
+  const output = new Set([...htmlIds(page), 'value/index', 'environment/index']);
+  for (const part of data.HISTORY_RESEARCH) {
+    for (const chapter of part.chapters) output.add('chapter/' + chapter.id);
+    for (const panel of part.comparisons ?? []) output.add('parallel/' + panel.id);
+  }
+  for (const era of [...data.HISTORY_PARTS.flatMap((part) => part.eras), ...data.HISTORY_RESEARCH.flatMap((part) => part.prelude ? [part.prelude] : [])]) {
+    for (const story of era.entries) {
+      output.add('moment/' + story.id);
+      output.add('story/' + story.id);
+    }
+  }
+  for (const [prefix, parts] of [['environment', data.HISTORY_ENVIRONMENT], ['reading', [...data.HISTORY_READING, ...data.HISTORY_GUIDED]]]) {
+    function addIds(value) {
+      if (!value || typeof value !== 'object') return;
+      if (typeof value.id === 'string') output.add(`${prefix}/${value.id}`);
+      for (const child of Object.values(value)) addIds(child);
+    }
+    addIds(parts);
+  }
+  return output;
+}
+
+function verify() {
+  const context = { window: {} };
+  for (const name of fs.readdirSync(here).filter((name) => name.endsWith('.js'))) {
+    const file = path.join(here, name);
+    new vm.Script(read(file), { filename: file });
+    if (/^(?:data|handover|opening|era|map|power|rulers)-/.test(name)) run(file, context);
+  }
+  const data = context.window;
+  const entries = combine(data, 'transition');
+  const handovers = combine(data, 'handover');
+  const openingIds = ['Early', 'EarlyLater', 'Middle', 'Late'].flatMap((part) => Object.keys(data['opening' + part]));
+  const periods = literal('timeline.js', 'periods', '[', ']');
+  const guides = literal('timeline.js', 'turningGuides', '{', '}');
+  const entryIds = unique(ids(entries), 'stories');
+  const handoverIds = [...unique(ids(handovers), 'handovers')];
+  const periodIds = [...unique(ids(periods), 'periods')];
+
+  const storyFields = ['date', 'title', 'question', 'sceneDate', 'sceneTitle', 'scene', 'rise', 'choice', 'turn', 'handoff'];
+  for (const part of pairs) {
+    const rows = data['transition' + part];
+    rows.forEach((row, index) => {
+      check(Number.isInteger(row.year) && (!index || rows[index - 1].year <= row.year), `${row.id}: bad year order`);
+      for (const field of storyFields) check(typeof row[field] === 'string' && row[field].trim(), `${row.id}: missing ${field}`);
+      for (const field of ['people', 'neighbors', 'read', 'sources']) check(Array.isArray(row[field]), `${row.id}: missing ${field}`);
+      unique(row.people, `${row.id} people`);
+    });
+  }
+  unique(handovers.map(({ entry }) => entry), 'handover story assignments');
+  for (const { id, entry, before, after } of handovers) {
+    for (const ref of [entry, ...before, ...after]) check(entryIds.has(ref), `${id}: missing story ${ref}`);
+  }
+  unique(openingIds, 'openings');
+  check(same(handoverIds, openingIds), 'handover and opening identifiers differ');
+  const overview = literal('timeline.js', 'overviewPeriods', '{', '}');
+  for (const [label, object] of [['guides', guides], ['overview', overview], ['challenges', data.eraChallenges], ['decisions', data.eraDecisions]]) {
+    check(same(periodIds, Object.keys(object)), `period identifiers differ from ${label}`);
+  }
+  for (const [period, links] of Object.entries(guides)) {
+    for (const [id] of links) check(entryIds.has(id), `${period}: missing guide story ${id}`);
+  }
+  const timelineIds = [
+    ...htmlIds(html('transitions/index.html')),
+    ...[...periodIds, ...entryIds].flatMap((id) => [id, `title-${id}`]),
+    ...periodIds.flatMap((id) => [`challenge-${id}`, `decision-${id}`]),
+    ...handoverIds.flatMap((id) => [`handover-${id}`, `handover-title-${id}`]),
+    ...openingIds.map((id) => `opening-${id}`)
+  ];
+  anchors.set(pagePaths.timeline, unique(timelineIds, 'timeline anchors'));
+
+  const regimes = combine(data, 'ruler', [...pairs, 'Regional']);
+  const powerCases = pairs.flatMap((part) => data['power' + part].cases);
+  const government = pairs.flatMap((part) => data['power' + part].comparisons);
+  const maps = combine(data, 'governanceMap');
+  const comparisons = literal('rulers.js', 'comparisons', '[', ']');
+  const relatedMaps = literal('rulers.js', 'relatedMaps', '[', ']');
+  const mapYears = [...unique(maps.map(({ year }) => year), 'governance maps')];
+  const exampleYears = [...unique(comparisons.map(([year]) => year), 'example overviews')];
+  for (const [owner, years] of [
+    ['governance comparisons', government.map(({ year }) => year)],
+    ['territory context', relatedMaps.map(([year]) => year)]
+  ]) {
+    unique(years, owner);
+    check(same(exampleYears, years), `${owner}: years differ from overview examples`);
+  }
+  check(same(exampleYears, mapYears), 'governance map years differ from overview examples');
+  const rulerIds = [
+    ...htmlIds(html('transitions/rulers.html')),
+    ...regimes.flatMap(({ id, reigns }) => [
+      `regime-${id}`,
+      ...reigns.map(([name, first, , rank]) =>
+        `reign-${id}-${first < 0 ? 'b' : ''}${Math.abs(first)}-${rank}-${name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/-$/, '')}`)
+    ]),
+    ...ids(powerCases).map((id) => `power-${id}`),
+    ...mapYears.map((year) => `map-${year}`)
+  ];
+  anchors.set(pagePaths.rulers, unique(rulerIds, 'ruler anchors'));
+  for (const { year, markers, events } of maps) {
+    const markerIds = unique(ids(markers), `${year} map markers`);
+    for (const event of events) {
+      for (const id of event.markers) check(markerIds.has(id), `${year}: missing map marker ${id}`);
+    }
+  }
+
+  anchors.set(pagePaths.chronicle, chronologyAnchors());
+  for (const src of ['territory-shapes.js', 'estuary-shapes.js', 'territory-qin-shapes.js', 'territory-chapters.js', 'territory-modern.js']) {
+    run(path.join(site, 'geography', src), context);
+  }
+  unique(ids(data.TERRITORY_CHAPTERS), 'territory chapters');
+  anchors.set(pagePaths.geography, new Set([
+    ...htmlIds(html('geography/index.html')), ...ids(data.TERRITORY_CHAPTERS).map((id) => 'chapter/' + id)
+  ]));
+  for (const chapter of data.TERRITORY_CHAPTERS) {
+    for (const plate of chapter.maps) {
+      if (plate.image) {
+        verifyLink(plate.image.src, pagePaths.geography, chapter.id);
+        continue;
+      }
+      const available = new Set(ids(data.TERRITORY_SHAPES[plate.year] ?? []));
+      for (const { id } of plate.polities) {
+        check(available.has(id), `${chapter.id}: missing ${plate.year} shape for ${id}`);
+      }
+    }
+  }
+  const [fiveDynastiesId] = relatedMaps.find(([year]) => year === 923)?.[1] ?? [];
+  const fiveDynasties = data.TERRITORY_CHAPTERS.find(({ id }) => id === fiveDynastiesId);
+  check((fiveDynasties?.maps.filter(({ year }) => year === '923').length ?? 0) >= 2,
+    '923 atlas reference needs both phases of the same year');
+  if (fiveDynasties) {
+    visitLinks(fiveDynasties, (href, label) => verifyLink(href, pagePaths.geography, label), '923 atlas');
+  }
+
+  for (const [key, value] of Object.entries(data)) {
+    if (key.startsWith('TERRITORY_')) continue;
+    const fromRulers = /^(?:ruler|power|governanceMap)/.test(key);
+    const origin = fromRulers ? pagePaths.rulers : pagePaths.timeline;
+    visitLinks(value, (href, label) => {
+      const owner = fromRulers && /^#(?!year-|regime-|reign-|power-)/.test(href) ? pagePaths.timeline : origin;
+      verifyLink(href, owner, label);
+    }, key);
+  }
+  for (const file of [pagePaths.timeline, pagePaths.rulers]) {
+    for (const [, href] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) verifyLink(href, file, path.basename(file));
+  }
+  for (const [year, , , href] of comparisons) verifyLink(href, pagePaths.timeline, `${year} overview`);
+  for (const [year, [id]] of relatedMaps) verifyLink(`../geography/index.html#chapter/${id}`, pagePaths.rulers, `${year} territory`);
+  for (const [, track] of literal('rulers.js', 'powerTracks', '[', ']')) {
+    for (const [id] of track) verifyLink(`#power-${id}`, pagePaths.rulers, 'power track');
+  }
+
+  const names = new Set(entries.flatMap(({ people }) => people));
+  const knownAliases = [
+    ['唐哀帝', '李柷'], ['秦始皇', '嬴政'], ['秦二世', '胡亥'], ['汉武帝', '刘彻'], ['汉景帝', '刘启'],
+    ['光武帝', '刘秀'], ['北魏孝文帝', '拓跋宏', '元宏'], ['唐太宗', '李世民'], ['唐玄宗', '李隆基'],
+    ['唐代宗', '李俶', '李豫'], ['唐德宗', '李适'], ['唐文宗', '李昂'], ['宋太祖', '赵匡胤'], ['宋高宗', '赵构'],
+    ['明太祖', '朱元璋'], ['成祖', '朱棣'], ['万历帝', '朱翊钧'], ['崇祯帝', '朱由检'],
+    ['康熙帝', '玄烨'], ['雍正帝', '胤禛'], ['乾隆帝', '弘历'], ['宣统帝', '溥仪']
+  ];
+  for (const variants of knownAliases) {
+    const used = variants.filter((name) => names.has(name));
+    if (used.length > 1) warnings.push(`review name variants: ${used.join(' / ')}`);
+  }
+  return `${entries.length} stories, ${handovers.length} handovers/openings, ${periods.length} periods, ` +
+    `${data.challengeRoutes.length} routes, ${data.rulerJudgments.length} judgments, ${mapYears.length} example years`;
+}
+
+try {
+  const summary = verify();
+  for (const warning of warnings) console.warn(warning);
+  for (const error of errors) console.error(error);
+  if (errors.length) process.exitCode = 1;
+  else console.log(`Verified ${summary}. No duplicate IDs or broken local links.`);
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+}
