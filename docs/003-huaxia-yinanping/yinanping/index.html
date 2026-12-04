@@ -214,7 +214,14 @@
         <span id="emotion-map-count"></span>
       </div>
       <div class="emotion-map-controls">
-        <label for="emotion-map-place">地标 <select id="emotion-map-place"></select></label>
+        <label for="emotion-map-layer">图层
+          <select id="emotion-map-layer">
+            <option value="landmarks">十五处地标</option>
+            <option value="visits">今日寻迹 · 东亚</option>
+            <option value="overseas">今日寻迹 · 域外</option>
+          </select>
+        </label>
+        <label for="emotion-map-place">地点 <select id="emotion-map-place"></select></label>
         <div class="emotion-map-zoom" role="group" aria-label="地图缩放">
           <button type="button" class="text-button" id="emotion-map-out">缩小</button>
           <button type="button" class="text-button" id="emotion-map-in">放大</button>
@@ -230,7 +237,7 @@
           <p id="emotion-map-place-source" hidden></p>
         </section>
       </div>
-      <p class="emotion-map-credit">底图为现代海岸与河湖示意。地标用来定位故事涉及的区域，有些地点是纪念地。<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">底图数据 · Natural Earth</a></p>
+      <p class="emotion-map-credit">东亚使用现代海岸与河湖示意。域外使用全球经纬网。寻迹点有遗址、纪念地和约略区域，同一坐标可展开多篇故事。<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">底图数据 · Natural Earth</a></p>
     </section>
 
     <section class="wrap story-view" id="emotion-quote-wall" data-view hidden aria-labelledby="emotion-quote-title">

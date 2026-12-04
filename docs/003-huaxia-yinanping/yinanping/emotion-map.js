@@ -51,7 +51,10 @@ window.HUAXIA_EMOTION_LANDMARKS = [
     source: ["腾冲市人民政府 · 国殇墓园", "https://www.tengchong.gov.cn/info/1732/15054.htm"] },
 ];
 
-window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
+window.HUAXIA_EMOTION_VISITS = window.HUAXIA_EMOTION_STORIES.flatMap(story =>
+  story.visit.map(place => ({ ...place, record: story.record })));
+
+window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink, sourceByKey }) => {
   const section = document.getElementById("emotion-map");
   if (!section || !window.GEO_BASE) return;
   const get = id => document.getElementById("emotion-map-" + id);
@@ -65,12 +68,33 @@ window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
       return entry || (record && { record, date: record.date, year: record.year ?? record.civilian?.year });
     }).filter(entry => Number.isInteger(entry?.year)).sort((left, right) => left.year - right.year),
   })).filter(place => place.entries.length);
-  if (!places.length) return;
-  const byPlace = new Map(places.map(place => [place.id, place]));
-  let selected = byPlace.get("dunhuang") || places[0];
+  const visitGroups = new Map();
+  for (const place of window.HUAXIA_EMOTION_VISITS) {
+    const entry = emotionByRecord.get(place.record);
+    if (!entry) continue;
+    const id = "visit-" + place.coords.join(",") + (place.overseas ? "-overseas" : "");
+    const [lon, lat] = place.coords;
+    if (!visitGroups.has(id)) {
+      visitGroups.set(id, {
+        id, name: place.name, lead: place.note, lon, lat, overseas: Boolean(place.overseas),
+        source: sourceByKey.get(place.source), entries: [],
+      });
+    }
+    visitGroups.get(id).entries.push({ ...entry, place });
+  }
+  const groups = [...visitGroups.values()];
+  const layers = {
+    landmarks: places,
+    visits: groups.filter(place => !place.overseas),
+    overseas: groups.filter(place => place.overseas),
+  };
+  let layer = "landmarks";
+  let selected;
   let zoom = 1;
   const minimum = 1, maximum = 2.5;
-  const project = ([lon, lat]) => [(lon - 80) * width / 55, (50 - lat) * height / 35];
+  const project = ([lon, lat]) => layer === "overseas"
+    ? [24 + (lon + 180) * (width - 48) / 360, 24 + (90 - lat) * (height - 48) / 180]
+    : [24 + (lon - 70) * (width - 48) / 70, 24 + (55 - lat) * (height - 48) / 40];
   const svgNamespace = "http://www.w3.org/2000/svg";
   function add(parent, tag, attributes = {}, text) {
     const node = document.createElementNS(svgNamespace, tag);
@@ -87,27 +111,56 @@ window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
     }).join("") + (closed ? "Z" : "");
   }
 
-  function buildMap() {
+  function drawBackground() {
     const shapes = add(svg, "g", { "aria-hidden": "true", class: "emotion-map-landforms" });
+    if (layer === "overseas") {
+      const lines = [];
+      for (let lon = -180; lon <= 180; lon += 30) lines.push(vectorPath([[lon, -90], [lon, 90]], false));
+      for (let lat = -90; lat <= 90; lat += 15) lines.push(vectorPath([[-180, lat], [180, lat]], false));
+      add(shapes, "path", { class: "emotion-map-grid", d: lines.join("") });
+      return;
+    }
     const data = window.GEO_BASE;
     add(shapes, "path", { class: "emotion-map-land", d: data.land.map(points => vectorPath(points, true)).join("") });
     add(shapes, "path", { class: "emotion-map-river", d: data.rivers.filter(river => river.rank <= 3)
       .map(river => vectorPath(river.path, false)).join("") });
     add(shapes, "path", { class: "emotion-map-lake", d: data.lakes.map(points => vectorPath(points, true)).join("") });
-    for (const place of places) {
+  }
+
+  function buildMap() {
+    svg.replaceChildren();
+    drawBackground();
+    const pins = add(svg, "g", { "aria-label": layer === "landmarks" ? "地标" : "今日寻迹点" });
+    for (const place of layers[layer]) {
       const [x, y] = project([place.lon, place.lat]);
-      const [dx, dy] = place.offset;
-      const pin = add(svg, "g", { class: "emotion-map-pin", transform: "translate(" + x + " " + y + ")",
-        tabindex: 0, role: "button", "aria-label": place.name, "data-map-place": place.id });
-      add(pin, "circle", { r: 17, class: "emotion-map-hit" });
-      add(pin, "circle", { r: 6, class: "emotion-map-dot" });
-      add(pin, "text", { x: dx, y: dy, "text-anchor": dx < 0 ? "end" : "start" }, place.label);
-      pin.addEventListener("click", () => choose(place));
-      pin.addEventListener("keydown", event => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        event.preventDefault();
-        choose(place);
+      const visits = layer !== "landmarks";
+      const single = visits && place.entries.length === 1;
+      const pin = add(pins, single ? "a" : "g", {
+        class: "emotion-map-pin" + (visits ? " emotion-map-visit" : ""),
+        transform: "translate(" + x + " " + y + ")",
+        tabindex: 0, role: single ? "link" : "button",
+        "aria-label": place.name + (single ? " · " + place.entries[0].record.title : ""),
+        "data-map-place": place.id,
       });
+      add(pin, "circle", { r: visits ? 8 : 17, class: "emotion-map-hit" });
+      add(pin, "circle", { r: visits ? 4 : 6, class: "emotion-map-dot" });
+      if (!visits) {
+        const [dx, dy] = place.offset;
+        add(pin, "text", { x: dx, y: dy, "text-anchor": dx < 0 ? "end" : "start" }, place.label);
+      }
+      add(pin, "title", {}, place.name + (place.entries.length > 1 ? " · " + place.entries.length + " 篇" : ""));
+      if (single) {
+        const link = document.createElement("template");
+        link.innerHTML = emotionStoryLink(place.entries[0].record);
+        pin.setAttribute("href", link.content.firstElementChild.getAttribute("href"));
+      } else {
+        pin.addEventListener("click", () => choose(place, visits));
+        pin.addEventListener("keydown", event => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          choose(place, visits);
+        });
+      }
     }
   }
 
@@ -122,11 +175,13 @@ window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
     get("reset").disabled = zoom === minimum;
   }
 
-  function choose(place) {
+  function choose(place, focusList = false) {
+    if (!place) return;
     selected = place;
     select.value = place.id;
     for (const pin of svg.querySelectorAll("[data-map-place]")) {
-      pin.setAttribute("aria-pressed", pin.dataset.mapPlace === place.id);
+      if (pin.getAttribute("role") === "button") pin.setAttribute("aria-pressed", pin.dataset.mapPlace === place.id);
+      pin.classList.toggle("is-selected", pin.dataset.mapPlace === place.id);
     }
     get("place-title").textContent = place.name;
     get("place-lead").textContent = place.lead;
@@ -137,6 +192,19 @@ window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
       date.textContent = entry.date;
       item.append(date);
       item.insertAdjacentHTML("beforeend", emotionStoryLink(entry.record));
+      if (entry.place) {
+        const label = document.createElement("span");
+        label.className = "thread-date";
+        label.textContent = entry.place.name + " · " + entry.place.note;
+        const reference = sourceByKey.get(entry.place.source);
+        if (reference) {
+          const link = document.createElement("a");
+          link.textContent = "出处";
+          link.href = reference[1];
+          label.append(" ", link);
+        }
+        item.append(label);
+      }
       return item;
     }));
     const source = get("place-source");
@@ -148,14 +216,24 @@ window.setupEmotionMap = ({ byId, emotionByRecord, emotionStoryLink }) => {
       source.append(link);
     }
     frameMap();
+    if (focusList) get("story-list").querySelector("a")?.focus();
   }
 
-  for (const place of places) select.add(new Option(place.name, place.id));
-  select.addEventListener("change", () => choose(byPlace.get(select.value)));
+  function showLayer(next) {
+    layer = next;
+    zoom = minimum;
+    const entries = layers[layer];
+    select.replaceChildren(...entries.map(place =>
+      new Option(place.name + (layer !== "landmarks" && place.entries.length > 1 ? " · " + place.entries.length + " 篇" : ""), place.id)));
+    get("count").textContent = layer === "landmarks" ? entries.length + " 个地标" :
+      entries.reduce((total, place) => total + place.entries.length, 0) + " 个寻迹坐标";
+    buildMap();
+    choose(entries.find(place => place.id === "dunhuang") || entries[0]);
+  }
+  get("layer").addEventListener("change", event => showLayer(event.target.value));
+  select.addEventListener("change", () => choose(layers[layer].find(place => place.id === select.value)));
   get("in").addEventListener("click", () => { zoom = Math.min(maximum, zoom + .5); frameMap(); });
   get("out").addEventListener("click", () => { zoom = Math.max(minimum, zoom - .5); frameMap(); });
   get("reset").addEventListener("click", () => { zoom = minimum; frameMap(); });
-  get("count").textContent = places.length + " 个地标";
-  buildMap();
-  choose(selected);
+  showLayer("landmarks");
 };

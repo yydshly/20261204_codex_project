@@ -279,6 +279,10 @@ for (const place of landmarks) {
   }
 }
 
+const visits = context.window.HUAXIA_EMOTION_VISITS;
+assert.equal(visits.length, HUAXIA_EMOTION_STORIES.length, "寻迹坐标数与故事篇数不同");
+assert.equal(new Set(visits.map(place => place.record)).size, seen.size, "地图寻迹缺少故事或重复收录");
+
 function checkReadingIndex(entries) {
   const ids = new Set();
   for (const entry of entries) {
@@ -363,5 +367,5 @@ console.log(`通过校验：${HUAXIA_EMOTION_STORIES.length} 篇情绪故事，$
 console.log(`核心 ${chapterLengths.length} 篇，每篇三节，平均 ${average.toFixed(1)} 字符，最短 ${Math.min(...chapterLengths)}，最长 ${Math.max(...chapterLengths)}。`);
 console.log(`新增民间 ${folkLengths.length} 篇，平均 ${folkAverage.toFixed(1)} 字符，最短 ${Math.min(...folkLengths)}，最长 ${Math.max(...folkLengths)}。`);
 console.log(`后世回响覆盖率 100%，${enrichedEntries.size} 篇同时含追认及后世人物记录。`);
-console.log(`${landmarks.length} 个地图地标，${workCount} 部作品对应 ${screenIds.size} 篇史事，${reviewIds.size} 组史料对读，核对 ${cited.size} 个有效史料键。`);
+console.log(`${landmarks.length} 个地图地标、${visits.length} 个寻迹坐标，${workCount} 部作品对应 ${screenIds.size} 篇史事，${reviewIds.size} 组史料对读，核对 ${cited.size} 个有效史料键。`);
 for (const era of HUAXIA_CHRONOLOGY.eras) console.log(`${era.title}：${periodCounts.get(era.id)} 篇`);

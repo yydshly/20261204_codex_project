@@ -292,6 +292,9 @@ body:has(.story-reader[open]) { overflow: hidden; }
 .emotion-map-lake { fill: #b6cfca; }
 .emotion-map-pin { cursor: pointer; }
 .emotion-map-pin text { fill: #443b2d; font: 700 23px var(--serif); paint-order: stroke; stroke: #f9eed7; stroke-width: 4; stroke-linejoin: round; }
+.emotion-map-grid { fill: none; stroke: #a3b9b6; stroke-width: 1; }
+.emotion-map-visit .emotion-map-dot { fill: #28606a; }
+.emotion-map-visit:focus .emotion-map-dot, .emotion-map-visit.is-selected .emotion-map-dot { fill: #143c43; r: 6; }
 .emotion-map-hit { fill: transparent; }
 .emotion-map-dot { fill: #864a36; stroke: #fff7e5; stroke-width: 2; }
 .emotion-map-pin:hover .emotion-map-dot, .emotion-map-pin:focus .emotion-map-dot, .emotion-map-pin[aria-pressed="true"] .emotion-map-dot { fill: #a73324; stroke: #4b2117; stroke-width: 3; r: 9; }

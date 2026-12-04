@@ -856,7 +856,7 @@
     });
     renderEmotionGuides();
     renderEmotionDirectory();
-    window.setupEmotionMap?.({ byId, emotionByRecord, emotionStoryLink });
+    window.setupEmotionMap?.({ byId, emotionByRecord, emotionStoryLink, sourceByKey: sources });
   }
   renderSourceReviews();
   renderScreenSequence();
