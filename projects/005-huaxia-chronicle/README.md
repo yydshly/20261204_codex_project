@@ -11,6 +11,12 @@
 - **从要点进到证据。** 纵向看年代，横向按事件展开过程、各方和影响。先看提要，需要时再点开故事和史料。神话与传说、传世文献、出土材料与研究解释各自注明，材料支持到哪里就写到哪里。
 - **用同一个问题贯穿多个时代。** 39 组跨时期对照串起司法、兵役、物价、城市生活、教育、语言、生态和文化等主题。地方个案保留各自的时代和证据边界。
 
+## 从三个问题读起
+
+- **一家人怎样交税服役。** 按各时代的户籍、田赋和差役阅读，比较经办人、缴纳物和实际负担。 [秦汉登记与入仓](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#reading/guided-qin-register-grain) · [隋唐领田与两税法](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#reading/guided-sui-tang-fields-tax) · [清代地丁税](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#reading/guided-qing-land-poll-tax)
+- **安史之乱为什么挡不住。** 把朝廷用人、边镇兵力、粮运和最初的防守放在一起，再看控制范围怎样变化。 [起事与失守](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#chapter/research-an-lushan-outbreak) · [两京与边地的战事对照](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/conflicts/#event/an-shi/compare)
+- **都江堰怎样长期运转。** 从分水工程接着读修缮、用水和组织劳力，比较同一条水系对不同地方的影响。 [都江堰通史节点](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#story/li-bing-dujiangyan) · [都江堰岁修](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs)
+
 ## 网页关联
 
 | 入口 | 可读内容 |
