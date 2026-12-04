@@ -177,6 +177,7 @@ window.rulerRegional = [
 
 window.rulerJudgments = [
   {
+    id: "li-si-zhao-gao",
     title: '李斯与赵高 · 看谁能控制诏书', date: '公元前210—前208年',
     text: '李斯推动统一后的郡县制度。《史记》又记他在沙丘参与更改继承安排，后来遭赵高构陷而死。赵高能借近侍身份接触胡亥、控制消息与问罪，用人失去制衡。一个人的政绩和他在继承危机中的选择可以分别判断。',
     links: [
@@ -185,6 +186,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "sang-hongyang-huo-guang",
     title: '桑弘羊与霍光 · 谁该为盐铁和边费负责', date: '公元前81—前80年',
     text: '昭帝召郡国所举贤良文学议民间疾苦，御史大夫桑弘羊以边费用度为由力保盐铁官营。领衔辅政的霍光采纳宽政建议，朝廷罢酒榷，盐铁大体保留。次年桑弘羊卷入燕王旦与上官桀等人的谋反案被诛。《盐铁论》保留国用与民负的争论，《汉书》以安定继承肯定霍光，也追究他庇护家人的责任。',
     links: [
@@ -194,6 +196,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "zhuge-liang",
     title: '诸葛亮 · 忠诚、内政与北伐的限度', date: '223—234年',
     text: '刘备死后诸葛亮受托辅佐刘禅，整顿蜀地官吏、供给军粮，并恢复与吴的关系。陈寿的本传肯定他的行政才能，也记下北伐未能达到目标。评价忠诚可看他如何承担托孤，评价战事还得看地形、兵粮和对手。',
     links: [
@@ -202,6 +205,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "wang-meng",
     title: '王猛 · 前秦取邺后怎样任官', date: '357—375年',
     text: '汉人王猛受氐族君主苻坚重用，整饬关中吏治，攻取邺城后获准先择用关东守宰，再报朝廷正式任命。《晋书》肯定他用人与劝农的成效，也记时人批评他记怨必报。王猛临终劝苻坚勿攻东晋，既承认晋的正朔，也提醒苻坚提防前秦内部仍有自己势力的降附者。',
     links: [
@@ -210,11 +214,13 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "wei-zheng",
     title: '魏征 · 新君为什么还用前太子旧臣', date: '626—643年',
     text: '魏征曾为李建成办事。李世民即位后留用他，也接受他对朝廷开支和边外交涉的批评。旧臣可以在新朝尽职，能否直谏还取决于君主愿不愿听，以及官署是否允许把不同意见送到中枢。',
     links: [{ label: '《旧唐书》卷七十一·魏征传', href: 'https://zh.wikisource.org/wiki/舊唐書/卷71' }]
   },
   {
+    id: "li-linfu",
     title: '李林甫 · 玄宗靠谁传达政务，又听不到什么', date: '736—752年',
     text: '《新唐书》把李林甫列入《奸臣传》，记载他排挤张九龄、控制官员进退。玄宗长时间倚重他，任相与去相仍由皇帝决定。这段关系说明政务日常能维持，信息和任官权也可能同时向一处集中。',
     links: [
@@ -223,6 +229,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "wang-anshi-sima-guang",
     title: '王安石与司马光 · 改法和改回去各扰了谁', date: '1069—1086年',
     text: '王安石得宋神宗支持，用常平钱粮发放青苗贷，也试图增加财力。州县摊贷会使一些农户多负一笔债。高太皇太后听政后，司马光主持撤改，复差役又让一些人户轮流离业应差。《宋史》批评王安石执意推行新法，称许司马光清正。把两次州县执行连起来看，才能知道不同的办法把负担落在哪些人身上。',
     links: [
@@ -233,6 +240,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "yue-fei-qin-hui",
     title: '岳飞与秦桧 · 谁定和议，谁推动冤案', date: '1140—1142年',
     text: '岳飞组织军队守御、主张继续北进，后世以其为忠将。《宋史》将秦桧列入《奸臣传》，记其打压反对者并推动岳飞案。赵构掌握罢兵和议和的决策权。边境停战的财政判断、收军权和处死岳飞，各有决定者与后果。',
     links: [
@@ -242,6 +250,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "yelu-chucai",
     title: '耶律楚材 · 征服之后谁来征税', date: '1229—1244年',
     text: '耶律楚材说服窝阔台在华北设官征收田赋和商税，主张由大汗派官办税，另给宗王应得的份额。窝阔台后来接受更高的包税报价，耶律楚材力争未果。《元史》记他获谥文正，也留下这次劝阻失败的经过。州县要休养才能供税，征服者却随时可以改变收税办法。',
     links: [
@@ -250,6 +259,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "yu-qian",
     title: '于谦 · 守住北京之后为何被处死', date: '1449—1457年',
     text: '英宗被俘后，于谦反对南迁，调兵守住北京，景泰朝让他主持防务。英宗复位后，石亨、徐有贞等人以谋立外藩等罪名推动处死于谦。《明史》记下守城功绩与翻案过程，由此可看清军事表现和政治指控各从何来。',
     links: [
@@ -258,6 +268,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "yan-song-hai-rui",
     title: '严嵩与海瑞 · 嘉靖朝的进言要经过谁', date: '1540年代—1566年',
     text: '《明史》把严嵩列入《奸臣传》，详记父子借用人和奏事排斥异己。海瑞上疏指出嘉靖长期修斋和政事失弛，随后下狱。看两人如何进言，也要看嘉靖怎样授予内阁权力、处置向他提出异议的人。',
     links: [
@@ -266,6 +277,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "zhang-juzheng",
     title: '张居正 · 清查田赋的成效和成本', date: '1572—1582年',
     text: '万历初年皇帝年幼，张居正得到李太后、冯保支持，借考成追查地方任务、推动清丈田亩。实际征收还要靠督抚和州县执行。死后朝廷清算他的家人，财政措施及其执行处境也需要逐项回看。',
     links: [
@@ -274,6 +286,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "yuan-chonghuan-mao-wenlong",
     title: '袁崇焕与毛文龙 · 守边有功也要问军令', date: '1626—1630年',
     text: '《明史》记袁崇焕守宁远，也记他杀毛文龙后增饷安抚原部。辽东将领各有兵马和补给，崇祯能改任督师、问罪，却难迅速重建地方指挥。两人的功过须分开看具体守备、朝廷授权和处理同僚的做法。',
     links: [
@@ -282,6 +295,7 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "heshen",
     title: '和珅 · 罚银入了哪座库', date: '1776—1799年',
     text: '和珅兼任军机大臣和内务府大臣，能代一些官员奏请缴银赎过。《密记档》所载款项由乾隆裁定，交圆明园、广储司等内务府银库，再报军机处。乾隆二十八年已有认罚记录，库款与和珅私产各有案据。乾隆倚他经手奏事和宫廷财务，官员也借这个渠道争取宽处。1799年嘉庆查抄、赐死和珅，《清史稿》把他的败亡归咎于恃宠贪纵。',
     links: [
@@ -292,11 +306,379 @@ window.rulerJudgments = [
     ]
   },
   {
+    id: "li-hongzhang",
     title: '李鸿章 · 谁能决定战与和的条件', date: '1894—1895年',
     text: '李鸿章长期筹办北洋海防，甲午战败后又奉清廷之命赴日议和。他可以就条款交涉，清廷有最后的批准权，日方则用战场优势施压。读这段经历时，可以分别追查他在备战、开战与签约各阶段的权力和责任。',
     links: [
       { label: '《清史稿》卷四一一·李鸿章传', href: 'https://zh.wikisource.org/wiki/清史稿/卷411' },
       { label: '读甲午战败与台湾交割', href: 'index.html#sino-japanese-war-shimonoseki' }
+    ]
+  },
+  {
+    id: "empress-lu",
+    title: "吕后 · 代幼主发令如何处理功臣与诸侯",
+    date: "前195—前180年",
+    situation: "刘邦死后，朝廷要维持郡县收支，也要同有兵的刘氏诸侯和开国功臣共事。惠帝早逝后，未成年皇帝相继在位。",
+    constraints: "太后的母后名分可以主持政务，宗室封国、南北军和周勃等开国臣子共同限制她调兵任官的范围。",
+    policy: "吕后在朝中重用吕氏，借封王和任军职建立安全网。官府仍按汉初制度运行，朝廷也延续了一部分战后恢复政策。",
+    result: "吕后死后，周勃、陈平等促成诛诸吕、迎立刘恒。《吕太后本纪》对吕氏的记载也出现在刘姓复位的叙述中，需结合她在位时的实际政令看。",
+    links: [
+      {
+        label: "《史记·吕太后本纪》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷009"
+      },
+      {
+        label: "Alexander Sanderovitch《吕后》",
+        href: "https://onlinelibrary.wiley.com/doi/10.1002/9781119399919.eahaa00658"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#chu-han-gaixia"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#han-transition"
+      }
+    ]
+  },
+  {
+    id: "han-wudi",
+    title: "汉武帝 · 把钱粮与军令推到更远的地方",
+    date: "前141—前87年",
+    situation: "文景时期留下较稳定的郡国政务和粮储，边境仍受匈奴压力，诸侯有封土与人事基础。",
+    constraints: "卫青、霍去病等能远征，但朝廷要维持军粮、马匹和驻地。朝中并非每个人都愿长期增加官营与用兵。",
+    policy: "他用推恩、对匈奴用兵和经营河西扩展朝廷作用。桑弘羊等参与盐铁、均输平准，收入与物资调配更直接服务军需。",
+    result: "河西的战略条件改变，征发、财货与继承风险亦增。晚年巫蛊案损及太子与宫廷信任，武帝去世后的盐铁会议把边费和民间负担重新摆上台面。",
+    links: [
+      {
+        label: "《剑桥中国史·西汉》",
+        href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#han-wudi-tui-en-and-mobei"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#han-salt-iron-debate"
+      }
+    ]
+  },
+  {
+    id: "feng-xiaowen",
+    title: "冯太后与孝文帝 · 谁能改造北魏的官府和户籍",
+    date: "5世纪后半叶",
+    situation: "北魏已统一北方，依赖军镇、拓跋宗室和地方大族共同运转，许多户口难由中央直接核实。",
+    constraints: "冯太后临朝时需要重臣和地方官合作。孝文帝亲政后也要顾及旧都贵族的兵役、身份和迁徙利益。",
+    policy: "太后主持时期推进俸禄、均田与三长等制度，孝文帝后来迁洛、调整官制礼仪。户口与税役的规则、都城的地缘选择相互影响。",
+    result: "制度能让朝廷更直接组织部分人口，也使洛阳中枢与北边旧镇的利益要重新协调。后来的六镇危机须结合供给、军役和地位变化评估。",
+    links: [
+      {
+        label: "Scott Pearce《北魏：东亚的新型帝国》",
+        href: "https://academic.oup.com/book/46157"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#northern-wei-unifies-north"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#northern-wei-luoyang"
+      },
+      {
+        label: "读相关史事 3",
+        href: "index.html#northern-wei-six-garrisons"
+      }
+    ]
+  },
+  {
+    id: "sui-yangdi",
+    title: "隋炀帝 · 工程与远征争用同一批人",
+    date: "604—618年",
+    situation: "杨广接手新统一的帝国，已有官仓及南北行政渠道，须协调跨地域粮运、高句丽及边境关系。",
+    constraints: "工程和远征都从同一批州县征调，军队与工地必须由地方接续供给；杨玄感等掌粮官将可以转而挑战朝廷。",
+    policy: "营建东都、扩通运河，几次对高句丽用兵。河道留下运输能力，战争的即期结果受围城、军需与连续征役限制。",
+    result: "隋末地方起兵扩大，命令分向不同军府，皇帝最终在江都被杀。唐接收部分官署、道路和漕运条件，可与隋末役负对照。",
+    links: [
+      {
+        label: "熊存瑞《隋炀帝：生平、时代与遗产》",
+        href: "https://books.google.com/books?id=UOcU_7H0G-UC"
+      },
+      {
+        label: "《初唐中国与世界》",
+        href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#sui-early-tang"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#sui-liyang-rupture"
+      }
+    ]
+  },
+  {
+    id: "wu-zetian",
+    title: "武则天 · 从主持朝政到建立武周",
+    date: "683—705年",
+    situation: "高宗去世后，新君的任用与武氏、李氏的宫廷地位发生冲突。武则天由太后掌政，于690年正式称帝。",
+    constraints: "既有唐宗室、朝臣和各地官军须继续维持日常治理。狄仁杰等人能参与人事与继承讨论，宫廷近臣与禁军也能影响皇位。",
+    policy: "她以改国号、礼仪和任官建立武周，扩大进入官僚系统的机会；也倚重告密与严厉审讯打击部分对手。",
+    result: "武周没有使李唐宗室与继承问题消失。晚年选择李显为嗣，705年的宫廷政变使唐复辟。官署与部分用人做法继续运转，国号再次更换。",
+    links: [
+      {
+        label: "《旧唐书·则天皇后纪》",
+        href: "https://zh.wikisource.org/zh-hant/舊唐書/卷6"
+      },
+      {
+        label: "《剑桥中国史·武后、中宗与睿宗》",
+        href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/reigns-of-the-empress-wu-chungtsung-and-juitsung-684712/122BFFF9C7143F0AE8F9F8825B094837"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#wu-zhou-gold-slip"
+      }
+    ]
+  },
+  {
+    id: "song-huizong",
+    title: "宋徽宗 · 书画营造与开封的防务",
+    date: "1100—1126年",
+    situation: "徽宗继承的是有庞大行政、城市与军费体系的北宋；北方辽、金强弱已经变化。",
+    constraints: "朝廷要靠蔡京等协调财赋和人事，也需要边将与各路军队执行。联金进攻辽与后来的守城要求不同。",
+    policy: "组织文艺、礼制与营造，参与选拔和宫廷收藏。对外则联金谋取燕云，进入战争后又让位钦宗以应局势。",
+    result: "伊沛霞强调宫廷文化与治理应分别考察。靖康之败还要检验辽亡后的战略变化、军队指挥与供给，文艺成就和守国责任可同时成立。",
+    links: [
+      {
+        label: "伊沛霞《宋徽宗传》",
+        href: "https://books.google.com/books?id=hyl8AgAAQBAJ"
+      },
+      {
+        label: "《契丹辽与女真金》",
+        href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#song-jin-maritime-alliance"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#southern-song-and-jin"
+      }
+    ]
+  },
+  {
+    id: "kublai",
+    title: "忽必烈 · 从两处立汗到接收南宋",
+    date: "1260—1294年",
+    situation: "蒙哥死后，忽必烈有华北与开平作依托，阿里不哥由部分诸王在蒙古旧都一带推举。",
+    constraints: "各蒙古宗王有自己的军队和利益。华北与后来的江南官员能提供税粮和行政人员，也需要保有各自可操作的治理条件。",
+    policy: "经汗位战争取得东部中枢，定大元国号，接收南宋后重建省际运输与州县体系，使用蒙古与汉地等不同背景的人办事。",
+    result: "其政权可跨南北调拨，粮运及纸币供给也承担长期压力。诸汗国并行，较大的疆域不能换算为大汗能直接发令的每一处。",
+    links: [
+      {
+        label: "《元史·世祖纪一》",
+        href: "https://zh.wikisource.org/zh-hant/元史/卷004"
+      },
+      {
+        label: "Acta Mongolica：哈剌和林与汗位之争",
+        href: "https://journal.num.edu.mn/actamongolica/article/download/5876/4711#page=5"
+      },
+      {
+        label: "Morris Rossabi，《忽必烈汗》",
+        href: "https://www.ucpress.edu/books/khubilai-khan-2/pdf"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#kublai-ariq-boke-succession"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#kublai-southern-song-ends"
+      },
+      {
+        label: "读相关史事 3",
+        href: "index.html#mongol-yuan"
+      }
+    ]
+  },
+  {
+    id: "hong-taiji",
+    title: "皇太极 · 用哪些制度把后金接成清",
+    date: "1626—1643年",
+    situation: "努尔哈赤去世后，皇太极面对有自己旗众的贝勒、辽东城镇及不断变化的明、蒙古和朝鲜关系。",
+    constraints: "八旗首领可直接动员本旗；政权要从城镇征粮、管理降附者，不能只依靠旧部内部的服从。",
+    policy: "皇太极分阶段加强汗权，吸纳汉官、蒙古部众和降将，发展办事机构，于1636年改国号为清。",
+    result: "清入关前已具备组织多类部众、收取地方钱粮的基础。旗权、地方行政与归附者的地位需要继续平衡，1644年进北京时仍须靠旧明官府。",
+    links: [
+      {
+        label: "Mark C. Elliott《满洲之道：八旗与族群认同》",
+        href: "https://www.degruyterbrill.com/document/doi/10.1515/9781503618114/html"
+      },
+      {
+        label: "Gertraude Roth Li《1644年前的清朝建国》",
+        href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/state-building-before-1644/5F23EC8D6A95854D5D5BA8CD60ABFFA2"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#nurhaci-hong-taiji-rise"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#songjin-siege"
+      }
+    ]
+  },
+  {
+    id: "chongzhen",
+    title: "崇祯 · 紧急军费为何难以稳住两线",
+    date: "1627—1644年",
+    situation: "即位后同时面对辽东防线、地方起事及财政吃紧，旱蝗和疫病在一些地区进一步冲击生产。",
+    constraints: "各路督军控制本部，户部收入与地方实征存在距离。皇帝可调整官员，却难在短时间补足军饷、运粮和有经验的统帅。",
+    policy: "清除魏忠贤及其势力，反复调整各地将领和督臣、加派军费，试图巩固兵力。军费紧时，执行压力沿征收系统转给乡里。",
+    result: "京师最终失守。后人可分别考察中枢人事、战事与气候粮食的作用，区分个别决策的责任与早已存在的财政、兵权约束。",
+    links: [
+      {
+        label: "《剑桥中国史·泰昌、天启、崇祯三朝》",
+        href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/taichang-tienchi-and-chungchen-reigns-16201644/C791980FEC0639702C240C52DDCEA8BB"
+      },
+      {
+        label: "《环太平洋严重干旱与1644年北京失守》",
+        href: "https://pubmed.ncbi.nlm.nih.gov/38811339/"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#late-ming-crisis"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#li-zicheng-dashun"
+      }
+    ]
+  },
+  {
+    id: "kangxi",
+    title: "康熙 · 撤三藩之后怎样处理多处边防",
+    date: "1661—1722年",
+    situation: "康熙以幼主继位，辅政大臣、八旗与明清易代留下的地方军府仍掌实际人马。",
+    constraints: "亲政需要重新掌握中枢任命。撤三藩时既要组织各省筹饷，又要避免沿海与东北的压力同时失控。",
+    policy: "中央用几年削平三藩；澎湖战后接收台湾，随后与俄国就东北边界谈判。不同方向可分别采用驻军、设官或议约。",
+    result: "清廷对各地财政和军令的控制更稳，仍要持续经营驻防与粮路。少数地方能够用条约降低成本，另一些地方须投入常备军。",
+    links: [
+      {
+        label: "哥伦比亚大学·清代三帝",
+        href: "https://afe.easia.columbia.edu/qing/emperors.html"
+      },
+      {
+        label: "Mark C. Elliott《满洲之道：八旗与族群认同》",
+        href: "https://www.degruyterbrill.com/document/doi/10.1515/9781503618114/html"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#kangxi-three-feudatories"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#shi-lang-penghu"
+      },
+      {
+        label: "读相关史事 3",
+        href: "index.html#kangxi-nerchinsk"
+      }
+    ]
+  },
+  {
+    id: "yongzheng",
+    title: "雍正 · 让地方经费和赋役进入可查的账",
+    date: "1722—1735年",
+    situation: "雍正接手经过长期扩张的清朝，地方公费和官俸偏紧，层层加收耗羡使朝廷难掌握实收。",
+    constraints: "地方官能隐匿费用，统一制度仍须允许因地办差。争位后的宗室与大臣关系也影响用人。",
+    policy: "分地推进耗羡归公与养廉银，把部分附加正式化并按地方支用；各省逐步摊丁入亩，中枢军务流程趋于集中。",
+    result: "曾小萍关注将地方经费公开入账的作用。实际征费的约束取决于有无可支出的预算，制度不能确保以后永不另立名目。",
+    links: [
+      {
+        label: "曾小萍《州县官的银两》",
+        href: "https://publishing.cdlib.org/ucpressebooks/public/book/the-magistrate-s-tael-rationalizing-fiscal-reform-in-eighteenth-century-ch-ing-china.html"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#yongzheng-land-tax"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#qing-grand-council-and-population"
+      }
+    ]
+  },
+  {
+    id: "qianlong",
+    title: "乾隆 · 扩张和长治怎样改动收支",
+    date: "1735—1796年在位，后为太上皇",
+    situation: "乾隆接手前两朝积累的军政能力和财政体系，内亚格局变化提供新的用兵机会，海上贸易日益活跃。",
+    constraints: "伊犁战役和常年驻防须长期给付，内地民口增长，地方税册与赈济能力不可能同步增加。行商与地方官具体承担对外交涉。",
+    policy: "对准噶尔与天山南北用兵，安排驻军、屯田及地方治理。以广州一口管理西洋贸易，仍使用粤海关及行商制度。",
+    result: "朝廷领地与贸易规模扩大，草原与城市治理条件不同。暴力和迁徙留下重大代价；到川楚陕用兵时，钱粮与地方征调的压力以另一种方式集中爆发。",
+    links: [
+      {
+        label: "Peter C. Perdue《西进：中国中亚征服史》",
+        href: "https://www.battle-of-qurman.com.cn/literature/Perdue-2005.pdf#page=4"
+      },
+      {
+        label: "Paul A. Van Dyke《广州贸易：华南海岸的生活与商业》",
+        href: "https://press.uchicago.edu/ucp/books/book/distributed/C/bo37848884.html"
+      },
+      {
+        label: "哥伦比亚大学·清代三帝",
+        href: "https://afe.easia.columbia.edu/qing/emperors.html"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#qianlong-yili"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#qianlong-canton-rules"
+      },
+      {
+        label: "读相关史事 3",
+        href: "index.html#qing-fiscal-pressure"
+      }
+    ]
+  },
+  {
+    id: "cixi",
+    title: "慈禧太后 · 摄政、继统与督抚的选择",
+    date: "1861—1908年",
+    situation: "咸丰去世时，同治年幼，清廷尚在内战中。辛酉政变后两宫太后听政，恭亲王等参与办事。",
+    constraints: "宫廷可掌继承与任命，打仗、筹饷及大部分对外交涉又依赖督抚。光绪即位后的继统安排曾受到吴可读等人的抗议。",
+    policy: "前期依督抚军事与洋务项目恢复秩序，后期在戊戌、庚子及新政中作了不同选择。她对朝廷决策承担责任，各省与列强也有各自的军事和财政筹码。",
+    result: "新政使学制、军制和议政机构出现变化，赔款、王公用人和地方参与矛盾没有随改制解决。她死后清廷面对的是已经积累的财政及继承难题。",
+    links: [
+      {
+        label: "故宫博物院·光绪皇帝纪年",
+        href: "https://www.dpm.org.cn/court/lineage/226254.html?hl=%E9%A6%99"
+      },
+      {
+        label: "《吴可读尸谏与晚清官僚抗议》",
+        href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/corpse-admonition-wu-kedu-and-bureaucratic-protest-in-late-qing-china/322FB9DAE9E32DC0381EB86BBD09E1D5"
+      },
+      {
+        label: "读相关史事 1",
+        href: "index.html#xinyou-tongzhi-reorganization"
+      },
+      {
+        label: "读相关史事 2",
+        href: "index.html#guangxu-hundred-days"
+      },
+      {
+        label: "读相关史事 3",
+        href: "index.html#boxer-crisis-and-capital"
+      },
+      {
+        label: "读相关史事 4",
+        href: "index.html#boxer-protocol-reform-budget"
+      }
     ]
   }
 ];

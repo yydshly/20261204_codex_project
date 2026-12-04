@@ -132,6 +132,10 @@ a:hover { text-decoration-thickness: .13em; }
 .decline-tally li { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(3rem, 1fr) 2rem; gap: .5rem; align-items: center; }
 .decline-tally meter { width: 100%; accent-color: var(--accent); }
 .overview-frameworks article { margin-block: .75rem; }
+.judgment-group { margin: 1.2rem 0 .45rem; font-family: var(--serif); }
+.judgment-fields { display: grid; gap: .5rem; }
+.judgment-fields dt { color: var(--accent); font-weight: 700; }
+.judgment-fields dd { margin: 0; }
 .handover-index > summary, .challenge-index > summary, .era-challenge > summary { padding: .55rem .85rem; color: var(--accent); font-weight: 700; cursor: pointer; }
 .challenge-index > p { padding-inline: .85rem; font-size: .9rem; color: var(--muted); }
 .era-overview { margin: .75rem .85rem; }

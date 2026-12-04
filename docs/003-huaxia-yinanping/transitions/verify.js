@@ -225,6 +225,7 @@ function verify() {
         `reign-${id}-${first < 0 ? 'b' : ''}${Math.abs(first)}-${rank}-${name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/-$/, '')}`)
     ]),
     ...ids(powerCases).map((id) => `power-${id}`),
+    ...ids(data.rulerJudgments).map((id) => `judgment-${id}`),
     ...mapYears.map((year) => `map-${year}`)
   ];
   anchors.set(pagePaths.rulers, unique(rulerIds, 'ruler anchors'));
@@ -277,7 +278,7 @@ function verify() {
     const fromRulers = /^(?:ruler|power|governanceMap)/.test(key);
     const origin = fromRulers ? pagePaths.rulers : pagePaths.timeline;
     visitLinks(value, (href, label) => {
-      const owner = fromRulers && /^#(?!year-|regime-|reign-|power-)/.test(href) ? pagePaths.timeline : origin;
+      const owner = fromRulers && /^#(?!year-|regime-|reign-|power-|judgment-)/.test(href) ? pagePaths.timeline : origin;
       verifyLink(href, owner, label);
     }, key);
   }
