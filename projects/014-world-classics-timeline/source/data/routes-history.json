@@ -1,0 +1,469 @@
+{
+  "id": "history",
+  "title": "看透历史与人性",
+  "description": "把史书、政治论著、小说和行为研究放在一起读，观察人如何在权力、制度和群体中做决定。",
+  "works": [
+    {
+      "title": "孙子兵法",
+      "original": "",
+      "aliases": [
+        "孙子",
+        "孙子兵法十三篇",
+        "The Art of War"
+      ],
+      "year": "公元前 5 世纪至前 4 世纪",
+      "era": "E1",
+      "author": "孙武（传统署名，中国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "思考",
+        "技艺"
+      ],
+      "summary": "先估算形势、补给和代价，再决定是否交战，以及能否先改变双方的条件。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "将《计篇》与《谋攻篇》对读，练习分清目标、资源和行动成本。",
+      "dating": "传统归于孙武，传世文本可能经历战国时期的修订，年代取约值。",
+      "sources": [
+        {
+          "label": "美国国会图书馆古籍释文",
+          "url": "https://www.loc.gov/resource/gdcwdl.wdl_11410_001/?sp=3&st=text"
+        },
+        {
+          "label": "哥伦比亚大学出版社译本",
+          "url": "https://cup.columbia.edu/book/the-art-of-war/9780231133838/"
+        }
+      ]
+    },
+    {
+      "title": "伯罗奔尼撒战争史",
+      "original": "Ἱστορίαι",
+      "aliases": [
+        "伯罗奔尼撒战争",
+        "History of the Peloponnesian War"
+      ],
+      "year": "公元前 5 世纪末至前 4 世纪初",
+      "era": "E1",
+      "author": "修昔底德（古希腊）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人性",
+        "思考"
+      ],
+      "summary": "危机中的决定常由恐惧、利益与荣誉共同推动，理解失败还要看谁掌控信息和发言。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "将米洛斯对话与西西里远征对读，留意论辩措辞和实际决策的落差。",
+      "dating": "作品随战争进展写作，现存文本止于前 411 年，成书取约略时间。",
+      "sources": [
+        {
+          "label": "剑桥战争写作指南年表",
+          "url": "https://assets.cambridge.org/97805218/95682/frontmatter/9780521895682_frontmatter.pdf#page=11"
+        },
+        {
+          "label": "剑桥经典研究成书讨论",
+          "url": "https://www.cambridge.org/core/journals/new-surveys-in-the-classics/article/abs/v-composition/21890376C9D88B49C08A47F850F15EE5"
+        }
+      ]
+    },
+    {
+      "title": "韩非子",
+      "original": "",
+      "aliases": [
+        "韩子",
+        "Han Feizi"
+      ],
+      "year": "公元前 3 世纪后期",
+      "era": "E1",
+      "author": "韩非（中国，传统归属）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人性",
+        "思考"
+      ],
+      "summary": "治理者若依赖个人忠诚便难以控制代理风险，明确的名实、奖惩与责任边界会改变人的行为。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "可从《二柄》和《五蠹》入手，并把制度洞见与文本的统治立场一并审视。",
+      "dating": "主体文本属战国末，传世各篇的作者归属存在讨论。",
+      "sources": [
+        {
+          "label": "哥伦比亚大学出版社选译",
+          "url": "https://cup.columbia.edu/book/han-feizi/9780231521321/"
+        },
+        {
+          "label": "斯坦福哲学百科法家条目",
+          "url": "https://plato.stanford.edu/entries/chinese-legalism/"
+        }
+      ]
+    },
+    {
+      "title": "史记",
+      "original": "",
+      "aliases": [
+        "太史公书",
+        "Records of the Grand Historian"
+      ],
+      "year": "约公元前 91 年",
+      "era": "E1",
+      "author": "司马迁（中国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文",
+        "人性"
+      ],
+      "summary": "把同一段历史放进本纪、世家与列传的不同角度，人物选择、胜负和评价就能互相校验。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "把《项羽本纪》和《高祖本纪》放在一起读，找出两篇叙述各自强调的细节。",
+      "dating": "大体成书于西汉武帝晚年。约前 91 年是常用估计，传世篇章另有后续补入。",
+      "sources": [
+        {
+          "label": "剑桥中国文学史相关章节",
+          "url": "https://mkern.scholar.princeton.edu/sites/g/files/toruqf2716/files/mkern/files/kern_cambridge_history_of_chinese_literature.pdf#page=108"
+        },
+        {
+          "label": "香港中文大学译本资料",
+          "url": "https://rct.cuhk.edu.hk/renditions/publications/renditions-books/records-of-the-grand-historian/"
+        }
+      ]
+    },
+    {
+      "title": "资治通鉴",
+      "original": "",
+      "aliases": [
+        "通鉴",
+        "Comprehensive Mirror to Aid in Government"
+      ],
+      "year": "1084",
+      "era": "E2",
+      "author": "司马光等（中国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "思考"
+      ],
+      "summary": "按时间重建事件链，就能把当时能掌握的信息、决策时机与后来结果分开看。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "任选一个政权兴衰阶段，先复盘关键人物各自掌握了什么信息。",
+      "dating": "按元丰七年进书年代归期。",
+      "sources": [
+        {
+          "label": "国家图书馆研究馆员释稿",
+          "url": "https://paper.people.com.cn/rmrb/pc/content/202604/25/content_30153054.html"
+        }
+      ]
+    },
+    {
+      "title": "君主论",
+      "original": "Il Principe",
+      "aliases": [
+        "王子论",
+        "The Prince"
+      ],
+      "year": "1532",
+      "era": "E3",
+      "author": "尼科洛·马基雅维利（意大利）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人性",
+        "思考"
+      ],
+      "summary": "政治行动要同时算上力量、结盟、声誉和时机，形势变化时，沿用原办法也可能造成失败。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "留意作者分别讨论的新领地和原有领地，看不同处境怎样改变建议。",
+      "dating": "约 1513 年写作，按 1532 年首刊归期。",
+      "sources": [
+        {
+          "label": "芝加哥大学出版社译本",
+          "url": "https://doi.org/10.7208/chicago/9780226500508.001.0001"
+        },
+        {
+          "label": "斯坦福哲学百科作者条目",
+          "url": "https://plato.stanford.edu/archives/spr2007/entries/machiavelli/"
+        }
+      ]
+    },
+    {
+      "title": "旧制度与大革命",
+      "original": "L’Ancien Régime et la Révolution",
+      "aliases": [
+        "旧制度和大革命",
+        "The Old Regime and the Revolution"
+      ],
+      "year": "1856",
+      "era": "E4",
+      "author": "阿列克西·德·托克维尔（法国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文",
+        "思考"
+      ],
+      "summary": "革命前就形成的行政集权和社会隔阂，可以解释剧变之后仍延续的制度。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "追踪地方自治和行政集权的变化，再对照革命前后哪些结构延续了下来。",
+      "dating": "",
+      "sources": [
+        {
+          "label": "法国国家图书馆法文馆藏",
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb31476101q"
+        },
+        {
+          "label": "魁北克大学古典社科文库",
+          "url": "https://classiques.uqam.ca/classiques/De_tocqueville_alexis/ancien_regime/ancien_regime.html"
+        }
+      ]
+    },
+    {
+      "title": "乌合之众：大众心理研究",
+      "original": "Psychologie des foules",
+      "aliases": [
+        "乌合之众",
+        "The Crowd: A Study of the Popular Mind"
+      ],
+      "year": "1895",
+      "era": "E4",
+      "author": "古斯塔夫·勒庞（法国）",
+      "kind": "书",
+      "domains": [
+        "人性",
+        "人文",
+        "历史"
+      ],
+      "summary": "群体中的反复暗示和情绪传播会影响个体判断，值得追问有人怎样借此塑造众人眼中的共识。",
+      "grade": "A",
+      "reading": "了解思想",
+      "why": "把它放回十九世纪语境，用后来对群体行为的研究检验其中的笼统断言。",
+      "dating": "",
+      "sources": [
+        {
+          "label": "法国国家图书馆书目",
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb473271997"
+        }
+      ]
+    },
+    {
+      "title": "1984",
+      "original": "Nineteen Eighty-Four",
+      "aliases": [
+        "一九八四",
+        "1984年"
+      ],
+      "year": "1949",
+      "era": "E5",
+      "author": "乔治·奥威尔（英国）",
+      "kind": "书",
+      "domains": [
+        "人文",
+        "人性",
+        "历史"
+      ],
+      "summary": "当监控、语言和公共记录被同一权力掌控，人们将越来越难保留证据并互相确认真相。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "比照温斯顿的记忆、官方记录和新话词汇，观察不同的控制手法怎样互相配合。",
+      "dating": "",
+      "sources": [
+        {
+          "label": "奥威尔基金会作品档案",
+          "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/nineteen-eighty-four/"
+        }
+      ]
+    },
+    {
+      "title": "动物农场",
+      "original": "Animal Farm: A Fairy Story",
+      "aliases": [
+        "动物庄园",
+        "Animal Farm"
+      ],
+      "year": "1945",
+      "era": "E5",
+      "author": "乔治·奥威尔（英国）",
+      "kind": "书",
+      "domains": [
+        "人文",
+        "人性",
+        "历史"
+      ],
+      "summary": "当少数人可以改写规则、垄断解释和分配资源，平等口号也能被用来维护新的等级。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "逐次对照墙上的戒律、动物的劳动和口粮变化，观察特权是怎样积累的。",
+      "dating": "采用 1945 年首次出版时间。",
+      "sources": [
+        {
+          "label": "奥威尔基金会作品档案",
+          "url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/animal-farm/"
+        }
+      ]
+    },
+    {
+      "title": "乡土中国",
+      "original": "",
+      "aliases": [
+        "From the Soil",
+        "From the Soil: The Foundations of Chinese Society"
+      ],
+      "year": "1948",
+      "era": "E5",
+      "author": "费孝通（中国）",
+      "kind": "书",
+      "domains": [
+        "人文",
+        "人性",
+        "历史"
+      ],
+      "summary": "同一句规则在熟人网络中如何落实，常取决于关系远近和当事人承担的义务。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "拿熟悉的一次人情往来验证差序格局，想一想它在哪些现代场景失效。",
+      "dating": "采用观察社 1948 年单行本初版。",
+      "sources": [
+        {
+          "label": "湖南大学图书馆书目",
+          "url": "https://opac.hnu.edu.cn/opac/book/2000464849"
+        },
+        {
+          "label": "中国作家网出版考",
+          "url": "https://www.chinawriter.com.cn/GB/n1/2020/0612/c419387-31744712.html"
+        }
+      ]
+    },
+    {
+      "title": "万历十五年",
+      "original": "1587, A Year of No Significance: The Ming Dynasty in Decline",
+      "aliases": [
+        "1587 A Year of No Significance"
+      ],
+      "year": "1981",
+      "era": "E5",
+      "author": "黄仁宇（美籍华裔）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文",
+        "思考"
+      ],
+      "summary": "身分和选择各异的人反复碰到类似难题时，可以沿着他们共有的限制追查制度根源。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "把万历皇帝、张居正和海瑞的处境并排看，梳理每人能够调动哪些资源。",
+      "dating": "按 1981 年英文初版归期，中华书局中文初版为 1982 年。",
+      "sources": [
+        {
+          "label": "耶鲁大学出版社书目",
+          "url": "https://yalebooks.co.uk/book/9780300028843/1587-a-year-of-no-significance/"
+        },
+        {
+          "label": "英文初版目录",
+          "url": "https://library.thebeijingcenter.org/cgi-bin/koha/opac-detail.pl?biblionumber=1683"
+        }
+      ]
+    },
+    {
+      "title": "影响力",
+      "original": "Influence: The Psychology of Persuasion",
+      "aliases": [
+        "影响力：说服的心理学"
+      ],
+      "year": "1984",
+      "era": "E5",
+      "author": "罗伯特·西奥迪尼（美国）",
+      "kind": "书",
+      "domains": [
+        "人性",
+        "思考",
+        "经济"
+      ],
+      "summary": "人们会用互惠、权威和社会认同等线索快速做决定，理解线索何时靠谱能减少被误导。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "从生活里挑一次消费或协商，检查说服线索与真实证据是否一致。",
+      "dating": "采用 1984 年版，2021 年修订扩充版新增一项原则。",
+      "sources": [
+        {
+          "label": "作者版次与原则说明",
+          "url": "https://cialdini.com/books/influence"
+        },
+        {
+          "label": "初版馆藏记录",
+          "url": "https://wplrc.ecc.edu.jm/cgi-bin/koha/opac-detail.pl?biblionumber=5132"
+        }
+      ]
+    },
+    {
+      "title": "枪炮、病菌与钢铁",
+      "original": "Guns, Germs, and Steel: The Fates of Human Societies",
+      "aliases": [
+        "枪炮病菌与钢铁",
+        "枪炮、病菌和钢铁"
+      ],
+      "year": "1997",
+      "era": "E6",
+      "author": "贾雷德·戴蒙德（美国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "科技",
+        "思考"
+      ],
+      "summary": "农业物种分布、技术传播通道和病原体暴露的差异，会累积成社会之间不对称的发展条件。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "先读粮食生产和传播轴线的比较，再找能够挑战作者解释的地区案例。",
+      "dating": "",
+      "sources": [
+        {
+          "label": "美国国会图书馆初版目录",
+          "url": "https://www.loc.gov/item/96037068/"
+        },
+        {
+          "label": "诺顿出版社书目",
+          "url": "https://wwnorton.co.uk/books/9780393354324-guns-germs-and-steel"
+        }
+      ]
+    },
+    {
+      "title": "人类简史",
+      "original": "קיצור תולדות האנושות",
+      "aliases": [
+        "人类简史：从动物到上帝",
+        "Sapiens: A Brief History of Humankind"
+      ],
+      "year": "2011",
+      "era": "E6",
+      "author": "尤瓦尔·赫拉利（以色列）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文",
+        "思考"
+      ],
+      "summary": "共享的叙事和制度让互不相识的人信任同一套规则，从而把合作规模扩大到熟人社会之外。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "从共同想象和货币两部分入手，并把跨时代的概括当成需要逐一验证的论题。",
+      "dating": "按 2011 年希伯来文原著归期，英文版于 2014 年出版。",
+      "sources": [
+        {
+          "label": "作者作品页",
+          "url": "https://www.ynharari.com/book/sapiens/"
+        },
+        {
+          "label": "希伯来文早期书目",
+          "url": "https://www.hofesh.org.il/books/brief_human_hist/brief_human_hist.html"
+        }
+      ]
+    }
+  ]
+}

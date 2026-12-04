@@ -1,0 +1,488 @@
+{
+  "id": "craft",
+  "title": "百科总汇与传世技艺",
+  "description": "从农书、营造、茶艺与饮食读到近现代设计，追踪经验如何被记录、分类和传到下一代。",
+  "works": [
+    {
+      "title": "考工记",
+      "aliases": [
+        "周礼·考工记"
+      ],
+      "year": "约前 5 世纪至前 4 世纪",
+      "era": "E1",
+      "author": "佚名（先秦，通常与齐地工艺相关）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "历史"
+      ],
+      "summary": "把器物的材料、尺寸和检验方法写成可查的规范，工匠之间才能稳定地交接和复作。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "选读一类器物，看尺寸、公差与用途如何联系起来。",
+      "dating": "以春秋末至战国初的主体成书说排位，文本有后续增补。传世本为《周礼》中的《考工记》。",
+      "sources": [
+        {
+          "label": "《考工记图说》成书考述",
+          "url": "https://www.xiangshanbang.org.cn/uploads/file/20240304/kaogongjitushuo.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "title": "黄帝内经",
+      "year": "约前 5 世纪至西汉",
+      "era": "E1",
+      "author": "古代医家合编（中国）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "科技"
+      ],
+      "summary": "通过《素问》和《灵枢》了解古代医家怎样用身体、四时与生活习惯之间的关系解释健康。",
+      "grade": "A+",
+      "reading": "了解思想",
+      "why": "宜配合医学史注释阅读，重点看古人怎样组织观察和经验。",
+      "dating": "文本分层形成，成书学说不一，按战国至西汉的常见区间标示。",
+      "sources": [
+        {
+          "label": "中国哲学书电子化计划",
+          "url": "https://ctext.org/huangdi-neijing/zhs"
+        },
+        {
+          "label": "《黄帝内经》成书与流传综述",
+          "url": "https://paper.people.com.cn/rmrbhwb/html/2022-05/12/content_25917493.htm"
+        }
+      ]
+    },
+    {
+      "title": "建筑十书",
+      "original": "De architectura",
+      "year": "约前 27—前 22 年",
+      "era": "E1",
+      "author": "维特鲁威（古罗马）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "人文",
+        "历史"
+      ],
+      "summary": "把坚固、适用与美观放在一起审视，能解释同一建筑为何既要好用，也要经得起建造与维护。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "先读第一卷的建筑通论，再按兴趣读材料或公共建筑。",
+      "dating": "约年采用牛津古典学参考条目依据文本内部证据所作的考订。",
+      "sources": [
+        {
+          "label": "牛津古典学参考条目",
+          "url": "https://academic.oup.com/reference/62365/reference-article-abstract/554636380?login=false"
+        }
+      ]
+    },
+    {
+      "title": "九章算术",
+      "year": "约 1 世纪",
+      "era": "E1",
+      "author": "佚名，刘徽作注（中国）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "思考"
+      ],
+      "summary": "把土地测量、比例分配和工程用料转成可反复执行的算法，数学就能解决不同场景中的同类问题。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "先尝试方田或方程中的一道题，再读刘徽注解释算法为何成立。",
+      "dating": "按东汉初成书说标约年，刘徽于 263 年作注。",
+      "sources": [
+        {
+          "label": "中国测绘学会《九章算术》及刘徽注简介",
+          "url": "https://www.csgpc.org/detail/6196.html"
+        },
+        {
+          "label": "中国科学院自然科学史研究所",
+          "url": "https://ihns.cas.cn/yjcg/xszz/zztj/202212/t20221207_6570672.html"
+        }
+      ]
+    },
+    {
+      "title": "齐民要术",
+      "year": "约 533—544 年",
+      "era": "E2",
+      "author": "贾思勰（中国）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "科技",
+        "历史"
+      ],
+      "summary": "依地势、季节和作物调整农事，并把种植、贮藏与加工一起考虑，能减少生产中最容易被忽略的损失。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "从耕田、收种两篇入手，观察它怎样把经验条理化。",
+      "dating": "据梁家勉的撰期考证，成书可能在所列区间或略晚。",
+      "sources": [
+        {
+          "label": "中国科学院自然科学史研究所农业史资料",
+          "url": "https://agri-history.ihns.ac.cn/scholars/liangjiamian1.htm"
+        }
+      ]
+    },
+    {
+      "title": "茶经",
+      "year": "约 780 年",
+      "era": "E2",
+      "author": "陆羽（中国唐代）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "人文"
+      ],
+      "summary": "一杯茶的品质同时受产地、加工、器具和饮法影响，把整个过程记下来才能比较经验。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "可从《一之源》《三之造》《四之器》读一条完整的工艺链。",
+      "dating": "780 年为常见成书说，确切写定与刊行年份已难查考。",
+      "sources": [
+        {
+          "label": "庄晚芳关于《茶经》撰期的研究",
+          "url": "https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1931972.shtml"
+        },
+        {
+          "label": "中国科学院自然科学史研究所农业史资料",
+          "url": "https://agri-history.ihns.ac.cn/books/treatise%20records/cj.htm"
+        }
+      ]
+    },
+    {
+      "title": "营造法式",
+      "year": "1103 年",
+      "era": "E2",
+      "author": "李诫编修（中国北宋）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "科技",
+        "历史"
+      ],
+      "summary": "以通用尺度统一构件比例，再把工时和材料用量写清，图样、预算和现场施工就能使用同一套规则。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "可先读总例中的材分制，并对照图样理解构件比例。",
+      "dating": "1100 年完成修订，采用 1103 年付梓颁行口径。",
+      "sources": [
+        {
+          "label": "故宫博物院藏《营造法式》介绍",
+          "url": "https://www.dpm.org.cn/ancient/mingqing/149329.html?hl=%E5%AE%8B%E7%89%88%E4%B9%A6"
+        }
+      ]
+    },
+    {
+      "title": "永乐大典",
+      "year": "1408 年",
+      "era": "E2",
+      "author": "解缙、姚广孝等奉敕编纂（中国明代）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文"
+      ],
+      "summary": "把散见于不同书中的文字按韵目汇在一起，为后人查阅主题和找回佚书留下了线索。",
+      "grade": "S",
+      "reading": "了解思想",
+      "why": "选一条韵目，顺着收入的材料看类书如何保存原书线索。",
+      "dating": "1407 年重修稿定名，1408 年抄成永乐正本。",
+      "sources": [
+        {
+          "label": "中国国家图书馆《永乐大典》专题资料",
+          "url": "https://www.nlc.cn/upload/attachments/2026-08-27/2955b49f.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "title": "本草纲目",
+      "year": "1593 年",
+      "era": "E3",
+      "author": "李时珍（中国明代）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "历史"
+      ],
+      "summary": "把相近的事物按类归档，再逐项核对名称、形态和来源，能看出旧文献里哪些东西其实被混在了一起。",
+      "grade": "S",
+      "reading": "了解思想",
+      "why": "选读一条目与所引旧说作比较，体会李时珍如何整理和质疑材料。",
+      "dating": "采用中国中医科学院馆藏金陵版的申报年代。",
+      "sources": [
+        {
+          "label": "国家档案局《世界记忆名录》申报材料",
+          "url": "https://www.saac.gov.cn/mowcn/cn/c100513/202104/156cc3110b0147a3bc6b426a7f7683d4/files/f6d2857b2caa4e629c2572c61cf41cfa.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "title": "园冶",
+      "aliases": [
+        "The Craft of Gardens"
+      ],
+      "year": "1634 年",
+      "era": "E3",
+      "author": "计成（中国明代）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "人文"
+      ],
+      "summary": "造园先读懂地势、水系和邻近景物，再安排游路与视线，小园也能借外部景致获得纵深。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "读《相地》《借景》，用它们端详一处熟悉的园林或院落。",
+      "dating": "1631 年成书，按 1634 年刊行本排位。",
+      "sources": [
+        {
+          "label": "建筑史原始文本项目《园冶》",
+          "url": "https://textbookofarchitecture.com/source/yuanye"
+        }
+      ]
+    },
+    {
+      "title": "天工开物",
+      "year": "1637 年",
+      "era": "E3",
+      "author": "宋应星（中国明代）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "科技",
+        "历史"
+      ],
+      "summary": "从原料一直追到成品，才能看见生产各环节如何依存，以及一项工艺为什么在不同地方会有不同做法。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "从陶埏、冶铸或纺织挑一项，按图把原料、工具与工序串起来。",
+      "dating": "采用明崇祯十年宋应星自刻本年份。",
+      "sources": [
+        {
+          "label": "中国国家图书馆《天工开物》专题陈列",
+          "url": "https://www.nlc.cn/nmcb/gonggao/20210628_202456.shtml"
+        },
+        {
+          "label": "中国国家博物馆藏《天工开物》",
+          "url": "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254061.shtml"
+        }
+      ]
+    },
+    {
+      "title": "五轮书",
+      "original": "五輪書",
+      "aliases": [
+        "五輪書",
+        "The Book of Five Rings"
+      ],
+      "year": "1645 年",
+      "era": "E3",
+      "author": "宫本武藏（日本）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "思考"
+      ],
+      "summary": "练习要让基本能力可以迁移到不同处境，熟悉的做法遇到新条件时也应当调整。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "把它当作技艺学习史来读，留意作者如何区分熟练、判断与适应。",
+      "dating": "按日本观光厅资料记载的手稿完成年排位。",
+      "sources": [
+        {
+          "label": "日本观光厅宫本武藏史料说明",
+          "url": "https://www.mlit.go.jp/tagengo-db/en/R2-02043.html"
+        }
+      ]
+    },
+    {
+      "title": "百科全书",
+      "original": "Encyclopédie, ou Dictionnaire raisonné des sciences, des arts et des métiers",
+      "aliases": [
+        "狄德罗百科全书"
+      ],
+      "year": "1751—1772 年",
+      "era": "E3",
+      "author": "德尼·狄德罗、让·勒朗·达朗贝尔主编（法国）",
+      "kind": "书",
+      "domains": [
+        "人文",
+        "科技",
+        "技艺"
+      ],
+      "summary": "为知识条目建立交叉引用，再给生产工具和操作配图，书本知识与作坊手艺就能在同一系统里互相说明。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "同时读一条技艺词条和相关图版，体会图和文字各自解决什么问题。",
+      "dating": "以原编 17 卷正文和 11 卷图版的出版区间标示。",
+      "sources": [
+        {
+          "label": "芝加哥大学 ARTFL 《百科全书》数字项目",
+          "url": "https://encyclopedie.uchicago.edu/"
+        }
+      ]
+    },
+    {
+      "title": "四库全书",
+      "year": "1782 年",
+      "era": "E3",
+      "author": "纪昀等奉敕纂修（中国清代）",
+      "kind": "书",
+      "domains": [
+        "历史",
+        "人文"
+      ],
+      "summary": "图书按经、史、子、集归置后变得便于检索，同时目录里的收录标准也会影响什么文献能被后人看到。",
+      "grade": "S",
+      "reading": "了解思想",
+      "why": "对照《总目》与实际收录的丛书，留意编目分类和选书之间的关系。",
+      "dating": "1773 年开馆纂修，按故宫博物院所载文渊阁阶段告成年排位。",
+      "sources": [
+        {
+          "label": "故宫博物院文渊阁史料",
+          "url": "https://www.dpm.org.cn/explore/building/236513.html"
+        },
+        {
+          "label": "故宫博物院《四库全书》纂修与影印资料",
+          "url": "https://www.dpm.org.cn/learing_detail/225751.html"
+        }
+      ]
+    },
+    {
+      "title": "随园食单",
+      "year": "1792 年",
+      "era": "E3",
+      "author": "袁枚（中国清代）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "人文"
+      ],
+      "summary": "做菜的判断贯穿择料、火候与调味，找到各环节各自的作用，比只记菜名和用料更容易复现风味。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "先读《须知单》《戒单》，再挑菜例体会这些判断如何进入做法。",
+      "dating": "按哈佛大学图书馆所藏乾隆五十七年小仓山房刊本排位。",
+      "sources": [
+        {
+          "label": "书格《随园食单》刊本和书影",
+          "url": "https://www.shuge.org/view/suiyuan_shi_dan/"
+        }
+      ]
+    },
+    {
+      "title": "建筑模式语言",
+      "original": "A Pattern Language: Towns, Buildings, Construction",
+      "aliases": [
+        "建筑的模式语言",
+        "模式语言"
+      ],
+      "year": "1977 年",
+      "era": "E5",
+      "author": "克里斯托弗·亚历山大、萨拉·石川、默里·西尔弗斯坦等",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "思考"
+      ],
+      "summary": "把反复出现的空间难题写成彼此可组合的模式，就能从街区、院落一直推导到门窗和座位的设计。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "找一个身边的空间，对照两三个模式看它们能否一起解释使用感受。",
+      "dating": "采用牛津大学出版社原版年份。",
+      "sources": [
+        {
+          "label": "克里斯托弗·亚历山大档案",
+          "url": "https://christopher-alexander-ces-archive.org/book/a-pattern-language/"
+        }
+      ]
+    },
+    {
+      "title": "食物与厨艺",
+      "original": "On Food and Cooking: The Science and Lore of the Kitchen",
+      "year": "1984 年",
+      "era": "E5",
+      "author": "哈罗德·麦吉（美国）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "技艺"
+      ],
+      "summary": "懂得受热、蛋白质凝固和水分变化在厨房里各起什么作用，食谱出了意外也能找到调整方向。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "从鸡蛋、乳制品或面团选一种常用食材，先从眼前的问题读起。",
+      "dating": "采用 1984 年原版年份，作者于 2004 年推出大幅修订版。",
+      "sources": [
+        {
+          "label": "Simon & Schuster 出版社原版与修订版说明",
+          "url": "https://www.simonandschuster.com/books/On-Food-and-Cooking/Harold-McGee/9781416556374"
+        }
+      ]
+    },
+    {
+      "title": "设计心理学",
+      "original": "The Psychology of Everyday Things",
+      "aliases": [
+        "The Design of Everyday Things",
+        "日常物品的设计"
+      ],
+      "year": "1988 年",
+      "era": "E5",
+      "author": "唐纳德·诺曼（美国）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "思考",
+        "人性"
+      ],
+      "summary": "让人看得出能做什么、做完能得到明确反馈，门把手和控制面板就更少让人犯错。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "带着书里的映射和反馈概念重新看家里的开关、门和常用界面。",
+      "dating": "1988 年初版原题如上，后以 The Design of Everyday Things 书名再版。",
+      "sources": [
+        {
+          "label": "Basic Books 初版资料",
+          "url": "https://www.hachettebookgroup.com/titles/don-norman/the-psychology-of-everyday-things/9780465067091/?lens=basic-books"
+        },
+        {
+          "label": "MIT Press 修订版",
+          "url": "https://mitpress.mit.edu/9780262525671/the-design-of-everyday-things/"
+        }
+      ]
+    },
+    {
+      "title": "匠人",
+      "original": "The Craftsman",
+      "year": "2008 年",
+      "era": "E6",
+      "author": "理查德·桑内特（美国）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "人文",
+        "思考"
+      ],
+      "summary": "凭借反复练习、及时反馈和对材料的理解，人会逐渐学到很难一次讲清楚的判断力。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "可结合自己的工作，找出哪些技能需要在尝试、检验和修正之间循环。",
+      "dating": "采用耶鲁大学出版社原版年份，中文简称对应上海译文出版社译本。",
+      "sources": [
+        {
+          "label": "加拿大建筑中心馆藏书目",
+          "url": "https://www.cca.qc.ca/en/search/details/library/publication/171287612"
+        },
+        {
+          "label": "辽宁工业大学图书馆译本书目",
+          "url": "https://libopac.lnut.edu.cn/bookInfo_01h0070650.html"
+        }
+      ]
+    }
+  ]
+}

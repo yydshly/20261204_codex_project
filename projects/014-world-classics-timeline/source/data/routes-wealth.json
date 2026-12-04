@@ -1,0 +1,373 @@
+{
+  "id": "wealth",
+  "title": "财富与商业底层",
+  "description": "沿着市场分工、企业竞争和资本配置，读懂财富如何创造、积累与分配。",
+  "works": [
+    {
+      "title": "国富论",
+      "original": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+      "aliases": [
+        "国民财富的性质和原因的研究"
+      ],
+      "year": "1776",
+      "era": "E3",
+      "author": "亚当·斯密（苏格兰）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "历史"
+      ],
+      "summary": "分工能提高产出，但能分得多细取决于市场有多大。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "先看制针厂和市场范围，再想一家小店与全国连锁为什么采用不同分工。",
+      "sources": [
+        {
+          "label": "格拉斯哥大学著作导览",
+          "url": "https://www.gla.ac.uk/explore/adamsmith300/explorelearn/ideas/keyworks/wealthofnations/"
+        }
+      ]
+    },
+    {
+      "title": "聪明的投资者",
+      "original": "The Intelligent Investor: A Book of Practical Counsel",
+      "year": "1949",
+      "era": "E5",
+      "author": "本杰明·格雷厄姆（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "给估值误差和意外变化留出安全边际，才有余地应对判断失准。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "把「市场先生」当作报价的来源，练习将一项资产的价值与即时价格分开估算。",
+      "dating": "按 1949 年英文初版归期，现代中译常以修订版为底本。",
+      "sources": [
+        {
+          "label": "Open Library 首版目录",
+          "url": "https://openlibrary.org/works/OL273184W/The_Intelligent_Investor?show_page_status=1"
+        }
+      ]
+    },
+    {
+      "title": "一课经济学",
+      "original": "Economics in One Lesson",
+      "year": "1946",
+      "era": "E5",
+      "author": "亨利·黑兹利特（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "评估一项政策时，除了观察眼前受益者，还要追踪长期代价和其他群体受到的影响。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "用「打破玻璃」的例子辨认被放弃的用途，再用书中的提问检查一项补贴。",
+      "sources": [
+        {
+          "label": "经济教育基金会全文",
+          "url": "https://fee.org/ebooks/economics-in-one-lesson"
+        }
+      ]
+    },
+    {
+      "title": "定位",
+      "original": "Positioning: The Battle for Your Mind",
+      "year": "1981",
+      "era": "E5",
+      "author": "艾·里斯、杰克·特劳特（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "人性"
+      ],
+      "summary": "顾客通常借熟悉的品类理解新产品，品牌策略要先弄清它会和谁被并排比较。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "拿三个同类品牌做比较，试着用一句顾客听得懂的话说清各自的位置。",
+      "dating": "以 1981 年同名英文单行本归期。",
+      "sources": [
+        {
+          "label": "WorldCat 首版书目",
+          "url": "https://search.worldcat.org/title/Positioning-%3A-the-battle-for-your-mind/oclc/6487734"
+        }
+      ]
+    },
+    {
+      "title": "竞争战略",
+      "original": "Competitive Strategy: Techniques for Analyzing Industries and Competitors",
+      "year": "1980",
+      "era": "E5",
+      "author": "迈克尔·波特（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "行业利润取决于竞争结构，替代品、潜在进入者、客户、供应商和同业都会分走收益。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "先给熟悉行业画一张五力图，再判断哪个力量最能解释它的利润变化。",
+      "sources": [
+        {
+          "label": "哈佛商学院五力模型",
+          "url": "https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx"
+        },
+        {
+          "label": "出版社书目",
+          "url": "https://www.simonandschuster.com/books/Competitive-Strategy/Michael-E-Porter/9780684841489"
+        }
+      ]
+    },
+    {
+      "title": "巴菲特致股东的信",
+      "original": "The Essays of Warren Buffett: Lessons for Corporate America",
+      "year": "1997",
+      "era": "E6",
+      "author": "沃伦·巴菲特（美国），劳伦斯·坎宁安编选",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "公司该保留利润还是分给股东，要看管理层能否把留存资本用得更好。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "把资本配置和会计章节对读，再看管理层讲述的成绩是否对应所有者长期收益。",
+      "dating": "采用坎宁安编选的英文单行本 1997 年初版。书信早于结集。",
+      "sources": [
+        {
+          "label": "出版社版权页",
+          "url": "https://cap-press.com/pdf/9781531017507.pdf#page=6"
+        },
+        {
+          "label": "伯克希尔致股东信原文",
+          "url": "https://www.berkshirehathaway.com/letters/letters.html"
+        }
+      ]
+    },
+    {
+      "title": "穷查理宝典",
+      "original": "Poor Charlie’s Almanack: The Wit and Wisdom of Charles T. Munger",
+      "year": "2005",
+      "era": "E6",
+      "author": "查理·芒格（美国），彼得·考夫曼编",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考",
+        "人性"
+      ],
+      "summary": "同一个错误常由激励、从众和认知惯性一起放大，用几个学科的模型能更早发现它。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "选读演讲集中的心理倾向部分，拿一次自己的误判逐项检查。",
+      "dating": "采用英文原集 2005 年初版。Stripe Press 书名副标题略有不同。",
+      "sources": [
+        {
+          "label": "WorldCat 早期版本书目",
+          "url": "https://search.worldcat.org/title/Poor-Charlie%27s-almanack-%3A-the-wit-and-wisdom-of-Charles-T.-Munger/oclc/57434298"
+        },
+        {
+          "label": "Stripe Press 版全文",
+          "url": "https://stripe.press/poor-charlies-almanack/fullbook"
+        }
+      ]
+    },
+    {
+      "title": "投资最重要的事",
+      "original": "The Most Important Thing: Uncommon Sense for the Thoughtful Investor",
+      "year": "2011",
+      "era": "E6",
+      "author": "霍华德·马克斯（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "好资产买得太贵也可能成为坏投资，买入价已经包含了哪些预期值得先问。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "把价格与价值、逆向思考和周期三部分连起来，练习辨认共识已反映到什么程度。",
+      "sources": [
+        {
+          "label": "哥伦比亚大学出版社",
+          "url": "https://cup.columbia.edu/book/the-most-important-thing/9780231527095/"
+        }
+      ]
+    },
+    {
+      "title": "好战略，坏战略",
+      "original": "Good Strategy/Bad Strategy: The Difference and Why It Matters",
+      "year": "2011",
+      "era": "E6",
+      "author": "理查德·鲁梅尔特（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "有效战略要诊断真正难点，提出应对方针，并安排彼此支持的行动。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "挑一份实际的计划，看它能否讲清障碍、取舍和行动之间的因果关系。",
+      "sources": [
+        {
+          "label": "企鹅兰登出版社",
+          "url": "https://www.penguinrandomhouse.com/books/208668/good-strategy-bad-strategy-by-richard-rumelt/9780307886255/"
+        }
+      ]
+    },
+    {
+      "title": "重来",
+      "original": "Rework",
+      "aliases": [
+        "重来：更为简单有效的商业思维"
+      ],
+      "year": "2010",
+      "era": "E6",
+      "author": "杰森·弗里德（美国）、戴维·海涅迈尔·汉森（丹麦）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "技艺"
+      ],
+      "summary": "先用最小能交付的版本接触现实，通常比把诸多可能功能预先规划进去更容易学习。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "适合想精简小团队工作的人，选读交付和会议相关篇目即可试行。",
+      "sources": [
+        {
+          "label": "企鹅兰登出版社",
+          "url": "https://www.penguinrandomhouse.com/books/56502/rework-by-jason-fried-and-david-heinemeier-hansson/9780307463746/"
+        }
+      ]
+    },
+    {
+      "title": "鞋狗",
+      "original": "Shoe Dog: A Memoir by the Creator of Nike",
+      "year": "2016",
+      "era": "E6",
+      "author": "菲尔·奈特（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "人文"
+      ],
+      "summary": "快速增长仍可能耗尽现金，账面销售和现金何时到账决定企业能否撑过下一轮扩张。",
+      "grade": "A",
+      "reading": "精读",
+      "why": "沿着库存、债务与供应关系读创业叙事，留意关键决策是在什么约束下做出的。",
+      "sources": [
+        {
+          "label": "西蒙与舒斯特出版社",
+          "url": "https://www.simonandschuster.com/books/Shoe-Dog/Phil-Knight/9781501135910"
+        }
+      ]
+    },
+    {
+      "title": "金钱心理学",
+      "original": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+      "year": "2020",
+      "era": "E6",
+      "author": "摩根·豪泽尔（美国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "人性"
+      ],
+      "summary": "一个人能否承受坏运气并坚持足够久，常比他在纸面上算到的收益率更重要。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "先读运气、风险与容错空间，思考什么安排能在生活变动时仍然维持。",
+      "sources": [
+        {
+          "label": "Harriman House 初版样章",
+          "url": "https://www.harriman-house.com/samples/9780857192912_sample.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "title": "大道：段永平投资问答录",
+      "original": "",
+      "aliases": [
+        "大道",
+        "段永平投资问答录"
+      ],
+      "year": "2025",
+      "era": "E6",
+      "author": "段永平著，赵理亚选，芒格书院编（中国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考"
+      ],
+      "summary": "把股票看作公司的一部分，判断重点就落在生意如何赚钱、能持续多久以及价格是否合适。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "从商业模式、企业文化和公司点评几章入手，留意同一判断在不同行业有何边界。",
+      "dating": "按中信出版集团 2025 年首次结集。问答与访谈跨越多个年份。",
+      "sources": [
+        {
+          "label": "成都图书馆版次与署名",
+          "url": "https://opac.cdclib.cn/opac/book/1004866634"
+        }
+      ]
+    },
+    {
+      "title": "纳瓦尔宝典",
+      "original": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "year": "2020",
+      "era": "E6",
+      "author": "纳瓦尔·拉维坎特述，埃里克·乔根森编",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "思考",
+        "人性"
+      ],
+      "summary": "可低成本复制的作品能放大稀缺技能，实际效果仍取决于判断、积累和长期合作。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "把「专长」和「杠杆」拆成自己的技能、作品和分发渠道三项来核对。",
+      "sources": [
+        {
+          "label": "编者官网及全文",
+          "url": "https://www.navalmanack.com/almanack-of-naval-ravikant"
+        },
+        {
+          "label": "首版版权页",
+          "url": "https://navalmanack.s3.amazonaws.com/Eric-Jorgenson_The-Almanack-of-Naval-Ravikant_Final.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "title": "置身事内：中国政府与经济发展",
+      "original": "",
+      "aliases": [
+        "置身事内"
+      ],
+      "year": "2021",
+      "era": "E6",
+      "author": "兰小欢（中国）",
+      "kind": "书",
+      "domains": [
+        "经济",
+        "历史"
+      ],
+      "summary": "理解地方经济发展，需要把地方政府的支出职责、财政收入和融资方式放在一起看。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "按财政、土地、融资的顺序读，试着解释为什么地方政府会选择特定产业项目。",
+      "sources": [
+        {
+          "label": "复旦大学中国经济研究中心新书介绍",
+          "url": "https://rice.fudan.edu.cn/info/1002/1805.htm"
+        }
+      ]
+    }
+  ]
+}

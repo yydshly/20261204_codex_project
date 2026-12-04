@@ -1,0 +1,341 @@
+{
+  "id": "thinking",
+  "title": "第一性原理与深度思考",
+  "description": "从古典论证到现代系统、概率和决策方法，练习澄清前提、拆解问题与检验结论。",
+  "works": [
+    {
+      "title": "道德经",
+      "original": "",
+      "aliases": [
+        "老子",
+        "道德真经"
+      ],
+      "year": "约公元前 4 世纪",
+      "era": "E1",
+      "author": "传统归于老子（中国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "人文"
+      ],
+      "summary": "面对复杂情势，留下空间和减少强行干预，有时能使秩序自己形成。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "并读几个译本对「无为」的解释，区分个人修养、统治方式和治理边界。",
+      "dating": "采用战国时期的大致成书窗。先秦传本存在不同层次，作者与定年有争议。",
+      "sources": [
+        {
+          "label": "斯坦福哲学百科《老子》条目",
+          "url": "https://plato.stanford.edu/archives/fall2020/entries/laozi/"
+        }
+      ]
+    },
+    {
+      "title": "几何原本",
+      "original": "Στοιχεῖα (Elements)",
+      "year": "约公元前 300 年",
+      "era": "E1",
+      "author": "欧几里得（古希腊）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "思考"
+      ],
+      "summary": "先明示有哪些定义和假设，再逐步说明复杂结论是怎样从它们推出的。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "选读第一卷的定义、公设和几个命题，尝试不用书上的图重新证明。",
+      "dating": "采用传统约定年代，原稿与最早流传文本没有可精确的出版年。",
+      "sources": [
+        {
+          "label": "克雷数学研究所文本资源",
+          "url": "https://www.claymath.org/online-resources/euclids-elements/"
+        }
+      ]
+    },
+    {
+      "title": "谈谈方法",
+      "original": "Discours de la méthode",
+      "aliases": [
+        "方法谈",
+        "论方法"
+      ],
+      "year": "1637",
+      "era": "E3",
+      "author": "勒内·笛卡尔（法国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "人文",
+        "科技"
+      ],
+      "summary": "将难题拆为能检查的部分，再循从简单到复杂的顺序重建推理。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "试着选一个自己接受已久的判断，用书中的规则检查它依赖哪些前提。",
+      "sources": [
+        {
+          "label": "索邦大学图书馆首版专题",
+          "url": "https://nubis.bis-sorbonne.fr/web/expo/s/le-discours-de-la-methode/page/74_parution.html"
+        }
+      ]
+    },
+    {
+      "title": "怎样解题",
+      "original": "How to Solve It: A New Aspect of Mathematical Method",
+      "year": "1945",
+      "era": "E5",
+      "author": "乔治·波利亚（匈牙利裔美国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "科技",
+        "技艺"
+      ],
+      "summary": "想不出正面解法时，可以先画图、倒推或试一个简单情况，再用它回到原问题。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "边读边做一道难题，记录卡在哪里、哪种启发式让你走出卡点。",
+      "sources": [
+        {
+          "label": "普林斯顿大学出版社",
+          "url": "https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it"
+        }
+      ]
+    },
+    {
+      "title": "学会提问",
+      "original": "Asking the Right Questions: A Guide to Critical Thinking",
+      "year": "1981",
+      "era": "E5",
+      "author": "M. 尼尔·布朗、斯图尔特·基利（美国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "技艺"
+      ],
+      "summary": "看到一个结论时，先找支撑它的理由、没说出的假设和可能的其他解释。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "带着一篇观点文章读书，标出结论、证据、含混词和潜在反例。",
+      "sources": [
+        {
+          "label": "Open Library 1981 年版目录",
+          "url": "https://openlibrary.org/books/OL3416651M/Asking_the_right_questions"
+        }
+      ]
+    },
+    {
+      "title": "别闹了，费曼先生",
+      "original": "Surely You’re Joking, Mr. Feynman! Adventures of a Curious Character",
+      "aliases": [
+        "别闹了，费曼先生！"
+      ],
+      "year": "1985",
+      "era": "E5",
+      "author": "理查德·费曼口述，拉尔夫·莱顿整理（美国）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "人文",
+        "思考"
+      ],
+      "summary": "好奇心可以落实为亲自试一下、换一种表示法，或核对眼前的解释是否真的说通。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "选自己有兴趣的实验和教学故事，留意他何时会暂停并去核实。",
+      "sources": [
+        {
+          "label": "墨西哥国立自治大学课程材料中的版次页",
+          "url": "https://sistemas.fciencias.unam.mx/~compcuantica/RICHARD%20P.%20FEYNMAN-SURELY%20YOU%27RE%20JOKING%20MR.%20FEYNMAN.PDF#page=2"
+        }
+      ]
+    },
+    {
+      "title": "系统之美",
+      "original": "Thinking in Systems: A Primer",
+      "year": "2008",
+      "era": "E6",
+      "author": "德内拉·梅多斯（美国），戴安娜·赖特编",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "科技"
+      ],
+      "summary": "系统行为常由积累、反馈和延迟共同造成，只盯眼前事件容易看漏问题的来源。",
+      "grade": "S",
+      "reading": "精读",
+      "why": "给一个反复出现的问题画出存量、流量和反馈环，标出反应延迟在哪里。",
+      "dating": "2008 年英文结集出版。",
+      "sources": [
+        {
+          "label": "Chelsea Green 出版社",
+          "url": "https://www.chelseagreen.com/product/thinking-in-systems/"
+        }
+      ]
+    },
+    {
+      "title": "思考，快与慢",
+      "original": "Thinking, Fast and Slow",
+      "year": "2011",
+      "era": "E6",
+      "author": "丹尼尔·卡尼曼（以色列／美国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "人性"
+      ],
+      "summary": "直觉会快速拿熟悉的线索替代难问题，在风险或不确定性面前值得重新检查判断依据。",
+      "grade": "S",
+      "reading": "选读",
+      "why": "结合基准率和过度自信两组例子，观察自己最常把哪个简单问题当作答案。",
+      "sources": [
+        {
+          "label": "麦克米伦出版社",
+          "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow/"
+        }
+      ]
+    },
+    {
+      "title": "反脆弱",
+      "original": "Antifragile: Things That Gain from Disorder",
+      "year": "2012",
+      "era": "E6",
+      "author": "纳西姆·尼古拉斯·塔勒布（黎巴嫩裔美国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "经济"
+      ],
+      "summary": "让试错损失可控并保留意外收益的空间，有些安排就能从波动中学习和改善。",
+      "grade": "A+",
+      "reading": "选读",
+      "why": "围绕可逆试错与不可逆损失画出不同情景，看看书中的概念在哪些情况下成立。",
+      "sources": [
+        {
+          "label": "企鹅兰登出版社",
+          "url": "https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/ebook/"
+        }
+      ]
+    },
+    {
+      "title": "策略思维",
+      "original": "Thinking Strategically: The Competitive Edge in Business, Politics, and Everyday Life",
+      "year": "1991",
+      "era": "E5",
+      "author": "阿维纳什·迪克西特（印度裔美国）、巴里·奈尔伯夫（美国）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "经济"
+      ],
+      "summary": "当结果取决于对手的行动，推演要从对方有哪些选择和会如何回应开始。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "把一个顺序博弈画成决策树，试着从最后一步往回推。",
+      "sources": [
+        {
+          "label": "坎特伯雷大学图书馆首版目录",
+          "url": "https://libcat.canterbury.ac.nz/Record/340533/Details?sid=58761486"
+        },
+        {
+          "label": "耶鲁大学作者著作页",
+          "url": "https://faculty.som.yale.edu/barrynalebuff/books/"
+        }
+      ]
+    },
+    {
+      "title": "算法之美",
+      "original": "Algorithms to Live By: The Computer Science of Human Decisions",
+      "year": "2016",
+      "era": "E6",
+      "author": "布莱恩·克里斯汀（美国）、汤姆·格里菲思（澳大利亚）",
+      "kind": "书",
+      "domains": [
+        "思考",
+        "程序"
+      ],
+      "summary": "排序、探索和何时停止都有成本，按自己的约束选策略能比盲目追求最优更有效。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "先看最优停止和探索利用两章，再把书里假设与自己的实际约束逐条对照。",
+      "sources": [
+        {
+          "label": "麦克米伦出版社",
+          "url": "https://us.macmillan.com/books/9781627790369/algorithmstoliveby/"
+        }
+      ]
+    },
+    {
+      "title": "微积分的力量",
+      "original": "Infinite Powers: How Calculus Reveals the Secrets of the Universe",
+      "year": "2019",
+      "era": "E6",
+      "author": "史蒂文·斯托加茨（美国）",
+      "kind": "书",
+      "domains": [
+        "科技",
+        "思考"
+      ],
+      "summary": "把连续变化切成足够小的段，再用极限汇总，可以从局部的变化规则推知整体行为。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "先跟着作者看速度与路程的关系，再对照求导和积分为什么互为逆操作。",
+      "sources": [
+        {
+          "label": "Atlantic Books 出版社",
+          "url": "https://atlantic-books.co.uk/book/infinite-powers/"
+        }
+      ]
+    },
+    {
+      "title": "清单革命",
+      "original": "The Checklist Manifesto: How to Get Things Right",
+      "year": "2009",
+      "era": "E6",
+      "author": "阿图·葛文德（美国）",
+      "kind": "书",
+      "domains": [
+        "技艺",
+        "思考"
+      ],
+      "summary": "在很多人协作的复杂任务里，把少量关键步骤写成可核对的清单，可以帮助团队避免常见遗漏。",
+      "grade": "A+",
+      "reading": "精读",
+      "why": "为自己常做的高风险任务写一张短清单，试运行后删去无助于核查的项。",
+      "sources": [
+        {
+          "label": "麦克米伦出版社精装版",
+          "url": "https://us.macmillan.com/books/9780805091748/thechecklistmanifesto/"
+        }
+      ]
+    },
+    {
+      "title": "埃隆·马斯克传",
+      "original": "Elon Musk",
+      "aliases": [
+        "埃隆马斯克传"
+      ],
+      "year": "2023",
+      "era": "E6",
+      "author": "沃尔特·艾萨克森（美国）",
+      "kind": "书",
+      "domains": [
+        "人文",
+        "科技",
+        "经济"
+      ],
+      "summary": "缩短反馈周期和反复追问约束来源能加快工程迭代，也会把风险和压力转移给不同的人。",
+      "grade": "A",
+      "reading": "选读",
+      "why": "并读火箭和工厂的决策案例，分别评估有效做法及其团队代价。",
+      "dating": "采用艾萨克森 2023 年英文传记版。",
+      "sources": [
+        {
+          "label": "西蒙与舒斯特出版社",
+          "url": "https://www.simonandschuster.com/books/Elon-Musk/Walter-Isaacson/9781982181284/"
+        }
+      ]
+    }
+  ]
+}

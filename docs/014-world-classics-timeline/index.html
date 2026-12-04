@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="沿六个时代浏览 270 部世界经典，按八个领域筛选，展开深度导读，沿五条主题路线跨时代阅读。">
+  <title>世界经典之作时间轴</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="timeline-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#reading">跳到时间线</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>世界经典</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#timeline" data-jump>全量时间线</a>
+        <a href="#routes" data-jump>主题阅读路线</a>
+        <a href="#insights" data-jump>时代认知跃迁</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="scope">公元前 800 年至当代</p>
+      <h1 id="page-title">世界经典之作<span>时间轴</span></h1>
+      <p class="intro-copy">沿六个时代阅读 270 部典籍、著作、论文与专栏。先看核心启发，再决定哪些值得精读。</p>
+      <a class="intro-approach" href="#approach" data-jump>我们的理解与关联阅读</a>
+    </section>
+
+    <div class="reading-layout" id="reading" tabindex="-1">
+      <aside class="era-sidebar" aria-label="年代导航">
+        <div class="sidebar-sticky">
+          <h2>年代目录</h2>
+          <nav id="era-nav" aria-label="六个时代"></nav>
+          <div class="mobile-era">
+            <label class="sr-only" for="era-jump">跳到时代</label>
+            <select id="era-jump"></select>
+          </div>
+          <div class="year-jump" id="year-control" hidden>
+            <label class="sr-only" for="year-jump">定位到年份</label>
+            <select id="year-jump"></select>
+          </div>
+        </div>
+      </aside>
+
+      <section class="chronicle" id="timeline" aria-label="世界经典全景时间线" tabindex="-1">
+        <details class="route-picker" id="routes">
+          <summary>主题阅读路线</summary>
+          <div class="route-list" id="route-list"></div>
+        </details>
+
+        <form class="filter-bar" id="filters" aria-label="筛选作品">
+          <label class="field search-field">
+            <span class="sr-only">搜索作品</span>
+            <input id="search" type="search" placeholder="搜索作品、作者或关键词">
+          </label>
+          <label class="field">
+            <span class="sr-only">按推荐等级筛选</span>
+            <select id="grade"><option value="">全部等级</option><option>S</option><option>A+</option><option>A</option></select>
+          </label>
+          <label class="field">
+            <span class="sr-only">按阅读建议筛选</span>
+            <select id="reading-mode">
+              <option value="">全部读法</option><option>精读</option><option>选读</option><option>了解思想</option>
+            </select>
+          </label>
+          <fieldset class="domain-filter">
+            <legend class="sr-only">按领域快捷筛选</legend>
+            <div class="domain-chips" id="domain-chips"></div>
+          </fieldset>
+        </form>
+
+        <div class="results-bar">
+          <p id="result-count" role="status"></p>
+          <div class="result-actions">
+            <button type="button" id="clear-filters" hidden>清除筛选</button>
+            <a href="#all-eras" data-jump id="show-all" hidden>全量浏览</a>
+            <a href="#timeline" data-jump id="first-work" hidden>跳到首部作品</a>
+          </div>
+        </div>
+        <div id="events" class="panorama"></div>
+        <noscript><p>启用 JavaScript 可浏览和筛选时间线。书目也可在 <a href="https://github.com/yydshly/20261204_codex_project/blob/main/projects/014-world-classics-timeline/source/catalog.md">270 部作品总表</a> 中查阅。</p></noscript>
+      </section>
+    </div>
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <header>
+        <h2 id="approach-title" tabindex="-1">我们的理解</h2>
+        <p>把典籍、著作、论文和专栏排在同一条时间线上，可以看到一个问题在不同处境下怎样被重新提出，也能据此决定哪部作品值得接着读。</p>
+      </header>
+      <div class="approach-grid">
+        <div>
+          <h3>把作品放回它面对的问题</h3>
+          <p>同一时期读《论语》和《理想国》，可以比较个人如何养成判断力，公共生活又依靠哪些约定。了解作品面对的社会处境，再判断哪些想法可以带到今天。</p>
+        </div>
+        <div>
+          <h3>从同一个问题跨时代读</h3>
+          <p>从《国富论》读到《置身事内》，可以追问分工、交易和制度各自怎样影响人的选择。五条主题路线把可对读的作品放在一起，便于比较它们各自在回答什么。</p>
+        </div>
+        <div>
+          <h3>让导读帮你决定怎么读</h3>
+          <p>每部作品从为什么值得读、三条核心思考和阅读门槛入手。先选一个想追的问题，再据此决定精读、选读或了解思想，最后回原文检验自己的理解。</p>
+        </div>
+      </div>
+      <nav class="related-reading" aria-labelledby="related-title">
+        <h3 id="related-title">关联阅读</h3>
+        <ul>
+          <li><a href="https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline?period=classics">思想经纬</a> · 从《论语》《孟子》回到先秦思想的争论和传承。</li>
+          <li><a href="https://yydshly.github.io/20261204_codex_project/010-world-technology-timeline/#event/shannon-information-1948">世界科技史</a> · 把《通信的数学理论》放回电子通信与计算技术的发展中对读。</li>
+          <li><a href="https://yydshly.github.io/20261204_codex_project/009-money-timeline/#timeline">钱的来路</a> · 用货币实物和支付实践继续理解市场交换与制度。</li>
+          <li><a href="https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline">技艺研究室</a> · 从《考工记》《天工开物》接读材料、尺度和造物方法。</li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/014-world-classics-timeline">项目与选编规则</a>
+      <a href="https://github.com/yydshly/20261204_codex_project/blob/main/projects/014-world-classics-timeline/source/catalog.md">270 部作品总表</a>
+      <a href="../index.html#project-014">返回研究库索引</a>
+      <a href="#top">回到页首</a>
+    </div>
+  </footer>
+</body>
+</html>
