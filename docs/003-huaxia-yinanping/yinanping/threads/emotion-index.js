@@ -77,7 +77,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "班超年老体衰，上书求归。班昭也向朝廷说明，她担心兄长病重、后续事务无人接手。",
     value: "守边的责任包括谁来换人、如何交接。班昭把清楚的担忧写进奏疏，争取让年老的兄长能在生前走上归途。",
     memory: "《后汉书》保存班超和班昭的文字，两个家人各自说出了对同一件事的担心。",
-    keywords: ["班超", "班昭", "求归", "玉门关"], sources: ["garrisonHanBan"],
+    keywords: ["班超", "班昭", "求归", "玉门关"], sources: ["garrisonHanBan", "garrisonBanReturnPlace"],
   },
   {
     record: "civilian-jin-changan-fathers", tones: ["longing", "grief", "dilemma"],
@@ -133,7 +133,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "李清照记夫妻曾共同搜书和校读，战乱南渡时清点携带物，反复取舍。这些东西既要占用路上的运力，也是他们共同生活的遗物。",
     value: "能否把收藏带走，取决于路、船、住处和战局。保存古物常要在这些实际条件下决定先护住哪一件。",
     memory: "《金石录后序》由李清照亲自回顾，既记早年阅读，也记迁徙中物件怎样散失。后人因此能从幸存的文字回看收藏的经历。",
-    keywords: ["李清照", "赵明诚", "金石录后序", "避兵"], sources: ["midLiQingzhao"],
+    keywords: ["李清照", "赵明诚", "金石录后序", "避兵"], sources: ["midLiQingzhao", "v33MidLiRegister"],
   },
   {
     record: "guard-yuan-anqing", tones: ["admiration", "grief", "dilemma"],

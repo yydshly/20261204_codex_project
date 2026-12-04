@@ -4,6 +4,7 @@ window.HUAXIA_THREADS.push({
   lead: "班超挂念生还，安西与北庭等待回音，钓鱼城的军民历经守城与政权交接。看一封奏疏怎样送到朝廷，也看守将离任、城围解开以后，人怎样继续生活。",
   sources: {
     garrisonHanBan: ["《后汉书》卷四十七 · 班超、班勇与梁慬", "https://zh.wikisource.org/zh-hans/後漢書/卷47#班超"],
+    garrisonBanReturnPlace: ["洛阳市纪委监委 · 班超还洛与归葬邙山", "https://www.lyjjw.gov.cn/sitesources/lysjwjcw/page_pc/xcjy/wh/article31e1d31dc4bb4419af9b569c7ee717fe.html"],
     garrisonTangMessages: ["《资治通鉴》卷二二七 · 建中二年安西、北庭遣使入朝", "https://zh.wikisource.org/zh-hans/資治通鑑/卷227"],
     garrisonTangRecall: ["《资治通鉴》卷二三一 · 兴元元年议安西、北庭去留", "https://zh.wikisource.org/zh-hans/資治通鑑/卷231"],
     garrisonTangAssembly: ["《唐会要》卷七十三 · 安西、北庭建置与改属", "https://zh.wikisource.org/zh-hans/唐會要/卷073#安西都护府"],

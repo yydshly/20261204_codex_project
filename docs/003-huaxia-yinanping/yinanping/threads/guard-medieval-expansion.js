@@ -464,7 +464,7 @@ window.HUAXIA_THREADS.push({
     },
     {
       id: "guard-medieval-yashan",
-      year: 1278,
+      year: 1279,
       era: "song-liao-jin",
       date: "南宋祥兴元至二年（1278—1279年）",
       title: "陆秀夫和张世杰退到崖山，船上还有哪些人",

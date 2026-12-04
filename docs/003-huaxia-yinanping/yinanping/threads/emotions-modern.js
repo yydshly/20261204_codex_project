@@ -13,6 +13,7 @@ window.HUAXIA_THREADS.push({
     emotionSunReporters: ["陈峰、王雷《我与“孙志刚”的2003》 · 记者回忆", "https://news.sina.com.cn/c/2003-12-22/14192438967.shtml"],
     emotionSunTrial: ["人民网2003年6月9日报道 · 广州法院一审认定和判决", "https://news.sina.com.cn/o/2003-06-09/1955203442s.shtml"],
     emotionSunDecree: ["国务院令第381号 · 救助管理办法和旧办法废止条款", "https://www.shanghai.gov.cn/nw10539/20200813/0001-10539_714.html"],
+    emotionSunRules: ["民政部令第24号 · 救助管理办法实施细则", "https://www.huangpi.gov.cn/fbjd_33/xxgkml/gysyjs/shbz_mh/shjz/202205/t20220509_1968145.html"],
     emotionWenchuanMa: ["财新记者现场报道 · 马元江在映秀获救", "https://china.caixin.com/m/2008-05-20/100058985.html"],
     emotionWenchuanYu: ["北方网记者现场报道 · 虞锦华在映秀获救", "https://news.enorth.com.cn/system/2008/05/19/003284595.shtml"],
     emotionWenchuanMourning: ["文化部办公厅 · 关于执行国务院全国哀悼日公告的通知", "https://zwgk.mct.gov.cn/zfxxgkml/qt/202012/t20201205_915286.html"],
@@ -57,9 +58,9 @@ window.HUAXIA_THREADS.push({
       sections: [
         { title: "人到了哪里，亲友要向不同机构打听", text: "孙志刚在广州工作。法院后来认定，他在3月17日晚被公安派出所错误收容并送到民政部门的中转站，次晚又被送往收容人员救治站。对亲友而言，找人先要弄清每次转送；人去世以后，他们还要问清交接发生了什么、谁留下了记录。", sources: ["emotionSunOriginal", "emotionSunTrial"] },
         { title: "把家属的疑问变成公众可以核对的事实", text: "《南方都市报》4月25日刊发调查。记者后来回忆他们如何查交接手续、身体检查记录和死亡证明。法院一审认定了孙志刚在被收容期间遭故意伤害致死，分别对伤害案和有关人员玩忽职守案作出判决。新闻调查和法院认定各自有可以回查的日期与材料。", sources: ["emotionSunOriginal", "emotionSunReporters", "emotionSunTrial"] },
-        { title: "同一年，法规怎样改变", text: "国务院6月公布新的救助管理办法，自8月1日施行。此前的收容遣送办法同时废止。新规定写明救助站不得拘禁或者变相拘禁受助人员。读到这里，可以把两件事放在一起看：一个家庭要求追责，城市救助制度也在当年改变了对个人行动自由的处理规则。", sources: ["emotionSunTrial", "emotionSunDecree"] },
+        { title: "同一年，法规怎样改变", text: "国务院6月公布新的救助管理办法，自8月1日施行。此前的收容遣送办法同时废止。新规定写明救助站不得拘禁或者变相拘禁受助人员。读到这里，可以把两件事放在一起看：一个家庭要求追责，城市救助制度也在当年改变了对个人行动自由的处理规则。", sources: ["emotionSunTrial", "emotionSunDecree", "emotionSunRules"] },
       ],
-      memory: { label: "原报道、采访手记与法规", text: "记者在同年手记里还记下孙志刚父亲后来打电话谈家常。与当年的报道、庭审消息和法令对读，读者能看到制度变化之前有一户具体的家庭。", sources: ["emotionSunOriginal", "emotionSunReporters", "emotionSunTrial", "emotionSunDecree"] },
+      memory: { label: "原报道、采访手记与法规", text: "记者在同年手记里还记下孙志刚父亲后来打电话谈家常。与当年的报道、庭审消息和法令对读，读者能看到制度变化之前有一户具体的家庭。", sources: ["emotionSunOriginal", "emotionSunReporters", "emotionSunTrial", "emotionSunDecree", "emotionSunRules"] },
     },
     {
       id: "emotion-modern-yingxiu-rescue", era: "modern", year: 2008, date: "2008年5月18—20日 · 映秀湾",
@@ -105,7 +106,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "收容、转送与救治经过了不同经手机构。对家人而言，要先弄清人去了哪里、发生了什么，才有可能追究各环节的责任。",
     value: "流动就业者同样需要人身自由和可追责的公共服务。新闻查证、司法认定与法规变动分别留下了几种可以回查的记录。",
     memory: "原报道和法令留下公众能追查的日期，记者手记让读者看到家属在事件之后还要怎样生活。",
-    keywords: ["孙志刚", "被收容者", "收容遣送", "救助管理", "孙六松"], sources: ["emotionSunOriginal", "emotionSunReporters", "emotionSunTrial", "emotionSunDecree"],
+    keywords: ["孙志刚", "被收容者", "收容遣送", "救助管理", "孙六松"], sources: ["emotionSunOriginal", "emotionSunReporters", "emotionSunTrial", "emotionSunDecree", "emotionSunRules"],
   },
   {
     record: "emotion-modern-yingxiu-rescue", tones: ["relief", "admiration", "grief"],

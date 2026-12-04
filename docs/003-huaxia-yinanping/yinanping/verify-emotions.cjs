@@ -91,6 +91,55 @@ function checkLabels(values, choices, highest, covered, id) {
   }
 }
 
+const roles = new Set(["帝王", "宗室", "官员", "将领", "士卒", "文人", "学者", "工匠", "商人", "农民",
+  "僧道", "医者", "女性家属", "平民", "其他"]);
+const genders = new Set(["male", "female", "unknown"]);
+function checkStoryMetadata(entry, id, year, required) {
+  if (required || entry.protagonists !== undefined) {
+    assert(Array.isArray(entry.protagonists) && entry.protagonists.length >= 1 && entry.protagonists.length <= 4,
+      id + " 的主要当事人应为 1—4 人");
+    for (const person of entry.protagonists) {
+      assert(nonempty(person.name) && roles.has(person.role) && genders.has(person.gender) && nonempty(person.group),
+        id + " 的主要当事人字段有误");
+    }
+  }
+  if (required || entry.visit !== undefined) {
+    assert(Array.isArray(entry.visit) && entry.visit.length, id + " 缺少今日寻迹");
+    for (const place of entry.visit) {
+      assert(nonempty(place.name) && nonempty(place.note), id + " 的寻迹名称或说明为空");
+      assert(Array.isArray(place.coords) && place.coords.length === 2 &&
+        place.coords.every(coordinate => Number.isFinite(coordinate) && +coordinate.toFixed(3) === coordinate),
+        id + " 的寻迹坐标应为最多三位小数的经度、纬度");
+      assert(place.overseas === undefined || typeof place.overseas === "boolean", id + " 的海外标识无效");
+      const [lon, lat] = place.coords;
+      assert(place.overseas ? Math.abs(lon) <= 180 && Math.abs(lat) <= 90 :
+        lon >= 70 && lon <= 140 && lat >= 15 && lat <= 55, id + " 的寻迹坐标超出范围");
+      checkSources([place.source], id + " 今日寻迹");
+    }
+  }
+  if (entry.month !== undefined || entry.day !== undefined) {
+    const { month, day } = entry;
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const monthLengths = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    assert(Number.isInteger(month) && Number.isInteger(day) && month >= 1 && month <= 12 &&
+      day >= 1 && day <= monthLengths[month - 1], id + " 的公历月日无效");
+  }
+  if ((required && entry.motifs.includes("loyalty-injustice")) || entry.rehabilitated !== undefined) {
+    const item = entry.rehabilitated;
+    assert(item && nonempty(item.what) && (item.year === null || Number.isInteger(item.year)),
+      id + " 的平反或追认字段无效");
+    if (item.year !== null) {
+      assert(nonempty(item.by), id + " 缺少平反或追认者");
+      checkSources([item.source], id + " 平反或追认");
+    }
+  }
+  if (entry.waiting !== undefined) {
+    const { from, to, what, outcome } = entry.waiting;
+    assert(Number.isInteger(from) && (to === null || (Number.isInteger(to) && to >= from)) &&
+      nonempty(what) && nonempty(outcome), id + " 的等待字段无效");
+  }
+}
+
 let quoteCount = 0;
 for (const entry of HUAXIA_EMOTION_STORIES) {
   const id = entry.record;
@@ -104,6 +153,9 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
   checkLabels(entry.tones, tones, 3, coveredTones, id);
   checkLabels(entry.motifs, motifs, 2, coveredMotifs, id);
   checkSources(entry.sources, id);
+  assert(new Set(entry.sources.map(key => HUAXIA_CHRONOLOGY.sources.get(key)[1].split("#")[0])).size >= 2,
+    id + " 缺少两个可区分的出处");
+  checkStoryMetadata(entry, id, entry.year ?? record.year ?? record.civilian?.year, id.startsWith("emotion-v4-"));
   assert(entry.legacy, id + " 缺少后世回响");
   for (const field of legacyFields) assert(nonempty(entry.legacy[field]), id + " 缺少传承字段 " + field);
   for (const field of ["honors", "laterVoices"]) {
@@ -113,6 +165,7 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
   if (entry.legacy.honors && entry.legacy.laterVoices) enrichedEntries.add(id);
   if (entry.quote) {
     assert(nonempty(entry.quote.text) && nonempty(entry.quote.by), id + " 引文缺少正文或署名");
+    assert([...entry.quote.text].length <= 40, id + " 引文超过 40 字");
     checkSources([entry.quote.source], id);
     quoteCount++;
   }

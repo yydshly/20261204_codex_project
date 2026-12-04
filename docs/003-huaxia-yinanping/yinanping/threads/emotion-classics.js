@@ -58,7 +58,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "苏武留在匈奴，李陵战败投降。误报和朝廷追责牵连李陵家属，苏武归来时随行人已经很少。",
     value: "守节、活下去和守住家人在边地可以发生冲突。可以从扣留、归降、族诛与交涉逐段读两人的处境。",
     memory: "《汉书》把他们写在同卷。后世节义评议很强，家人与同队士卒的话有大段空白。",
-    keywords: ["苏武", "李陵", "归汉", "使节"], sources: ["returnHanLiSu"], echoes: ["sima-qian-shiji"],
+    keywords: ["苏武", "李陵", "归汉", "使节"], sources: ["returnHanLiSu", "v33EaZhengqi"], echoes: ["sima-qian-shiji"],
   },
   {
     record: "sima-qian-shiji", year: -99, date: "前99年起 · 李陵事件与此后著史",

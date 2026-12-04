@@ -153,7 +153,7 @@ window.HUAXIA_THREADS.push({
     {
       id: "guard-yuan-linan",
       year: 1274,
-      era: "yuan",
+      era: "song-liao-jin",
       date: "1274—1276年 · 元至元十一至十三年",
       title: "伯颜渡江到临安，受降以后谁护城，谁还能归家",
       brief: "丁家洲战败后，南宋对临安的防务逐步失去支撑。元军受降，重新分派驻守和钱粮管理，部分募兵获准离开。",
