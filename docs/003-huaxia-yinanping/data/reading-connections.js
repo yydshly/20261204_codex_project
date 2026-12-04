@@ -1,5 +1,11 @@
 window.HISTORY_READING.push({
   sources: {
+    fYeFamily: ["《中国艺术报》｜叶家后人口述与旅川家书","https://www.chinawriter.com.cn/n1/2017/1115/c403994-29648222.html"],
+    fYeLetters: ["苏州市地方志编纂委员会办公室｜叶圣陶与上海友人战时往来书信","https://dfzb.suzhou.gov.cn/dfzb/fzxh/201001/1a70883ee6cf4b9c912df1372bcc4093.shtml"],
+    fYeTeaching: ["叶圣陶研究会｜川中教学编书与1946年回沪","https://www.mj.org.cn/zsjg/ystyjh/yjlw/201911/t20191126_132458.htm"],
+    fThreeGorgesLand: ["《生态与农村环境学报》｜秭归、兴山、巴东的耕地与移民调查","https://www.ere.ac.cn/article/id/8554?viewType=citedby-info"],
+    fBoxerEvacuees: ["关西大学机构库｜1900年京津至上海的船次与被救者名录","https://kansai-u.repo.nii.ac.jp/record/5343/files/KU-1100-20060731-01.pdf#page=5"],
+    fSogdianLetter: ["《考古与文物》｜敦煌以西烽燧所出古粟特文二号信札","https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/kgyww/kgyw2003/0305pdf/030514.pdf#page=1"],
     rcZheng: ["李令福《论秦郑国渠灌区的发展与演变》", "https://agri-history.ihns.ac.cn/books/aa15.htm"],
     rcSong: ["《宋史》卷九十七《河渠志·盐官海水》", "https://zh.wikisource.org/wiki/宋史/卷097#鹽官海水"],
     rcDongtingGeo: ["《地理学报》｜清末以来洞庭湖区通江湖泊的时空演变", "https://www.geog.com.cn/CN/abstract/article/0375-5444/48302"],
@@ -10,9 +16,10 @@ window.HISTORY_READING.push({
       id: "gap-frontier-incursions",
       title: "外来侵扰与边疆冲突还缺哪些",
       covered: "已有秦汉与匈奴、隋唐边疆、宋辽夏金、明代北边与海疆、晚清侵华战争和民国抗战等代表条目。另有邢卫救援、东汉永初边郡内迁、辽与高丽交兵、北宋与大越交战、牡丹社事件、海兰泡与六十四屯居民逃难、济南惨案及撤兵的个案。",
-      missing: "部分战事仍难追到同一户人家的去向。可继续寻找迁入地的口粮和田宅登记、旧城修葺的劳役账目，以及受损商户是否获赔、雇工能否返业的记录。",
+      missing: "补入1900年京津至上海救援船次与被救居民名录。名单可查上船者的去向，迁入地口粮、住房与战后返回仍待逐人核对。",
       materials: "将交战方记载、地方档案、条约和遗址互相对照。先秦的旧称按当时语境读。考古可描述城墙和损毁，识别来攻者还要看铭文或文字材料。",
       links: [
+        { label: "从京津到上海，撤离名单能追到哪一步", href: "#reading/read-boxer-evacuation-rosters" },
         {label: "到对抗史按时期查外战与边防", href: "conflicts/index.html#frontier"},
         {label: "狄人攻邢、卫与诸侯救援", href: "#story/spring-xing-wei-relief"},
         {label: "北宋与大越李朝交战：钦、廉、邕失守", href: "#story/song-dai-viet-yongzhou"},
@@ -27,9 +34,10 @@ window.HISTORY_READING.push({
       id: "gap-wartime-households",
       title: "战乱过后，谁回得了家",
       covered: "已有淮南渡江、刘宋侨民课租、北魏灾民登记和唐代淮西行县安置。明末辽民案例又追到了登莱接渡、赈款核查、武清按户安排生计和登莱置地建屋的讨论。",
-      missing: "缺少能对上姓名、住处和地块的连续材料。现有记载多能确认迁往哪里、谁经手接济，仍难追同一户的亲属去留、返乡是否取回旧田，以及多年后靠什么营生。",
+      missing: "补入叶圣陶一家从上海入川、战后沿江东返的书信和家人口述。现能核对家庭去留与返城，仍缺住处、钱粮和田宅凭据；普通农户的返乡还田另待连续档案。",
       materials: "同一州县可核对的户口册、墓志、难民名册、学校名录和田产文书。重建时把户籍减少和人口实际减少分别估计。",
       links: [
+        { label: "叶圣陶一家怎样入川，又怎样回到上海", href: "#reading/read-ye-family-war-and-return" },
         {label: "辽阳失守后，逃难的人怎样安顿", href: "#chapter/research-liaodong-refugee-resettlement"},
         {label: "新安复界后怎样恢复耕作和窑业", href: "#chapter/research-xinan-return-and-reopening"},
         {label: "比较返乡还田和异地安置", href: "#reading/read-return-home-or-resettle"},
@@ -43,9 +51,10 @@ window.HISTORY_READING.push({
       id: "gap-cross-language-networks",
       title: "跨语言交流怎样进入普通人的生活",
       covered: "元代居庸关六体石刻保存了宗教文本与多种文字，明代《坤舆万国全图》留下地图知识怎样被译成汉文的痕迹。",
-      missing: "本站已有的实例多依赖纪念碑和存世印本。边地村镇的双语者、商旅、移民、口译者和不同语言的读者，怎样传递、改写或拒绝一种知识，尚缺连续故事。",
+      missing: "补入古粟特文二号信札，可看商人怎样用另一种语言把洛阳战讯传往中亚。仍缺信件在中途怎样口译和改写，以及收信人反应。",
       materials: "并排保存不同语种碑文和同一文本的多个印本，再用驿站文书、商旅书信、领航记或日记核对传播路线与读者。",
       links: [
+        { label: "一封粟特商人书信怎样记洛阳失守", href: "#reading/read-sogdian-letter-luoyang" },
         {label: "居庸关六体石刻", href: "#perspective/perspective-yuan-juyongguan-six-scripts"},
         {label: "汉文世界地图", href: "#culture/culture-ming-ricci-map"}
       ]
@@ -54,9 +63,10 @@ window.HISTORY_READING.push({
       id: "gap-belief-and-cultural-practice",
       title: "观念与信仰怎样变成日常做法",
       covered: "本站有敦煌燃灯文书和清代中秋年画，分别留下活动分工和家庭节俗形象。",
-      missing: "仍缺少同一节庆、信仰或道德观念在不同地方、阶层和世代中的实际做法。经典和礼书提出的规范、戏曲和年画讲述的场景、参与者真做过的事情需要并读。",
+      missing: "补入乾隆朝先蚕礼图与农桑宣教材料。知道宫廷怎样分配礼仪角色和传播图样，仍缺地方祭祀账、织户与妇女自述来核对日常实际。",
       materials: "把县志风俗条、仪式账簿、寺庙碑记、戏本、日记和口述材料按地名与年代对照，查谁主持、谁出力、谁被排除，以及实践怎样变化。",
       links: [
+        { label: "先蚕礼和耕织图，怎样把农桑观念传出去", href: "#reading/read-qing-silkworm-rites-and-work" },
         {label: "敦煌燃灯的分工", href: "#perspective/evidence-dunhuang-lamp-assignments"},
         {label: "清代杨柳青年画里的中秋", href: "#culture/culture-qing-rabbit-festival-print"}
       ]
@@ -65,15 +75,175 @@ window.HISTORY_READING.push({
       id: "gap-environment-benefits-and-costs",
       title: "环境变了以后，收益和成本落到谁身上",
       covered: "已有案例给出了都江堰灌溉面积的统计口径，也收录长江禁捕及退捕渔民的生计问题。",
-      missing: "本站需要把工程或保护政策的环境指标与家庭生活对照。总灌溉面积增加后渠尾能否及时用水，鱼类资源变化时退捕家庭能否稳定转业，都要回到具体人群核查。",
+      missing: "补入三峡库首秭归、兴山、巴东的耕地统计与移民调查。可并读工程影响和住户评价，仍待自然条件、分组收入、生产成本与补偿的同户连续材料。",
       materials: "用相同年份和行政边界配对水文站数据、渠道水簿、住户访谈、收入支出、补偿与社保记录，另列上游和下游或参与和未参与家庭。",
       links: [
+        { label: "水利改变土地以后，村民承担哪些成本", href: "#reading/read-reservoir-land-and-household-costs" },
         {label: "都江堰灌区怎样计量", href: "#perspective/evidence-dujiangyan-irrigation-measurement"},
         {label: "长江禁捕与渔民转产", href: "#environment/environment-yangtze-fishing-ban"}
       ]
     }
   ],
   comparisons: [
+    {
+      "id": "read-ye-family-war-and-return",
+      "eras": [
+        "republic"
+      ],
+      "title": "叶圣陶一家怎样入川，又怎样回到上海",
+      "question": "能把同一个家庭离开、留在内地和战后回城串起来吗？",
+      "stages": [
+        {
+          "period": "1937—1945年 · 上海、汉口、四川",
+          "title": "入川后靠教学、出版维持生计",
+          "text": "抗战爆发后，叶圣陶带家属经汉口等地入川。他在重庆、成都工作。给上海友人的书信记录在川生活与出版联系；有几封信也能填补部分战时日记散失留下的空白。",
+          "href": "#chapter/research-republic-postwar-transition",
+          "sources": [
+            "fYeFamily",
+            "fYeLetters",
+            "fYeTeaching"
+          ]
+        },
+        {
+          "period": "1945年12月—1946年2月 · 重庆至上海",
+          "title": "三代人乘船东下",
+          "text": "战后买票不易。家人口述记一家三代七口乘木船顺江返沪。地方记述和教育工作记述可以对上1946年初抵沪，随后他参与教材编写和教师进修事务。",
+          "href": "#chapter/research-republic-postwar-transition",
+          "sources": [
+            "fYeFamily",
+            "fYeLetters",
+            "fYeTeaching"
+          ]
+        }
+      ],
+      "takeaway": "书信、亲历家人的口述和工作年表可以三方对读，拼出一个家庭逃难和返城的先后。",
+      "limits": "这是有出版与教育职业网络的一家。现有材料不足以核田租、物资消费、其他家人的工作或更广人群的返乡比例。"
+    },
+    {
+      "id": "read-boxer-evacuation-rosters",
+      "eras": [
+        "late-qing",
+        "republic"
+      ],
+      "title": "从京津到上海，撤离名单能追到哪一步",
+      "question": "遭战事侵扰之后，如何核对船只、离开的人，以及他们后来能否再安家？",
+      "stages": [
+        {
+          "period": "1900年 · 京津至上海",
+          "title": "报纸分船次报载被救官民",
+          "text": "救清善会组织撤离，研究逐项列出《申报》《新闻报》《中外日报》刊载的日期与船次。按名单勾稽，可查若干被救者何时离开以及经谁组织。",
+          "href": "#era/late-qing",
+          "sources": [
+            "fBoxerEvacuees"
+          ]
+        },
+        {
+          "period": "1937年 · 上海",
+          "title": "收容所记录的又是一段人流",
+          "text": "机构报告分别列收容所、原居区域与人数。船次名单适合追行程，收容所记录适合确认是否得到某处援助，二者所能说明的家庭处境不同。",
+          "href": "#era/republic",
+          "sources": [
+            "fShanghaiRefugees"
+          ]
+        }
+      ],
+      "takeaway": "把行动拆成离开、抵达、接济和重新谋生，逐段寻找有姓名或出入日期的材料。",
+      "limits": "这两批材料年代、战场和身份不同，登记遗漏及离开接济点以后的处境尚无同户连续记录。"
+    },
+    {
+      "id": "read-sogdian-letter-luoyang",
+      "eras": [
+        "three-jin-north-south"
+      ],
+      "title": "一封粟特商人书信怎样记洛阳失守",
+      "question": "商人和编年史记同一场动乱时，分别选择了哪些消息？",
+      "stages": [
+        {
+          "period": "约313—314年 · 河西至撒马尔罕",
+          "title": "商人把战讯和货讯写进同一个邮包",
+          "text": "敦煌以西烽燧保存的二号信，写者向西方商伴报告洛阳等地的战事和道路消息，也谈到商人、商品与联系。纸件与包裹提供了寄递实践的线索。",
+          "href": "#story/jin-princes-yongjia",
+          "sources": [
+            "fSogdianLetter"
+          ]
+        },
+        {
+          "period": "311年及前后 · 中原",
+          "title": "后世汉文史书沿政治与军事时序记事",
+          "text": "《资治通鉴》把洛阳告急、征援无着和汉军攻城放在西晋朝廷的时序中。粟特信的目的是向商伴传递处境，地名、消息来源和纪年要逐一对应。",
+          "href": "#story/jin-princes-yongjia",
+          "sources": [
+            "cJinLuoyang",
+            "fSogdianLetter"
+          ]
+        }
+      ],
+      "takeaway": "比较不同语言的记录，要先分别辨认作者、受众、传递路线和撰写时间。",
+      "limits": "信件在烽燧留存，是否曾送达、沿路谁传译及收信回应仍未知。"
+    },
+    {
+      "id": "read-qing-silkworm-rites-and-work",
+      "eras": [
+        "qing"
+      ],
+      "title": "先蚕礼和耕织图，怎样把农桑观念传出去",
+      "question": "宫中典礼和传下来的图像，可以告诉我们多少织户的实际工作？",
+      "stages": [
+        {
+          "period": "乾隆朝 · 宫廷",
+          "title": "用先蚕礼安排主持者、仪式与展示",
+          "text": "宫廷组织亲蚕礼并图绘相关场景。故宫研究追画框和画中各礼仪程序，强调其中的礼制身份、秩序与农桑观念。",
+          "href": "#era/qing",
+          "sources": [
+            "eQingSweetPotato"
+          ]
+        },
+        {
+          "period": "乾隆朝 · 图样与民食教示",
+          "title": "宫廷图样扩展到不同器物，劝种又另用刊本",
+          "text": "《耕织图》和《棉花图》被用到绘画、瓷器及屏风等器物。与礼仪图像并行的还有官府刊发种薯方法备荒，各自指向不同读者与实践。",
+          "href": "#environment/environment-qing-mountain-crops-erosion",
+          "sources": [
+            "eQingSweetPotato"
+          ]
+        }
+      ],
+      "takeaway": "礼仪、图像和刊本可见制度如何传播观念，要把劳动强度和谁实际参与交给其他同地材料证明。",
+      "limits": "例子主要来自清宫和官署。地方社会怎样做仪式、怎样在家织作，仍缺可配对的日记、账簿与口述。"
+    },
+    {
+      "id": "read-reservoir-land-and-household-costs",
+      "eras": [
+        "qing",
+        "modern"
+      ],
+      "title": "水利改变土地以后，村民承担哪些成本",
+      "question": "改变来水、河道或水库面积，怎样同时看工程数据和家庭生计？",
+      "stages": [
+        {
+          "period": "清代 · 黄河与运河",
+          "title": "保漕工程与沿河田庐各有风险",
+          "text": "清口一带的河工同时关系漕船、水势和附近田庐。工程的目标包括让船能通行，乡村仍反复面对决口、淤积和住房田产损失。",
+          "href": "#environment/environment-qing-yellow-canal-grain",
+          "sources": [
+            "eQingYellowTransport",
+            "eQingCanalRecord"
+          ]
+        },
+        {
+          "period": "三峡库首 · 秭归、兴山、巴东",
+          "title": "低地耕地减少，住户对生活条件有不同观察",
+          "text": "乡镇统计和访问表明部分低海拔耕地淹没，交通和居住条件在调查中有所改善。调查还记录农村废弃物处理与灾害等生态问题。将住户意见和耕地变动并排读，才知道分别回答了什么。",
+          "href": "#reading/guided-modern-distribution",
+          "sources": [
+            "fThreeGorgesLand",
+            "fKaixianResettle"
+          ]
+        }
+      ],
+      "takeaway": "用一个流域的实测、地块和家庭材料分别解释环境改变、资源变化与实际生活结果。",
+      "limits": "旧河工和现代水库对应的工程尺度、受益范围及安置制度不同，材料不能互相替代。"
+    },
     {
       id: "read-return-home-or-resettle",
       title: "逃难之后，怎样重新过日子",
