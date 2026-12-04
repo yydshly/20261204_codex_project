@@ -1,0 +1,91 @@
+.structure-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.structure-diagram-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.structure-panel {
+  min-width: 0;
+  padding: 8px 10px 5px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.structure-panel p {
+  margin: 0;
+  color: var(--green);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.structure-panel svg {
+  display: block;
+  width: min(100%, 224px);
+  height: auto;
+  margin-inline: auto;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.structure-panel svg text {
+  fill: var(--green);
+  font: 700 10px var(--sans);
+  text-anchor: middle;
+}
+
+.structure-fabric,
+.structure-support,
+.structure-silhouette {
+  stroke: var(--green);
+  stroke-width: 1.35;
+}
+
+.structure-fabric { fill: #ece2ce; }
+.structure-support { fill: var(--light-green); }
+.structure-silhouette { fill: #f4eee2; }
+
+.structure-focus-fill {
+  fill: #f0d1bf;
+  stroke: var(--red);
+  stroke-width: 1.35;
+}
+
+.structure-accent,
+.structure-weave,
+.structure-dash {
+  fill: none;
+}
+
+.structure-accent {
+  stroke: var(--red);
+  stroke-width: 1.7;
+}
+
+.structure-weave {
+  stroke: #8b7763;
+  stroke-width: 0.9;
+}
+
+.structure-dash {
+  stroke: var(--muted);
+  stroke-width: 1.1;
+}
+
+.structure-dash,
+.structure-dashed { stroke-dasharray: 3 3; }
+
+@media (max-width: 430px) {
+  .structure-diagram-three { grid-template-columns: 1fr; }
+  .structure-panel { padding-inline: 5px; }
+  .structure-diagram-three svg { width: min(100%, 164px); }
+}
+
+@media (max-width: 350px) {
+  .structure-diagram { grid-template-columns: 1fr; }
+}

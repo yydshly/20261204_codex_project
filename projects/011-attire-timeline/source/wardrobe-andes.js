@@ -1,0 +1,68 @@
+const andesWardrobes = [
+  {
+    id: "inca-cusco-early-16th",
+    label: "16世纪初 · 印加高地",
+    period: "约1500—1530年代初",
+    place: "安第斯 · 库斯科与帝国高地",
+    basis: "近同时期 · 安第斯编年史、征服初期记述与存世衣物",
+    note: "同样是套穿的无袖束衣，高地耕作者、帝国队列侍从和君主的织料、纹样以及取得衣物的途径都有区别。受选纺织者的衣裙则展示了肩针固定矩形织物的办法，也把制作衣物的劳动纳入对照。四种身份来自不同场景，部分轮廓参考约1615年的安第斯手稿追述。",
+    figures: [
+      {
+        role: "ordinary", roleLabel: "高地农事", title: "穿粗织束衣的高地耕作者", entry: "inca-highland-everyday",
+        datePlace: "约16世纪初 · 印加高地（约1615年图像追录）",
+        occasion: "高地日常耕作",
+        material: "用近本色的粗纺骆驼科纤维表现便于维护的日常织物。家庭能取得哪些毛线和染料，会影响这类衣物的厚度与配色。",
+        wearing: "不束腰的直身无袖束衣（unku）套在腰布外，外加一方可随天气取下的披布。及膝衣摆留下翻土、行走所需的腿部活动余量。",
+        headFeet: "素织头带用来约束头发，头带形状按同期织物做法示意。露趾凉鞋以皮底与窄带固定足部，带子布局参照实物和同类鞋履。",
+        evidence: "瓜曼·波马约1615年的开土图留下了农事和衣着轮廓。皮带凉鞋另有存物依据。所画站姿、披布搭法、颜色和鞋带细部是复原选择。",
+        sources: [
+          ["瓜曼·波马 · 《新编年史与善政》第1153页开土图", "https://commons.wikimedia.org/wiki/File:Guam%C3%A1n_Poma_1615_1153_agosto.png"],
+          ["史密森尼国家美洲印第安人博物馆 · 推定印加皮凉鞋", "https://americanindian.si.edu/collections-search/object/NMAI_203683"],
+          ["Christine D. Beaule · 安第斯高地殖民前后原住民服饰研究", "https://doi.org/10.4067/S0718-10432018005001301"],
+        ],
+      },
+      {
+        role: "court", roleLabel: "受选纺织者", title: "拿纺锤的受选女性（aclla）", entry: "inca-aclla-textiles",
+        datePlace: "约16世纪初 · 印加受选女性居所（约1615年图像追录）",
+        occasion: "受组织的纺线劳动",
+        material: "裹衣与肩披用致密织物表现。帝国组织一些受选女性纺织供宫廷、礼仪等使用的精布，她们身上的确切纤维和染色未详。",
+        wearing: "到踝的长裹衣（anaku）靠肩部和腰带收拢。肩披（lliklla）在胸前以圆头金属针相联，织带（chumpi）固定腰身。",
+        headFeet: "长发披下，参考手稿纺线段落。平底皮凉鞋借用安第斯高地同类鞋履作全身搭配示意。",
+        evidence: "瓜曼·波马手稿第298页描绘受选女性及其监督者，图中服装可对照肩针实物。此处呈现一位成年纺织者，站姿、色彩和鞋履为复原选择。",
+        sources: [
+          ["丹麦皇家图书馆 · 约1615年手稿第298页", "https://permalink.kb.dk/permalink/2006/manus/253/eng/298/"],
+          ["《ABE Journal》· 受选女性居所与原住民图像原始研究", "https://doi.org/10.4000/16dnd"],
+          met(309229, "安第斯服装肩针 tupu"),
+        ],
+      },
+      {
+        role: "official", roleLabel: "帝国队列", title: "卡哈马卡会见队列的印加侍从", entry: "inca-tunic",
+        datePlace: "1532年 · 卡哈马卡（近同期馆藏束衣参照）",
+        occasion: "随王进入会见队列",
+        material: "用高规格骆驼科纤维精织成大块黑白棋格，肩部有红色 V 纹和刺绣边。醒目的纹样让列队人员相隔一段距离也能辨认。",
+        wearing: "直筒的无袖束衣从头套入，不束腰，穿在腰布外。国家控制部分精织束衣的生产与分配，可用作服役奖励或政治赠礼。",
+        headFeet: "朴素头带和皮底系带凉鞋参考安第斯同类用物。1532年记述提供队列的棋格衣线索，未逐项描述帽鞋。",
+        evidence: "西班牙征服者随员赫雷斯记载，1532年阿塔瓦尔帕进入卡哈马卡广场时，走在队伍前面清理道路的一队人穿着棋格服。图按大都会艺术博物馆的存世束衣补足黑白配色、红色领肩和收边。",
+        sources: [
+          met(751901, "黑白棋格束衣 2017.674 与1532年服装记述"),
+          ["赫雷斯《征服秘鲁实录》· 段落071022", "https://intiyana.org/bibliodig/files/original/f589ccf5180f687325f7ab56f0b2b958e1f63187.pdf"],
+          ["史密森尼国家美洲印第安人博物馆 · 推定印加皮凉鞋", "https://americanindian.si.edu/collections-search/object/NMAI_203683"],
+        ],
+      },
+      {
+        role: "royal", roleLabel: "君主礼装", title: "佩红流苏的印加君主礼装", entry: "inca-royal-toqapu",
+        datePlace: "15世纪中叶至16世纪前期 · 安第斯（馆藏束衣断代）",
+        occasion: "君主礼仪与政治会见",
+        material: "依据满幅彩格束衣，使用棉经与染色骆驼科细毛纬线的细密效果。小格彩纹体现选料、染色、精细织造所需的工时和穿用权限。",
+        wearing: "矩形布对折，两侧缝合并留出臂孔，形成及膝的无袖衣。满幅小格纹（t’oqapu）铺在主要看面上，高等级穿者的常见用法也包括集中装点领口或腰部。",
+        headFeet: "贴额的织带垂红流苏（mascaypacha），配圆盘耳饰。低平带状凉鞋参考手稿轮廓和同类鞋履，鞋带配色为复原选择。",
+        evidence: "衣形和配色参考敦巴顿橡树园的满幅格纹束衣，馆方认为可能由君主穿用。冠饰和耳饰参考瓜曼·波马的君主图。图中容貌与搭配为综合复原。",
+        sources: [
+          ["敦巴顿橡树园 · 满幅 t’oqapu 束衣 PC.B.518", "https://museum.doaks.org/objects-1/info/23071"],
+          ["丹麦皇家图书馆 · 瓜曼·波马手稿第86页君主图", "https://permalink.kb.dk/permalink/2006/manus/253/eng/86/"],
+          ["Christine D. Beaule · 安第斯服饰研究与君主流苏", "https://doi.org/10.4067/S0718-10432018005001301"],
+        ],
+      },
+    ],
+  },
+];

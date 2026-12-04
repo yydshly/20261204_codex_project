@@ -1,0 +1,43 @@
+const childrenWardrobes = [
+  {
+    id: "egypt-child-tunics",
+    label: "埃及儿童 · 童袍的系结与叠穿",
+    shortLabel: "4—9世纪埃及",
+    period: "4—9世纪 · 各件馆藏断代",
+    place: "埃及",
+    basis: "同一地区相近阶段 · 三件存世童衣",
+    note: "比较左肩系结的平纹袍、可叠穿的紫色织带袍，以及有帽子的厚羊毛袍。三件衣物断代有重叠，孩子的面貌、鞋履与家庭身份没有随衣物留下。图中的全身穿搭用于观察裁剪、加衣和防护。",
+    figures: [
+      {
+        role: "unknown", roleLabel: "出土童衣 · 身份未详", title: "穿左肩系结短袍的孩子", entry: "linen-tunic",
+        datePlace: "5—9世纪 · 埃及", occasion: "日常套穿示意",
+        material: "馆方记录亚麻和羊毛平纹织物，袍身的沙色反映实物现在的外观。",
+        wearing: "小圆领接左肩开口，用绳系合。肩上可以打开，便于套过头部。",
+        headFeet: "短发与平底皮凉鞋用来补齐穿用情境，原衣没有对应帽鞋可核。",
+        evidence: "藏品实物保留短袖、系绳和衣长比例。图中在儿童身上的长度、鞋履、发式与具体年龄为推测。",
+        sources: [met(443530, "左肩系合的埃及儿童短袍")],
+      },
+      {
+        role: "unknown", roleLabel: "出土童衣 · 身份未详", title: "穿双织带外袍的孩子", entry: "egypt-clavi-child-tunic",
+        datePlace: "4—7世纪 · 埃及哈里杰绿洲", occasion: "无袖袍叠穿示意",
+        material: "本色亚麻地上有两条深紫色羊毛织带，衣身侧缘留有流苏。",
+        wearing: "宽身和横向领口取自实物。按馆方解释，图中在无袖袍里加长袖内衣，侧边仍可随手臂活动。",
+        headFeet: "蓬松短发与朴素皮鞋为复原选择。领部、袖子与内层一同观察更容易看懂两件如何交叠。",
+        evidence: "实物能确定外衣纹带、纤维与敞开的侧边。内搭长度、颜色、身形和鞋帽为推测。",
+        sources: [met(475107, "哈里杰绿洲无袖童袍")],
+      },
+      {
+        role: "unknown", roleLabel: "出土童衣 · 身份未详", title: "穿绿羊毛兜帽袍的孩子", entry: "egypt-child-wool-hood",
+        datePlace: "600—900年 · 埃及（馆方归属）", occasion: "户外隔风沙和冷热的叠穿示意",
+        material: "绿色平纹羊毛为衣地，加紫色及本色织带，衣摆和帽缘缀流苏。",
+        wearing: "厚羊毛衣套在较轻的内衣外。加上兜帽，出门时可以同时护住躯干和头部。",
+        headFeet: "兜帽来自童袍实物。深色低帮皮鞋和露出内层的长度属于情境复原。",
+        evidence: "帽子另织并缝在衣上，衣色和袖带有实物依据。图里的鞋子、穿用年龄和户外场合为示意。",
+        sources: [met(448173, "绿色羊毛兜帽童袍")],
+      },
+    ],
+  },
+  songChildrenWardrobe,
+  dutchChildrenWardrobe,
+  qingChildrenWardrobe,
+];

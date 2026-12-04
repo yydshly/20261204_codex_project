@@ -1,0 +1,63 @@
+const hanWardrobe = {
+  id: "han-eastern",
+  label: "东汉 · 劳作、仕宦与祭礼",
+  period: "公元25—220年 · 大祭冠服以59年起为例",
+  place: "巴蜀、齐鲁与洛阳礼制",
+  basis: "同一王朝 · 画像砖、画像石与冠服记载",
+  note: "农人和制盐工参考巴蜀画像砖，文官参考齐鲁画像与冠服记载，皇帝一栏展示明帝以后天地、明堂大祭所用的礼服。把他们并排，可以比较短衣便于劳动、冠与绶标识职秩、冕服的章纹与佩玉服务祭礼的不同用途。",
+  figures: [
+    {
+      role: "ordinary", roleLabel: "普通农人", title: "收获画像中的刈谷农人", entry: "han-bashu-labor-clothes",
+      datePlace: "东汉 · 四川大邑收获画像砖",
+      occasion: "田间收割穗谷",
+      material: "粗纹素布用来表现日常劳动衣的质地。画像砖可辨人物轮廓，图中灰褐色、布料粗细及具体纤维均为推测。",
+      wearing: "交叠上衣以窄带拢住，衣摆收在膝上，下身露出小腿。短袖口、较短衣摆能留出弯腰割谷和跨步的余量。上衣的搭扣和裤长为复原选择。",
+      headFeet: "图中束发，不另加高冠，露足用来示意田间劳作。画面尺度有限，发式和是否穿鞋以示意处理。",
+      evidence: "四川出土的东汉弋射收获画像砖下部刻出割谷和提食具的人物。形象可说明劳动分工与衣长，原砖无法确定其姓名、收入和原衣的颜色。",
+      sources: [
+        ["四川大学博物馆 · 汉代弋射画像砖", "https://sum.scu.edu.cn/info/1150/2166.htm"],
+        ["四川博物院 · 大邑出土收获戈射画像砖", "https://artsandculture.google.com/asset/brick-relief-of-harvest-and-bird-hunting-unknown/rQHzgAFcs8W4Sg?hl=zh-cn"],
+      ],
+    },
+    {
+      role: "ordinary", roleLabel: "制盐工匠", title: "在井架上提卤的制盐工", entry: "han-bashu-labor-clothes",
+      datePlace: "东汉 · 四川制盐画像砖",
+      occasion: "井架上提取卤水",
+      material: "以无明显光泽的深褐布表现穿用与磨损，布料具体纤维与染色无直接证据。盐业图能辨工序与姿势，衣面只留下大致形状。",
+      wearing: "上衣在腰间束起，前臂和小腿留出活动余量，方便扶架、提卤和移动。图中以短衣、及小腿的下装和提桶代表井架上的工序。具体剪裁和站姿为复原选择。",
+      headFeet: "简窄的布头带和编织草履为示意，两侧扎绳表现鞋底如何系在脚上。原图未清楚呈现足部的材质和固定方式。",
+      evidence: "四川博物院的东汉制盐画像砖刻有井架、辘轳、吊桶、引卤竹笕、灶釜和分工劳作的人物。复原借其中汲卤者代表技术工种，手中小桶为画面比例调整。",
+      sources: [
+        ["四川博物院 · 东汉制盐画像砖拓片", "https://artsandculture.google.com/asset/rubbing-of-the-brick-relief-of-salt-making/jQEBF_TPHlUX8A?hl=zh-cn"],
+        ["成都博物馆 · 汉代画像砖中的制盐与劳作", "https://www.cdmuseum.com/xinwen/202011/1769.html"],
+      ],
+    },
+    {
+      role: "official", roleLabel: "文官朝服", title: "戴进贤冠的东汉文官", entry: "han-court-caps",
+      datePlace: "东汉 · 冠服记载与山东沂南画像石",
+      occasion: "文官履职的正式场合",
+      material: "深色细织物表现文官单衣的平整垂坠，领袖露出有深色缘边的内衣。具体色差、织物成分及鞋面属示意。",
+      wearing: "宽袖长袍遮至踝上，衣襟交叠，以腰带整束。图中以笏和垂下的窄印绶说明公务、礼节与秩次。印绶依官职分等，图中不指定个人官阶。",
+      headFeet: "头戴黑色进贤冠，冠体前高后低，冠下配帻。制度以梁数区分穿着资格。低帮深色履与冠的尺寸、帽带细节为复原。",
+      evidence: "《后汉书·舆服志》记进贤冠及官员朝服的规定。山东沂南北寨画像石拓本可与长衣、持物和戴冠的图像互相参照，所示文官是类型复原。",
+      sources: [
+        ["《后汉书·舆服志下》 · 进贤冠、帻、朝服及印绶", "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7120"],
+        ["日本国立历史民俗博物馆 · 沂南北寨汉画像石墓拓本", "https://khirin.rekihaku.ac.jp/en/pid/nmjh_collection/A-617.html"],
+        ["中国国家博物馆 · 中国古代服饰文化展", "https://www.chnmuseum.cn/zl/ztcl/202102/t20210205_248954.shtml"],
+      ],
+    },
+    {
+      role: "royal", roleLabel: "皇帝大祭", title: "东汉皇帝的明堂祭礼冕服", entry: "han-court-caps",
+      datePlace: "公元59年起 · 洛阳明堂祭礼",
+      occasion: "皇帝主持明堂祭礼",
+      material: "深玄色上衣与赤黄色下裳按舆服记载组合。皇帝礼衣用刺绣表示章纹，丝料光泽、纹样位置和可见数量为视觉复原。",
+      wearing: "上衣与下裳分开穿，腰间系带挂玉佩，衣、裳有不同章纹。祭天地、明堂时，章纹等差和冕旒一同显示参与者的礼仪位置。",
+      headFeet: "冕板前圆后方，垂玉珠。文献记有白玉十二旒和大祭赤舄，图以短白珠帘和低帮朱红礼履表现。珠串数量、冠板的具体角度和履底细节以史料为准。",
+      evidence: "《后汉书·明帝纪》与《舆服志》记录永平二年（公元59年）明堂礼和冕服制作。此像复原的是礼制中的穿戴类型，确切纹样布局与皇帝面容未知。",
+      sources: [
+        ["《后汉书·舆服志下》 · 明堂冕服、章纹、佩玉与赤舄", "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B7120"],
+        ["《后汉书·明帝纪》 · 永平二年明堂祭礼", "https://zh.wikisource.org/zh/%E5%BE%8C%E6%BC%A2%E6%9B%B8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7002"],
+      ],
+    },
+  ],
+};
