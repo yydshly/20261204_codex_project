@@ -55,7 +55,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "门人冒险拾遗，又冒险录书", text: "方孝孺被杀，弟弟方孝友也遇害，妻儿和不少亲友相继遭难。门人廖镛、廖铭兄弟到聚宝门外安葬遗骸。永乐年间，私藏方孝孺文稿会获重罪，门人王稌仍暗中抄录，编成《侯城集》。明仁宗后来释放部分没入官籍的家属、归还田土；万历年间，南京又为建文旧臣立表忠祠。朝廷允许公开纪念已是后事，当初拾遗骸、存文稿的人先承担了危险。", sources: ["emLateFang","emLateFangLater"] },
       ],
       memory: { label: "方孝孺传、殉难记与传世文集", text: "《明史》记方孝孺的抗辞、亲友被杀与文稿流布。《明史纪事本末》传本为考察不同的殿上对白与连坐说法提供线索。", sources: ["emLateFang","emLateFangLater"] },
-      emotion: { tones: ["anger", "grief", "dilemma"], motifs: ["loyalty-injustice", "cultural-flame"],
+      emotion: {
+        protagonists: [{ name: "方孝孺", role: "文人", gender: "male", group: "明朝" }, { name: "明成祖", role: "帝王", gender: "male", group: "明朝" }],
+        visit: [{ name: "南京旧城", coords: [118.780, 32.060], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateFang" }],
+        rehabilitated: { year: 1576, deathYear: 1402, by: "明神宗朝", what: "敕建表忠祠，方孝孺入祀", source: "emLateFangShrine" },
+        tones: ["anger", "grief", "dilemma"], motifs: ["loyalty-injustice", "cultural-flame"],
         quote: { text: "死即死耳，诏不可草。", by: "《明史·方孝孺传》所载方孝孺语", source: "emLateFang" },
         debate: "《明史》记宗族亲友前后多人被杀，十族的完整对白见于较晚的叙事。连坐范围与所谓确切人数仍有异议。",
         legacy: {
@@ -79,7 +83,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "麻衣白巾是士卒认出他的凭据", text: "战后，杨廷麟在战场上找到卢象升。麻衣、白网巾还是出战时的样子，有个士卒远远望认出来，立刻放声大哭。闻讯的三郡民众也哭。大约八十天后遗体才得装殓；妻王氏、弟弟先后向朝廷恳请抚恤，仍经历拖延。后来朝廷追赠，南明福王时又建祠奉祀。营门那一斗粟送得出手，归葬和抚恤却要亲人再去争取，一场败仗留下的日子这样还在继续。", sources: ["emLateLu","emLateLuChronicle"] },
       ],
       memory: { label: "战后诏令、三郡哭祭与地方奉祀", text: "《明史》本纪记战事与朝令，列传的斗粟、一升枣和无名士卒哭认写自不同位置。福王时追谥忠烈建祠。", sources: ["emLateLu","emLateLuChronicle"] },
-      emotion: { tones: ["admiration", "anger", "grief"], motifs: ["last-stand", "treachery-collapse"],
+      emotion: {
+        protagonists: [{ name: "卢象升", role: "将领", gender: "male", group: "明朝" }, { name: "高起潜", role: "官员", gender: "male", group: "明朝" }],
+        visit: [{ name: "巨鹿贾庄一带", coords: [115.040, 37.221], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateLu" }],
+        tones: ["admiration", "anger", "grief"], motifs: ["last-stand", "treachery-collapse"],
         quote: { text: "此吾卢公也。", by: "《明史·卢象升传》所载无名士卒语", source: "emLateLu" },
         debate: "贾庄、鸡泽距离为传记所载约数。各方迟援、断饷与议和的动机，还可与战时奏疏和诏令对读。",
         legacy: {
@@ -103,7 +110,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "两种告别留给活着的人", text: "顺治四年，夏完淳死于南京。《别云间》中，他想到故乡隔着关山，想到亲人还能不能回到旧日生活，落笔写下快到黄泉而仍舍不得乡土。狱中家书里，那乡土有家门里两位母亲、姐妹、新妇和孩子。他自问，一死并没什么可顾惜，八口人的生计又交给谁。后来人读到他的诗，常先听见少年说要归来；家书接着告诉他们，真正能够归家、替他把灯点起来的是哪些人。", sources: ["emLateXiaPoem","emLateXiaLetter"] },
       ],
       memory: { label: "两种告别的传本", text: "《狱中上母书》自言嫡母与生母皆在。《别云间》与上母书由传世文集保存。诗中的表达、后人转述的审讯和书信里的家庭托付，各有来处。", sources: ["emLateXiaPoem","emLateXiaLetter"] },
-      emotion: { tones: ["grief", "longing", "dilemma"], motifs: ["home-and-country", "cultural-flame"],
+      emotion: {
+        protagonists: [{ name: "夏完淳", role: "文人", gender: "male", group: "南明" }, { name: "夏完淳之母", role: "女性家属", gender: "female", group: "unknown" }],
+        visit: [{ name: "松江旧城", coords: [121.224, 31.017], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateXiaLetter" }],
+        tones: ["grief", "longing", "dilemma"], motifs: ["home-and-country", "cultural-flame"],
         quote: { text: "已知泉路近，欲别故乡难。", by: "夏完淳《别云间》", source: "emLateXiaPoem" },
         debate: "流传的堂上辩驳和审讯者的即时反应，没有从这两篇文本获得直接证明。",
         legacy: {
@@ -127,7 +137,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "猛腊和悬澳各有一场最后的别离", text: "永历帝被押回云南后，李定国在猛腊等消息，分遣部下向车里、暹罗求兵，未能等来援军。闻帝已死，他在当地病逝；临终嘱咐儿子和靳统武莫降，儿子后来还是随部归降。海上的张煌言结茅悬澳，身边只留少数随从，终被捕送到杭州。叶金、王发、汤冠玉等也死在那里。浙东叶振名隔越王岭遥祭，想起的不只是统兵者，还有与之一起没能回家的人。", sources: ["emLateLiPrimary","emLateZhangLi"] },
       ],
       memory: { label: "正史同卷的两位守臣", text: "《清史稿》将张煌言、郑成功、李定国合卷。卷内保存张煌言书答招降及叶振名遥祭之事，李定国传保存猛腊求援与后来的部众归降。", sources: ["emLateZhangLi","emLateLiPrimary"] },
-      emotion: { tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "李定国", role: "将领", gender: "male", group: "南明" }, { name: "孙可望", role: "将领", gender: "male", group: "南明" }],
+        visit: [{ name: "衡阳城区", coords: [112.572, 26.894], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateLiPrimary" }],
+        tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "unfulfilled"],
         quote: { text: "任死荒徼，毋降！", by: "《清史稿·李定国传》所载李定国临终语", source: "emLateLiPrimary" },
         debate: "李定国临终语在《清史稿》和《续编绥寇纪略》传本有异文，原声取《清史稿》本。",
         legacy: {
@@ -151,7 +164,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "吴淞失守八天后，乡民把人抬到嘉定", text: "次年英舰攻到吴淞。陈化成此前在江口同守兵一起吃住备战近两年，知道东西两台要互相支援。牛鉴亲到校场督战，遭炮击撤走，东台和守岸的部队也溃退。陈化成仍在西台，韦印福、钱金玉、许攀桂等与他同死。八天后，当地人寻回陈化成，在嘉定为他收殓。朝廷后来在遇难处和家乡建祠。一个地方有没有因此记住怎样守过，先要看是谁回来，把不曾退下的人接回去。", sources: ["emLateGuanChen"] },
       ],
       memory: { label: "炮台列传与两处祠祀", text: "《清史稿》记虎门孙长庆负尸、吴淞乡民收殓与立祠。同期军报、英方材料还可与清方记录互证交战伤亡；镇江居民避难另可读《京口偾城录》。", sources: ["emLateGuanChen","emLateLuMemorial","civLateFa"] },
-      emotion: { tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "loyalty-injustice"],
+      emotion: {
+        protagonists: [{ name: "关天培", role: "将领", gender: "male", group: "清朝" }, { name: "陈连升", role: "将领", gender: "male", group: "土家" }],
+        visit: [{ name: "虎门炮台遗址一带", coords: [113.613, 22.804], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateGuanChen" }],
+        rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
+        tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "loyalty-injustice"],
         quote: { text: "奉命讨贼，有进无退。", by: "《清史稿·陈化成传》所载陈化成语（节录）", source: "emLateGuanChen" },
         debate: "《清史稿》将求援和退却写入人物本传。清英战报对舰只、火炮和伤亡数字存在不同口径，正文只写可定位的人物行动和战局转折。",
         legacy: {
@@ -175,7 +192,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "那只望远镜把一位副管带带回名字里", text: "朝廷后来为邓世昌赐谥，恤及殉难将士。致远仍躺在黄海水下，陈金揆却后来通过舰上留下的器物重新有了具体面目。考古队在沉舰中辨认出带舰名的瓷器，以及有陈金揆姓名缩写的单筒望远镜。那些物件原本各有用处，饭碗属于每天轮值和吃饭的人，望远镜属于曾在甲板上透过它看海的人。致远最后的去向，可以从沉舰说起，记住舰员则要从一个又一个人名说起。", sources: ["emLateDengRelic","emLateDengBook"] },
       ],
       memory: { label: "清史传记、水下遗物与黄海纪念", text: "考古队依据舰名器物与船体结构辨认致远，留有陈金揆望远镜等实物，结合作战记录可以恢复若干名字。", sources: ["emLateDengBook","emLateDengRelic"] },
-      emotion: { tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "邓世昌", role: "将领", gender: "male", group: "清朝" }, { name: "陈金揆", role: "将领", gender: "male", group: "清朝" }],
+        visit: [{ name: "丹东近海（黄海战区参照）", coords: [124.011, 39.746], note: "海战区域的地理参照，勿以图点推定船只沉没位置。", source: "emLateDengBook" }],
+        month: 9, day: 17,
+        tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
         quote: { text: "然虽死而海军声威弗替，是即所以报国也！", by: "《清史稿·邓世昌传》所载邓世昌语（节录）", source: "emLateDengBook" },
         debate: "关于舰的最后航向、是否准备撞击吉野以及直接沉因，报道与军方记录存在分歧。《清史稿》所谓全船无生还者也须与幸存证言对读。",
         legacy: {
@@ -199,7 +220,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "那个来不及见面的孩子留下了他的字", text: "起义失败，信终于辗转落到福州家人手里。陈意映此后生下他们的小儿子林仲新，丈夫再也没有回到小厅旁的房间。父亲信里还没出世的那个孩子，长大后保存了这些文字，并将两封家书捐出。到了博物馆，私信成为公开展品。读信的人仍然从那几道门廊进去，先看到两个青年在家看月亮，再看到他们已经不能重过的生活。", sources: ["emLateLinHand", "emLateLinHouse", "emLateLinReturn"] },
       ],
       memory: { label: "博物馆手迹与故居", text: "福建博物院收藏手迹，福州故居可追书中住处。谁将信交到门中、陈意映读信时的经过，多由后来家属与地方叙述流传。", sources: ["emLateLinHand", "emLateLinHouse", "emLateLinReturn"] },
-      emotion: { tones: ["longing", "grief", "dilemma"], motifs: ["home-and-country", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "林觉民", role: "平民", gender: "male", group: "清朝" }, { name: "陈意映", role: "女性家属", gender: "female", group: "清朝" }],
+        visit: [{ name: "福州三坊七巷", coords: [119.299, 26.084], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "emLateLinHouse" }],
+        tones: ["longing", "grief", "dilemma"], motifs: ["home-and-country", "unfulfilled"],
         legacy: {
           impact: "《与妻书》让广州起义的选择进入家庭叙事。家人在书上可以读到林觉民的政治愿望，也能读到两人商量同行、照看孩子的具体往事。",
           appraisal: "福州鼓楼区将旧居作为林觉民、冰心故居介绍，保留了夫妇居室的位置，和林觉民信中所写的门廊、小厅一起展陈。",
@@ -222,7 +246,12 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "收到母亲字句时，他已经是大人了", text: "家里的孩子没能在火车开走的那天读到来信。21年过去，已经长大的陈掖贤来到东北烈士纪念馆，抄下母亲的话。他用两页横格纸把信里的字句一一誊写下来，纸上还有一些涂改的印子。写信的是告别前仍惦记孩子会怎样长大的母亲，抄信的是终于读到母亲怎样思念自己的儿子。那张抄件后来进入家书博物馆。", sources: ["emLateZhaoCopy", "emLateZhaoFile", "emLateZhaoLetter"] },
       ],
       memory: { label: "日文档案与儿子手抄件", text: "现可查的是日文档案译件及中文回译、陈掖贤后来的手抄件。初写的中文手迹至今未见。", sources: ["emLateZhaoFile", "emLateZhaoCopy"] },
-      emotion: { tones: ["grief", "longing", "admiration"], motifs: ["home-and-country", "loyalty-injustice"],
+      emotion: {
+        protagonists: [{ name: "赵一曼", role: "将领", gender: "female", group: "民国" }, { name: "陈掖贤", role: "平民", gender: "male", group: "民国" }],
+        visit: [{ name: "东北烈士纪念馆", coords: [126.646, 45.769], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "emLateZhaoCopy" }],
+        month: 8, day: 2,
+        rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
+        tones: ["grief", "longing", "admiration"], motifs: ["home-and-country", "loyalty-injustice"],
         legacy: {
           impact: "遗书经历敌方档案转译、回译和手抄才传到公众中。后来读者能从母子各自留下的文本看到长期分离的代价。",
           appraisal: "宜宾赵一曼纪念馆讲述这封迟到的信时，展示陈掖贤手抄的影像与文本，馆方由遗书继续讲母亲与孩子的经历。",
@@ -245,7 +274,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "纪念里还有一位妹妹", text: "陈难后来给日本飞行员的遗孀美惠子写信，痛惜战争夺走家人，希望彼此的生活能有和平。在陈家，兄长陈天和保管过弟弟的日记，后来把它捐给中国人民革命军事博物馆。多年后，访客仍沿着汉口陈怀民路来问这段旧事，也有人来听家人讲那封写给另一位遗属的信。长兄、妹妹与飞行员各自做过的事由此留下。", sources: ["emLateChenFamily", "emLateChenCorrespondence"] },
       ],
       memory: { label: "同期报道、日记与家属信件", text: "空战日期有同时期报道。航空烈士纪念馆记有碰撞，当时各方战报的战果与碰撞细节应独立核查。临别银元和柑橘的记述见于家属回忆及后来的转录。", sources: ["emLateChenDiary", "emLateChenNews", "emLateChenMuseum"] },
-      emotion: { tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "陈怀民", role: "士卒", gender: "male", group: "民国" }, { name: "陈难", role: "女性家属", gender: "female", group: "民国" }],
+        visit: [{ name: "武汉城区", coords: [114.305, 30.593], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateChenDiary" }],
+        month: 4, day: 29,
+        tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
         legacy: {
           impact: "陈难写给日本飞行员遗孀美惠子的通信，让失去亲人的经历从武汉空战延伸到了战后的两边家庭。",
           appraisal: "南京抗日航空烈士纪念馆把陈怀民放在航空队员群体中介绍。2025年有日本记者走访陈家，从亲属保存的叙述继续了解这段历史。",
@@ -268,7 +301,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "遗物被拿走了，写过的纸又回到展柜里", text: "通报随即进了日伪机关，笔记也被截获、译成日文。后来有关他胃中没有粮食、只有草根等物的记述，随纪念报道在东北流传。濛江后来改称靖宇，通化还有学校唱着他写过的军歌。档案馆把笔记摘译公开后，读者可以认出那里写过的地名、队伍和同路的人，从牺牲之日再往回读，看一个集体曾怎样在险境中维持。", sources: ["emLateYangNotebook", "emLateYangDispatch", "emLateYangLast", "emLateYangSong"] },
       ],
       memory: { label: "抗联展陈与后公开的日伪档案", text: "1940年2月23日可由日伪通报定位。温度、周旋日数及胃中遗留物见不同的后出传述。2025年所公布的笔记属于敌方截获后编译的日文材料。", sources: ["emLateYangDispatch", "emLateYangNotebook", "emLateYangMuseum", "emLateYangLast"] },
-      emotion: { tones: ["admiration", "grief", "anger"], motifs: ["last-stand", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "杨靖宇", role: "将领", gender: "male", group: "民国" }],
+        visit: [{ name: "濛江（今靖宇）", coords: [126.811, 42.386], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateYangLetter" }],
+        month: 2, day: 23,
+        tones: ["admiration", "grief", "anger"], motifs: ["last-stand", "unsung-devotion"],
         legacy: {
           impact: "第一路军军歌把队伍的自我称谓和共同意愿留下来。随着遗存的书信和笔记译文公开，后人也有更多材料了解军队与东北各地的联系。",
           appraisal: "东北抗日联军纪念馆陈列杨靖宇使用过的同款口琴，讲解员注明原件去向未明。纪念因此也让人留意他写歌、吹琴的一面。",

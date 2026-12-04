@@ -1,6 +1,9 @@
 window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "qu-yuan-poetry", year: -278, date: "战国晚期 · 传统卒年约前278年",
+    protagonists: [{ name: "屈原", role: "文人", gender: "male", group: "楚" }],
+    visit: [{ name: "汨罗江下游一带", coords: [113.073, 28.822], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "shijiQuyuan" }],
+    rehabilitated: { year: 1080, deathYear: -278, by: "宋神宗", what: "追封屈原清烈公，属于后朝礼祀", source: "v33EaQuDuanwu" },
     tones: ["grief", "longing"], motifs: ["loyalty-injustice", "cultural-flame"],
     question: "与故国越来越远，一个人还能把什么留在文字里？",
     stakes: "《史记》把屈原的任职、被排斥和放逐放在楚秦相争中叙写。传世楚辞写远游、回望和自问，给后人留下另一种理解放逐的材料。",
@@ -11,6 +14,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "jing-ke-qin", year: -227, date: "前227年 · 燕秦形势与易水送别",
+    protagonists: [{ name: "荆轲", role: "其他", gender: "male", group: "燕" }, { name: "燕太子丹", role: "宗室", gender: "male", group: "燕" }, { name: "樊於期", role: "将领", gender: "male", group: "秦" }],
+    visit: [{ name: "易县易水一带", coords: [115.502, 39.356], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "shijiJingke" }],
     tones: ["dilemma", "grief"], motifs: ["unfulfilled", "home-and-country"],
     question: "国势逼人时，把安危交给一次入秦有多难？",
     stakes: "秦军压近燕地，太子丹寄望于荆轲入见秦王。使者未能改变局势，参与者和燕国后来都付出代价。",
@@ -21,6 +26,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "chu-han-struggle", year: -202, date: "前202年 · 垓下胜负与楚汉战争收束",
+    protagonists: [{ name: "刘邦", role: "帝王", gender: "male", group: "汉朝" }, { name: "项羽", role: "将领", gender: "male", group: "西楚" }, { name: "韩信", role: "将领", gender: "male", group: "汉朝" }],
+    visit: [{ name: "垓下遗址一带（固镇）", coords: [117.421, 33.319], note: "固镇垓下遗址一带，古战场范围分说。", source: "midShiji" }],
     tones: ["grief", "dilemma"], motifs: ["unfulfilled", "home-and-country"],
     question: "楚歌响起来以前，曾经共战的诸侯怎样各选了一条路？",
     stakes: "项羽一度据分封优势。楚汉持续交兵，关中供给、诸侯归向和韩信等所统部队改变了结局。",
@@ -30,6 +37,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "civilian-han-ganfu", tones: ["admiration", "longing"], motifs: ["unsung-devotion", "ordinary-courage"],
+    protagonists: [{ name: "张骞", role: "官员", gender: "male", group: "汉朝" }, { name: "甘父", role: "士卒", gender: "male", group: "匈奴" }, { name: "张骞的匈奴妻", role: "女性家属", gender: "female", group: "匈奴" }],
+    visit: [{ name: "城固张骞墓一带", coords: [107.304, 33.164], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "earlyCivilGanMemory" }],
     question: "使团走不动的时候，谁让众人有东西吃？",
     stakes: "使团被留多年，又多次借当地人的帮助继续西行。甘父在断乏时为同伴寻食。",
     value: "远行使者的成绩也由同行者与沿途接待者撑住。张骞归来时，随行的妻子还连姓名都未留下。",
@@ -38,6 +47,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-ancient-wei-qing", tones: ["admiration", "dilemma"], motifs: ["last-stand", "home-and-country"],
+    protagonists: [{ name: "卫青", role: "将领", gender: "male", group: "汉朝" }, { name: "汉武帝", role: "帝王", gender: "male", group: "汉朝" }, { name: "白羊王", role: "将领", gender: "male", group: "匈奴" }],
+    visit: [{ name: "茂陵博物馆一带", coords: [108.570, 34.340], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "ancientHanCampaign" }],
     question: "卫青班师以后，谁要把朔方真正守成可以过日子的地方？",
     stakes: "河套战事之后，汉廷置郡、修塞、徙户。当地原有牧养者和后来进驻的人都受影响。",
     value: "出征结束之后还有边防的日常。士卒、迁户和运粮的人承担着不同的成本。",
@@ -46,6 +57,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-ancient-huo-qu-bing", tones: ["admiration", "grief", "dilemma"], motifs: ["unfulfilled", "home-and-country"],
+    protagonists: [{ name: "霍去病", role: "将领", gender: "male", group: "汉朝" }, { name: "浑邪王", role: "将领", gender: "male", group: "匈奴" }, { name: "汉武帝", role: "帝王", gender: "male", group: "汉朝" }],
+    visit: [{ name: "茂陵博物馆一带", coords: [108.570, 34.340], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "ancientHanCampaign" }],
     question: "少年将军赢了河西，班师和迁徙为什么会同时发生？",
     stakes: "河西战事改变汉军边防，也改变原来牧养者的去向。浑邪王归降后，降众得到部分粮食并被重新安置。",
     value: "敬佩军事才能与追问归附者、缺粮士卒的处境可以同时成立。军功数字只记录了其中一部分。",
@@ -54,6 +67,10 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "return-li-ling-su-wu", tones: ["grief", "dilemma", "longing"], motifs: ["loyalty-injustice", "home-and-country"],
+    protagonists: [{ name: "苏武", role: "官员", gender: "male", group: "汉朝" }, { name: "李陵", role: "将领", gender: "male", group: "汉朝" }, { name: "常惠", role: "官员", gender: "male", group: "汉朝" }],
+    visit: [{ name: "长安", coords: [108.890, 34.310], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "returnHanLiSu" }],
+    rehabilitated: { year: null, what: "李陵未获平反，苏武获任典属国" },
+    waiting: { from: -100, to: -81, what: "苏武等汉廷接回", outcome: "始元六年随同行者还汉" },
     question: "同在边外多年，为什么一个终于归汉，一个连归家之路也失去了？",
     stakes: "苏武留在匈奴，李陵战败投降。误报和朝廷追责牵连李陵家属，苏武归来时随行人已经很少。",
     value: "守节、活下去和守住家人在边地可以发生冲突。可以从扣留、归降、族诛与交涉逐段读两人的处境。",
@@ -62,6 +79,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "sima-qian-shiji", year: -99, date: "前99年起 · 李陵事件与此后著史",
+    protagonists: [{ name: "司马迁", role: "学者", gender: "male", group: "汉朝" }, { name: "司马谈", role: "学者", gender: "male", group: "汉朝" }],
+    visit: [{ name: "韩城司马迁祠墓一带", coords: [110.430, 35.364], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "v33EaQianTomb" }],
+    rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
     tones: ["admiration", "anger"], motifs: ["loyalty-injustice", "cultural-flame"],
     question: "获罪之后，司马迁凭什么还要把那部书写完？",
     stakes: "接续父亲修史愿望的司马迁因替李陵说话获罪，受刑后仍继续著述。",
@@ -72,6 +92,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-early-jiangling", tones: ["dilemma", "longing"], motifs: ["home-and-country", "last-stand"],
+    protagonists: [{ name: "关羽", role: "将领", gender: "male", group: "蜀汉" }, { name: "吕蒙", role: "将领", gender: "male", group: "东吴" }, { name: "关羽部曲家属", role: "平民", gender: "unknown", group: "unknown" }],
+    visit: [{ name: "江陵（今荆州古城一带）", coords: [112.190, 30.353], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "guardEarlyLuMeng" }],
     question: "江陵一失，前线士卒最先想知道的为什么是家里的事？",
     stakes: "关羽部众在樊城一带交战，家属多留后方。吕蒙入城后约束部下，准关羽来使探家或带回家信。",
     value: "军心连着家人的食宿与安危。将领的军令落到屋门口，才会变成士兵愿不愿继续跟随的判断。",
@@ -80,6 +102,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-early-zu-ti", tones: ["admiration", "relief", "grief"], motifs: ["ordinary-courage", "unfulfilled"],
+    protagonists: [{ name: "祖逖", role: "将领", gender: "male", group: "东晋" }, { name: "石勒", role: "帝王", gender: "male", group: "羯" }],
+    visit: [{ name: "祖逖北伐活动地（今杞县）", coords: [114.781, 34.550], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "guardEarlyJinshu" }],
     question: "祖逖还没有北伐时，为什么就有人愿意跟着他？",
     stakes: "祖逖带乡人渡乱，给老人、病者让车马，又分衣粮医药。北上后仍要和自保的坞堡、被扣家属的人交涉。",
     value: "追随关系已在一同逃难时形成。乡里需要照应，举事者也要明白乡人受什么牵制。",
@@ -88,6 +112,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-ancient-wuzhangyuan", tones: ["admiration", "grief", "dilemma"], motifs: ["unfulfilled", "last-stand"],
+    protagonists: [{ name: "诸葛亮", role: "将领", gender: "male", group: "蜀汉" }, { name: "司马懿", role: "将领", gender: "male", group: "曹魏" }, { name: "杨仪", role: "官员", gender: "male", group: "蜀汉" }],
+    visit: [{ name: "岐山五丈原一带", coords: [107.626, 34.318], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "ancientZhuge" }],
     question: "五丈原还来不及分出胜负，粮食和邻近农户怎么办？",
     stakes: "诸葛亮尝试屯田解决久驻，军士与渭滨居民相杂，人去世后蜀军还要撤回。",
     value: "长期军纪要落实到以什么供军、怎样对待民田和怎样让所部归去。几部传述保存了不同位置的观察。",
@@ -96,6 +122,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "expansion-shu-han-successors", year: 263, date: "234—263年 · 诸葛亮死后至蜀汉降魏",
+    protagonists: [{ name: "费祎", role: "官员", gender: "male", group: "蜀汉" }, { name: "王平", role: "将领", gender: "male", group: "蜀汉" }, { name: "姜维", role: "将领", gender: "male", group: "蜀汉" }],
+    visit: [{ name: "成都城区（蜀汉国都）", coords: [104.066, 30.572], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "xmShu" }],
     tones: ["grief", "dilemma"], motifs: ["unfulfilled", "last-stand"],
     question: "一代人留下的北伐计划，下一代为什么会越走越难？",
     stakes: "蒋琬、费祎和姜维面对不同的军队、粮运和政治条件。263年成都降魏时，前线还有未尽败的部队。",
@@ -105,6 +133,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-ancient-feishui", tones: ["admiration", "dilemma"], motifs: ["last-stand", "treachery-collapse"],
+    protagonists: [{ name: "苻坚", role: "帝王", gender: "male", group: "氐" }, { name: "谢安", role: "官员", gender: "male", group: "东晋" }, { name: "谢玄", role: "将领", gender: "male", group: "东晋" }],
+    visit: [{ name: "寿县旧城（寿阳一带）", coords: [116.787, 32.578], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "ancientFeishui" }],
     question: "大军一退就散，为什么号令压不住恐慌？",
     stakes: "前秦各路尚在集结，东晋在江淮换防应战。朱序既与东晋有旧，又身在秦营。战败后，前秦诸部的联系松动。",
     value: "号令能否执行依赖不同将领、旧部与新附部众的信任。相同的胜负在两岸所意味的归路并不相同。",
@@ -113,6 +143,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "city-suiyang", counterpart: "emotion-ed-nan-jiyun", tones: ["admiration", "anger", "dilemma"], motifs: ["last-stand", "treachery-collapse"],
+    protagonists: [{ name: "张巡", role: "将领", gender: "male", group: "唐朝" }, { name: "许远", role: "官员", gender: "male", group: "唐朝" }, { name: "南霁云", role: "将领", gender: "male", group: "唐朝" }, { name: "城中百姓", role: "平民", gender: "unknown", group: "唐朝" }],
+    visit: [{ name: "商丘古城（睢阳一带）", coords: [115.648, 34.389], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "cityTangSuiyang" }],
     question: "睢阳粮尽，为什么守将、求援者和没有选择的人都应被记住？",
     stakes: "张巡与许远守城，南霁云往临淮求援未成。断粮时期史书同时记录了守军坚持与对城中无权自保者的伤害。",
     value: "坚守的勇气与被迫付出生命的代价都要写到。上层失去接应和统属协调失败能够使居民陷入更坏的处境。",
@@ -122,6 +154,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-medieval-two-capitals", tones: ["relief", "dilemma"], motifs: ["home-and-country", "last-stand"],
+    protagonists: [{ name: "郭子仪", role: "将领", gender: "male", group: "唐朝" }, { name: "李俶", role: "宗室", gender: "male", group: "唐朝" }, { name: "回纥叶护", role: "宗室", gender: "male", group: "回鹘" }],
+    visit: [{ name: "长安", coords: [108.890, 34.310], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "medievalTongjian220" }],
     question: "迎回长安之后，洛阳父老为什么还要凑罗锦？",
     stakes: "唐军联络回纥收复两京。朝廷先有给援军财物、人口的约定，洛阳父老试图用罗锦换取免遭进一步掠夺。",
     value: "收复城池的喜悦与城民自筹保家的代价发生在同一场战争中。胜利要看居民实际得到怎样的处置。",
@@ -130,6 +164,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-medieval-yang-ye", tones: ["grief", "anger"], motifs: ["loyalty-injustice", "last-stand"],
+    protagonists: [{ name: "杨业", role: "将领", gender: "male", group: "北宋" }, { name: "潘美", role: "将领", gender: "male", group: "北宋" }, { name: "萧绰", role: "宗室", gender: "female", group: "契丹" }],
+    visit: [{ name: "代县雁门关一带", coords: [112.861, 39.186], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "medievalYangYe" }],
+    rehabilitated: { year: 986, deathYear: 986, by: "宋太宗", what: "追赠杨业太尉、大同军节度使并抚恤家属", source: "medievalYangYe" },
     question: "杨业退到约定地点时，为什么没能见到接应的人？",
     stakes: "宋军败退时需要迁出边民。杨业的建议未获采纳，陈家谷口原约接应者又移兵。",
     value: "执行前线命令时，谁能更改计划、谁替变更承担后果，是军中信任的一部分。",
@@ -138,6 +175,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "return-yue-fei-withdrawal", tones: ["anger", "grief", "admiration"], motifs: ["loyalty-injustice", "unfulfilled"],
+    protagonists: [{ name: "岳飞", role: "将领", gender: "male", group: "南宋" }, { name: "张宪", role: "将领", gender: "male", group: "南宋" }, { name: "宋高宗", role: "帝王", gender: "male", group: "南宋" }],
+    visit: [{ name: "杭州岳王庙", coords: [120.140, 30.252], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "returnYueHangzhou" }],
+    rehabilitated: { year: 1162, deathYear: 1142, by: "宋孝宗", what: "追复原官，以礼改葬岳飞", source: "returnSongYue" },
     question: "岳飞奉诏撤军，先前为前线送粮的人该往哪里去？",
     stakes: "岳飞所部北上作战并借助地方武装。《宋史》记居民曾送粮，担忧撤军后被追究。次年岳飞入枢密、去职、被系，后奉旨赐死。",
     value: "停战、收兵权和撤走军队都涉及朝廷的选择，承担直接后果的还有将士与已表明立场的乡民。",
@@ -150,6 +190,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-medieval-yashan", tones: ["grief", "dilemma"], motifs: ["last-stand", "home-and-country"],
+    protagonists: [{ name: "陆秀夫", role: "官员", gender: "male", group: "南宋" }, { name: "张世杰", role: "将领", gender: "male", group: "南宋" }, { name: "赵昺", role: "帝王", gender: "male", group: "南宋" }],
+    visit: [{ name: "崖门古战场一带", coords: [113.131, 22.279], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "medievalYashan" }],
     question: "船上的人不能各自决定离开，最后是谁替谁选了归宿？",
     stakes: "迁往海上的南宋朝廷有幼帝、家眷和守军。围逼切断取水，战败时有人离开、有人投降、也有人死于海上。",
     value: "忠于一朝的抉择与没有选择的人所付代价都在船上。各书伤亡数字和王朝的象征叙述需要各自交代出处。",
@@ -158,6 +200,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-yuan-linan", tones: ["grief", "dilemma", "longing"], motifs: ["loyalty-injustice", "home-and-country"],
+    protagonists: [{ name: "伯颜", role: "将领", gender: "male", group: "蒙古" }, { name: "谢道清", role: "宗室", gender: "female", group: "南宋" }, { name: "文天祥", role: "官员", gender: "male", group: "南宋" }, { name: "临安城内居民", role: "平民", gender: "unknown", group: "南宋" }],
+    visit: [{ name: "杭州城区", coords: [120.160, 30.250], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "yuanGuardBayan" }],
+    rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
     question: "朝廷降了，文天祥、募兵和看守史馆的人还有哪些选择？",
     stakes: "元军入临安后护城、点交钱谷和图籍，又遣散部分募兵。出使的文天祥被拘，之后设法脱身。",
     value: "易代是官印和城门的交接，也是士兵能否归家、档案能否保全的问题。",
@@ -166,6 +211,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-middle-yu-qian-beijing", tones: ["admiration", "relief", "anger"], motifs: ["last-stand", "loyalty-injustice"],
+    protagonists: [{ name: "于谦", role: "官员", gender: "male", group: "明朝" }, { name: "明代宗", role: "帝王", gender: "male", group: "明朝" }, { name: "入城京郊百姓", role: "平民", gender: "unknown", group: "明朝" }],
+    visit: [{ name: "北京于谦祠一带", coords: [116.419, 39.913], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "middleBeijingMemorial" }],
+    rehabilitated: { year: 1466, deathYear: 1457, by: "明宪宗", what: "下诏谕祭于谦，复其子于冕官", source: "v4YuAnnals" },
     question: "北京守住了，后来为什么又有人要问于谦的罪？",
     stakes: "土木之败后于谦主张留守，调军与粮，也安排城郭外居民入城。战局缓和后皇位又发生变化。",
     value: "危急时要有人稳住军民与粮运，秩序恢复后也要保护曾经奉命担责的人。",
@@ -175,6 +223,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-taizhou", tones: ["admiration", "relief"], motifs: ["last-stand", "ordinary-courage"],
+    protagonists: [{ name: "戚继光", role: "将领", gender: "male", group: "明朝" }, { name: "胡宗宪", role: "官员", gender: "male", group: "明朝" }, { name: "台州乡民", role: "农民", gender: "unknown", group: "明朝" }],
+    visit: [{ name: "临海桃渚古城一带", coords: [121.632, 28.851], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqQi" }],
     question: "从乡里招来的人，怎么练到危急时愿意互相接应？",
     stakes: "浙东屡遭劫掠。义乌新募士卒来自地方生活，部队日后跨村镇应援，还要面对哪里来不及赶到的难题。",
     value: "军队精气神落在训练、军令与保护居民的行动上。居民用什么回应，也可从部分地方史事查到。",
@@ -183,6 +233,9 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-ningyuan", tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "loyalty-injustice"],
+    protagonists: [{ name: "袁崇焕", role: "将领", gender: "male", group: "明朝" }, { name: "满桂", role: "将领", gender: "male", group: "明朝" }, { name: "宁远守城军民", role: "平民", gender: "unknown", group: "明朝" }],
+    visit: [{ name: "兴城古城（宁远）", coords: [120.717, 40.616], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqNingyuanWall" }],
+    rehabilitated: { year: 1782, deathYear: 1630, by: "清高宗", what: "肯定袁崇焕忠于所事，下谕查访后人", source: "v33MidYuanArchive" },
     question: "宁远守住了，为什么觉华岛的人还在等援？",
     stakes: "宁远可依城防和钱粮事务组织坚守。守城后明军疲惫，后金转攻觉华岛，岛上军民遇难。",
     value: "胜绩有明确地点和时间。也要看防守决定怎样影响城外人、将领自己的去向后来怎样改变。",
@@ -193,6 +246,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "city-yangzhou", tones: ["grief", "anger", "dilemma"], motifs: ["last-stand", "home-and-country"],
+    protagonists: [{ name: "史可法", role: "官员", gender: "male", group: "南明" }, { name: "王秀楚", role: "平民", gender: "male", group: "南明" }, { name: "多铎", role: "宗室", gender: "male", group: "满" }],
+    visit: [{ name: "扬州梅花岭一带", coords: [119.440, 32.414], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "cityMingShi" }],
     question: "史可法等不到援军以后，城里的一家人是怎么活下去的？",
     stakes: "南明各镇兵力分置，扬州失守后居民面对杀掠、藏身与寻找亲属。王秀楚名下传本还记一家人只能少量取水。",
     value: "失城的代价可以从住户要找水、认人、领米去理解。将领的忠义和战后救济都要落实到具体的人。",
@@ -201,6 +256,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-zeelandia", tones: ["admiration", "dilemma"], motifs: ["last-stand", "home-and-country"],
+    protagonists: [{ name: "郑成功", role: "将领", gender: "male", group: "南明" }, { name: "揆一", role: "官员", gender: "male", group: "尼德兰" }],
+    visit: [{ name: "台南安平古堡", coords: [120.161, 23.001], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqZhengCampaign" }],
     question: "热兰遮堡开门后，条约里为什么要写妇女、儿童与俘虏？",
     stakes: "郑军跨海，户官要筹饷，附近村社要面对驻军与屯垦。开城条约同时约定解除争斗与如何转运留守者。",
     value: "军事胜负之后，谁能安全撤离、谁继续在原地生活，需要从各方留下的具体安排查证。",
@@ -209,6 +266,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-western-campaign", tones: ["admiration", "dilemma"], motifs: ["last-stand", "unsung-devotion"],
+    protagonists: [{ name: "左宗棠", role: "将领", gender: "male", group: "清朝" }, { name: "刘锦棠", role: "将领", gender: "male", group: "清朝" }, { name: "张曜", role: "将领", gender: "male", group: "清朝" }],
+    visit: [{ name: "酒泉旧城", coords: [98.494, 39.732], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "mqZuo" }],
     question: "远征的命令下了，谁把粮送到、谁先垫出了工钱？",
     stakes: "左宗棠督办新疆军务，多地协饷，粮台、车驮和人夫都须落实。先出关的人需要在漫长路程中持续得到补给。",
     value: "坚持来自做得到的供给与协作。奏折列有车驮费用和给粮，能让具体劳动进入远征史。",
@@ -217,6 +276,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-zhennan", tones: ["admiration", "dilemma"], motifs: ["last-stand", "ordinary-courage"],
+    protagonists: [{ name: "冯子材", role: "将领", gender: "male", group: "清朝" }, { name: "苏元春", role: "将领", gender: "male", group: "清朝" }],
+    visit: [{ name: "友谊关", coords: [106.698, 21.970], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqFeng" }],
     question: "关口守住时，越北村民为什么会帮着送粮和引路？",
     stakes: "法军推进，边地居民也要处理住处、市场和过境军队。清方传记记录了关外有人送粮、带路。",
     value: "守边不是单一将领的选择，志愿相助者也会承担风险。停战以后还要读地方的人如何重建生计。",
@@ -225,6 +286,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-mq-liugongdao", tones: ["grief", "dilemma", "anger"], motifs: ["last-stand", "treachery-collapse"],
+    protagonists: [{ name: "丁汝昌", role: "将领", gender: "male", group: "清朝" }, { name: "萨镇冰", role: "将领", gender: "male", group: "清朝" }, { name: "伊东祐亨", role: "将领", gender: "male", group: "日本" }],
+    visit: [{ name: "刘公岛", coords: [122.192, 37.499], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqDing" }],
     question: "军港守不下去以后，怎样让兵士、老弱和死者回岸？",
     stakes: "沿岸炮台失守后，舰船与军民困在岛上。丁汝昌自尽，降约开始处置兵员、居民和死者的去向。",
     value: "只问是否应当投降，会漏掉对部属、平民和船户的责任。档案能追某种安排，执行还要看另外的记录。",
@@ -233,6 +296,10 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-modern-sihang", tones: ["admiration", "grief", "anger"], motifs: ["last-stand", "loyalty-injustice"],
+    protagonists: [{ name: "谢晋元", role: "将领", gender: "male", group: "民国" }, { name: "杨瑞符", role: "将领", gender: "male", group: "民国" }, { name: "杨惠敏", role: "平民", gender: "female", group: "民国" }],
+    visit: [{ name: "上海四行仓库", coords: [121.473, 31.243], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mSihangArchive" }],
+    month: 10, day: 26,
+    rehabilitated: { year: 1941, deathYear: 1941, by: "国民政府", what: "谢晋元遇害后追赠陆军少将", source: "v33SihangAward" },
     question: "楼顶的旗大家都看见了，撤出的官兵为什么还是不能自由离开？",
     stakes: "四行仓库的守军让城市看见了阵地上的坚持。撤入租界后，官兵被缴械并长期拘禁。",
     value: "给支援者送旗、让部队撤走、保障撤后自由是三件不同的事，每件都有人从不同位置承担风险。",
@@ -242,6 +309,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-modern-taierzhuang", tones: ["admiration", "relief", "dilemma"], motifs: ["last-stand", "ordinary-courage"],
+    protagonists: [{ name: "李宗仁", role: "将领", gender: "male", group: "民国" }, { name: "孙连仲", role: "将领", gender: "male", group: "民国" }, { name: "台儿庄军民", role: "平民", gender: "unknown", group: "民国" }],
+    visit: [{ name: "台儿庄古城一带", coords: [117.743, 34.555], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mTaierzhuangArchive" }],
     question: "台儿庄的喜讯传开后，为什么仍有人为家下一站在哪里发愁？",
     stakes: "临沂、滕县、台儿庄等地共同构成战线。胜利后战局继续移动，徐州撤离又迫使住户面对去留。",
     value: "战区约法规定征用民夫的伙食和限度，留下对居民负责的制度线索。要看帮助落到哪一家，还需实际发放或事后记录。",
@@ -250,6 +319,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "expedition-burma", tones: ["admiration", "longing", "grief"], motifs: ["home-and-country", "last-stand"],
+    protagonists: [{ name: "戴安澜", role: "将领", gender: "male", group: "民国" }, { name: "王荷馨", role: "女性家属", gender: "female", group: "民国" }, { name: "同古守军", role: "士卒", gender: "unknown", group: "民国" }],
+    visit: [{ name: "缅甸东吁（同古）", coords: [96.435, 18.942], note: "同古守城所在城区的今地约位。", source: "expeditionBurmaArchive", overseas: true }],
     question: "戴安澜写给家里时，为什么已经要交代她将来怎样持家？",
     stakes: "同古守城期间，戴安澜与后方间隔远。他写给王荷馨，挂念老人和子女，也托亲友照应。",
     value: "远征者愿意守住什么，可以从写给家人的具体交托读。军人和撤离平民走过的不同归路也应同看。",
@@ -258,6 +329,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "guard-modern-shangganling", tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
+    protagonists: [{ name: "崔建功", role: "将领", gender: "male", group: "中华人民共和国" }, { name: "王清珍", role: "医者", gender: "female", group: "中华人民共和国" }, { name: "黄继光", role: "士卒", gender: "male", group: "中华人民共和国" }],
+    visit: [{ name: "上甘岭战区（今朝鲜一带）", coords: [127.545, 38.327], note: "朝鲜半岛中部战区约位，战地旧称以资料为准。", source: "mShangganlingMedical", overseas: true }],
     question: "坑道被封锁时，受伤的人究竟由谁照料？",
     stakes: "水和食物短缺，卫生员王清珍在坑道里照顾重伤员。后方还必须持续运送物资。",
     value: "意志与体力都要靠供给和照护维持。记得被看到的英雄，也可顺着喂水、送药找到在阵地上接力的人。",
@@ -266,6 +339,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "civilian-modern-kaishan-island", tones: ["admiration", "longing", "relief"], motifs: ["last-stand", "unsung-devotion"],
+    protagonists: [{ name: "王继才", role: "士卒", gender: "male", group: "中华人民共和国" }, { name: "王仕花", role: "士卒", gender: "female", group: "中华人民共和国" }, { name: "王苏", role: "女性家属", gender: "female", group: "中华人民共和国" }],
+    visit: [{ name: "灌云燕尾港一带", coords: [119.738, 34.474], note: "海岛补给所连的沿岸出发地，图点设在岸上。", source: "screenModernIslandEarly" }],
     question: "岛上只见两个人，为什么守得住还要数岸上的人？",
     stakes: "王继才、王仕花驻岛后，王苏在岸上照顾弟妹、准备补给，遇恶劣天气还要等船。往返渔民也接过传递物资与救助的事。",
     value: "坚守离不开看得见的值班和较少被看见的照料。改为多人轮换后，也有人说明自己怎样接下职责。",

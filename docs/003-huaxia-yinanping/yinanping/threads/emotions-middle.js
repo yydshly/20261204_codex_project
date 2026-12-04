@@ -133,6 +133,8 @@ window.HUAXIA_THREADS.push({
 window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "emotion-middle-luoyang-return",
+    protagonists: [{ name: "张全义", role: "官员", gender: "male", group: "后梁" }],
+    visit: [{ name: "洛阳旧城", coords: [112.483, 34.687], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emMidLuoyangLocal" }],
     motifs: ["ordinary-courage","home-and-country"],
     tones: ["relief", "dilemma"],
     question: "一家没有耕牛，为什么被问到的还有邻人？",
@@ -144,6 +146,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-middle-fan-estate",
+    protagonists: [{ name: "范仲淹", role: "官员", gender: "male", group: "北宋" }, { name: "范纯仁", role: "官员", gender: "male", group: "北宋" }],
+    visit: [{ name: "苏州范氏义庄一带", coords: [120.620, 31.296], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emMidFanRules" }],
     motifs: ["ordinary-courage"],
     tones: ["relief", "admiration", "dilemma"],
     question: "遇到欠收，给一大家子的粮、婚费和丧费应该怎样排先后？",
@@ -155,6 +159,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-middle-zheng-refugees",
+    protagonists: [{ name: "郑侠", role: "官员", gender: "male", group: "北宋" }, { name: "宋神宗", role: "帝王", gender: "male", group: "北宋" }],
+    visit: [{ name: "开封旧城", coords: [114.350, 34.800], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emMidZhengPetition" }],
     motifs: ["unfulfilled","ordinary-courage"],
     tones: ["grief", "anger", "admiration"],
     question: "扶老携幼的人到了都城，有谁把他们的处境送到御前？",
@@ -166,6 +172,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-middle-deng-letter",
+    protagonists: [{ name: "邓文原", role: "文人", gender: "male", group: "元朝" }, { name: "邓衍", role: "平民", gender: "male", group: "元朝" }],
+    visit: [{ name: "宣城（古宛陵）", coords: [118.758, 30.946], note: "旅途所经的今地参照。", source: "emMidDengToWife" }],
     motifs: ["home-and-country","cultural-flame"],
     tones: ["longing", "relief"],
     question: "人在外地归期未定，一家怎样商量何时再见？",

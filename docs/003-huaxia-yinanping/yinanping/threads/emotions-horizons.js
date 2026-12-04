@@ -57,7 +57,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "人已经死了，七国并未收兵", text: "袁盎奉命往吴王处劝止，起事的诸侯仍要打下去。汉廷调兵平叛，邓公从前线归来，景帝还问，吴楚听说晁错死了可曾停战。邓公说，吴王蓄谋已有多年，削地给了起兵借口，处死晁错却会让敢进谏的人闭口。景帝听完长叹，承认自己也后悔。晁错想保宗庙，他父亲想保家门。朝廷最后还得靠军队平乱，晁家已等不到处分的撤回。", sources: ["emHorYuan", "emHorChao"] },
       ],
       memory: { label: "两部汉代史书各有立场", text: "记事把父亲的忧虑、袁盎的陈说和景帝的决定都放进过程。为什么削藩与为什么处死仍是两个问题。", sources: ["emHorChao", "emHorYuan"] },
-      emotion: { tones: ["anger", "grief", "dilemma"], motifs: ["unfulfilled", "loyalty-injustice"],
+      emotion: {
+        protagonists: [{ name: "晁错", role: "官员", gender: "male", group: "汉朝" }, { name: "汉景帝", role: "帝王", gender: "male", group: "汉朝" }],
+        visit: [{ name: "长安", coords: [108.890, 34.310], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorChao" }],
+        rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
+        tones: ["anger", "grief", "dilemma"], motifs: ["unfulfilled", "loyalty-injustice"],
         legacy: {
           impact: "七国兵败之后，朝廷与诸侯的权力关系仍须调整。汉武帝时，王国后来可以把部分土地分封给未承袭王位的子弟，王国在再分封中逐渐缩小。",
           appraisal: "《汉书》把晁错早年的进言、削地的主张与最后被诛的经过一起写进本传。与记载汉武帝采纳推恩建议的《史记》合读，可见两代朝廷面对同一皇室难题时采用了不同办法。",
@@ -82,7 +86,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       ],
       memory: { label: "正史对政绩和权力清算的并记", text: "《明史》将其秉政与后世追论置于同一传。关于籍家搜得财物和家属遭遇仍可寻大臣奏疏复核。", sources: ["emHorZhang", "emHorZhangArchive"] },
       refs: ["ming-zhang-juzheng"],
-      emotion: { tones: ["grief", "anger", "dilemma"], motifs: ["loyalty-injustice", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "张居正", role: "官员", gender: "male", group: "明朝" }, { name: "张敬修", role: "官员", gender: "male", group: "明朝" }, { name: "明神宗", role: "帝王", gender: "male", group: "明朝" }],
+        visit: [{ name: "江陵（今荆州古城一带）", coords: [112.190, 30.353], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorZhang" }],
+        rehabilitated: { year: 1622, deathYear: 1582, by: "明熹宗", what: "复张居正原官，予葬祭", source: "v4ZhangChronology" },
+        tones: ["grief", "anger", "dilemma"], motifs: ["loyalty-injustice", "unfulfilled"],
         legacy: {
           impact: "张居正在位时整顿考成和赋役，留下了可供后世观察明代财政与行政的账册和奏议。抄家使家属长期承受追夺，后继政权却还会重新评价其功绩。",
           appraisal: "《明史》称他通晓时变、勇于任事，也认为其权势过重、祸发身后。清代史官在同一篇传赞中保留了施政成效和权力政治两层判断。",
@@ -106,7 +114,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "菜市口没有等他把话说完", text: "1898年9月28日，谭嗣同与杨锐、林旭、刘光第、杨深秀、康广仁在北京菜市口遇害。六人里有直接办新政的章京，也有在别处奔走的人。梁启超的传记写，谭嗣同临刑曾向监刑的刚毅提出要说一句话，刚毅离去，没有听他说。浏阳旧居、湖南办学与开报的事仍在他生平里。把那些工作与最后几天接起来，能看见新政停顿时失去的还有一批正在教书、办报、议事的人。", sources: ["emHorTan", "emHorTanHouse"] },
       ],
       memory: { label: "同代记述、故居与文学流传", text: "不同传本保存题诗，故居陈列亦留下变法者生前写过与办过的事。", sources: ["emHorTan", "emHorTanHouse"] },
-      emotion: { tones: ["admiration", "grief", "anger"], motifs: ["loyalty-injustice", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "谭嗣同", role: "文人", gender: "male", group: "清朝" }, { name: "梁启超", role: "文人", gender: "male", group: "清朝" }],
+        visit: [{ name: "谭嗣同故居一带", coords: [113.642, 28.163], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "emHorTanHouse" }],
+        rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
+        tones: ["admiration", "grief", "anger"], motifs: ["loyalty-injustice", "unfulfilled"],
         legacy: {
           impact: "谭嗣同参与新政的时间短，梁启超留下的传文却把他参与变法前后的行动送到更远的读者手里。湖南办学、结社与办报的记录也留下了他生前做过的事。",
           appraisal: "梁启超在传中称许他临危留下的担当，也写到两人的分歧与离别。这是参与者在政变后留下的纪念文字，适合与维新机构和地方材料同读。",
@@ -131,7 +143,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       ],
       memory: { label: "实录材料在旧史与编年中的存留", text: "可核的是取得的州关、返京与去世日期。后世借幽燕之忧追想此役，反事实没有可证结局。", sources: ["emHorChaiYear", "emHorChaiAnn"] },
       refs: ["later-zhou-shizong"],
-      emotion: { tones: ["admiration", "grief"], motifs: ["unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "柴荣", role: "帝王", gender: "male", group: "后周" }, { name: "柴宗训", role: "宗室", gender: "male", group: "后周" }],
+        visit: [{ name: "瓦桥关（今河北雄县一带）", coords: [116.107, 38.990], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorChaiYear" }],
+        tones: ["admiration", "grief"], motifs: ["unfulfilled"],
         legacy: {
           impact: "后周取得关南州县之后，边塞控制与地方治理问题留给了继位者。新郑的庆陵和相邻三处后周陵墓也留下了可辨认的政权遗存。",
           appraisal: "欧阳修在《新五代史》论柴荣，把战事、修礼、定乐与议刑统放在一起，认为其制作可用于后世，并为他识人、采纳意见的能力辩护。",
@@ -155,7 +170,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "还记得四百多篇，她要来纸笔自己写", text: "曹操接着问，她还记不记得蔡家旧藏。她说父亲原来留下四千多卷，兵乱流离，已经无书可取。她还能背诵四百多篇。曹操要派十名书吏到她那里抄录，她以当时礼法为由婉辞，请给纸笔，自己用正书、草书写都可以。她把书缮写后送去。长途离散已经带走了亲人和旧藏，仍有她能凭记忆一篇一篇写回纸上的文字。", sources: ["emHorCai"] },
       ],
       memory: { label: "妇女列传与传世诗章", text: "回归、救书与告别由列传汇入。后世的蔡文姬故事有戏剧演绎，记得的四百余篇不能由作品名单反推。", sources: ["emHorCai"] },
-      emotion: { tones: ["grief", "longing", "admiration"], motifs: ["cultural-flame", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "蔡琰", role: "文人", gender: "female", group: "汉朝" }, { name: "董祀", role: "官员", gender: "male", group: "汉朝" }],
+        visit: [{ name: "长安", coords: [108.890, 34.310], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorCai" }],
+        tones: ["grief", "longing", "admiration"], motifs: ["cultural-flame", "home-and-country"],
         legacy: {
           impact: "蔡琰的归汉与别子进入唐代刘商的《胡笳十八拍》，又进入宋以来的图绘传统。图册使读者能沿着北行、别亲与归来等段落，体会归家与骨肉分离同时发生的处境。",
           appraisal: "台北故宫的展览说明从归属和亲情之间的拉扯解读这组故事画。研究者还指出部分画页有后代补绘，辨认的是一件不断被重读、被改绘的作品。",
@@ -179,7 +197,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "箱册还能对上，路线却分开了", text: "抗战胜利后，三路藏品陆续回到南京。1948年底至1949年初，其中二千九百余箱转运台湾，那志良随文物继续在当地工作。另有一部分在1950年至1958年分批运回北京，也有留在南京的藏品。从上海点查到战后装卸，十几年的迁移让一册箱号经手许多人。今天在不同馆里看一件文物，仍能沿箱单去找，那件东西待过哪座城，又由谁交到下一处。", sources: ["emHorPalace", "emHorPalaceMemoir", "emHorPalaceArchives"] },
       ],
       memory: { label: "馆藏路线、回忆与点交历史", text: "后人参观不同馆藏时，也可顺名单找当年负责清点、搬运、照看的人。", sources: ["emHorPalace", "emHorPalaceMemoir"] },
-      emotion: { tones: ["admiration", "relief", "longing"], motifs: ["cultural-flame", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "那志良", role: "学者", gender: "male", group: "民国" }, { name: "庄严", role: "学者", gender: "male", group: "民国" }, { name: "马衡", role: "学者", gender: "male", group: "民国" }],
+        visit: [{ name: "北京故宫", coords: [116.397, 39.918], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "emHorPalaceInstitute" }],
+        tones: ["admiration", "relief", "longing"], motifs: ["cultural-flame", "unsung-devotion"],
         legacy: {
           impact: "战时的登记册、转运单和安置地点构成了后来复原南迁路线的凭据。一部分东归，一部分渡海，机构所藏文物与档案分别记录了旅程的不同阶段。",
           appraisal: "故宫的南迁纪念展把迁徙、存藏与战时展览一同陈列，讲到西南各地如何参与保护，也把曾在异地展示文物、答谢当地人士的往事放回抗战处境。",
@@ -203,7 +224,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "父女把临摹的画带到兰州", text: "抗战胜利后，研究所面临停办。常书鸿赴重庆述职，途经兰州时举办父女画展，借带出来的摹本让没去过敦煌的人见到壁画。常沙娜后来去美国学习，仍带着在莫高窟画的一百多幅摹本。父亲在信里嘱咐她记得自己是敦煌人，她回国后把壁画中的藻井、花饰和边纹用到现代设计。研究所也继续有人留下，临摹、记录和保护因此都有了下一双手。", sources: ["emHorChang", "hexiInstitute", "hexiConservation", "emHorChangOral"] },
       ],
       memory: { label: "画作、单位沿革与保护档案", text: "这些材料使留守与协作有时间和姓名，现代影像也续上窟中最难保存的部分。", sources: ["emHorChang", "hexiInstitute", "hexiConservation"] },
-      emotion: { tones: ["admiration", "relief"], motifs: ["cultural-flame", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "常书鸿", role: "工匠", gender: "male", group: "民国" }, { name: "高一涵", role: "学者", gender: "male", group: "民国" }],
+        visit: [{ name: "莫高窟", coords: [94.803, 40.042], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "emHorChang" }],
+        tones: ["admiration", "relief"], motifs: ["cultural-flame", "unsung-devotion"],
         legacy: {
           impact: "研究所留下的壁画临摹和保护工作有了后继机构。敦煌的图样也经由曾在窟中做临摹的人进入现代建筑、工艺与雕塑设计。",
           appraisal: "常沙娜在清华大学讲述父亲时，用家乡话说他是个「杭铁头」，并用「源」与「流」说明敦煌壁画与当代设计之间的关系，这是亲历者对守护和再创造的理解。",
@@ -228,7 +252,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       ],
       memory: { label: "莫高窟壁画、题记与编年", text: "图像和唐廷授职记录来自不同一方。原有旧俗的延续需要逐项查写本与寺窟证据。", sources: ["hexiCave156", "emHorZhangChron"] },
       refs: ["hexi-guiyi-lamps"],
-      emotion: { counterpart: "emotion-fl-hehuang-elders", tones: ["admiration", "relief", "dilemma"], motifs: ["last-stand", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "张议潮", role: "将领", gender: "male", group: "唐朝" }, { name: "张议潭", role: "官员", gender: "male", group: "唐朝" }],
+        visit: [{ name: "莫高窟", coords: [94.803, 40.042], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "hexiCave156" }],
+        counterpart: "emotion-fl-hehuang-elders", tones: ["admiration", "relief", "dilemma"], motifs: ["last-stand", "home-and-country"],
         legacy: {
           impact: "归义军在张议潮入朝后继续由地方维持。张氏出行图进入洞窟，既保留了军政首领如何呈现自己的形象，也留下后任延续这一纪念方式的证据。",
           appraisal: "敦煌研究院据第156窟题记和壁画说明，把张氏出行图视为大型历史人物图绘。洞窟图像承载的是建窟者的纪功视角，后来的张氏、曹氏依照各自处境再作表现。",
@@ -252,7 +279,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "旗没能跟着人回来，旗上的话有人记得", text: "王建堂先后经历武汉会战、鄂西会战等战事，几次负伤，最终活着走过抗战。原旗在战时失去，几十年后，中国人民抗日战争纪念馆依据王建堂的记忆恢复旗面，让他带走的那句话重新有了能展示的样子。故乡的人记得送匾和离别，纪念馆里还有川军用过的课本、行装。这些不同的遗物，把一户人家的牵挂和成千上万从四川出发的人放回了同一个年代。", sources: ["emHorSichuan", "emHorSichuanClone", "mTaierzhuangRules"] },
       ],
       memory: { label: "当事者回忆、家人讲述与展陈", text: "原旗的物理去向与复制展品的馆藏要分别记录。它被继续制作与展示，本身也是记忆史。", sources: ["emHorSichuanClone", "emHorSichuan"] },
-      emotion: { tones: ["admiration", "longing", "grief"], motifs: ["last-stand", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "王者成", role: "平民", gender: "male", group: "民国" }, { name: "王建堂", role: "士卒", gender: "male", group: "民国" }],
+        visit: [{ name: "绵阳安州一带", coords: [104.566, 31.534], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorSichuan" }],
+        tones: ["admiration", "longing", "grief"], motifs: ["last-stand", "home-and-country"],
         legacy: {
           impact: "王氏送旗后来成为讲述川军出川的一段地方记忆。战场去向、四川出兵与家中留下的人，都能从同一面旗的故事问起。",
           appraisal: "四川建川博物馆以家父送旗、子弟离乡解释题字的分量。家人也说明原旗已散失，现存纪念陈列经过复原，旗面文字需要连同口述的来源一起读。",
@@ -276,7 +306,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "弟弟后来也没能从军中回来", text: "秦良玉从北方返回，又赶上四川战事。秦民屏此后随军入贵州，退兵时战死，两个儿子重伤脱身。秦良玉再次上请抚恤。到了明末四川多地相继失守，她已是兄弟都死在王事上的人。张献忠广招土司，她拒绝归附，分派部众守石砫四境。部下有死者的后辈，也有同乡的兵，朝廷授给她的官爵再高，这些人还得留下来守自己的地方。", sources: ["emHorQin"] },
       ],
       memory: { label: "列传保存女统将和属部姓名", text: "《明史》列传留有秦家人物与部分部众。要找普通白杆兵的军籍或名册还需查地方档案。", sources: ["emHorQin"] },
-      emotion: { tones: ["admiration", "grief"], motifs: ["last-stand", "cultural-flame"],
+      emotion: {
+        protagonists: [{ name: "秦良玉", role: "将领", gender: "female", group: "明朝" }, { name: "秦邦屏", role: "将领", gender: "male", group: "明朝" }, { name: "秦民屏", role: "将领", gender: "male", group: "明朝" }],
+        visit: [{ name: "重庆石柱", coords: [108.115, 30.000], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorQin" }],
+        tones: ["admiration", "grief"], motifs: ["last-stand", "cultural-flame"],
         legacy: {
           impact: "秦良玉从石砫带兵的经历在抗战时期被重新讲起。兵乱中的地方组织、随军家属与女性统兵这几条线，通过诗文和遗物重新进入公众视野。",
           appraisal: "郭沫若1944年写《咏秦良玉四首》，称她为「石柱擎天一女豪」。这句评价出自抗战时期，也带着当时借地方将领往事提振人心的语境。",
@@ -300,7 +333,12 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "她被带到轩亭口，两本旧报留下了姓名和地址", text: "7月15日，秋瑾在绍兴轩亭口遇害。报只办了两期，学堂的工作也被打断。今天在上海博物馆，两期线装存本里还写着编辑、发行者的姓名与地址，第一期有她对姊妹们的劝告，第二期还印了她的照片。纪念秋瑾时，常有人先想到生命的最后一刻。把报翻过几页，便能回到她还可以写稿、约人、编排新一期的时候，看到她原本打算把什么留给读者。", sources: ["emHorQiuPaper", "emHorQiuText", "emHorQiuDebate"] },
       ],
       memory: { label: "馆藏报刊与纪念文本", text: "报纸让遭处死前的作者以原来的题目出现。关于绝命语的多种记录保留在争议说明。", sources: ["emHorQiuPaper", "emHorQiuDebate"] },
-      emotion: { tones: ["admiration", "anger", "grief"], motifs: ["cultural-flame", "loyalty-injustice"],
+      emotion: {
+        protagonists: [{ name: "秋瑾", role: "文人", gender: "female", group: "清朝" }, { name: "徐锡麟", role: "平民", gender: "male", group: "清朝" }],
+        visit: [{ name: "绍兴轩亭口一带", coords: [120.582, 30.000], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorQiuPaper" }],
+        month: 7, day: 15,
+        rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
+        tones: ["admiration", "anger", "grief"], motifs: ["cultural-flame", "loyalty-injustice"],
         legacy: {
           impact: "《中国女报》只出两期，现存馆藏让后人还能看到秋瑾希望用办报、教育和公共发言改变怎样的生活。轩亭口后来也成为绍兴用来讲述她的地名和纪念地点。",
           appraisal: "绍兴秋瑾研究会组织的研讨同时讨论诗文、社会主张与革命活动。读者今天可把当地纪念中的烈士形象同上海博物馆保存的女报并读。",

@@ -46,7 +46,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "他的位置空下来，战友还要把经过讲下去", text: "战后，杨根思的名字留在连队和家乡陵园。杨德盛和老班长的家人把战前照片和往事留给后人，乡人由此还认识上战场前的杨根思。邱少云的战友返回连队后，有人追问那场火从哪里烧来，李元兴等说出了各自看见的经过。部队追记战功，纪念者还送来写有他名字的锦旗。今天观看军博陈列的锦旗，能从纸上、布上和人的回忆里，找到两次行动各自留下的人。", sources: ["emDevYang", "emDevQiuHonors", "emDevQiuFlag", "emDevQiuWitness"] },
       ],
       memory: { label: "战友回忆、追认与连队传承", text: "开篇以可查采访与部队记录为据。两人牺牲的不同时间和场合分别注明。", sources: ["emDevYang", "emDevQiu", "emDevQiuHonors"] },
-      emotion: { tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
+      emotion: {
+        protagonists: [{ name: "杨根思", role: "士卒", gender: "male", group: "中华人民共和国" }, { name: "邱少云", role: "士卒", gender: "male", group: "中华人民共和国" }],
+        visit: [{ name: "杨根思烈士陵园（泰兴一带）", coords: [120.060, 32.184], note: "泰兴纪念杨根思的地区参照，战场在朝鲜。", source: "emDevYang" }],
+        month: 11, day: 29,
+        tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
         legacy: {
           impact: "战后志愿军把杨根思所在连命名为杨根思连。邱少云牺牲后，连队送出的纪念锦旗和战友的回忆让另一场战斗也有了留存材料。",
           appraisal: "战斗授奖、锦旗题字和战友复述关注的细节不同。2024年，杨根思连因长期承担和完成各项任务获时代楷模称号。",
@@ -70,7 +74,11 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "塑像下面，后来有了三个名字", text: "郭永怀遇难后，力学研究所的同事写文章纪念他，留下他平日怎么用人、教人以及临终前怎样外出工作的回忆。研究所主楼前立起塑像，郭永怀、牟方东与后来也去世的李佩都有骨灰安放于此。来人走到楼前，能把同机遇难的两个人和替家人守住这一段往事的妻子一起记住。公文包保全了一份材料，三个有姓名的人也由所在单位和家人留下了自己的位置。", sources: ["emDevGuo", "emDevGuoReturn"] },
       ],
       memory: { label: "科研机构生平与同行追记", text: "公开纪念把郭永怀的科学工作和牟方东的陪同放回同一段故事。两个人出发和遇难的时间可核。", sources: ["emDevGuo", "emDevGuoBio"] },
-      emotion: { tones: ["admiration", "grief"], motifs: ["unsung-devotion", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "郭永怀", role: "学者", gender: "male", group: "中华人民共和国" }, { name: "牟方东", role: "士卒", gender: "male", group: "中华人民共和国" }],
+        visit: [{ name: "北京城区", coords: [116.390, 39.930], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emDevGuoReturn" }],
+        month: 12, day: 5,
+        tones: ["admiration", "grief"], motifs: ["unsung-devotion", "unfulfilled"],
         legacy: {
           impact: "郭永怀在中国科大担任化学物理系首任系主任。后来系科培养学生的工作持续，纪念体系也同时纳入李佩在学校外语教育中的贡献。",
           appraisal: "中国科大在扩设奖项的说明里，同时纪念郭永怀与李佩，明确肯定两人在学校创建和教育方面做的事。",
@@ -94,7 +102,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "他请妻子代送文件，同事接过没做完的事", text: "病重时，邓稼先和同事合写一份工作建议，请许鹿希送出去。他自己不能像从前那样跑现场，于敏、胡思德等仍可把来文给他看，再携着修改意见回去。1986年夏，邓稼先病逝，往来多年的友人渐渐把他的身影写出来。有人记得拆信时眼泪涌上来的饭桌，有人记得病房里人的一笔一画，病中信里那句很普通的不舒服，也让后来人知道他当时是怎样忍着病痛继续做事。", sources: ["emDevDengLetter", "emDevDengFriend", "emDevDeng1971"] },
       ],
       memory: { label: "旧友追记与当年手信", text: "手信使病中写作可证，同行回忆使多年见面与离别可辨。传说中的事故细节和医学因果需另证。", sources: ["emDevDengFriend", "emDevDengLetter"] },
-      emotion: { tones: ["admiration", "grief", "longing"], motifs: ["unsung-devotion", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "邓稼先", role: "学者", gender: "male", group: "中华人民共和国" }, { name: "许鹿希", role: "学者", gender: "female", group: "中华人民共和国" }],
+        visit: [{ name: "北京城区", coords: [116.390, 39.930], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emDevDengFriend" }],
+        tones: ["admiration", "grief", "longing"], motifs: ["unsung-devotion", "home-and-country"],
         legacy: {
           impact: "他在科研机构里一边负责工作，一边带年轻人读文献和讨论问题。后来承担研究的人里有一批曾受他指导的同事。",
           appraisal: "得知死讯后，杨振宁写信给许鹿希，称邓稼先是他最敬爱的挚友，把多年友谊中认识的诚恳与节制留下来。",
@@ -118,7 +129,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "一家等到团聚时，还挤在两间房里", text: "于敏常年出差，家中许多事务由孙玉芹料理。后来一家人终于在北京团聚，三代五口住在两间屋里。儿子于辛小时候常看见父亲在房间里写东西，平日难有机会与他长谈。多年后，家属才得以对外说清于敏承担过什么工作。晚年于敏尽量抽时间陪伴孙子。他在文章里怀念那些一起工作的同事，家人则也记住了房门里那个经常伏案的人。", sources: ["emDevYu", "emDevYuFamily", "emDevYuHome", "emDevYuTeam"] },
       ],
       memory: { label: "科研者自述与子女对谈", text: "于敏说明接受任务前后的想法，家人从另一时段回顾他原先的愿望。", sources: ["emDevYu", "emDevYuFamily"] },
-      emotion: { tones: ["admiration", "dilemma"], motifs: ["unsung-devotion", "unfulfilled"],
+      emotion: {
+        protagonists: [{ name: "于敏", role: "学者", gender: "male", group: "中华人民共和国" }, { name: "钱三强", role: "学者", gender: "male", group: "中华人民共和国" }],
+        visit: [{ name: "北京城区", coords: [116.390, 39.930], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emDevYu" }],
+        tones: ["admiration", "dilemma"], motifs: ["unsung-devotion", "unfulfilled"],
         legacy: {
           impact: "保密工作限制了于敏以个人身份公开讲述多年所做的事。后来同行和儿子分别留下叙述，公众能看到基础理论人才转入国家科研工作后怎样协作。",
           appraisal: "国家公开授予于敏荣誉时肯定其长期贡献。儿子于辛的回忆另外保留了父亲原先喜欢的学问和家庭里的日常。",
@@ -142,7 +156,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "见过母亲以后，父亲的墓还得他自己去一趟", text: "黄旭华回到家乡探望母亲，到父亲墓前长跪。生前错过的见面补不上，家人愿意把等待多年的话当面说开。1988年南海深潜试验中，黄旭华随艇参加，与同事一起承担试验风险，试验完成后才得以返航。多年后回顾这段经历，女儿记下长期保密怎样影响家人，黄旭华也反复说起母亲的那句话。工程有完成的日子，一家人理解彼此所花的年月一样具体。", sources: ["emDevHuangWords", "emDevHuangInterview", "emDevHuangFamily"] },
       ],
       memory: { label: "本人采访、家庭回忆与报告文学", text: "几份材料对重逢和试验各有取景。家人的等待与任务长期保密在本人访谈中能够对上。", sources: ["emDevHuangInterview", "emDevHuangFamily"] },
-      emotion: { tones: ["admiration", "relief", "longing"], motifs: ["unsung-devotion", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "黄旭华", role: "学者", gender: "male", group: "中华人民共和国" }, { name: "李世英", role: "女性家属", gender: "female", group: "中华人民共和国" }],
+        visit: [{ name: "广东海丰", coords: [115.325, 22.967], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emDevHuangWords" }],
+        tones: ["admiration", "relief", "longing"], motifs: ["unsung-devotion", "home-and-country"],
         legacy: {
           impact: "黄旭华曾多次回母校讲工作和国防教育。后来的青年能从本人讲述知道，当年许多任务由不同岗位一起承担。",
           appraisal: "上海交通大学校友和学生从自己听过的报告记起黄旭华，既谈他长期不能对外透露工作，也谈他为什么愿意对年轻人一遍遍讲。",
@@ -166,7 +183,12 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "有人在墓前留下了画里那艘船", text: "多年后的4月1日，来客在墓前放鲜花，也有人带来飞机和航母模型，去应和那幅《夙愿》。阮国琴把婚前通信选出成书，后来参加阅兵，在舰载机飞过天安门时举起王伟的照片。她也给离去二十五年的丈夫写信，告诉他孩子和她都好。飞机上的号后来成了许多人悼念他的一个约定。身边人仍能从保留下来的笔迹、画和一杯没等到人的茶，想起他原来过过怎样的日子。", sources: ["emDevWangMemory", "emDevWangTribute", "emDevWangFamily"] },
       ],
       memory: { label: "事件当天资料和后来的祭扫", text: "外交通报留下事故的公开时间，墓前纪念和媒体记下81192如何成为公共记忆。", sources: ["emDevWangNews", "emDevWangMemory"] },
-      emotion: { tones: ["grief", "longing", "admiration"], motifs: ["unsung-devotion", "home-and-country"],
+      emotion: {
+        protagonists: [{ name: "王伟", role: "士卒", gender: "male", group: "中华人民共和国" }],
+        visit: [{ name: "杭州城区", coords: [120.160, 30.250], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emDevWangFamily" }],
+        month: 4, day: 1,
+        waiting: { from: 2001, to: null, what: "王伟在事故搜寻中获救", outcome: "未能寻回" },
+        tones: ["grief", "longing", "admiration"], motifs: ["unsung-devotion", "home-and-country"],
         legacy: {
           impact: "事故通报留下搜寻行动的记录。家属和来悼念的人又把编号81192写进书信与留言，使一段未能归来的经历有了许多具体记忆。",
           appraisal: "阮国琴在2026年的署名信里写时隔二十五年的家庭与思念，留下配偶自己的声音。纪念报道另保留有关王伟画作《夙愿》的实物线索。",

@@ -81,6 +81,8 @@ window.HUAXIA_THREADS.push({
 window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "emotion-ming-xu-jingwen", tones: ["grief", "admiration"],
+    protagonists: [{ name: "静闻", role: "僧道", gender: "male", group: "明朝" }, { name: "徐霞客", role: "文人", gender: "male", group: "明朝" }],
+    visit: [{ name: "鸡足山", coords: [100.378, 25.958], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "lateEmotionXuChu" }],
     motifs: ["ordinary-courage","home-and-country"],
     question: "一同上路的人没能走完，后来是谁把这段路接上？",
     stakes: "静闻病逝南宁，去鸡足山的最后一段只能由同行的人替他走。比这更早，还有人在湘江边把救起的衣裳给了受寒的人。",
@@ -91,6 +93,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-qing-xie-hailu", tones: ["relief", "admiration"],
+    protagonists: [{ name: "谢清高", role: "平民", gender: "male", group: "清朝" }, { name: "杨炳南", role: "文人", gender: "male", group: "清朝" }],
+    visit: [{ name: "澳门半岛", coords: [113.549, 22.199], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "lateEmotionXiePreface" }],
     motifs: ["cultural-flame","unsung-devotion"],
     question: "一名水手失去重返远洋的能力，多年的见闻还能怎样留下？",
     stakes: "海难后有人搭救谢清高，晚年失明后他在澳门靠通译自给。航路和船上分工若由他讲出来，就有人能把这些经验记在纸上。",
@@ -101,6 +105,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-late-qing-iron-tears", tones: ["grief", "dilemma"],
+    protagonists: [{ name: "谢家福", role: "平民", gender: "male", group: "清朝" }, { name: "张步洲", role: "平民", gender: "male", group: "清朝" }],
+    visit: [{ name: "苏州桃花坞", coords: [120.618, 31.323], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "lateEmotionFamineBook" }],
     motifs: ["ordinary-courage","home-and-country"],
     question: "一户人要靠卖牛、典农具甚至拆屋才能吃饭，赈济能赶上哪一步？",
     stakes: "粮食断绝时，能够换粮的农具、耕牛和屋料同时关系到灾后能否复耕、安身。离灾区很远的人，要先知道粮荒到了哪一步才可能出手。",
@@ -111,6 +117,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-republic-shen-embroidery", tones: ["admiration", "longing"],
+    protagonists: [{ name: "沈寿", role: "工匠", gender: "female", group: "民国" }, { name: "张謇", role: "商人", gender: "male", group: "民国" }],
+    visit: [{ name: "南通旧城", coords: [120.866, 32.016], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "lateEmotionShenManual" }],
     motifs: ["cultural-flame","unsung-devotion"],
     question: "师傅体力渐衰，一门靠手上功夫传递的手艺怎样教给更多人？",
     stakes: "传习所的学生可以当面看针法。病中口授和反复问对能把若干要点留下来，让无法当面学的人也有一份文字可查。",

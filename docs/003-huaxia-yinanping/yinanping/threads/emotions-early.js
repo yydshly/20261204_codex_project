@@ -114,6 +114,9 @@ window.HUAXIA_THREADS.push({
 window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "emotion-early-tiying-petition",
+    protagonists: [{ name: "缇萦", role: "女性家属", gender: "female", group: "汉朝" }, { name: "淳于意", role: "医者", gender: "male", group: "汉朝" }],
+    visit: [{ name: "长安", coords: [108.890, 34.310], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emEarlyTiyingShiji" }],
+    rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
     motifs: ["loyalty-injustice","ordinary-courage"],
     tones: ["admiration", "anger", "dilemma"],
     question: "女儿为救父亲上书，为什么还写到别人的身体和改过机会？",
@@ -125,6 +128,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-early-li-shan-care",
+    protagonists: [{ name: "李善", role: "平民", gender: "male", group: "汉朝" }, { name: "李续", role: "平民", gender: "male", group: "汉朝" }],
+    visit: [{ name: "南阳淯阳一带", coords: [112.529, 32.990], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emEarlyLiHan" }],
     motifs: ["unsung-devotion","ordinary-courage"],
     tones: ["admiration", "relief"],
     question: "把孤儿带离险地后，谁把他养到了十岁？",
@@ -136,6 +141,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-early-meng-guang-home",
+    protagonists: [{ name: "孟光", role: "女性家属", gender: "female", group: "汉朝" }, { name: "梁鸿", role: "文人", gender: "male", group: "汉朝" }],
+    visit: [{ name: "苏州旧城", coords: [120.620, 31.303], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emEarlyMengHan" }],
     motifs: ["home-and-country"],
     tones: ["relief", "longing", "grief"],
     question: "举起一盘饭以前，这一家人经历过几次搬家？",
@@ -147,6 +154,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-early-bao-chu-family",
+    protagonists: [{ name: "鲍出", role: "平民", gender: "male", group: "汉朝" }, { name: "鲍出之母", role: "女性家属", gender: "female", group: "汉朝" }],
+    visit: [{ name: "新丰（西安临潼一带）", coords: [109.215, 34.391], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emEarlyBaoWei" }],
     motifs: ["ordinary-courage","home-and-country"],
     tones: ["relief", "admiration", "dilemma"],
     question: "逃难时救回母亲，后来还得做什么才能一起回家？",
@@ -158,6 +167,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-early-liu-liu-farewell",
+    protagonists: [{ name: "柳宗元", role: "文人", gender: "male", group: "唐朝" }, { name: "刘禹锡", role: "文人", gender: "male", group: "唐朝" }],
+    visit: [{ name: "柳侯祠", coords: [109.415, 24.315], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "v33MidLiuHonor" }],
     motifs: ["home-and-country","ordinary-courage"],
     quote: {"text":"途次衡阳，云有柳使。谓复前约，忽承讣书。","by":"刘禹锡《祭柳员外文》","source":"emEarlyLiuMemorial"},
     tones: ["admiration", "longing", "grief"],

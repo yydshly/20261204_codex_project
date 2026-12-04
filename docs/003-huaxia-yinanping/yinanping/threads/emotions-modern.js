@@ -83,6 +83,8 @@ window.HUAXIA_THREADS.push({
 window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "emotion-modern-liu-gaokao", tones: ["relief", "longing"],
+    protagonists: [{ name: "刘海峰", role: "平民", gender: "male", group: "中华人民共和国" }],
+    visit: [{ name: "龙岩城区", coords: [117.017, 25.076], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emotionGaokaoNotice" }],
     motifs: ["cultural-flame"],
     question: "已经离开学校的人，什么时候又能为自己报一次名？",
     stakes: "刘海峰高中毕业后在耕山队劳动。招生恢复后，他有了一个能以日期计算的机会，可以在四十多天里准备，靠自己上场争取。",
@@ -92,6 +94,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-modern-chen-typesetting", tones: ["admiration", "relief"],
+    protagonists: [{ name: "陈堃銶", role: "学者", gender: "female", group: "中华人民共和国" }, { name: "王选", role: "学者", gender: "male", group: "中华人民共和国" }],
+    visit: [{ name: "北京大学一带", coords: [116.305, 39.990], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emotionPrintChen" }],
     motifs: ["cultural-flame","unsung-devotion"],
     question: "第一次排出一张报纸之后，为什么还要坚持许多年？",
     stakes: "样张证明项目可行。报社每天出刊需要设备经得起反复使用。陈堃銶和同事的调试、用户单位的配合，决定了样机能不能走出研究室。",
@@ -101,6 +105,10 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-modern-sun-zhigang-2003", tones: ["anger", "grief"],
+    protagonists: [{ name: "孙志刚", role: "平民", gender: "male", group: "中华人民共和国" }, { name: "孙六松", role: "平民", gender: "male", group: "中华人民共和国" }, { name: "陈峰", role: "其他", gender: "male", group: "中华人民共和国" }],
+    visit: [{ name: "广州城区", coords: [113.280, 23.100], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emotionSunOriginal" }],
+    month: 3, day: 20,
+    rehabilitated: { year: null, what: "案件经审理追责并废止旧办法，未涉及受害者的平反程序" },
     motifs: ["loyalty-injustice","treachery-collapse"],
     question: "一个外地来上班的青年被错误收容，家人为什么要四处找证据？",
     stakes: "收容、转送与救治经过了不同经手机构。对家人而言，要先弄清人去了哪里、发生了什么，才有可能追究各环节的责任。",
@@ -110,6 +118,8 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-modern-yingxiu-rescue", tones: ["relief", "admiration", "grief"],
+    protagonists: [{ name: "虞锦华", role: "士卒", gender: "male", group: "中华人民共和国" }, { name: "马元江", role: "工匠", gender: "male", group: "中华人民共和国" }],
+    visit: [{ name: "汶川映秀镇", coords: [103.490, 31.065], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emotionWenchuanYu" }],
     motifs: ["ordinary-courage","unsung-devotion"],
     question: "为什么同一周里，人们为获救而高兴，也在为没能回家的人哀悼？",
     stakes: "救援队在一处倒塌的办公楼里先后找到两名职工，仍要继续与时间争取。报道里可见救援与临时医疗如何接上。",
