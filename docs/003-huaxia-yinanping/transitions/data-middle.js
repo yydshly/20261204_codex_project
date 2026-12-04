@@ -302,6 +302,70 @@ window.transitionMiddle = [
     ],
   },
   {
+    id: "song-qingli-reforms",
+    year: 1043,
+    phase: "crisis",
+    factors: [
+      {
+        type: "reform",
+        direction: "mixed",
+        note: "人事改革试图改考核，既有渠道影响执行"
+      },
+      {
+        type: "frontier",
+        direction: "decline",
+        note: "西夏战事加重边防与钱粮压力"
+      }
+    ],
+    date: "1043—1045年",
+    title: "庆历新政怎样碰到用人制度的阻力",
+    people: [
+      "宋仁宗",
+      "范仲淹",
+      "富弼"
+    ],
+    question: "与西夏交战的同时，北宋为什么先尝试改变任官办法？",
+    sceneDate: "1043—1045年",
+    sceneTitle: "范仲淹在天章阁退下后，为什么把考核官员摆在第一条",
+    scene: "宋仁宗向辅臣索取办法，范仲淹在《答手诏条陈十事》中把明确升黜、限制侥幸进身、选好地方官与减徭役、备边并列。",
+    rise: "北宋已经有科举、监司与财赋体系，也有富弼和范仲淹等从边务进入朝廷的官员。随着军费压力上升，地方官能否让军需、农事和徭役同时运转成为问题。",
+    choice: "范仲淹提出让升迁看治效，并限制恩荫等便利。方案要靠本来就在任官、考核环节中的人执行，现有官员和家族的机会也会受影响。",
+    turn: "范仲淹等离开中枢后，新政多未继续。它把如何选官和减轻民间负担带上议程，熙宁新法转而更多通过具体财货制度和新设机构来实施。",
+    handoff: "先沿宋夏关系看议和，再比较青苗法是怎样争论财货与官员的。",
+    neighbors: [
+      {
+        name: "西夏",
+        date: "庆历初年",
+        text: "宋夏连年交战，把陕西防务和钱粮推到朝议。庆历四年双方达成和议，边费压力仍未消失。"
+      }
+    ],
+    read: [
+      {
+        label: "辽借西北战事重开宋辽谈判",
+        href: "#fu-bi-liao-increase-payment"
+      },
+      {
+        label: "北宋的新法走进州县",
+        href: "#wang-anshi-green-sprouts"
+      }
+    ],
+    sources: [
+      {
+        label: "范仲淹《答手诏条陈十事》",
+        href: "https://zh.wikisource.org/zh-hans/答手詔條陳十事"
+      },
+      {
+        label: "《宋史·范仲淹传》",
+        href: "https://zh.wikisource.org/zh-hant/宋史/卷314"
+      },
+      {
+        label: "《范仲淹变革思想论——兼论与王安石变革之异同》",
+        href: "https://ccj.pku.edu.cn/Article/DownLoad?id=271011923&type=ArticleFile#page=1",
+        kind: "research"
+      }
+    ]
+  },
+  {
     id: 'wang-anshi-green-sprouts',
     year: 1069,
     phase: "crisis",
@@ -650,6 +714,71 @@ window.transitionMiddle = [
     ],
   },
   {
+    id: "kublai-ariq-boke-succession",
+    year: 1260,
+    phase: "handover",
+    factors: [
+      {
+        type: "succession",
+        direction: "decline",
+        note: "相继拥立暴露汗位需多方承认"
+      },
+      {
+        type: "transport",
+        direction: "rise",
+        note: "华北供给支撑忽必烈的军府"
+      }
+    ],
+    date: "1260—1264年",
+    title: "两次拥立让蒙古帝国的汗位分裂",
+    people: [
+      "蒙哥",
+      "忽必烈",
+      "阿里不哥"
+    ],
+    question: "忽必烈手里的南方粮源，怎样转化为争取汗位的优势？",
+    sceneDate: "1260—1264年",
+    sceneTitle: "开平和哈剌和林都有人推举大汗",
+    scene: "蒙哥1259年去世，忽必烈次年在开平即位，阿里不哥也获得哈剌和林一带诸王拥立。两个中心都以成吉思汗家族的承统解释自己的行动。",
+    rise: "忽必烈掌握华北征收与军粮，有条件从开平联系农耕区；阿里不哥据旧都和草原腹地，补给更依赖从外地运入。两方都须维持其他宗王的合作。",
+    choice: "忽必烈改元中统，同时维持蒙古贵族与华北军政官署的合作。Rossabi从供给条件解释战局，强调哈剌和林的供粮脆弱性。",
+    turn: "阿里不哥1264年归降；蒙古诸汗国的利益继续分化，忽必烈能够落实政令的区域也有边界。元国号到1271年才确立。",
+    handoff: "接到元廷接收南宋州县，比较争得汗位与让地方州县按统一程序办事的差别。",
+    neighbors: [
+      {
+        name: "蒙古旧都与宗王",
+        date: "1260—1264年",
+        text: "其他宗王各有军队、属地和补给。汗位竞争跨越不同地区，控制旧都并不等于能控制所有宗王。"
+      }
+    ],
+    read: [
+      {
+        label: "大理易主，蒙古内部的汗位也发生争夺",
+        href: "#kublai-dali-and-succession"
+      },
+      {
+        label: "忽必烈建立元朝，南宋从临安退到海上",
+        href: "#kublai-southern-song-ends"
+      }
+    ],
+    sources: [
+      {
+        label: "《元史·世祖纪一》",
+        href: "https://zh.wikisource.org/zh-hant/元史/卷004"
+      },
+      {
+        label: "Acta Mongolica：哈剌和林与汗位之争",
+        href: "https://journal.num.edu.mn/actamongolica/article/download/5876/4711#page=5",
+        kind: "research"
+      },
+      {
+        label: "Morris Rossabi，《忽必烈汗》",
+        href: "https://www.ucpress.edu/books/khubilai-khan-2/pdf",
+        kind: "research"
+      }
+    ]
+  },
+  {
     id: 'xiangyang-han-river-cutoff',
     year: 1273,
     phase: "crisis",
@@ -868,6 +997,64 @@ window.transitionMiddle = [
     ],
   },
   {
+    id: "ming-abolishes-chancellery",
+    year: 1380,
+    phase: "consolidation",
+    factors: [
+      {
+        type: "bureaucracy",
+        direction: "mixed",
+        note: "六部分工加清，跨部协调集中御前"
+      },
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "皇帝掌握奏事，继任者仍依靠辅臣和近侍"
+      }
+    ],
+    date: "1380年",
+    title: "明太祖废丞相与六部直达御前",
+    people: [
+      "朱元璋",
+      "胡惟庸"
+    ],
+    question: "皇帝废去统领六部的宰相之后，谁负责协调全国政务？",
+    sceneDate: "1380年",
+    sceneTitle: "胡惟庸案后，六部改变了奏事的去向",
+    scene: "洪武十三年，胡惟庸被诛，朱元璋废中书省和丞相，使六部直接对皇帝负责。故宫博物院列出案中牵连的疑点，案情中的指控与可以确认的制度调整应分别看。",
+    rise: "明初沿用元中书省与丞相，六部已有分工，监察和军政另有组织。皇帝能够直接调动这些机构，也要承担过去集中在中书省的协调。",
+    choice: "朱元璋把各部和监察机构放在自己直接管理之下，对中间机构积聚独立用人权的顾虑由此缓解。各部之间遇到相斥的要求，裁决更集中在御前。",
+    turn: "后来皇帝通过大学士与宫中近侍分担审阅和传达。内阁与司礼监在不同时期的权力各异，这条线索能解释何以废相后仍有人可以左右命令。",
+    handoff: "接到迁都与仁宣时期，观察朱氏继承人怎样使用不同的中枢辅政方式。",
+    neighbors: [
+      {
+        name: "北元与明初边防",
+        date: "洪武前期",
+        text: "元廷退出大都后，北方仍有军事力量。改中央奏事流程也必须让边务命令能在军政机构间传达。"
+      }
+    ],
+    read: [
+      {
+        label: "明初接收州县，再把田宅与差役编入册籍",
+        href: "#ming-consolidation"
+      },
+      {
+        label: "嘉靖以大礼议重排中枢，地方赋役逐步折银",
+        href: "#ming-cabinet-eunuch-silver"
+      }
+    ],
+    sources: [
+      {
+        label: "《明史·太祖纪》",
+        href: "https://zh.wikisource.org/zh-hant/明史/卷2"
+      },
+      {
+        label: "故宫博物院·胡惟庸案",
+        href: "https://www.dpm.org.cn/court/event/159188.html"
+      }
+    ]
+  },
+  {
     id: 'zhu-di-jingnan-and-capital',
     year: 1399,
     phase: "handover",
@@ -928,6 +1115,66 @@ window.transitionMiddle = [
       { label: '中国国家博物馆所载锡兰布施碑三种文字', href: 'https://www.chnmuseum.cn/zx/gbxw/201908/t20190816_143099.shtml' },
       { label: '联合国教科文组织《马来纪年》入选档案', href: 'https://www.unesco.org/en/memory-world/sejarah-melayu-malay-annals' },
     ],
+  },
+  {
+    id: "ming-ren-xuan-governance",
+    year: 1425,
+    phase: "peak",
+    factors: [
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "压下藩王起兵，但继承仍影响军政"
+      },
+      {
+        type: "fiscal",
+        direction: "rise",
+        note: "调整徭役与用兵节奏缓和部分负担"
+      }
+    ],
+    date: "1424—1435年",
+    title: "仁宣时期调整军政负担",
+    people: [
+      "朱高炽",
+      "朱瞻基",
+      "朱高煦",
+      "杨士奇"
+    ],
+    question: "从永乐的扩张走向守成，明廷怎样同时处理边务、民力和藩王？",
+    sceneDate: "1424—1435年",
+    sceneTitle: "汉王举兵后，朱瞻基为什么要亲自出征",
+    scene: "仁宗在位不足一年，宣宗继位。宣德元年，汉王朱高煦起兵，《明史》相关纪传及故宫所述保留了宣宗亲征、收束藩王权力的经过。",
+    rise: "永乐留下北京官署、运河供给和北方防务，也留下长期用兵的开支。仁宗、宣宗可用熟悉中枢政务的老臣处理继承和地方治理。",
+    choice: "宣宗接受辅臣参与决策，并亲赴安乐州控制藩王危机。这使中央能维持对军令的掌握，也说明宗室军政安排须随继承具体重调。",
+    turn: "朝廷得以分阶段调整政务和役使，北方防务、粮运与继承的压力没有消失。1449年的危机又要检验中枢是否能在皇帝离开时临机调兵。",
+    handoff: "接到土木之变与北京保卫，比较两次危机下号令从哪里发出。",
+    neighbors: [
+      {
+        name: "北方蒙古诸部",
+        date: "明宣德时期",
+        text: "明廷沿边继续设防，北方诸部力量不断变化；安内与边防不能分开估算军费。"
+      }
+    ],
+    read: [
+      {
+        label: "明廷沿海路开展外交，原有港市继续运作",
+        href: "#zheng-he-indian-ocean"
+      },
+      {
+        label: "皇帝被俘，北京重新组织守备和朝廷",
+        href: "#yu-qian-beijing-defense"
+      }
+    ],
+    sources: [
+      {
+        label: "《明史·仁宗纪》",
+        href: "https://zh.wikisource.org/zh-hant/明史/卷8"
+      },
+      {
+        label: "故宫博物院·宣德皇帝",
+        href: "https://www.dpm.org.cn/court/lineage/226252.html?hl=%E9%BE%99%E7%8E%8B"
+      }
+    ]
   },
   {
     id: 'yu-qian-beijing-defense',

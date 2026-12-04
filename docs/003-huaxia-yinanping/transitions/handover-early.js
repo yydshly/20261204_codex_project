@@ -224,11 +224,11 @@ window.handoverEarly = [
   },
   {
     id: "western-to-eastern-jin",
-    entry: "western-jin-eight-princes",
+    entry: "eastern-jin-wang-sima",
     reignYears: [316, 317],
     date: "公元291—318年",
     title: "两京接连失守，司马睿在江左另接晋统",
-    before: ["sima-gate-wei", "north-south"],
+    before: ["sima-gate-wei", "north-south", "western-jin-eight-princes", "yongjia-and-southward-migration"],
     after: ["former-qin-takes-ye", "fei-river-south-survives", "liu-yu-southern-song"],
     loss: "宗王反复调用州郡兵围攻洛阳、争夺皇帝，原本用于守边的力量也被卷入内战。内战稍平，朝廷已难维持粮道和援军。洛阳失守后，晋愍帝在长安再建朝廷，关中粮尽援绝，最终也只得出降。",
     takeover: "司马睿本已出镇建邺。王导帮助他结交顾荣、贺循等江东人士，地方士族的合作使其政令有了落脚处。长安失守后，司马睿先称晋王再即帝位，以司马氏法统吸纳南来官员，并与江左原有力量共治。",
@@ -291,25 +291,24 @@ window.handoverEarly = [
   },
   {
     id: "liu-song-qi-liang",
-    entry: "northern-wei-luoyang",
-    reignYears: [479, 502],
-    title: "从刘宋到南齐、梁，为什么江外的兵能决定建康的皇位",
-    date: "477—502年",
+    entry: "southern-qi-replaces-song",
+    reignYears: [479, 480],
+    title: "刘宋失去外州支援，萧道成取建康而立南齐",
+    date: "477—480年",
     before: ["fei-river-south-survives", "liu-yu-southern-song"],
-    after: ["northern-wei-six-garrisons", "liang-chen-yuxin"],
-    loss: "刘宋宗室接连相争。扶立宋顺帝的萧道成掌握京城，随后压下荆州沈攸之的反抗。二十余年后，南齐东昏侯频繁诛杀臣下，荆州一方不愿受制于建康，转而拥戴萧宝融。两朝的皇帝都逐渐失去能在首都之外动员兵马的人。",
-    takeover: "萧道成先以刘宋辅臣身份掌禁兵，再于479年受禅。萧衍则以雍州为根基，与荆州合力拥立萧宝融为齐帝；随后沿长江进兵，把军心和诏令都转向自己一方。建康内部倒向萧衍后，他在502年受禅建立梁朝。",
-    inheritance: "两次更替都沿用建康的官署、长江沿线的州郡和已有的地方军队。新君可以让旧臣接着任职，仍需依靠能自行筹粮、统兵的外州将领。后来侯景攻建康时，梁室面对的正是各地掌兵者能否共同救援的问题。",
+    after: ["northern-wei-luoyang", "liang-wu-early-reign", "northern-wei-six-garrisons", "liang-chen-yuxin"],
+    loss: "刘宋宗室接连相争。扶立宋顺帝的萧道成掌握京城，随后压下荆州沈攸之的反抗。帝位仍在刘准手上，已经缺少可独力调用的禁军和外州支持。",
+    takeover: "萧道成以刘宋辅臣身份掌禁兵，联合能继续在建康办事的官员，最终于479年受禅。北魏南下时，齐廷必须继续维持淮泗州郡的运转。",
+    inheritance: "南齐沿用建康的官署、长江沿线的州郡和已有的地方军队。任用旧臣和发放旧军俸禄让这些机构继续办事，也让朝廷继续依靠能自行筹粮、统兵的外州将领。",
     context: {
-      title: "洛阳迁都后，北魏兵锋压到雍州",
-      date: "497—498年",
-      text: "北魏孝文帝再次向南用兵，夺取新野等城。齐廷曾派萧衍援救雍州。数年后他从雍州起兵，这支原本在南北交界作战的力量转身参与建康的权力重组。"
+      title: "北魏军队进攻淮泗",
+      date: "480年",
+      text: "南齐立国次年，北魏进攻淮泗和寿阳。建康需要各州守军在朝廷更替后继续守防，对遭乱的边民也要作出安排。"
     },
     sources: [
       { label: "《宋书》卷十·顺帝纪", href: "https://zh.wikisource.org/wiki/宋書/卷10" },
       { label: "《南齐书》卷一·高帝纪上", href: "https://zh.wikisource.org/wiki/南齊書/卷1" },
-      { label: "《梁书》卷一·武帝纪上", href: "https://zh.wikisource.org/wiki/梁書/卷01" },
-      { label: "《资治通鉴》卷一四一·北魏南下与齐救雍州", href: "https://zh.wikisource.org/wiki/資治通鑑/卷141" }
+      { label: "《南齐书》卷二·高帝即位与北魏进兵", href: "https://zh.wikisource.org/zh-hant/南齊書/卷2" }
     ]
   },
   {
@@ -442,6 +441,130 @@ window.handoverEarly = [
       { label: "《资治通鉴》卷二〇六·李显立储与默啜入河北", href: "https://zh.wikisource.org/wiki/資治通鑑/卷206" },
       { label: "《资治通鉴》卷二〇七·神龙政变", href: "https://zh.wikisource.org/wiki/資治通鑑/卷207" },
       { label: "《资治通鉴》卷二〇八·复唐及武三思罢黜五王", href: "https://zh.wikisource.org/wiki/資治通鑑/卷208" }
+    ]
+  },
+  {
+    id: "wu-to-yue",
+    entry: "yue-annexes-wu",
+    title: "勾践接收吴都，越从江南转向江淮",
+    date: "公元前473年",
+    before: [
+      "wu-yue-jiangnan-rise"
+    ],
+    after: [
+      "jin-three-families"
+    ],
+    loss: "吴王夫差失去调兵和求成的主动，连年战争使还须承认吴王的安排难以成立。",
+    takeover: "越已保住本土并重整军队，凭围困和后续交涉接收吴都及相关属地。",
+    inheritance: "江南旧城与交通节点仍需使用。《史记》记勾践重新处理部分土地与诸侯的关系，吴制具体保留多少尚难判定。",
+    context: {
+      title: "接",
+      date: "到",
+      text: "三"
+    },
+    sources: [
+      {
+        label: "《史记·越王句践世家》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷041"
+      },
+      {
+        label: "《左传·哀公》",
+        href: "https://zh.wikisource.org/zh-hant/春秋左氏傳/哀公"
+      }
+    ]
+  },
+  {
+    id: "han-zhao-to-later-zhao",
+    entry: "later-zhao-shi-le-founding",
+    title: "汉赵分出两个赵王，石勒在襄国另建中枢",
+    date: "319年",
+    before: [
+      "yongjia-and-southward-migration",
+      "eastern-jin-wang-sima"
+    ],
+    after: [
+      "ran-wei-later-zhao-collapse"
+    ],
+    loss: "汉赵中心变化后，刘曜无法跨越各自控制的州郡统一发令，石勒已有独立的军府和属地。",
+    takeover: "石勒依靠自己的部众与城镇控制，在襄国称赵王，用张宾与各职官处理政务。",
+    inheritance: "军府继续动员，地方任官、征租和诉讼由新设官职接续，并为不同社会群体规定不同的司法渠道。",
+    context: {
+      title: "往",
+      date: "后",
+      text: "读"
+    },
+    sources: [
+      {
+        label: "《晋书·石勒载记上》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷104"
+      },
+      {
+        label: "《晋书·石勒载记下》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷105"
+      }
+    ]
+  },
+  {
+    id: "later-zhao-to-ran-wei",
+    entry: "ran-wei-later-zhao-collapse",
+    title: "后赵军权分裂，冉魏与前燕争夺河北",
+    date: "349—352年，本段系于350年",
+    before: [
+      "later-zhao-shi-le-founding"
+    ],
+    after: [
+      "former-qin-takes-ye",
+      "fei-river-south-survives"
+    ],
+    loss: "石虎死后，继承者不能使朝中禁军和外地驻军接受同一个主君。",
+    takeover: "冉闵夺取邺城而改国号，石祗另据襄国。前燕随后借河北政局分裂推进。",
+    inheritance: "部分邺城官署仍可使用，原有军队与州郡的统属已经分裂。针对族群的杀戮又使流徙与互不信任增加。",
+    context: {
+      title: "接",
+      date: "到",
+      text: "淝"
+    },
+    sources: [
+      {
+        label: "《晋书·石季龙载记下》·冉闵",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷107"
+      },
+      {
+        label: "史念海《十六国时期各割据霸主的迁徙人口》",
+        href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887",
+        kind: "research"
+      }
+    ]
+  },
+  {
+    id: "southern-qi-to-liang",
+    entry: "liang-wu-early-reign",
+    title: "南齐失去外镇支持，萧衍把雍州军带进建康",
+    date: "502年起，天监时期",
+    before: [
+      "southern-qi-replaces-song",
+      "northern-wei-luoyang"
+    ],
+    after: [
+      "liang-chen-yuxin"
+    ],
+    loss: "东昏侯诛杀多名将领和近臣，建康难以重新得到外镇支持；荆雍方面另立齐和帝。",
+    takeover: "萧衍以襄阳为根据地与荆州结盟，军队占领建康后通过禅代取得梁的名号。",
+    inheritance: "旧的建康官署和州郡继续办事，梁重订律令。朝廷仍需要外镇就地召集守城和运输的人。",
+    context: {
+      title: "向",
+      date: "侯",
+      text: "景"
+    },
+    sources: [
+      {
+        label: "《梁书·武帝纪中》",
+        href: "https://zh.wikisource.org/zh-hant/梁書/卷02"
+      },
+      {
+        label: "《南齐书·高帝纪下》",
+        href: "https://zh.wikisource.org/zh-hant/南齊書/卷2"
+      }
     ]
   }
 ];

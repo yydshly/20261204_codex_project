@@ -273,4 +273,40 @@ window.handoverMiddle = [
       { label: '故宫博物院《黄册制度》', href: 'https://www.dpm.org.cn/lemmas/241424.html' },
     ],
   },
+  {
+    id: "mongol-succession-to-kublai",
+    entry: "kublai-ariq-boke-succession",
+    title: "蒙哥死后两处立汗，忽必烈靠华北粮道立足",
+    date: "1260—1264年",
+    before: [
+      "kublai-dali-and-succession"
+    ],
+    after: [
+      "kublai-southern-song-ends"
+    ],
+    loss: "蒙哥去世后，原有程序未能形成各地公认的继承人；宗王和各地军队也不再听从同一中心调发。",
+    takeover: "忽必烈以开平和华北为依托，既召集支持自己的宗王，也以华北军粮牵制旧都方面。",
+    inheritance: "承接蒙古皇族的继承资格与军事组织，同时用中统年号和华北官署建立新中枢。宗王仍拥有各自的力量。",
+    context: {
+      title: "接",
+      date: "到",
+      text: "元"
+    },
+    sources: [
+      {
+        label: "《元史·世祖纪一》",
+        href: "https://zh.wikisource.org/zh-hant/元史/卷004"
+      },
+      {
+        label: "Acta Mongolica：哈剌和林与汗位之争",
+        href: "https://journal.num.edu.mn/actamongolica/article/download/5876/4711#page=5",
+        kind: "research"
+      },
+      {
+        label: "Morris Rossabi，《忽必烈汗》",
+        href: "https://www.ucpress.edu/books/khubilai-khan-2/pdf",
+        kind: "research"
+      }
+    ]
+  }
 ];

@@ -682,6 +682,70 @@ window.transitionLate = [
     ],
   },
   {
+    id: "boxer-crisis-and-capital",
+    year: 1900,
+    phase: "crisis",
+    factors: [
+      {
+        type: "diplomacy",
+        direction: "decline",
+        note: "京津危机与对外决策失序"
+      },
+      {
+        type: "military",
+        direction: "decline",
+        note: "中央未能协调京师兵力与外省防务"
+      }
+    ],
+    date: "1900年",
+    title: "庚子年北京的决策断裂",
+    people: [
+      "慈禧太后",
+      "光绪帝",
+      "许景澄",
+      "荣禄"
+    ],
+    question: "朝廷为什么无法同时约束义和团、各省督抚和进入京津的外国军队？",
+    sceneDate: "1900年",
+    sceneTitle: "总理衙门与公使交谈后，使馆危机进一步扩大",
+    scene: "1900年6月17日的美国使馆纪要保存了使臣与清朝官员在危机中的交谈。清廷内部处置办法不一；京津地区的冲突扩大，使馆遭围、德使遇害。联军8月进入北京，慈禧与光绪离京。",
+    rise: "清廷仍有各地官署、武卫军和总理衙门，但朝内对是否动用义和团和是否开战没有共同计划。督抚能控制本省的兵费与交涉，中央的命令难以全部执行。",
+    choice: "朝内有人主张控制团民、保护使馆，有人希望借团御外；地方督抚也按各自风险与领事协商。驻外人员和中国教民遭受暴力，联军进攻及占领又给当地居民带来伤亡和财产损失。",
+    turn: "北京失守后，清廷须重新取得列强与各地对其发令的承认。议约使赔款、驻兵与后续改革直接联系起来，地方军政在危机中积累的自主性也延续。",
+    handoff: "读1901年议定书和新政预算，查看赔款与练兵、教育开支怎样同时落到各省。",
+    neighbors: [
+      {
+        name: "俄国、日本等参战国",
+        date: "1900年",
+        text: "列强同在联军中行动，各自对驻兵、撤军和东北利益有其考虑。外交档案只代表记录者一方。"
+      }
+    ],
+    read: [
+      {
+        label: "光绪推行新政，宫廷权力冲突使变法中止",
+        href: "#guangxu-hundred-days"
+      },
+      {
+        label: "占领与赔款之后，清廷在长期财政承诺下推行新政",
+        href: "#boxer-protocol-reform-budget"
+      }
+    ],
+    sources: [
+      {
+        label: "《清史稿·德宗纪二》",
+        href: "https://zh.wikisource.org/zh-hant/清史稿/卷24"
+      },
+      {
+        label: "故宫博物院·光绪皇帝纪年",
+        href: "https://www.dpm.org.cn/court/lineage/226254.html?hl=%E9%A6%99"
+      },
+      {
+        label: "美国外交文书·1900年6月17日交谈纪要",
+        href: "https://history.state.gov/historicaldocuments/frus1900/d130"
+      }
+    ]
+  },
+  {
     id: "boxer-protocol-reform-budget",
     year: 1901,
     phase: "crisis",

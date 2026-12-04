@@ -202,4 +202,37 @@ window.openingMiddle = {
       { label: '《明史》卷五·燕王起兵和靖难', href: 'https://zh.wikisource.org/wiki/明史/卷5' },
     ],
   },
+  "mongol-succession-to-kublai": {
+    title: "中统初年，两套关系怎样同时维持",
+    date: "1260—1264年",
+    scene: "忽必烈先以开平发令，并在华北幕府基础上分配军政事务；对宗王的协调则仍依赖承认、分配和军事力量。",
+    institutions: "既有的蒙古军政关系依旧管用，汉地的税粮、官署和年号制度帮助新朝把供给和命令稳定下来。",
+    legacy: "阿里不哥归降后，蒙古各汗国并未全部成为一个中枢可以直接管辖的州县。日后建元与接收南宋仍有不同的治理任务。",
+    links: [
+      {
+        label: "回到本段交接",
+        href: "#handover-mongol-succession-to-kublai"
+      },
+      {
+        label: "接读下一段相关史事",
+        href: "#kublai-southern-song-ends"
+      }
+    ],
+    sources: [
+      {
+        label: "《元史·世祖纪一》",
+        href: "https://zh.wikisource.org/zh-hant/元史/卷004"
+      },
+      {
+        label: "Acta Mongolica：哈剌和林与汗位之争",
+        href: "https://journal.num.edu.mn/actamongolica/article/download/5876/4711#page=5",
+        kind: "research"
+      },
+      {
+        label: "Morris Rossabi，《忽必烈汗》",
+        href: "https://www.ucpress.edu/books/khubilai-khan-2/pdf",
+        kind: "research"
+      }
+    ]
+  }
 };
