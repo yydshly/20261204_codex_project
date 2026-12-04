@@ -245,6 +245,7 @@ window.disasterTimeline = {
       limits: "法典保存的是成文规则。对这些条款在各地的执行程度、受益农户和实际赔付，现存材料提供的信息有限。",
       sources: [
         {"title":"法典原文与译文","url":"https://cdli.earth/artifacts/464358"},
+        {"title":"卢浮宫馆藏·汉谟拉比法典石碑目录","url":"https://collections.louvre.fr/en/ark%3A/53355/cl010174436"},
       ],
     },
     {
@@ -470,11 +471,12 @@ window.disasterTimeline = {
       place: "中国 · 汉南阳郡",
       problem: "南阳农田依赖各地水泉与沟渠。灌溉范围扩大后，各处田地同用水源，渠闸怎样维护、相邻用水户怎样分水，都会影响生产和争端。",
       response: "南阳太守召信臣巡视当地水源，疏通沟渠，建多处水门。为协调各片农田用水，他制定分水约束，把约定刻在石上立于田旁。",
-      outcome: "《汉书·循吏传》称，灌溉面积逐年增加，最多达三万顷，史书也记载官民积储增加。后来的《齐民要术》把南阳开渠设闸列为地方兴农的例子。",
-      limits: "三万顷是传记中的历史口径，具体测量与折算未见同批文书。刻石说明存在公开可查的分水约束，原文和分水纠纷的逐年记录仍待证实。",
+      outcome: "《汉书·循吏传》称，灌溉面积逐年增加，最多达三万顷，史书也记载官民积储增加。后来的《齐民要术》把南阳开渠设闸列为地方兴农的例子。顾祖禹记有南阳召堰，另记北宋赵尚宽重修旧堰，补充了地方水利延续的线索。",
+      limits: "三万顷是传记中的历史口径，具体测量与折算未见同批文书。刻石说明存在公开可查的分水约束，原文和分水纠纷的逐年记录仍待证实。后世方志不能单凭堰名确定各期工址相同，汉代分水刻石原文也未取得。",
       sources: [
         {"title":"《汉书》卷八十九《循吏传·召信臣》","url":"https://www.hanyuguoxue.com/book/hanshu/89"},
         {"title":"贾思勰《齐民要术》序·南阳水利条","url":"https://ctext.org/wiki.pl?chapter=258741&if=gb&remap=gb"},
+        {"title":"顾祖禹《读史方舆纪要》·召堰和北宋复修的后世记载","url":"https://ctext.org/wiki.pl?chapter=317839&if=gb&remap=gb"},
       ],
     },
     {
@@ -513,6 +515,7 @@ window.disasterTimeline = {
       sources: [
         {"title":"《汉书》卷十二《平帝纪》·元始二年","url":"https://zh.wikisource.org/wiki/漢書/卷012#元始二年"},
         {"title":"徐天麟《西汉会要》·旱蝗赈济和迁民条目影印","url":"https://upload.wikimedia.org/wikipedia/commons/0/01/NAJDA-294-0024_%E8%A5%BF%E6%BC%A2%E4%BC%9A%E8%A6%8116.pdf#page=21"},
+        {"title":"识典古籍·《古今图书集成》引汉平帝元始二年旱蝗记录","url":"https://www.shidianguji.com/mid-page/7464706663615414310"},
       ],
     },
     {
@@ -570,6 +573,7 @@ window.disasterTimeline = {
       limits: "工程动用了大批劳力和资金。史书对完工与人事设置的记载较明确，对此后各地受淹面积和持续改善多久缺少可比较的记录。",
       sources: [
         {"title":"《后汉书·王景传》","url":"https://zh.wikisource.org/wiki/後漢書/卷76"},
+        {"title":"南阳市水利局·黄河水利史中的东汉治河","url":"https://slj.nanyang.gov.cn/2021/11-16/154763.html"},
       ],
     },
     {
@@ -630,6 +634,249 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "cao-wei-jizhou-locust-relief-222",
+      category: "natural",
+      era: "foundations",
+      hazards: ["pest","social"],
+      date: "222年（黄初三年秋七月）",
+      year: 222,
+      title: "曹魏冀州遭蝗，遣杜畿开仓赈饥",
+      place: "中国 · 三国曹魏冀州一带",
+      naturalCause: "蝗群在农田集中取食会迅速减少可收粮食。史书没有逐地天气，无法重建这次繁殖和扩散的天气条件。",
+      problem: "冀州遭大蝗，百姓缺粮。灾情既涉及田间虫害，也涉及收获不足后家庭的口粮。",
+      response: "曹丕遣尚书杜畿持节到冀州，动用粮仓赈济。",
+      outcome: "《三国志》记有灾名、使者和开仓措施，说明当时动用了地方仓储救饥。",
+      limits: "《三国志》记在黄初三年，后世有类书记为黄初二年，此处从本纪。发粮额度、实际覆盖和次年虫情无从核实。",
+      sources: [
+        {"title":"《三国志》卷二《文帝纪》·黄初三年冀州蝗","url":"https://zh.wikisource.org/zh-hant/三國志/卷02"},
+        {"title":"《古今图书集成》引《三国志》·冀州开仓","url":"https://www.shidianguji.com/zh/mid-page/7597182592173064202"},
+      ],
+    },
+    {
+      id: "cao-wei-four-province-flood-237",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social"],
+      date: "237年（景初元年九月）",
+      year: 237,
+      title: "曹魏冀兖徐豫四州洪水后，分地查灾和开仓",
+      place: "中国 · 三国曹魏冀、兖、徐、豫四州",
+      naturalCause: "华北至淮河的低地在河水漫溢后易出现大范围积水。现有记载没有提供雨量、河道水位或决口地点。",
+      problem: "四州遭水患，有人溺亡，有的家庭失去财产。灾害范围跨越数个州，须分别识别需要救助的人户。",
+      response: "曹魏派侍御史巡察，将溺亡和失去财产的人户纳入核查，命受灾地开仓赈救。",
+      outcome: "《三国志》记录了查灾对象和就地开仓的安排，显示救助按灾情分类启动。",
+      limits: "现有出处没有列出各州获粮户数、放粮时间和灾后复耕结果。",
+      sources: [
+        {"title":"《三国志》卷三《明帝纪》·景初元年四州洪水","url":"https://www.chinese-classics.org/read/history/san-guo-zhi/san-guo-zhi-003"},
+        {"title":"《文献通考》·景初元年遣使赈给","url":"https://www.shidianguji.com/zh/mid-page/7623161049098174515"},
+      ],
+    },
+    {
+      id: "eastern-wu-famine-relief-240",
+      category: "compound",
+      era: "foundations",
+      hazards: ["drought","flood","social"],
+      date: "240年（赤乌三年）",
+      year: 240,
+      title: "孙吴记水旱与赋役并困，饥年开仓",
+      place: "中国 · 三国孙吴辖境",
+      naturalCause: "洪涝可淹毁农田，干旱也会影响收成。孙吴诏书概述连年水旱，不能据此细分每处受灾地点。",
+      problem: "诏书提到年谷不登，也指出赋役和官吏侵占农时的影响。入冬后，贫困家庭面临缺粮。",
+      response: "孙权要求有司核查侵占农时的行为，冬季又下诏开仓赈济贫困者。",
+      outcome: "本传保存了兼顾减轻农时干扰与发放储粮的措施。",
+      limits: "各地受灾程度、赋役减轻的执行情况和获粮人数均未见于本传。",
+      sources: [
+        {"title":"《三国志》卷四十七《吴主传》·赤乌三年","url":"https://zh.wikisource.org/zh-hant/三國志/卷47"},
+        {"title":"《三国经济史》·孙吴冬季开仓记录","url":"https://upload.wikimedia.org/wikipedia/commons/5/58/NLC416-03jh003353-95367_%E4%B8%89%E5%9C%8B%E7%B6%93%E6%BF%9F%E5%8F%B2.pdf#page=191"},
+      ],
+    },
+    {
+      id: "jin-four-provinces-flood-268",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social"],
+      date: "268年（西晋泰始四年）",
+      year: 268,
+      title: "西晋伊洛涨水与四州洪灾后的开仓",
+      place: "中国 · 伊洛流域及青、徐、兖、豫四州",
+      naturalCause: "伊水、洛水涨溢时，河网周边低地易积水，洪峰汇入大河又可能推高干流水位。",
+      problem: "本纪把伊洛涨水和四州水患记在同一月，州郡面临粮食和住地受损。",
+      response: "朝廷命开仓赈济，将储粮用于受灾居民。",
+      outcome: "《晋书》记录了受灾州名、伊洛涨水与开仓命令，可将水情和赈务按月对照。",
+      limits: "史料没有粮食发放总量，也难辨各州水患是否由同一洪峰造成。",
+      sources: [
+        {"title":"《古今图书集成》引《晋书·武帝纪》泰始四年","url":"https://zh.wikisource.org/zh-hans/欽定古今圖書集成/曆象彙編/庶徵典/第125卷"}
+      ]
+    },
+    {
+      id: "jin-xuyang-flood-relief-295",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","financing"],
+      date: "295年（西晋元康五年）",
+      year: 295,
+      title: "西晋徐扬等州水灾，遣御史巡行赈贷",
+      place: "中国 · 徐州、扬州等地",
+      naturalCause: "下游平原与江淮低地排水坡降小，连日来水易漫入村田。",
+      problem: "方志引本纪记徐、扬等州大水。灾区在收成受损后需要周转口粮。",
+      response: "遣御史巡行核灾，地方实施赈贷。",
+      outcome: "留存记载写明巡行与赈贷，使这一轮水灾可以与泰始年间开仓对读。",
+      limits: "地区名称沿用当时制度；出借、偿还和家庭得到的粮量须等更多档案。",
+      sources: [
+        {"title":"《光绪重修安徽通志》引西晋元康赈贷记录","url":"https://c.cnkgraph.com/eBooks/%E5%9B%9B%E5%BA%AB%E4%B9%8B%E5%A4%96/%E5%85%89%E7%B7%92%E9%87%8D%E4%BF%AE%E5%AE%89%E5%BE%BD%E9%80%9A%E5%BF%97%20%E6%B8%85%20%E6%B2%88%E8%91%86%E6%A5%A8%20%28%E6%B8%85%29%E5%90%B3%E5%9D%A4%E4%BF%AE%E7%AD%89%E4%BF%AE/%E4%B8%89%E5%8D%81.pdf#page=47"}
+      ]
+    },
+    {
+      id: "yongjia-luoyang-famine-311",
+      category: "compound",
+      era: "foundations",
+      hazards: ["drought","social","livelihood-recovery"],
+      date: "311年（西晋永嘉五年）及之后",
+      year: 311,
+      title: "永嘉洛阳饥荒与南迁，核对歉收、战事和安置",
+      place: "中国 · 洛阳、中州及长江下游",
+      naturalCause: "旱情会削弱粮食产出。永嘉灾荒发生于战动和输粮受阻期间，洛阳饥荒和居民迁徙受到多重影响。",
+      problem: "早期记载明确写到洛阳饥困。战事扩大后，中原部分居民和士人赴江南，接纳地面临官署与社会关系重组。",
+      response: "东晋初年在江南吸纳南来士人，同时联络当地士族；史书也记存有北方书信描述缺粮。",
+      outcome: "《太平御览》引早期《晋书》留下具体饥荒记载，王导传记下洛阳陷落后部分人群南迁及接纳。",
+      limits: "迁徙、朝廷南移和饥荒时间相近，不能把所有迁徙归为旱蝗，也不能据士人记录推算平民迁徙总数。",
+      sources: [
+        {"title":"《太平御览》卷四八六引王隐《晋书》","url":"https://ctext.org/wiki.pl?chapter=730801&if=en"},
+        {"title":"《晋书》卷六十五《王导传》","url":"https://zh.wikisource.org/wiki/晉書_(四庫全書本)/卷065"}
+      ]
+    },
+    {
+      id: "song-jiankang-flood-relief-428",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social"],
+      date: "428年（刘宋元嘉五年）",
+      year: 428,
+      title: "刘宋建康大水，遣使赈助京邑",
+      place: "中国 · 建康，今江苏南京一带",
+      naturalCause: "连日来水会使滨江低地的排水受阻，城区和近郊容易同时受淹。",
+      problem: "刘宋本纪记当年夏京邑大水。首都居民需要在水未尽退时得到救助。",
+      response: "朝廷派使者查问并赈助受灾居民。",
+      outcome: "《宋书》及后来的类书保存京邑受淹与派使赈给的记载，提供一例都城水灾处置。",
+      limits: "记载没有给出水位、赈给人员名单或退水和复居时长。",
+      sources: [
+        {"title":"《宋书·文帝纪》元嘉五年","url":"https://zh.wikisource.org/zh/宋書/卷5#元嘉五年"},
+        {"title":"《古今图书集成·食货典》引原纪","url":"https://zh.wikisource.org/zh-hant/欽定古今圖書集成/經濟彙編/食貨典/第069卷"}
+      ]
+    },
+    {
+      id: "song-five-commandery-flood-435",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","financing"],
+      date: "435年（刘宋元嘉十二年）",
+      year: 435,
+      title: "刘宋五郡水灾，邻郡调米与免除旧欠",
+      place: "中国 · 丹阳、淮南、吴、吴兴、义兴",
+      naturalCause: "长江下游及太湖周边地势平缓，持续来水可使河湖高水位和多郡漫溢同时出现。",
+      problem: "丹阳等郡遭水，京城局部用舟通行。农田和交通受损也影响灾户缴租和获得粮食。",
+      response: "动用邻近地区和官仓粮食赈济；同年又下令免去遭水郡部分旧欠。",
+      outcome: "本纪把赈转与免欠保留为不同处置线索，记载了灾区及解除逋负的时间。",
+      limits: "调出粮食、实际到户和恢复收成是不同指标，缺完整连续记录。",
+      sources: [
+        {"title":"《宋书·文帝纪》元嘉十二年","url":"https://zh.wikisource.org/zh/宋書/卷5#元嘉十二年"},
+        {"title":"《宋书》四库本《五行志》","url":"https://zh.wikisource.org/zh-hant/宋書_(四庫全書本)/全覽2"}
+      ]
+    },
+    {
+      id: "northern-wei-yingzhou-locust-relief-452",
+      category: "natural",
+      era: "foundations",
+      hazards: ["pest","social"],
+      date: "452年（北魏兴安元年）",
+      year: 452,
+      title: "北魏营州蝗灾，开仓接济",
+      place: "中国 · 北魏营州，今辽西一带",
+      naturalCause: "成群蝗虫取食田间作物，可在短时内加重收成损失。史籍缺少该次蝗情的连续观测。",
+      problem: "营州出现蝗害，地方当季粮食供给受到影响。",
+      response: "据类书保存的纪年记载，朝廷要求开仓赈廪。",
+      outcome: "留下了营州受灾与开仓政令相连的记录，可与唐宋捕蝗和抢收经验比较。",
+      limits: "看不到捕除过程、县级发放或灾后实收，不能据此估算减损。",
+      sources: [
+        {"title":"《册府元龟》卷一百五至一百八馆藏扫描","url":"https://ctext.org/wiki.pl?chapter=358496&if=gb"}
+      ]
+    },
+    {
+      id: "liu-song-wu-grain-loans-455",
+      category: "natural",
+      era: "foundations",
+      hazards: ["social"],
+      date: "455年（刘宋孝建二年）",
+      year: 455,
+      title: "刘宋三吴饥荒，地方受命出贷并讨论借地",
+      place: "中国 · 长江下游三吴地区",
+      naturalCause: "农产随降雨、温度和季节变化，青黄不接会放大粮食供应不足。此次史料对具体天气的记载有限。",
+      problem: "本纪记三吴居民饥困，缺乏当期食粮与长期耕作条件的家庭需要不同形式的支持。",
+      response: "朝廷令各地赈贷，又要求核查可解除禁限的苑地并借与贫民。",
+      outcome: "可核不同命令的颁布，其政策内容分别涉及短期食粮和可用土地。",
+      limits: "史料缺赈贷户数、实际开地面积和次年收成。",
+      sources: [
+        {"title":"《宋书·孝武帝纪》孝建二年","url":"https://zh.wikisource.org/wiki/宋書/卷6#孝建二年"}
+      ]
+    },
+    {
+      id: "southern-qi-capital-flood-market-487",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","financing"],
+      date: "487年（南齐永明五年）",
+      year: 487,
+      title: "南齐建康霖雨，赈给、减租与平价购粮",
+      place: "中国 · 建康及吴兴、义兴等地",
+      naturalCause: "持续降雨在沿江低地形成内涝，高水位还会延长田间积水。",
+      problem: "京城居民和附近农区受损。粮食供应、市场价格和灾民应纳租税同时需要处理。",
+      response: "朝廷派使赈给，要求核查可免的租调，并制定平价购粮安排。",
+      outcome: "《南齐书》保存了当年几个相互配合的命令，涉及京城及其粮食供给地。",
+      limits: "政令未提供粮价响应、实际出仓量及需要救济者的覆盖率。",
+      sources: [
+        {"title":"《南齐书·武帝纪》永明五年","url":"https://zh.wikisource.org/zh-hant/南齊書/卷3#永明五年"},
+        {"title":"《古今图书集成》引永明五年赈务","url":"https://zh.wikisource.org/wiki/欽定古今圖書集成/經濟彙編/食貨典/第070卷"}
+      ]
+    },
+    {
+      id: "southern-qi-wuxing-grain-relief-488",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","equity"],
+      date: "488年（南齐永明六年）",
+      year: 488,
+      title: "吴兴、义兴续遭水灾，南齐按受助人群列给粮标准",
+      place: "中国 · 吴兴、义兴，今浙江湖州和江苏宜兴一带",
+      naturalCause: "太湖周边河湖水位偏高时，低地农田及村落可能在不同年份反复受淹。",
+      problem: "吴兴、义兴再有水患。老弱、患病者和儿童能否及时获得粮食成为朝廷诏令所及的问题。",
+      response: "永明六年诏令在被水乡分别列出重病者、年老者和小口的给粮标准。",
+      outcome: "史书留下可核对的类别与用粮单位，比单记开仓更能辨认当时的赈济对象。",
+      limits: "古代容量不可直接折算为现代口粮供应天数，名单和实发数仍缺。",
+      sources: [
+        {"title":"《南齐书·武帝纪》永明六年","url":"https://zh.wikisource.org/zh-hant/南齊書/卷3#永明六年"},
+        {"title":"《南齐书》点校文本对读","url":"https://www.hanyuguoxue.com/book/nanqishu/juan-3"}
+      ]
+    },
+    {
+      id: "southern-qi-farm-arrears-493",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","drought","financing"],
+      date: "493年（南齐永明十一年）",
+      year: 493,
+      title: "南齐水旱伤稼后，把部分旧欠延到秋收",
+      place: "中国 · 南齐辖地",
+      naturalCause: "水涝会使作物根系缺氧，少雨会使作物缺水，不同州郡在同一年可受两类灾害。",
+      problem: "史籍记谷稼因水旱受损。继续催旧欠可能挤占居民渡过新粮未到时期的粮食和财力。",
+      response: "诏令把部分拖欠的征收推迟至秋收，同时记有应对粮食紧张的禁酒措施。",
+      outcome: "留存文本写明延征的时间条件，为比较古代缓征与直接赈粮提供实例。",
+      limits: "命令对灾户实际承担的差额、是否展期或后续是否免除，缺乏逐地可比材料。",
+      sources: [
+        {"title":"《南齐书·武帝纪》永明十一年","url":"https://zh.wikisource.org/zh-hant/南齊書/卷3#永明十一年"},
+        {"title":"《全齐文》武帝诏录","url":"https://zh.wikisource.org/zh-hant/全齊文/卷四"}
+      ]
+    },
+    {
       id: "lishui-tongji-weir-505",
       category: "heritage-infra",
       era: "foundations",
@@ -648,6 +895,205 @@ window.disasterTimeline = {
         {"title":"丽水市农田灌溉发展规划·今通济堰和碧湖灌区口径","url":"https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3670/site/attach/0/b5e2d6cad6ae45f98eaf67d0e384ebf1.pdf#page=24"},
         {"title":"浙江政务共享文件·通济堰保护范围与渠塘","url":"https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3675/site/attach/0/cb0d69547c194d44b1db7acc5a28ddb8.pdf#page=9"},
       ],
+    },
+    {
+      id: "northern-wei-grain-and-drought-512",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","drought","social"],
+      date: "512年（北魏延昌元年）",
+      year: 512,
+      title: "北魏水旱后，开仓、异地就粮与民户借谷并用",
+      place: "中国 · 北魏洛阳和河北诸州",
+      naturalCause: "连年的水旱会消耗家庭和地方仓廪储备。降雨来迟或水退较晚，都会延误下一季耕种。",
+      problem: "《魏书》记多州受水、春旱和京城谷价高。河北及其他地区居民需要就近或异地接续粮食。",
+      response: "朝廷分遣使者开仓，命部分居民往邻近州镇就粮，并要求有余粮者提供借贷。",
+      outcome: "史籍记录了多项处置，随后的诏令仍提到上年灾情和本年缺粮。",
+      limits: "中央记载不等于到户名单；借粮回收和地方市场实际价格尚难辨明。",
+      sources: [
+        {"title":"《魏书》四库本·世宗纪延昌元年","url":"https://zh.wikisource.org/zh/魏書_(四庫全書本)/全覽1"}
+      ]
+    },
+    {
+      id: "northern-wei-sizhou-earthquake-512",
+      category: "natural",
+      era: "foundations",
+      hazards: ["quake","health","social"],
+      date: "512年（北魏延昌元年）",
+      year: 512,
+      title: "北魏肆州地震，诏派医者赴灾地",
+      place: "中国 · 北魏肆州，今山西忻定盆地一带",
+      naturalCause: "断层错动产生地震波，强震可造成地表破坏和房屋倒塌。古代报告不足以精确反演本次震源。",
+      problem: "肆州地震后有地面陷裂和死伤记载，当地需要救治伤员。",
+      response: "朝廷令派医者和处理创伤的医师赴灾地，并供给所需药物。",
+      outcome: "《魏书》把地震与派医明确记在同一诏令中，为早期震后医疗提供实例。",
+      limits: "没有医者抵达后所治人数及生存结果，也不宜由史书的形容倒推现代震级。",
+      sources: [
+        {"title":"《魏书》四库本·肆州地震及派医诏","url":"https://zh.wikisource.org/zh/魏書_(四庫全書本)/全覽1"}
+      ]
+    },
+    {
+      id: "shuijing-zhu-river-records",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["water-commons","flood","system"],
+      date: "约6世纪初",
+      year: 520,
+      title: "郦道元《水经注》，按河流记录水道、支流和地形",
+      place: "中国 · 北魏时期，以黄河篇为例",
+      naturalCause: "河流汇流、冲淤和改道会改变渡口、渠路和沿河聚居的位置。",
+      problem: "古代水道资料分散，旧经正文对支流和地点多有遗漏，不便把地方记录放到一条河上对读。",
+      response: "郦道元以《水经》为纲补注，辨识河道的源、流、支流与沿线地名，旁引早期文献和地方信息。",
+      outcome: "原序和黄河诸卷现存，可据文本核对古地名、河道和旧记载之间的关系。",
+      limits: "书中也收传说及有异文的记载。水系复原需和考古、地形与版本互证。",
+      sources: [
+        {"title":"《水经注·原序》","url":"https://zh.wikisource.org/zh/水經注/原序"},
+        {"title":"《水经注》卷一黄河","url":"https://zh.wikisource.org/zh-hant/水經注/01"},
+        {"title":"《华东师范大学学报》·《水经注》的空间组织研究","url":"https://doi.org/10.16382/j.cnki.1000-5579.2024.01.005"}
+      ]
+    },
+    {
+      id: "chen-local-relief-edict-559",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["social","equity","system"],
+      date: "559年（南陈永定三年）",
+      year: 559,
+      title: "南陈分遣使者察访，把开仓和察看民困一并交办",
+      place: "中国 · 南陈辖地",
+      problem: "战后地方所受损失不同，朝廷需要了解哪些郡县居民陷入断粮和困乏。",
+      response: "下诏令使者巡访地方，把开仓赈给、了解百姓困难与查问地方官事务相连。",
+      outcome: "《陈书》保存分遣使者与赈绝的诏书，显示赈务与巡查在同一安排中。",
+      limits: "仅能核实诏令范围，个别地区困难是否由水旱或战乱造成还需县级记载。",
+      sources: [
+        {"title":"《陈书·高祖纪》永定三年","url":"https://zh.wikisource.org/wiki/陳書/卷2#永定三年"}
+      ]
+    },
+    {
+      id: "northern-zhou-drought-edict-561",
+      category: "natural",
+      era: "foundations",
+      hazards: ["drought","system"],
+      date: "561年（北周保定元年）",
+      year: 561,
+      title: "北周保定旱灾，减刑诏令留下灾时决策记录",
+      place: "中国 · 北周辖地，关中为政治中心",
+      naturalCause: "长期不雨使苗期作物缺水，出现叶片枯萎和减产风险。",
+      problem: "朝廷诏文提到久旱与苗稼萎悴，用当时的政治观念解释灾情。",
+      response: "朝廷颁布分等减刑、免刑命令，把旱灾与审理、用刑一并检讨。",
+      outcome: "可核的是旱情描述与具体减刑范围。记载提供观察灾时政治反应的材料。",
+      limits: "这项命令没有提供粮食救济与收成记录，后续雨情也无法据此归因。",
+      sources: [
+        {"title":"《古今图书集成·庶征典》引《周书·武帝纪》","url":"https://zh.wikisource.org/zh-hans/欽定古今圖書集成/曆象彙編/庶徵典/第087卷"}
+      ]
+    },
+    {
+      id: "sui-community-granaries-585",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["drought","flood","social","system"],
+      date: "585年（隋开皇五年）",
+      year: 585,
+      title: "隋开皇设义仓，在乡社收粮以备歉岁",
+      place: "中国 · 隋朝辖地",
+      problem: "上一年关内干旱减收，储粮和外运能否及时供给成为难题。集中官仓也有运输和距离限制。",
+      response: "长孙平请按乡社设义仓，收获时储存粮食，由乡社经管，在当地歉收时给用。",
+      outcome: "《隋书》记各州后来出现储粮积累，后续章程又调整了仓址和管理方式。",
+      limits: "库存、有资格领取与实际发粮的情况各异，不能据建制直接推定所有灾户获济。",
+      sources: [
+        {"title":"《隋书·食货志》开皇义仓","url":"https://zh.wikisource.org/zh-hant/隋書/卷24"},
+        {"title":"《五礼通考》引长孙平建议","url":"https://zh.wikisource.org/wiki/五禮通考_(四庫全書本)/卷246"}
+      ]
+    },
+    {
+      id: "sui-guanzhong-drought-594",
+      category: "natural",
+      era: "foundations",
+      hazards: ["drought","social","transport"],
+      date: "594年（隋开皇十四年）",
+      year: 594,
+      title: "隋关中大旱，引导缺粮居民赴洛阳就食",
+      place: "中国 · 关中至洛阳一线",
+      naturalCause: "关中长时间少雨会使田间土壤水分与径流减少，雨养作物遇旱易歉收。",
+      problem: "史书并记关中大旱与饥饿。关中与洛阳的粮食供给和运输条件不同。",
+      response: "隋文帝赴洛阳，命百姓可随行就食，并按实际人数给随行人员赈粮。",
+      outcome: "《隋书》明确记下就食的方向与按人数给粮的安排，可和唐代关中迁徙对读。",
+      limits: "记载没有沿途迁徙者总数，也不能判定所有无力远行者是否获得同等援助。",
+      sources: [
+        {"title":"《隋书·食货志》开皇十四年","url":"https://zh.wikisource.org/zh-hant/隋書/卷24"}
+      ]
+    },
+    {
+      id: "sui-watercourse-survey-598",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["flood","water-commons","system"],
+      date: "598年（隋开皇十八年）",
+      year: 598,
+      title: "隋遣水工巡察川源，按高下疏导水道",
+      place: "中国 · 隋朝辖地",
+      problem: "河渠受坡降和淤塞影响，疏导须先辨别水流方向、地势高下和上游来水。",
+      response: "朝廷派使者带水工勘查川源，核看地形，按就近原则调集人力疏导。",
+      outcome: "《隋书》保存勘察、相地再疏导的工序，可对读古代治水怎样先取得现场信息。",
+      limits: "政书记载未同时给出各河段工程尺寸和长期水位，无法据其评估防洪成效。",
+      sources: [
+        {"title":"《隋书·食货志》开皇十八年","url":"https://zh.wikisource.org/zh-hant/隋書/卷24"}
+      ]
+    },
+    {
+      id: "tang-yi-granaries-628",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["drought","flood","system","social"],
+      date: "628年（唐贞观二年）",
+      year: 628,
+      title: "唐代重设义仓，把来年歉收前的粮储列为制度",
+      place: "中国 · 唐朝辖地",
+      problem: "兵乱后官仓存量有限，遇到水旱歉收时，普通年例供粮难以应付。",
+      response: "戴胄援引隋代仓储经验，请按田稼等情况储粮，并在地方设置义仓。",
+      outcome: "诏令记录了储粮依据和用途，后续《唐会要》还保存多次义仓赈贷记录。",
+      limits: "不同地区征收、库存和发放执行并不齐整，不能把制度条文当作当年到户记录。",
+      sources: [
+        {"title":"《五礼通考》引戴胄奏及隋唐义仓比较","url":"https://zh.wikisource.org/wiki/五禮通考_(四庫全書本)/卷246"},
+        {"title":"《唐会要·义仓》","url":"https://zh.wikisource.org/zh-hant/唐會要/卷088"}
+      ]
+    },
+    {
+      id: "tang-guanzhong-grain-transfer-672",
+      category: "compound",
+      era: "foundations",
+      hazards: ["social","transport","system"],
+      date: "672年（唐咸亨三年）",
+      year: 672,
+      title: "唐关中缺粮，从晋、绛调仓粟入渭",
+      place: "中国 · 晋、绛州与关中，今山西南部至陕西渭河一带",
+      naturalCause: "雨养粮食产出随年景波动，地区之间的收成不同。此次关中饥情的具体天气过程缺乏连续记录。",
+      problem: "关中出现饥情，需要从黄河以东调粮。长距离运输涉及转船、上岸和沿河费用。",
+      response: "王师顺请运晋、绛州仓粟，安排分段转输进入渭水地区。",
+      outcome: "《旧唐书·食货志》记黄河、渭水之间船运相继，并保留了这次调运的组织线索。",
+      limits: "运输记录可说明线路被使用，缺少粮食最后发到多少人及粮价维持多久的数字。",
+      sources: [
+        {"title":"《旧唐书·食货志上》咸亨三年漕运","url":"https://zh.wikisource.org/zh-hant/舊唐書/卷49"},
+        {"title":"《旧唐书·高宗纪》咸亨三年","url":"https://zh.wikisource.org/zh-hant/舊唐書/卷5#咸亨三年"}
+      ]
+    },
+    {
+      id: "tang-yongchun-famine-682",
+      category: "compound",
+      era: "foundations",
+      hazards: ["social","transport","system"],
+      date: "682年（唐永淳元年）",
+      year: 682,
+      title: "唐永淳关中饥荒，停止朝会并东赴洛阳就粮",
+      place: "中国 · 关中、洛阳及邻州",
+      naturalCause: "季节性歉收会使关中口粮不足，文献还反映供粮受运输条件影响。史料不足以复原此次具体环流或降雨。",
+      problem: "永淳元年出现饥情，军队和随驾人员的供应须另行安排。",
+      response: "停止元日朝会，命部分府兵赴邻州就粮。高宗东赴洛阳，调动东部的供粮条件。",
+      outcome: "本纪能核实就粮对象和朝廷转移方向。它与咸亨时把粮运入关中构成两种调配策略。",
+      limits: "东迁的宫廷消费与普通农户救济并非同一统计范围，史料缺到户覆盖。",
+      sources: [
+        {"title":"《旧唐书·高宗纪》永淳元年","url":"https://zh.wikisource.org/zh-hant/舊唐書/卷5#永淳元年"}
+      ]
     },
     {
       id: "jianmen-shudao-post-road-699",
@@ -685,7 +1131,44 @@ window.disasterTimeline = {
       limits: "当时的记录侧重政令、争论和捕除经过。缺少各地受灾面积与收成的可比数字，捕除行动救回多少粮食仍难估算。",
       sources: [
         {"title":"《资治通鉴》卷二百一十一·唐纪二十七","url":"https://ctext.org/wiki.pl?chapter=389569&if=en"},
+        {"title":"《旧唐书·姚崇传》捕蝗记载","url":"https://ctext.org/wiki.pl?chapter=203978&if=en"},
       ],
+    },
+    {
+      id: "tang-hebei-flood-relief-727",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","transport"],
+      date: "727年（唐开元十五年）",
+      year: 727,
+      title: "唐河北州县洪水，动用地方仓粮和东都租米",
+      place: "中国 · 唐冀州、幽州、莫州及河北诸县",
+      naturalCause: "河流涨溢进入平原低地时，会同时损坏田间谷物和沿河居住点。",
+      problem: "史书记载多个州县水灾，房屋和庄稼被冲损。需要在地方供给不足时调粮。",
+      response: "先安排地方仓粮赈给，又命从东都租米划拨救灾。",
+      outcome: "政书保留受灾地区和两种粮源，可对读先用本地仓、随后从外地补足的路径。",
+      limits: "调拨、运输和实际到户是三个阶段，史料未留下各州逐户记录。",
+      sources: [
+        {"title":"《五礼通考》引开元十五年河北水灾及调粮诏","url":"https://zh.wikisource.org/wiki/五禮通考_(四庫全書本)/卷247"}
+      ]
+    },
+    {
+      id: "tang-capital-grain-relief-733",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social"],
+      date: "733年（唐开元二十一年）",
+      year: 733,
+      title: "唐关中久雨伤稼，京师开太仓赈粮",
+      place: "中国 · 唐关中及京师长安",
+      naturalCause: "持续降雨使农田排水不畅，谷物生长和收获均可能受影响。",
+      problem: "关中久雨伤及作物，京师一时粮食困难。",
+      response: "朝廷从太仓划拨粮食救济京师居民。",
+      outcome: "政书留下久雨、首都粮荒与动用中央仓储的相连记录。",
+      limits: "仓储划出规模与居民实际领取须分别核算，田间超额损失也缺同期统计。",
+      sources: [
+        {"title":"《五礼通考》引《旧唐书·玄宗纪》开元二十一年","url":"https://zh.wikisource.org/wiki/五禮通考_(四庫全書本)/卷247"}
+      ]
     },
     {
       id: "bali-subak-water-cooperation",
@@ -702,6 +1185,7 @@ window.disasterTimeline = {
       limits: "遗产范围是样本。各灌区今天的来水、用地变化、劳作与分水执行效果，需要按社区分别观察。",
       sources: [
         {"title":"联合国教科文组织·巴厘岛苏巴克系统","url":"https://whc.unesco.org/en/list/1194/"},
+        {"title":"Lansing、Kremer·巴厘岛水庙灌溉网络的实地与模型研究","url":"https://doi.org/10.1525/aa.1993.95.1.02a00050"},
       ],
     },
     {
@@ -741,6 +1225,7 @@ window.disasterTimeline = {
       limits: "一座水位计记录的是所在河段的水情。它能支持预警和行政判断，最终防护还取决于堤渠状态、各地地势和实际调度。现存实物也难以量化古代由此减少的损失。",
       sources: [
         {"title":"埃及旅游和文物部·罗达岛尼罗河水位计","url":"https://egymonuments.gov.eg/monuments/rawda-island-nilometer/"},
+        {"title":"MIT 建筑课程档案·开罗罗达岛水位计","url":"https://ocw.mit.edu/courses/4-615-the-architecture-of-cairo-spring-2002/resources/sld35/"},
       ],
     },
     {
@@ -850,7 +1335,8 @@ window.disasterTimeline = {
       outcome: "沈括记载，工程与商业活动让部分工匠、劳工和小商贩有了收入，并认为杭州流徙较轻。其文还记载，发放官粮并招募百姓兴办有益工程，后来写进了制度。",
       limits: "沈括的记录以肯定政策为主，缺少各县迁徙和死亡的连续统计。直接发粮仍关系到老人、病弱者等难以参加工程的人。",
       sources: [
-        {"title":"沈括《梦溪笔谈·官政》节选","url":"https://m.gushiwen.cn/shiwenv_ee4bc9a62697.aspx"},
+        {"title":"沈括《梦溪笔谈》四库本文本·皇祐二年吴中大饥","url":"https://zh.wikisource.org/zh-hant/夢溪筆談_(四庫全書本)/全覽"},
+        {"title":"《浙江通志·大事记》·皇祐二年两浙旱与赈恤","url":"https://skzx.zjol.com.cn/ch133/system/2022/11/10/033932990.shtml"},
       ],
     },
     {
@@ -929,6 +1415,7 @@ window.disasterTimeline = {
         {"title":"曾巩《越州赵公救灾记》·发粮、雇工与病坊原文","url":"https://zh.wikisource.org/zh-hant/越州趙公救災記"},
         {"title":"《宋史》卷三百一十六《赵抃传》","url":"https://zh.wikisource.org/wiki/宋史/卷316#趙抃"},
         {"title":"《唐宋八家文读本》卷十五·曾巩记文影印","url":"https://upload.wikimedia.org/wikipedia/commons/2/2a/NAJDA-360-0081_%E5%94%90%E5%AE%8B%E5%85%AB%E5%AE%B6%E6%96%87%E8%AA%AD%E6%9C%AC_%E5%8D%B715-16.pdf#page=45"},
+        {"title":"政治大学机构典藏·《全宋文》所收赵抃救灾材料考证","url":"https://ah.lib.nccu.edu.tw/bitstream/140.119/97409/1/44%2843-81%29.pdf#page=28"},
       ],
     },
     {
@@ -1004,9 +1491,11 @@ window.disasterTimeline = {
       outcome: "朱熹1181年的奏札记载，村中用历年息米建仓，已归还官仓借粮六百石，另存米三千一百石。原来的一次应急粮贷由此形成可以继续周转的乡里储备。",
       limits: "库存和归还数来自主事者当时的奏报，反映五夫一处的运转。各户获贷比例、穷户承担的成本和其他地区能否照做，需要各地账册和地方资料。",
       sources: [
+        {"title":"《学术探索》·朱子社仓、制度文本和乡村管理研究","url":"https://www.sky.yn.gov.cn/UpLoadFiles/File/2024-03-05/BRKDEVK2K5%E5%BC%A0%E3%80%80%E6%96%87.pdf#page=5"},
         {"title":"《文献通考》所载朱熹1181年奏报及《五夫社仓记》","url":"https://upload.wikimedia.org/wikipedia/commons/7/78/NLC892-412004000630-2486_%E6%96%87%E7%8D%BB%E9%80%9A%E8%80%83_%E7%AC%AC13%E5%86%8A.pdf#page=29"},
         {"title":"《古今图书集成》所载朱子年谱及奏札原文","url":"https://zh.wikisource.org/wiki/Page%3AGujin_Tushu_Jicheng%2C_Volume_610_%281700-1725%29.djvu/61"},
         {"title":"国家粮食和物资储备局宣教中心·五夫社仓沿革","url":"https://lswz.xinjiang.gov.cn/xjgrain/c113468/202403/cc5ffcdc5b734730aa0f7a1be6a758d2.shtml"},
+        {"title":"国家图书馆数字方志平台·五夫里社仓沿革","url":"https://meta.librarydata.cn/bookview?gid=130820020210004809&sid=130810020210000017&vol=001"},
       ],
     },
     {
@@ -1026,6 +1515,7 @@ window.disasterTimeline = {
       sources: [
         {"title":"《宋史》卷六十二《五行志八》·嘉定八、九年蝗","url":"https://www.shidianguji.com/zh/book/LS0020/chapter/LS0020_124"},
         {"title":"《宋史》卷六十二古籍影印·嘉定蝗灾","url":"https://upload.wikimedia.org/wikipedia/commons/d/de/SSID-12460372_%E7%99%BE%E8%A1%B2%E6%9C%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%8F%B2_%E5%AE%8B%E5%8F%B2_17.pdf#page=122"},
+        {"title":"《宋史》卷三十九《宁宗纪》嘉定纪年对照","url":"https://zh.wikisource.org/zh/宋史/卷039"},
       ],
     },
     {
@@ -1043,6 +1533,7 @@ window.disasterTimeline = {
       limits: "文书确认的是已有管理人的权限。这份档案能说明协商制度，未提供当时洪水减少或堤防安全改进的数据。",
       sources: [
         {"title":"莱茵兰水务机构档案馆对1255年特许文书的说明","url":"https://www.rijnland.nl/over-rijnland/archieven-en-erfgoed/canon-van-rijnland/1255-de-heemraden-van-de-spaarndam/"},
+        {"title":"Kennisatlas 水史料专题·1255年莱茵兰特许文书及档号","url":"https://www.kennisatlas.be/bronnen/rijnland-oorkonde-1255/"},
       ],
     },
     {
@@ -1060,9 +1551,27 @@ window.disasterTimeline = {
       outcome: "《元史·陈祐传》记载两州百姓从这一安排中获益。能够确认的是处置顺序改为先收成熟谷物，免去已征集人力继续集中捕蝗的时间。",
       limits: "史传提供的是定性记载，未列收割面积、实际减损和次年虫情。提早收获能缓解眼前的失粮风险，其他生长期的蝗灾还需要另外考察。",
       sources: [
+        {"title":"《萧县志》卷十九·国图藏本数字文本所录徐、宿、邳蝗旱","url":"https://www.shidianguji.com/zh/book/NLG312001068137/chapter/1laad9l2054xa"},
         {"title":"《元史》卷一百六十八·陈祐传","url":"https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7168"},
         {"title":"《续通志》卷四百八十二·陈祐传影印本","url":"https://upload.wikimedia.org/wikipedia/commons/1/1f/CNTS-00047969267_50_%E6%AC%BD%E5%AE%9A%E7%BA%8C%E9%80%9A%E5%BF%97.pdf#page=144"},
       ],
+    },
+    {
+      id: "yuan-granary-price-stabilization-1269",
+      category: "heritage-infra",
+      era: "foundations",
+      hazards: ["drought","flood","social","system"],
+      date: "1269年（元至元六年）起",
+      year: 1269,
+      title: "元代并行设置常平仓和乡社义仓",
+      place: "中国 · 元代路府及乡社",
+      problem: "丰歉之间谷价波动，地方既需要市场调节，也需要就近赈济。",
+      response: "路府设常平仓以丰年收购、歉年平价出售，乡社义仓在丰年缴粮、歉年拨给社民。",
+      outcome: "《元史》记常平仓与义仓同年设立，列出后续地方义仓实际用于水灾和饥荒的例子。",
+      limits: "制度延续并不等于各地持续有储粮；《元史》也明言部分地方后期有名无实。",
+      sources: [
+        {"title":"《元史·食货志》至元常平、义仓条","url":"https://zh.wikisource.org/zh-hant/元史_(四庫全書本)/卷096"}
+      ]
     },
     {
       id: "song-hangzhou-fire-watch",
@@ -1083,6 +1592,24 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "yuan-xincheng-society-granary-1284",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","social","equity"],
+      date: "1284年（元至元二十一年）",
+      year: 1284,
+      title: "元新城县水灾，从当地义仓赈济",
+      place: "中国 · 元代新城县",
+      naturalCause: "河流漫溢会淹浸田地与住处，退水前家庭难以靠当季生产补足消耗。",
+      problem: "新城县遭水，当地出现就近发放粮食的需求。",
+      response: "政府以乡社义仓储粮赈济，而《食货志》将其写作义仓的实际调用案例。",
+      outcome: "这条记录能核实设仓制度在一个县遇水灾时的使用，另有东平等地饥荒时动用的记载。",
+      limits: "同名地名及其沿革还需地方志对读；发放量、受济户数及灾后回补未见同条数据。",
+      sources: [
+        {"title":"《元史·食货志》至元二十一年新城县水","url":"https://zh.wikisource.org/zh-hant/元史_(四庫全書本)/卷096"}
+      ]
+    },
+    {
       id: "valencia-water-tribunal",
       category: "heritage-infra",
       era: "foundations",
@@ -1101,6 +1628,25 @@ window.disasterTimeline = {
         {"title":"联合国粮农组织｜瓦伦西亚韦尔塔历史灌溉系统","url":"https://www.fao.org/giahs/around-the-world/detail/spain-horta-valencia/en"},
         {"title":"瓦伦西亚市文化部门｜老城区圣母广场","url":"https://cultural.valencia.es/es/escultura/monumentos-de-la-plaza-de-la-virgen/"},
       ],
+    },
+    {
+      id: "yuan-baima-levee-breach-1344",
+      category: "compound",
+      era: "foundations",
+      hazards: ["flood","transport","livelihood-recovery"],
+      date: "1344年（元至正四年）",
+      year: 1344,
+      title: "黄河连决白茅堤和金堤，水患进入漕运网",
+      place: "中国 · 今鲁西南、豫东及苏北一带",
+      naturalCause: "长时间降雨使黄河暴涨，低地漫流与多处分流相继发生，洪水还进入会通运河。",
+      problem: "沿河州县受淹、居民流离，漕运和盐务也受到威胁。",
+      response: "朝廷派员察勘，随后组织治河方案讨论，在加筑北堤与疏塞并施之间比较。",
+      outcome: "水患在其后数年仍有记录。1351年贾鲁主持疏导和堵复，具体的工程阶段可另读对应条目。",
+      limits: "《元史》所记洪深为局部描述，不能当作全部受灾地区的统一水深。",
+      sources: [
+        {"title":"《元史》四库本·河渠志白茅堤与金堤记载","url":"https://zh.wikisource.org/wiki/元史_(四庫全書本)/全覽3"},
+        {"title":"《新元史·贾鲁传》","url":"https://zh.wikisource.org/zh-hant/新元史/卷213"}
+      ]
     },
     {
       id: "angkor-water-network-14th-century",
@@ -1199,6 +1745,24 @@ window.disasterTimeline = {
         {"title":"克罗地亚历史研究所·拉古萨历次议会决定与卫生机构","url":"https://hrcak.srce.hr/en/file/398280#page=6"},
         {"title":"克罗地亚历史研究所·议事与公证档案中的疫情期间贸易","url":"https://hrcak.srce.hr/en/clanak/467058"},
       ],
+    },
+    {
+      id: "ming-henan-breach-relief-1381",
+      category: "natural",
+      era: "foundations",
+      hazards: ["flood","repair","social"],
+      date: "1381年（明洪武十四年）至次年",
+      year: 1381,
+      title: "洪武年间河南河决，先防护旧堤、随后遣使赈济",
+      place: "中国 · 河南原武、祥符、中牟一带",
+      naturalCause: "黄河在低平下游发生决口后，挟沙洪水会沿低地扩散并淹没耕作面。",
+      problem: "洪水冲坏民居与田园，迁移居民在翌年春耕时仍面临食粮与复种困难。",
+      response: "朝廷初令防护旧堤，避免立刻大规模堵口，次年又派李祺赴河南赈济。",
+      outcome: "《明太祖实录》转录保留了初次答复与次年遣赈两个不同环节。",
+      limits: "诏命可核，受灾户得到多少补助、哪一季恢复耕种仍缺人户记录。",
+      sources: [
+        {"title":"《行水金鉴》引《明太祖实录》洪武十四、十五年河决赈灾","url":"https://zh.wikisource.org/wiki/行水金鑑_(四庫全書本)/全覽1"}
+      ]
     },
     {
       id: "beihai-tuancheng-rainwater-system",
@@ -1337,6 +1901,27 @@ window.disasterTimeline = {
       ]
     },
     {
+      id: "late-ming-drought-locusts-1637",
+      category: "compound",
+      era: "relief",
+      hazards: ["drought","pest","social","livelihood-recovery"],
+      date: "1637—1643年（明崇祯十至十六年）",
+      year: 1637,
+      title: "崇祯年间大旱、蝗灾与粮食压力叠加",
+      place: "中国 · 华北、江淮及旱区周边",
+      naturalCause: "多地持续少雨，旱情中心随年份移动，地方志也记旱年伴随蝗害。重建研究讨论了环流和可能的火山影响。",
+      problem: "部分农区连续歉收，粮价、逃荒、战事与征输压力交织。不同地区先历旱灾，随后又面临蝗灾或疫病。",
+      response: "政令尝试责成有关部门赈济和减免，地方查灾与动员能力受战事和财力限制。",
+      outcome: "地方志可核数年蝗旱及歉收，现代研究从多地文献重建了旱情延续和空间扩展。",
+      limits: "气候解释只是多因素之一。朝代更替、人群损失和灾情之间的关系须结合战事、财政和地方资料核对。",
+      sources: [
+        {"title":"《明史》四库本·五行志旱灾序列","url":"https://zh.wikisource.org/zh-hant/明史_(四庫全書本)/全覽2"},
+        {"title":"《Geophysical Research Letters》·晚明旱灾重建","url":"https://doi.org/10.1029/2020GL088124"},
+        {"title":"中山大学学报·崇祯旱、蝗、饥、疫时空聚集研究","url":"https://xuebaozr.sysu.edu.cn/en/article/doi/10.13471/j.cnki.acta.snus.2020D042/"},
+        {"title":"陕西省地方志馆·地方灾情记载","url":"https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xys_16200/201405/P020240923607384315041.pdf#page=185"}
+      ]
+    },
+    {
       id: "kaifeng-walled-city-rebuild-1642",
       category: "compound",
       era: "relief",
@@ -1355,6 +1940,25 @@ window.disasterTimeline = {
         {"title":"《科学报告》·开封城区多点发掘和1642、1841年洪水沉积对照","url":"https://www.nature.com/articles/s41598-020-60169-1"},
         {"title":"开封市委党史和地方史志研究室·明清城墙重建与增修","url":"https://www.kfdsw.com/index/detail/id/273.html"},
       ],
+    },
+    {
+      id: "late-ming-beijing-epidemic-1643",
+      category: "natural",
+      era: "relief",
+      hazards: ["health","social","system"],
+      date: "1643年（明崇祯十六年）至1644年春",
+      year: 1643,
+      title: "明末北京大疫，常设医疗体系面临超常压力",
+      place: "中国 · 北京及京畿",
+      naturalCause: "地方与个人记录显示持续的疫病，人口、粮食与医疗压力在同一时期加重。史料未能以现代检测确认全部病例病原。",
+      problem: "崇祯十六年北京发生大疫，死亡和照护压力持续，城市到次年春仍受影响。",
+      response: "明代都城历次疫病曾动用太医院和惠民药局；这一轮疫期也有皇室和官署应对的记载，常设医疗体系的承载能力受限。",
+      outcome: "历史研究对照不同记录后指出，这轮大疫可能持续近一年，并影响次年京城可用人力。",
+      limits: "个别记载描述与鼠疫相容，但缺当时的现代病原检验，不能将各种症状和死亡数字合并为确定病例数。",
+      sources: [
+        {"title":"中央研究院历史语言研究所·邱仲麟《明代北京的瘟疫与帝国医疗体系的应变》","url":"https://www11.ihp.sinica.edu.tw/storage/w2_file/3028acXZKHg.pdf#page=46"},
+        {"title":"香港中文大学《中国文化研究所学报》·明末灾情与晚明社会","url":"https://www.cuhk.edu.hk/ics/journal/articles/v51p087.pdf#page=23"}
+      ]
     },
     {
       id: "edo-meireki-fire-1657",
@@ -1991,12 +2595,15 @@ window.disasterTimeline = {
       year: 1906,
       title: "旧金山地震使震害调查走向定量",
       place: "美国 · 加利福尼亚州",
+      coords: [-122.55,37.75],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "圣安德烈斯断层发生大范围走滑破裂，引起湾区强烈震动。震后多处起火，供水管网受损使灭火更加困难。",
       problem: "1906年地震和继发火灾使旧金山遭到重创。同一次地震中，不同街区摇晃与建筑损坏程度差别很大，人们需要知道断层、地基和房屋各起了什么作用。",
       response: "加利福尼亚州地震调查委员会组织实地测绘，记录断层移动、地面位移、地震波和建筑破坏。调查还对照软土与较坚实地基附近的地面震动。",
       outcome: "1908年劳森报告汇编了地质、震害和仪器记录。里德随后利用断层两侧位移提出弹性回跳解释，软沉积地区强震动的证据也为后来的地震场地风险研究留下基准。",
       limits: "调查帮助解释了损失差异。工程上的减伤还需把这些知识转化为选址、建造和检查标准，并在多年内落实。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/official19060418131226300_12"},
         {"title":"美国地质调查局·1906年地震调查及劳森报告","url":"https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/revolution.php"},
         {"title":"美国地质调查局·里德的弹性回跳解释","url":"https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/reid.php"},
         {"title":"1906年建筑、工程设施及材料震害调查","url":"https://pubs.usgs.gov/bul/0324/report.pdf#page=74"},
@@ -2030,12 +2637,15 @@ window.disasterTimeline = {
       year: 1908,
       title: "墨西拿海峡地震伴海啸，意大利把重建接上抗震规则",
       place: "意大利 · 西西里墨西拿、卡拉布里亚雷焦及海峡岸线",
+      coords: [15.487,37.965],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "海峡附近的浅源地震使两岸剧烈震动。地震后出现海啸，其波源涉及海底形变，滑坡等过程的贡献仍在研究。",
       problem: "震动造成城区大量建筑倒塌，海啸又波及低地。港口既要承担救援和撤离，又受灾害本身影响。",
       response: "军舰和各地力量参与搜救、输送伤员和物资。1909年政府命令对受灾地区的修建设置新技术和卫生规则。",
       outcome: "可查到救援船只、临时安置与法令。1909年法令把受灾区新建和修复建筑纳入强制要求，为意大利后来抗震规范提供起点。",
       limits: "两岸伤亡估计差异很大。法规实施日期有据，实际合规比例以及之后一次地震中的独立减损难以从当时档案区分。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/iscgem16958009"},
         {"title":"意大利民防部·墨西拿与雷焦地震海啸及救援","url":"https://servizio-nazionale.protezionecivile.gov.it/en/pagina-base/earthquake-and-tsunami-messina-and-reggio-calabria/"},
         {"title":"意大利法规库·1909年第193号皇家法令","url":"https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=009U0193&atto.dataPubblicazioneGazzetta=1909-04-22&tipoDettaglio=originario"},
       ],
@@ -2128,12 +2738,15 @@ window.disasterTimeline = {
       year: 1920,
       title: "海原强震后的筹赈与断层调查",
       place: "中国 · 甘肃海原等地，海原今属宁夏",
+      coords: [105.554,36.358],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "海原断裂快速走滑产生强震。松散黄土在陡坡和沟谷中受震后大范围崩滑，扩大了山地聚落的受损范围。",
       problem: "强震使多地房屋、窑洞倒塌，黄土地区广泛发生滑坡。大批居民在冬季失去住所，受灾范围又超出单一县份能够救济的能力。",
       response: "甘肃同乡团体和地方人士筹款，兰州设立震灾筹赈处并一度集中管理赈务。后来的地震研究对断层破裂和地形开展实地复查，把地表证据与早期仪器记录结合。",
       outcome: "《兰州市志》记录，到1922年4月，筹赈处收到省内外捐助现银30余万两，其中已发放约11万两。现代研究利用历史地震图和地形证据，将这次地震的矩震级重新估算为约7.9。",
       limits: "地方筹赈账目只能说明该机构的筹款和发放，无法反映全部灾区的救助覆盖。古今震级的测算方法也有差别，数字不能直接比较。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/iscgem912687"},
         {"title":"《兰州市志·民政志》震灾救济记录","url":"https://www.gsdfszw.org.cn/gssz_58/dyl_69/lzs_224/dssqjsfz/201707/P020170705319152749529.pdf#page=131"},
         {"title":"海原地震震级与断层破裂同行评审研究","url":"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2019JB019244"},
       ],
@@ -2150,8 +2763,8 @@ window.disasterTimeline = {
       naturalCause: "台风强风把海水推向岸边，低气压也抬高水位。风暴潮与大浪侵入海口低地时，会使淹没迅速扩大。",
       problem: "沿海低地、居民住房和生产设施遭重创，灾民流离，失去照护的儿童需要长期安置。",
       response: "潮汕绅商和海外华侨筹捐赈济，并利用汕头崎碌潮梅工艺厂旧址筹设灾民孤儿院。",
-      outcome: "汕头市档案馆保存了创设灾民孤儿院并收容弃婴和孤儿的记录。同年气象报告留下了这场台风及沿海水灾的观测材料。",
-      limits: "不同文献的死亡估计范围差别很大。机构创设和安置可核，逐乡补给、孤儿长期去向及海堤复建效果仍待逐项查证。",
+      outcome: "汕头市档案馆记录，1922年在崎碌旧址创设灾民孤儿院，收容弃婴和孤儿。后续市救济院档案记载照护对象扩大到难童及贫困群体，且提供工艺训练。同期气象报告另提供风灾观测。",
+      limits: "气象报告记录风灾，档案馆材料可核对孤儿院创设与收容，两种资料所覆盖的对象不同。暂缺逐乡赈给清册、受照护儿童的长期去向和灾后海堤验收资料。",
       sources: [
         {"title":"汕头市档案馆·八二风灾与早期慈善救济","url":"https://daj.shantou.gov.cn/daj/zdlyxx/202307/88d56d6572d84dfdb0dd2889e2bf5241.shtml"},
         {"title":"《Monthly Weather Review》·1922年汕头台风同期气象报告","url":"https://journals.ametsoc.org/view/journals/mwre/50/8/1520-0493_1922_50_435a_tstoa_2_0_co_2.xml"},
@@ -2166,12 +2779,15 @@ window.disasterTimeline = {
       year: 1923,
       title: "关东地震后改造东京街区与建筑规则",
       place: "日本 · 关东地区",
+      coords: [139.344,35.274],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "相模海槽附近的板块界面发生强震，震动波及东京、横滨。密集木结构街区多处起火后，风和街巷布局影响火势扩展。",
       problem: "强震后东京和横滨多处起火。密集城区、狭窄街巷使蔓延的火灾和人群撤离相互加剧，一些沿海地带还遭遇海啸。",
       response: "震后规划组合了宽街、广场、公园、桥梁和供排水恢复。根据不同结构的震损调查，日本于1924年修订建筑结构强度规定，加入地震力要求。",
       outcome: "昭和通等干道、公园和复建桥梁在重建期陆续落地，扩大了部分街区的通行和避难空间。地震荷载也成为建造须遵守的法规要求。",
       limits: "工程受经费和用地调整约束，城市重建持续多年。灾后的新标准与街区改造主要作用于其覆盖范围，既有住区的消防和疏散仍须持续改善。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/iscgem911526"},
         {"title":"日本防灾部门·关东大震灾专业调查报告","url":"https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1923_kanto_daishinsai/"},
         {"title":"日本防灾部门·帝都重建与防灾城市建设","url":"https://www.bousai.go.jp/kohou/kouhoubousai/r05/108/special_01.html"},
       ],
@@ -2213,6 +2829,7 @@ window.disasterTimeline = {
       limits: "示范项目和常设机构证明治理真正铺开。沙尘的年度变动同时受降雨、风和耕地条件影响，实际改善幅度要另用气象和土地监测资料判断。",
       sources: [
         {"title":"美国农业部机构史","url":"https://www.nrcs.usda.gov/about/history/brief-history-nrcs"},
+        {"title":"美国国会图书馆·沙尘暴原始影像与移民资料","url":"https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/great-depression-and-world-war-ii-1929-1945/dust-bowl/"},
       ],
     },
     {
@@ -2310,6 +2927,25 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "bengal-famine-1943",
+      category: "compound",
+      era: "infrastructure",
+      hazards: ["storm","crop-disease","social"],
+      date: "1943年",
+      year: 1943,
+      title: "孟加拉饥荒，稻作减产与战时粮食分配叠加",
+      place: "英属印度 · 孟加拉，今孟加拉国和印度西孟加拉邦",
+      naturalCause: "1942年气旋、风暴潮和水稻褐斑病损害部分产区。歉收的范围和幅度存在估算分歧。",
+      problem: "1943年米价攀升，失去购买力的乡村家庭即使身处仍有粮食交易的地区，也难以获得足够食物。战时进口和跨省供应受限。",
+      response: "殖民当局和地方组织设立救济餐点、调粮并干预供应。调查委员会战后复盘采购、分配和救济时机。",
+      outcome: "调查认为大加尔各答的供应措施缓解了都市危机，同时记录乡村饥荒一直延续到1943年末新稻收割。",
+      limits: "官方死亡登记漏报，产量估计和价格变动所反映的粮食短缺程度也有争论。优先保供城市的效果不能代替对乡村的核查。",
+      sources: [
+        {"title":"印度1951年人口普查附录·饥荒调查委员会报告摘录","url":"https://censusindia.gov.in/nada/index.php/catalog/28409/download/31591/52737_1951_APP.pdf#page=298"},
+        {"title":"印度国家水稻研究所·研究所沿革与水稻褐斑病","url":"https://icar-nrri.in/wp-content/uploads/2019/06/2.-nrri_achievement_book_press_31may19.pdf#page=12"}
+      ]
+    },
+    {
       id: "mogao-cliff-and-sand-protection",
       category: "heritage-infra",
       era: "infrastructure",
@@ -2383,6 +3019,7 @@ window.disasterTimeline = {
       limits: "这是一段南岸的地方史记录。堤塘是否一直位于临江一线，取决于新滩淤长、河道摆动及后续工程。",
       sources: [
         {"title":"《杭州市滨江区志》南沙大堤与江堤建设记录","url":"https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2945/site/attach/0/5434a3787bf34770b76fed0fbbcbb2af.pdf#page=376"},
+        {"title":"《中国科技史杂志》·钱塘江防治规划与围垦工程史","url":"https://www.sciengine.com/doi/10.3724/j.issn.1674-4969.23010915"},
       ],
     },
     {
@@ -2574,6 +3211,28 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "china-great-famine-1959",
+      category: "compound",
+      era: "infrastructure",
+      hazards: ["drought","flood","social","system"],
+      date: "1959—1961年",
+      year: 1959,
+      title: "中国1959—1961年大饥荒，粮食减产、征购与分配共同影响死亡",
+      place: "中国 · 多省，农村受害尤重",
+      naturalCause: "部分地区出现旱涝，农业产量同时受到生产组织与政策变化影响。县级研究显示天气可影响损失，也发现征购制度具有更大的解释作用。",
+      problem: "在粮食减产背景下，征购未能及时按实收调整，部分地方留粮不足。城乡供应制度和地区间调粮差异影响了家庭的食品可得性。",
+      response: "危机后期开始压缩部分征购任务、增加粮食进口，并调整农村生产和经济政策。地方救济与中央调配的时点不一。",
+      outcome: "人口学研究用实际死亡减去正常年份趋势推算的死亡。一项早期估算约为1650万超额死亡，另一项研究估算1958—1961年约2500万至3000万。研究对基期、统计时间和人口资料的处理不同。",
+      limits: "超额死亡与少出生人口是两个指标。县级天气与征购模型的效应估算有各自假设，不能当作可以直接相加的死因分类。",
+      sources: [
+        {"title":"香港大学机构典藏·林毅夫、杨涛对既有人口估算的比较","url":"https://hub.hku.hk/handle/10722/256901"},
+        {"title":"《Review of Economic Studies》·征购制度与饥荒死亡的省级证据","url":"https://doi.org/10.1093/restud/rdv016"},
+        {"title":"《Journal of Development Economics》·县级征购、天气与粮食出口研究","url":"https://doi.org/10.1016/j.jdeveco.2020.102513"},
+        {"title":"《Journal of Population Economics》·1958至1961年人口估算","url":"https://doi.org/10.1007/BF00241398"},
+        {"title":"苏州工业园区档案·地方粮食征购和1961年政策调整","url":"https://www.sipac.gov.cn/szdaglzx/yqfzspzz/202102/4a0e75c4052a44e589ca955b58469b80.shtml"}
+      ]
+    },
+    {
       id: "valdivia-tsunami",
       category: "natural",
       era: "infrastructure",
@@ -2728,6 +3387,28 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "xingtai-earthquake-1966",
+      category: "natural",
+      era: "infrastructure",
+      hazards: ["quake","system"],
+      date: "1966年3月8日、22日",
+      year: 1966,
+      title: "邢台地震，现场调查接入强震观测和台网建设",
+      place: "中国 · 河北隆尧、宁晋一带",
+      coords: [115.101,37.578],
+      coordsNote: "USGS 目录所列3月22日地震震中。",
+      naturalCause: "华北平原地下断层活动产生地震序列，3月两次较强地震接连影响震区。",
+      problem: "房屋、道路和堤坝受到破坏，当地既需救援，也缺少足够近的地震观测点来跟踪后续震情。",
+      response: "震后科学考察队进入现场，开展强震观测、地震地质和大地测量。震区周边增设台站，北京地区组建有线传输台网。",
+      outcome: "中国地震局地球物理研究所记录，1966年3月下旬建立由8个台站向北京集中传输的台网。邢台调查也留下观测和会商实践的资料。",
+      limits: "台网长期改善了观测能力。现场前兆探索的个案不能据此推广为可稳定预测地震的办法。",
+      sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/iscgem849480"},
+        {"title":"国家地震科学数据共享中心·邢台地震现场考察与观测","url":"https://data.earthquake.cn/datashare/data/zhenli/liuying/zhenli/html/zhenli001.htm"},
+        {"title":"中国地震局地球物理研究所·1966年现场调查和北京台网","url":"https://www.cea-igp.ac.cn/gxxjs/xjsls/index.html"}
+      ]
+    },
+    {
       id: "venice-acqua-granda-1966",
       category: "compound",
       era: "infrastructure",
@@ -2833,12 +3514,15 @@ window.disasterTimeline = {
       year: 1970,
       title: "安卡什地震触发瓦斯卡兰岩冰崩塌，容盖另址建城",
       place: "秘鲁 · 安卡什大区，布兰卡山脉瓦斯卡兰峰与容盖",
+      coords: [-78.847,-9.266],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "秘鲁近海的俯冲带地震带来强烈地面震动。高山坡面的大量冰和岩石失稳，裹挟沿途碎屑高速下泄。",
       problem: "岩冰碎屑越过高地后埋没旧容盖，并殃及附近聚落。1962年同一山体已有较小规模灾害，单靠清理旧址难以处理再发风险。",
       response: "灾后调查测绘起崩区、流动路径和堆积范围。地方把新容盖建在邻近的阿特马一带，旧城灾区保留为纪念地。",
       outcome: "调查资料可对读1962年与1970年的路径及规模。秘鲁民防资料记录了新城主城区的地点，地方历年纪念新城的建立。",
       limits: "这次灾害混合了冰、岩石和松散碎屑。历史遇难数的统计口径不同，新址对其他坡地、地震与洪水危险仍要单独评估。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/iscgem796163"},
         {"title":"美国地质调查局·1970年秘鲁地震与岩冰灾害现场调查","url":"https://www.usgs.gov/publications/geological-aspects-may-31-1970-peru-earthquake"},
         {"title":"秘鲁国家民防研究资料·容盖新址与区域风险","url":"https://bvpad.indeci.gob.pe/doc/estudios_CS/Region_Ancash/yungay/yungay_ranrahirca.pdf#page=153"},
         {"title":"容盖市政府·新城建立纪念","url":"https://www.gob.pe/institucion/muniyungay/noticias/772182-conmemoracion-por-los-52-anos-de-la-fundacion-de-la-nueva-ciudad-de-yungay"},
@@ -2934,12 +3618,15 @@ window.disasterTimeline = {
       year: 1975,
       title: "海城强震前部分地区组织撤离",
       place: "中国 · 辽宁海城、营口一带",
+      coords: [122.58,40.641],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "辽南地下断层突然错动引起强震。这次主震前有明显前震活动，前震是否出现及其强弱会因地震而异。",
       problem: "辽宁南部连续出现前震，居民生活受到扰动。地方部门要在主震是否会发生、会在哪里发生仍不确定的情况下，判断是否让居民离开房屋。",
       response: "观测人员持续追踪震群。震发当日有县级机构下达明确的撤离指令，省级科学和行政人员也采取紧急行动。不同县镇根据各自接到的消息和判断开展疏散。",
       outcome: "2006年研究通过解密档案和访谈证实，部分居民确在主震前疏散，减轻了人员伤亡。各地行动时间和覆盖差异很大，房屋结构及发震时段也影响实际伤亡。",
       limits: "这个案例依赖明显的前震序列，其他强震并不一定提供类似信号。它与主震已经发生后争取数秒的现代地震预警也属于不同情形。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp00009ss"},
         {"title":"海城地震预报档案复盘研究","url":"https://doi.org/10.1785/0120050191"},
         {"title":"美国地质调查局地震可预测性说明","url":"https://www.usgs.gov/faqs/can-you-predict-earthquakes"},
       ],
@@ -2972,13 +3659,18 @@ window.disasterTimeline = {
       year: 1976,
       title: "唐山地震",
       place: "中国 · 河北唐山",
+      coords: [117.978,39.57],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "唐山一带地下断层浅部破裂，城市附近遭遇强烈地面震动。主震及其后余震使受损建筑继续面临风险。",
       problem: "1976年强震造成城市建筑大面积倒塌，本地救治、通信和基础设施同时受损。救援必须在道路与医院承压时组织搜救，并把伤员转往外地继续治疗。",
       response: "成立抗震救灾指挥部，调入外地医疗和工程力量，救治和转运伤员，组织临时安置及恢复生产。工程界随后调查建筑的实际震害，整理倒塌和破坏经验。",
       outcome: "震害研究进入后续规范修订，形成1989年《建筑抗震设计规范》。2008年汶川地震之后，唐山抗震搜救、安置、卫生和重建档案又被调取，作为另一场强震应对的参考。",
       limits: "规范的适用效果取决于施工质量、既有建筑加固和持续监督。保存下来的行政档案详于调度和工程，对于不同家庭的长期恢复仍需要个体史料补充。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp0000hjg"},
         {"title":"唐山抗震救灾和恢复重建档案","url":"https://www.saac.gov.cn/mowcn/cn/6sbs/202512/89f13fe3328343b1a0bc75ee42c1d5ca.shtml"},
+        {"title":"中国地震局地球物理研究所《地震》·唐山现场震情监视回顾","url":"https://dizhen.ief.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=1670#page=2"},
+        {"title":"美国地质调查局·1976年唐山地震汇总","url":"https://pubs.usgs.gov/of/1981/0287/report.pdf#page=162"},
       ],
     },
     {
@@ -3098,6 +3790,26 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "ethiopia-famine-1984",
+      category: "compound",
+      era: "infrastructure",
+      hazards: ["drought","social","livelihood-recovery"],
+      date: "1984—1985年",
+      year: 1984,
+      title: "埃塞俄比亚饥荒，旱灾、战事和救济准入交织",
+      place: "埃塞俄比亚 · 提格雷、沃洛及北部高地",
+      naturalCause: "连续雨季偏旱使部分高地歉收，也削弱牧草与水源。战争和市场中断进一步限制家庭取得粮食。",
+      problem: "北部灾区的粮食缺口扩大，许多人离村寻找救援。偏远居民能否到达分发点、救粮能否穿过受战事影响的地区，是救济难题。",
+      response: "政府救济机构、联合国和援助组织调运粮食，在可到达的地区设营或分发。政府还推动迁置，迁置条件和对家庭的影响引发争议。",
+      outcome: "1984年下半年国际援助显著扩张。档案研究估计1984至1986年约150万吨紧急粮援抵达该国，实际分发仍受交通、准入与调配影响。",
+      limits: "全国到货量无法说明各县或家庭的到手量。死亡估算、逃荒人数、正式迁置人数须分别核对。",
+      sources: [
+        {"title":"联合国大学·埃塞俄比亚1973至1985年饥荒研究","url":"https://digitallibrary.un.org/record/56304/files/151769-EN.pdf#page=39"},
+        {"title":"剑桥大学出版社·粮援与迁置档案研究","url":"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1725A50E23B41362529DA6FE52CE3F15/9781108493529c4_144-218.pdf/allocation.pdf#page=58"},
+        {"title":"《Third World Quarterly》·战事与饥荒的档案研究","url":"https://doi.org/10.1080/01436597.2023.2170874"}
+      ]
+    },
+    {
       id: "ruiz-volcano",
       category: "natural",
       era: "infrastructure",
@@ -3133,6 +3845,28 @@ window.disasterTimeline = {
         {title: "Farman等1985年原始论文", url: "https://www.nature.com/articles/315207a0"},
         {title: "英国南极调查局·哈雷站长期观测", url: "https://www.bas.ac.uk/about/history/ozone-hole-discovery/"},
         {title: "NASA文献库·Nimbus 7卫星测得南极春季臭氧变化", url: "https://ntrs.nasa.gov/citations/19910073957"}
+      ]
+    },
+    {
+      id: "mexico-city-earthquake-1985",
+      category: "natural",
+      era: "infrastructure",
+      hazards: ["quake","repair","system"],
+      date: "1985年9月19—20日",
+      year: 1985,
+      title: "墨西哥城地震，湖相软土震害进入建筑规范",
+      place: "墨西哥 · 太平洋岸近海震源，墨西哥城重灾",
+      coords: [-102.533,18.19],
+      coordsNote: "USGS 目录主震震中，在墨西哥城之外。",
+      naturalCause: "墨西哥太平洋岸近海强震的长周期地震波传到首都。部分旧湖床松软沉积物放大了地面运动。",
+      problem: "震中远离首都，仍有部分楼房特别是特定高度和构造的建筑严重损毁。震后要解释为何不同场地和楼宇的破坏相差很大。",
+      response: "工程调查比较地震记录、场地与房屋损伤。地方随后更新建筑法规，把设防与使用中的建筑安全纳入治理。",
+      outcome: "1987年联邦区建筑法规的序言明确将1985年9月震害经验作为调整依据。震后数据成为核对旧规范局限的实测材料。",
+      limits: "规范变化可以核实。长期减损还要考虑既有建筑加固、施工与执法，以及后续地震的震源和受震场地。",
+      sources: [
+        {"title":"美国地质调查局·1985年墨西哥震害和地震动记录","url":"https://pubs.usgs.gov/unnumbered/70039068/report.pdf#page=4"},
+        {"title":"墨西哥联邦官方公报·1987年联邦区建筑法规","url":"https://sidof.segob.gob.mx/notas/docFuente/4664221"},
+        {"title":"美国地质调查局·米却肯主震震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp0002jwe"},
       ]
     },
     {
@@ -3261,11 +3995,12 @@ window.disasterTimeline = {
       place: "全球 · 大气与地面监测网络",
       problem: "观测发现平流层臭氧损耗。保护地表免受过量太阳紫外线的能力随臭氧减少而削弱，相关物质已被用于多国的制冷和工业生产，单个国家的管控难以解决问题。",
       response: "1987年各国通过《蒙特利尔议定书》，逐步削减受控物质的生产和消费，建立报告和科学评估机制，并通过多边基金支持发展中国家改用替代方案。",
-      outcome: "联合国环境规划署汇总显示，全球已淘汰约99%的受控消耗臭氧层物质。2022年科学评估确认上平流层臭氧正在恢复，南极总柱臭氧也呈恢复迹象，但臭氧洞仍有明显年际波动。",
-      limits: "淘汰比例衡量受控物质。臭氧回到1980年水平的日期属于模型预测，不同纬度的观测证据强度也不同。地面紫外线暴露与健康结果还需地区资料。",
+      outcome: "联合国环境规划署汇总显示，全球已淘汰约99%的受控消耗臭氧层物质。2022年科学评估确认上平流层臭氧正在恢复，南极总柱臭氧也呈恢复迹象，但臭氧洞仍有明显年际波动。世界气象组织2026年简报把2025年南极臭氧洞列为近几十年中较小的一次。",
+      limits: "淘汰比例衡量受控物质。臭氧回到1980年水平的日期属于模型预测，不同纬度的观测证据强度也不同。地面紫外线暴露与健康结果还需地区资料。单年南极臭氧洞大小还受平流层天气变化影响。",
       sources: [
         {"title":"联合国环境规划署臭氧秘书处·保护臭氧层实绩","url":"https://ozone.unep.org/facts-and-figures-ozone-protection"},
         {"title":"世界气象组织与联合国环境规划署·2022年臭氧层科学评估","url":"https://ozone.unep.org/sites/default/files/2023-02/Scientific-Assessment-of-Ozone-Depletion-2022.pdf#page=13"},
+        {"title":"世界气象组织·2026年臭氧层恢复与紫外线观测简报","url":"https://wmo.int/news/media-centre/wmo-bulletin-shows-successes-and-challenges-ozone-layer-recovery"},
       ],
     },
     {
@@ -3318,9 +4053,10 @@ window.disasterTimeline = {
       place: "英国 · 谢菲尔德",
       problem: "足总杯半决赛期间，希尔斯堡球场看台发生严重拥挤挤压，最终有97人死亡。调查记录了场馆安全评估、人群监测与现场警务管理的失误。",
       response: "泰勒调查之后，有关部门分期要求指定足球场改为全座席，并通过安全许可推动场馆改造。后续监管跟踪观众仍在座席区站立的情况，2022年在五家俱乐部试行按区许可的站立观赛，并委托独立评估。",
-      outcome: "监管制度推动了指定场馆用座席替换旧式站席。2022年的试点评估观察了11场比赛，并结合球迷调查及记录，报告试点区域在持续站立情况下的观赛安全有所改善。一年后的复评在原试点和新获许可的场馆中记录到相似改善。",
+      outcome: "监管制度推动了指定场馆用座席替换旧式站席。2022年的试点评估观察了11场比赛，并结合球迷调查及记录，报告试点区域在持续站立情况下的观赛安全有所改善。一年后的复评在原试点和新获许可的场馆中记录到相似改善。英国体育场安全管理局统计，截至2026年9月，42个球场设有获许可的站立区。",
       limits: "试点评估覆盖特定俱乐部和赛季。部分场馆仍需管理站立区和坐席区之间的人群转移。跨场馆的重伤概率、赛事外围通道风险和急救到场时间，需要其他长期资料。",
       sources: [
+        {"title":"英国体育场安全管理局·2026年持牌球场名录","url":"https://sgsa.org.uk/regulatory-support/licensed-standing/"},
         {"title":"英国警察行为独立办公室·希尔斯堡调查及伤亡","url":"https://www.policeconduct.gov.uk/our-work/investigations/hillsborough"},
         {"title":"英国政府·泰勒报告后的全座席改建","url":"https://www.gov.uk/guidance/rating-manual-section-6-part-3-valuation-of-all-property-classes/football-and-rugby-stadia"},
         {"title":"英国体育场安全管理局·2022年先行试点评估","url":"https://sgsa.org.uk/document/early-adopters-of-licensed-standing-areas-in-football-stadia/"},
@@ -3471,12 +4207,15 @@ window.disasterTimeline = {
       year: 1995,
       title: "阪神地震与城市交通抗震重建",
       place: "日本 · 神户及周边",
+      coords: [135.018,34.583],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "活动断层在神户及淡路岛附近浅部错动，近断层地区承受强烈震动。海湾填海区的松散饱和砂土局部发生液化，影响港区设施。",
       problem: "震动损坏住宅、铁路高架和港区，伤员转运、应急运输和城市通勤同时受阻。修复交通既要争取速度，也要避免沿用受震害暴露的原有构造。",
       response: "日本运输部门开展现场调查，为受损铁路结构制定恢复设计规格。市县和中央制定恢复计划并提供财力支持，同时对部分仍在使用的铁路结构采取紧急补强。",
       outcome: "日本运输部门白皮书记载，受损铁路区段于1995年8月23日全部恢复。随后对既有铁路设施的紧急抗震补强写入专门规定，把经验扩展到其他设施。",
       limits: "铁路全线恢复能量化交通恢复进度。住房、生计和港口功能的恢复各有进度，这个日期只适用于铁路。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp0006rew"},
         {"title":"日本运输白皮书阪神灾后恢复记录","url":"https://www.mlit.go.jp/english/white-paper/unyu-whitepaper/1995/1995010103.html"},
         {"title":"日本国土交通省既有铁路抗震措施沿革","url":"https://www.mlit.go.jp/common/001234822.pdf#page=22"},
       ],
@@ -3512,9 +4251,10 @@ window.disasterTimeline = {
       place: "丹麦",
       problem: "畜禽生产曾广泛使用抗微生物药物促进生长。公共卫生与农业部门需要掌握这种用药对食用动物和食品中耐药现象的长期影响。",
       response: "丹麦从1995年起分阶段限制这类用药，畜牧行业随后停止用于促生长。国家耐药监测项目并行记录畜牧用药以及动物、食品和人群的监测资料。",
-      outcome: "按丹麦监测系统口径，食用动物使用的抗微生物药物总量从1997年逾163吨降至1999年不足74吨。世卫组织评估记录，食用动物中若干受关注的耐药指标随后下降。",
+      outcome: "按丹麦监测系统口径，食用动物使用的抗微生物药物总量从1997年逾163吨降至1999年不足74吨。世卫组织评估记录，食用动物中若干受关注的耐药指标随后下降。DANMAP 2024按人群、动物和食品分别公布监测，记录2024年住院及其他临床来源中5957例侵袭性大肠杆菌感染，并提示采样量比2015年增加。",
       limits: "总量涵盖治疗性用药，且不含水产养殖和伴侣动物。部分动物治疗用药随后有所回升，人群耐药病负担的变化仍需其他证据。",
       sources: [
+        {"title":"丹麦国家食品研究所·DANMAP 2024年侵袭性感染监测","url":"https://www.food.dtu.dk/-/media/institutter/foedevareinstituttet/danmap-site/report-2024/summary_danmap_2024_full-report_low-vesion-2.pdf#page=29"},
         {"title":"丹麦监测项目·1999年度用量和跨部门监测","url":"https://www.danmap.org/-/media/sites/danmap/downloads/reports/1996-2010/danmap_1999.pdf?hash=E9330892E3DACAD1514527911920F19F799C0643&la=da#page=7"},
         {"title":"世界卫生组织·丹麦停止畜牧促生长用药的评估","url":"https://iris.who.int/bitstream/10665/68357/1/WHO_CDS_CPE_ZFK_2003.1.pdf#page=8"},
       ],
@@ -3595,6 +4335,7 @@ window.disasterTimeline = {
       limits: "设计标准对应一定组合工况。河口仍会冲淤，实际运行需反复测量塘前地形、排查岸线风险和维护设施。",
       sources: [
         {"title":"中国水利报·钱塘江北岸险段标准海塘竣工验收纪实","url":"https://www.chinawater.com.cn/df/zj/202310/t20231028_850379.html"},
+        {"title":"浙江省生态环境厅·上泗南北大塘环评中的既有海塘与提标背景","url":"https://sthjt.zj.gov.cn/module/download/downfile.jsp?classid=0&filename=5bff032072e948e99991742c91c0c4dd.pdf#page=66"},
       ],
     },
     {
@@ -3655,6 +4396,25 @@ window.disasterTimeline = {
         {"title":"国际金融公司·尼泊尔水电项目风险复核","url":"https://documents1.worldbank.org/curated/en/623251468053041619/pdf/626390PUB00Hyd00Box0361488B0PUBLIC0.pdf#page=25"},
         {"title":"国际山地综合发展中心·2019年冰湖实地复查","url":"https://www.icimod.org/reassessing-tsho-rolpa-glacial-lake/"},
       ],
+    },
+    {
+      id: "hurricane-mitch-1998",
+      category: "compound",
+      era: "infrastructure",
+      hazards: ["storm","flood","landslide","livelihood-recovery"],
+      date: "1998年10月底至11月初",
+      year: 1998,
+      title: "飓风米奇，洪水和滑坡推动中美洲区域重建",
+      place: "洪都拉斯、尼加拉瓜及中美洲邻国",
+      naturalCause: "气旋移动缓慢，长时间把湿空气送向中美洲。山区强降雨诱发滑坡和泥石流，河网洪峰冲击下游。",
+      problem: "村镇、道路和农田在多国同步受损，部分山区救援只能绕行或依赖空运。洪灾后同时出现住房、供水和农业恢复需求。",
+      response: "各国组织疏散、救援和道路抢通。联合国拉美经委会开展跨国灾害评估，作为后续重建与援助协商的依据。",
+      outcome: "联合国档案保存洪都拉斯、尼加拉瓜等地按国家及受灾类别统计的评估。灾后区域协商把减灾和重建纳入共同议程。",
+      limits: "跨国统计的死亡、失踪和迁离口径不同，援助承诺应与实际到款和家庭恢复分别核对。",
+      sources: [
+        {"title":"美国国家飓风中心·米奇气旋历史","url":"https://www.nhc.noaa.gov/outreach/history/?text="},
+        {"title":"联合国经社理事会档案·拉美经委会灾损调查摘要","url":"https://www.un.org/esa/documents/ecosoc/docs/1999/e1999-72.htm"}
+      ]
     },
     {
       id: "taihu-pollution-zero-hour-1998",
@@ -3784,12 +4544,15 @@ window.disasterTimeline = {
       year: 1999,
       title: "台湾九二一地震与校舍补强",
       place: "中国 · 台湾中部",
+      coords: [120.982,23.772],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "车笼埔断层发生逆冲错动，形成地表破裂和强烈震动。近断层地段尤其容易出现集中震害。",
       problem: "强震使台湾中部大量民房、校舍毁损。学校既需要尽快复课，既有校舍又需要逐栋评估，避免继续使用耐震能力不足的建筑。",
       response: "震后修订建筑耐震设计规范，并按普查、初评和详评建立校舍耐震资料。对耐震能力不足、仍有使用价值的校舍实施补强，对更适合替换的校舍拆除重建。",
       outcome: "据台湾教育主管部门公布的口径，到2022年底相关专案结束时，完成公立中小学校舍补强6691栋、拆除重建2097栋。受损的光复国中原址还被保存为地震教育园区。",
       limits: "工程数量衡量的是落实进度，学校还需做日常维护和避险演练。校舍专案的成果也不能直接代表民宅和所有公共建筑。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp0009eq0"},
         {"title":"九二一地震教育园区与原址记录","url":"https://www.nmns.edu.tw/park_921/about/introduction/"},
         {"title":"台湾教育主管部门校舍耐震专案结案口径","url":"https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=4588EC0712A348DE&sms=169B8E91BB75571F"},
       ],
@@ -3825,8 +4588,8 @@ window.disasterTimeline = {
       naturalCause: "高速滑坡物质在深切河谷堆积成天然坝，入流水量持续抬高堰塞湖。堰体溃决后，洪水沿狭谷迅速下泄。",
       problem: "2000年4月易贡乡发生大型滑坡，堆积物堵塞河道，湖面持续上涨。沿河道路、桥梁、通信和村庄同处谷底，溃洪可能在同一条通道造成多处中断。",
       response: "当地监视堰塞湖水位，组织撤离危险地段并安排抢修与交通保通。溃洪后，公路部门修复受损路段，在通麦补建钢构临时便桥，重新接通国道318线。",
-      outcome: "2000年6月堰塞体溃决，洪水冲毁通麦桥和沿线部分公路，川藏线一度中断。林芝和波密地方记录保留了被冲毁旧桥、后来临时便桥与2016年新桥的前后关系。",
-      limits: "这是滑坡、堰塞和溃洪连续引发的中断。不同史料对溃决具体时刻的记录有差异。现有出处可核断道与后续桥梁恢复，逐村断供时长和物资补给仍待补查。",
+      outcome: "2000年6月堰塞体溃决，洪水冲毁通麦桥和沿线部分公路，川藏线一度中断。林芝和波密地方记录保留了被冲毁旧桥、后来临时便桥与2016年新桥的前后关系。《遥感学报》按影像对比记录了堵江后湖面扩张和6月10日溃决，可和地方资料中的断路、抢修顺序对读。",
+      limits: "具体溃决时刻需与地方原始日志核对，沿河各村断供时长、补给量和出行改道仍缺逐村记录。",
       sources: [
         {"title":"《遥感学报》·卫星资料所见易贡滑坡、堵江及溃决","url":"https://www.ygxb.ac.cn/rc-pub/front/front-article/download/10638735/lowqualitypdf/%E4%BB%8E%E5%8D%AB%E6%98%9F%E5%9B%BE%E5%83%8F%E4%B8%8A%E8%AE%A4%E8%AF%86%E8%A5%BF%E8%97%8F%E6%98%93%E8%B4%A1%E6%BB%91%E5%9D%A1.pdf#page=1"},
         {"title":"西藏自治区党史资料·易贡溃洪前后转移与抢修","url":"https://www.xizang.gov.cn/xwzx_406/ztzl_416/gdzt/dsxgs/202104/t20210402_198248.html"},
@@ -3864,9 +4627,10 @@ window.disasterTimeline = {
       naturalCause: "口蹄疫病毒可在易感偶蹄动物间传播。牲畜跨场流动和养殖场之间的接触会扩大疫情范围。",
       problem: "2001年2月，英国确认口蹄疫病例，疫情在3月和4月达到高峰。畜牧交易受阻，乡村旅游也因出行限制和游客减少而受损。既有预案的人员和资源无法支撑如此大规模的疫情。",
       response: "英国在确认首例后实施全国牲畜调运禁令，处置受感染和受管控的牲畜，向受影响的农户发放相应补偿，并为部分陷入困难的小企业提供支持。",
-      outcome: "英国农业统计确认2030起病例。至2002年1月14日，各郡恢复无疫状态。英国国家审计署认为调运禁令阻止了疫情进一步扩大，同时指出在此次疫情中本可更早启动。",
+      outcome: "英国农业统计确认2030起病例。至2002年1月14日，各郡恢复无疫状态。英国国家审计署认为调运禁令阻止了疫情进一步扩大，同时指出在此次疫情中本可更早启动。英国政府的经济恢复复盘记载，乡村游客减少冲击了服务业，北美旅客变化还与来源地经济放缓有关。",
       limits: "英国国家审计署估计，公共部门支出逾30亿英镑，私人部门损失逾50亿英镑。农户和乡村企业的间接损失并未全部获得补偿，恢复无疫状态也不能说明旅游收入和农户经营同步恢复。",
       sources: [
+        {"title":"英国政府·2001年口蹄疫后的经济与企业恢复复盘","url":"https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/61834/EconomicandBusinessRecoveryIncidentFootandMouthDiseaseOutbreak2001.pdf"},
         {"title":"英国农业统计：2001年口蹄疫年度记录","url":"https://assets.publishing.service.gov.uk/media/681b7a7b3f1c73824ee3e550/AUK_2001.pdf#page=10"},
         {"title":"英国国家审计署：口蹄疫响应、支出与间接损失","url":"https://www.nao.org.uk/reports/the-2001-outbreak-of-foot-and-mouth-disease/"},
       ],
@@ -4006,6 +4770,28 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "bam-earthquake-2003",
+      category: "natural",
+      era: "risk-governance",
+      hazards: ["quake","repair","heritage","livelihood-recovery"],
+      date: "2003年12月26日",
+      year: 2003,
+      title: "伊朗巴姆地震，居民重建和土坯遗产修复并行",
+      place: "伊朗 · 克尔曼省巴姆及周边",
+      coords: [58.311,28.995],
+      coordsNote: "USGS 地震目录所列主震震中。",
+      naturalCause: "浅源地震在巴姆附近产生强烈地面震动，厚重土质屋顶和未加固墙体容易在震动中失稳。",
+      problem: "居民住房和公共服务受损，巴姆古城也大面积坍塌。住宅重建须恢复生活，遗产修复还须辨认并保留原有材料与结构。",
+      response: "伊朗开展住房重建和城市规划调整，世界银行支持设备和建材供给。伊朗与联合国教科文组织协调土质遗产调查、加固和展示。",
+      outcome: "世界银行项目完工报告分别列出城镇和农村住宅建设实绩。联合国教科文组织记录遗产保护总体管理计划与持续修复。",
+      limits: "住房交付和遗产修复用途不同。按村、按户的返居、生计与维护能力，需另用持续资料衡量。",
+      sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp000cg2d/executive"},
+        {"title":"世界银行·巴姆地震应急重建完工报告","url":"https://documents1.worldbank.org/curated/en/847151468292294788/pdf/ICR12070P088061C0disclosed091271101.pdf#page=7"},
+        {"title":"联合国教科文组织·巴姆及文化景观遗产档案","url":"https://whc.unesco.org/en/list/1208/"}
+      ]
+    },
+    {
       id: "pearl-river-salinity-2004",
       category: "natural",
       era: "risk-governance",
@@ -4033,12 +4819,15 @@ window.disasterTimeline = {
       year: 2004,
       title: "印度洋海啸",
       place: "印度洋 · 多国沿岸",
+      coords: [95.982,3.295],
+      coordsNote: "USGS 目录所列触发海啸的主震震中。",
       naturalCause: "苏门答腊外海的俯冲界面破裂，大范围海底抬升和下沉推动海水。长波在深海远传，进入浅海后可形成强流和涌浪。",
       problem: "2004年12月，苏门答腊附近海底强震产生横越印度洋的海啸。当时当地缺少区域预警机制，远离震中的海岸即使有撤离时间，社区也难以及时掌握危险。",
       response: "印度洋沿岸国家在联合国教科文组织政府间海洋学委员会协调下布设地震和海面观测，建立区域咨询中心，并通过各国预警机构和社区演练把信息送到海岸。",
       outcome: "区域机制2005年成立，2011年投入全面运行。澳大利亚、印度和印度尼西亚的区域中心可向沿岸国家提供海啸威胁信息，同年的跨洋演练有23个沿岸国家参加。",
       limits: "临近震中的海岸可能在正式预警发出前遭遇海啸。居民还需要知道当地疏散路线、识别自然警讯并尽快行动。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/official20041226005853450_30"},
         {"title":"联合国教科文组织印度洋海啸预警十年回顾","url":"https://www.unesco.org/en/articles/ten-years-after-2004-tsunami-indian-ocean-better-prepared-avert-disaster-1"},
         {"title":"联合国教科文组织2011年区域演练记录","url":"https://www.preventionweb.net/news/unesco-indian-ocean-tsunami-exercise-billed-success"},
         {"title":"联合国教科文组织社区海啸疏散计划","url":"https://tsunami.ioc.unesco.org/en/tempp"},
@@ -4403,12 +5192,15 @@ window.disasterTimeline = {
       year: 2008,
       title: "汶川地震",
       place: "中国 · 四川及周边地区",
+      coords: [103.322,31.002],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "龙门山断裂带发生大范围破裂，强震波及四川盆地边缘和西部山地。震动令陡坡失稳，有的滑坡堵塞河谷并形成堰塞湖。",
       problem: "强震破坏村镇和道路，滑坡等次生灾害让在原地重建的风险上升。多地居民同时失去住处、就医与上学条件，山区交通中断还制约救援和物资运输。",
       response: "从搜救转入过渡安置后，国务院制定重建条例和总体规划，组织对口支援，按地质风险评估选址，恢复住房、医院、学校与道路。",
       outcome: "世界银行的完工报告记录，在该行支持的四川卫生子项目中，60个项目全部完工并投入使用。报告还记录了项目前后当地医疗床位和接诊能力的改善。",
       limits: "完工与使用数据只对应报告覆盖的项目和地区。进一步判断重建成效，还要追踪搬迁家庭的收入、通勤和公共服务可及性。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp000g650"},
         {"title":"美国地质调查局文献库·汶川震后唐家山堰塞湖研究","url":"https://pubs.usgs.gov/publication/70032536"},
         {"title":"国务院灾后重建总体规划","url":"https://www.ndrc.gov.cn/xxgk/zcfb/qt/200809/t20080924_967737.html"},
         {"title":"世界银行重建项目完工报告","url":"https://documents1.worldbank.org/curated/en/386301488822812069/pdf/ICR-P114107-2017-02-27-21-43-Approved-Final-version-03012017.pdf"},
@@ -4455,6 +5247,26 @@ window.disasterTimeline = {
       ]
     },
     {
+      id: "cyclone-nargis-2008",
+      category: "natural",
+      era: "risk-governance",
+      hazards: ["storm","coast","flood","social","livelihood-recovery"],
+      date: "2008年5月2—3日",
+      year: 2008,
+      title: "纳尔吉斯风暴，伊洛瓦底三角洲风暴潮和国际救援准入",
+      place: "缅甸 · 伊洛瓦底三角洲和仰光一带",
+      naturalCause: "热带气旋把海水推向低平三角洲，增水沿河口和潮沟向内陆扩展，风雨同时影响村庄和航路。",
+      problem: "沿岸村庄、淡水水源和稻田广泛受损。国际人道人员最初进入受灾区受到限制，灾情核实和物资分发都面临延误。",
+      response: "缅甸政府、东盟和联合国建立三方核心小组，开展联合需求评估，协调人员准入、物资运输和后续恢复。",
+      outcome: "2008年6月联合评估取得一批受灾社区的现场资料，并按供水、农业等领域列出恢复需求。三方12月复盘仍记录偏远社区的持续需求。",
+      limits: "联合评估的覆盖与各地求助程度并不一致。公布的总体损失、实际援助覆盖和长远恢复效果应分别核实。",
+      sources: [
+        {"title":"东盟等·纳尔吉斯灾后联合评估","url":"https://www.asean.org/wp-content/uploads/images/archive/21765.pdf"},
+        {"title":"美国政府问责局·救援准入与援助监测","url":"https://www.gao.gov/assets/gao-11-700.pdf#page=13"},
+        {"title":"东盟三方核心小组·灾后需求复盘","url":"https://asean.org/press-release-of-the-tripartite-core-group-periodic-review-urgent-needs-still-to-be-met-for-the-cyclone-affected-people-yangon-myanmar/"}
+      ]
+    },
+    {
       id: "china-melamine-milk-2008",
       category: "human-tech",
       era: "risk-governance",
@@ -4465,9 +5277,10 @@ window.disasterTimeline = {
       place: "中国",
       problem: "2008年9月，卫生部门确认婴幼儿泌尿系统异常与食用受三聚氰胺污染的配方奶粉有关。问题产品经多地销售，处置同时涉及召回、幼儿筛查、医疗费用和供应链责任。",
       response: "有关部门通报并召回问题产品，卫生系统开展筛查和免费救治。10月施行的乳品专项条例明确了生鲜乳收购、生产及销售等环节的质量责任和监管要求。2009年，已在此前启动审议的《食品安全法》正式实施。",
-      outcome: "世卫组织与粮农组织汇总显示，截至2008年11月底约29.4万名婴幼儿受影响，超过5万名住院，确认6例死亡。中国卫生部门统计到12月2日，累计住院患儿约5.2万人，其中逾5.1万人已出院。卫生部于2010年开展国家食品安全风险监测，覆盖67类食品、12.4万件样品。",
-      limits: "出院数据反映急性期救治进度，患儿后续健康与保障仍需随访。抽样规模能够说明监测已实施，评估长期风险还要结合问题发现、报告速度、追溯和执法记录。",
+      outcome: "世卫组织与粮农组织汇总显示，截至2008年11月底约29.4万名婴幼儿受影响，超过5万名住院，确认6例死亡。中国卫生部门统计到12月2日，累计住院患儿约5.2万人，其中逾5.1万人已出院。卫生部于2010年开展国家食品安全风险监测，覆盖67类食品、12.4万件样品。一项农村儿童随访取得46名受影响儿童的半年复查资料，41人超声异常消失，5人仍可见异常。",
+      limits: "出院数据反映急性期救治进度，患儿后续健康与保障仍需随访。抽样规模能够说明监测已实施，评估长期风险还要结合问题发现、报告速度、追溯和执法记录。半年复查来自单一地区样本，全国长期健康和监管执行仍需另查。",
       sources: [
+        {"title":"《CMAJ》·农村儿童超声筛查与半年随访","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2842835/"},
         {"title":"世界卫生组织与联合国粮农组织：2008年事件及临床统计","url":"https://iris.who.int/bitstream/10665/44106/1/9789241597951_eng.pdf#page=35"},
         {"title":"卫生部：2008年卫生改革与发展及患儿救治统计","url":"https://www.guinan.gov.cn/lnb/zc1__zwgk/zc/aztfl/wsty/content_20609894"},
         {"title":"司法部：乳品质量安全监督管理条例答问","url":"https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzfgjd/200810/t20081010_151549.html"},
@@ -4659,12 +5472,16 @@ window.disasterTimeline = {
       year: 2010,
       title: "海地震后配置假肢，继续追踪伤员的疼痛与生活恢复",
       place: "海地 · 太子港及周边，包括佩蒂翁维尔",
+      coords: [-72.571,18.443],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "海地附近活动断层发生浅源地震，强烈震动波及人口密集的太子港周边。表层破裂和深部断层几何需用观测资料推断。",
       problem: "地震造成大量严重肢体伤。住院手术之后，伤员仍需要物理治疗、假肢或矫形器。搬离原有住处、失去工作也会影响持续就诊和生活恢复。",
       response: "海地康复机构 Healing Hands for Haiti 与 Handicap International 合作开设辅具装配服务，安排术后康复训练。泛美卫生组织记录，该合作在2010年提供约500件假肢。另一项 SuTra2 研究在震后第一年和第二年评估伤员，遇到进一步需要时协助转介物理治疗、辅具或心理服务。",
-      outcome: "研究共纳入305人，震后第二年评估了235人。在参加当年评估的截肢者中，下肢和上肢假肢配置比例分别为96%和28%。约80%的同期受评伤员仍报告持续疼痛，接受就业调查的15岁以上伤员约30%在工作。实施方另记载，2015年有72人完成其康复或矫形技术培训。",
+      outcome: "研究共纳入305人，震后第二年评估了235人。在参加当年评估的截肢者中，下肢和上肢假肢配置比例分别为96%和28%。约80%的同期受评伤员仍报告持续疼痛，接受就业调查的15岁以上伤员约30%在工作。实施方另记载，2015年有72人完成其康复或矫形技术培训。泛美卫生组织记录了跨机构康复工作组和震后早期辅具适配困难。",
       limits: "两年评估来自太子港及周边接受过肢体手术的伤员，有人未完成随访。假肢配置按截肢部位统计，就业另有调查范围。这组数据记录了受访者状况，无法单独估计某个援助机构的作用或全市康复服务覆盖率。",
       sources: [
+        {"title":"泛美卫生组织·海地震后跨机构康复回顾","url":"https://www.paho.org/sites/default/files/2022-05/health-response-2010-haiti-earthquake-en.pdf#page=98"},
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usp000h60h"},
         {title: "泛美卫生组织·海地地震后康复协调与2010年假肢配置（第87页）", url: "https://www.paho.org/sites/default/files/2022-05/health-response-2010-haiti-earthquake-en.pdf#page=87"},
         {title: "SuTra2 原始随访研究·假肢、疼痛与就业", url: "https://currents.plos.org/disasters/article/a-prospective-study-of-the-outcome-of-patients-with-limb-trauma-following-the-haitian-earthquake-in-2010-at-one-and-two-year-the-sutra2-study-2/"},
         {title: "项目实施方 Humanity & Inclusion·震后第六年康复服务与培训记录", url: "https://www.humanity-inclusion.org.uk/en/news/six-years-after-the-earthquake-handicap-international-is-still-working-with-the-haitian-people"}
@@ -4681,9 +5498,10 @@ window.disasterTimeline = {
       place: "美国 · 墨西哥湾沿岸",
       problem: "海上钻井平台爆炸造成11名工人死亡，原油进入海洋和近岸生态系统。渔业、沿海社区和野生动物受到持续影响，损失延续到应急清污之后。",
       response: "在应急控污后，由联邦与州自然资源受托机构评估生态损害，并通过法律和解将责任方资金投入栖息地及生物资源修复。",
-      outcome: "2016年法院批准的和解包含最高88亿美元自然资源修复资金。受托机构发布的2025年年度报告记录，已向384个项目投入约33.4亿美元。",
+      outcome: "2016年法院批准的和解包含最高88亿美元自然资源修复资金。受托机构发布的2025年年度报告记录，已向384个项目投入约33.4亿美元。2026年项目综述按栖息地、水质、物种与公众活动等修复类别汇总截至2025年底的进度。",
       limits: "和解金额、投入与生态恢复是不同阶段的结果。湿地、生物种群与沿海生计的改善，仍需要监测和长期评估。",
       sources: [
+        {"title":"美国海洋和大气管理局·2026年项目纲要复盘","url":"https://gulfspillrestoration.noaa.gov/media/document/2026-programmatic-reviewfinalnovember-2026pdf#page=3"},
         {"title":"美国海洋和大气管理局事故十年回顾","url":"https://www.gulfspillrestoration.noaa.gov/2020/04/ten-years-after-deepwater-horizon-statement-natural-resource-damage-assessment-trustee"},
         {"title":"自然资源修复受托机构2025年项目进展","url":"https://gulfspillrestoration.noaa.gov/2026/06/2025-annual-reports-deepwater-horizon-trustees-invest-334-billion-384-projects"},
       ],
@@ -4706,6 +5524,30 @@ window.disasterTimeline = {
         {"title":"欧洲空管组织·2010年4月与5月火山灰航空影响统计","url":"https://www.eurocontrol.int/publication/ash-cloud-april-and-may-2010-impact-air-traffic"},
         {"title":"国际民航组织·火山灰专项工作组成果","url":"https://www.icao.int/sites/default/files/2025-02/6801_en.pdf#page=9"},
       ],
+    },
+    {
+      id: "yushu-earthquake-2010",
+      category: "natural",
+      era: "risk-governance",
+      hazards: ["quake","repair","livelihood-recovery","equity"],
+      date: "2010年4月14日",
+      year: 2010,
+      title: "玉树地震，高寒地区避让设防和农牧民回迁",
+      place: "中国 · 青海玉树州结古镇及周边",
+      coords: [96.6,33.2],
+      coordsNote: "中国地质灾害调查论文所列震中，范围以正文为准。",
+      naturalCause: "青藏高原内部断裂发生浅源地震，强烈震动波及结古镇一带。高海拔和寒冷条件使应急安置和重建施工受到额外限制。",
+      problem: "结古镇住房及公共服务受损，农牧区生产设施亦遭破坏。重建既要在有限施工季恢复房屋，也要兼顾原有草场、学校及服务距离。",
+      response: "总体规划提出就地重建、局部避让和设防，依据震害和活动断裂调查调整用地及部分乡镇设防要求。住房、学校、基础设施分期交付。",
+      outcome: "青海省向人大常委会报告，截至2012年8月底农牧民住房全部完工，入住率88.7%。2012年3月已有学校在重建校舍开学。",
+      limits: "住房完工与入住是不同指标。农牧家庭持续生计、通达性和新址维护费用还需多年资料。",
+      sources: [
+        {"title":"国务院·玉树地震灾后恢复重建总体规划","url":"https://www.mee.gov.cn/zcwj/gwywj/201811/t20181129_676491.shtml"},
+        {"title":"青海省人大常委会公报·2012年工程与入住进度","url":"https://www.qhrd.gov.cn/qhsrd/zyfb/cwhgb_4710/lncwhgb/2012n_4722/201211/t20121121_69799.html"},
+        {"title":"应急管理部·玉树避让与设防回顾","url":"https://www.mem.gov.cn/xw/bndt/202004/t20200414_351676.shtml"},
+        {"title":"教育部·新校舍开学记录","url":"https://www.moe.gov.cn/jyb_xwfb/s5147/201203/t20120312_131880.html"},
+        {"title":"《中国地质灾害与防治学报》·玉树震中与次生地质灾害调查","url":"https://www.zgdzzhyfzxb.com/cn/article/pdf/preview/0119.pdf#page=1"},
+      ]
     },
     {
       id: "zhouqu-debris-flow",
@@ -4756,11 +5598,13 @@ window.disasterTimeline = {
       naturalCause: "季风期间的多轮降雨推高中上游河网水位，洪水汇入低平的湄南河平原。坡降小和洪水历时长使部分工业区久淹。",
       problem: "洪水淹没工业园和周围社区。工厂停产、员工出行受限，电脑硬盘等关键零件的供应中断还影响到海外制造厂。",
       response: "灾后恢复生产和交通。泰国政府授权工业园区管理机构调整防洪与排水设计要求，使园区按更高的洪水风险重新审视堤防、排涝和维护。",
-      outcome: "世界银行初步复苏记录显示，泰国产能利用率在洪水最重的2011年第四季度急跌，2012年第一季度回升到危机前平均值略下。工业园的防洪设计要求也在灾后修订。",
+      outcome: "世界银行初步复苏记录显示，泰国产能利用率在洪水最重的2011年第四季度急跌，2012年第一季度回升到危机前平均值略下。工业园的防洪设计要求也在灾后修订。后来研究逐个整理工业园受淹和退水时点，泰国央行同期报告还记录了制造业恢复，便于与全国平均值对读。",
       limits: "全国产能利用率会掩盖行业和企业恢复速度的差异。园区内提高防护标准后，也需要看园区外排水、交通和中小企业的承受能力。",
       sources: [
         {"title":"世界银行关于产能和供应影响的同期经济报告","url":"https://documents1.worldbank.org/curated/en/814781468234283694/pdf/698400WP0P127500EAP2012V10REV060512.pdf"},
         {"title":"世界银行工业防灾报告中的泰国园区改革案例","url":"https://documents1.worldbank.org/curated/en/682501604040773738/pdf/Resilient-Industries-Competitiveness-in-the-Face-of-Disasters.pdf#page=105"},
+        {"title":"《Water Resources Research》·工业园受淹起止与经济损失研究","url":"https://doi.org/10.1029/2019WR026092"},
+        {"title":"泰国央行·2012年初生产中断与供应链复盘","url":"https://www.bot.or.th/content/dam/bot/documents/en/our-roles/monetary-policy/mpc-publication/monetary-policy-report/IR_2012_Q1.pdf#page=8"},
       ],
     },
     {
@@ -4782,6 +5626,26 @@ window.disasterTimeline = {
       ]
     },
     {
+      id: "rio-serrana-landslides-2011",
+      category: "compound",
+      era: "risk-governance",
+      hazards: ["landslide","flood","system"],
+      date: "2011年1月11—12日",
+      year: 2011,
+      title: "巴西里约山区山洪滑坡，促成国家监测预警中心",
+      place: "巴西 · 里约热内卢州山区，新弗里堡、特雷索波利斯和彼得罗波利斯等",
+      naturalCause: "集中暴雨使陡坡土体饱和，也使狭窄河谷迅速汇水。滑坡与泥石流沿沟谷进入建成区。",
+      problem: "住房和道路受损，多市同时需要搜救和安置。雨量网、坡地风险图和向市镇发布预警的机制尚需协调。",
+      response: "州处理清障与应急安置，联邦2011年设立灾害监测预警中心 Cemaden，逐步接入雨量监测、风险研判与民防发布。",
+      outcome: "Cemaden 的成立时间和业务可核。其培训手册记录后续已开展城市监测和预警，巴西统计机构又对多地危险区居住人口做了识别。",
+      limits: "监测范围扩大可查，居民收到警报后的撤离率与山地住房持续减损须结合各市资料评估。",
+      sources: [
+        {"title":"巴西国家灾害监测预警中心·设立沿革","url":"https://www.gov.br/cemaden/pt-br/paginas/historico-da-criacao-do-cemaden-1"},
+        {"title":"里约州开放数据·2011年山地滑坡调查","url":"https://dadosabertos.rj.gov.br/pt_BR/dataset/o-deslizamento-nova-friburgo-megadesastre-11"},
+        {"title":"巴西地理统计局·危险区人口识别","url":"https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/6d4743b1a7387a2f8ede699273970d77.pdf#page=8"}
+      ]
+    },
+    {
       id: "tohoku-earthquake",
       category: "compound",
       era: "risk-governance",
@@ -4790,12 +5654,15 @@ window.disasterTimeline = {
       year: 2011,
       title: "东日本地震、海啸与核事故",
       place: "日本 · 东北太平洋沿岸",
+      coords: [142.373,38.297],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "太平洋板块俯冲界面突然滑动，大面积海床位移激起海啸。海啸进入海岸低地后淹没供电设施，冲击核电站的冷却系统。",
       problem: "2011年东北太平洋近海地震及海啸摧毁沿岸城镇，并引发福岛第一核电站事故。海啸与辐射风险交叠，大量居民撤离，港口、道路和渔业生产同时受损。",
       response: "日本按海啸发生频率与强度安排分层防线，较常发生的海啸由工程减轻影响，极端情形配合土地利用、疏散与避难。灾后恢复海岸防护、道路、居住用地和公共住房，并推进核事故影响区的长期恢复。",
       outcome: "日本复兴厅记录撤离规模高峰超过47万人。到2023年3月底，列入恢复范围的受灾农地约96%已恢复可耕作状态。",
       limits: "农地可耕作是特定领域的进度。部分居民仍未返乡，核事故相关迁居、去污和产业恢复的进程更长。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30"},
         {"title":"日本国土交通省白皮书","url":"https://www.mlit.go.jp/english/white-paper/2011.pdf#page=37"},
         {"title":"日本复兴厅2023年恢复进度","url":"https://www.reconstruction.go.jp/english/topics/Progress_to_date/English_October_2023_genjoutorikumi-E.pdf#page=16"},
         {"title":"日本复兴厅灾后恢复专题","url":"https://www.reconstruction.go.jp/english/topics-main.html"},
@@ -4817,7 +5684,8 @@ window.disasterTimeline = {
       outcome: "2011年度已试种，次年稻田耕种面积开始增加，加工设施于2012年重建。日本农林水产省记录，截至2023年1月，该案例地区99%的农地集中由农业法人经营，单位面积主要农活所需时间降到原来的约四成。",
       limits: "经营集中度与劳动时间反映该地区的组织和生产变化。原农户的租金、分红、家庭收入和迁居者是否分享收益仍需跟踪。",
       sources: [
-        {title: "日本农林水产省农业白皮书·广田半岛农地整合与加工复业", url: "https://www.maff.go.jp/j/wpaper/w_maff/r5/r5_h/trend/part1/chap6/c6_1_00.html"}
+        {title: "日本农林水产省农业白皮书·广田半岛农地整合与加工复业", url: "https://www.maff.go.jp/j/wpaper/w_maff/r5/r5_h/trend/part1/chap6/c6_1_00.html"},
+        {"title":"岩手县沿岸广域振兴局·受灾农地复旧与整备地区","url":"https://www.pref.iwate.jp/engan/ofuna_nourin/1014240.html"},
       ]
     },
     {
@@ -5009,6 +5877,7 @@ window.disasterTimeline = {
       limits: "入选记录说明保护对象和范围，并未给出每条渠道长期的可用水量。社区传承、耕作延续和旅游用水需要持续观察。",
       sources: [
         {"title":"联合国教科文组织·红河哈尼梯田文化景观","url":"https://whc.unesco.org/en/list/1111/"},
+        {"title":"Springer·红河哈尼梯田传统知识与社区参与研究","url":"https://doi.org/10.1007/978-3-031-05660-4_32"},
       ],
     },
     {
@@ -5065,6 +5934,7 @@ window.disasterTimeline = {
       limits: "检查数字反映覆盖，工厂各自的整改完成情况仍需核查。专项赔偿处理这一事件的损失，持续保障工伤、康复与就业还涉及常设制度。",
       sources: [
         {"title":"国际劳工组织·孟加拉国成衣业检查、关闭工厂与赔偿进度","url":"https://www.ilo.org/resource/improving-working-conditions-ready-made-garment-industry-progress-and"},
+        {"title":"拉纳广场赔偿安排·捐助信托基金档案","url":"https://ranaplaza-arrangement.org/trustfund/"},
       ],
     },
     {
@@ -5076,12 +5946,15 @@ window.disasterTimeline = {
       year: 2013,
       title: "芦山医院隔震楼再遇地震，供电恢复后分科接诊",
       place: "中国 · 四川雅安市芦山县人民医院及周边乡村",
+      coords: [102.888,30.308],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "龙门山断裂带南段发生浅源地震，震动波及芦山县城。医院持续运行还取决于配套供电以及道路等外部服务。",
       problem: "汶川地震后，芦山县人民医院建了隔震新门诊楼。2013年再遭强震，新旧建筑受损程度不同，县乡常规医疗一度停摆。",
       response: "外援用手术车、检验和放射车辆先承担急救，派人驻村巡诊。县医院恢复供电后，继续检查设施，安排门急诊和各科逐步开放。",
       outcome: "现场调查见隔震新门诊楼基本完好，同院旧门诊楼和住院楼中等破坏。4月20日恢复供电，4月28日门急诊重新接诊，内外科、儿科和妇产科等陆续恢复。5月1日当地大部分乡村卫生室已恢复使用。",
       limits: "接诊日期能确认相关服务可用。日常门诊量何时回到灾前水平、偏远村到医院用时和连续用药仍缺同口径记录。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usb000gcdd"},
         {title: "《地震工程与工程振动》·芦山医院新旧楼震害调查表2", url: "https://pubs.cstam.org.cn/data/article/eeed/preview/pdf/dzgcygczd201304006.pdf#page=4"},
         {title: "雅安市人大·县医院当天复电记录", url: "https://www.yasrdw.gov.cn/html/2013/yardw_09_0530/2105.html"},
         {title: "救援队与现场报道·分科接诊、乡村卫生室恢复", url: "https://cpc.people.com.cn/n/2013/0502/c362716-21337235.html"}
@@ -5119,11 +5992,12 @@ window.disasterTimeline = {
       naturalCause: "强台风大风和低气压推动海水向岸堆积。海水进入形状收束的莱特湾及低洼沿岸后，形成破坏性风暴潮。",
       problem: "台风和风暴潮毁坏沿海住区，电力、通信与道路中断，一些社区早期仍与外界隔绝。受灾家庭既要尽快找到安全住所，也要维持就学和收入。",
       response: "政府、社区和国际机构开展紧急救援与恢复，部分项目让居民共同选定重建方式，并提供防灾住房、社区设施、以工代赈和生计支持。",
-      outcome: "联合国人居署记录，到2015年其在卡皮斯和伊洛伊洛两省的项目帮助660户建成住房，并在28个社区完成54项公共设施项目。",
-      limits: "这是两个省一项特定计划的交付数据。长期是否更安全，还取决于新建地点的风暴潮暴露和居民能否继续获得生计。",
+      outcome: "联合国人居署记录，到2015年其在卡皮斯和伊洛伊洛两省的项目帮助660户建成住房，并在28个社区完成54项公共设施项目。菲律宾国家住房局资料显示，从2015年至2025年5月，海燕住房项目完成183197套，报告另列138068套已分配并入住。",
+      limits: "两省的社区工程与国家住房局的长期项目各有统计范围。建成、分配入住和持续居住应分别衡量，新址风险及居民生计还需进一步跟踪。",
       sources: [
         {"title":"世界银行菲律宾救灾与现金援助案例","url":"https://documents1.worldbank.org/curated/en/177951529595614263/pdf/Implementing-Emergency-Cash-Transfers-The-Philippine-Experience-in-Response-to-the-2016-17-Disasters.pdf#page=4"},
         {"title":"联合国人居署社区住房项目交付","url":"https://unhabitat.org/media/stories/post-haiyan-shelter-projects-wraps-with-660-families-getting-resilient-houses-and-households"},
+        {"title":"菲律宾政府·2022至2025年海燕住房项目后续进度","url":"https://pco.gov.ph/wp-content/uploads/2025/07/PRP%202022-2025.pdf#page=133"},
       ],
     },
     {
@@ -5246,6 +6120,26 @@ window.disasterTimeline = {
         {"title":"上海市人民政府·公共场所人群聚集安全管理办法","url":"https://www.shanghai.gov.cn/nw33192/20200821/0001-33192_42784.html"},
         {"title":"上海市政府·2019年大客流监测覆盖情况","url":"https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_1400419.html"},
       ],
+    },
+    {
+      id: "west-africa-ebola-2014",
+      category: "natural",
+      era: "risk-governance",
+      hazards: ["health","system","social"],
+      date: "2014—2016年",
+      year: 2014,
+      title: "西非埃博拉疫情，跨境公共卫生应急和社区参与",
+      place: "几内亚、利比里亚、塞拉利昂",
+      naturalCause: "病例出现在数个相邻国家，疫情影响随人员往来、医疗可及性和发现时点而变。",
+      problem: "当地医疗机构一度难以接诊快速增加的患者。跨境协调、病例报告和社区对救治机构的信任成为核心问题。",
+      response: "各国与世卫组织扩充诊治能力、协调跨境通报并与社区合作。世卫组织在2014年8月宣布构成国际关注的突发公共卫生事件。",
+      outcome: "世卫组织非洲区的汇总截至2016年3月记录三国合计28616例报告病例、11310人死亡，病例数包括确诊、可能和疑似病例。",
+      limits: "跨国累计是报告数，受检测能力与漏报影响。疫情控制的效果也不能用单一国家的一个时间点衡量。",
+      sources: [
+        {"title":"WHO·2014年应急委员会声明","url":"https://www.who.int/news/item/08-08-2014-statement-on-the-1st-meeting-of-the-ihr-emergency-committee-on-the-2014-ebola-outbreak-in-west-africa"},
+        {"title":"WHO非洲区·三国病例汇总","url":"https://www.afro.who.int/sites/default/files/2018-05/The%20Transformation%20Agenda%20of%20the%20World%20Health%20Organization%20in%20the%20African%20Region%20-%20Delivering%20Achievements%20and%20Making%20an%20Impact.pdf#page=19"},
+        {"title":"美国CDC·应对回顾","url":"https://www.cdc.gov/mmwr/volumes/65/su/su6503a2.htm"}
+      ]
     },
     {
       id: "cape-town-day-zero",
@@ -5371,11 +6265,14 @@ window.disasterTimeline = {
       year: 2016,
       title: "熊本城地震后分期修复",
       place: "日本 · 熊本市",
+      coords: [130.7543,32.7906],
+      coordsNote: "USGS 地震目录所列主震震中。",
       problem: "2016年熊本地震损坏了城内建筑与石垣。部分原构件随石墙垮落，各处失稳程度与开放条件不同。",
       response: "熊本市调查损坏处，回收和记录崩落部材，分区制定稳定、修复和复装方案。天守阁优先修复，宇土橹等重要老建筑尽量留下可用的原构件。",
       outcome: "天守阁于2021年完成修复，其内部于同年6月对公众开放。官方进度图以2025年12月为截点，标示了已经完成和仍在施工的不同区域。",
       limits: "天守阁开放是阶段结果。其他城墙和建筑仍需抗震、保全调查与持续施工，整体完工年份须随现场情况更新。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/us20005iis"},
         {"title":"熊本城官方 · 分区修复进度图","url":"https://castle.kumamoto-guide.jp/map/"},
         {"title":"熊本市官方指南 · 天守阁开放时间","url":"https://kumamoto-guide.jp/en/modelcourse/kumamotocastle.html"},
         {"title":"熊本市官方指南 · 宇土橹与其他分区修复进展","url":"https://kumamoto-guide.jp/en/article/detail/387"},
@@ -5580,9 +6477,10 @@ window.disasterTimeline = {
       place: "英国 · 伦敦",
       problem: "火灾从住户内部蔓延到建筑外墙，波及整座住宅塔楼，72人死亡。住户安全同时受外墙材料、设计、检验、建筑管理和应急指令等环节影响。",
       response: "英国开展公开调查，改革高风险建筑的责任制度和监管体系，并要求治理既有建筑中的安全隐患。英国议会于2022年通过《建筑安全法》。",
-      outcome: "英国政府2026年2月进度报告确认，已有12项调查建议正式完成并销项，其中两项来自第一阶段，建筑安全监管机构于2026年1月成为独立法律实体。",
+      outcome: "英国政府2026年2月进度报告确认，已有12项调查建议正式完成并销项，其中两项来自第一阶段，建筑安全监管机构于2026年1月成为独立法律实体。到2026年9月，英国政府在纳入跟踪的61项建议中报告完成30项。",
       limits: "政府报告记录的是公布时点的实施进度。既有住宅整改速度、日常执法和居民能否获得及时消防信息仍须追踪。",
       sources: [
+        {"title":"英国政府·2026年9月调查建议实施进度","url":"https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-progress-report-september-2026/progress-report-september-2026-summary-update"},
         {"title":"英国政府对火灾公开调查的回应","url":"https://www.gov.uk/government/publications/grenfell-tower-inquiry-phase-2-report-government-response/grenfell-tower-inquiry-phase-2-report-government-response-html"},
         {"title":"英国政府2026年2月实施进度","url":"https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-annual-report-february-2026/grenfell-tower-inquiry-phase-2-annual-report-february-2026"},
       ],
@@ -5682,6 +6580,7 @@ window.disasterTimeline = {
       limits: "名录记录的是知识和传承风险。渠道能否继续出水、是否有接续人员及各户是否获得稳定份额，需要结合后续地方记录。",
       sources: [
         {"title":"联合国教科文组织非遗·福加拉分水员知识与技艺","url":"https://ich.unesco.org/en/RL/knowledge-and-skills-of-the-water-measurers-of-the-foggaras-or-water-bailiffs-of-touat-and-tidikelt-01274"},
+        {"title":"《Cahiers Agricultures》·图瓦特福加拉与抽水补给研究","url":"https://doi.org/10.1051/cagri/2017049"},
       ],
     },
     {
@@ -5734,9 +6633,10 @@ window.disasterTimeline = {
       naturalCause: "新西兰南岛活动断层破裂造成强烈震动，近地表松散含水沉积物还可能液化。多次地震留下的损失会延长社区恢复期。",
       problem: "地震的影响在房屋修复和学校复课后仍可持续。受灾地区的儿童需要在日常生活中获得帮助，家庭和老师也需要能够就近转介并持续联系服务人员。",
       response: "新西兰卫生、教育和社会服务部门协作建立 Mana Ake 项目。专业人员进入学校，为儿童、家庭和教师提供咨询、个别或小组支持，并协调有进一步需要的学生取得其他服务。",
-      outcome: "新西兰卫生部年度报告记录，项目从2018年4月开始，在2018至2019年度推广到大基督城、胡鲁努伊和凯库拉小学及初中学段。外部结项评估记录了学校协作、家长与教师咨询以及学生支持已实际开展。",
+      outcome: "新西兰卫生部年度报告记录，项目从2018年4月开始，在2018至2019年度推广到大基督城、胡鲁努伊和凯库拉小学及初中学段。外部结项评估记录了学校协作、家长与教师咨询以及学生支持已实际开展。同一受灾地区另有成年出生队列的长期心理健康跟踪，可以和学校服务覆盖资料对照。",
       limits: "服务推广和访谈反馈能说明新渠道如何运作。不同学校参与程度与儿童需求不同，仍需持续追踪学校之外的儿童、照护者和迁居家庭。",
       sources: [
+        {"title":"《Australian & New Zealand Journal of Psychiatry》·坎特伯雷地震成年队列长期随访","url":"https://doi.org/10.1177/00048674221138499"},
         {"title":"新西兰卫生部·2018至2019年度项目实绩","url":"https://www.health.govt.nz/system/files/2019-11/ministry-of-health-annual-report-year-ended-30june2019.pdf#page=40"},
         {"title":"新西兰卫生部·Mana Ake 项目独立结项评估","url":"https://www.health.govt.nz/publications/final-evaluation-report-mana-ake-stronger-for-tomorrow"},
       ],
@@ -5932,6 +6832,7 @@ window.disasterTimeline = {
       limits: "风险覆盖人数是项目评估口径。城市整体防洪表现还取决于设施养护、极端降雨强度和海岸水位，不同社区受益程度也可能不同。",
       sources: [
         {"title":"世界银行关于莫桑比克已完成减灾项目的回顾","url":"https://www.worldbank.org/en/news/feature/2025/03/18/climate-proofing-infrastructure-in-mozambique"},
+        {"title":"世界银行独立评估局·莫桑比克减灾与贝拉排水设施评价","url":"https://ieg.worldbankgroup.org/evaluations/world-bank-group-mozambique-fiscal-years-2008-21/chapter-6-resilience-climate-change"},
       ],
     },
     {
@@ -5968,7 +6869,9 @@ window.disasterTimeline = {
       outcome: "2022年发表的研究记录，通车约两年时，块石换填段的沥青路面未发现裂缝或明显变形。这段京漠公路仍承担当地通行，也是观察多年冻土条件下路基变化的一个实际路段。",
       limits: "两年观察适用于该换填段。研究给出的2039年冻土位置和融化范围是模型结果。仍缺同路段多年沉降、封路和养护成本记录，以及相邻路段可比数据。",
       sources: [
-        {title: "《森林工程》不同换填材料对多年冻土地区公路路基温度状况影响的数值模拟", url: "https://www.aeeisp.com/slgc/cn/article/pdf/preview/cde63871-a41e-4d16-850c-c24066487e75.pdf#page=8"}
+        {title: "《森林工程》不同换填材料对多年冻土地区公路路基温度状况影响的数值模拟", url: "https://www.aeeisp.com/slgc/cn/article/pdf/preview/cde63871-a41e-4d16-850c-c24066487e75.pdf#page=8"},
+        {"title":"生态环境部公开环评·加漠公路及G111走向对照","url":"https://www.mee.gov.cn/ywgz/hjyxpj/xmslqk/201605/W020160522153874896074.pdf#page=476"},
+        {"title":"交通运输部·多年冻土地基与路基技术规范","url":"https://xxgk.mot.gov.cn/jigou/glj/202304/P020230414564397437167.pdf#page=43"},
       ]
     },
     {
@@ -6269,6 +7172,25 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "accra-ewaste-scrapyard-clearance-2021",
+      category: "human-tech",
+      era: "current",
+      hazards: ["pollution","industrial","health","livelihood-recovery"],
+      date: "2021年7月起",
+      year: 2021,
+      title: "阿克拉电子废物拆解场清拆后，部分生计转向分散作业",
+      place: "加纳 · 阿克拉阿格博格布洛希及分散回收点",
+      problem: "露天废物拆解加重了职业与社区暴露，回收场同时集中了收集、修理、出售零件和维持收入所需的买卖网络。",
+      response: "2021年当地清拆原拆解场。原地作业受阻后，一部分回收人员在其他地点找场地、换工种或依靠中间商继续工作。",
+      outcome: "清拆后的实地与访谈研究记录，回收和拆解活动在更分散的地点继续，部分从业者更依赖中间商获得场地、培训和销路。",
+      limits: "清拆前已有职业暴露研究，后续访谈能说明部分工人的生计变化。迁往各地的工人收入与铅暴露，仍缺同一批人的长期测量。",
+      sources: [
+        {"title":"阿克拉清拆前电子废物回收工作和暴露的实地研究","url":"https://pubmed.ncbi.nlm.nih.gov/24588034/"},
+        {"title":"《Annals of Work Exposures and Health》·2021年清拆及从业人员迁移","url":"https://academic.oup.com/annweh/article/66/8/1091/6649918"},
+        {"title":"《Environment and Planning A》·清拆后劳动力流动和生计访谈","url":"https://doi.org/10.1177/0308518X261446433"},
+      ],
+    },
+    {
       id: "jialu-river-flood-rebuild-2021",
       category: "compound",
       era: "current",
@@ -6379,6 +7301,8 @@ window.disasterTimeline = {
       limits: "验收说明这一轮工程完成。原存木料、回收构件与火后补配材料需通过记录辨认。后续火险和洪水冲刷仍要靠巡检和维护控制。",
       sources: [
         {"title":"福州市国资委·项目施工监理、修复及验收记录","url":"https://www.fuzhou.gov.cn/zgfzzt/qyrz/gyfz/202411/t20241104_4920447.htm"},
+        {"title":"福建省政府·万安桥修缮现场调研及消防演练","url":"https://www.fujian.gov.cn/xwdt/fjyw/202410/t20241018_6549554.htm"},
+        {"title":"福建日报刊载·修复验收及防火监测长期管理","url":"https://www.fjdaily.com/app/content/2026-04/14/content_4031979.html"},
       ],
     },
     {
@@ -6456,6 +7380,7 @@ window.disasterTimeline = {
       limits: "这一验收针对入藏的出土织物。烽燧墙体与原址环境有不同的风险，需要自己的勘察和保护措施。残片整理能提供新的研究材料，原来整件织物的形制仍需证据复核。",
       sources: [
         {"title":"中国丝绸博物馆·马圈湾汉代烽燧出土纺织品项目验收","url":"https://www.chinasilkmuseum.com/cs/info_164.aspx?itemid=28626"},
+        {"title":"甘肃省文物局·馆藏马圈湾纺织品修复结项验收","url":"https://www.gswbj.gov.cn/a/2022/03/11/12862.html"},
       ],
     },
     {
@@ -6584,6 +7509,8 @@ window.disasterTimeline = {
       year: 2023,
       title: "土耳其及叙利亚强震后的住房与供水",
       place: "土耳其南部与叙利亚北部",
+      coords: [37.0143,37.2256],
+      coordsNote: "USGS 目录所列帕扎尔哲克主震震中。",
       naturalCause: "东安纳托利亚断裂系统及邻近断层发生浅源走滑强震。先后发生的两次大震冲击了已受损的城镇。",
       problem: "强震造成大量住房与公用设施损毁，许多人需要临时安置。农村居民还面临永久住房建设分散、恢复供水和卫生设施不易的问题。",
       response: "在紧急搜救和临时安置之外，土耳其政府与国际机构推进公用设施、医疗和农村住房重建，项目要求重建住房同时考虑耐震和气候影响。",
@@ -6591,6 +7518,7 @@ window.disasterTimeline = {
       limits: "这项进度只覆盖土耳其的特定项目。部分家庭仍等待永久住房，一国援建项目的数据也不能用来代表整个地震带的恢复。",
       sources: [
         {"title":"世界银行2026年土耳其地震恢复项目进度","url":"https://www.worldbank.org/en/news/press-release/2026/06/30/world-bank-provides-additional-financing-to-support-earthquake-recovery-and-resilient-housing-in-t-rkiye"},
+        {"title":"美国地质调查局·帕扎尔哲克主震记录","url":"https://earthquake.usgs.gov/earthquakes/eventpage/us6000jllz"},
       ],
     },
     {
@@ -6605,9 +7533,10 @@ window.disasterTimeline = {
       naturalCause: "持续暖干使森林可燃物更易燃烧。高空和近地风场能把火灾产生的细颗粒物输送数百公里，远离火场仍可出现高浓度烟霾。",
       problem: "多地同时起火，消防动员压力大。跨境烟雾使城市居民即使远离火线也面临健康暴露，学校和户外工作需要及时调整。",
       response: "加拿大和美国机构用卫星、地面站追踪烟羽与空气质量。纽约州发布空气质量健康警示，纽约市通报变化并给出减少暴露的建议。",
-      outcome: "卫星和地面观测相互印证了加拿大烟羽抵达美国东北部。纽约市公共倡导官报告记录，2023年6月7日纽约市PM2.5日均浓度达117微克每立方米。",
-      limits: "这个日均浓度不能代表所有城市或居民暴露，也不能衡量健康警示的独立效果。各火场的具体起火原因有差别。",
+      outcome: "卫星和地面观测相互印证了加拿大烟羽抵达美国东北部。纽约市公共倡导官报告记录，2023年6月7日纽约市PM2.5日均浓度达117微克每立方米。美国疾控中心发现，所纳入的4月至8月烟霾日，哮喘相关急诊就诊数总体较预期高17%。",
+      limits: "这个日均浓度不能代表所有城市或居民暴露，也不能衡量健康警示的独立效果。各火场的具体起火原因有差别。急诊记录反映就医活动，长期呼吸健康、个人烟尘剂量和未就医人群仍需其他资料。",
       sources: [
+        {"title":"美国疾控中心《MMWR》·跨境烟霾期间的哮喘急诊监测","url":"https://www.cdc.gov/mmwr/volumes/72/wr/mm7234a5.htm"},
         {"title":"美国海洋与大气管理局·卫星跟踪2023年跨境烟霾","url":"https://www.nesdis.noaa.gov/news/noaa-satellites-tracked-historic-levels-of-harmful-smoke-impacting-millions-the-eastern-us"},
         {"title":"纽约市公共倡导官·空气质量紧急事件复盘","url":"https://www.advocate.nyc.gov/reports/orange-sky-red-alert-review-air-quality-emergencies-nyc"},
         {"title":"纽约市政府·加拿大野火烟雾应对通报","url":"https://www.nyc.gov/mayors-office/news/2023/06/transcript-mayor-adams-holds-briefing-provide-on-nyc-s-air-quality-smoke-coming"},
@@ -6762,12 +7691,15 @@ window.disasterTimeline = {
       year: 2024,
       title: "花莲地震后的危险建筑处置",
       place: "中国 · 台湾花莲及周边",
+      coords: [121.5976,23.8356],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "台湾东部受板块会聚影响，花莲近海断层错动引发强震。陡峭山坡受震后可落石或滑坡，影响道路通行。",
       problem: "花莲近海强震与余震使部分住宅倾斜或受损，山区落石和滑坡冲击铁公路。居民需要知道房屋能否返回使用，疏散与抢修也受交通中断牵制。",
       response: "调度跨区搜救和通信支援，由专业人员评估房屋并张贴危险标志。后续分别实施避险拆除、住宅重建和首层等薄弱楼层的耐震补强。",
       outcome: "台湾灾害防救研究机构汇总，主震与4月23日余震后，截至7月28日共记录311张红黄单，其中花莲180张。震后近一年，主管部门报告花莲已强制拆除17处受损建筑，另有50栋弱层补强获核定。",
       limits: "获核定的补强工程仍要逐案完工。九二一地震后已长期改善校舍和建规，但评估两次地震的整体成效还要区分震源、暴露人口和各类建筑存量。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000m9g4"},
         {"title":"花莲地震应变、地质特性与灾情综合报告","url":"https://den.ncdr.nat.gov.tw/media/xysiqur4/113_0403%E8%8A%B1%E8%93%AE%E5%9C%B0%E9%9C%87%E6%87%89%E8%AE%8A%E4%BD%9C%E6%A5%AD-%E5%9C%B0%E8%B3%AA%E7%89%B9%E6%80%A7%E5%8F%8A%E7%81%BD%E6%83%85%E8%B3%87%E6%96%99%E7%B6%9C%E6%95%B4.pdf#page=72"},
         {"title":"花莲震灾将满一周年的恢复与重建进展","url":"https://www.moi.gov.tw/News_Content.aspx?n=4&s=326831"},
       ],
@@ -6878,13 +7810,14 @@ window.disasterTimeline = {
       date: "2024年7月",
       year: 2024,
       title: "飓风贝丽尔后加勒比灾害保险快速赔付",
-      place: "加勒比地区 · 格林纳达、牙买加等",
+      place: "加勒比地区 · 格林纳达、牙买加、圣文森特和格林纳丁斯等",
       naturalCause: "海面暖湿空气为热带气旋提供能量。飓风接近岛屿时，强风、短时暴雨和沿岸增水可共同破坏建筑和交通。",
       problem: "飓风贝丽尔造成多岛受灾。道路、电网和供水设施需要立即抢修，受影响家庭需要救助，但逐项核算损失和筹措财政资金都需要时间。",
       response: "部分加勒比政府和公用事业机构事先参加区域风险共担安排。保单以约定的模型损失门槛触发赔付，让成员可先取得现金并投入抢通道路、修复水电与救济。",
-      outcome: "加勒比灾害风险保险机构的用途汇总记录，飓风后14天内向七个参保成员赔付约8450万美元。该汇总还记录，牙买加把部分资金用于抢通道路和支持受影响居民，格林纳达供水机构用于修复和应急供水。",
+      outcome: "加勒比灾害风险保险机构的用途汇总记录，飓风后14天内向七个参保成员赔付约8450万美元。该汇总还记录，牙买加把部分资金用于抢通道路和支持受影响居民，格林纳达供水机构用于修复和应急供水。世界银行在同场飓风后的圣文森特和格林纳丁斯另有入户层面记录，截至2025年1月17日，短期收入支持项目覆盖3500户。该项目另行统计。",
       limits: "保险按模型和合同触发，赔付与实际损失可能有差距。到账速度反映机构能较早动用资金，家庭能否及时收到支持还要看后续拨付和覆盖。",
       sources: [
+        {"title":"世界银行·圣文森特和格林纳丁斯灾后收入支持进度","url":"https://documents1.worldbank.org/curated/en/099021125082536551/pdf/P507316-7f27e90d-cb91-49a9-a9e9-7ea2205ac7b4.pdf#page=3"},
         {"title":"加勒比灾害风险保险机构·贝丽尔赔款金额与实际用途","url":"https://www.ccrif.org/synopsis-how-our-members-used-their-payouts-following-hurricane-beryl-2024?language_content_entity=en"},
         {"title":"加勒比灾害风险保险机构·参保成员赔款记录","url":"https://www.ccrif.org/aboutus/ccrif-spc-payouts"},
       ],
@@ -6941,14 +7874,35 @@ window.disasterTimeline = {
       place: "中国 · 河北保定市受灾区域，包括涿州及沿河村镇",
       naturalCause: "上游山地暴雨出山进入保定、涿州一带低平河网后可迅速漫溢。洪水和泥沙同时损坏低地学校、诊所及管线。",
       problem: "2023年海河洪灾损坏校舍、基层医疗机构和燃气设施。涿州需要在新学年开始前恢复上课，保定各县市还要在更长时间内维修或重建受损点。",
-      response: "涿州组织学校错峰开学，保定分批维修加固校舍，恢复医疗机构服务，并安排城乡燃气复供和部分农房迁建。",
+      response: "涿州组织学校错峰开学，保定分批维修加固校舍，恢复医疗机构服务，并安排城乡燃气复供和部分农房迁建。复课前，涿州柳河营学校等受淹校点进行了清理。开学记录和后续维修进度分别统计。",
       outcome: "涿州市教育部门记录，2023年全市294所学校和幼儿园在8月31日、9月1日分批开学。2024年，高碑店肖官营小学在新校舍接收276名学生入学，现场报道已见上课。保定12月公开进度显示，1325处受损医疗卫生机构恢复服务，351所需修复学校中350所完成维修恢复，纳入统计的城乡停气用户已复供。",
       limits: "涿州开学、高碑店一校入学和保定全市校舍修复的范围不同。还有待跟踪学生持续出勤、逐村停诊时长、转诊可及性及县乡服务量。",
       sources: [
         {title: "教育部刊载·涿州教体局开学和学生回校记录", url: "https://www.moe.gov.cn/jyb_xwfb/s5147/202309/t20230904_1078037.html"},
         {title: "《中国教育报》·涿州教体局记录分批开学", url: "https://paper.jyb.cn/zgjyb/images/2023-09/02/02/ZGJYB2023090202.pdf#page=1"},
         {title: "保定市恢复进度（中国雄安官网刊载）", url: "https://www.xiongan.gov.cn/20241221/6f7b431134ae49be819219a4370f21dd/c.html"},
-        {title: "河北省灾后重建发布会（廊坊市政府刊载）", url: "https://www.lf.gov.cn/Item/144156.aspx"}
+        {title: "河北省灾后重建发布会（廊坊市政府刊载）", url: "https://www.lf.gov.cn/Item/144156.aspx"},
+        {"title":"教育部刊载·洪后借址办学及复课准备","url":"https://www.moe.gov.cn/jyb_xwfb/s5147/202308/t20230831_1077278.html"},
+      ]
+    },
+    {
+      id: "asteroid-2024-yr4-warning-review",
+      category: "natural",
+      era: "current",
+      hazards: ["space","system"],
+      date: "2024年12月发现，2025年2月更新地球风险",
+      year: 2024,
+      title: "近地小行星2024 YR4，从风险通知到重新评估",
+      place: "跨国 · 国际小行星预警网，智利发现观测点",
+      naturalCause: "刚发现时可用观测弧较短，轨道仍有多个可能解。后续观测延长时间跨度，可缩小轨道和近距交会的不确定范围。",
+      problem: "监测机构短期内给出非零撞地概率，需要把不同更新日期、估算范围与实际预警措施区分开。",
+      response: "国际小行星预警网协调进一步观测，NASA和ESA分别重算轨道并公开阶段性评估。",
+      outcome: "2025年2月24日NASA通报，补充观测后未发现2032年及以后有显著撞地威胁。NASA事后总结记录了跨机构通报和复算过程。",
+      limits: "这是排查一次潜在威胁的流程实例，可检验预警协作。它没有地面撞击和撤离记录，无法用来衡量真实冲击下的行动效果。",
+      sources: [
+        {"title":"NASA·2025年2月地球风险更新","url":"https://science.nasa.gov/blogs/planetary-defense/2025/02/24/latest-calculations-conclude-asteroid-2024-yr4-now-poses-no-significant-threat-to-earth-in-2032-and-beyond/"},
+        {"title":"ESA·同期观测和评估更新","url":"https://blogs.esa.int/rocketscience/2025/02/04/asteroid-2024-yr4-latest-updates/"},
+        {"title":"NASA技术报告·预警复盘","url":"https://ntrs.nasa.gov/api/citations/20250006886/downloads/2025-05%20Lessons%20Learned%202024%20YR4.pdf#page=26"}
       ]
     },
     {
@@ -6960,12 +7914,15 @@ window.disasterTimeline = {
       year: 2025,
       title: "西藏定日地震恢复重建",
       place: "中国 · 西藏定日",
+      coords: [87.3781,28.6036],
+      coordsNote: "USGS 地震目录所列主震震中。",
       naturalCause: "青藏高原伸展环境中的正断层发生浅部破裂，强烈震动波及高海拔村镇。受震冬季的严寒又增加了应急安置压力。",
       problem: "冬季强震造成高海拔村镇民房严重受损。冰冻天气压缩了搭建过渡住房的时间，村落分散和材料运输对永久重建也有影响。",
       response: "先进行搜救、房屋评估和过渡安置，再按受损情况分类重建与加固。设计纳入高原气候、民居使用习惯和抗震要求，重建时考虑集中与分散居住的不同需求。",
       outcome: "西藏自治区公布，到2025年10月底，灾后重建的2.2万余户民房和维修加固的1.05万余户房屋已交付使用。",
       limits: "住房交付反映了居住恢复的阶段成果。生计、就学和公共服务的恢复仍需要结合农业、就业与校舍等项目继续追踪。",
       sources: [
+        {"title":"美国地质调查局·地震目录与震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/us6000pi9w"},
         {"title":"美国地质调查局·定日地震地表破裂与形变资料","url":"https://www.usgs.gov/data/data-january-7-2025-mw-71-tingri-earthquake-southern-tibetan-plateau"},
         {"title":"西藏自治区过渡安置记录","url":"https://www.xizang.gov.cn/xwzx_406/qxxw/202502/t20250202_460052.html"},
         {"title":"西藏自治区民房建成交付记录","url":"https://www.xizang.gov.cn/xwzx_406/qxxw/202510/t20251030_507320.html"},
@@ -7072,6 +8029,24 @@ window.disasterTimeline = {
       ],
     },
     {
+      id: "optus-triple-zero-repeat-2025",
+      category: "human-tech",
+      era: "current",
+      hazards: ["utilities","lifeline-cascade","system"],
+      date: "2025年9月18日",
+      year: 2025,
+      title: "澳大利亚紧急呼叫再次中断，检验停运通报和事后回访",
+      place: "澳大利亚 · 南澳州、西澳州、北领地等地",
+      problem: "澳大利亚多地发生紧急呼叫受阻事件。2023年同一运营商已出现全国性停运，监管需要核对整改后的实际承载能力。",
+      response: "澳大利亚通信与媒体管理局启动调查，涉及紧急呼叫规则、停运通报和对受影响用户的回访责任。",
+      outcome: "联邦部门公开的事后材料记载，2025年9月18日此次事件约有600次紧急呼叫未能接通。监管方确认启动调查并指出相关规则曾在2023年被违反。",
+      limits: "600次是呼叫次数，不能换算为相同数量的独立用户或个案后果。仍需用最终监管结论和后续事件观察整改效果。",
+      sources: [
+        {"title":"澳大利亚通信与媒体管理局·启动调查","url":"https://www.acma.gov.au/articles/2025-09/acma-statement-optus-triple-zero-investigation"},
+        {"title":"澳大利亚基础设施与通信部·解密简报","url":"https://www.infrastructure.gov.au/sites/default/files/documents/foi-26-115_documents_released.pdf#page=17"}
+      ]
+    },
+    {
       id: "tianshan-shengli-tunnel-2025",
       category: "heritage-infra",
       era: "current",
@@ -7121,8 +8096,8 @@ window.disasterTimeline = {
       naturalCause: "强降雨及地表汇流会抬高边坡含水量并冲刷道路接线附近坡脚。狭谷中单一通道受阻时，短路段损坏也能切断整片区域通行。",
       problem: "持续强降雨使多个路段坍方。6月15日8时57分，高黎贡山隧道出口往独龙江乡约3.5公里处发生上边坡坍方。道路中断影响出行和物资运输，也使送往乡里的中考试卷受阻。",
       response: "贡山公路分局启动水毁抢险，调动挖掘、装运设备分段清理。随后一轮强降雨导致坡体不稳，又临时封闭道路，继续组织抢修。",
-      outcome: "6月15日17时40分，公路全线抢通，运送考卷的车辆已到独龙江乡。数日后道路再中断两日，6月21日17时03分恢复半幅通行。两次记录分别展示了具体公共服务恢复与随后出现的通行限制。",
-      limits: "现有记录确认考卷送达和再次断道后的半幅复通。考试出席情况、沿路补给等待时间及边坡后续加固效果还需查证。",
+      outcome: "6月15日17时40分，公路全线抢通，运送考卷的车辆已到独龙江乡。数日后道路再中断两日，6月21日17时03分恢复半幅通行。两次记录分别展示了具体公共服务恢复与随后出现的通行限制。公路局同日报告还记录14时10分左右先抢通了一处阻断点，可区分分段清障、全线通行和考卷到乡。",
+      limits: "现有记录可核对考卷送达与两次抢通的时点。学生出席率、补给等待和边坡复发需由学校与路政后续记录互证。",
       sources: [
         {title: "云南省公路局·6月15日坍方、全线抢通及考卷送达", url: "https://jtyst.yn.gov.cn/xyxw/202606/t20260616_3431289.html"},
         {title: "云南省公路局·中断两日后6月21日恢复半幅通车", url: "https://jtyst.yn.gov.cn/xyxw/202606/t20260622_3431299.html"}
@@ -7161,6 +8136,7 @@ window.disasterTimeline = {
       limits: "1018亿立方米是指定日期、指定水库的蓄水库存。实际抗旱效益还由以后来水、城乡需求、下泄生态流量以及调度执行决定。",
       sources: [
         {"title":"水利部长江流域水库群2026年联合调度记录","url":"https://www.mwr.gov.cn/xw/slyw/202610/t20261022_2145539.html"},
+        {"title":"湖南省水利厅·2026年长江流域水工程联合调度范围","url":"https://slt.hunan.gov.cn/slt/xxgk/slxw/slxw_1/202606/t20260629_34015477.html"},
       ],
     },
     {
@@ -7179,6 +8155,7 @@ window.disasterTimeline = {
       limits: "这些指标基于各国报告，可指出覆盖和能力差距。预警在具体事件中的触达、响应效果及偏远地区的覆盖仍需单独核对。",
       sources: [
         {"title":"2026年全球多灾种预警报告","url":"https://www.undrr.org/reports/global-status-mhews-2026"},
+        {"title":"世界气象组织·35个国家预警路线图实施比较","url":"https://public.wmo.int/media/update/from-global-ambition-national-action-take-aways-from-35-ew4all-roadmaps"},
       ],
     },
   ],

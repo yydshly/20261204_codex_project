@@ -7,7 +7,7 @@ window.disasterChains = [
       {
         stageLabel: "断层错动与强震",
         mechanism: "断层突然错动，地面强烈摇晃。近海地震如果使大片海底升降，还可能启动海啸。",
-        cases: ["wenchuan-earthquake", "tohoku-earthquake"],
+        cases: ["wenchuan-earthquake", "tohoku-earthquake", "xingtai-earthquake-1966", "mexico-city-earthquake-1985"],
       },
       {
         stageLabel: "滑坡、海啸与火灾",
@@ -22,7 +22,7 @@ window.disasterChains = [
       {
         stageLabel: "原址修复或迁建",
         mechanism: "避开滑坡、海啸等危险区选址，分期恢复道路、医院和学校，再跟踪居民的就业、复耕与返乡。",
-        cases: ["beichuan-school-reopening-2008", "wenchuan-livelihood-recovery", "christchurch-red-zone-recovery"],
+        cases: ["beichuan-school-reopening-2008", "wenchuan-livelihood-recovery", "christchurch-red-zone-recovery", "bam-earthquake-2003", "yushu-earthquake-2010"],
       },
     ],
   },
@@ -61,12 +61,12 @@ window.disasterChains = [
       {
         stageLabel: "极端暴雨或台风",
         mechanism: "强降雨迅速汇入河网，短历时暴雨也会压过城市排水能力。沿海遇上风暴潮时，外水还可能顶托河口。",
-        cases: ["katrina-flood", "zhengzhou-rainstorm"],
+        cases: ["katrina-flood", "zhengzhou-rainstorm", "hurricane-mitch-1998", "cyclone-nargis-2008"],
       },
       {
-        stageLabel: "堤坝失守或城市内涝",
-        mechanism: "洪水超过防护标准或堤坝失稳时，低地会迅速受淹。城市积水也会沿入口流入地铁、隧道和变电设施。",
-        cases: ["banqiao-failure", "dongting-tuanzhou", "zhengzhou-rainstorm"],
+        stageLabel: "漫溢、内涝与坡体失稳",
+        mechanism: "洪水漫堤或冲破堤防可迅速淹没低地，城市积水也会流入地铁和变电设施。山地强降雨还会使坡体失稳，泥沙沿沟谷迁移。",
+        cases: ["banqiao-failure", "dongting-tuanzhou", "zhengzhou-rainstorm", "rio-serrana-landslides-2011", "yuan-baima-levee-breach-1344"],
       },
       {
         stageLabel: "停运、断电与断水",

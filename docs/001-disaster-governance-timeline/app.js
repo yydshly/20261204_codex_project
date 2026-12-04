@@ -728,13 +728,17 @@
     const event = kind === "event" ? eventsById.get(scopeId) : undefined;
     const zone = kind === "geo" ? geoZones.get(scopeId) : undefined;
     const chain = kind === "chain" ? disasterChains.get(scopeId) : undefined;
-    const activeHazardScope = activeGeoZone() || activeDisasterChain();
-    const keepScopeExtensions = openedExtension && event && activeHazardScope?.eventIds.has(event.id);
-    openedExtension = Boolean((zone || chain)?.hasExtensions || (event && !isMainline(event)) || keepScopeExtensions);
     const domain = kind === "domain" ? domains.get(scopeId) : undefined;
     const sequence = kind === "series" ? series.get(scopeId) : undefined;
     const place = kind === "place" ? places.get(scopeId) : undefined;
     const selection = zone || chain || place || sequence || (branchId ? domain?.branches.find((branch) => branch.id === branchId) : domain);
+    const extensionsOnly = selection?.eventIds.size > 0 &&
+      [...selection.eventIds].every((eventId) => !isMainline(eventsById.get(eventId)));
+    const staysInScope = event ? activeScope?.eventIds.has(event.id) : activeScope && id.startsWith("era-");
+    openedExtension = Boolean(
+      (zone || chain)?.hasExtensions || extensionsOnly || (event && !isMainline(event)) ||
+      (openedExtension && staysInScope)
+    );
     if (chain) renderDisasterChain(chain);
     if (id === "places") placeDirectory.open = true;
     if (place) placeDirectory.open = false;

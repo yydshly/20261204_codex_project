@@ -6,7 +6,9 @@ window.disasterTimelineSeries = [
     steps: [
       { event: "wang-jing", label: "东汉王景治河" },
       { event: "song-shanghu-six-towers-1048", label: "商胡决口与六塔河失败" },
+      { event: "yuan-baima-levee-breach-1344", label: "白茅堤决口，黄河水患扩大" },
       { event: "yuan-jialu-yellow-river-1351", label: "贾鲁疏河堵口" },
+      { event: "ming-henan-breach-relief-1381", label: "河南河决后的蠲免与修堤" },
       { event: "pan-jixun-yellow-river", label: "潘季驯统筹水沙与漕运" },
       { event: "ming-jia-canal-1604", label: "泇运河避黄河险段" },
       { event: "jin-fu-middle-canal-1677", label: "靳辅治河与中河工程" },
@@ -105,10 +107,12 @@ window.disasterTimelineSeries = [
     steps: [
       { event: "huazhou-earthquake", label: "华州地震的地方灾情记录" },
       { event: "haiyuan-earthquake", label: "海原强震筹赈与断层调查" },
+      { event: "xingtai-earthquake-1966", label: "邢台地震后的调查与监测" },
       { event: "haicheng-earthquake", label: "海城震前异常与转移" },
       { event: "tangshan-earthquake", label: "唐山震害与城市重建" },
       { event: "chi-chi-earthquake", label: "九二一地震后校舍补强" },
       { event: "wenchuan-earthquake", label: "汶川救援与长期重建" },
+      { event: "yushu-earthquake-2010", label: "玉树高原城镇与牧区重建" },
       { event: "lushan-hospital-earthquake-recovery-2013", label: "芦山医院抗震与重新接诊" },
       { event: "china-earthquake-early-warning-2024", label: "国家地震预警工程验收" },
       { event: "dingri-earthquake", label: "定日地震后住房恢复" }
@@ -163,6 +167,27 @@ window.disasterTimelineSeries = [
       { event: "baoding-health-school-recovery-2024", label: "保定基层医疗服务和校舍恢复", related: "zhuozhou-flood-farm-recovery-2023" },
       { event: "dulongjiang-flood-power-recovery-2025", label: "独龙江先应急供电，再全面复电" },
       { event: "dulongjiang-exam-road-reopening-2026", label: "接线抢通后考卷送达独龙江乡" }
+    ]
+  },
+  {
+    id: "granary-famine",
+    title: "储粮、调运与饥荒救济",
+    summary: "沿着粮食从入仓、调运到家庭领取的过程，对读古代义仓、社仓与近现代饥荒，核对收成、粮价、购粮资格和救济通达。",
+    steps: [
+      { event: "han-granaries", label: "汉代平粜和常平仓" },
+      { event: "cao-wei-jizhou-locust-relief-222", label: "冀州遇蝗后开仓" },
+      { event: "eastern-wu-famine-relief-240", label: "孙吴冬季饥荒发粮" },
+      { event: "liu-song-wu-grain-loans-455", label: "南朝宋贷粮救济" },
+      { event: "sui-community-granaries-585", label: "隋设置乡里义仓" },
+      { event: "tang-yi-granaries-628", label: "唐按户等筹办义仓" },
+      { event: "tang-yongchun-famine-682", label: "关中缺粮与迁往洛阳" },
+      { event: "zhu-xi-community-granary-1168", label: "朱熹社仓借粮" },
+      { event: "yuan-granary-price-stabilization-1269", label: "元代收储与平粜" },
+      { event: "yuan-xincheng-society-granary-1284", label: "元代新城社仓赈饥" },
+      { event: "late-ming-drought-locusts-1637", label: "晚明旱蝗与赈粮困难" },
+      { event: "bengal-famine-1943", label: "孟加拉战时购粮困难" },
+      { event: "china-great-famine-1959", label: "粮食生产、征购和救济" },
+      { event: "ethiopia-famine-1984", label: "援粮调配与救助通达" }
     ]
   }
 ];

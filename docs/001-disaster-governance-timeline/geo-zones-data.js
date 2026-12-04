@@ -16,6 +16,10 @@ window.disasterGeoZones = [
       "dongting-polder-retreat-1999", "room-for-river", "thailand-flood-supply-chain", "poyang-single-retreat-polders-2020",
       "jialu-river-flood-rebuild-2021", "pakistan-floods", "pakistan-flood-malaria-recovery", "haihe-detention-2023",
       "zhuozhou-flood-farm-recovery-2023", "poyang-polder-household-compensation-2024", "dongting-tuanzhou", "baoding-health-school-recovery-2024",
+      "cao-wei-jizhou-locust-relief-222", "cao-wei-four-province-flood-237", "jin-four-provinces-flood-268", "jin-xuyang-flood-relief-295", "yongjia-luoyang-famine-311", "song-jiankang-flood-relief-428",
+      "song-five-commandery-flood-435", "southern-qi-capital-flood-market-487", "southern-qi-wuxing-grain-relief-488", "southern-qi-farm-arrears-493",
+      "shuijing-zhu-river-records", "tang-hebei-flood-relief-727", "yuan-xincheng-society-granary-1284", "yuan-baima-levee-breach-1344",
+      "ming-henan-breach-relief-1381", "bengal-famine-1943",
     ],
   },
   {
@@ -37,6 +41,8 @@ window.disasterGeoZones = [
       "wenchuan-beichuan-household-recovery-survey-2014", "mashiki-school-meals-recovery-2016", "fukushima-return-livelihoods", "canterbury-mana-ake-2018",
       "anak-krakatau-tsunami-2018", "shakealert-west-coast", "hunga-tonga-volcano-cable-2022", "turkiye-syria-earthquakes",
       "hualien-earthquake-2024", "dingri-earthquake", "kamchatka-tsunami",
+      "northern-wei-sizhou-earthquake-512", "xingtai-earthquake-1966", "mexico-city-earthquake-1985", "bam-earthquake-2003",
+      "yushu-earthquake-2010",
     ],
   },
   {
@@ -53,6 +59,7 @@ window.disasterGeoZones = [
       "katrina-relief-supply-2005", "qiantang-tidal-warning", "morakot-recovery", "haiyan-typhoon",
       "maria-puerto-rico-lifelines", "maria-medicine-supply-2017", "saint-louis-coastal-relocation-2018", "beira-resilience",
       "venice-mose", "qiantang-shangsi-seawall", "derna-flood", "beryl-disaster-insurance",
+      "bengal-famine-1943", "hurricane-mitch-1998", "cyclone-nargis-2008",
     ],
   },
   {
@@ -67,6 +74,7 @@ window.disasterGeoZones = [
       "shiyang-minqin-qingtu", "turpan-karez-conservation", "cape-town-day-zero", "shule-river-ecological-restoration",
       "persian-qanat-water-rights", "algeria-foggara-water-measurers", "east-africa-desert-locust-2020", "india-pakistan-pre-monsoon-heat-2022",
       "mongolia-dzud",
+      "late-ming-drought-locusts-1637", "ethiopia-famine-1984",
     ],
   },
   {
@@ -84,6 +92,7 @@ window.disasterGeoZones = [
       "dejiang-karst-tunnel-2021", "g111-daxinganling-permafrost-road-2019", "dulongjiang-road-flood-recovery-2020", "baiyin-convective-race-disaster-2021",
       "hualien-earthquake-2024", "zhashui-danning-bridge-collapse-2024", "dingri-earthquake", "dulongjiang-flood-power-recovery-2025",
       "gyirong-rasuwa-glacial-flood", "tianshan-shengli-tunnel-2025", "dulongjiang-exam-road-reopening-2026",
+      "yushu-earthquake-2010", "rio-serrana-landslides-2011",
     ],
   },
   {
@@ -98,6 +107,7 @@ window.disasterGeoZones = [
       "seoul-cheonggyecheon-restoration-2003", "kasukabe-underground-discharge-2006", "taihu-wuxi-water-crisis-2007", "joplin-tornado-warning",
       "texas-winter-lifelines", "zhengzhou-rainstorm", "zhengzhou-rainstorm-lifelines", "zhengzhou-drainage-retrofit-2022",
       "sichuan-heat-power-shortage-2022", "china-spring-transport-ice-storm-2024", "sichuan-summer-power-response-2024", "los-angeles-winter-wildfires-2025",
+      "song-jiankang-flood-relief-428", "southern-qi-capital-flood-market-487",
     ],
   },
   {
@@ -114,6 +124,7 @@ window.disasterGeoZones = [
       "east-africa-desert-locust-2020", "pacific-northwest-heat-dome-2021", "yangtze-drought", "pakistan-floods",
       "india-pakistan-pre-monsoon-heat-2022", "dart-planetary-defense-2022", "canada-wildfire-smoke-2023", "china-spring-transport-ice-storm-2024",
       "gannon-space-weather-2024",
+      "asteroid-2024-yr4-warning-review",
     ],
   },
 ];

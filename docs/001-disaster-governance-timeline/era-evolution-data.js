@@ -13,7 +13,7 @@ window.disasterEraEvolution = [
     periodTitle: "查灾与重建",
     range: "1501—1930年",
     dominantHazards: "地震、洪旱与风暴潮",
-    typicalImpact: "城镇房屋密集倒塌，港口淹水，粮荒仍会造成流离。",
+    typicalImpact: "城镇房屋密集倒塌，港口淹水，粮荒仍会造成流离。明清部分时段处于小冰期背景下，冷暖与旱涝随地区和年份变化，粮荒还受战事、粮运和赈济影响。",
     governanceShift: "赈济之外，实地调查开始影响街区重建、筑堤和建筑规则。",
     keyCases: ["huazhou-earthquake", "nobi-earthquake-investigation-1891", "galveston-hurricane"],
   },
