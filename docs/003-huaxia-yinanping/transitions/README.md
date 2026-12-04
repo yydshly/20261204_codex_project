@@ -52,4 +52,4 @@
 
 `map-early.js`、`map-middle.js` 和 `map-late.js` 用同一个 `year` 接入地图。经纬度依次填写经度、纬度。`areas` 记录控制核心及证据范围，`markers` 写地图地点、归属时段和事件，`events` 按先后排列并引用相关地点 ID。`via` 可选，用于标注史料支持的行军或补给方向，具体线路不明时在点位正文说明。年份图用 `#map-1644` 这类链接直达。
 
-在 `huaxia-chronicle` 目录运行 `node transitions/verify.js`，检查数据语法、站内链接、重复 ID、交接与开局配对、君主示例年份和图志图层。923 年的四月和岁末都应有可读图版。常见同人异名会提示复核。外部史料需要另行核读。
+从仓库根目录运行 `node docs/003-huaxia-yinanping/transitions/verify.js`，检查数据语法、站内链接、重复 ID、交接与开局配对、君主示例年份和图志图层。923 年的四月和岁末都应有可读图版。1949 年大陆与台湾的分治节点引用 Cliopatria 的当年内战推进年例，城点日期单独标示。可沿 [华夏纪事](../index.html#era-map)、[意难平时间线](../yinanping/index.html#emotions)和[疆域变迁](../geography/index.html)继续对读。常见同人异名会提示复核。外部史料需要另行核读。

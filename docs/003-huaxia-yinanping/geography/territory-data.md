@@ -19,7 +19,7 @@
 ## 战国与秦的中文参考图
 
 - [约公元前 260 年战国七雄图](warring-states-260.jpg)由 Philg88 绘制，Iflwlou 修订。本地图志收录原始 JPEG，保留原图中文字、图例与比例尺。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:ZH-战国七雄地图.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- [公元前 210 年秦帝国图](qin-210.jpg)由 Yeu Ninje 绘制。本地图志收录原始 JPEG，地图上的郡名用于阅读统一后的行政布局。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:Qin_empire_210_BCE_TC.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [公元前 210 年秦帝国图](qin-210.jpg)由 Yeu Ninje 绘制。本地图志收录原始 JPEG，地图上的郡名用于阅读统一后的行政布局。改编此图形成的衍生作品需以相同的 CC BY-SA 3.0 许可发布。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:Qin_empire_210_BCE_TC.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
 这两张中文图供补充阅读，作者、比例尺和取景范围各异。约前 260 年的图比主地图的战国时点早约十年，还以灰白色单列洛阳一带的周地。
 
