@@ -44,6 +44,9 @@ const coreThreads = new Map([
   ["emotions-frontier-legacy", 14],
   ["emotions-echoes-and-dreams", 16],
   ["emotions-folk-ordinary", 12],
+  ["emotions-v4-early", 14],
+  ["emotions-v4-middle", 17],
+  ["emotions-v4-late", 16],
 ]);
 const expansionThreads = ["emotions-expansion-early", "emotions-expansion-late", "emotions-sentiment-panorama",
   "emotions-frontier-legacy", "emotions-echoes-and-dreams", "emotions-folk-ordinary"];
@@ -206,7 +209,15 @@ for (const journey of HUAXIA_EMOTION_JOURNEYS) {
   for (const id of journey.records) assert(byId.has(id), journey.title + " 的篇目不存在 " + id);
 }
 
-assert.equal(HUAXIA_EMOTION_STORIES.length, 199, "情绪故事未达到 v3.3 规划数量");
+const v4StoryCount = [...coreThreads].reduce((total, [id, count]) =>
+  total + (id.startsWith("emotions-v4-") ? count : 0), 0);
+assert.equal(HUAXIA_EMOTION_STORIES.length, 199 + v4StoryCount, "情绪故事数与基线及新增篇目不符");
+for (const [era, minimum] of Object.entries({
+  "xia-shang-zhou": 5, "spring-warring": 12, "three-jin-north-south": 15, "sui-tang": 16,
+  "five-dynasties": 8, yuan: 8, qing: 12,
+})) {
+  assert(periodCounts.get(era) >= minimum, era + " 未达到扩充后的最低篇数");
+}
 assert(quoteCount >= 140, "原声墙少于基线及新增民间篇目的 140 则引文");
 assert(enrichedEntries.size >= 60, "不少于 60 篇应同时具备追认和后世人物记录");
 for (const id of ["return-yue-fei-withdrawal", "guard-middle-yu-qian-beijing", "guard-mq-ningyuan", "city-yangzhou",
@@ -329,6 +340,12 @@ for (const [id, expectedCount] of coreThreads) {
     }
     const length = chapter.sections.reduce((total, section) => total + [...section.text.replace(/\s/gu, "")].length, 0);
     assert(length >= 280, chapter.id + " 的三节正文仅有 " + length + " 个非空白字符");
+    if (id.startsWith("emotions-v4-")) {
+      assert(length >= 380 && length <= 500, chapter.id + " 的三节正文不在 380—500 字之间");
+      assert(chapter.emotion.quote && nonempty(chapter.emotion.legacy.laterVoices) && chapter.emotion.echoes?.length,
+        chapter.id + " 缺少原声、后世人物或同题对读");
+      assert(/^emotion-v4-[a-z]+(?:-[a-z]+)*$/.test(chapter.id), chapter.id + " 的新增篇目 ID 格式有误");
+    }
     chapterLengths.push(length);
     if (id === "emotions-folk-ordinary") {
       assert(chapter.emotion?.quote && nonempty(chapter.emotion.legacy.laterVoices) && chapter.emotion.echoes?.length,
