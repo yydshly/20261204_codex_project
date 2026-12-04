@@ -602,6 +602,8 @@ html:has(.story-layout) { overflow-anchor: none; }
 }
 .voice-guide-current { grid-row: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 3px; }
 .voice-guide-current h3 { color: #24483b; font-size: 1.16rem; }
+.voice-guide-credit { margin-top: 4px; color: #59685d; font-size: .72rem; }
+.geography-footer { flex-wrap: wrap; justify-content: flex-start; gap: .5rem 1rem; }
 .voice-guide-stage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 6px 0; color: #526559; font-size: .79rem; }
 .voice-guide-stage strong { color: #7c432e; }
 .voice-guide-where { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 7px 0; }

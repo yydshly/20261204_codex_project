@@ -19,7 +19,7 @@
 | [华夏纪事 · 母项目](../005-huaxia-chronicle/) | 回到通史时间线，放在当时的制度、社会和地理中理解战争前后的变化。 |
 | [华夏意难平](../003-huaxia-yinanping/) | 读具体人物的处境、选择与后世记忆。 |
 | [华夏兴衰更替](../004-huaxia-transitions/) | 追踪旧政权为何失势、新政权怎样接手。 |
-| [中国疆域变迁](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) | 按时期查政权分布、地方治所和边地控制的长期变化。 |
+| [中国疆域变迁 · 子项目 015](../015-huaxia-geography/) · [疆域时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) | 按时期查政权分布、地方治所和边地控制的长期变化。 |
 
 ## 发布与维护
 
