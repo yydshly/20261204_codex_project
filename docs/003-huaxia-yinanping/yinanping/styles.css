@@ -292,6 +292,18 @@ body:has(.story-reader[open]) { overflow: hidden; }
 .emotion-map-lake { fill: #b6cfca; }
 .emotion-map-pin { cursor: pointer; }
 .emotion-map-pin text { fill: #443b2d; font: 700 23px var(--serif); paint-order: stroke; stroke: #f9eed7; stroke-width: 4; stroke-linejoin: round; }
+.emotion-today, .emotion-subview { margin-block: 1rem; padding: 1rem; border: 1px solid #d6c9b8; background: #fffbf2; }
+.emotion-today h3 { margin: 0; }
+.emotion-today h3 span { margin-inline-start: .35rem; }
+.emotion-intervals, .emotion-year-cards { display: grid; gap: .65rem; padding: 0; list-style: none; }
+.emotion-intervals li, .emotion-year-cards li { padding: .65rem .75rem; background: #f6efe3; border-radius: .25rem; }
+.emotion-intervals li p { margin-block: .3rem; }
+.history-interval { display: block; width: var(--interval, 35%); margin-block: .5rem; border-block-start: 3px solid #886046; }
+.history-interval.is-unfinished { border-block-start-style: dashed; }
+.emotion-year-cards, .emotion-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.emotion-year-cards h4 { margin-block: .3rem; }
+.emotion-people-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.modern-selection-note { margin: .55rem .75rem; padding: .65rem .75rem; border-inline-start: .2rem solid #886046; }
 .evidence-badge { display: inline-block; margin-inline-start: .35rem; padding: .1rem .42rem; border: 1px solid #9a560b; border-radius: .2rem; background: #fbedcf; color: #633400; font-size: .78rem; font-weight: 700; vertical-align: middle; }
 .emotion-map-grid { fill: none; stroke: #a3b9b6; stroke-width: 1; }
 .emotion-map-visit .emotion-map-dot { fill: #28606a; }

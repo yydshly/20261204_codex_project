@@ -576,7 +576,7 @@
       '<a href="' + anchor(record) + '">查看资料库原条目</a><a href="' + periodAnchor(record.era) +
       '">时代背景 · ' + escape(record.era.title) + '</a>';
     const relatedDisaster = record.id === "emotion-v4-tangshan-earthquake" ?
-      '<a href="../../001-disaster-governance-timeline/#event/tangshan-earthquake">对读 001 · 唐山地震与灾害治理</a>' : "";
+      '<a href="../../001-disaster-governance-timeline/index.html#event/tangshan-earthquake">对读 001 · 唐山地震与灾害治理</a>' : "";
     const references = guideRefs(record.refs);
     element("story-reader-content").innerHTML =
       '<header><p class="story-reader-date">' + escape(entry?.date || record.date) + evidenceBadge(entry) +
@@ -882,6 +882,7 @@
     renderEmotionGuides();
     renderEmotionDirectory();
     window.setupEmotionMap?.({ byId, emotionByRecord, emotionStoryLink, sourceByKey: sources });
+    window.setupEmotionViews?.({ entries: emotionStories, storyLink: emotionStoryLink, yearsBetween, recoveryNote });
   }
   renderSourceReviews();
   renderScreenSequence();

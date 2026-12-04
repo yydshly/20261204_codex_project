@@ -154,6 +154,7 @@
   <script defer src="emotion-share.js"></script>
   <script defer src="../geography/basemap.js"></script>
   <script defer src="emotion-map.js"></script>
+  <script defer src="emotion-views.js"></script>
   <script defer src="timeline.js"></script>
   <noscript><style>#archive-library[hidden] { display: block !important; } #emotions, .view-switch { display: none; }</style></noscript>
 </head>
@@ -166,6 +167,7 @@
         <a href="#emotions" aria-current="page">时间主线</a>
         <a href="#emotion-journeys">精选路线</a>
         <a href="#emotion-map">山河地图</a>
+        <a href="#emotion-explore">专题视图</a>
         <a href="#emotion-quote-wall">原声金句墙</a>
         <a href="#archive-library">通史与资料库</a>
       </nav>
@@ -197,6 +199,10 @@
       </div>
       <p id="emotion-count" role="status"></p>
       <p id="emotion-storage-status" role="status" hidden></p>
+      <section class="emotion-today" aria-labelledby="emotion-today-title">
+        <h3 id="emotion-today-title">历史上的今天 <span id="emotion-today-date" class="thread-date"></span></h3>
+        <ul id="emotion-today-results"></ul>
+      </section>
       <div id="emotion-timeline" class="guard-timeline"></div>
     </section>
 
@@ -239,6 +245,49 @@
         </section>
       </div>
       <p class="emotion-map-credit">东亚使用现代海岸与河湖示意。域外使用全球经纬网。寻迹点有遗址、纪念地和约略区域，同一坐标可展开多篇故事。<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/">底图数据 · Natural Earth</a></p>
+    </section>
+
+    <section class="wrap story-view" id="emotion-explore" data-view hidden aria-labelledby="emotion-explore-title">
+      <div class="section-head"><h2 id="emotion-explore-title">沿时间与人物对读</h2></div>
+      <nav class="related-links" aria-label="专题视图导航">
+        <a href="#emotion-waiting">等待时间轴</a>
+        <a href="#emotion-recovery">迟到的公道</a>
+        <a href="#emotion-same-year">同一年</a>
+        <a href="#emotion-people">身份分布</a>
+        <a href="#emotion-today-title">历史上的今天</a>
+      </nav>
+      <section id="emotion-waiting" class="emotion-subview" aria-labelledby="emotion-waiting-title">
+        <h3 id="emotion-waiting-title">等待时间轴</h3>
+        <p>实线表示等到结果，线长随等待年数变化。虚线表示未等到，用文字交代可确认的结局。</p>
+        <ul id="emotion-waiting-results" class="emotion-intervals"></ul>
+      </section>
+      <section id="emotion-recovery" class="emotion-subview" aria-labelledby="emotion-recovery-title">
+        <h3 id="emotion-recovery-title">迟到的公道</h3>
+        <p>去世年与追认年都有记载时列在这里。复官、名誉恢复、追谥和礼祀按出处各载其事。</p>
+        <ul id="emotion-recovery-results" class="emotion-intervals"></ul>
+      </section>
+      <section id="emotion-same-year" class="emotion-subview" aria-labelledby="emotion-same-year-title">
+        <h3 id="emotion-same-year-title">同一年</h3>
+        <label for="emotion-same-year-select">主线纪年 <select id="emotion-same-year-select"></select></label>
+        <ul id="emotion-same-year-results" class="emotion-year-cards"></ul>
+      </section>
+      <section id="emotion-people" class="emotion-subview" aria-labelledby="emotion-people-title">
+        <h3 id="emotion-people-title">身份分布</h3>
+        <p>同一篇在每个身份、性别或族属项下最多计一次，多项条件同时对应同一位当事人。</p>
+        <div class="emotion-people-filters">
+          <label>身份 <select id="emotion-people-role"><option value="">不限</option></select></label>
+          <label>性别 <select id="emotion-people-gender"><option value="">不限</option></select></label>
+          <label>民族或所属政权 <select id="emotion-people-group"><option value="">不限</option></select></label>
+          <button id="emotion-people-reset" type="button" class="text-button">清除筛选</button>
+        </div>
+        <p id="emotion-people-count" class="thread-date" aria-live="polite"></p>
+        <div class="emotion-stats">
+          <details open><summary>身份</summary><ul id="emotion-stats-role"></ul></details>
+          <details open><summary>性别</summary><ul id="emotion-stats-gender"></ul></details>
+          <details><summary>民族或所属政权</summary><ul id="emotion-stats-group"></ul></details>
+        </div>
+        <details><summary>符合条件的故事</summary><ul id="emotion-people-results"></ul></details>
+      </section>
     </section>
 
     <section class="wrap story-view" id="emotion-quote-wall" data-view hidden aria-labelledby="emotion-quote-title">
