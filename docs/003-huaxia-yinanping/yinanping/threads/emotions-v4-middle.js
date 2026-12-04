@@ -296,7 +296,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         legacy: {"laterVoices":"清代《四库全书》纂修者从文集看到原疏与遗嘱。","impact":"奏疏与遗嘱同时传下，使官场与家庭处境有两类证见。","appraisal":"追谥为重新评价，不能代替原来那次入狱、处决带来的损失。","actions":"家人保藏遗嘱，后来的编者搜集文集、年谱及碑记。","sources":["v4Yang","v4YangJi","v4YangPlace"]},
         echoes: ["emotion-treachery-late-ming","emotion-v4-zuo-shi"],
         keywords: ["杨继盛","张氏","严嵩","河北容城（杨继盛家乡）"],
-        rehabilitated: {"year":1567,"by":"明穆宗朝","what":"隆庆初追赠并谥忠愍","source":"v4Yang"},
+        rehabilitated: {"year":1567,"deathYear":1555,"by":"明穆宗朝","what":"隆庆初追赠并谥忠愍","source":"v4Yang"},
       },
     },
     {

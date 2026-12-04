@@ -409,6 +409,19 @@
     return '<a href="' + escape(href) + '">' + escape(record.title) + '</a>';
   }
 
+  function yearsBetween(from, to) {
+    return to - from - (from < 0 && to > 0 ? 1 : 0);
+  }
+
+  function recoveryNote(entry) {
+    const recovery = entry?.rehabilitated;
+    if (!recovery) return "";
+    if (recovery.year === null) return recovery.what;
+    const interval = Number.isInteger(recovery.deathYear) ?
+      " · 相隔 " + yearsBetween(recovery.deathYear, recovery.year) + " 年" : "";
+    return recovery.year + " 年 · " + recovery.what + interval;
+  }
+
   function renderEmotionPaths(groups, list, prefix, heading) {
     const journeys = groups.map(journey => ({
       ...journey, records: journey.records.map(id => byId.get(id)).filter(Boolean),
@@ -416,7 +429,10 @@
     element(list).innerHTML = journeys.map(journey =>
       '<section class="emotion-journey" id="' + prefix + escape(journey.id) + '"><' + heading + '>' +
       escape(journey.title) + '</' + heading + '><p>' + escape(journey.lead) + '</p><ol>' +
-      journey.records.map(record => '<li>' + emotionStoryLink(record) + '</li>').join("") + '</ol></section>',
+      journey.records.map(record => {
+        const note = journey.id === "late-justice" ? recoveryNote(emotionByRecord.get(record.id)) : "";
+        return '<li>' + emotionStoryLink(record) + (note ? '<span class="thread-date">' + escape(note) + '</span>' : "") + '</li>';
+      }).join("") + '</ol></section>',
     ).join("");
   }
 

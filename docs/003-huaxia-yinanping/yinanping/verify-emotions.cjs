@@ -229,7 +229,12 @@ for (const id of ["return-yue-fei-withdrawal", "guard-middle-yu-qian-beijing", "
 for (const id of ["su-shi-huangzhou-writing", "guard-medieval-chanzhou", "perspective-dujiangyan"]) {
   assert(seen.has(id), "复用的篇目未接入时间主线 " + id);
 }
-assert.equal(journeys.size, 7, "策展路线数与规划不符");
+assert.equal(journeys.size, 12, "策展路线数与规划不符");
+for (const id of ["late-justice", "what-was-lost", "homes-across-water", "friends-who-remember", "mourning-a-spouse"]) {
+  const journey = HUAXIA_EMOTION_JOURNEYS.find(candidate => candidate.id === id);
+  assert(journey && journey.records.length >= 5 && journey.records.length <= 10, id + " 路线应有 5—10 篇");
+  assert(journey.records.every(record => seen.has(record)), id + " 路线包含无故事详情的条目");
+}
 for (const id of ["people-keep-their-homeland", "dreams-across-centuries"]) {
   const journey = HUAXIA_EMOTION_JOURNEYS.find(candidate => candidate.id === id);
   assert(journey, "缺少新增的策展路线 " + id);
