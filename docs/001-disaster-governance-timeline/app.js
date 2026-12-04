@@ -252,8 +252,14 @@
         perspectives.append(link);
       }
     }
+    if (event.relatedReading) {
+      const link = node("a", "event-perspective-link", event.relatedReading.label);
+      link.href = event.relatedReading.href;
+      link.prepend(node("span", "event-perspective-kind", "华夏兴衰更替"));
+      perspectives.append(link);
+    }
     if (perspectives.childElementCount) {
-      perspectives.setAttribute("aria-label", "关联地理带与灾害链");
+      perspectives.setAttribute("aria-label", "关联阅读");
       actions.append(perspectives);
     }
     return actions;

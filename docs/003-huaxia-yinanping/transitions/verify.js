@@ -185,12 +185,14 @@ function verify() {
   }
 
   anchors.set(pagePaths.chronicle, chronologyAnchors());
-  for (const src of ['territory-shapes.js', 'estuary-shapes.js', 'territory-qin-shapes.js', 'territory-chapters.js', 'territory-modern.js']) {
+  const atlasMarkup = html('geography/index.html');
+  const shapeScripts = Array.from(atlasMarkup.matchAll(/<script[^>]+src="([^"?]*shapes\.js)(?:\?[^"]*)?"/g), ([, src]) => src);
+  for (const src of [...shapeScripts, 'territory-chapters.js', 'territory-modern.js']) {
     run(path.join(site, 'geography', src), context);
   }
   unique(ids(data.TERRITORY_CHAPTERS), 'territory chapters');
   anchors.set(pagePaths.geography, new Set([
-    ...htmlIds(html('geography/index.html')), ...ids(data.TERRITORY_CHAPTERS).map((id) => 'chapter/' + id)
+    ...htmlIds(atlasMarkup), ...ids(data.TERRITORY_CHAPTERS).map((id) => 'chapter/' + id)
   ]));
   for (const chapter of data.TERRITORY_CHAPTERS) {
     for (const plate of chapter.maps) {
@@ -198,9 +200,9 @@ function verify() {
         verifyLink(plate.image.src, pagePaths.geography, chapter.id);
         continue;
       }
-      const available = new Set(ids(data.TERRITORY_SHAPES[plate.year] ?? []));
-      for (const { id } of plate.polities) {
-        check(available.has(id), `${chapter.id}: missing ${plate.year} shape for ${id}`);
+      for (const { id, shapeYear = plate.year } of plate.polities) {
+        check(data.TERRITORY_SHAPES[shapeYear]?.some((shape) => shape.id === id),
+          `${chapter.id}: missing ${shapeYear} shape for ${id}`);
       }
     }
   }

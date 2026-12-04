@@ -45,6 +45,7 @@ window.transitionEarly = [
     ],
     read: [
       { label: "郑州、偃师及区域城网", href: "../index.html#chapter/early-shang-network" },
+      { label: "对读《技艺研究室》 · 殷墟作坊怎样用分块陶范铸铜", href: "https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#bronze-piece-mold" },
     ],
     sources: [
       { label: "河南省文物考古研究院郑州商城作坊布局资料", href: "https://www.hnswwkgyjy.cn/NewsView.php?News_ID=2746" },

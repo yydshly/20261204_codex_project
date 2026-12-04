@@ -700,6 +700,7 @@ window.transitionMiddle = [
     ],
     read: [
       { label: '红巾起事与元明易代', href: '../index.html#moment/yuan-to-ming-transition' },
+      { label: '对读《天灾与治理》 · 贾鲁怎样疏河、复航与合龙', href: 'https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/yuan-jialu-yellow-river-1351' },
       { label: '朱元璋如何并起', href: '../yinanping/entries/ming-founding.html' },
     ],
     sources: [
