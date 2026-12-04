@@ -209,6 +209,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "燕国青铜器、葬俗和西周早期地方政治", href: "https://www.cambridge.org/core/journals/antiquity/article/abs/bronzes-mortuary-practice-and-political-strategies-of-the-yan-during-the-early-western-zhou-period/B1ABCD9C79CE6771A4DFF53001E584F7", kind: "research" },
       { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       {
         label: "《史记·周本纪》",
@@ -272,6 +273,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       {
         label: "《史记·周本纪》",
         href: "https://zh.wikisource.org/zh-hant/史記/卷004"
@@ -331,6 +333,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力·西北边疆》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/enemies-at-the-gate-the-war-against-the-xianyun-and-the-northwestern-frontier/A340B63FA2225A33AC279697605DC088", kind: "research" },
       {
         label: "《国语·周语上》·祭公谏征犬戎",
         href: "https://zh.wikisource.org/zh-hant/國語/卷01"
@@ -368,6 +371,7 @@ window.transitionEarly = [
       { label: "西周的封授、都邑与王权", href: "../index.html#chapter/western-zhou-grants-and-rituals" },
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       { label: "《史记》卷四《周本纪》", href: "https://zh.wikisource.org/wiki/史記/卷004" },
       { label: "《国语·周语上》所记芮良夫论厉王专利", href: "https://zh.wikisource.org/wiki/國語/卷01" },
       { label: "《诗经·江汉》", href: "https://zh.wikisource.org/wiki/詩經/江漢" },
@@ -399,6 +403,7 @@ window.transitionEarly = [
       { label: "周平王东迁的记载和分歧", href: "../index.html#moment/zhou-eastward" },
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       { label: "清华大学所刊《系年》释读及东迁研究", href: "https://www.ctwx.tsinghua.edu.cn/__local/F/D0/00/EB79706B6AA558838BBA762F309_450D8DBD_C9867.pdf?e=.pdf#page=4" },
       { label: "《史记·秦本纪》", href: "https://zh.wikisource.org/wiki/史記/卷005" },
     ],
@@ -429,6 +434,7 @@ window.transitionEarly = [
       { label: "韩赵魏获承认为诸侯", href: "../index.html#moment/three-jin-states" },
     ],
     sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
       { label: "《左传·僖公》记葵丘、召陵与城濮", href: "https://zh.wikisource.org/wiki/春秋左氏傳/僖公" },
       { label: "《史记·赵世家》所记三家分晋", href: "https://zh.wikisource.org/wiki/史記/卷043" },
     ],
@@ -460,6 +466,7 @@ window.transitionEarly = [
       { label: "春秋会盟怎样积累并转移权力", href: "../index.html#chapter/spring-autumn-leagues" },
     ],
     sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
       { label: "《左传·僖公二十八年》", href: "https://ctext.org/chun-qiu-zuo-zhuan/xi-gong-er-shi-ba-nian/zhs" },
       { label: "《史记》卷三十九《晋世家》", href: "https://zh.wikisource.org/wiki/史記/卷039" },
     ],
@@ -608,6 +615,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
       {
         label: "《史记·越王句践世家》",
         href: "https://zh.wikisource.org/zh-hant/史記/卷041"
@@ -645,6 +653,7 @@ window.transitionEarly = [
       { label: "战国各国怎样经营县与财赋", href: "../index.html#chapter/warring-states-administration" },
     ],
     sources: [
+      { label: "李峰《早期中国·战国政治与制度》", href: "https://www.cambridge.org/core/books/abs/early-china/age-of-territorial-states-warring-states-politics-and-institutions-480221-bc/BE5E15C1F0B8AB9650D6AA6708925A62", kind: "research" },
       { label: "《资治通鉴》卷一《周纪一》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷001" },
       { label: "《史记》卷三十九《晋世家》", href: "https://zh.wikisource.org/wiki/史記/卷039" },
       { label: "《史记》卷四十六《田敬仲完世家》", href: "https://zh.wikisource.org/wiki/史記/卷046" },
@@ -709,6 +718,7 @@ window.transitionEarly = [
       { label: "战国各国怎样经营县与财赋", href: "../index.html#chapter/warring-states-administration" },
     ],
     sources: [
+      { label: "李峰《早期中国·战国政治与制度》", href: "https://www.cambridge.org/core/books/abs/early-china/age-of-territorial-states-warring-states-politics-and-institutions-480221-bc/BE5E15C1F0B8AB9650D6AA6708925A62", kind: "research" },
       { label: "上海博物馆藏商鞅方升及两组铭文", href: "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000346" },
       { label: "《史记·商君列传》", href: "https://zh.wikisource.org/wiki/史記/卷068" },
     ],
@@ -834,6 +844,7 @@ window.transitionEarly = [
       { label: "秦的户籍、粮仓与征发", href: "../index.html#reading/guided-qin-register-grain" },
     ],
     sources: [
+      { label: "Maxim Korolkov《从刑徒帝国到劳力市场》", href: "https://www1.ihp.sinica.edu.tw/storage/publish5L/03_Asia_v37%2C_pt1_Korolkov.pdf#page=1", kind: "research" },
       { label: "国家档案局《里耶秦简》申报书", href: "https://www.saac.gov.cn/mowcn/cn/6sbs/202512/2ff404ba00dc424ba385e7e754fa890d.shtml" },
       { label: "张显成、唐强《里耶秦简“义陵用度简”的复原》", href: "https://wxs.swu.edu.cn/info/1025/1455.htm" },
       { label: "《史记·南越列传》", href: "https://zh.wikisource.org/wiki/史記/卷113" },
@@ -934,6 +945,7 @@ window.transitionEarly = [
       { label: "西汉的郡国、边地与财赋", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《史记·绛侯周勃世家》周亚夫平七国之乱", href: "https://zh.wikisource.org/wiki/史記/卷057" },
       { label: "《史记·吴王濞列传》与东南封国资源", href: "https://zh.wikisource.org/wiki/史記/卷106" },
     ],
@@ -1030,6 +1042,7 @@ window.transitionEarly = [
       { label: "西汉的远征与财政怎样相连", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《汉书》卷七《昭帝纪》", href: "https://zh.wikisource.org/wiki/漢書/卷007" },
       { label: "桓宽《盐铁论》卷一《本议》", href: "https://zh.wikisource.org/wiki/鹽鐵論/卷一" },
       { label: "北京大学机构库《盐铁论》（节选）译注", href: "https://ir.pku.edu.cn/handle/20.500.11897/290402" },
@@ -1061,6 +1074,7 @@ window.transitionEarly = [
       { label: "西汉从武帝经营到王莽掌权", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《汉书》卷九十八《元后传》", href: "https://zh.wikisource.org/wiki/漢書/卷098" },
       { label: "《汉书》卷九十四下《匈奴传》", href: "https://zh.wikisource.org/wiki/漢書/卷094下" },
     ],
@@ -1275,6 +1289,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "《东汉邓太后临朝称制的性质》", href: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002655171", kind: "research" },
       {
         label: "《后汉书·孝和孝殇帝纪》",
         href: "https://zh.wikisource.org/zh-hant/後漢書/卷4"
@@ -1311,6 +1326,7 @@ window.transitionEarly = [
       { label: "接读李膺与东汉党锢", href: "#eastern-han-partisan-prohibitions" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《后汉书·孝桓帝纪》·延熹二年收印与封赏", href: "https://zh.wikisource.org/wiki/後漢書/卷7" },
       { label: "《后汉书·宦者列传》·单超等诛梁冀", href: "https://zh.wikisource.org/wiki/後漢書/卷78" },
     ],
@@ -1340,6 +1356,7 @@ window.transitionEarly = [
       { label: "东汉朝廷、名士和地方兵权怎样重组", href: "../index.html#chapter/research-eastern-han" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《后汉书》卷六十七《党锢列传》", href: "https://zh.wikisource.org/wiki/後漢書/卷67" },
       { label: "《后汉书》卷六十五《段颎传》", href: "https://zh.wikisource.org/wiki/後漢書/卷65" },
       { label: "李磊《范晔〈后汉书〉对党锢成因的认识与书写》", href: "https://xbzs.ecnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=10528" },
@@ -1408,6 +1425,7 @@ window.transitionEarly = [
       { label: "魏蜀吴怎样长期并立", href: "../index.html#chapter/research-three-kingdoms" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志·吴书·周瑜传》", href: "https://zh.wikisource.org/wiki/三國志/卷54" },
       { label: "《三国志·蜀书·先主传》", href: "https://zh.wikisource.org/wiki/三國志/卷32" },
     ],
@@ -1438,6 +1456,7 @@ window.transitionEarly = [
       { label: "魏、蜀汉与吴各自怎样维持统治", href: "../index.html#chapter/research-three-kingdoms" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷二《文帝纪》", href: "https://zh.wikisource.org/wiki/三國志/卷02" },
       { label: "《三国志》卷三十二《先主传》", href: "https://zh.wikisource.org/wiki/三國志/卷32" },
       { label: "《三国志》卷四十七《吴主传》", href: "https://zh.wikisource.org/wiki/三國志/卷47" },
@@ -1471,6 +1490,7 @@ window.transitionEarly = [
       { label: "诸葛亮去世后蜀汉如何运转", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷三十五《诸葛亮传》", href: "https://zh.wikisource.org/wiki/三國志/卷35" },
       { label: "《三国志》卷四十七《吴主传》", href: "https://zh.wikisource.org/wiki/三國志/卷47" },
     ],
@@ -1502,6 +1522,7 @@ window.transitionEarly = [
       { label: "西晋怎样接过魏的官府和军队", href: "../index.html#chapter/research-western-jin" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷九《曹爽传》", href: "https://zh.wikisource.org/wiki/三國志/卷09" },
       { label: "《晋书》卷一《宣帝纪》", href: "https://zh.wikisource.org/wiki/晉書/卷001" },
     ],
@@ -1532,6 +1553,7 @@ window.transitionEarly = [
       { label: "诸葛亮去世后蜀汉怎样治理和守边", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷四十二《谯周传》与《仇国论》", href: "https://zh.wikisource.org/wiki/三國志/卷42" },
       { label: "《三国志》卷四十四《姜维传》", href: "https://zh.wikisource.org/wiki/三國志/卷44" },
     ],
@@ -1594,6 +1616,8 @@ window.transitionEarly = [
       { label: "渡江之后建康怎样成为都城", href: "../index.html#moment/eastern-jin-migration" },
     ],
     sources: [
+      { label: "吕春盛《东晋时期“晚渡北人”的形成及其不遇的原因》", href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4", kind: "research" },
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《晋书》卷五十九《八王列传》", href: "https://zh.wikisource.org/wiki/晉書/卷059" },
       { label: "《晋书》卷一百一《刘元海载记》", href: "https://zh.wikisource.org/wiki/晉書/卷101" },
     ],
@@ -1686,6 +1710,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
       {
         label: "《晋书·元帝纪》",
         href: "https://zh.wikisource.org/zh-hant/晉書/卷006"
@@ -2006,6 +2031,7 @@ window.transitionEarly = [
       }
     ],
     sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
       {
         label: "《南齐书·高帝纪下》",
         href: "https://zh.wikisource.org/zh-hant/南齊書/卷2"
@@ -2042,6 +2068,7 @@ window.transitionEarly = [
       { label: "北魏分裂到北周统一", href: "../index.html#chapter/research-northern-split-courts" },
     ],
     sources: [
+      { label: "Scott Pearce《北魏：东亚的新型帝国》", href: "https://academic.oup.com/book/46157", kind: "research" },
       { label: "《魏书·高祖纪》下", href: "https://zh.wikisource.org/wiki/魏書/卷7下" },
       { label: "中国国家博物馆藏元羽墓志", href: "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200825_247268.shtml" },
     ],
@@ -2197,6 +2224,7 @@ window.transitionEarly = [
       { label: "看隋越长江灭陈前后的疆域图", href: "../geography/index.html#chapter/sui-reunion" },
     ],
     sources: [
+      { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82", kind: "research" },
       { label: "《周书》卷六《武帝纪下》", href: "https://zh.wikisource.org/wiki/周書/卷06" },
       { label: "《北齐书》卷十二《文宣四王传》", href: "https://www.shidianguji.com/book/CADAL01027542/chapter/1l47vyawivbwr" },
     ],
@@ -2360,6 +2388,7 @@ window.transitionEarly = [
       { label: "初唐怎样经营内外", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "《初唐中国与世界》", href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5", kind: "research" },
       { label: "《资治通鉴》卷一九一，玄武门之变与渭水议和", href: "https://zh.wikisource.org/wiki/資治通鑑/卷191" },
       { label: "《旧唐书·太宗纪》", href: "https://zh.wikisource.org/wiki/舊唐書/卷2" },
     ],
@@ -2421,6 +2450,7 @@ window.transitionEarly = [
       { label: "武则天称帝并改国号为周", href: "../index.html#moment/wu-zetian-zhou" },
     ],
     sources: [
+      { label: "《剑桥中国史·武后、中宗与睿宗》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/reigns-of-the-empress-wu-chungtsung-and-juitsung-684712/122BFFF9C7143F0AE8F9F8825B094837", kind: "research" },
       { label: "河南博物院藏武则天金简", href: "https://www.chnmus.net/ch/collection/treasure/details.html?id=508161850642982087" },
       { label: "《旧唐书·则天皇后纪》", href: "https://zh.wikisource.org/wiki/舊唐書/卷6" },
       { label: "《旧唐书·北狄·渤海靺鞨》", href: "https://zh.wikisource.org/wiki/舊唐書/卷199下" },
@@ -2483,6 +2513,7 @@ window.transitionEarly = [
       { label: "唐朝怎样维持多条边线而使军镇坐大", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "David Graff《唐代军事组织及其影响》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/reach-of-the-military-tang/ECFE9C64AE6E73EC4319B165A606F88C", kind: "research" },
       { label: "《资治通鉴》卷二百一十六《唐纪三十二》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷216" },
       { label: "《旧唐书》卷一百四《高仙芝传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷104" },
     ],
@@ -2520,6 +2551,7 @@ window.transitionEarly = [
       { label: "南诏围绕洱海的结盟与战争", href: "../index.html#chapter/expansion-nanzhao-dali-valley" },
     ],
     sources: [
+      { label: "Denis Twitchett《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1", kind: "research" },
       { label: "《资治通鉴》卷二百二十《唐纪三十六》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷220" },
       { label: "《旧唐书·吐蕃传》上卷", href: "https://zh.wikisource.org/wiki/舊唐書/卷196上" },
       { label: "《南诏德化碑》释文与注释译本", href: "https://www.yunnanexplorer.com/static/download/nanzhao/dehuabei.pdf" },
@@ -2581,6 +2613,7 @@ window.transitionEarly = [
       { label: "安史之乱后税赋与藩镇如何调整", href: "../index.html#chapter/research-middle-late-tang" },
     ],
     sources: [
+      { label: "Denis Twitchett《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1", kind: "research" },
       { label: "《资治通鉴》卷二百二十六《唐纪四十二》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷226" },
       { label: "《旧唐书》卷四十八《食货志上》", href: "https://zh.wikisource.org/wiki/舊唐書/卷48" },
     ],
@@ -2608,6 +2641,7 @@ window.transitionEarly = [
     ],
     read: [{ label: "安史之后的藩镇与晚唐政局", href: "../index.html#chapter/research-middle-late-tang" }],
     sources: [
+      { label: "《剑桥中国史·晚唐宫廷政治》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/court-politics-in-late-tang-times/5E02519B15F4EA535A91E12E8CD7E477", kind: "research" },
       { label: "《资治通鉴》卷二四〇《唐纪》元和十二年", href: "https://zh.wikisource.org/wiki/資治通鑑/卷240" },
       { label: "《旧唐书》卷一三三《李愬传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷133" },
       { label: "《资治通鉴》卷二四二《唐纪》长庆年间", href: "https://zh.wikisource.org/wiki/資治通鑑/卷242" },
@@ -2639,6 +2673,7 @@ window.transitionEarly = [
       { label: "读安史之后的藩镇与晚唐政局", href: "../index.html#chapter/research-middle-late-tang" },
     ],
     sources: [
+      { label: "黄永年《唐代政治经济史综论：甘露之变研究及其他》", href: "https://www.cp.com.cn/book/af0f43ec-3.html", kind: "research" },
       { label: "《资治通鉴》卷二四五·甘露之变的两种部署及后果", href: "https://zh.wikisource.org/wiki/資治通鑑/卷245" },
       { label: "《资治通鉴》卷二四六·唐文宗病重与继承", href: "https://zh.wikisource.org/wiki/資治通鑑/卷246" },
     ],

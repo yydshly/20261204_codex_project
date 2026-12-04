@@ -74,9 +74,9 @@
   })[character]);
 
   function linkList(links) {
-    return `<ul>${links.map(({ label, href, related }) => `<li><a href="${escape(href)}">${escape(label)}</a>${
+    return `<ul>${links.map(({ label, href, related, kind }) => `<li><a href="${escape(href)}">${escape(label)}</a>${
       related ? ` · <a href="${escape(related.href)}">${escape(related.label)}</a>` : ''
-    }</li>`).join('')}</ul>`;
+    }${kind === 'research' ? ' <small>研究</small>' : ''}</li>`).join('')}</ul>`;
   }
 
   function storyLinks(ids) {

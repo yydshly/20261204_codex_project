@@ -55,6 +55,7 @@ window.transitionMiddle = [
       { label: '从后梁到后唐的军镇和官署', href: '../index.html#chapter/expansion-later-liang-tang' },
     ],
     sources: [
+      { label: "Peter Lorge 编《五代十国》", href: "https://cup.columbia.edu/book/five-dynasties-and-ten-kingdoms/9789629964184/", kind: "research" },
       { label: '《旧五代史》卷三十四《唐庄宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷34' },
       { label: '《资治通鉴》卷二七四所载魏州与洛阳兵变', href: 'https://zh.wikisource.org/wiki/資治通鑑/卷274' },
     ],
@@ -115,6 +116,7 @@ window.transitionMiddle = [
       { label: '后周怎样从开封重建统治', href: '../index.html#chapter/expansion-later-zhou-capital' },
     ],
     sources: [
+      { label: "Peter Lorge 编《五代十国》", href: "https://cup.columbia.edu/book/five-dynasties-and-ten-kingdoms/9789629964184/", kind: "research" },
       { label: '《资治通鉴》卷二九〇《后周纪》', href: 'https://zh.wikisource.org/wiki/資治通鑑/卷290' },
       { label: '《旧五代史》卷一百一十《周太祖纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷110' },
     ],
@@ -145,6 +147,7 @@ window.transitionMiddle = [
       { label: '后周怎样疏浚汴水与淮河', href: '../index.html#environment/environment-later-zhou-bian-huai' },
     ],
     sources: [
+      { label: "Peter Lorge《宋朝统一中国：经由战争达成和平》", href: "https://www.cambridge.org/core/books/reunification-of-china/FFDA1449E222E4F4BA60E394539FFE42", kind: "research" },
       { label: '《旧五代史》卷一百一十四《周世宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷114' },
       { label: '《旧五代史》卷一百一十八《周世宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷118' },
     ],
@@ -239,6 +242,7 @@ window.transitionMiddle = [
       { label: '辽、宋、夏、金等政权的并行年代', href: '../index.html#parallel/song-and-neighbors' },
     ],
     sources: [
+      { label: "《和平的脆弱性：十一世纪中叶宋朝西北边疆与澶渊格局》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F", kind: "research" },
       { label: '《续资治通鉴长编》卷五十八所载盟书', href: 'https://zh.wikisource.org/wiki/續資治通鑑長編/卷058' },
       { label: '哥伦比亚大学《宋代中国》周边诸国导读', href: 'https://afe.easia.columbia.edu/songdynasty-module/outside-rivals.html' },
     ],
@@ -299,6 +303,7 @@ window.transitionMiddle = [
       { label: '北宋、辽与西夏怎样维持边界', href: '../index.html#chapter/research-northern-song-liao-xixia' },
     ],
     sources: [
+      { label: "《和平的脆弱性：十一世纪中叶宋朝西北边疆与澶渊格局》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F", kind: "research" },
       { label: '《宋史》卷三百一十三《富弼传》', href: 'https://zh.wikisource.org/wiki/宋史/卷313' },
       { label: '《辽史》卷十九《兴宗纪》', href: 'https://zh.wikisource.org/wiki/遼史/卷19' },
     ],
@@ -398,6 +403,7 @@ window.transitionMiddle = [
       { label: '五代到宋的税粮与差役', href: '../index.html#reading/guided-five-song-tax-service' },
     ],
     sources: [
+      { label: "Paul Jakov Smith《宋代国家与社会秩序》所收新法研究", href: "https://publishing.cdlib.org/ucpressebooks/public/book/ordering-the-world-approaches-to-state-and-society-in-sung-dynasty-china.html", kind: "research" },
       { label: '《宋史》卷一百七十六《食货志》青苗法', href: 'https://zh.wikisource.org/wiki/宋史/卷176' },
       { label: '《宋史全文》卷十一所载新法争论', href: 'https://zh.wikisource.org/wiki/宋史全文_(四庫全書本)/卷11' },
     ],
@@ -458,6 +464,7 @@ window.transitionMiddle = [
       { label: '辽、宋、夏、金并立的年代', href: '../index.html#parallel/song-and-neighbors' },
     ],
     sources: [
+      { label: "Hans Bielenstein《589—1276年中国世界的外交与贸易》", href: "https://www.degruyterbrill.com/de/document/isbn/9789047407614/html", kind: "research" },
       { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13", kind: "research" },
       { label: '《金史》卷二《太祖纪》', href: 'https://zh.wikisource.org/wiki/金史/卷2' },
       { label: '《金史》卷三《太宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷3' },
@@ -488,6 +495,7 @@ window.transitionMiddle = [
       { label: '金兴起与北宋结束', href: '../index.html#moment/jin-jingkang-and-southern-song' },
     ],
     sources: [
+      { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13", kind: "research" },
       { label: '《三朝北盟会编》卷四所载宋金国书与约款', href: 'https://zh.wikisource.org/wiki/三朝北盟會編/卷004' },
       { label: '《金史》卷三《太宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷3' },
     ],
@@ -525,6 +533,7 @@ window.transitionMiddle = [
       { label: '看泉州的港口、窑址与船货', href: '../index.html#moment/song-yuan-quanzhou-port' },
     ],
     sources: [
+      { label: "Linda Walton《多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946", kind: "research" },
       { label: '《宋史》卷二十四《高宗本纪》所载应天府即位与诏令', href: 'https://zh.wikisource.org/wiki/宋史/卷024' },
       { label: '李清照《金石录后序》', href: 'https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)' },
       { label: '联合国教科文组织《泉州：宋元中国的世界海洋商贸中心》', href: 'https://whc.unesco.org/en/list/1561/' },
@@ -559,6 +568,7 @@ window.transitionMiddle = [
       { label: '金中都怎样运作', href: '../index.html#chapter/expansion-jin-zhongdu' },
     ],
     sources: [
+      { label: "Hans Bielenstein《589—1276年中国世界的外交与贸易》", href: "https://www.degruyterbrill.com/de/document/isbn/9789047407614/html", kind: "research" },
       { label: '《宋史》卷三百六十五《岳飞传》', href: 'https://zh.wikisource.org/wiki/宋史/卷365' },
       { label: '《宋史》卷四百七十三《秦桧传》', href: 'https://zh.wikisource.org/wiki/宋史/卷473' },
     ],
@@ -588,6 +598,7 @@ window.transitionMiddle = [
       { label: '南宋、金和战与边界的变化', href: '../index.html#chapter/research-southern-song-jin' },
     ],
     sources: [
+      { label: "《隆兴北伐时期的物价波动研究》", href: "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002189620", kind: "research" },
       { label: '《宋史》卷三十三《孝宗本纪》', href: 'https://zh.wikisource.org/wiki/宋史/卷033' },
       { label: '《金史》卷六《世宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷6' },
     ],
@@ -623,6 +634,7 @@ window.transitionMiddle = [
       { label: '从蔡州之战看宋、金、蒙古的关系', href: '#cai-zhou-duanping-strains' },
     ],
     sources: [
+      { label: "管汉晖、钱盛《宋代纸币的运行机制》", href: "https://ccj.pku.edu.cn/Article/info?aid=184493744", kind: "research" },
       { label: '《宋史》卷三十八《宁宗纪》所载国用司和开禧备战', href: 'https://zh.wikisource.org/wiki/宋史/卷038#開禧元年' },
       { label: '《宋史》卷一百七十三《食货志》所载公田、军粮与会子之议', href: 'https://zh.wikisource.org/zh/宋史/卷173' },
       { label: '《宋史》卷一百八十一《食货志·会子》所载嘉定收兑和景定增印', href: 'https://zh.wikisource.org/wiki/宋史/卷181#會子' },
@@ -686,6 +698,7 @@ window.transitionMiddle = [
       { label: '蒙古扩张如何改变多国格局', href: '../index.html#chapter/research-mongol-expansion' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·成吉思汗崛起与统一帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/rise-of-chinggis-khan-and-the-united-empire-12061260/40F64848E13817221B45FB39EA4EC88E", kind: "research" },
       { label: '《金史》卷十八《哀宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷18' },
       { label: '《宋史》卷四十一《理宗本纪》', href: 'https://zh.wikisource.org/wiki/宋史/卷041' },
     ],
@@ -770,6 +783,7 @@ window.transitionMiddle = [
       }
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
       {
         label: "《元史·世祖纪一》",
         href: "https://zh.wikisource.org/zh-hant/元史/卷004"
@@ -811,6 +825,7 @@ window.transitionMiddle = [
       { label: '从蒙古扩张到元统一的地图', href: '../geography/index.html#chapter/yuan-unification' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
       { label: '《元史》卷八《世祖纪》至元十年', href: 'https://zh.wikisource.org/wiki/元史/卷008' },
       { label: '《元史》卷一百二十八《阿术传》', href: 'https://zh.wikisource.org/wiki/元史/卷128' },
       { label: '《宋史》卷四百五十《忠义传》张顺等事', href: 'https://zh.wikisource.org/wiki/宋史/卷450' },
@@ -876,6 +891,7 @@ window.transitionMiddle = [
       { label: '元代户计、税粮和差役', href: '../index.html#reading/guided-yuan-household-tax-service' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
       { label: '《元史》卷一百六十四《郭守敬传》所载通惠河', href: 'https://zh.wikisource.org/wiki/元史/卷164' },
       { label: '史密森尼国立亚洲艺术博物馆《元代》', href: 'https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/yuan-dynasty/' },
       { label: '韩国国史编纂委员会《蒙古入侵高丽》', href: 'https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i200800' },
@@ -906,6 +922,7 @@ window.transitionMiddle = [
       { label: '元朝行省与两都如何运转', href: '../index.html#chapter/research-yuan-governance' },
     ],
     sources: [
+      { label: "Benjamin Elman《中国晚期帝制科举文化史》", href: "https://history.princeton.edu/about/publications/cultural-history-civil-examinations-late-imperial-china", kind: "research" },
       { label: '《元史》卷二十五《仁宗纪》延祐二年廷试', href: 'https://zh.wikisource.org/wiki/元史/卷025' },
       { label: '《元史》卷八十一《选举志》', href: 'https://zh.wikisource.org/wiki/元史/卷081' },
     ],
@@ -935,6 +952,7 @@ window.transitionMiddle = [
       { label: '从上都、大都看元廷怎样联系各地', href: '../index.html#chapter/research-yuan-governance' },
     ],
     sources: [
+      { label: "《十四世纪中叶成吉思汗后裔的危机》", href: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1392D53BD53FF8C2C669D7EE26916E1E/S1356186324000294a.pdf/chinggisid_crisis_of_the_midfourteenth_century_reasons_and_consequences.pdf#page=18", kind: "research" },
       { label: '《元史》卷三十一《明宗纪》', href: 'https://zh.wikisource.org/wiki/元史/卷031' },
       { label: '《元史》卷三十二《文宗纪》', href: 'https://zh.wikisource.org/wiki/元史/卷032' },
     ],
@@ -1058,6 +1076,7 @@ window.transitionMiddle = [
       }
     ],
     sources: [
+      { label: "《剑桥中国史·洪武朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/hungwu-reign-13681398/6FB4E072E7B602E85339C8DFE2D3336E", kind: "research" },
       {
         label: "《明史·太祖纪》",
         href: "https://zh.wikisource.org/zh-hant/明史/卷2"
@@ -1095,6 +1114,7 @@ window.transitionMiddle = [
       { label: '营建紫禁城与首都北移', href: '../index.html#moment/ming-forbidden-city' },
     ],
     sources: [
+      { label: "《永乐年间的复兴：1402—1421年的社会与经济》", href: "https://uw.manifoldapp.org/read/perpetual-happiness/section/8e1b5942-87e8-4906-840b-499d09b7e243", kind: "research" },
       { label: '故宫博物院《靖难起家——朱棣》', href: 'https://www.dpm.org.cn/explode/others/208160.html' },
       { label: '故宫博物院院刊《论朱棣营建北京宫殿、迁都的主要动机及后果》', href: 'https://img.dpm.org.cn/Uploads/pdf/1578/T00031_00.pdf' },
     ],
@@ -1126,6 +1146,7 @@ window.transitionMiddle = [
       { label: '官船远航如何接到民间港市', href: '../index.html#chapter/research-ming-maritime-trade' },
     ],
     sources: [
+      { label: "《朝贡之外：明帝国的对外政策工具》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/much-more-than-tribute-the-foreign-policy-instruments-of-the-ming-empire/6CBCE3B8D008A12B07EED9098E55AAAD/share/a3c4dd304b261b47e9a434a3945a04a15e493dc8", kind: "research" },
       { label: "Geoff Wade《重新考察郑和下西洋》", href: "https://ari.nus.edu.sg/wp-content/uploads/2018/10/wps04_031.pdf#page=1", kind: "research" },
       { label: '中国航海博物馆《郑和航海与文物》', href: 'https://sst.wti.ac.cn/wti/zhls/7351.jhtml' },
       { label: '中国国家博物馆所载锡兰布施碑三种文字', href: 'https://www.chnmuseum.cn/zx/gbxw/201908/t20190816_143099.shtml' },
@@ -1182,6 +1203,7 @@ window.transitionMiddle = [
       }
     ],
     sources: [
+      { label: "《明代漕船制造与维修的军民经费配额》", href: "https://schina-publication.hkust.edu.hk/en/node/2602", kind: "research" },
       { label: "《剑桥中国史·建文、永乐、洪熙、宣德朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/chienwen-yunglo-hunghsi-and-hsuante-reigns-13991435/6FC498D410BCB315B73DFD4CC6B96A6A", kind: "research" },
       {
         label: "《明史·仁宗纪》",
@@ -1346,7 +1368,8 @@ window.transitionMiddle = [
     ],
     sources: [
       { label: '故宫博物院《戚继光》', href: 'https://www.dpm.org.cn/court/figure/104028.html' },
-      { label: '厦门大学民间历史文献研究中心《明清时期的漳州月港》', href: 'https://crlhd.xmu.edu.cn/info/1037/76582.htm' },
+      { label: '厦门大学民间历史文献研究中心《明清时期的漳州月港》', href: 'https://crlhd.xmu.edu.cn/info/1037/76582.htm', kind: 'research' },
+      { label: '《剑桥战争史·明朝与周边政权的军事冲突》', href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-war/ming-conflicts-with-its-neighbors-13681644/C7B9AB4CD2901ED7791AAD358590C0EA", kind: 'research' },
     ],
   },
   {
@@ -1374,6 +1397,8 @@ window.transitionMiddle = [
       { label: '明代边费、税收与财政压力', href: '../index.html#chapter/research-late-ming-crisis' },
     ],
     sources: [
+      { label: "《〈俺答汗传〉所见十六世纪右翼蒙古物资流通》", href: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002875007", kind: "research" },
+      { label: "《朝贡之外：明帝国的对外政策工具》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/much-more-than-tribute-the-foreign-policy-instruments-of-the-ming-empire/6CBCE3B8D008A12B07EED9098E55AAAD/share/a3c4dd304b261b47e9a434a3945a04a15e493dc8", kind: "research" },
       { label: '《明史》卷二百二十二《王崇古传》', href: 'https://zh.wikisource.org/wiki/明史/卷222' },
       { label: '《明史》卷三百二十七《鞑靼传》', href: 'https://zh.wikisource.org/wiki/明史/卷327' },
     ],
@@ -1440,6 +1465,8 @@ window.transitionMiddle = [
       { label: '清军入关前后的疆域图', href: '../geography/index.html#chapter/ming-qing' },
     ],
     sources: [
+      { label: "Kenneth Swope《龙头蛇尾：明朝与第一次东亚大战》", href: "https://www.oupress.com/9780806185040/a-dragons-head-and-a-serpents-tail/", kind: "research" },
+      { label: "Kenneth Swope《万历皇帝与明朝援朝战争》", href: "https://www.cambridge.org/core/journals/international-journal-of-asian-studies/article/abs/wanli-emperor-and-ming-chinas-defence-of-korea-against-japan/4FF66FAA777554179BF8B5CEFE96E65F", kind: "research" },
       { label: '《朝鲜王朝实录·宣祖实录》所载收复平壤奏本', href: 'https://sillok.history.go.kr/popup/print.do?gubun=chn&id=kna_12602010_006' },
       { label: '韩国国史编纂委员会馆藏文献选编《国朝史》', href: 'https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_p111r_0010_0150_0180' },
     ],

@@ -30,6 +30,7 @@ window.transitionLate = [
       { label: "明清易代中的北京与扬州", href: "../index.html#moment/qing-transition" },
     ],
     sources: [
+      { label: "Frederic Wakeman《洪业》", href: "https://www.ucpress.edu/books/the-great-enterprise-volume-1/hardcover", kind: "research" },
       { label: "故宫博物院《清廷迁都北京》", href: "https://www.dpm.org.cn/court/event/159873.html" },
       { label: "故宫博物院顺治朝大事年表", href: "https://www.dpm.org.cn/court/lineage/226262.html" },
     ],
@@ -58,6 +59,7 @@ window.transitionLate = [
     ],
     read: [{ label: "南明诸政权的竞争与联合", href: "../index.html#chapter/research-qing-conquest-and-southern-ming" }],
     sources: [
+      { label: "Lynn Struve《剑桥中国史·南明》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-ming-16441662/97FA570559404A627906FBF78D0C3A09", kind: "research" },
       { label: "故宫博物院《南明弘光政权及其覆灭》", href: "https://www.dpm.org.cn/court/event/159031.html" },
       { label: "故宫博物院《南明政权的兴亡》", href: "https://www.dpm.org.cn/court/event/159928.html" },
     ],
@@ -113,6 +115,7 @@ window.transitionLate = [
     ],
     read: [{ label: "清初征战与治理", href: "../index.html#chapter/research-qing-conquest-and-southern-ming" }],
     sources: [
+      { label: "《施琅“台湾归还荷兰”密议》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f989efbe640189f36892b401a5", kind: "research" },
       { label: "故宫博物院藏《平定三逆方略》", href: "https://www.dpm.org.cn/ancient/mingqing/163983.html" },
       { label: "故宫博物院《平定三藩》", href: "https://www.dpm.org.cn/court/event/160317.html" },
       { label: "金门地方志所载郑经与耿精忠", href: "https://cabkc.kinmen.gov.tw/uploads/files/202304/ddcac480-e969-4887-89bb-91898049b65e.pdf#page=3" },
@@ -141,6 +144,8 @@ window.transitionLate = [
     ],
     read: [{ label: "郑氏与清廷在台湾的交接", href: "../index.html#moment/qing-zheng-taiwan" }],
     sources: [
+      { label: "《1683年台湾弃留议的政治过程及其历史叙事的流变》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98c8f49c7018ca445686006cb", kind: "research" },
+      { label: "《兵屯与更番：1680年代台湾驻军的讨论》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f99e0b3204019e3dc790d605b3", kind: "research" },
       { label: "澎湖地方志的施琅、刘国轩与郑氏归降纪事", href: "https://www.penghu.gov.tw/ch/home.jsp?id=10160" },
       { label: "台湾文献馆史蹟陈列的清代设府沿革", href: "https://www.th.gov.tw/CP/104/176/" },
     ],
@@ -168,6 +173,7 @@ window.transitionLate = [
     ],
     read: [{ label: "在尼布楚谈定边界", href: "../index.html#moment/qing-nerchinsk" }],
     sources: [
+      { label: "《尼布楚条约的翻译与十七世纪清俄外交》", href: "https://journals.univie.ac.at/index.php/jeacs/article/view/10065", kind: "research" },
       { label: "《尼布楚议界条约》文本", href: "https://worldjpn.net/documents/texts/pw/16890827.T1C.html" },
       { label: "故宫博物院《中俄尼布楚条约》", href: "https://www.dpm.org.cn/lemmas/241561.html" },
     ],
@@ -195,6 +201,7 @@ window.transitionLate = [
     ],
     read: [{ label: "沿税票和粮运读清代地丁税", href: "../index.html#reading/guided-qing-land-poll-tax" }],
     sources: [
+      { label: "曾小萍《州县官的银两》", href: "https://publishing.cdlib.org/ucpressebooks/public/book/the-magistrate-s-tael-rationalizing-fiscal-reform-in-eighteenth-century-ch-ing-china.html", kind: "research" },
       { label: "《清世宗实录》卷十一所载直隶摊丁奏准", href: "https://www.shidianguji.com/zh/book/LS0027/chapter/1kens54i0uux5" },
       { label: "中国人民大学学报《清代定额化赋税制度的建立》", href: "https://xuebao.ruc.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=10468" },
     ],
@@ -290,6 +297,7 @@ window.transitionLate = [
       { label: "十三行怎样把茶瓷卖到海岸另一端", href: "../index.html#moment/qing-canton-trade" },
     ],
     sources: [
+      { label: "《十八世纪中国怎样管理对外商的债务》", href: "https://www.cambridge.org/core/journals/journal-of-global-history/article/empire-of-impartiality-managing-indebtedness-to-foreigners-in-eighteenthcentury-china/E1535F250E1D87BF527EC8F7F37E4F59", kind: "research" },
       { label: "Paul A. Van Dyke《广州贸易：华南海岸的生活与商业》", href: "https://press.uchicago.edu/ucp/books/book/distributed/C/bo37848884.html", kind: "research" },
       { label: "广州大学广州十三行研究中心《清宫十三行档案目录》乾隆朝", href: "https://hongmerchant.gzhu.edu.cn/info/1131/1355.htm" },
       { label: "广东省博物馆广州贸易展陈所据藏品与档案", href: "https://www.gdmuseum.org.cn/cn/col48/15364" },
@@ -410,6 +418,7 @@ window.transitionLate = [
       { label: "从虎门销烟读到五口通商", href: "../index.html#moment/late-first-opium-war" },
     ],
     sources: [
+      { label: "Stephen Platt《帝国黄昏：鸦片战争的起源》", href: "https://penguinrandomhouselibrary.com/book/?isbn=9780345803023", kind: "research" },
       { label: "中国国家博物馆藏《虎门销烟完竣折》", href: "https://www.chnmuseum.cn/portals/0/web/zt/fuxing/picture_atc_19.html" },
       { label: "英国国家档案馆中英贸易档案及《南京条约》", href: "https://www.nationalarchives.gov.uk/education/teaching-resources/hong-kong-and-the-opium-wars/" },
     ],
@@ -439,6 +448,7 @@ window.transitionLate = [
       { label: "沿港口和条文读开港与内战", href: "../index.html#chapter/research-late-qing-treaty-ports" },
     ],
     sources: [
+      { label: "Stephen Platt《帝国黄昏：鸦片战争的起源》", href: "https://penguinrandomhouselibrary.com/book/?isbn=9780345803023", kind: "research" },
       { label: "香港政府档案处所载《南京条约》影印本", href: "https://www.grs.gov.hk/ws/english/resource/interesting_historical_documents/Interesting_historical_documents/Interesting_historical_documents_2.html" },
       { label: "东京大学东洋文化研究所数据库《南京条约》英文文本", href: "https://worldjpn.net/documents/texts/pw/18420829.T1E.html" },
       { label: "故宫博物院《签订〈南京条约〉》", href: "https://www.dpm.org.cn/court/event/157696.html" },
@@ -559,6 +569,7 @@ window.transitionLate = [
     ],
     read: [{ label: "从造船办厂到甲午战败", href: "../index.html#chapter/research-late-qing-industry-and-defense" }],
     sources: [
+      { label: "Benjamin Elman《海战与自强改革》", href: "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/naval-warfare-and-the-refraction-of-chinas-selfstrengthening-reforms-into-scientific-and-technological-failure-18651895/2DA618E4320055E8EA2488B97A4A2DDD", kind: "research" },
       { label: "福州市政府整理的船政奏折与创办经过", href: "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm" },
       { label: "中国国家博物馆藏左宗棠相关文书", href: "https://www.chnmuseum.cn/zp/zpml/201812/t20181218_24828.shtml" },
       { label: "福州文史所载日意格与马尾、横须贺造船厂", href: "https://zx.fuzhou.gov.cn/zz/gzwh/wszlhxxxcwyh/fzws/202101/P020210113404430748536.pdf#page=45" },
@@ -654,6 +665,7 @@ window.transitionLate = [
     ],
     read: [{ label: "甲午战败与《马关条约》", href: "../index.html#moment/late-sino-japanese-war" }],
     sources: [
+      { label: "S. C. M. Paine《甲午战争·战后东亚外交》", href: "https://www.cambridge.org/core/books/abs/sinojapanese-war-of-18941895/settlement-the-modern-era-in-far-eastern-diplomacy/3EEE202A07650FC19FB3DEDFA80027A7", kind: "research" },
       { label: "日本国立公文书馆所藏《马关条约》", href: "https://www.archives.go.jp/learning/archive_collection_9/collection_3/" },
       { label: "日本亚洲历史资料中心所藏朝鲜出兵记录", href: "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/about/p002.html" },
       { label: "威海地方资料所载丁汝昌与北洋舰队", href: "https://www.weihai.gov.cn/art/2021/1/22/art_58901_3536345.html" },
@@ -682,6 +694,7 @@ window.transitionLate = [
     ],
     read: [{ label: "百日维新留下了一所大学堂", href: "../index.html#moment/late-hundred-days" }],
     sources: [
+      { label: "Rebecca Karl、Peter Zarrow 编《重思1898年改革时期》", href: "https://www.jstor.org/stable/j.ctt1tfjcx6", kind: "research" },
       { label: "故宫博物院藏《杰士上书汇录》", href: "https://www.dpm.org.cn/ancient/mingqing/148423.html" },
       { label: "故宫博物院光绪朝大事年表", href: "https://www.dpm.org.cn/court/lineage/226254.html" },
     ],
@@ -833,6 +846,7 @@ window.transitionLate = [
       { label: "预备立宪、铁路与辛亥", href: "../index.html#chapter/research-late-qing-constitutional-change" },
     ],
     sources: [
+      { label: "Joseph Esherick《改革与革命：中国1911年湖南和湖北》", href: "https://press.umich.edu/Books/R/Reform-and-Revolution-in-China", kind: "research" },
       { label: "1908年《政治官报》所刊《钦定宪法大纲》", href: "https://zh.wikisource.org/zh-hans/大清國欽定憲法大綱" },
       { label: "故宫博物院藏大纲用印及光绪朝制度条目", href: "https://www.dpm.org.cn/collection/seal/233584.html" },
       { label: "《申报》1908年8月28日所载立宪折", href: "https://zh.wikisource.org/zh-hans/申报/1908/08/28" },
@@ -926,6 +940,7 @@ window.transitionLate = [
       { label: "共和试验与中央地方矛盾", href: "../index.html#chapter/research-republic-constitution-and-mobilization" },
     ],
     sources: [
+      { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA", kind: "research" },
       { label: "美国外交档案所载1913年4月27日签约与国会争议电报", href: "https://history.state.gov/historicaldocuments/frus1913/d196" },
       { label: "美国驻华使馆有关首届国会的报告", href: "https://history.state.gov/historicaldocuments/frus1914/d55" },
       { label: "中研院近史所研究《民国初年的国会》", href: "https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_997.pdf#page=58" },
@@ -954,6 +969,7 @@ window.transitionLate = [
     ],
     read: [{ label: "共和试验、公共舆论与北伐", href: "../index.html#chapter/research-republic-constitution-and-mobilization" }],
     sources: [
+      { label: "Clemens Büttner《护国战争与军阀政治的思想基础》", href: "https://journals.sagepub.com/doi/10.1177/00977004231153331", kind: "research" },
       { label: "中国国家博物馆藏蔡锷的指挥刀", href: "https://www.chnmuseum.cn/zp/zpml/gmww/202112/t20211214_253189.shtml" },
       { label: "美国外交档案所收1915年中日交涉文本", href: "https://history.state.gov/historicaldocuments/frus1915/d154" },
     ],

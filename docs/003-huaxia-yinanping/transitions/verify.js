@@ -174,6 +174,17 @@ function verify() {
       for (const field of storyFields) check(typeof row[field] === 'string' && row[field].trim(), `${row.id}: missing ${field}`);
       for (const field of ['people', 'neighbors', 'read', 'sources']) check(Array.isArray(row[field]), `${row.id}: missing ${field}`);
       unique(row.people, `${row.id} people`);
+      check(row.sources.length >= 3, `${row.id}: fewer than three sources`);
+      unique(row.sources.map(({ href }) => href), `${row.id} source URLs`);
+      for (const source of row.sources) {
+        check(nonempty(source?.label) && nonempty(source?.href), `${row.id}: incomplete source`);
+      }
+      if (['founding', 'peak', 'collapse'].includes(row.phase)) {
+        for (const field of ['rise', 'turn']) {
+          check(row[field].length >= 150 && row[field].length <= 250, `${row.id}: ${field} must be 150–250 characters`);
+        }
+        check(row.sources.some(({ kind }) => kind === 'research'), `${row.id}: missing research citation`);
+      }
       check(Object.hasOwn(analysis.phases, row.phase), `${row.id}: invalid phase`);
       const hasFactors = Array.isArray(row.factors) && row.factors.length >= 1 && row.factors.length <= 3;
       check(hasFactors, `${row.id}: expected one to three factors`);
@@ -194,6 +205,9 @@ function verify() {
       }
     });
   }
+  const storySources = entries.flatMap(({ sources }) => sources);
+  const researchCount = storySources.filter(({ kind }) => kind === 'research').length;
+  check(researchCount / storySources.length >= .2, 'less than 20% of story sources classified as research');
   unique(handovers.map(({ entry }) => entry), 'handover story assignments');
   for (const { id, entry, before, after } of handovers) {
     for (const ref of [entry, ...before, ...after]) check(entryIds.has(ref), `${id}: missing story ${ref}`);
