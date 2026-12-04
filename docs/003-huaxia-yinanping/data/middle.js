@@ -1,6 +1,27 @@
 /* 秦汉至元。日期是事件、文本成书或器物所处的年代。 */
 window.HISTORY_PARTS.push({
   sources: {
+    midSecondLiyeDispatch: ["简牍释读｜张显成、唐强对里耶秦简义陵用度文书的缀合与流转复原","https://wxs.swu.edu.cn/info/1025/1455.htm"],
+    midSecondTerracottaExcavation: ["发掘访谈｜秦始皇帝陵博物院二号坑跪射俑及原有彩绘","https://www.bmy.com.cn/news/news/1424.html"],
+    midSecondSimaHanshu: ["传世史书｜《汉书·司马迁传》太史家学、李陵案与《报任安书》","https://zh.wikisource.org/wiki/漢書/卷062"],
+    midSecondBanZhaoShitong: ["古代史学评论｜刘知几《史通·古今正史》班昭奉诏校叙《汉书》","https://www.shidianguji.com/zh/book/SBCK049/chapter/1j712s2bjtbtf_64"],
+    midSecondCaiHouhanshu: ["传世史书｜《后汉书·蔡伦传》造纸用料与元兴元年上呈","https://zh.wikisource.org/wiki/後漢書/卷78"],
+    midSecondCeladonPigsty: ["实物释读｜萧山博物馆藏西晋越窑青瓷猪圈","https://z.hangzhou.com.cn/2020/rwwhql/content/content_7749885.htm"],
+    midSecondJinYuan: ["传世史书｜《晋书·元帝纪》司马睿镇建邺、称晋王和即帝位","https://zh.wikisource.org/wiki/晉書/卷006"],
+    midSecondWeiXiaowen: ["传世史书｜《魏书·高祖纪下》迁洛与朝廷改俗","https://zh.wikisource.org/wiki/魏書/卷7下"],
+    midSecondSuiChen: ["传世史书｜《隋书·高祖纪下》平陈与江南安抚","https://zh.wikisource.org/wiki/隋書/卷02"],
+    midSecondZhenguanRemonstrance: ["传世政论｜《贞观政要》卷二《任贤》《求谏》","https://zh.wikisource.org/wiki/貞觀政要/卷02"],
+    midSecondTuboWedding: ["传世史书｜《旧唐书·吐蕃传上》文成公主联姻与河源迎接","https://zh.wikisource.org/zh-hant/舊唐書/卷196上"],
+    midSecondTangCamel: ["器物馆藏｜陕西历史博物馆唐三彩载乐骆驼俑","https://www.sxhm.com/collections/detail/509.html"],
+    midSecondLiuYiText: ["传奇原文｜《太平广记》卷四一九《柳毅》","https://zh.wikisource.org/wiki/太平廣記/卷第419"],
+    midSecondSongJiaozi: ["传世史书｜《宋史·食货志》四川民间交子与官置交子务","https://zh.wikisource.org/wiki/宋史/卷181"],
+    midSecondBiShengText: ["技术笔记原文｜沈括《梦溪笔谈》卷十八《技艺》毕昇活版","https://zh.wikisource.org/wiki/夢溪筆談/卷18"],
+    midSecondWangSongshi: ["传世史书｜《宋史·王安石传》青苗、免役及提举官","https://zh.wikisource.org/wiki/宋史/卷327"],
+    midSecondJinshiCatalogue: ["南宋书目｜陈振孙《直斋书录解题》卷八著录《金石录》","https://zh.wikisource.org/wiki/直齋書錄解題/卷八"],
+    midSecondGuoYuanshi: ["传世史书｜《元史·郭守敬传》仪器、各地观测与授时历","https://zh.wikisource.org/wiki/元史/卷164#郭守敬"],
+    midSecondYuanCurrency: ["传世史书｜《元史·食货志·钞法》至元钞发行与折比","https://zh.wikisource.org/wiki/元史/卷093#鈔法"],
+    midSecondDouEPlay: ["戏曲原文｜关汉卿《窦娥冤》第三折","https://zh.wikisource.org/wiki/竇娥冤"],
+    midSecondWangFarmbookText: ["技术文献原文｜王祯《农书》卷二十二《造活字印书法》","https://zh.wikisource.org/wiki/王禎農書/卷二十二"],
     bfYongchuQiang: ["传世史书｜《后汉书·西羌传》：征发、四郡迁治、逃散与回迁","https://zh.wikisource.org/wiki/後漢書/卷87"],
     bfYongchuAn: ["传世史书｜《后汉书·安帝纪》：战事、灾荒与朝廷诏令","https://zh.wikisource.org/wiki/後漢書/卷5#安帝"],
     bfYongchuYu: ["传世史书｜《后汉书·虞诩传》：弃凉州之议与武都招还","https://zh.wikisource.org/wiki/後漢書/卷58#虞詡"],
@@ -100,14 +121,14 @@ window.HISTORY_PARTS.push({
           lead: '湖南里耶出土的秦简，把历史拉到普通户籍和基层文书上。',
           story: '现代考古在里耶古城的一口井中发现大批秦简。木片上留下洞庭郡迁陵县的户籍、赋税、物产、邮递与司法信息。有的封检写着文书该送往何地、通过什么邮传方式投递。许多在大事年表上不留姓名的户员、吏员和邮人，由此进入历史视野。',
           value: '简牍提供了郡县制在一处地方实际如何运转的证据，也补出传世史书遗漏的洞庭郡。',
-          sources: ['midLiye'], tags: ['简牍', '档案', '户籍', '邮驿', '制度']
+          sources: ['midLiye', 'midSecondLiyeDispatch'], tags: ['简牍', '档案', '户籍', '邮驿', '制度']
         },
         {
           id: 'terracotta-army', date: '公元前3世纪后期', title: '陵园里的陶制军阵', type: '考古发现',
           lead: '威风凛凛的兵马俑，也是一批工匠共同完成的大工程。',
           story: '骊山北麓的秦始皇陵有陵冢、陪葬坑等多类遗迹。陶俑坑内列有步兵、车马等不同角色，陶塑衣甲和姿态呈现军阵组织，实际出土的兵器又提供了专门的技术证据。今天看到的俑多呈陶土色，许多在埋藏前曾有彩绘。',
           value: '陶俑让军队、礼制和手工业组织能用实物互相印证，原有彩绘也提示了出土状态与初制样貌的差别。',
-          sources: ['midQinTomb'], tags: ['兵马俑', '雕塑', '秦始皇', '手工业']
+          sources: ['midQinTomb', 'midSecondTerracottaExcavation'], tags: ['兵马俑', '雕塑', '秦始皇', '手工业']
         },
         {
           id: 'dazexiang-uprising', date: '公元前209年', title: '陈胜、吴广在大泽乡起事', type: '历史事件',
@@ -142,21 +163,21 @@ window.HISTORY_PARTS.push({
           lead: '帝王、将相、商人、刺客，都能在同一部史书里留下篇章。',
           story: '司马迁继承父亲司马谈修史的愿望，任太史令并利用长期积累的文献和见闻。因李陵事件获罪后，他仍继续写作。全书把本纪、表、书、世家和列传结合起来，既梳理年代和制度，也通过人物的选择组织叙事。',
           value: '《史记》奠立纪传体史书的重要范式。司马迁的选择和写法本身，也是理解这部史书的一层史料。',
-          sources: ['midShiji'], tags: ['司马迁', '史记', '文献', '历史书写']
+          sources: ['midShiji', 'midSecondSimaHanshu'], tags: ['司马迁', '史记', '文献', '历史书写']
         },
         {
           id: 'ban-zhao-hanshu', date: '公元1世纪末—2世纪初', title: '班昭参与完成《汉书》', type: '历史人物',
           lead: '一位女性学者进入皇家藏书机构，接续家族的修史工作。',
           story: '班固去世后，《汉书》仍有部分未完成，班昭奉命入东观续修。她还曾向宫廷女性讲授经史，并撰《女诫》。她得以参与史书编纂和教学的经历，与《女诫》呈现的家内行为规范相互参照，让后人看到东汉女性知识活动和性别秩序的复杂面貌。',
           value: '班昭让人看到史书背后具体的学术劳动，也为研究东汉女性的教育机会、规范和处境提供了线索。',
-          sources: ['midBanZhao'], tags: ['班昭', '汉书', '女性', '文献', '教育']
+          sources: ['midBanZhao', 'midSecondBanZhaoShitong'], tags: ['班昭', '汉书', '女性', '文献', '教育']
         },
         {
           id: 'cai-lun-paper', date: '公元105年', title: '蔡伦改进造纸', type: '历史人物',
           lead: '树皮、麻头、破布和旧渔网也能变成书写材料。',
           story: '《后汉书》记载，东汉蔡伦以树皮、麻头、旧布、渔网等原料造纸，制成品于105年上呈朝廷。西汉遗址也发现了更早的纸类遗物，因此蔡伦通常被视为重要的改进者与推广者。纸张普及经历了较长时间，简牍与帛书仍与纸并存。',
           value: '书写材料的改变降低了大量复制和携带文字的成本，也为后来的印刷和书籍传播积累了条件。',
-          sources: ['midPaper'], tags: ['蔡伦', '造纸术', '四大发明', '技术', '文献']
+          sources: ['midPaper', 'midSecondCaiHouhanshu'], tags: ['蔡伦', '造纸术', '四大发明', '技术', '文献']
         },
         {
           id: "qin-han-yongchu-relocation", date: "107—118年，后续至129年", title: "东汉永初西北战事与边郡内迁", type: "历史事件",
@@ -213,14 +234,14 @@ window.HISTORY_PARTS.push({
           lead: '灯座、香熏和壶的模样，给长江一带的日常生活留了影。',
           story: '孙吴墓葬中有熊形青瓷灯、羊形烛台，西晋墓葬还出土猪圈、鸡笼形青瓷明器。这个时期南方青瓷的胎釉、造型与烧制不断成熟。明器按照丧葬观念加以选择和缩小，仍能与生活器具互证，从而看见照明、饲养和居室陈设的若干细节。',
           value: '当政治文献以战事为主时，器物为了解工匠技术、家庭日用和丧葬中的生活想象提供了另一条路。',
-          sources: ['midThree'], tags: ['青瓷', '手工业', '生活', '考古']
+          sources: ['midThree', 'midSecondCeladonPigsty'], tags: ['青瓷', '手工业', '生活', '考古']
         },
         {
           id: 'eastern-jin-migration', date: '公元4世纪初起', title: '渡江之后，建康成为都城', type: '历史事件',
           lead: '北方战乱使许多家庭渡过长江，迁入地也因此发生变化。',
           story: '西晋内争和北方战乱使统治失稳，司马睿渡江后以建康为政治中心，317年建立东晋，次年称帝。迁入江南的人中有士族，也有农民和工匠。安置、编户与争取土地带来矛盾，移民与本地社会的长期交织也带动了部分地区的开发。',
           value: '人口流动解释了江南为何能在后来的经济史中占据更重要的位置。迁徙同时意味着劳作、身份和家庭关系的改变。',
-          sources: ['midThree'], tags: ['东晋', '建康', '人口南迁', '江南']
+          sources: ['midThree', 'midSecondJinYuan'], tags: ['东晋', '建康', '人口南迁', '江南']
         },
         {
           id: 'fei-river-battle', date: '公元383年', title: '淝水之战后的南北格局', type: '历史事件',
@@ -241,7 +262,7 @@ window.HISTORY_PARTS.push({
           lead: '都城从平城移到洛阳，也把宫廷带入一场深刻的制度变化。',
           story: '北魏孝文帝推动迁洛，并调整朝廷语言、冠服、姓氏和贵族婚姻等制度。拓跋皇族改姓元，洛阳墓志所见的一些姓氏和官职可以与传世史书对照。宫廷变革为不同人群参与共同政治秩序创造条件，也改变了他们原有的利益与身份。',
           value: '政治中心、礼仪和社会认同会互相影响。政策在宫廷与各地落地的程度也可能不同。',
-          sources: ['midThree'], tags: ['孝文帝', '北魏', '洛阳', '制度', '族群交流']
+          sources: ['midThree', 'midSecondWeiXiaowen'], tags: ['孝文帝', '北魏', '洛阳', '制度', '族群交流']
         },
         {
           id: 'mulan-ballad', date: '多联系北朝语境，成篇年代有争议', title: '木兰从军的歌谣', type: '神话传说',
@@ -277,7 +298,7 @@ window.HISTORY_PARTS.push({
           lead: '三百多年反复分合之后，南北重新归于同一个朝廷。',
           story: '杨坚于581年取代北周建立隋，八年后隋军渡江灭陈。新朝在更大范围调整郡县管理、财政和法律，也吸收此前南北两地的制度经验。南北社会恢复并形成更紧密联系，需要继续处理官员安置、粮食运输、户籍和赋役等日常事务。',
           value: '政权统一在某一年发生，社会制度的整合则延续更久。隋的大量制度与交通建设为唐所承接。',
-          sources: ['midTang'], tags: ['隋文帝', '杨坚', '南北统一', '制度']
+          sources: ['midTang', 'midSecondSuiChen'], tags: ['隋文帝', '杨坚', '南北统一', '制度']
         },
         {
           id: 'sui-grand-canal', date: '公元605年起', title: '把旧河道连成隋代大运河', type: '历史事件',
@@ -291,7 +312,7 @@ window.HISTORY_PARTS.push({
           lead: '宫廷夺权之后，唐太宗面对的是重新组织国家和稳定社会。',
           story: '李世民在玄武门之变后成为皇帝，贞观年间以恢复生产、整顿官政和任用人才稳固统治。魏征等人的谏议以不同形式进入文献。贞观政治常被后代用作治国典范，留下的劝诫故事同时反映了后人对君臣关系的期待。',
           value: '贞观的治国经验与后世对它的政治记忆可以一起读。讨论纳谏、制度和休养时，也应注意故事如何定型。',
-          sources: ['midTang'], tags: ['李世民', '唐太宗', '魏征', '贞观', '制度']
+          sources: ['midTang', 'midSecondZhenguanRemonstrance'], tags: ['李世民', '唐太宗', '魏征', '贞观', '制度']
         },
         {
           id: 'xuanzang-journey', date: '公元7世纪上半叶', title: '玄奘西行与译经', type: '历史人物',
@@ -305,7 +326,7 @@ window.HISTORY_PARTS.push({
           lead: '一场政治联姻，在唐蕃文献和后世记忆中留下了不同形象。',
           story: '吐蕃赞普松赞干布与唐宗室女文成公主联姻，唐廷派李道宗护送，吐蕃派使者迎接。婚姻是当时政治往来的一环，唐与吐蕃后来仍有战争和会盟。关于公主带去种子、工艺与佛像的许多细节，见于不同时间形成的文献与传说。',
           value: '联姻可以作为认识唐与吐蕃关系的入口。比较不同来源，也能看到历史人物怎样进入地方文化记忆。',
-          sources: ['midTangTibet'], tags: ['文成公主', '松赞干布', '吐蕃', '交流']
+          sources: ['midTangTibet', 'midSecondTuboWedding'], tags: ['文成公主', '松赞干布', '吐蕃', '交流']
         },
         {
           id: 'wu-zetian-zhou', date: '公元690年—705年', title: '武则天称帝，改国号为周', type: '历史人物',
@@ -319,7 +340,7 @@ window.HISTORY_PARTS.push({
           lead: '唐三彩、金银器与海外瓷货，把工匠和远方市场联系起来。',
           story: '唐代墓葬出土的三彩载乐骆驼俑，将乐舞和商旅形象做成一组陶塑。长安的市集汇集不同来处的货物，关中金银器也可见西亚风格与本地工艺结合。与此同时，越窑青瓷、邢窑白瓷及长沙窑釉下彩瓷体现各产区不同的技术选择。',
           value: '贸易运输的不仅有货物，还有材料、图案和制作办法。用几类器物对照，可以看见同一时代内部的地区差异。',
-          sources: ['midTang'], tags: ['长安', '唐三彩', '丝绸之路', '瓷器', '手工业']
+          sources: ['midTang', 'midSecondTangCamel'], tags: ['长安', '唐三彩', '丝绸之路', '瓷器', '手工业']
         },
         {
           id: 'li-bai-poet-and-traveller', date: '公元8世纪中叶', title: '李白入长安，又远游江湖', type: '历史人物',
@@ -347,7 +368,7 @@ window.HISTORY_PARTS.push({
           lead: '岸边一封求救信，把现实中的不平带入了龙宫世界。',
           story: '李朝威《柳毅传》里，书生柳毅遇见受夫家欺凌的洞庭龙女，应允为她向龙宫传书。想象中的水族世界承载着人间的婚姻与信义问题。唐代传奇流传至后世，金代的一面青铜镜便把龙女求助、柳毅相见的瞬间铸成了图像。',
           value: '从小说到金代铜镜，可以追踪同一个故事怎样跨地区、跨媒介流传，也能读到民间对互助和婚姻处境的想象。',
-          sources: ['midLiuYi'], tags: ['柳毅传书', '唐传奇', '龙女', '文学', '民间传说']
+          sources: ['midLiuYi', 'midSecondLiuYiText'], tags: ['柳毅传书', '唐传奇', '龙女', '文学', '民间传说']
         },
         {
           id: 'diamond-sutra-print', date: '公元868年', title: '敦煌有纪年的《金刚经》印本', type: '考古发现',
@@ -446,7 +467,7 @@ window.HISTORY_PARTS.push({
           lead: '一张写有金额的凭证，减轻了成串搬运铁钱的麻烦。',
           story: '宋代四川一些商人以纸券结算，交子的出现与当地用钱习惯和大量交易有关。其信用先由经营者维持，后来官府接管发行。不同地区、不同政权此后陆续出现纸币。纸面数额能否兑现、纸券流通到哪里，都关系到人们接受它的意愿。',
           value: '交子展示了货币怎样从运输成本和信用需求中生长出来，也让人理解政府发行和商民信任为何都重要。',
-          sources: ['midSong'], tags: ['交子', '纸币', '四川', '技术', '贸易']
+          sources: ['midSong', 'midSecondSongJiaozi'], tags: ['交子', '纸币', '四川', '技术', '贸易']
         },
         {
           id: 'tangut-script-and-state', date: '公元1036年—1038年', title: '元昊立国与西夏文字', type: '社会文化',
@@ -460,14 +481,14 @@ window.HISTORY_PARTS.push({
           lead: '一个字一枚字模，拆开之后可以重新拼出另一页。',
           story: '据沈括《梦溪笔谈》，毕昇把字刻在胶泥上烧成活字，需要时把字模排成整版，印完后拆开收存。可反复使用是这种做法的长处，准备大量字模、检字和排版也耗费工夫。面对不同印量和重印需求，活字与雕版在后世长期并用。',
           value: '技术的适用范围取决于用它的人如何工作。毕昇的做法把制作文字和组合版面分开，是印刷史的重要创新。',
-          sources: ['midBiSheng'], tags: ['毕昇', '沈括', '梦溪笔谈', '活字印刷', '四大发明', '技术']
+          sources: ['midBiSheng', 'midSecondBiShengText'], tags: ['毕昇', '沈括', '梦溪笔谈', '活字印刷', '四大发明', '技术']
         },
         {
           id: 'wang-anshi-reforms', date: '公元1069年起', title: '王安石的新法走到县里', type: '历史人物',
           lead: '朝廷希望理财富国，农户遇到的是贷款、利息和差役的变化。',
           story: '宋神宗支持王安石推行新法，青苗、免役等措施先后实施。青苗法试图动用公家钱谷，在农业生产缺粮缺钱的季节放贷。争议涉及财政、借贷与地方执行。朝廷官员写下大量奏议，一些地方还设专门官员负责推行。',
           value: '同一项政策在朝廷文字里是财政设计，在农户生活里是具体的负担和机会。两者都要放进历史分析。',
-          sources: ['midWang'], tags: ['王安石', '宋神宗', '青苗法', '改革', '财政']
+          sources: ['midWang', 'midSecondWangSongshi'], tags: ['王安石', '宋神宗', '青苗法', '改革', '财政']
         },
         {
           id: "song-dai-viet-yongzhou", date: "1075—1077年", title: "北宋与大越李朝交战：钦、廉、邕失守", type: "历史事件",
@@ -502,7 +523,7 @@ window.HISTORY_PARTS.push({
           lead: '战乱里，搬不走的书和器物一件件被迫放下。',
           story: '李清照与赵明诚曾共同搜集书画、古器和碑刻拓本。北宋末年的战乱与迁徙，使收藏多次离散。《金石录后序》中，李清照写到转移物件时如何取舍，也记下旧日阅读与相聚的时刻。书籍、文物和个人记忆因此有了共同的去向。',
           value: '私人记述提供了王朝大事之外的证据，也保留知识收藏者如何应付避难与物资限制的一手感受。',
-          sources: ['midLiQingzhao'], tags: ['李清照', '赵明诚', '金石录', '女性', '文献', '人口迁移']
+          sources: ['midLiQingzhao', 'midSecondJinshiCatalogue'], tags: ['李清照', '赵明诚', '金石录', '女性', '文献', '人口迁移']
         },
         {
           id: 'yue-fei-southern-song', date: '公元1130年代—1142年', title: '岳飞、宋金战事与议和', type: '历史人物',
@@ -545,14 +566,14 @@ window.HISTORY_PARTS.push({
           lead: '同一套历法背后，有观测仪器、不同地区的数据和多人分工。',
           story: '元朝组织改历，郭守敬、王恂、许衡等参与。参与者制作仪器、观测天象、校核资料，再根据实测结果推算节气与历日。新历于1280年告成，次年施行。观测留下的数据和记载如今仍可以被研究者用于重算和复核。',
           value: '《授时历》展示了组织大型观测怎样推进天文技术，制度性的记录又如何让后世检查当时的计算。',
-          sources: ['midGuo'], tags: ['郭守敬', '王恂', '许衡', '授时历', '天文', '技术']
+          sources: ['midGuo', 'midSecondGuoYuanshi'], tags: ['郭守敬', '王恂', '许衡', '授时历', '天文', '技术']
         },
         {
           id: 'yuan-paper-money', date: '公元1287年起', title: '至元宝钞在各路通行', type: '考古发现',
           lead: '纸钞上的票面、印章和防伪条例，合在一起才是一张钱。',
           story: '早期中统钞贬值后，元廷于1287年发行至元通行宝钞。留存的实物印有面额、主管机构和防伪条款，一些文字还记录用钞交纳赋税等规定。统一发行便于跨地区支付，人们愿以多大价值接受纸钞，仍随财政和发行变化。',
           value: '票面文字提供了货币制度的直接证据，也让日常交易的便利与信用危机能放在同一机制中理解。',
-          sources: ['midCash'], tags: ['宝钞', '纸币', '财政', '贸易']
+          sources: ['midCash', 'midSecondYuanCurrency'], tags: ['宝钞', '纸币', '财政', '贸易']
         },
         {
           id: 'yuan-grand-canal', date: '公元13世纪后期', title: '运河改道，把南粮送进大都', type: '历史事件',
@@ -566,14 +587,14 @@ window.HISTORY_PARTS.push({
           lead: '关汉卿把听众熟悉的不平，写成舞台上的烈日与飞雪。',
           story: '元杂剧承接宋杂剧、金院本等表演传统，在城市演出中组织唱词、说白与角色。关汉卿的《窦娥冤》写窦娥遭到错误判决，以血溅白练和六月降雪等情节表达对公道的渴望。戏剧中的超自然桥段可以与当时的司法观念参照阅读。',
           value: '杂剧把法律、伦理和民众情绪带入公共表演。戏剧的唱词、舞台角色和改编史，也帮助理解古代城市娱乐。',
-          sources: ['midSong'], tags: ['关汉卿', '窦娥冤', '元杂剧', '戏曲', '文学']
+          sources: ['midSong', 'midSecondDouEPlay'], tags: ['关汉卿', '窦娥冤', '元杂剧', '戏曲', '文学']
         },
         {
           id: 'wang-zhen-farmbook', date: '公元1313年前后', title: '王祯的农具图和木活字', type: '历史人物',
           lead: '用图记下犁和水车，也用印刷办法让记载更容易流传。',
           story: '王祯编撰《农书》，归纳种植技术，并配有农器图谱。书末的《造活字印书法》记述木活字怎样制作、存放、检取和排印。各地农器的形状和用途可以通过图文对照，印刷工匠使用的操作经验也随书保存下来。',
           value: '一部农书保存了两类工艺知识。它既让农具能被后人比照复原，也说明印刷传播依赖工匠对工序的改进。',
-          sources: ['midFarmbook'], tags: ['王祯', '农书', '农具', '木活字', '农业', '技术']
+          sources: ['midFarmbook', 'midSecondWangFarmbookText'], tags: ['王祯', '农书', '农具', '木活字', '农业', '技术']
         },
         {
           id: 'yuan-blue-white-porcelain', date: '公元14世纪', title: '从景德镇向外流转的元青花', type: '社会文化',

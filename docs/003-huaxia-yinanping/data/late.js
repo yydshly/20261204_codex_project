@@ -1,5 +1,28 @@
 window.HISTORY_PARTS.push({
   sources: {
+    lateByYongleNlc: ["馆藏与修复档案｜国家图书馆《永乐大典》嘉靖副本", "https://www.nlc.cn/pcab/zy/pxjz/20260702_2653756.shtml"],
+    lateByBencaoEditions: ["版本研究｜何广益等《本草纲目》明清版本述要", "https://tjzhongyiyao.tjutcm.edu.cn/html/tjzyy/2017/7/20170709.htm"],
+    lateByWhiteSnakeStory: ["明代话本原文｜《警世通言》卷二十八《白娘子永镇雷峰塔》", "https://zh.wikisource.org/wiki/警世通言/第28卷"],
+    lateByTiangongBnf: ["馆藏版本与图像｜法国国家图书馆藏《天工开物》", "https://heritage.bnf.fr/france-chine/zh-hans/tiangongkaiwu"],
+    lateByYangzhouDiary: ["当事人笔记｜王秀楚《扬州十日记》", "https://zh.wikisource.org/wiki/揚州十日記"],
+    lateByNerchinskTreaty: ["条约录文｜东京大学相关数据库《中俄尼布楚议界条约》", "https://worldjpn.net/documents/texts/pw/16890827.T1C.html"],
+    lateByPuanQuota: ["地方志原文｜《普安州志》卷二十康熙定额前后", "https://www.shidianguji.com/zh/book/LG2QLPAZZ/chapter/1lxyfry7d69t2"],
+    lateByJiangnanLevy: ["地方志原文｜《江南通志》卷六十八丁随田办", "https://zh.wikisource.org/wiki/江南通志_(四庫全書本)/卷068"],
+    lateByCantonOrders: ["地方工艺与实物｜广州广彩作坊、洋行定单及外销器物", "https://www.gzwxb.gov.cn/context/contextId/205854"],
+    lateByRedChamberCopy: ["馆藏抄本｜北京大学图书馆藏庚辰本《脂砚斋重评石头记》", "https://www.lib.pku.edu.cn/3wxbz/34gwxzy/346gcxb/index.htm"],
+    lateByYuanmingyuanPrint: ["同期版画与馆藏说明｜英国国家陆军博物馆藏1860年圆明园图", "https://collection.nam.ac.uk/detail.php?acc=1967-09-83&acc=1967-09-83-65&q=searchType%3Dsimple"],
+    lateByYuanmingyuanProvenance: ["藏品来源研究｜圆明园文物在19世纪伦敦的展售", "https://fokum-jams.org/index.php/jams/article/view/63"],
+    lateByPkuHistory: ["学校校史｜北京大学《京师大学堂与民国初年的北京大学》", "https://www.pku.edu.cn/detail/902.html"],
+    lateByRailHeritage: ["线路与遗存｜首都之窗《京张铁路百年变迁》", "https://www.beijing.gov.cn/renwen/pjsx/201802/t20180227_1874810.html"],
+    lateByCongressArchives: ["档案与同期文本｜上海市档案馆一大会址、纲领和决议", "https://www.shda.gov.cn/dawh/dacq/202607/t20260701_76593.html"],
+    lateByNankaiArchives: ["照片与校务档案｜南开大学档案馆《抗战时期的南开记忆》", "https://archives.nankai.edu.cn/info/1060/1863.htm"],
+    lateByTuResearch: ["科学史研究｜《Discovery and development of artemisinin》", "https://files.sciengine.com/pdfs/0023-074X/grEjeyySfvNoihtwf.pdf"],
+    lateByGaokaoStudy: ["考试史研究｜刘海峰关于1977年报考和录取规模的报告", "https://www.edu.cn/gaokao30_5897/20070717/t20070717_243323.shtml"],
+    lateByGaokaoTicket: ["同期实物｜中国国家博物馆报送的恢复高考准考证", "https://jtt.hunan.gov.cn/jjzdgz/xxds/dsgs/202106/t20210608_19450433.html"],
+    lateByHongKongDeclaration: ["联合声明原文｜1984年中英关于香港问题的联合声明", "https://www.cmab.gov.hk/sc/issues/jd2.htm"],
+    lateByMacaoDeclaration: ["联合声明原文｜1987年中葡关于澳门问题的联合声明", "https://www.mfa.gov.cn/ziliao_674904/1179_674909/200306/t20030626_7946856.shtml"],
+    lateByWtoCommitments: ["审计研究｜美国政府问责局对中国加入世贸组织承诺的分析", "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-03-4/html/GAOREPORTS-GAO-03-4.htm"],
+    lateByBeidouOpening: ["同期报道｜2020年7月31日北斗三号建成暨开通仪式", "https://www.mem.gov.cn/xw/ztzl/xxzl/202007/t20200731_357443.shtml"],
     bfJinanDispatch: ["外交档案｜美国驻日使馆转录日本出兵山东声明","https://history.state.gov/historicaldocuments/frus1928v02/d88"],
     bfJinanReport: ["同期外交报告｜美国驻华公使汇报冲突及中日说法","https://history.state.gov/historicaldocuments/frus1928v02/d98"],
     bfJinanCai: ["中方外交档案目录｜《济案换文》及蔡公时抚恤案","https://aa.archives.gov.tw/ELK/SearchDetailed?SystemID=MDAwMDE3MTc5Mg%3D%3D"],
@@ -98,7 +121,7 @@ window.HISTORY_PARTS.push({
           lead: "借检索单字，读者可在巨型类书里查到散见各书的材料。",
           story: "朱棣下诏组织编纂，学者按韵排列字头，将旧籍中涉及这些字头的材料摘录到一起。许多原书后来失散，部分文字靠《永乐大典》得以保存。嘉靖末年启动重抄，今天所能看到的只是散藏于不同机构的少量副本残卷。",
           value: "这是知识整理本身改变知识命运的例子。数字影像也让分散多地的卷册得以重新对读。",
-          sources: ["lateYongle"], tags: ["古籍", "出版", "文献保存"]
+          sources: ["lateYongle", "lateByYongleNlc"], tags: ["古籍", "出版", "文献保存"]
         },
         {
           id: "ming-zheng-he", date: "1405—1433年", title: "郑和船队驶向印度洋", type: "历史人物",
@@ -133,21 +156,21 @@ window.HISTORY_PARTS.push({
           lead: "同一种药材在不同地方可能有不同的名字与辨认方法。",
           story: "李时珍长期比勘前代本草，搜集药材的名称、形态、产地与用途，并重新安排全书分类。他把来自历代典籍及医药实践的知识汇编成《本草纲目》，金陵刊本于明代后期问世。今天阅读其中关于动植物与矿物的资料，仍可看见当时人认识自然的方式。",
           value: "它留下了古代药物学与博物知识的材料。现代判断药物效果还须依赖相应安全性与临床证据。",
-          sources: ["lateBencao"], tags: ["李时珍", "本草", "医药史"]
+          sources: ["lateBencao", "lateByBencaoEditions"], tags: ["李时珍", "本草", "医药史"]
         },
         {
           id: "ming-white-snake", date: "明代话本，明清间续有改编", title: "白娘子为何被镇在雷峰塔下", type: "神话传说",
           lead: "同一个白蛇故事，流传出了相异的人物和结局。",
           story: "明代冯梦龙编订的《警世通言》收有《白娘子永镇雷峰塔》。后来的故事常以西湖相逢开篇，讲白娘子与许仙成婚、法海阻隔二人，有的版本加上盗仙草、水漫金山或塔倒重逢。不同讲述对降妖、婚恋和家庭的关注各有侧重。这些情节属于传说与文艺创作。",
           value: "真实地点给传说以可寻的地理轮廓，反复改编则记录了不同年代对爱情、禁忌和正当性的理解。",
-          sources: ["lateWhiteSnake"], tags: ["白蛇传", "杭州", "民间文学", "戏曲"]
+          sources: ["lateWhiteSnake", "lateByWhiteSnakeStory"], tags: ["白蛇传", "杭州", "民间文学", "戏曲"]
         },
         {
           id: "ming-song-yingxing", date: "1637年", title: "宋应星记录一粒米和一匹布的来处", type: "历史人物",
           lead: "耕田、织布与冶炼，被画进同一本工艺书。",
           story: "宋应星写成《天工开物》，把稻作、纺织、制盐、造纸和冶炼等工作分门记下。插图让读者看到提花机旁的操作者、采矿者与操舟工匠，也给工具和工艺留下了可查的形状。不同版本后来流传到海外，成为研究传统技术的材料。",
           value: "许多工匠没有留下姓名，劳动过程却借文字与图像进入历史，成为可以比较和复原的知识。",
-          sources: ["lateTiangong"], tags: ["宋应星", "手工业", "农作", "技术"]
+          sources: ["lateTiangong", "lateByTiangongBnf"], tags: ["宋应星", "手工业", "农作", "技术"]
         }
       ]
     },
@@ -169,7 +192,7 @@ window.HISTORY_PARTS.push({
           lead: "大顺攻入北京后，清军入关，南方仍有持续多年的抵抗。",
           story: "李自成的大顺军攻进北京，崇祯皇帝自缢。镇守山海关的吴三桂与清军联手击败大顺军，清廷随后迁都北京。南方出现了弘光、永历等南明政权。清军攻陷扬州后发生大规模杀戮，京畿圈地和剃发令也使许多民众承受流离与压迫。",
           value: "把都城易手与地方战争一起看，才能理解王朝更替的漫长过程及普通居民所付出的代价。",
-          sources: ["lateQingEntry"], tags: ["南明", "李自成", "扬州", "王朝更替"]
+          sources: ["lateQingEntry", "lateByYangzhouDiary"], tags: ["南明", "李自成", "扬州", "王朝更替"]
         },
         {
           id: "qing-zheng-taiwan", date: "1661—1684年", title: "郑成功逐荷与清廷在台湾设府", type: "历史人物",
@@ -183,14 +206,14 @@ window.HISTORY_PARTS.push({
           lead: "索额图一行带着战事遗下的问题到了谈判桌前。",
           story: "清朝与俄国在黑龙江流域多次冲突，双方随后派代表在尼布楚谈判。清方以索额图为首，俄方以戈洛文为首。条约对两国东部边界的部分地段作出约定，并涉及人员越界与商贸。边界交涉需要在不同语言、地名和地图之间确定共同的含义。",
           value: "条约文字和地理标志帮助读者理解近世边疆如何由军事争夺转向具体的外交安排。",
-          sources: ["lateNerchinsk"], tags: ["黑龙江", "外交", "边疆"]
+          sources: ["lateNerchinsk", "lateByNerchinskTreaty"], tags: ["黑龙江", "外交", "边疆"]
         },
         {
           id: "qing-land-tax", date: "18世纪前期", title: "丁银逐步摊进田亩", type: "社会文化",
           lead: "地方税账中的一笔变动，影响到以什么身份纳税。",
           story: "传统赋役体系有按人丁承担的丁银。康熙后期确定相对固定的丁银额后，雍正年间各地逐步将丁银分摊到地赋中，由纳田赋者一并承担。具体摊法并不一致。土地占有以及地主和佃户之间如何约定租额，都会改变改革对某个家庭的实际影响。",
           value: "摊丁入亩展示税收归并怎样转移征收对象。研究农户生活还要追查租佃与地方附加负担。",
-          sources: ["lateQingTax"], tags: ["赋税", "雍正", "农户"]
+          sources: ["lateQingTax", "lateByPuanQuota", "lateByJiangnanLevy"], tags: ["赋税", "雍正", "农户"]
         },
         {
           id: "qing-tang-ying", date: "1728年起", title: "唐英到景德镇学习怎样烧瓷", type: "历史人物",
@@ -204,7 +227,7 @@ window.HISTORY_PARTS.push({
           lead: "外商的订单，经中国行商传到广州和其他地方的作坊。",
           story: "乾隆年间，清廷把欧美商船贸易集中于广州。获准的行商负责与外商交易，商船停泊、货物检验和纳税各有规定。茶叶、丝绸和瓷器经此出口，一些器物按海外订制的样品加绘纹章或更换器形。其他方向和形式的中外贸易仍在继续。",
           value: "一只外销瓷碗能把口岸管制、工匠适应和外国消费联系起来，也让贸易限制有了可见的具体范围。",
-          sources: ["lateCantonTrade"], tags: ["广州", "十三行", "贸易", "外销瓷"]
+          sources: ["lateCantonTrade", "lateByCantonOrders"], tags: ["广州", "十三行", "贸易", "外销瓷"]
         },
         {
           id: "qing-siku", date: "1770—1780年代", title: "四部书架上的保存与筛选", type: "社会文化",
@@ -218,7 +241,7 @@ window.HISTORY_PARTS.push({
           lead: "一户家族盛衰的小说，留下了无数日常细节。",
           story: "曹雪芹的《红楼梦》早期以抄本传布。1791年，程伟元与高鹗整理刊印了一百二十回的程甲本，进入更广阔的读者市场，后四十回的成书过程仍有讨论。小说以虚构家族为中心，写到女儿们作诗、园中的人情往来，以及主仆之间的权力和依附。",
           value: "文学提供了观察家族生活、性别地位和情感世界的入口。小说情节属于文学创作，版本流传则有实物可查。",
-          sources: ["lateRedChamber"], tags: ["曹雪芹", "红楼梦", "出版", "家庭"]
+          sources: ["lateRedChamber", "lateByRedChamberCopy"], tags: ["曹雪芹", "红楼梦", "出版", "家庭"]
         }
       ]
     },
@@ -254,7 +277,7 @@ window.HISTORY_PARTS.push({
           lead: "皇家园林的断壁与流散文物共同留存了一场战争的证据。",
           story: "英法发动第二次鸦片战争，清廷先后在压力下签订《天津条约》和《北京条约》等文件。1860年英法联军进占北京一带并抢掠圆明园，英军随后纵火。许多藏品离开原有陈列、收藏和使用环境，建筑和园林的原貌也在战后继续改变。",
           value: "园林遗址和藏品流转记录让战争的文化损失可以追踪，也说明博物馆研究藏品来源的重要性。",
-          sources: ["lateYuanming"], tags: ["圆明园", "北京", "文物流散", "战争"]
+          sources: ["lateYuanming", "lateByYuanmingyuanPrint", "lateByYuanmingyuanProvenance"], tags: ["圆明园", "北京", "文物流散", "战争"]
         },
         {
           id: "late-self-strengthening", date: "19世纪60—90年代", title: "洋务厂局学造轮船和机器", type: "社会文化",
@@ -282,7 +305,7 @@ window.HISTORY_PARTS.push({
           lead: "急促发布的改革诏令，碰到了朝廷权力重组的阻力。",
           story: "甲午战败后，康有为、梁启超等推动变法。1898年，光绪帝接连下诏，筹办学堂，调整考试、行政与军制。慈禧太后发动政变，光绪帝被幽禁，谭嗣同等六人遇害，多项措施中止，京师大学堂得以保留，后来成为北京大学的前身。",
           value: "维新留下的机构与中止的措施，可以用来观察制度改革需要怎样的政治支持和执行条件。",
-          sources: ["lateHundredDays"], tags: ["戊戌变法", "教育", "谭嗣同", "北京大学"]
+          sources: ["lateHundredDays", "lateByPkuHistory"], tags: ["戊戌变法", "教育", "谭嗣同", "北京大学"]
         },
         {
           id: "late-amur-1900-expulsion", date: "1900年，另及1902年交收谈判", title: "海兰泡惨案与江东六十四屯居民逃难", type: "历史事件",
@@ -303,7 +326,7 @@ window.HISTORY_PARTS.push({
           lead: "铁路要穿过山地，工程师与工人必须解决线路纵坡和隧道难题。",
           story: "詹天佑主持京张铁路建造，中国工程人员承担勘测、设计和管理。团队在八达岭一带开凿隧道，借青龙桥附近折返线路克服地形高差。1909年铁路建成通车，保存至今的工程照片也留下了工人、桥隧与原有车站的影像。",
           value: "铁路给城市与市镇带来新的运输方式。工程遗存还能让人看到近代工程能力如何在查勘和施工中积累。",
-          sources: ["lateRail"], tags: ["詹天佑", "铁路", "工程", "工业"]
+          sources: ["lateRail", "lateByRailHeritage"], tags: ["詹天佑", "铁路", "工程", "工业"]
         },
         {
           id: "late-wuchang", date: "1911—1912年初", title: "武昌起义之后，各省重新站队", type: "历史事件",
@@ -353,7 +376,7 @@ window.HISTORY_PARTS.push({
           lead: "来自不同地方的早期共产主义组织代表，聚到同一场会议。",
           story: "1921年夏，各地共产主义小组等方面的代表在上海召开中国共产党第一次全国代表大会。会议受到干扰后，最后阶段转到浙江嘉兴南湖举行。大会通过初期纲领和决议，确定组织目标及与工人运动有关的工作。",
           value: "上海、嘉兴和各地代表的行程，可以把建党事件放回报刊网络、社会组织与国际思想传播的背景。",
-          sources: ["lateChronology"], tags: ["中国共产党", "上海", "嘉兴", "社会组织"]
+          sources: ["lateChronology", "lateByCongressArchives"], tags: ["中国共产党", "上海", "嘉兴", "社会组织"]
         },
         {
           id: "republic-jinan-incident-1928", date: "1928—1929年", title: "济南惨案及次年撤兵", type: "历史事件",
@@ -381,7 +404,7 @@ window.HISTORY_PARTS.push({
           lead: "三所学校带着有限的物资南迁，在长沙和昆明继续教学。",
           story: "全面抗战开始后，北京大学、清华大学和南开大学南迁，在长沙办临时大学，次年转往昆明成立西南联大。旅途、物资匮乏和空袭不断打乱生活，师生仍维持课程和研究，也有人从军或担任译员。抗战胜利后，三校陆续复员。",
           value: "战时大学的课程、行程和师生记录显示，教育网络如何依靠迁移与协作保存并延续。",
-          sources: ["lateSouthwest"], tags: ["西南联大", "昆明", "教育", "抗日战争"]
+          sources: ["lateSouthwest", "lateByNankaiArchives"], tags: ["西南联大", "昆明", "教育", "抗日战争"]
         },
         {
           id: "republic-victory-and-civil-war", date: "1945—1949年", title: "抗战胜利后走向内战与政权更替", type: "历史事件",
@@ -452,14 +475,14 @@ window.HISTORY_PARTS.push({
           lead: "古代医药文献提供了研究线索，药效由后续的实验和验证建立。",
           story: "在抗疟研究中，屠呦呦和合作者整理传统药物资料，从葛洪记载得到启发。团队取得有抗疟活性的青蒿提取物，并于1972年11月分离出有抗疟效果的青蒿素结晶。随后多家研究团队参与完善研究和应用。屠呦呦因这项发现获得2015年诺贝尔生理学或医学奖。",
           value: "这段研究展示了文献线索、实验设计、临床验证和多团队协作之间的关系。",
-          sources: ["lateTu"], tags: ["屠呦呦", "青蒿素", "公共卫生", "科学"]
+          sources: ["lateTu", "lateByTuResearch"], tags: ["屠呦呦", "青蒿素", "公共卫生", "科学"]
         },
         {
           id: "modern-gaokao", date: "1977年", title: "停办多年的全国高考恢复", type: "社会文化",
           lead: "在田间、工厂工作多年的青年重新获得报考机会。",
           story: "1977年，高校恢复文化考试招生，当年全国约有570万考生、录取约27万人。不同年龄和工作经历的人重新备考，有人离开学校已多年。恢复考试以后，招生制度与学校教学陆续调整，教育重新成为许多家庭安排未来的重要路径。",
           value: "恢复高考可以和清末学制变革对照，观察选拔制度怎样改变青年进入高等教育和职业领域的机会。",
-          sources: ["lateGaokao"], tags: ["高考", "教育", "升学", "社会流动"]
+          sources: ["lateGaokao", "lateByGaokaoStudy", "lateByGaokaoTicket"], tags: ["高考", "教育", "升学", "社会流动"]
         },
         {
           id: "modern-rural-reform", date: "1978—1980年代初", title: "小岗村的手印与农村改革", type: "历史事件",
@@ -480,14 +503,14 @@ window.HISTORY_PARTS.push({
           lead: "两场交接分别结束了英国和葡萄牙在两地的管治。",
           story: "通过中英、中葡外交谈判和联合声明，中国政府确定对香港、澳门恢复行使主权的日期。1997年7月1日香港回归，1999年12月20日澳门回归。两地依其基本法成为特别行政区，各自以地方制度衔接国家主权变更。",
           value: "从鸦片战争后的条约和殖民扩张读到20世纪末的谈判与制度安排，能看到同一港口历经的长时段变化。",
-          sources: ["lateChronology"], tags: ["香港", "澳门", "一国两制", "外交"]
+          sources: ["lateChronology", "lateByHongKongDeclaration", "lateByMacaoDeclaration"], tags: ["香港", "澳门", "一国两制", "外交"]
         },
         {
           id: "modern-wto", date: "2001年", title: "中国成为世界贸易组织成员", type: "历史事件",
           lead: "漫长谈判最后落实为议定书、关税表和市场准入承诺。",
           story: "经过多年谈判，世界贸易组织成员通过中国加入方案。中国于2001年12月11日成为世贸组织第143个成员，按加入议定书承担开放货物和服务市场等承诺。国内企业因此获得新的市场机会，也要面对进口竞争、标准变化与产业调整。",
           value: "入世可以从条文进一步读到企业经营、行业分工和就业结构，观察国际经济规则怎样传导到地方。",
-          sources: ["lateWTO"], tags: ["世贸组织", "贸易", "改革开放", "全球化"]
+          sources: ["lateWTO", "lateByWtoCommitments"], tags: ["世贸组织", "贸易", "改革开放", "全球化"]
         },
         {
           id: "modern-wenchuan-reconstruction", date: "2008年起", title: "汶川地震后的救援与重建", type: "历史事件",
@@ -501,7 +524,7 @@ window.HISTORY_PARTS.push({
           lead: "卫星、地面设施和终端共同提供定位、导航与授时服务。",
           story: "经过分阶段建设，中国在2020年7月正式开通北斗三号全球卫星导航系统。卫星星座与地面系统协同运行，接收终端利用信号获取位置与时间信息。道路运输、测绘、农业机械等行业可以把这些数据嵌入自己的设备和作业流程。",
           value: "定位与授时是一种公共技术基础。它的重要性也体现在后续行业能用同一种服务解决多少具体问题。",
-          sources: ["lateBeidou"], tags: ["北斗", "航天", "导航", "基础设施"]
+          sources: ["lateBeidou", "lateByBeidouOpening"], tags: ["北斗", "航天", "导航", "基础设施"]
         },
         {
           id: "modern-change-six", date: "2024年", title: "嫦娥六号带回首份月背样品", type: "历史事件",

@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const requireTwoSources = false; // 在 B 补齐单一出处后开启。
+
 const eraIds = [
   "human-origins", "paleolithic", "neolithic", "legends", "xia-shang-zhou",
   "spring-warring", "qin-han", "three-jin-north-south", "sui-tang", "five-dynasties",
@@ -171,7 +171,7 @@ for (const era of eras) {
     storyEras.set(entry.id, era.id);
     assert(timelineTypes.includes(entry.type), entry.id + " 的条目类型无效 " + entry.type);
     if (entry.sources.length === 1) singleSources++;
-    if (requireTwoSources) assert(entry.sources.length >= 2, entry.id + " 至少需要两个出处");
+    assert(entry.sources.length >= 2, entry.id + " 至少需要两个出处");
   }
 }
 
@@ -313,7 +313,7 @@ for (const view of ["文化", "eras", "lives", "threads"]) {
 for (const [label, parts] of partGroups) checkSourceUses(parts, label);
 console.log("通史校验通过 · " + loaded.size + " 个数据脚本 · " + eraIds.length + " 个时期 · " + sources.size + " 个出处键");
 console.log([...totals].map(([label, n]) => label + " " + n).join("，"));
-console.log("主时间线单出处 " + singleSources + " 条" + (requireTwoSources ? "（最少 2 条检查已启用）" : "（B 完成后启用最少 2 条检查）"));
+console.log("主时间线单出处 " + singleSources + " 条" + "（最少 2 条检查已启用）");
 for (const [id, { title, counts }] of rows) {
   const details = [...totals.keys()].filter(label => label !== modules.HISTORY_PARTS && counts.has(label));
   console.log(title + "｜主时间线 " + timelineCounts.get(id) +
