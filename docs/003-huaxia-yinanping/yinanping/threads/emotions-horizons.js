@@ -228,7 +228,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       ],
       memory: { label: "莫高窟壁画、题记与编年", text: "图像和唐廷授职记录来自不同一方。原有旧俗的延续需要逐项查写本与寺窟证据。", sources: ["hexiCave156", "emHorZhangChron"] },
       refs: ["hexi-guiyi-lamps"],
-      emotion: { tones: ["admiration", "relief", "dilemma"], motifs: ["last-stand", "home-and-country"],
+      emotion: { counterpart: "emotion-fl-hehuang-elders", tones: ["admiration", "relief", "dilemma"], motifs: ["last-stand", "home-and-country"],
         legacy: {
           impact: "归义军在张议潮入朝后继续由地方维持。张氏出行图进入洞窟，既保留了军政首领如何呈现自己的形象，也留下后任延续这一纪念方式的证据。",
           appraisal: "敦煌研究院据第156窟题记和壁画说明，把张氏出行图视为大型历史人物图绘。洞窟图像承载的是建窟者的纪功视角，后来的张氏、曹氏依照各自处境再作表现。",

@@ -99,7 +99,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     keywords: ["常山", "颜泉明", "颜季明", "祭侄文稿"], sources: ["cityTangChangshan", "cityYanManuscript"],
   },
   {
-    record: "garrison-tang-anxi-beiting", tones: ["admiration", "dilemma", "grief"],
+    record: "garrison-tang-anxi-beiting", counterpart: "emotion-fl-yuan-guangting", tones: ["admiration", "dilemma", "grief"],
     motifs: ["last-stand","home-and-country"],
     question: "使者终于抵达长安，边地的人就能放心了吗？",
     stakes: "河西、陇右交通受阻，边镇多次遣使。等安西、北庭奏报传到长安，朝廷同时得到伊州守将袁光庭一家遇难的消息，之后又议及两镇去留。",

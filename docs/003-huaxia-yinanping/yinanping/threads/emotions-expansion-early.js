@@ -242,7 +242,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "雪夜听见汉兵的声音，开门以后还要走回去", text: "范羌等顶着雪到城下。耿恭一方起初以为又有敌军到，听清是汉军才开门。史书记下他们相抱而哭。撤出城时所余二十六人，路上又不断伤亡，到玉门关只剩十三人，鞋和衣服都已磨破。中郎将郑众让他们洗沐换衣，上书讲明他们怎样在饥困中坚持。归关的人终于有人接住，同他们一道出城而没有走完全程的人却留在路上。", sources: ["expGeng", "expGengTongjian"] },
       ],
       memory: { label: "归关的数字和一个雪夜", text: "范晔读到疏勒记事，自叹落泪。归关衣履的细节见编年与东汉史料系统，郑众奏议也记幸存者的处境。", sources: ["expGeng", "expGengTongjian"] },
-      emotion: { tones: ["admiration", "grief", "relief"], motifs: ["last-stand", "ordinary-courage"],
+      emotion: { counterpart: "emotion-fl-fan-qiang", tones: ["admiration", "grief", "relief"], motifs: ["last-stand", "ordinary-courage"],
         question: "当大家都想安全回家，谁会掉转方向去接那座雪里的孤城？",
         stakes: "塞外撤兵与救援都要调人，城里把每日的水和粮维持住，关内才能有人接回来。",
         value: "守城不只是守将的决定。愿意通报、送粮、减轻归途伤亡和接回士卒的人，使承诺落在活人身上。",

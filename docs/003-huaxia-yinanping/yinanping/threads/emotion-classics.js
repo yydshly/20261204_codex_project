@@ -112,7 +112,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     keywords: ["谢安", "苻坚", "朱序", "淝水"], sources: ["ancientFeishui", "ancientFeishuiQin", "ancientFeishuiLocal"],
   },
   {
-    record: "city-suiyang", tones: ["admiration", "anger", "dilemma"], motifs: ["last-stand", "treachery-collapse"],
+    record: "city-suiyang", counterpart: "emotion-ed-nan-jiyun", tones: ["admiration", "anger", "dilemma"], motifs: ["last-stand", "treachery-collapse"],
     question: "睢阳粮尽，为什么守将、求援者和没有选择的人都应被记住？",
     stakes: "张巡与许远守城，南霁云往临淮求援未成。断粮时期史书同时记录了守军坚持与对城中无权自保者的伤害。",
     value: "坚守的勇气与被迫付出生命的代价都要写到。上层失去接应和统属协调失败能够使居民陷入更坏的处境。",

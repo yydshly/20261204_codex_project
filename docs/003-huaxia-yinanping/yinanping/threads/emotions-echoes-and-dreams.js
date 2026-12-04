@@ -164,7 +164,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "使者没能救成城，后来还有人说起他怎样来过", text: "睢阳终于失陷。南霁云被俘，史书所载他不肯归降，和张巡、许远等人的结局一起传入后世。几十年后，韩愈先在双庙祭过守将，又听泗州舟人指点南霁云途经的旧处。到了807年，他和张籍翻到李翰写的《张巡传》，把搜集来的见闻补写成文。等援的人已经不在，那顿吃不下的饭仍让后世读者回到当年的城内。", sources: ["edNanHan", "edNanTang"] },
       ],
       memory: { label: "韩愈的双庙见闻与官修列传", text: "韩文自述曾祭双庙、听老人和舟人指说旧事，《新唐书》另记南霁云求兵回城和被执。", sources: ["edNanHan", "edNanTang"] },
-      emotion: { tones: ["grief", "anger", "admiration"], motifs: ["last-stand", "ordinary-courage"],
+      emotion: { counterpart: "city-suiyang", tones: ["grief", "anger", "admiration"], motifs: ["last-stand", "ordinary-courage"],
         question: "眼前已经有饭吃时，他想到的是城里还有谁没有饭？",
         stakes: "援兵由城外调度的人决定，使者求人不成还要决定回哪里，围困的居民却无从参与。",
         value: "记下宴席上的言语和城内的缺粮，可以看到援助落空的代价由谁承担。",

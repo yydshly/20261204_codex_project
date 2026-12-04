@@ -484,7 +484,7 @@
     const ids = Array.isArray(entry.counterpart) ? entry.counterpart : [entry.counterpart];
     const counterparts = ids.map(id => byId.get(id)).filter(Boolean);
     const echoes = (entry.echoes || []).map(id => byId.get(id)).filter(Boolean);
-    return (counterparts.length ? '<p class="related-links"><strong>对照同一场抉择</strong> ' +
+    return (counterparts.length ? '<p class="related-links"><strong>同一事件的另一视角</strong> ' +
       counterparts.map(emotionStoryLink).join(" · ") + '</p>' : '') +
       (echoes.length ? '<p class="related-links"><strong>华夏精神接力链 · 同题对读</strong> ' +
         echoes.map(emotionStoryLink).join(" · ") + '</p>' : '');
