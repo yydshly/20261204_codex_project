@@ -1,0 +1,42 @@
+[
+  {
+    "title": "《亡灵书》纸草卷",
+    "file": "papyrus.jpg",
+    "caption": "公元前664—前30年间的埃及纸草卷。文字与上下两幅图分别表现《亡灵书》第129与第100篇。",
+    "alt": "浅褐色纸草上并列竖列文字和两段彩绘人物场景",
+    "credit": "古埃及佚名画工与书吏，大都会艺术博物馆藏",
+    "source": "https://www.metmuseum.org/art/collection/search/553673",
+    "rights": "大都会艺术博物馆开放馆藏 · CC0",
+    "rightsUrl": "https://www.metmuseum.org/hubs/open-access"
+  },
+  {
+    "title": "莫切人像陶瓶",
+    "file": "moche.jpg",
+    "caption": "莫切人像陶瓶，秘鲁北部海岸，公元5—6世纪。马镫形壶流在人物头顶合拢。",
+    "alt": "红褐色人面陶瓶，一根弧形壶柄和瓶口位于人面上方",
+    "credit": "莫切文化佚名制作者，大都会艺术博物馆藏",
+    "source": "https://www.metmuseum.org/art/collection/search/308527",
+    "rights": "大都会艺术博物馆开放馆藏 · CC0",
+    "rightsUrl": "https://www.metmuseum.org/hubs/open-access"
+  },
+  {
+    "title": "菲尔多西《列王纪》",
+    "file": "shahnama.jpg",
+    "caption": "《鲁斯塔姆擒获拉赫什》，约15世纪中叶的《列王纪》手稿图页，馆方推定绘于印度。",
+    "alt": "图页内是鲁斯塔姆与马匹的彩画，画面上下排列数行波斯文",
+    "credit": "佚名绘者与抄书人，大都会艺术博物馆藏",
+    "source": "https://www.metmuseum.org/art/collection/search/447299",
+    "rights": "大都会艺术博物馆开放馆藏 · CC0",
+    "rightsUrl": "https://www.metmuseum.org/hubs/open-access"
+  },
+  {
+    "title": "阿尔布雷希特·丢勒《启示录》",
+    "file": "durer.jpg",
+    "caption": "丢勒《四骑士》，1498年，《启示录》木刻组画之一。",
+    "alt": "黑白木刻中，四名骑士斜向奔驰，马蹄下方挤着惊慌的人群",
+    "credit": "阿尔布雷希特·丢勒，大都会艺术博物馆藏",
+    "source": "https://www.metmuseum.org/art/collection/search/336215",
+    "rights": "大都会艺术博物馆开放馆藏 · CC0",
+    "rightsUrl": "https://www.metmuseum.org/hubs/open-access"
+  }
+]

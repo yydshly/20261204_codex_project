@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<meta name="description" content="沿年代读中国与海外的艺术、思想和发现，追踪作品与研究由谁接续、怎样进入生活和制度，并查看出处与证据边界。">
+<title>艺术、思想与发现｜艺术与文明长卷</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a href="#timeline" class="skip">跳至年代长卷</a>
+<header id="top">
+  <div class="mast wrap"><a class="brand" href="#top"><span class="seal" aria-hidden="true">艺</span>艺术与文明</a>
+    <nav aria-label="主要导航"><a href="#timeline">年代长卷</a><a href="#guides">专题追读</a><a href="#pairs">跨文化对读</a><a href="__RESEARCH_HOME__#project-008">项目索引</a></nav>
+  </div>
+  <div class="hero wrap">
+    <div class="hero-text">
+      <div class="dateline"><span></span>从史前海贝到 21 世纪</div>
+      <h1>艺术、思想与发现</h1>
+      <p>阿基米德的浮力原理怎样进入测量？上海报纸上的三毛怎样让读者走进义展？沿年代追到具体的人和材料，看一件作品、一种思想或一项研究怎样改变日常生活与公共制度。</p>
+      <div class="hero-actions"><a class="start" href="#era-marks">从史前读起 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#impact">思想、发现与社会变化 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#classics">经典作品选读 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#life">从人的生活读 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#civilizations">按文明与文化传统读 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#transmission">读人物、作品与思想 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    __HERO__
+  </div>
+</header>
+<main class="wrap">
+  <div class="section-bar" id="timeline"><h2>年代长卷</h2><span>__PERIOD_COUNT__ 个时期<span aria-hidden="true"> ／ </span>__COUNT__ 个节点</span></div>
+  <div class="layout">
+    <aside class="side"><nav aria-label="时代目录"><h2>时代目录</h2><div id="chapter-links">__DIRECTORY__</div></nav></aside>
+    <div class="sequence">
+      <div class="mobile-nav"><label for="jump-period">跳至时代</label><select id="jump-period"><option value="">选择时期</option>__PERIOD_OPTIONS__</select></div>
+      <div class="image-tools"><button id="illustrated-only" type="button" aria-pressed="false">只看有图的作品 <span>__IMAGE_COUNT__ 项</span></button></div>
+      <div id="guides" class="reading-guides" aria-label="专题追读">
+      <details id="impact" class="additions">
+        <summary>思想、发现与社会变化 · __IMPACT_COUNT__ 条线索</summary>
+        <p>选一条线索，回到原来的年代长卷，查最初的研究或主张、后来的采用者，以及哪些改变有档案或实物可核对。</p>
+        <div class="life-grid">__IMPACT_ITEMS__</div>
+      </details>
+      <details id="classics" class="additions">
+        <summary>经典作品选读 · __CLASSIC_COUNT__ 项</summary>
+        <p>从长卷选取中国和海外的代表作。每项从一段文字、一处图像或一段声音读起，顺着链接可回看作品的年代、传承与出处。</p>
+        <div class="classic-filter" id="classic-filter" hidden>
+          <label for="classic-region">选读地区</label>
+          <select id="classic-region"><option value="">全部地区</option><option value="overseas">海外与跨文化</option>__CLASSIC_REGION_OPTIONS__</select>
+          <span id="classic-result" role="status" aria-live="polite"></span>
+        </div>
+        <template>__CLASSIC_ITEMS__</template>
+      </details>
+      <details id="life" class="additions">
+        <summary>从人的生活读艺术与文化 · __LIFE_COUNT__ 个角度</summary>
+        <p>诗与口传、典籍与书写、礼仪与关系、音乐与身体，都是文化传下去的方式。选一个生活问题，回到时间线读中国和世界各地的案例。</p>
+        <div class="life-grid">__LIFE_ITEMS__</div>
+        <p class="life-evidence">从一段声音、一场仪式或一门手艺，也能开始记录。写清谁在什么场合做、谁教给谁、后来怎样变化。谱页、实物、演出记录和当事人的讲述，可以互相对照。</p>
+      </details>
+      <details id="transmission" class="additions">
+        <summary>人物、作品与思想的传递 · __TRANSMISSION_COUNT__ 条线索</summary>
+        <p>选择一条线索，看谁把想法写下来，谁又通过翻译、讲授、改编或反驳把它传下去。点击条目可回到它所在的年代。</p>
+        <template>__TRANSMISSION_ITEMS__</template>
+      </details>
+      <details id="civilizations" class="additions">
+        <summary>按文明与文化传统读 · __CIVILIZATION_COUNT__ 条线索</summary>
+        <p>选择地区和线索，点击作品回到它所在的年代。跨地区的作品可能出现在多条线索中。</p>
+        <template><div class="civilization-regions">__CIVILIZATION_ITEMS__</div></template>
+      </details>
+      <details id="additions" class="additions revisions"><summary>修订记录 · 新增 __NEW_COUNT__ 个节点</summary>
+        <p>从目录选一件作品，会回到它所在的年代。展开节点后，也可接着读这个专题的下一项。</p>
+        __NEW_ITEMS__
+      </details>
+      </div>
+      <details id="coverage" class="coverage">
+        <summary>查看年代、地区与领域的覆盖</summary>
+        <p>这里统计本卷增补前后的条目数。跨地区、跨领域的条目会在相关栏目分别计入。点击地区或领域可以直接筛读。</p>
+        <div class="coverage-tables">__COVERAGE__</div>
+        __COVERAGE_CROSS__
+      </details>
+      <details class="tools" id="filter-box"><summary><span>检索长卷</span><span class="inline-hint">作品、人物、研究、地区与议题</span></summary>
+        <div class="filters"><label>搜索<input type="search" id="query" placeholder="搜作品、人物或情绪"></label>
+        <label>地区<select id="region"><option value="">所有地区</option>__AREA_OPTIONS__</select></label>
+        <label>领域<select id="form"><option value="">所有领域</option>__FORM_OPTIONS__</select></label>
+        <label>议题<select id="topic"><option value="">所有议题</option>__TOPIC_OPTIONS__</select></label></div>
+      </details>
+      <div id="result-bar" hidden><span id="result" role="status" aria-live="polite"></span><button id="clear" type="button">清除筛选</button></div>
+      <p id="empty" hidden>没有找到符合条件的节点。可以缩短关键词，或清除筛选后继续阅读。</p>
+      <div id="entries">__CHAPTERS__</div>
+    </div>
+  </div>
+  <section id="pairs" aria-labelledby="pair-heading">
+    <div class="section-bar"><h2 id="pair-heading">跨文化对读</h2><span>__PAIR_COUNT__ 组问题</span></div>
+    <p class="pair-intro">把不同时空里的两件作品放在一起，看同一个问题怎样有了不同的回答。</p>
+    <div id="pairlist">__PAIRS__</div>
+  </section>
+  <section id="approach" class="project-approach" aria-labelledby="approach-title">
+    <div class="section-bar"><h2 id="approach-title">我们的理解</h2></div>
+    <p>读一幅画、一本书或一项研究，既要回到它回应的生活问题，也要看后来谁借用了其中的做法。作品可以帮人辨认孤独、哀悼或归属，也可能经翻译、表演、教学和规则进入另一群人的生活。</p>
+    <p>长卷按有据可查的年代排列。每个节点依次交代要追问的问题、接续的经过和可见的改变。实物、原典、演出档案和后来的研究各自能回答不同的问题。展开「看经过与出处」，可核对证据和争议。</p>
+    <nav class="project-related" aria-label="关联阅读">
+      <a href="#classics">从一件原作读起</a>
+      <a href="#transmission">沿人物、作品与思想的传递读下去</a>
+      <a href="__RESEARCH_HOME__002-craft-timeline/craft/#timeline">接读器物的做法 · 技艺研究室</a>
+      <a href="__RESEARCH_HOME__005-huaxia-chronicle/#reading-paths">把中国节点放回通史 · 华夏纪事</a>
+      <a href="__RESEARCH_HOME__006-sixiang-timeline/#timeline">接读思想争论与原典 · 思想经纬</a>
+      <a href="__RESEARCH_HOME__007-huaxia-innovation-timeline/#insights">对照创新怎样进入制度 · 华夏文明创新与社会跃迁</a>
+    </nav>
+  </section>
+  <details class="method"><summary>年代与证据怎么读</summary>
+    <p>这是一部选编。选例时，我们会问，作品表现了什么，谁能接触它，哪些材料能说明后来发生过什么。即兴演出、口头传统和家庭手艺留下的记录常常较少。对于只留下佩饰或岩画的时代，可以从实物出发辨别哪些推断站得住。</p>
+    <p>有的故事跨越几百年。日期栏显示时间轴的主锚点，正文列出后世的延续与回响；展开条目可查看原有纪年说明。对于口传传统，最早留下记录的年份只标出我们能追溯到哪里。</p>
+    <p>地方戏可按一次排演或流播排序，拉美小说可按译本发行或再版排序，玩家创作可按作品发布或被他人采用排序。节点内会写出原作、原有传统与后来使用之间的时间差。</p>
+    <p>研究和思想常由不同世代、不同地区的人接续。条目会标示原始主张、可查的采用与实际结果。对于平行发现、归因争议或因果证据有限的案例，可以对照里面的来源和说明。</p>
+    <p>读“作品带来的视角”，可以问这种解释从哪个细节得来。读“传播与回响”，可以找谁抄过、唱过或教过它。读“可见的行动”，则可以追到一次听证、捐款、返还或制度变化。每个节点都附有出处和证据所及的范围。</p>
+  </details>
+  <footer><span>艺术与文明 · 开源项目研究库子项目 008</span><nav aria-label="项目入口"><a href="#approach">我们的理解</a><a href="__RESEARCH_HOME__#project-008">返回项目索引</a><a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/008-art-civilization-chronicle">查看整理说明</a><a href="#top">回到卷首 ↑</a></nav></footer>
+</main>
+<dialog id="image-viewer" aria-labelledby="image-viewer-title">
+  <div class="image-viewer-bar"><h2 id="image-viewer-title"></h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+  <p class="image-viewer-caption"></p>
+</dialog>
+<script>__JS__</script>
+</body>
+</html>

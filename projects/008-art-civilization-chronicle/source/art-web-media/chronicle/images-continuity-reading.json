@@ -1,0 +1,42 @@
+[
+  {
+    "title": "但丁《神曲》由威廉·布莱克画成水彩与铜版",
+    "file": "creading-blake.webp",
+    "caption": "布莱克图解《地狱篇》第五歌的铜版作品《欲望之圈：保罗与弗兰切斯卡》。卷起的气流把人物带入画面，右上圆光与右侧的维吉尔形成对照。",
+    "alt": "铜版画里的一道气流卷起大群人物，画面右侧有人站立，也有人横卧",
+    "credit": "威廉·布莱克，美国国家美术馆罗森沃尔德藏品，1943.3.5395",
+    "source": "https://www.nga.gov/artworks/8317-circle-lustful-paolo-and-francesca",
+    "rights": "公有领域",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "title": "歌德《浮士德》经施塔普费尔法译与德拉克洛瓦石印插图传播",
+    "file": "creading-faust.webp",
+    "caption": "德拉克洛瓦为1828年法译《浮士德》所作的石印插图，画的是梅菲斯特飞过夜间城市。",
+    "alt": "石印书页中，有翅人物悬在一片黑色的城市天际线上方",
+    "credit": "欧仁·德拉克洛瓦，大都会艺术博物馆藏，17.12",
+    "source": "https://www.metmuseum.org/art/collection/search/336614",
+    "rights": "CC0",
+    "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "title": "罗斯金〈哥特的本质〉由威廉·莫里斯重印并以书坊实践回应",
+    "file": "creading-gothic.webp",
+    "caption": "1892年凯尔姆斯科特版〈哥特的本质〉扉页，罗斯金的章节由莫里斯单独排印成书。",
+    "alt": "浅色扉页的左上角，以深色字印着书名和约翰·罗斯金的姓名",
+    "credit": "凯尔姆斯科特出版社印行，美国国会图书馆罗森沃尔德珍本，Rosenwald 2004",
+    "source": "https://www.loc.gov/resource/rbc0001.2022rosen2004/?sp=16",
+    "rights": "公有领域",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "title": "杜波依斯巴黎世博图表经巴蒂斯特和鲁瑟特重刊",
+    "file": "creading-dubois.webp",
+    "caption": "1900年巴黎展览图组《佐治亚州黑人：社会研究》的首页。双半球图用线条连示奴隶贸易路线，以星号标出佐治亚州。",
+    "alt": "米色纸上并列两个圆形地图，标有跨大西洋线路和佐治亚州星号",
+    "credit": "W.E.B.杜波依斯及其合作者，美国国会图书馆藏，LC-DIG-ppmsca-33863",
+    "source": "https://www.loc.gov/item/2013650420/",
+    "rights": "公有领域",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+]
