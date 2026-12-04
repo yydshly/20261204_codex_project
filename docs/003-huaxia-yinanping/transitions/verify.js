@@ -106,7 +106,7 @@ function verify() {
   for (const name of fs.readdirSync(here).filter((name) => name.endsWith('.js'))) {
     const file = path.join(here, name);
     new vm.Script(read(file), { filename: file });
-    if (/^(?:data|handover|opening|era|map|power|rulers)-/.test(name)) run(file, context);
+    if (/^(?:data|handover|opening|era|map|power|rulers|overview)-/.test(name) || name === 'dynasties.js') run(file, context);
   }
   const data = context.window;
   const entries = combine(data, 'transition');
@@ -115,6 +115,17 @@ function verify() {
   const periods = literal('timeline.js', 'periods', '[', ']');
   const guides = literal('timeline.js', 'turningGuides', '{', '}');
   const entryIds = unique(ids(entries), 'stories');
+  unique(ids(data.transitionDynasties), 'dynasties');
+  for (const row of data.transitionDynasties) {
+    check(row.from <= row.to && row.to <= 1949, `${row.id}: invalid dynasty interval`);
+    check(row.peak === null || (row.peak.length === 2 && row.from <= row.peak[0] &&
+      row.peak[0] <= row.peak[1] && row.peak[1] <= row.to), `${row.id}: invalid peak interval`);
+    check(row.nodes.length > 0 && row.nodes.every((id) => entryIds.has(id)), `${row.id}: invalid dynasty story reference`);
+  }
+  for (const { name, nodes } of data.transitionFrameworks) {
+    check(nodes.length >= 2 && nodes.length <= 3 && nodes.every((id) => entryIds.has(id)),
+      `${name}: invalid framework story reference`);
+  }
   const handoverIds = [...unique(ids(handovers), 'handovers')];
   const periodIds = [...unique(ids(periods), 'periods')];
 
