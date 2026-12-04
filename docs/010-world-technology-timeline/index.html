@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="从打制石器、印刷和蒸汽动力读到芯片、互联网与生成式 AI，沿年代看技术怎样从试验成为产品，又怎样进入实际使用。">
+  <title>世界科技史 · 从早期工具到人工智能</title>
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/010-world-technology-timeline/">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data-early.js"></script>
+  <script defer src="data-industrial.js"></script>
+  <script defer src="data-modern.js"></script>
+  <script defer src="data-communication.js"></script>
+  <script defer src="data-radio-tv.js"></script>
+  <script defer src="data-device-computers.js"></script>
+  <script defer src="data-device-mobile.js"></script>
+  <script defer src="communication-guide.js"></script>
+  <script defer src="device-guide.js"></script>
+  <script defer src="guides.js"></script>
+  <script defer src="turning-points.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="#home"><i class="brand-mark" aria-hidden="true"></i>世界科技史</a>
+      <nav class="site-nav" aria-label="阅读导航">
+        <a href="#timeline" data-page="timeline" aria-current="page">时间线</a>
+        <a href="#devices" data-page="devices">电子设备</a>
+        <a href="#communication" data-page="communication">电子与通信</a>
+        <a href="#paths" data-page="paths">专题串读</a>
+        <a href="#sources" data-page="sources">史料索引</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> 从早期工具到人工智能</p>
+        <h1 id="hero-title">世界科技史</h1>
+        <p class="hero-subtitle">人们怎样把想法变成工具</p>
+        <p class="hero-description">从打制石器、印刷与蒸汽机，到芯片、互联网和生成式 AI。沿年代看人们遇到了什么难题，试过哪些办法，又有哪些发明进入了日常生活。</p>
+        <div class="hero-actions">
+          <a class="button" href="#timeline">开始读时间线 <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#turning">看关键技术转折 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#approach">我们的理解 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="cover.webp" alt="石器、黄铜齿轮与集成电路并置的示意画面" width="1350" height="900" fetchpriority="high">
+        <figcaption><span>石器、齿轮与集成电路</span><span>封面示意</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="timeline" class="shell timeline-page" aria-labelledby="timeline-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="timeline-title" tabindex="-1">按年代阅读</h2>
+          <p>考古年代沿用出处的约数或区间，各期按节点顺序阅读。</p>
+        </div>
+        <p class="timeline-latest" id="latest"></p>
+      </div>
+      <details class="mobile-era-jump">
+        <summary>跳到年代</summary>
+        <nav class="era-nav" id="mobile-era-nav" aria-label="手机端年代目录"></nav>
+      </details>
+      <div class="timeline-layout">
+        <aside class="era-sidebar" aria-label="时期目录">
+          <nav class="era-nav" id="era-nav" aria-label="跳到时期"></nav>
+          <a class="subtle-link" href="#method">收录与断代方法 <span aria-hidden="true">↗</span></a>
+        </aside>
+        <div class="timeline-content">
+          <form class="filter-panel" id="filter-form" role="search" aria-label="筛选时间线">
+            <div class="filter-fields">
+              <label class="search-field">
+                <span>关键词</span>
+                <span class="search-control"><i class="search-icon" aria-hidden="true"></i><input type="search" id="event-search" placeholder="石器、晶体管、AlphaGo…" maxlength="120"><kbd aria-hidden="true">/</kbd></span>
+              </label>
+              <label><span>时期</span><select id="era-filter"></select></label>
+              <label><span>技术线索</span><select id="track-filter"></select></label>
+            </div>
+            <div class="filter-bottom">
+              <fieldset class="type-selector" id="kind-filter"><legend class="sr-only">节点类型</legend></fieldset>
+              <div class="filter-actions">
+                <label class="turning-filter"><input id="turning-filter" type="checkbox">只看关键转折</label>
+                <label class="turning-filter"><input id="detail-model-filter" type="checkbox">包含细分电子机型</label>
+                <button class="bare-button" type="button" id="reset-filters" hidden>清除筛选</button>
+              </div>
+            </div>
+          </form>
+          <div class="result-bar">
+            <p role="status" id="timeline-count"></p>
+            <button class="bare-button" type="button" id="toggle-details">展开全部详情</button>
+          </div>
+          <div id="events"></div>
+          <noscript><p>请在浏览器中启用 JavaScript 后阅读时间线。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="communication" class="shell secondary-page" aria-labelledby="communication-title" hidden>
+      <div class="page-heading">
+        <h1 id="communication-title" tabindex="-1">电子设备与通信</h1>
+        <p>从文字记录、电报和广播，读到电脑联网与智能手机。按年代展开节点，可在原处查看正文和史料。</p>
+        <div class="section-links">
+          <a href="#compare/video-calls">对照阅读视频通话的三种做法 <span aria-hidden="true">↗</span></a>
+          <a href="#devices">看电子设备本身的演进 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="timeline-layout communication-layout">
+        <aside class="communication-sidebar" aria-label="年代目录和通信方式">
+          <nav id="communication-chapters" class="era-nav communication-nav" aria-label="跳到通信时期"></nav>
+          <details class="communication-notes">
+            <summary>通信方式速查</summary>
+            <dl class="communication-modes">
+              <div><dt>广播</dt><dd>同一座电台发出节目，许多收音机同时接收。</dd></div>
+              <div><dt>对讲</dt><dd>无线设备可以收也可以发，使用者轮流说话。</dd></div>
+              <div><dt>电话</dt><dd>交换局或移动网找到对方，让两端可以互相通话。</dd></div>
+              <div><dt>分组联网</dt><dd>文字、声音和画面编码成数据，经网络分组传输，支持收发与直播。</dd></div>
+            </dl>
+          </details>
+        </aside>
+        <div class="timeline-content">
+          <div class="communication-toolbar">
+            <form id="communication-filters" aria-label="筛选电子与通信时间线">
+              <fieldset class="type-selector communication-topics" id="communication-topics"><legend class="sr-only">浏览线索</legend></fieldset>
+            </form>
+            <p id="communication-count" class="source-count" role="status"></p>
+          </div>
+          <div id="communication-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices" class="shell secondary-page" aria-labelledby="devices-title" hidden>
+      <div class="page-heading">
+        <h1 id="devices-title" tabindex="-1">电子设备的发展</h1>
+        <p>沿年代对读收音机、电视、电脑和手机，看看每代产品换了什么部件，使用方式又变了什么。</p>
+      </div>
+      <section class="device-components" aria-labelledby="device-components-title">
+        <h2 id="device-components-title">四种改变设备的关键部件</h2>
+        <div id="device-component-cards" class="device-component-grid"></div>
+      </section>
+      <section id="device-timeline" class="device-timeline" aria-labelledby="device-timeline-title">
+        <div class="device-section-heading">
+          <h2 id="device-timeline-title" tabindex="-1">按年代比较设备</h2>
+          <a class="text-link" href="#communication">转到电子与通信时间线 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="timeline-layout">
+          <aside class="communication-sidebar" aria-label="设备年代目录">
+            <nav id="device-period-nav" class="era-nav communication-nav" aria-label="跳到设备时期"></nav>
+          </aside>
+          <div class="timeline-content">
+            <form id="device-filters" class="filter-panel device-filters" aria-label="筛选电子设备时间线">
+              <fieldset id="device-family-filter" class="type-selector"><legend>看哪类设备</legend></fieldset>
+              <div class="device-filter-options">
+                <label for="device-component-filter">按关键部件</label>
+                <select id="device-component-filter"></select>
+                <label class="turning-filter"><input id="device-product-filter" type="checkbox">只看代表产品</label>
+                <button class="bare-button" id="device-reset" type="button" hidden>清除筛选</button>
+              </div>
+            </form>
+            <p id="device-count" class="source-count" role="status"></p>
+            <p id="device-family-path" class="device-family-path" hidden></p>
+            <div id="device-event-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="paths" class="shell secondary-page" aria-labelledby="paths-title" hidden>
+      <div class="page-heading">
+        <h1 id="paths-title" tabindex="-1">专题串读</h1>
+        <p>从改变使用门槛的技术读起，也可以沿同一个问题跨时期阅读。</p>
+        <nav class="section-links" aria-label="专题目录">
+          <a href="#turning">关键技术转折</a>
+          <a href="#compare">演进对照</a>
+          <a href="#routes">按技术问题串读</a>
+        </nav>
+      </div>
+      <section id="turning" class="study-section" aria-labelledby="turning-title">
+        <h2 id="turning-title" tabindex="-1">关键技术转折</h2>
+        <p class="study-intro">从成本、速度、规模和使用条件找转折。每组都能跳回原节点，查看时间与出处。</p>
+        <div id="turning-list" class="turning-list"></div>
+      </section>
+      <section id="compare" class="study-section" aria-labelledby="compare-title">
+        <h2 id="compare-title" tabindex="-1">演进对照</h2>
+        <div id="comparison-list" class="comparison-list"></div>
+      </section>
+      <section id="routes" class="study-section" aria-labelledby="routes-title">
+        <h2 id="routes-title" tabindex="-1">按技术问题串读</h2>
+        <div id="guide-list" class="guide-list"></div>
+      </section>
+    </section>
+
+    <section id="approach" class="shell secondary-page" aria-labelledby="approach-title" hidden>
+      <div class="page-heading">
+        <h1 id="approach-title" tabindex="-1">我们的理解</h1>
+        <p>世界科技史追问人们怎样把想法变成工具。从早期石器、印刷与工业动力，到电子设备、通信网络和人工智能，沿年代读技术解决了什么问题，怎样从试验走到实际使用，又给谁带来了新的选择。</p>
+        <nav class="section-links" aria-label="世界科技史阅读入口">
+          <a href="#timeline">主时间线</a>
+          <a href="#devices">电子设备</a>
+          <a href="#communication">电子与通信</a>
+          <a href="#sources">史料索引</a>
+          <a href="https://yydshly.github.io/20261204_codex_project/#project-010">研究库索引</a>
+        </nav>
+      </div>
+      <section class="method-panel" aria-labelledby="approach-questions-title">
+        <h2 id="approach-questions-title">读每项技术时，我们问这三件事</h2>
+        <dl class="method-columns approach-questions">
+          <div><dt>原先有什么难题？</dt><dd>印刷要解决的是怎样复制同一页、怎样更换版面。整版雕刻、活字重排和电脑照排改变了不同工序，也改变了修改与重印的成本。<a href="#compare/printing">看印刷三种做法</a></dd></div>
+          <div><dt>哪些条件让它能用起来？</dt><dd>消费显卡有并行计算能力，CUDA 让开发者用它执行通用任务，AlexNet 把这条路线用于图像识别。更大规模的应用还依赖数据、开发框架和训练设施。<a href="#turning/gpu">看 GPU 的技术转折</a></dd></div>
+          <div><dt>技术做到之后，谁能接上？</dt><dd>早期可视电话要两端都接入专门服务。后来手机和浏览器能复用摄像头与网络，加入通话所需的准备少了。<a href="#compare/video-calls">看视频通话的三种做法</a></dd></div>
+        </dl>
+        <p class="approach-evidence">每条记录注明考古约年、试验、发表、开售或实际采用等口径，并附出处。陶轮与陆路车轮可以同期对读，先后关系和传播路线仍要靠证据判断。 <a href="#method">查看收录与断代方法</a></p>
+      </section>
+      <section class="study-section" aria-labelledby="approach-related-title">
+        <h2 id="approach-related-title">在研究库中继续对读</h2>
+        <div class="guide-list approach-related">
+          <article class="guide"><h3>技艺研究室</h3><p>从《金刚经》印本回到写样、刻版、刷印和装订，查看一页文字怎样成为可复制的实物。</p><p class="section-links"><a href="#event/diamond-sutra">本页《金刚经》节点</a><a href="https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/print.html">读印刷工艺</a></p></article>
+          <article class="guide"><h3>天灾与治理</h3><p>从都江堰的分水和排沙设计读到岁修，查看工程怎样靠维护安排长期运行。</p><p class="section-links"><a href="#event/dujiangyan-irrigation">本页都江堰节点</a><a href="https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs">读都江堰岁修</a></p></article>
+          <article class="guide"><h3>钱的来路</h3><p>从功能手机和互通账户提供的服务入口，继续看付款授权、转账和到账确认怎样完成。</p><p class="section-links"><a href="#compare/mobile-services">本页手机服务对照</a><a href="https://yydshly.github.io/20261204_codex_project/009-money-timeline/#payment-flow">读异地收款流程</a></p></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="sources" class="shell secondary-page" aria-labelledby="sources-title" hidden>
+      <div class="page-heading">
+        <h1 id="sources-title" tabindex="-1">史料索引</h1>
+        <p>查原始研究、馆藏、专利、机构档案与发布记录，再回到引用它们的时间线节点。</p>
+      </div>
+      <section id="method" class="method-panel" aria-labelledby="method-title">
+        <h2 id="method-title" tabindex="-1">收录与断代方法</h2>
+        <div class="method-columns">
+          <div><h3>日期</h3><p>史前使用发现地点和证据的测年。近现代写明是实验、发表、亮相、开售、发布还是正式采用。</p></div>
+          <div><h3>类型</h3><p>关键突破记录新做法，探索与原型记录试验和局限，器物与产品记录可辨识的成果，实际应用记录部署或扩散。</p></div>
+          <div><h3>范围</h3><p>时间线以工具制作、动力与机械、电子与计算、通信网络与人工智能为主轴。农业、医学、材料等领域的代表节点呈现同时代的支撑条件与日常变化。</p></div>
+        </div>
+      </section>
+      <form id="source-form" class="source-form" role="search" aria-label="检索史料索引">
+        <label for="source-search">检索出处</label>
+        <span class="search-control"><i class="search-icon" aria-hidden="true"></i><input id="source-search" type="search" placeholder="按来源、机构或事件检索" maxlength="120"><kbd aria-hidden="true">/</kbd></span>
+      </form>
+      <p role="status" id="source-count" class="source-count"></p>
+      <div id="source-list" class="source-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="brand" href="#home"><i class="brand-mark" aria-hidden="true"></i>世界科技史</a><nav class="footer-links" aria-label="项目链接"><a class="subtle-link" href="#approach">我们的理解</a><a class="subtle-link" href="#method">收录与断代方法</a><a class="subtle-link" href="https://yydshly.github.io/20261204_codex_project/#project-010">研究库索引 <span aria-hidden="true">↗</span></a></nav></div>
+  </footer>
+</body>
+</html>
