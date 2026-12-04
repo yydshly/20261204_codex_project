@@ -225,6 +225,13 @@ function verify() {
   }
 
   anchors.set(pagePaths.chronicle, chronologyAnchors());
+  const disasterDirectory = path.join(path.dirname(site), '001-disaster-governance-timeline');
+  const disasterContext = { window: {} };
+  run(path.join(disasterDirectory, 'timeline-data.js'), disasterContext);
+  anchors.set(path.join(disasterDirectory, 'index.html'), new Set([
+    ...htmlIds(read(path.join(disasterDirectory, 'index.html'))),
+    ...disasterContext.window.disasterTimeline.events.map(({ id }) => `event/${id}`),
+  ]));
   const atlasMarkup = html('geography/index.html');
   const shapeScripts = Array.from(atlasMarkup.matchAll(/<script[^>]+src="([^"?]*shapes\.js)(?:\?[^"]*)?"/g), ([, src]) => src);
   for (const src of [...shapeScripts, 'territory-chapters.js', 'territory-modern.js']) {
