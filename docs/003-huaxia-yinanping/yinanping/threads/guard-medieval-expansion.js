@@ -26,7 +26,7 @@ window.HUAXIA_THREADS.push({
     medievalWu: ["《宋史》卷三六六 · 吴玠、刘锜传", "https://zh.wikisource.org/zh-hans/宋史/卷366"],
     medievalJingningShrine: ["静宁县政府 · 《成纪文化漫谈》引地方志所记三将军祠", "https://www.gsjn.gov.cn/zjjn/jnfz/art/2022/art_9d416c5b16be4dd2900b353e0b013354.html"],
     medievalYashan: ["《宋史》卷四十七 · 二王本纪，崖山战事", "https://zh.wikisource.org/zh-hans/宋史/卷047"],
-    medievalYashanWater: ["《御批历代通鉴辑览》卷九十五 · 崖山宋军取水受阻", "https://zh.wikisource.org/zh-hans/御批歷代通鑑輯覽_(四庫全書本)/卷095"],
+    medievalYashanWater: ["识典古籍《宋元资治通鉴·宋资治通鉴卷第五十二》","https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4"],
     medievalYamenFolklore: ["新会区政府 · 区级非物质文化遗产名录，宋元崖门海战传说", "https://www.xinhui.gov.cn/gkmlpt/content/2/2715/post_2715314.html"],
     medievalAnnam: ["《元史》卷二〇九 · 安南传，往来文书及远征回撤", "https://zh.wikisource.org/zh-hans/元史/卷209"],
     medievalDaiViet: ["《大越史记全书》本纪卷五 · 陈朝诸纪", "https://zh.wikisource.org/zh-hant/大越史記全書/本紀卷之五"],

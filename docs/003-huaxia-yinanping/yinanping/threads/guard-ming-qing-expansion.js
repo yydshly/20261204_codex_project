@@ -8,7 +8,7 @@ window.HUAXIA_THREADS.push({
     mqQi: ["《明史》卷二一二 · 戚继光、俞大猷", "https://zh.wikisource.org/zh-hans/明史/卷212"],
     mqTaizhouGazette: ["浙江省地方志 · 《台州市志》戚继光在台州与义乌募兵", "https://dfz.zj.gov.cn/zlyz/ossfs/h5/ZS-K-331000-2006-001-0202/files/basic-html/page188.html"],
     mqQiShrine: ["台州市地方志 · 戚继光纪念馆与戚公祠沿革", "https://tzsz.zjtz.gov.cn/art/2019/5/9/art_1229207895_54437687.html"],
-    mqYuan: ["《明史》卷二五九 · 袁崇焕与宁远、觉华岛", "https://zh.wikisource.org/zh-hans/明史/卷259"],
+    mqYuan: ["《明史》卷二五九 · 杨镐、袁应泰、袁崇焕等传", "https://zh.wikisource.org/zh-hans/明史/卷259"],
     mqNingyuanWall: ["辽宁省文化和旅游厅 · 兴城古城", "https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/3319551CD2874AB88A55B327EB73BAA2/"],
     mqJiangyinXu: ["许重熙《江阴守城记》 · 台湾文献史料合订本影印", "https://upload.wikimedia.org/wikipedia/commons/2/2f/SSID-10059987_%E5%8F%B0%E7%81%A3%E6%96%87%E7%8D%BB%E5%8F%B2%E6%96%99%E5%8F%A2%E5%88%8A_%E7%AC%AC6%E8%BC%AF_110_%E6%B1%9F%E9%99%B0%E5%9F%8E%E5%AE%88%E7%B4%80_%E6%B1%9F%E4%B8%8A%E5%AD%A4%E5%BF%A0%E9%8C%84_%E6%B1%9F%E5%8D%97%E8%81%9E%E8%A6%8B%E9%8C%84_%E5%90%88%E8%A8%82%E6%9C%AC.pdf#page=45"],
     mqJiangyinAccounts: ["台湾史研究所 · 《江阴城守纪》与各异本说明", "https://taicool.ith.sinica.edu.tw/browse-ebook.html?id=EB0000000246"],

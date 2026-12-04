@@ -33,5 +33,33 @@
     "mark": "exact",
     "actual": "钱先生与我的这次谈话，改变、决定了我此后的人生道路。",
     "note": "中国科学院北京分院刊录的本人口述《艰辛的岁月，时代的使命》。"
+  },
+  "emotion-v4-wang-guowei": {
+    "quote": "五十之年，只欠一死。",
+    "url": "https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
+    "mark": "exact",
+    "actual": "五十之年，只欠一死。",
+    "note": "清华档案馆公布遗书影像及节引。"
+  },
+  "emotion-v4-jiang-zhuyun": {
+    "quote": "假若不幸的话，云儿就送给你了",
+    "url": "https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
+    "mark": "exact",
+    "actual": "假若不幸的话，云儿就送给你了",
+    "note": "新华网将此句随家书照片和全文刊出。"
+  },
+  "emotion-ed-taiwan-1895": {
+    "quote": "四百万人同一哭，去年今日割台湾。",
+    "url": "https://zh.wikisource.org/wiki/春愁_(丘逢甲)",
+    "mark": "variant",
+    "actual": "四百萬人同一哭，去年今日割台灣。",
+    "note": "诗集原页给出的繁体抄录。诗中的人口数属于诗句，不直接用作人口统计。"
+  },
+  "emotion-v4-zhang-zizhong": {
+    "quote": "只要敌来犯，兄即到河东与弟等共同去牺牲。",
+    "url": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1",
+    "mark": "exact",
+    "actual": "只要敌来犯，兄即到河东与弟等共同去牺牲。",
+    "note": "《人民日报》刊出的亲笔信原句，版面换行已连读。"
   }
 }

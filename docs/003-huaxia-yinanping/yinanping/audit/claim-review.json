@@ -83,5 +83,51 @@
       "evidence": "《旧唐书》卷一〇四 https://zh.wikisource.org/zh-hans/舊唐書/卷104",
       "note": "保留史传与遗表两种可读出处。"
     }
+  ],
+  "emotion-v4-wang-guowei": [
+    {
+      "field": "section.1",
+      "text": "1927年6月2日他在颐和园去世。",
+      "mark": "consistent",
+      "evidence": "清华大学校史馆 · 王国维遗书影像与《清华国学院第一位导师》 https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
+      "note": "校史馆记离校至颐和园及发现遗书。"
+    },
+    {
+      "field": "section.3",
+      "text": "1929年，国学研究院同人和学生筹作纪念碑。",
+      "mark": "consistent",
+      "evidence": "清华大学 · 王国维故居与纪念碑 https://www.tsinghua.edu.cn/info/1366/81416.htm",
+      "note": "清华校方资料明言两周年时师生募款。"
+    },
+    {
+      "field": "section.3",
+      "text": "陈寅恪写碑铭，梁思成拟式，林志钧书丹，马衡篆额。",
+      "mark": "consistent",
+      "evidence": "清华大学 · 王国维故居与纪念碑 https://www.tsinghua.edu.cn/info/1366/81416.htm",
+      "note": "清华校方资料分别记其分工。"
+    },
+    {
+      "field": "month/day",
+      "text": "6 月 2 日｜1927年6月2日 · 旧历五月初二，北京颐和园",
+      "mark": "consistent",
+      "evidence": "清华大学校史馆 · 王国维遗书影像与《清华国学院第一位导师》 https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
+      "note": "公历日期见档案馆，旧历五月初二另据遗书落款。"
+    }
+  ],
+  "emotion-v4-jiang-zhuyun": [
+    {
+      "field": "month/day",
+      "text": "11 月 14 日｜1949年11月14日 · 重庆尚未解放，江竹筠在电台岚垭遇害",
+      "mark": "consistent",
+      "evidence": "新华网《托孤绝笔中的牵挂》· 江竹筠狱中信原件及释文 https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
+      "note": "家书后叙述记 1949 年 11 月 14 日于歌乐山电台岚垭牺牲。"
+    },
+    {
+      "field": "year",
+      "text": "1949｜1949年11月14日 · 重庆尚未解放，江竹筠在电台岚垭遇害",
+      "mark": "consistent",
+      "evidence": "新华网《托孤绝笔中的牵挂》· 江竹筠狱中信原件及释文 https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
+      "note": "同页交代家书与去世日期。"
+    }
   ]
 }

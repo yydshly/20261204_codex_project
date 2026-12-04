@@ -18,5 +18,55 @@
     "url": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
     "status": "ok",
     "note": "人工打开并确认标题及正文"
+  },
+  "v4WangStele": {
+    "url": "https://www.tsinghua.edu.cn/info/1366/81416.htm",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "v4WangNote": {
+    "url": "https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "v4JiangLetter": {
+    "url": "https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "v33DengAward": {
+    "url": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068233.html",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "emDevGuoBio": {
+    "url": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068234.html",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "medievalYashanWater": {
+    "url": "https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "edFortKao": {
+    "url": "https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "edTaiwanPoem": {
+    "url": "https://zh.wikisource.org/wiki/春愁_(丘逢甲)",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "emPowerYing": {
+    "url": "https://zh.wikisource.org/zh-hans/明史/卷12",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
+  },
+  "v4ZhangLetter": {
+    "url": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1",
+    "status": "ok",
+    "note": "人工打开并核定页面内容"
   }
 }

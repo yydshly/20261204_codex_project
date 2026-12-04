@@ -64,7 +64,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     expDiFenyang: ["吕梁市政府 · 汾阳县志、狄青墓碑及迁碑记", "https://www.lvliang.gov.cn/zjll/mlll/202004/t20200422_1392420.html"],
     expLuLin: ["胡应麟《诗薮》杂编卷五引林景熙题陆放翁诗", "https://www.shidianguji.com/zh/book/CADAL02109704/chapter/1lcptyk8odqno"],
     expLuRare: ["国家图书馆 · 首批国家珍贵古籍名录所录陆游诗稿", "https://www.nlc.cn/migrated/pcab.nlc.cn/gjml/gjzggj/201412/P020141217510201045887.pdf#page=114"],
-    expDiaoyuTemple: ["重庆市地方志办公室 · 钓鱼城历代祠祭和保城争论", "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202411/t20241126_13833431.html"],
+    expDiaoyuTemple: ["重庆市地方志办公室 · 钓鱼城遗址及历代地方记忆", "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202411/t20241126_13833431.html"],
     expDiaoyuDig: ["重庆市文化遗产研究院 · 钓鱼城考古调查和发掘", "https://www.cqkaogu.cn/web/article/1420137974014377984/web/content_1420137974014377984.html"],
   },
   chapters: [
