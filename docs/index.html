@@ -22,6 +22,8 @@
     h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }
     .project { display: grid; grid-template-columns: 1.05fr 1fr; margin-top: 1.3rem; background: #fffdf7; border-top: 3px solid #2b5947; border-inline: 1px solid #d8d0bc; border-bottom: 1px solid #d8d0bc; }
     .project img { display: block; width: 100%; height: 100%; min-height: 16rem; object-fit: cover; }
+    .project-cover { position: relative; min-height: 16rem; margin: 0; }
+    .project-cover img { position: absolute; inset: 0; object-position: 50% 42%; }
     .project-copy { padding: clamp(1rem, 3vw, 2rem); }
     .project-number { color: #785137; font-size: .87rem; }
     .project h2 { margin-block: .2rem .55rem; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.25; }
@@ -33,6 +35,7 @@
     @media (max-width: 46rem) {
       .project { grid-template-columns: 1fr; }
       .project img { min-height: 0; aspect-ratio: 2.6; }
+      .project-cover { min-height: 0; aspect-ratio: 2.6; }
     }
   </style>
 </head>
@@ -149,7 +152,9 @@
       </div>
     </article>
     <article class="project" id="project-008" aria-labelledby="project-008-title">
-      <img src="./008-art-civilization-chronicle/assets/images/58d04cd244f825963c604a86.jpg" width="800" height="1159" loading="lazy" decoding="async" alt="北宋郭熙《早春图》局部，山腰的云气与坡岸行旅">
+      <figure class="project-cover">
+        <img src="./008-art-civilization-chronicle/assets/images/58d04cd244f825963c604a86.jpg" width="800" height="1159" loading="lazy" decoding="async" alt="北宋郭熙《早春图》局部，山腰的云气与坡岸行旅">
+      </figure>
       <div class="project-copy">
         <p class="project-number">子项目 008 · 中外艺术与文明</p>
         <h2 id="project-008-title">艺术、思想与发现</h2>
