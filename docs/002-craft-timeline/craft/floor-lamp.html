@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给沙发边设计一盏木架竹编阅读落地灯。从尺寸纸样、选料、开料和干装做到竹编罩试配与验收，再用成品阅读灯比较两个光位。">
+  <title>沙发旁的阅读落地灯 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .lamp .work-route { display:flex; flex-wrap:wrap; gap:.35rem 1rem; padding:.85rem 1rem; background:#e8eadf; }
+    .lamp .work-route a { color:var(--green); font-size:.88rem; }
+    .lamp .sizing { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.92rem; }
+    .lamp .sizing th, .lamp .sizing td { border-bottom:1px solid var(--rule); padding:.48rem .55rem; text-align:left; vertical-align:top; }
+    .lamp .sizing thead { background:var(--green); color:var(--paper); }
+    .lamp .sizing tbody th { font-weight:600; }
+    .lamp .layout-plan { margin:1rem 0; padding:clamp(12px,3vw,22px); background:#eeeadc; }
+    .plan-drawing { position:relative; width:100%; height:185px; margin-bottom:.6rem; border-bottom:2px solid #797760; background:repeating-linear-gradient(0deg,transparent 0 19px,#b6bda22e 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,#b6bda22e 19px 20px); font-size:.86rem; }
+    .plan-seat { position:absolute; top:9px; left:4%; width:38%; height:102px; border:5px double #617261; background:#d5decf; display:grid; align-content:center; justify-items:center; }
+    .plan-seat span { font-size:.78rem; color:#455247; }
+    .lamp-mark { position:absolute; left:54%; width:1.5rem; height:1.5rem; display:grid; place-items:center; border:2px solid var(--red); color:var(--red); line-height:1; border-radius:50%; background:#f7f3e7; font-weight:bold; }
+    .lamp-a { top:14px; } .lamp-b { top:85px; }
+    .lamp-a::after { position:absolute; top:100%; left:50%; content:""; height:47px; border-left:1px dashed var(--red); }
+    .plan-offset { position:absolute; top:48px; left:calc(54% + 19px); font-size:.8rem; color:var(--red); }
+    .plan-path { position:absolute; width:100%; bottom:10px; padding-inline:4%; border-top:1px dashed #8f8a72; color:#54594b; }
+    .lamp .workshop-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; padding:0; list-style:none; }
+    .lamp .workshop-steps li { border-top:2px solid var(--rule); margin:0; padding:.5rem .6rem .6rem; background:#f1eddf; }
+    .workshop-steps h3 { color:var(--green); font-size:1.04rem; }
+    .lamp .workshop-steps p { margin:.22rem 0 0; font-size:.9rem; }
+    .workshop-steps a { color:var(--red); }
+    .lamp .frame-sample { border-left:3px solid #8e977e; padding:.1rem .8rem .55rem; }
+    .lamp .frame-sample h3 { color:var(--green); font-size:1.03rem; }
+    .lamp .frame-sample p { margin:.35rem 0 0; }
+    .lamp .quality-example { background:#e8eadf; padding:.7rem .85rem; margin-top:1rem; }
+    .lamp .quality-example h3 { color:var(--green); margin:0 0 .3rem; }
+    .lamp .quality-example p { margin:.32rem 0; }
+    .lamp .project-links { margin-top:1.2rem; }
+    .lamp .project-links a { color:white; background:var(--green); text-decoration:none; padding:.6rem 1rem; display:inline-block; }
+    @media(max-width:600px) { .lamp .workshop-steps { grid-template-columns:minmax(0,1fr); } }
+    @media(max-width:430px) { .lamp .sizing { font-size:.81rem; } .lamp .sizing td, .lamp .sizing th { padding:.35rem .25rem; } .plan-offset { max-width:5rem; line-height:1.35; } }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><nav aria-label="研究室导航"><a href="wood.html">木工发展时间线</a><a href="wood-process.html">木工工序与岗位</a></nav></header>
+  <main class="article lamp">
+    <div class="article-head">
+      <p class="kicker">当代创作 / 居家照明</p>
+      <h1>沙发旁的阅读落地灯</h1>
+      <p class="lede">坐直读书，灯光刚好落在右页；往靠垫上一靠，灯头却闯进了视野。给这个真实座位做设计，先找出灯该站在哪里，再决定支架的样子。下列尺寸是演示值，使用效果留给实测填写。</p>
+    </div>
+    <nav class="work-route" aria-label="创作步骤"><a href="#seat">量阅读位</a><a href="#frame">做缩尺框</a><a href="#full-size">试原大纸样</a><a href="#workshop">做木竹小样</a><a href="floor-lamp-full-scale.html"><strong>原大尺寸图与开料单 →</strong></a><a href="#lamp-quality">检查试装</a><a href="#light">比两处光位</a><a href="#revise">选下一版</a></nav>
+    <section id="seat">
+      <h2>坐到那张沙发上，画出人的位置</h2>
+      <p>拿常读的一本书，用卷尺、美纹纸、硬纸板、铅笔和手机记录。让使用者按平时姿势坐下、翻一页、摸一下想象中的开关，再拿着书站起来。有人协助时请他测量；独自试时可用定时拍照记录自然姿势。</p>
+      <p>从地面量到眼睛和书页中心，各记一次端坐、靠坐的高度。在俯视图上标出惯用手、拿书和落脚的位置。量沙发到对面家具间最窄的走道，把同住者平常拿篮子经过的路线也画上去。用美纹纸在地面标出两个候选灯位。</p>
+      <figure class="layout-plan"><div class="plan-drawing" role="img" aria-label="阅读位俯视图，灯位甲在沙发侧边，灯位乙沿朝向书页前方的方向前移一百毫米。标记前方走道。"><div class="plan-seat">沙发座位<span>读者面向下方 ↓</span></div><span class="lamp-mark lamp-a">甲</span><span class="lamp-mark lamp-b">乙</span><span class="plan-offset">向前 100 毫米</span><span class="plan-path">走道　→</span></div><figcaption>俯视示意，位置关系未按比例绘制。灯靠哪一侧，先由翻书的手和实际走道决定。</figcaption></figure>
+    </section>
+    <section id="frame">
+      <h2>把木工的办法变成一副可改的灯架纸样</h2>
+      <p>河姆渡梁头榫保留了工匠为不同接头留下不同端形的痕迹。做灯架小样时，在两根纸条上标“前”和“内”，先试哪种插向容易识别。北宋《营造法式》把构件放在共同尺度下描述，这里借来做一张全组共读的缩尺表。清代样房的烫样可以打开、挪动、对照改图，所以把灯头的轮廓片做成可移动的，等人试坐之后再定位置。<a href="wood.html#hemudu">河姆渡接头</a> · <a href="wood.html#module">宋代材分</a> · <a href="wood.html#model">清代烫样</a></p>
+      <table class="sizing"><thead><tr><th scope="col">纸样上的位置</th><th scope="col">原大示例</th><th scope="col">五分之一</th></tr></thead><tbody>
+        <tr><th scope="row">地面至预计发光中心</th><td>1200 毫米</td><td>240 毫米</td></tr>
+        <tr><th scope="row">底座占地边长</th><td>320 毫米</td><td>64 毫米</td></tr>
+        <tr><th scope="row">灯头中心偏离立柱</th><td>180 毫米</td><td>36 毫米</td></tr>
+        <tr><th scope="row">甲乙灯位的前后差</th><td>100 毫米</td><td>20 毫米</td></tr>
+      </tbody></table>
+      <p>用硬纸板剪出底板，纸条折成角形立柱，一端折脚粘住；用纸夹把横臂和小圆片固定到预计发光中心。另剪一片沙发侧影，标上实测眼高和书页高，所有长度都除以五。看圆片是否遮住读者看向房间的视线。可试用相同侧片替换左右脚，记下拆平后最长的一件有多长。<a href="wood.html#bentwood">曲木椅如何分件装运</a></p>
+      <p>野口勇在 1951 年到访岐阜之后，把当地灯笼的竹骨、和纸工艺带进 Akari 系列。10A 约在 1952 年设计，纸和竹骨形成的圆罩由木横档固定在三脚金属架上。可以在侧影图中把支架和发光体分别描出来。这里自拟的是带方向性的阅读灯，光位要拿自己的书来试。<a href="wood.html#akari">时间线上的 Akari</a> · <a href="https://shop.noguchi.org/products/akari-10a">野口美术馆的 10A 结构和尺寸图</a></p>
+      <p>想沿着灯里的竹骨再看一步？在灯上，一根根竹篾绕着木模撑起纸面。换成横竖交错的篾条，可以编出能盛丝线的篮、能筛谷的器具，也能做自己回家放钥匙的浅盘。<a href="bamboo.html">从出土竹席开始读竹编时间线</a> · <a href="bamboo-practice.html#tray">动手编钥匙浅盘</a></p>
+    </section>
+    <section id="full-size">
+      <h2>用原大轮廓占一次地，给手和脚留位置</h2>
+      <p>按候选底座剪一块原大纸板，平铺在甲位；用美纹纸把立柱和灯头的原大侧影贴在邻近墙面。请人坐下伸手，拿一枚纸圆片贴出他想摸到的开关位置，再测试靠坐时能否够到。把底板移至乙位，重复起身和经过的动作，各量一次剩余走道净宽。需要打扫时，扫具能从哪侧伸进去？把碰到脚尖、扶手或扫具的位置直接画在纸板上。</p>
+      <p>这套原大纸样用于检查外廓、位置和动作，纸样全程断电。320 毫米是早期占位值。接下来拿原大工单里的 480 × 400 毫米尺寸再试占地，再决定是否下料。<a href="floor-lamp-full-scale.html#drawing">看原大木架的尺寸图、接头与开料表</a></p>
+    </section>
+    <section id="workshop">
+      <h2>做一套断电的木架与竹编样</h2>
+      <p>沿用上面的 1∶5 纸样和原大占位。接着用直木条、余料和磨边竹篾，分别试做一处木接头、一只罩框和一片可替换编面。木架分底座、立柱、横臂和罩框，先用纸样定它们的位置，再用桌上样检查接口。桌上样的尺寸用来检验配合。</p>
+      <ol class="workshop-steps">
+        <li><h3>定位置与基准</h3><p>用端坐、靠坐的眼高和书页高改纸样。在图和木料上标正面、基准边与基准端。量宽从基准边起，沿长向定孔从基准端起。<strong>留一张有日期和版本的尺寸图。</strong></p><a href="wood-process.html#yingzao">借用《营造法式》的共用尺度</a></li>
+        <li><h3>挑料与划开料线</h3><p>选已经干燥、没有明显裂节的顺直木条。圈出不能放接头的缺陷，保留较直的料给细长件。给底座、柱、臂、框的纸样或木料编号，依实测木料划线，方尺定方，夹稳再锯。<strong>留件号、纹向、基准、图纸值和实测值。</strong></p><a href="wood-process.html#table">对照画案按部位配材</a> · <a href="wood-process.html#wood-cutting">对照开料交接</a></li>
+        <li><h3>先试一个榫接</h3><p>拿两条等厚余料做搭接练习。按实测宽度标槽，分别从相接面开到约半厚，先留一点再慢慢修，试到两件表面接近平齐。分别标前、内和配对号，观察装反时哪里会先顶住。<strong>留两张试合照和一条最该修的线。</strong> 这对余料用于熟悉接合，原大底座与立柱的接口按实际载荷另行设计。</p><a href="wood-process.html#wood-joinery">看河姆渡不同端形</a></li>
+        <li><h3>先干装，再量罩框净口</h3><p>先不用胶，把同组部件在桌上按号试合。检查榫肩、底脚接触、对角线和松动。再量罩框净宽、净高和两条内对角线，把正面与上边标在开口纸样上。<strong>把纸样和实测卡交给编面的人。</strong></p><a href="wood-process.html#box">借用编竹漆盒的框与面</a> · <a href="wood-process.html#thonet">借用散件编号和点件</a></li>
+        <li><h3>平编、收边与换装</h3><p>先用 12 根横条和 12 根竖条试编约 96 × 96 毫米的桌面方片。包边后再量实际外廓。把实测框口画到硬纸板上试放，有两片时用同一开口交换试。拿棉布沿包边轻擦查勾刺。<strong>留下两片的外廓、对角线和卡点。</strong></p><a href="bamboo-practice.html#coaster">按方杯垫图练平编</a> · <a href="wood-process.html#qianshanyang">回看竹篮、起底和锁口</a></li>
+        <li><h3>留首件，按同一方法复测</h3><p>装、拆、再装一次。分别查框是否方正、接头是否松、编面是否被挤、边缘是否勾布。用一段绳子模拟线走向，看会不会被夹或跨过通路。<strong>留首件照、问题位置、处置和复验结果。</strong> 有问题先改一处再复测。</p><a href="wood-process.html#eames">借用分件改样</a> · <a href="wood-process.html#wood-quality">对照首件检验</a></li>
+      </ol>
+
+      <div class="frame-sample">
+        <h3>桌面罩框的开料示例</h3>
+        <p>四条木条取同宽 15 毫米、同厚。两条长 130 毫米做上下边，两条长 100 毫米夹在其间做左右边。先在纸上画出外边 130 × 130 毫米、净口 100 × 100 毫米，再把木条沿线摆在桌上，用纸胶带暂时定位。把约 96 毫米见方的编面连包边一起量过，再试放到实际开口，查哪一角先碰到。桌面尺样只用来比较框与罩的配合。</p>
+      </div>
+
+      <div class="quality-example" id="lamp-quality">
+        <h3>编面卡在右上角，先查哪一件？</h3>
+        <p>取出编面，先量框口的两条内对角线，再量编面的两条对角线和包边外廓。用纸样重试。若方片形状和尺寸允许转向，给卡角贴一个标记，再把方片旋转后试放。</p>
+        <p><strong>卡点留在原来的框角</strong>，回查框角、净口和止挡。<strong>卡点随编面角走</strong>，回查那一角的包边或翘起篾尾。先改找到的那一件，再按相同测点复量并换装一次。交接单上写「实测 → 处置 → 复验」，下一次改图时就能找回原因。</p>
+      </div>
+      <p class="project-links"><a href="record.html?topic=%E6%9C%A8%E6%9E%B6%E7%AB%B9%E7%BC%96%E8%90%BD%E5%9C%B0%E7%81%AF%20%C2%B7%20%E7%BB%93%E6%9E%84%E6%A0%B7%E5%BC%80%E6%96%99%E4%B8%8E%E8%AF%95%E8%A3%85&amp;source=%E6%9C%A8%E5%B7%A5%E5%B7%A5%E5%BA%8F%E4%B8%8E%E5%B2%97%E4%BD%8D%20%C2%B7%20%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%A2%81%E5%A4%B4%E6%A6%AB%E3%80%81%E3%80%8A%E8%90%A5%E9%80%A0%E6%B3%95%E5%BC%8F%E3%80%8B%E3%80%81%E6%98%8E%E4%B8%87%E5%8E%86%E7%BC%96%E7%AB%B9%E6%BC%86%E7%9B%92%E3%80%81%E7%B4%A2%E8%80%90%E7%89%B9%E6%95%A3%E4%BB%B6%E4%B8%8E%E7%8E%B0%E4%BB%A3%E9%A6%96%E4%BB%B6%E6%A3%80%E9%AA%8C&amp;method=%E3%80%90%E5%9B%BE%E6%A0%B7%E3%80%91%E7%89%88%E6%9C%AC__%EF%BC%8C%E5%9F%BA%E5%87%86%E9%9D%A2%2F%E5%9F%BA%E5%87%86%E7%AB%AF__%E3%80%82%E7%BA%B8%E6%A0%B7%E6%88%96%E5%8E%9F%E5%A4%A7%E5%8D%A0%E4%BD%8D%EF%BC%9A%E7%9C%BC%E9%AB%98__%E3%80%81%E9%A1%B5%E9%AB%98__%E3%80%81%E6%9C%80%E7%AA%84%E8%B5%B0%E9%81%93__%E6%AF%AB%E7%B1%B3%E3%80%82%0A%E3%80%90%E5%BC%80%E6%96%99%E3%80%91%E4%BB%B6%E5%8F%B7__%EF%BC%8C%E6%96%99%E5%8F%B7__%EF%BC%8C%E7%BA%B9%E5%90%91%2F%E7%BC%BA%E9%99%B7__%EF%BC%8C%E5%9B%BE%E7%BA%B8%E9%95%BF%E5%BA%A6%2F%E5%AE%BD%E5%BA%A6%2F%E5%8E%9A%E5%BA%A6__%EF%BC%8C%E5%AE%9E%E6%B5%8B__%E6%AF%AB%E7%B1%B3%EF%BC%8C%E5%AD%94%E6%A7%BD%E4%BB%8E%E5%93%AA%E9%9D%A2%E9%87%8F__%E3%80%82%0A%E3%80%90%E8%AF%95%E8%A3%85%E3%80%91%E6%A1%86%E5%87%80%E5%AE%BD%2F%E9%AB%98__%EF%BC%8C%E5%86%85%E5%AF%B9%E8%A7%92%E7%BA%BF__%E3%80%81__%E6%AF%AB%E7%B1%B3%EF%BC%9B%E7%BC%96%E9%9D%A2%E5%90%AB%E5%8C%85%E8%BE%B9%E5%AE%BD%2F%E9%AB%98__%EF%BC%8C%E5%AF%B9%E8%A7%92%E7%BA%BF__%E3%80%81__%E6%AF%AB%E7%B1%B3%E3%80%82%E5%8D%A1%E7%82%B9%E5%9C%A8%E6%A1%86__%E8%A7%92%E3%80%81%E7%BC%96%E9%9D%A2__%E8%A7%92%E3%80%82%0A%E3%80%90%E5%A4%84%E7%BD%AE%E3%80%91%E8%B0%83%E6%95%B4%E5%89%8D%E7%85%A7__%EF%BC%8C%E6%97%8B%E8%BD%AC%E7%BC%96%E9%9D%A2%E5%90%8E%E5%8D%A1%E7%82%B9__%EF%BC%8C%E6%9C%AC%E8%BD%AE%E5%8F%AA%E6%94%B9__%EF%BC%8C%E6%94%B9%E5%90%8E%E5%90%8C%E4%BD%8D%E7%BD%AE%E5%A4%8D%E6%B5%8B__%E3%80%82%E5%88%A4%E5%AE%9A%EF%BC%9A%E7%BB%93%E6%9E%84%E6%A0%B7%E9%80%9A%E8%BF%87%20%2F%20%E8%BF%94%E5%B7%A5%E9%87%8D%E6%B5%8B%20__%E3%80%82%0A%E3%80%90%E4%BA%A4%E4%BB%98%E3%80%91%E9%A2%84%E6%9C%9F%E6%8B%86%E8%A3%85%E9%A1%BA%E5%BA%8F__%EF%BC%8C%E6%96%99%E5%8D%95%E4%B8%8E%E8%A3%85%E9%85%8D%E7%85%A7%E6%96%87%E4%BB%B6%E5%90%8D__%EF%BC%8C%E4%B8%8B%E4%B8%80%E7%89%88__%E3%80%82%E6%96%AD%E7%94%B5%E7%BB%93%E6%9E%84%E6%A0%B7%E4%B8%8E%E7%8B%AC%E7%AB%8B%E6%88%90%E5%93%81%E7%81%AF%E8%A7%82%E5%AF%9F%E5%88%86%E5%88%AB%E8%AE%B0%E3%80%82">填写开料、试装与复验记录 →</a></p>
+    </section>
+    <section id="light">
+      <h2>用同一盏成品灯，轮流照同一本书</h2>
+      <p>先收起纸样和木竹结构样。借一盏完整、能独立站稳的成品 LED 阅读落地灯，保留原装的灯架、灯罩与线路。把灯依次放到甲、乙标记，保持灯头高度、朝向、亮度档位、书的位置和室内其他光源相同。灯头高度若与设计草案有差异，就记下实测值。</p>
+      <ol>
+        <li><strong>坐直和靠坐各读同一段。</strong>视线在书页和房间之间自然移动，记下能否直接看见裸露的发光面、哪个姿势觉得刺眼。若有亮斑反射，圈出它在书页的哪一侧。</li>
+        <li><strong>看手和纸面的影子。</strong>在草图上把双页划成左上、左下、右上、右下四区，拿书、翻页一次，分别记录哪几区出现妨碍辨字的阴影。用同一机位、锁定曝光拍甲乙两张只作对照，保留读者自己的感受。</li>
+        <li><strong>回看生活动线。</strong>记录两处灯位开关是否要倾身去找，站起经过时是否绕行，灯座和原装电源线是否占用通路。若这处座位还有另一位读者，请他也按平时姿势试一次。</li>
+      </ol>
+      <p>可以通电的自制落地灯，要用最终装配好的整灯查电气、温升、散热、线材防夹磨和稳定性，并核对光源或灯具制造方允许的装配方式。把最终配置与部件资料交给具备这类灯具经验的技术人员评估。<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B83BD1A9B925E28D1FF179C598BD244E">现行 GB/T 7000.204-2023 · 可移式通用灯具</a></p>
+    </section>
+    <section id="revise">
+      <h2>选下一版，留下选择它的理由</h2>
+      <p>把两张带尺俯视照、两个灯位的阅读结果和五分之一纸框放一起。假如乙位让右页的阴影少了一块，却让人在走道上侧身，在草图上先保留好光位，下一轮只调整底座的位置或尺寸，重新试走。这个例子描述的是改版方法，甲乙的取舍要等实际读者填完记录。</p>
+      <p>交给下一位做模型的人一张三视尺寸草图、一份纸件展开样和一张带日期的比较表，写明哪组读数来自缩尺、哪组来自原大、哪组来自成品灯。希望扩成床边灯时，先重量躺靠时的眼高、取物动作和床沿通道，另开一条记录。</p>
+      <p class="project-links"><a href="record.html?topic=%E6%B2%99%E5%8F%91%E6%97%81%E7%9A%84%E9%98%85%E8%AF%BB%E8%90%BD%E5%9C%B0%E7%81%AF&amp;source=%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%A2%81%E5%A4%B4%E6%A6%AB%20%C2%B7%20%E5%9B%BD%E5%8D%9A%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%96%87%E5%8C%96%E5%B1%95%20https%3A%2F%2Fwww.chnmuseum.cn%2Fportals%2F0%2Fweb%2Fzt%2F202311hmdwh%2F%0A%E3%80%8A%E8%90%A5%E9%80%A0%E6%B3%95%E5%BC%8F%E3%80%8B%E5%8D%B7%E5%9B%9B%E4%B8%8E%E6%B8%85%E5%AE%AB%E4%B9%9D%E6%B4%B2%E6%B8%85%E6%99%8F%E6%AE%BF%E7%83%AB%E6%A0%B7%20%C2%B7%20%E6%8A%80%E8%89%BA%E7%A0%94%E7%A9%B6%E5%AE%A4%E6%9C%A8%E5%B7%A5%E6%97%B6%E9%97%B4%E7%BA%BF%0AAkari%2010A%20%E8%90%BD%E5%9C%B0%E7%81%AF%20%C2%B7%20%E9%87%8E%E5%8F%A3%E7%BE%8E%E6%9C%AF%E9%A6%86%20https%3A%2F%2Fshop.noguchi.org%2Fproducts%2Fakari-10a&amp;method=%E3%80%90%E8%A7%82%E5%AF%9F%E3%80%91%E6%B2%99%E5%8F%91%E8%BE%B9%E9%98%85%E8%AF%BB%E4%BD%8D%EF%BC%9B%E5%9D%90%E5%A7%BF%E7%9C%BC%E9%AB%98__%EF%BC%8C%E4%B9%A6%E9%A1%B5%E4%B8%AD%E5%BF%83%E9%AB%98__%EF%BC%8C%E8%87%AA%E7%84%B6%E5%BC%80%E5%85%B3%E4%BD%8D%E7%BD%AE__%EF%BC%8C%E5%8E%9F%E8%B5%B0%E9%81%93%E5%87%80%E5%AE%BD__%E6%AF%AB%E7%B1%B3%E3%80%82%0A%E3%80%90%E6%A0%B7%E4%BB%B6%E3%80%911%E2%88%B65%E7%BA%B8%E6%A1%86%E5%B0%BA%E5%AF%B8__%EF%BC%9B%E5%8E%9F%E5%A4%A7%E5%BA%95%E5%BA%A7%E5%8D%A0%E4%BD%8D__%EF%BC%9B%E6%94%B6%E7%BA%B3%E5%90%8E%E6%9C%80%E9%95%BF%E4%BB%B6__%EF%BC%9B%E7%BA%B8%E6%A0%B7%E4%B8%8A%E5%93%AA%E4%B8%AA%E6%8E%A5%E5%A4%B4%E8%A6%81%E6%94%B9__%E3%80%82%0A%E3%80%90%E8%AF%95%E5%85%89%E3%80%91%E5%AE%8C%E6%95%B4%E6%88%90%E5%93%81%E7%81%AF%E5%8E%9F%E7%8A%B6%E4%BD%BF%E7%94%A8%EF%BC%9BA%E5%9C%A8%E9%98%85%E8%AF%BB%E4%BE%A7%EF%BC%8CB%E4%BB%8EA%E5%90%91%E4%B9%A6%E9%A1%B5%E5%89%8D%E6%96%B9%E5%B9%B3%E7%A7%BB100%E6%AF%AB%E7%B1%B3%EF%BC%9B%E5%90%8C%E4%B8%80%E6%9C%AC%E4%B9%A6%E3%80%81%E5%90%8C%E4%B8%80%E4%BA%AE%E5%BA%A6%E3%80%81%E5%90%8C%E4%B8%80%E6%9C%9D%E5%90%91%E5%92%8C%E8%AF%BB%E5%A7%BF%E3%80%82%E5%AE%9E%E9%99%85%E7%81%AF%E9%AB%98__%E3%80%82%0A%E3%80%90%E7%BB%93%E6%9E%9C%E3%80%91A%2FB%E8%83%BD%E5%90%A6%E7%9B%B4%E6%8E%A5%E7%9C%8B%E8%A7%81%E5%85%89%E6%BA%90__%EF%BC%9B%E4%B8%A4%E8%B7%A8%E9%A1%B5%E6%98%8E%E6%98%BE%E6%9A%97%E5%BD%B1%E5%8C%BA%E6%95%B0__%EF%BC%9B%E6%98%AF%E5%90%A6%E8%A6%81%E5%80%BE%E8%BA%AB%E6%89%BE%E5%BC%80%E5%85%B3__%EF%BC%9B%E6%9C%80%E7%AA%84%E8%B5%B0%E9%81%93__%E6%AF%AB%E7%B1%B3%EF%BC%9B%E5%8F%A6%E4%B8%80%E4%BD%BF%E7%94%A8%E8%80%85%E5%8F%8D%E9%A6%88__%E3%80%82%0A%E3%80%90%E6%94%B9%E7%89%88%E3%80%91%E6%9C%AC%E6%AC%A1%E4%BC%98%E5%85%88%E4%BF%9D%E7%95%99__%EF%BC%8C%E6%84%BF%E6%84%8F%E7%89%BA%E7%89%B2__%EF%BC%9B%E4%B8%8B%E6%AC%A1%E5%8F%AA%E6%94%B9%E5%8F%98__%EF%BC%8C%E5%A4%8D%E5%81%9A%E6%97%A5%E6%9C%9F__%E3%80%82">用灯位甲乙模板填写实测记录 →</a></p>
+    </section>
+    <nav aria-label="继续阅读"><a href="wood.html">回木工发展时间线</a><a href="wood-practice.html">做一件可拆木作</a><a href="product-paths.html">换一件生活用品继续试</a></nav>
+  </main>
+</body>
+</html>

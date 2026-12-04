@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用具体工具、工序、交接物与验收办法，追踪传统技艺怎样分化为今天的岗位。含木竹器、纺织、印刷、机械、机电和仓储六条技艺链。">
+  <title>工艺台账与岗位演变 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <link rel="stylesheet" href="technique-ledger.css">
+  <script defer src="technique-ledger.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a>
+    <nav aria-label="研究室导航"><a href="society.html">技艺与社会总时间线</a><a href="atlas.html">技艺目录</a><a href="modern-trades.html">现代技术工图谱</a></nav>
+  </header>
+  <main class="technique-ledger" id="top">
+    <header class="ledger-hero">
+      <div class="ledger-copy"><p class="kicker">技艺发展 / 工作怎样分出来</p>
+        <h1><span>工艺台账</span><span>与岗位演变</span></h1>
+        <p>一位匠人接过来能全做的活，什么时候要交给别人？沿每条年代线看用了什么工具，交出什么物件或凭据，下一位凭什么验收，再看今天由哪一个岗位接手。</p>
+        <a href="#inventory">查六条工艺链 ↓</a><a href="#social-steps">看分工怎样一步步出现 ↓</a>
+      </div>
+      <aside class="ledger-example">
+        <p class="kicker">以纺织为例</p><h2>验布为什么能成为一门专门的活？</h2>
+        <p>一匹布要交给别处的染工或裁工，卷中间的疵点不能靠熟人指给你看。验布就要交幅宽、卷号和缺陷位置，有问题时还能退回织造或整理。</p>
+        <p>现代工位又能把相机找到的疑点留成图片，由人复查。下一工序仍要凭同一订单判断这段布能不能用。</p>
+        <p><a href="#textile-inspect">看验布这一环的来处</a> · <a href="textile-handoff.html#exercise">试填一张异常交接单</a></p>
+      </aside>
+    </header>
+
+    <section class="ledger-index" id="inventory" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">现在沉淀了多少</h2>
+      <p><strong>6 条链 · 48 项工艺条目 · 39 条现代岗位或工位对照。</strong> 每项工艺条目记录一个有出处的工作办法。岗位对照按本页列出的职责计数，正式职业、工种和企业内部工位都有举例。这个数与总时间线的史料案例数、技艺目录的条数各有口径。</p>
+      <nav class="ledger-overview" aria-label="六条工艺链">
+        <a href="#making"><strong>木竹器与家具</strong><small>8 项工艺 · 7 条岗位对照</small><small>画样、开料、配装</small></a>
+        <a href="#textile-chain"><strong>纺织与染整</strong><small>8 项工艺 · 11 条岗位对照</small><small>备纱、织布、验布</small></a>
+        <a href="#printing"><strong>造纸、印刷与出版</strong><small>8 项工艺 · 4 条岗位对照</small><small>分版、出样、装订</small></a>
+        <a href="#machine"><strong>机械与自动化</strong><small>8 项工艺 · 6 条岗位对照</small><small>量具、加工、调试</small></a>
+        <a href="#utilities"><strong>营造、水利与机电</strong><small>8 项工艺 · 6 条岗位对照</small><small>测设、安装、运行</small></a>
+        <a href="#trade-chain"><strong>计量、仓储与流通</strong><small>8 项工艺 · 5 条岗位对照</small><small>记账、转运、追溯</small></a>
+      </nav>
+      <form id="ledger-filters" hidden>
+        <label>工艺链<select name="chain"><option value="">全部六条链</option><option value="making">木竹器与家具</option><option value="textile-chain">纺织与染整</option><option value="printing">造纸、印刷与出版</option><option value="machine">机械与自动化</option><option value="utilities">营造、水利与机电</option><option value="trade-chain">计量、仓储与流通</option></select></label>
+        <label>找动作、交接物或岗位<input type="search" name="query" placeholder="如 封边、经轴、照排、仓储管理员" autocomplete="off"></label>
+        <button type="reset">恢复全部</button>
+      </form>
+      <p id="ledger-results" role="status" hidden></p>
+      <p id="ledger-empty" hidden>没有找到这个组合。可清除筛选，或换一种工具、交接物和岗位名称。</p>
+    </section>
+
+    <section class="ledger-stages" id="social-steps" aria-labelledby="social-steps-title">
+      <h2 id="social-steps-title">人多了、货走远了，工作怎样一步步分开？</h2>
+      <p>沿年代看六次交接条件的变化。不同地方可以同时有家内手工、行商和工厂，顺序来自这里选取的史料。</p>
+      <ol>
+        <li><p class="step-date">距今约 7000–5000 年 · 浙江余姚</p><h3>一家要住进去，先让梁木对得上</h3><p>榫头的形状决定哪一端配哪根构件。修梁和架设可以分开准备。遗物留下了配合办法，具体谁备料、谁架梁仍待查。</p><a href="#making-tenon">读河姆渡梁头榫</a></li>
+        <li><p class="step-date">公元前 4 千纪末至前 12 世纪 · 两河、埃及</p><h3>跨日发粮、长期用工，数量和报酬得留下来</h3><p>两河泥板把粮与数量记下来，发放后还能复查。另一个实例中，埃及王陵工班因口粮迟发停工，纸草留下了专业劳动者怎样领报酬和提出要求。</p><a href="#log-grain">看粮食怎样记账</a> · <a href="society.html#strike">读埃及工班的停工记录</a></li>
+        <li><p class="step-date">1103 年 · 北宋官营工程</p><h3>工程接力，量材、画样与核工用同一尺度</h3><p>《营造法式》把构件尺寸、用料和核算工役的办法写下来。画样可以交给备料的人，工役也有书面依据可核。</p><a href="#making-module">读材分、用料与功限</a></li>
+        <li><p class="step-date">宋元至明代 · 泉州、江南</p><h3>货走出本地，制作、加工和转运各有人接</h3><p>泉州的窑场、桥与码头连成水陆路线。到《天工开物》记下松江织造、芜湖浆染时，一匹布已可在不同地方接续加工。商品流通也需要接货、周转和保管。</p><a href="#log-port">看泉州货怎样出港</a> · <a href="#textile-cotton">看棉布怎样跨地加工</a></li>
+        <li><p class="step-date">18 世纪后半叶至 20 世纪初 · 英国、美国、上海</p><h3>同一动力带多台机器，班次、值机和检修跟着分开</h3><p>水力纺纱厂要定时供料和保养。洛厄尔工人的日常留下了工厂作息和住宿争议。上海纺织厂的月报把原棉、纱、布分开计算，厂内生产和经营各自需要记录。</p><a href="#textile-roller">看水力纺纱机</a> · <a href="#textile-batches">看上海工厂的批次账</a></li>
+        <li><p class="step-date">20 世纪中叶至今 · 数控、自动检测和智能仓</p><h3>设备能重复执行，人要编程、复核和恢复异常</h3><p>数控机床接加工程序，机器视觉验布交出疑点位置。设备一旦堵料、跑偏或中断，值机员、质检和运维便各自处理一段，再把可复查的结果交出去。</p><a href="#machine-nc">看早期数控操作</a> · <a href="#textile-inspect">看验布怎样交异常</a> · <a href="#log-smart">看智慧仓运维工种</a></li>
+      </ol>
+    </section>
+
+    <section class="process-chain" id="making" aria-labelledby="making-title">
+          <header><p class="kicker">木竹器与家具</p><h2 id="making-title">从画一道接头线，到分工做出一套可装家具</h2><p>沿着梁木、篮壁、画样、零件、装配单和检验记录往下读。木、竹都能成形，但硬框、编面和后来的模压部件常由不同工位负责。</p><p><a href="wood-process.html"><strong>展开八个年代节点下的 24 项具体工艺 →</strong></a></p></header>
+          <ol class="process-steps">
+            <li id="making-tenon">
+              <p class="step-date">距今约 7000–5000 年 · 浙江余姚河姆渡文化</p><h3>修形、开榫与试配</h3>
+              <p><strong>操作与工具</strong> 用早期工具修整梁木。出土梁头木构件的一端做扁榫，另一端做方柱状榫。</p>
+              <p><strong>交什么、给谁</strong> 交的是已有方向的梁端。装配时须看榫肩与相配构件的位置，避免把两头装反。</p>
+              <p><strong>这一步怎样分出来</strong> 先备料后架设，构件接口本身能传递安装要求。出土物没留下固定的工匠职名。</p>
+              <p class="step-sources"><a href="https://www.chnmuseum.cn/portals/0/web/zt/202311hmdwh/">国博实物与展签 ↗</a> <a href="wood-process.html#hemudu">细看河姆渡三项工艺</a> <a href="wood.html#hemudu">河姆渡梁头榫</a></p>
+            </li>
+            <li id="making-basket">
+              <p class="step-date">距今约 4400–4200 年 · 浙江湖州钱山漾一期</p><h3>编出底，再立起能拢物的边</h3>
+              <p><strong>操作与工具</strong> 把窄篾交错编底，再让侧边围出容积。竹筐和绢片、丝带、丝线同出，四者保存在一个位置。</p>
+              <p><strong>交什么、给谁</strong> 编织者可以交一件能收纳零散丝线的器具。今天复做时，可用棉线沿内壁走一圈，查哪里有篾尾勾线。</p>
+              <p><strong>这一步怎样分出来</strong> 扁平编面变成立体容器后，底、边、收口各要顾及用途。实物可以显示这些职责，专职编匠的组织仍待查。</p>
+              <p class="step-sources"><a href="https://www.chinasilkmuseum.com/yz/info_18.aspx?itemid=25787">国丝馆 · 钱山漾绢片与竹筐 ↗</a> <a href="wood-process.html#qianshanyang">细看备篾、起底与锁边</a> <a href="bamboo.html#qianshanyang">竹篮节点</a></p>
+            </li>
+            <li id="making-module">
+              <p class="step-date">1103 年刊行 · 北宋官营建筑</p><h3>把共同尺度写进规程</h3>
+              <p><strong>操作与工具</strong> 《营造法式》用材分描述构件，收录图样、用料例和计算工役的功限。</p>
+              <p><strong>交什么、给谁</strong> 画样者给出可读的尺寸，开料者备成相配构件；管理者还能据规则核对用料和工役。</p>
+              <p><strong>这一步怎样分出来</strong> 大型工程要让多人按同一尺施工，尺寸表达、制作与管理都有了各自的凭据。</p>
+              <p class="step-sources"><a href="https://www.dpm.org.cn/ancient/mingqing/149329.html">故宫博物院 · 《营造法式》馆藏 ↗</a> <a href="wood-process.html#yingzao">细看尺度、放样与工料</a> <a href="wood.html#module">材分与多人交接</a></p>
+            </li>
+            <li id="making-table">
+              <p class="step-date">1595 年题记 · 明代充庵铭画案</p><h3>让宽板在使用中保持平整</h3>
+              <p><strong>操作与工具</strong> 长画案用一整块铁梨木作面心，板下用穿带等结构托持。故宫研究把实测与《鲁班经匠家镜》中的案桌并读。</p>
+              <p><strong>交什么、给谁</strong> 画样的人要给出面板和下部支撑的位置。试装可看板面是否贴实、支撑是否阻碍使用。</p>
+              <p><strong>这一步怎样分出来</strong> 书里留下通用式样，匠人还得根据手头料的宽度与纹理改工法。具体作坊谁来辨料、谁来组装仍待查。</p>
+              <p class="step-sources"><a href="https://img.dpm.org.cn/Uploads/file/2025/04/25/1745547549RpiVOrgdU260.pdf#page=7">故宫博物院论文与画案实测 ↗</a> <a href="wood-process.html#table">细看画案的选料与试榫</a> <a href="wood.html#furniture">充庵铭画案</a></p>
+            </li>
+            <li id="making-frame">
+              <p class="step-date">1609 年 · 明万历编竹漆盒</p><h3>硬框、编面与装饰各有位置</h3>
+              <p><strong>操作与工具</strong> 竹编面镶入木框，盖顶用金与螺钿作装饰。馆藏照片能沿接缝看出编面止在哪里。</p>
+              <p><strong>交什么、给谁</strong> 框要给编面明确边界。编面须按口尺寸做，组好后盖边和盒身才能接上。</p>
+              <p><strong>这一步怎样分出来</strong> 同一件器物汇合木作、编篾、漆作与镶嵌。谁分别做、工价怎样结算仍需作坊档案。</p>
+              <p class="step-sources"><a href="https://www.clevelandart.org/art/1965.30">克利夫兰艺术博物馆 · 1965.30 ↗</a> <a href="wood-process.html#box">细看木框与编面试配</a> <a href="bamboo.html#ming-box">明代编竹漆盒</a></p>
+            </li>
+            <li id="making-bent">
+              <p class="step-date">1859 年 · 索耐特 14 号椅</p><h3>弯木、分件、包装和到货组装</h3>
+              <p><strong>操作与工具</strong> 蒸汽弯曲实木制成可反复生产的构件，以螺钉在到达地装配。厂方记载一立方米木箱装 36 把椅子的散件。</p>
+              <p><strong>交什么、给谁</strong> 工厂交木件、座面、紧固件和一箱齐料；收货一端重新装椅。缺一颗螺钉也会影响交付。</p>
+              <p><strong>这一步怎样分出来</strong> 零件一致，制作与装配可以分处完成。包装和出库逐渐要靠构件种类、数量和箱单来复核。</p>
+              <p class="step-sources"><a href="https://www.thonet.de/en/magazine/history-brand/detail/the-thonet-principle">索耐特公司历史档案 ↗</a> <a href="wood-process.html#thonet">细看弯木、拆件与装箱</a> <a href="wood.html#bentwood">咖啡馆椅拆件装箱</a></p>
+            </li>
+            <li id="making-plywood">
+              <p class="step-date">1940 年代试制 · 1946 年公开展出</p><h3>模压失败可以改成两件试样</h3>
+              <p><strong>操作与工具</strong> 伊姆斯试过把座面和靠背压成一片，转折处承受不了载荷，随后把座和背分别模压。</p>
+              <p><strong>交什么、给谁</strong> 试制工位交两个部件与试装结果。检查应落到孔位、受力接缝和装好后的稳定性。</p>
+              <p><strong>这一步怎样分出来</strong> 一件家具从图到成品经历试样、失败和改图。试制验证会把设计要求改成车间可执行的部件方案。</p>
+              <p class="step-sources"><a href="https://www.loc.gov/exhibits/eames/furniture.html">美国国会图书馆 · 伊姆斯家具档案 ↗</a> <a href="wood-process.html#eames">细看一体椅壳为什么拆成两件</a> <a href="wood.html#plywood">一体椅壳为什么拆成两件</a></p>
+            </li>
+            <li id="making-panel">
+              <p class="step-date">当代 · 板式家具车间</p><h3>开料、封边、钻孔和装配各自交付</h3>
+              <p><strong>操作与工具</strong> 按拆单尺寸切板，以封边机处理指定板边，再按孔位表钻孔并试装。</p>
+              <p><strong>交什么、给谁</strong> 每道工位交有编号的板件。检查尺寸、孔位、指定封边和实际开合，合格后配件装箱。</p>
+              <p><strong>这一步怎样分出来</strong> 设备和工单让一件家具可以跨机台制造。2025 年发布的新工种里又具体列出家具生产产品质检员。</p>
+              <p class="step-sources"><a href="https://www.moe.gov.cn/s78/A07/zcs_ztzl/2017_zt06/17zt06_bznr/bznr_zyjyzyjxbz/gdzyjy_zk/zk_qgfzdl/qgfzdl_qhgl/202502/P020250207523063727447.pdf#page=8">教育部 · 家具设计与制造的设备与实训 ↗</a> <a href="https://csc.ncss.cn/ncss/jydt/jy/202507/20250722/2293394498.html">人社部 2025 年工种发布 ↗</a> <a href="wood-process.html#panel">细看数字拆单、跨机台与首件验收</a></p>
+            </li>
+          </ol>
+          <div class="role-track">
+            <h3>现代工位怎么接</h3>
+            <p>作坊可以由一个人先画样再试装，官营工程要靠尺和规程交接。可拆家具工厂把零件、装配和包装分开。到了跨机台的生产线，批次、质量和售后又各有记录。</p>
+            <ul>
+              <li><strong>制图与拆单工位</strong> 对照<a href="#making-module">按共同尺度画样</a>。接总装图，拆出每块板的长宽、纹向、封边和孔位，发给不同机台。</li>
+              <li><strong>机械木工</strong> 对照<a href="#making-tenon">按接口修形</a>。接拆单清单开料，量成品板与孔的位置，交带零件号的部件。<a href="modern-trades.html#material">机械木工岗位与依据</a></li>
+              <li><strong>封边工位</strong> 处理板边原是成形后的修整，<a href="#making-panel">批量生产可分给专门机台</a>。接图辨认需处理的边，检查边条与板面接合，再交钻孔或装配。</li>
+              <li><strong>竹编工位</strong> 对照<a href="#making-frame">硬框与编面配合</a>。接框口尺寸，按篾宽和编织间距做编面，收住条端后交带方向标记的编芯。</li>
+              <li><strong>家具装配工位</strong> 对照<a href="#making-bent">接到散件再组装</a>。按编号和方向试装，查缝隙、开合与是否晃动，交完整成品。<a href="https://chinajob.mohrss.gov.cn/upload/resources/jnbzpdf/4ccc6a76ab641f74131802.pdf#page=9">木制家具施工技能标准 ↗</a></li>
+              <li><strong>家具生产产品质检员</strong> 对照<a href="#making-plywood">试装和验证</a>。接设计与订单要求，按图核尺，查开合与外观，填写放行或返工结论。<a href="https://csc.ncss.cn/ncss/jydt/jy/202507/20250722/2293394498.html">2025 年工种发布 ↗</a></li>
+              <li><strong>交付与维修工位</strong> 对照<a href="#making-bent">零件装箱及清数</a>。按箱单核对零件和说明，按订单送达；受理维修时记录拆换件的尺寸和编号。</li>
+            </ul>
+            <p class="step-sources"><a href="https://www.moe.gov.cn/s78/A07/zcs_ztzl/2017_zt06/17zt06_bznr/bznr_zyjyzyjxbz/gdzyjy_zk/zk_qgfzdl/qgfzdl_qhgl/202502/P020250207523063727447.pdf#page=8">教育部《家具设计与制造专业教学标准》 ↗</a> <a href="https://csc.ncss.cn/ncss/jydt/jy/202507/20250722/2293394498.html">人社部 2025 年新工种发布 ↗</a> <a href="entry-tray.html#replicate">把两套零件交换试装</a></p>
+          </div>
+          <p class="origin-note">河姆渡与钱山漾的证据是实物。宋代规程直接记下了官营建造的用工核算，自索耐特起还能核对公司的生产和运输。把古代画样、试配与现代拆单或质检放在一起，是看同一个交接问题怎样被细化。具体师承和地方作坊分工仍要靠合同、账簿或工匠记录。</p>
+        </section>
+
+    <section class="process-chain" id="textile-chain" aria-labelledby="textile-chain-title">
+          <header><p class="kicker">纺纱、织布与染整</p><h2 id="textile-chain-title">从一根纤维，到一匹按规格交付的布</h2><p>照着纤维、纱、经轴、坯布卷、染批和成品卷读，才看得出谁把材料交给谁，发现异常时又能退回哪道工序。</p></header>
+          <ol class="process-steps">
+            <li id="textile-interlace">
+              <p class="step-date">距今约 6800 年至约 4200 年 · 江南早期实物</p><h3>把长条或丝线按经纬交织</h3>
+              <p><strong>操作与工具</strong> 田螺山芦苇席的直测样和钱山漾绢片的经纬都能用放大图看见。纵横交织让许多细长材料成为一片。</p>
+              <p><strong>交什么、给谁</strong> 平面制成后对照方向、边和交错。今天可从布边追一根线走了几次上、下。</p>
+              <p><strong>这一步怎样分出来</strong> 准备材料、安排经纬和整理布边能拆成动作。田螺山研究仍需按席片与伴随遗物推断具体织架。</p>
+              <p class="step-sources"><a href="https://doi.org/10.1038/srep18664">田螺山直测及放大图 ↗</a> <a href="https://www.chinasilkmuseum.com/yz/info_18.aspx?itemid=25787">国丝馆 · 钱山漾绢片 ↗</a></p>
+            </li>
+            <li id="textile-pattern">
+              <p class="step-date">公元前 2 世纪后半叶 · 成都老官山西汉墓</p><h3>选提一组经线，把花纹重复织出</h3>
+              <p><strong>操作与工具</strong> 四台提花机模型与整经、倒丝、卷纬器同出。研究团队放大复原滑框与连杆两类，并试织图样。</p>
+              <p><strong>交什么、给谁</strong> 备经、备纬可以各做一部分。织工拿到排好的经线和备好的纬线，按次序提经、引纬。今天整经工交付的是按规格排好经线的经轴。</p>
+              <p><strong>这一步怎样分出来</strong> 织机让重复动作可由结构承担，花纹也有了可传递的次序。随葬模型显示工序，没留下布场的产量或用工账。</p>
+              <p class="step-sources"><a href="https://doi.org/10.15184/aqy.2016.267">老官山发掘团队论文 ↗</a> <a href="https://www.chinasilkmuseum.com/gskt/info_319.aspx?itemid=28182">国丝馆 · 复原与试织 ↗</a></p>
+            </li>
+            <li id="textile-gengzhi">
+              <p class="step-date">南宋传作 · 楼璹《耕织图》</p><h3>从蚕茧、络丝接到经纬与织帛</h3>
+              <p><strong>操作与工具</strong> 把养蚕、缫丝、络丝和整理经纬等各画一幅，生产顺序可以被读出来。</p>
+              <p><strong>交什么、给谁</strong> 缫得成束的丝给络丝，再交整经、卷纬与织造。每幅画交代一个可观察的动作。</p>
+              <p><strong>这一步怎样分出来</strong> 原料和织物之间的劳动能按工序传达。其传播留下后世摹刻画本，可以与民间口授和具体地方史料对照。</p>
+              <p class="step-sources"><a href="https://www.chinasilkmuseum.com/cs/info_168.aspx?itemid=27873">国丝馆 · 《耕织图》研究 ↗</a> <a href="https://www.dpm.org.cn/ancient/hall/161234.html">故宫藏后继刊本 ↗</a></p>
+            </li>
+            <li id="textile-cotton">
+              <p class="step-date">1637 年初刊 · 《天工开物·乃服》</p><h3>从去籽、弹松到牵经、织布</h3>
+              <p><strong>操作与工具</strong> 轧去棉籽，弹松纤维、作棉条，纺纱后再绕纱、牵经、上机。作者称松江织造、芜湖浆染各有所长。</p>
+              <p><strong>交什么、给谁</strong> 不同人可交棉条、成纱或坯布。拿到坯布的一方再做浆染，交回具有约定表面效果的布。</p>
+              <p><strong>这一步怎样分出来</strong> 棉花原料、织布与加工可以在不同地方协作。各地的产量和客商约定需要商账或地方材料补充。</p>
+              <p class="step-sources"><a href="https://ctext.org/wiki.pl?chapter=589388&amp;if=gb">《天工开物》· 布衣原文 ↗</a> <a href="textile.html#tiangong">棉布怎样跨地分工</a></p>
+            </li>
+            <li id="textile-roller">
+              <p class="step-date">1775 年馆藏实物 · 英国水力纺纱机</p><h3>用滚轮牵伸，多锭受同一动力驱动</h3>
+              <p><strong>操作与工具</strong> 水力纺纱机用滚轮牵伸纤维，再以多锭纺纱。开松与梳理须连续把准备好的纤维送到机器旁。</p>
+              <p><strong>交什么、给谁</strong> 负责前纺的工位须交稳定料条。值机者交连续纱线，维修者在异常时恢复运行。</p>
+              <p><strong>这一步怎样分出来</strong> 共用动力、设备和厂房使工步分开。工资、工时、厂钟与宿舍安排也开始改变纺织工的生活。</p>
+              <p class="step-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co44832/arkwrights-water-frame-1775">英国科学博物馆群 · 水力纺纱机 ↗</a> <a href="textile.html#lowell">洛厄尔纺织工人与厂规</a></p>
+            </li>
+            <li id="textile-batches">
+              <p class="step-date">约 1890 年起 · 上海机器织布局及后继企业</p><h3>在机织车间把原棉、纱和布分批记录</h3>
+              <p><strong>操作与工具</strong> 厂里成批接棉、纺纱、织布。上海档案目录保存原棉纱布月报、成本表、设备和用工等资料。</p>
+              <p><strong>交什么、给谁</strong> 从原料筐或纱筒到布卷，数量、批次与去向要能核对。染整与货运的人据单接手。</p>
+              <p><strong>这一步怎样分出来</strong> 机器纺织把劳动分到车间与班组，同时产生计料、设备管理和批次账等任务。具体企业的自动化和工位安排仍各有资料。</p>
+              <p class="step-sources"><a href="https://www.shda.gov.cn/daly/gczn/202509/t20250919_74642.html">上海纺织企业原档案目录 ↗</a> <a href="textile.html#shanghai">上海机器纺织</a></p>
+            </li>
+            <li id="textile-replenish">
+              <p class="step-date">1924 年 · 丰田 G 型自动织机</p><h3>机器运行中续上用尽的纬纱</h3>
+              <p><strong>操作与工具</strong> 自动换梭机构让新梭子可在机台运行中接替，不必为每次补纬停下整机。</p>
+              <p><strong>交什么、给谁</strong> 织造工位交有卷号的坯布，并交供料与停机记录；维修端据故障复测。</p>
+              <p><strong>这一步怎样分出来</strong> 自动化接手频繁重复的换梭，值机与保养仍需人负责。成品质量和实际节拍要看布种与运行条件。</p>
+              <p class="step-sources"><a href="https://www.toyota-industries.com/company/history/toyoda_sakichi/">丰田自动织机公司档案 ↗</a> <a href="textile.html#toyoda">不停机换梭的发展节点</a></p>
+            </li>
+            <li id="textile-inspect">
+              <p class="step-date">2022–2025 年设备与项目样本</p><h3>机台监测送纬，验布台把疵点留在记录里</h3>
+              <p><strong>操作与工具</strong> 喷气织机用气流送纬，传感器可以记录到达时机。另一些验布项目以图像给脏污、擦伤等疑似疵点定位。</p>
+              <p><strong>交什么、给谁</strong> 交机台、卷号、疵点坐标和复核结果，裁剪前量有效幅宽。有反馈异常时按卷号退回织造或整理。</p>
+              <p><strong>这一步怎样分出来</strong> 过去只在布面上看见问题，批次数据能把异常送到对应工位。设备报警、人工复核和最终放行可以分人完成。</p>
+              <p class="step-sources"><a href="https://www.toyota-industries.com/news/2022/11/28/005456/index.html">丰田 · JAT910 喷气织机技术说明 ↗</a> <a href="https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1117/20251117165113410897042_pc.html">国家数据局 · 自动验布项目 ↗</a> <a href="textile-handoff.html#exercise">试写窄幅布卷的交接单</a></p>
+            </li>
+          </ol>
+          <div class="role-track">
+            <h3>现代工位怎么接</h3>
+            <p>家内的多道动作可以由同一批人接力，工艺书也记下织造与浆染跨地合作。厂房的动力、设备和班次把任务分到工位。今天交接还可能发生在不同公司，筒纱、坯布和成品卷要随件带上规格与批号。</p>
+            <ul>
+              <li><strong>纺织纤维梳理工</strong> 对照<a href="#textile-cotton">纺前弹松与备棉</a>。接开清棉料，梳开并列短纤维，交棉条；接手者能检查均匀度与标记。</li>
+              <li><strong>纺纱工</strong> 对照<a href="#textile-roller">牵伸与加捻</a>。接工艺单和前纺备料，交筒纱，随批核对纱号、强力与匀度。</li>
+              <li><strong>整经工</strong> 对照<a href="#textile-pattern">织前备经</a>。接经纱规格与排列表，按幅宽、根数和次序排在经轴上，交整经记录。</li>
+              <li><strong>浆纱浆染工</strong> 把经纱在上机前的表面处理变成<a href="textile-handoff.html#warp">可交接的备经工位</a>。按织造工单和布种上浆，交织轴与批号。</li>
+              <li><strong>穿经工</strong> 对照<a href="#textile-pattern">按组织安排经线</a>。接经轴和组织要求，穿纱过综、筘，核对顺序和漏穿。<a href="https://hrss.jining.gov.cn/module/download/downfile.jsp?classid=0&amp;filename=770fe48075e548749fee1269888da81c.pdf#page=14">织布工技能标准 ↗</a></li>
+              <li><strong>织布机操作工</strong> 对照<a href="#textile-replenish">送纬和保持织机运转</a>。接织轴、纬纱和织造工单，交坯布卷、机台号与停机记录。</li>
+              <li><strong>织物验修工</strong> 对照<a href="#textile-inspect">找疵点并留位置</a>。接坯布卷，测幅宽，标出断经、纬斜等问题；必要时沿卷号退给原机台。</li>
+              <li><strong>印染前处理工</strong> 匹染以前须先让布面适合染液进入。接坯布与前处理工艺单，按布种处理浆料、油污等，再交适合染色的布和批号。<a href="textile-handoff.html#dyeing">看染整交接</a></li>
+              <li><strong>纺织染色工</strong> 对照<a href="#textile-cotton">坯布交给浆染的人</a>。接经过前处理的布和颜色标样，按工单组织染色，交染批与颜色记录。</li>
+              <li><strong>印染后整理工</strong> 把出染后调整手感、幅宽与尺寸稳定的活交给专门设备和人。接订单与染批，交整理记录和同批布。<a href="https://chinajob.mohrss.gov.cn/upload/resources/jnbzpdf/4ccc6a76ab911f3f45b90a.pdf">印染后整理工技能标准 ↗</a></li>
+              <li><strong>印染成品定等工</strong> 对照<a href="#textile-inspect">成品交接前的复验</a>。用订单判幅宽、色差与疵点，裁剪方接到的是可用布段、卷号和等级记录。</li>
+            </ul>
+            <p class="step-sources"><a href="https://rsj.xlgl.gov.cn/rsj/zwgk/gsgg/2025042911363847198/2025042911360419576.pdf#page=343">《国家职业分类大典》纺织人员 ↗</a> <a href="textile-handoff.html#roles">现代纺织工位与交接物</a> <a href="textile-product.html">用同一块布做一个日用品</a></p>
+          </div>
+          <p class="origin-note">遗存能看见捻、交织与织机，书和档案能见到工序与工坊组织，职业材料能说明今天的责任。古代织工与现代上轴、验修等岗位可按工作对照。样本所属村落、商户或工厂的组织方式各有其史料。</p>
+        </section>
+
+    <section class="process-chain" id="printing">
+      <header><p class="kicker">造纸、印刷与出版</p><h2>一份内容交给很多读者之前，有人准备面，有人复制，有人验稿</h2><p>从纸、雕版和活字到机器印报，再到屏幕组版。印的数量和速度变了，但每次都要解决几个具体问题：用哪一版、怎么对齐、交出去以后谁能核对。</p></header>
+      <ol class="process-steps">
+        <li id="pub-paper">
+          <p class="step-date">两汉 · 甘肃悬泉置</p><h3>把植物纤维加工成能承墨的纸面</h3>
+          <p><strong>操作与工具</strong> 遗址出土麻纸残片，其中有墨迹。同处还有简牍，可并读文字落在纸和木片上的差异。具体的舂料、抄纸做法须参照后世工艺文献。</p>
+          <p><strong>交什么、给谁</strong> 纸这时已经可以交给需要记录或传递消息的人。可以看纸面能否认字、折叠后怎样存放。</p>
+          <p><strong>这一步怎样分出来</strong> 材料制作和书写可各自处理，纸张为文书往来提供了又一种载体。</p>
+          <p class="step-sources"><a href="https://www.gswbj.gov.cn/a/2021/05/27/9336.html">甘肃简牍博物馆古纸资料</a><a href="paper.html">自己抄纸的对照练习</a></p>
+        </li>
+        <li id="pub-block">
+          <p class="step-date">868 年 · 敦煌留存唐代《金刚经》</p><h3>把一页字刻成可重复刷印的版</h3>
+          <p><strong>操作与工具</strong> 书样转到木版上，刻版后上墨刷印。现存长卷由多张纸印好再接起，刊记留下出资施印者和日期。</p>
+          <p><strong>交什么、给谁</strong> 刻版工交版，刷印工交同版印页。接卷的人需要按页序核对文字是否首尾相接。</p>
+          <p><strong>这一步怎样分出来</strong> 同一版可以反复用，准备版的工夫和每印一张的工夫遂可分开。原卷给了成品，印数还需其他文献。</p>
+          <p class="step-sources"><a href="https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/">国际敦煌项目 · 原卷</a><a href="society.html#diamond">回到书籍传播的年代</a></p>
+        </li>
+        <li id="pub-movable">
+          <p class="step-date">北宋庆历年间（1041–1048） · 《梦溪笔谈》记述</p><h3>把整页拆成一个个可以回收的活字</h3>
+          <p><strong>操作与工具</strong> 沈括记毕昇一字一模制泥字，烧硬后用铁框排字，压平版面。印完拆字归放，再排另一页。</p>
+          <p><strong>交什么、给谁</strong> 排字的人给刷印者一块平整的版。在纸上先查缺字、倒字和行序，印后把字模交回字库。</p>
+          <p><strong>这一步怎样分出来</strong> 字模与版面分成两套可以管理的东西，检字、排版和刷印各有自己的准备。此处直接依据沈括的文字。</p>
+          <p class="step-sources"><a href="https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22">《梦溪笔谈》卷十八「活板」</a></p>
+        </li>
+        <li id="pub-metal-type">
+          <p class="step-date">1377 年 · 清州兴德寺 / 约 1455 年 · 美因茨</p><h3>金属字与其他印法在不同地方并用</h3>
+          <p><strong>操作与工具</strong> 清州金属活字印《直指》，后又见同书木版。美因茨的《古腾堡圣经》可观察金属字在机械印压中的效果。</p>
+          <p><strong>交什么、给谁</strong> 铸字者交可挑用的字，排版者交字版，印后再把纸交给集帖或装订的人。</p>
+          <p><strong>这一步怎样分出来</strong> 字料、纸和印次各有成本。不同出版组织会选能负担的做法，共同的问题是怎样把版稳定地复制。</p>
+          <p class="step-sources"><a href="https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests">《直指》实物记录</a><a href="https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html">国会图书馆 · 馆藏《古腾堡圣经》</a></p>
+        </li>
+        <li id="pub-color">
+          <p class="step-date">1633 年 · 明代南京《十竹斋书画谱》竹谱</p><h3>把色分开，再让两块版印回同一个位置</h3>
+          <p><strong>操作与工具</strong> 按颜色或浓淡分版，分别刷印；在叠合处检查轮廓和墨色。可顺着馆藏竹叶的边观察哪里依靠套准。</p>
+          <p><strong>交什么、给谁</strong> 交分色后的版、刷印顺序和认可的样张。后续印工用样张核对颜色与位置。</p>
+          <p><strong>这一步怎样分出来</strong> 图稿、版、颜色和落纸位置成了不同责任。颜色越多，越需要约定谁出样、谁确认。</p>
+          <p class="step-sources"><a href="https://www.clevelandart.org/art/1984.45.2.11">克利夫兰艺术博物馆藏竹谱</a><a href="print.html">手工套印对照练习</a></p>
+        </li>
+        <li id="pub-press">
+          <p class="step-date">1814 年 · 英国《泰晤士报》</p><h3>把一张一张的印刷接到动力滚筒上</h3>
+          <p><strong>操作与工具</strong> 动力驱动滚筒印刷机，印版、供纸和收纸需要按同一节奏运转。馆藏比例模型注明按当年机型复制。</p>
+          <p><strong>交什么、给谁</strong> 版和经确认的清样交给机台。印好的报纸得在发行所需时间内成批交接。</p>
+          <p><strong>这一步怎样分出来</strong> 报纸日常发行需要稳定吞吐量。准备版、值机、补纸和处理故障可以分到不同的人。</p>
+          <p class="step-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co37982">英国科学博物馆群 · 滚筒机模型</a></p>
+        </li>
+        <li id="pub-laser">
+          <p class="step-date">1987 年 · 中国《经济日报》</p><h3>从搬动铅字到在屏幕上改整版</h3>
+          <p><strong>操作与工具</strong> 华光系统在计算机中处理字形、组版并激光输出。《经济日报》照排的版面和最后一块铅版都有展示记录。</p>
+          <p><strong>交什么、给谁</strong> 交屏幕组好的版面、校样和可供后道使用的输出。看文字、页序、图表是否与确认版一致。</p>
+          <p><strong>这一步怎样分出来</strong> 改稿可以直接在屏幕上完成。有人负责编排，有人管理输出和字形，也仍有人负责印出来后的核验。</p>
+          <p class="step-sources"><a href="https://www.icst.pku.edu.cn/fqlm/icst_35th/fzlc_02/index.htm">北大王选所 · 照排工程进程</a><a href="https://news.pku.edu.cn/ztwz111/jdbnzt/jdbnqzhd/cad2ac8c79ab4e14bc81d33629a6d790.htm">两种版面的实物记录</a></p>
+        </li>
+        <li id="pub-digital">
+          <p class="step-date">当代 · 印前、印中、印后职业标准</p><h3>按文件版本出样，裁切和装订仍要回查</h3>
+          <p><strong>操作与工具</strong> 印前处理版式和输出文件。数字印刷岗位核对纸材与文件，按工单出样。印后按成品尺寸裁、折、装订。</p>
+          <p><strong>交什么、给谁</strong> 可确认的文件和样张送印，成批印页交印后，最后验页序、裁切和外观。</p>
+          <p><strong>这一步怎样分出来</strong> 工单把可追的版次、纸材和允许的偏差串起来。用错文件、用错纸和裁错边，各有不同的回查对象。</p>
+          <p class="step-sources"><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985018854.pdf#page=6">印前处理和制作员标准</a><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985038746.pdf#page=22">印刷操作员标准</a><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985041722.pdf#page=6">印后制作员标准</a></p>
+        </li>
+      </ol>
+      <div class="role-track"><h3>现代工位怎么接</h3><ul>
+        <li><strong>印前处理和制作员</strong> 从校书样、排版的工作看起。今天交整理好的图文、版次和制版输出。<a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985018854.pdf#page=6">职业标准</a></li>
+        <li><strong>数字印刷员</strong> 承接刷印和查样的任务。今天按文件版本、纸张和色样跑机，交首件与批次。<a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985038746.pdf#page=22">印刷操作员工种</a></li>
+        <li><strong>裁切工</strong> 过去整齐书边要量和裁。今天按成品尺寸裁齐，量边距，看有无歪斜。<a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985041722.pdf#page=6">印后制作员工种</a></li>
+        <li><strong>装订工</strong> 过去卷页要按次接好。今天核对折页和书帖序列，交能完整翻阅的本册。<a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020241025514985041722.pdf#page=6">印后制作员工种</a></li>
+      </ul></div>
+      <p class="origin-note"><strong>怎样读这条链</strong> 古代版印、活字和现代数字工序都留下了各自的工具、记录与交接。用这些可以比较同一任务在不同层次的做法，某位现代从业者的传习史还需要企业或个人记录。</p>
+    </section>
+
+    <section class="process-chain" id="machine">
+      <header>
+        <p class="kicker">轮子、机床与自动化</p>
+        <h2>机械制造｜从验一个轮子到管一条产线</h2>
+        <p>一开始要让轮与轴配得上。部件需要跨工坊更换以后，尺寸得写成双方都能验的规格。连续生产又让车削、装配、检验、程序准备和排故逐渐由不同工位负责。</p>
+      </header>
+      <ol class="process-steps">
+        <li id="machine-wheel">
+          <p class="step-date">先秦技艺见于《考工记》 · 中国</p>
+          <h3>做轮以后，再用规复核圆度</h3>
+          <p><strong>操作与工具</strong> 轮人加工辋、辐与毂，合成轮体。书中记有用规看轮的圆，用悬线察辐是否直。</p>
+          <p><strong>交什么、给谁</strong> 轮子要与车轴和车身配合。接手人除了看接合处，也可以依文中的方法再验形状。</p>
+          <p><strong>这一步怎样分出来</strong> 文献分述轮人和做车舆、车辕的工种。一个车要由不同部件组成，所以成形之后还需要可重复的检查。</p>
+          <p class="step-sources"><a href="https://ctext.org/rites-of-zhou/dong-guan-kao-gong-ji/zhs">《周礼·考工记》原文</a> · <a href="wood-origins.html#kaogong">轮人条与存世版本</a></p>
+        </li>
+        <li id="machine-susong">
+          <p class="step-date">11 世纪末 · 北宋</p>
+          <h3>让水轮分步转动，把动作传到不同层</h3>
+          <p><strong>操作与工具</strong> 水流推动枢轮，控制机构使水轮分步转动，再由传动件把动力送往天文仪器和报时机构。</p>
+          <p><strong>交什么、给谁</strong> 《新仪象法要》留下结构图和说明。今天博物馆据文献复原时，可以逐层看水轮是否按节转动、报时是否跟得上。</p>
+          <p><strong>这一步怎样分出来</strong> 一台用于观测和报时的装置同时包含供水、传动与显示。调试时可以按子机构查找误差。北宋原工位的分派仍须另找文书。</p>
+          <p class="step-sources"><a href="https://www.nmns.edu.tw/ch/exhibitions/galleries/human-cultures-hall/chinese-science-and-technology/water-powered-clock/">国立自然科学博物馆 · 水运仪象台复原</a> · <a href="https://nclfile.ncl.edu.tw/nclhistory/public/Attachment/1112114311471.pdf#page=27">《新仪象法要》展览图录</a></p>
+        </li>
+        <li id="machine-lathe">
+          <p class="step-date">约 1800 年 · 英国</p>
+          <h3>把螺纹的进给留在机床上</h3>
+          <p><strong>操作与工具</strong> 莫兹利车床把主轴的转动与丝杠联动，刀架随丝杠移动。带刻度的微调机构用来调节刀具切入量。</p>
+          <p><strong>交什么、给谁</strong> 给装配工交一根有螺纹的零件。试配时要看螺距与直径是否和另一件相合，也要看能不能顺畅旋合。</p>
+          <p><strong>这一步怎样分出来</strong> 同样的进给可以由机床重复。装夹、选刀、设定和检验逐渐成为能说清楚的技术工作，另一位工人可以按同样要求复做。</p>
+          <p class="step-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co46284/">英国科学博物馆群 · 原装螺纹车床</a></p>
+        </li>
+        <li id="machine-thread">
+          <p class="step-date">1841 年起 · 英国</p>
+          <h3>把一家厂的螺纹，变成多家可用的规格</h3>
+          <p><strong>操作与工具</strong> 惠特沃斯提出按螺栓直径统一牙形与螺距。工坊可以按共同要求制造加工和配合用的工具。</p>
+          <p><strong>交什么、给谁</strong> 加工商交符合约定规格的螺栓、螺母。采购、装配和维修可以用同一套品名和尺寸核对是否配套。</p>
+          <p><strong>这一步怎样分出来</strong> 零件有了跨厂比较的依据，制造与装配可以分别交货，更换零件时也能按规格订购。各地的规格仍有差异。</p>
+          <p class="step-sources"><a href="https://archives.imeche.org/archive/industrial/whitworth/593877-1856-1857-sir-joseph-whitworth">英国机械工程师学会 · 规格推广档案</a> · <a href="https://collection.sciencemuseumgroup.org.uk/objects/co46542/whitworth-screw-stock-taps">馆藏螺纹加工工具</a></p>
+        </li>
+        <li id="machine-line">
+          <p class="step-date">1913 年 · 美国高地公园工厂</p>
+          <h3>让半成品沿着工位往下走</h3>
+          <p><strong>操作与工具</strong> 福特工厂的飞轮磁电机试验先用工作台逐站传送。每位工人装上少数部件，就把飞轮滑给下一人。</p>
+          <p><strong>交什么、给谁</strong> 每站交一件做到指定步骤的半成品。接手人查前站该装的部件是否齐全、位置是否让后续动作进行。</p>
+          <p><strong>这一步怎样分出来</strong> 产量增加时，把部件备料、重复装配和整件验证分开，可以固定交接时点。工人的节奏也随产线调整。这是福特工厂的有照记录。</p>
+          <p class="step-sources"><a href="https://www.thehenryford.org/collections/explore/artifact/31264">亨利·福特博物馆 · 1913 年装配照片</a></p>
+        </li>
+        <li id="machine-nc">
+          <p class="step-date">1952 年 · 美国麻省理工学院</p>
+          <h3>把加工路线写成机器能读的指令</h3>
+          <p><strong>操作与工具</strong> 这台数控铣床把从零件图得到的数值写入穿孔纸带，控制装置据此驱动各轴运动。</p>
+          <p><strong>交什么、给谁</strong> 指令要随相应的图纸和加工基准给机台使用。首件加工后再量关键尺寸，确认工件位置与程序所用基准相互对应。</p>
+          <p><strong>这一步怎样分出来</strong> 计划动作的人可以先交一份可重复读取的指令，机台人员负责装夹与运行，检验人员用零件实测值判断加工结果。</p>
+          <p class="step-sources"><a href="https://cdn.libraries.mit.edu/dissemination/diponline/AC0069_NewReleases/NewsRelease_1950/AC0069_1952/AC0069_195208_005.pdf#page=1">MIT 1952 年发布档案</a></p>
+        </li>
+        <li id="machine-unimate">
+          <p class="step-date">1961 年 · 美国通用汽车工厂</p>
+          <h3>把反复卸件交给机械臂</h3>
+          <p><strong>操作与工具</strong> 早期 Unimate 部署在压铸工位，用来从设备卸下铸件。博物馆保存了工厂使用过的装置。</p>
+          <p><strong>交什么、给谁</strong> 卸件的机械动作要把铸件送到接收位置。今天检查同类自动工位，可分别记录能否稳定抓取、是否准确放置和发生了哪些异常。</p>
+          <p><strong>这一步怎样分出来</strong> 动作可以重复执行以后，人员仍要管到换型、起停、夹具和异常排查。该装置展示了任务变化，现代岗位标准见下一站。</p>
+          <p class="step-sources"><a href="https://www.thehenryford.org/collections/explore/artifact/183434">亨利·福特博物馆 · Unimate 实物</a></p>
+        </li>
+        <li id="machine-roles">
+          <p class="step-date">2019 年发布职业信息起 · 中国</p>
+          <h3>让设备运行的人与恢复设备的人各有交付</h3>
+          <p><strong>操作与工具</strong> 自动工位换工件时要设定或调用程序、试动作。发生故障后，可结合报警、运行记录和部件检查定位问题。</p>
+          <p><strong>交什么、给谁</strong> 操作端交确认过的首件和运行记录。运维端交排故记录、修复内容与复测结果，下一班据此判断能否继续运行。</p>
+          <p><strong>这一步怎样分出来</strong> 同一系统既要按工艺生产，也要维持可靠性。两类任务需要不同的训练，职业文件分别列出了操作员与运维员。</p>
+          <p class="step-sources"><a href="https://jz.sww.hangzhou.gov.cn/axjz/contents/13/1995.html">三部门职业发布 · 两类机器人岗位</a> · <a href="https://chinajob.mohrss.gov.cn/upload/resources/jnbzpdf/4ccc6a76ab912072690801.pdf#page=4">运维员国家职业技能标准</a></p>
+        </li>
+      </ol>
+      <div class="role-track">
+        <h3>现代工位怎么接</h3>
+        <ul>
+          <li><strong><a href="#machine-nc">机加工工艺与编程工位</a></strong> 把零件图中的基准、尺寸和加工要求写到工艺单及对应程序，交给操机人员确认版本。</li>
+          <li><strong><a href="#machine-lathe">车工（含数控方向）</a></strong> 按工艺装夹和加工，交零件与关键直径实测值。检验员能按图找到同一个量测位置。</li>
+          <li><strong><a href="#machine-wheel">工业产品检验工位</a></strong> 按图量关键尺寸和配合要求，交测值、判定与异常批次标记。下游可以凭记录核对能否领料。</li>
+          <li><strong><a href="#machine-line">装配钳工</a></strong> 核对批次和已检部件，交能按要求活动的组件与配合记录，便于后续试运转。</li>
+          <li><strong><a href="#machine-unimate">工业机器人系统操作员</a></strong> 换型时核对对应程序和工装，交首件、试运行结果及当前产线状态。</li>
+          <li><strong><a href="#machine-roles">工业机器人系统运维员</a></strong> 接停机记录，完成检查和复测，向生产交故障定位、处理经过与复机结果。</li>
+        </ul>
+        <p class="step-sources"><a href="modern-trades.html#metal">查车工、装配与职业分类资料</a> · <a href="modern-trades.html#automation">查现代自动化岗位</a></p>
+      </div>
+      <p class="origin-note">轮人验形、水轮传动和数控程序体现了不同年代如何约束形状和动作。车床、螺纹规格、装配线和机器人各有具体的设备或档案。能按这些证据对读同一种工作问题，逐个岗位的直接传承仍须另找厂史或教育记录。</p>
+    </section>
+
+    <section class="process-chain" id="utilities">
+      <header>
+        <p class="kicker">营造、水利与机电运行</p>
+        <h2>公共设施｜从造好一处，到让它长期可用</h2>
+        <p>一处堤坝要接上地势，用几十年还要有人清淤。密集的城市继续把排水、供能和空气处理接到楼里。随着系统变大，土建、装配、现场安装、联调与值班各有一份能核对的交接。</p>
+      </header>
+      <ol class="process-steps">
+        <li id="utilities-liangzhu">
+          <p class="step-date">约 5100 年前 · 长江下游良渚</p>
+          <h3>沿地势做坝、堤与沟</h3>
+          <p><strong>操作与工具</strong> 用土料造不止一处坝、堤与沟渠，使山间来水与低地的城址、田地相连。考古以剖面和测年辨认设施。</p>
+          <p><strong>交什么、给谁</strong> 一段坝体只有接上水系才有作用。今天从遗址位置和高低关系能复核它在哪条水路上，原来怎样验收缺少直接记录。</p>
+          <p><strong>这一步怎样分出来</strong> 工程需要跨地段运输材料和施工，也需要长期照料。可以推知有人协调集体劳动，是否存在有专名的工班还待考。</p>
+          <p class="step-sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5748178/">良渚水利系统考古论文</a> · <a href="society.html#liangzhu">总线里的良渚水利</a></p>
+        </li>
+        <li id="utilities-dujiangyan">
+          <p class="step-date">约公元前 256 年始建 · 四川都江堰</p>
+          <h3>把分水、排沙、引水交给不同部位</h3>
+          <p><strong>操作与工具</strong> 利用河床和地势分流，借引水口与排沙部位调节进入灌区的水。今天所见由长期改修形成。</p>
+          <p><strong>交什么、给谁</strong> 工程要让下游渠系接到可用的水。管理者对照入渠水流、淤积与冲刷，才能定下一轮要清理或修补的地方。</p>
+          <p><strong>这一步怎样分出来</strong> 建成之后，灌溉仍依赖分水和疏浚等反复劳动。施工和长期管水是两个可区分的任务。</p>
+          <p class="step-sources"><a href="https://whc.unesco.org/en/list/1001/">都江堰世界遗产档案</a> · <a href="https://whc.unesco.org/uploads/nominations/1001.pdf#page=177">改修与维护历史</a></p>
+        </li>
+        <li id="utilities-rome">
+          <p class="step-date">公元 1 世纪末 · 罗马</p>
+          <h3>给水管分规格，也给供水留可核对的账</h3>
+          <p><strong>操作与工具</strong> 供水管理者弗龙蒂努斯记录水道、管径、分配对象和供水量，并把名义数字与实测比较。</p>
+          <p><strong>交什么、给谁</strong> 管路规格、取水点和核算结果可以交下一位管理者。实测和台账对不上时，再查哪里分水或损失。</p>
+          <p><strong>这一步怎样分出来</strong> 城市供水既要有人建造和检修，也要有人管理分配、检查违规取水。古文给出了古罗马的职责与问题。</p>
+          <p class="step-sources"><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1%2A.html">弗龙蒂努斯原文译本 · 管径</a> · <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2%2A.html">卷二 · 实测与分配</a></p>
+        </li>
+        <li id="utilities-yingzao">
+          <p class="step-date">1103 年刊行 · 北宋《营造法式》</p>
+          <h3>用规程让不同作的工人接到同一工程</h3>
+          <p><strong>操作与工具</strong> 官营营造书分作说明尺寸、材料和施工做法，并有图样、料例与功限。大木作可按材分制度计算构件。</p>
+          <p><strong>交什么、给谁</strong> 画样和核工的人有可共用的尺度与用料要求，做料的人按样制作，施工的人按需求接收部件。</p>
+          <p><strong>这一步怎样分出来</strong> 工程容纳不同材料工种，管理也开始关心跨工种如何统一尺寸、估用料和计工。可查的是规程，各处现场的实行情况要另证。</p>
+          <p class="step-sources"><a href="https://www.dpm.org.cn/ancient/mingqing/149329.html">故宫《营造法式》版本及条目</a> · <a href="wood.html#module">木工专题 · 共同尺度</a></p>
+        </li>
+        <li id="utilities-london">
+          <p class="step-date">1858 年起至 1875 年陆续完成 · 英国伦敦</p>
+          <h3>把各户的排水接进城里的网</h3>
+          <p><strong>操作与工具</strong> 旧排水难以应付人口和用水增长，市政工程以埋地砖砌主管拦截污水，在必要地点设置泵站，用地图协调线路。</p>
+          <p><strong>交什么、给谁</strong> 土建要交能连通的管段，泵站要和管网配合。图纸和检查需要说明接入点在哪里、连通后是否泄漏，养护人员才能找到对应位置。</p>
+          <p><strong>这一步怎样分出来</strong> 一户修好排口仍要接上公共设施。工程队负责各段建造，市政单位组织检查，长期还需负责抽排和维修。</p>
+          <p class="step-sources"><a href="https://www.londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/">伦敦博物馆 · 排污图纸与工程记录</a></p>
+        </li>
+        <li id="utilities-humidity">
+          <p class="step-date">1902 年设计 · 美国布鲁克林印刷厂</p>
+          <h3>让车间空气能达到印刷需要的湿度</h3>
+          <p><strong>操作与工具</strong> 纸张随湿度变形，多色印刷易错位。开利为印刷厂设计盘管、风机与送风系统，将湿度纳入控制。</p>
+          <p><strong>交什么、给谁</strong> 机电装置交给印刷车间试用。对照室内湿度记录和纸张状态，观察套色是否稳定。各厂设定以工艺要求为准。</p>
+          <p><strong>这一步怎样分出来</strong> 印刷人员提出纸材和质量问题，空气处理设备的设计与安装才能对准目标。环境从日常条件变成需要有人管理的生产参数。</p>
+          <p class="step-sources"><a href="https://www.carrier.com/us/en/history/invention-of-air-conditioning/">开利公司档案 · 早期方案与部件</a></p>
+        </li>
+        <li id="utilities-comfort">
+          <p class="step-date">1924 年 · 美国底特律百货商场</p>
+          <h3>集中制冷从车间走进顾客能使用的公共空间</h3>
+          <p><strong>操作与工具</strong> 百货商场采用离心式冷水机组。机房集中供冷，楼内还需要输配系统把冷量送到使用区域。</p>
+          <p><strong>交什么、给谁</strong> 如果机房能制冷而某一楼层仍热，运营人员需要区分设备状态和楼层实际状况。现代交接可以同时留下机组状态、测点位置与区域反馈。</p>
+          <p><strong>这一步怎样分出来</strong> 服务对象从特定生产工位扩大到整楼人员。设备生产、楼内安装和日常值守可以分别承担。</p>
+          <p class="step-sources"><a href="https://www.carrier.com/us/en/history/impact-of-air-conditioning/">开利公司档案 · 1924 年百货设施</a> · <a href="https://www.americanhistory.si.edu/collections/object/nmah_846092">史密森尼 · 离心式制冷压缩机藏品</a></p>
+        </li>
+        <li id="utilities-commissioning">
+          <p class="step-date">2018–2024 年可查职业文件 · 中国</p>
+          <h3>工厂、现场安装、联调和运行分段交接</h3>
+          <p><strong>操作与工具</strong> 出厂核对机组配置。现场核对设备、管路、回路和标识。单机试运行后，再看系统联合运行和监控点位能否对应。</p>
+          <p><strong>交什么、给谁</strong> 厂方交铭牌与出厂记录，安装端交竣工图和检查结果，调试工位交试运行与系统状态记录，运行班组再记巡检和异常。</p>
+          <p><strong>这一步怎样分出来</strong> 同一建筑内不同系统需要联动，也要在建成后持续服务。职业文件分别列出设备装配、安装维修、电工、运行操作和楼宇管理等职责。</p>
+          <p class="step-sources"><a href="https://app.www.gov.cn/govdata/gov/201901/08/433894/article.html">政府发布 · 空调、电工与楼宇职业标准</a> · <a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202402/W020240201347751332841.pdf#page=4">设备装配工技能标准（试行）</a> · <a href="skills-handoff.html#flow">商场空调交接示例</a></p>
+        </li>
+      </ol>
+      <div class="role-track">
+        <h3>现代工位怎么接</h3>
+        <ul>
+          <li><strong><a href="#utilities-comfort">制冷空调设备装配工</a></strong> 由集中制冷设备的制造环节切入，交出待安装的机组、配置清单和出厂记录，便于现场收货核对。</li>
+          <li><strong><a href="#utilities-london">制冷空调系统安装维修工</a></strong> 接图纸与出厂机组，交现场安装、管路和维修检查记录，指出异常位置。</li>
+          <li><strong><a href="#utilities-commissioning">电工</a></strong> 接设备和用电回路资料，交编号一致的连接标识与检查记录，供调试者定位。</li>
+          <li><strong><a href="#utilities-humidity">系统调试工位</a></strong> 接安装和电气文件，用不同区域的测值与设计要求核对系统运行，交联调与整改复测记录。</li>
+          <li><strong><a href="#utilities-rome">智能楼宇管理员</a></strong> 接竣工设备表，核对屏幕点位与楼层、设备的对应，交能从报警找到现场的位置表。</li>
+          <li><strong><a href="#utilities-dujiangyan">中央空调系统运行操作员</a></strong> 接联调和点位记录，日常交巡检、异常、处理状态和下一班待办。如同长期管水，相应系统的价值靠持续运行。</li>
+        </ul>
+        <p class="step-sources"><a href="skills-handoff.html#roles">各岗位的设备交接示例</a> · <a href="skills-handoff.html#exercise">试写一张班组异常单</a></p>
+      </div>
+      <p class="origin-note">良渚、都江堰、罗马水道和伦敦排污各有自己的建造与管理史。能对读的是公共设施如何把修建、检验和运行分开。早期印刷控湿、商场集中制冷与现代职业文件给出了另一条可核的近现代设备与工位线。</p>
+    </section>
+
+    <section class="process-chain" id="trade-chain">
+      <header>
+        <p class="kicker">交换、计量与流通</p>
+        <h2>从一笔粮账，到一箱货在多处交接</h2>
+        <p>沿着三个反复出现的问题往下读：交了多少，交到哪里，谁能复核。货物、容器与记录各有自己的技术变化。它们对得上时，一批货才可以交给更多互不相识的人。</p>
+      </header>
+      <ol class="process-steps">
+        <li id="log-grain">
+          <p class="step-date">约公元前 3100–2900 年 · 两河流域</p>
+          <h3>谷物记账</h3>
+          <p><strong>操作与工具</strong> 在湿泥板上写下表示麦芽、大麦碎粒的符号与数量，泥板成为可以带走或保存的记录。</p>
+          <p><strong>交什么、给谁</strong> 交记录给随后负责发放或核对物资的人。大都会艺术博物馆判断，这件泥板很可能记录了大型神庙的粮食分配。</p>
+          <p><strong>这一步怎样分出来</strong> 粮先离开仓，账却能留下。记录和实物由不同时间、不同的人复核成为可能。单凭这一块泥板还看不出经手人数和分工名目。</p>
+          <p class="step-sources"><a href="https://www.metmuseum.org/art/collection/search/327385">大都会艺术博物馆 · 麦芽与大麦碎粒行政泥板 ↗</a></p>
+        </li>
+        <li id="log-weights">
+          <p class="step-date">约公元前 2600–1900 年 · 印度河流域</p>
+          <h3>用共同尺度称量</h3>
+          <p><strong>操作与工具</strong> 遗址留下有一定制式的砝码、带图文的印封和制珠等工艺遗存。称量时可用不同大小的砝码核对同一件货。</p>
+          <p><strong>交什么、给谁</strong> 在交货情境里，接手者可按约定的重量重新核验。重量记录解决数量问题，识别来源还可能需要标记与其他信息。</p>
+          <p><strong>这一步怎样分出来</strong> 成套量制让计量成为可以独立复做的工序。考古支持标准化，某件货是不是由专职秤手称量，仍要有别的证据。</p>
+          <p class="step-sources"><a href="https://www.harappa.com/content/excavations-harappa-1994-1995-new-perspectives-indus-scripts-craft-activities-and-city">哈拉帕发掘团队 · 砝码、手工业与城市 ↗</a></p>
+        </li>
+        <li id="log-port">
+          <p class="step-date">10–14 世纪 · 中国泉州</p>
+          <h3>水陆转运与港口管理</h3>
+          <p><strong>操作与工具</strong> 窑场和冶铁等生产地点经桥、河道和石码头连到海港，市舶管理还有专门的办公地点。</p>
+          <p><strong>交什么、给谁</strong> 作坊产出的器物要经内陆运输、到岸接货再上船。港口管理、储运与商人分别处理同一批货的不同环节。</p>
+          <p><strong>这一步怎样分出来</strong> 制作地点与上船地点分开，陆运、水运、货物管理需要各自接手。遗存能证明这种布局，某笔交易的具体交接记录还得另找。</p>
+          <p class="step-sources"><a href="https://whc.unesco.org/en/list/1561/">世界遗产档案 · 泉州的窑场、交通与港口设施 ↗</a></p>
+        </li>
+        <li id="log-dock">
+          <p class="step-date">1846 年启用 · 英国利物浦阿尔伯特码头</p>
+          <h3>船边卸货进仓</h3>
+          <p><strong>操作与工具</strong> 码头把砖、石、铸铁建成的仓库紧贴泊位布置。船靠岸后，起吊设备可把货从船边送进仓库，减少中间搬运。</p>
+          <p><strong>交什么、给谁</strong> 装卸的人把茶、糖等货交给仓库保管人员。船离港之后，仓库继续承担保管与备运。</p>
+          <p><strong>这一步怎样分出来</strong> 装卸围绕到港时段，保管则跨越多个船期。建筑把两种工作连在一起，也让待运货物有固定地点可管理。</p>
+          <p class="step-sources"><a href="https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/albert-warehouses-liverpool-albert-docks">英国土木工程师学会 · 阿尔伯特码头工程档案 ↗</a><a href="https://historicengland.org.uk/education/schools-resources/educational-images/warehouse-d-albert-dock-canning-place-liverpool-merseyside-ioe01-01902-11">英格兰历史遗产机构 · 仓库实物 ↗</a></p>
+        </li>
+        <li id="log-box">
+          <p class="step-date">1956 年试航 · 1960 年代推进国际规格协调</p>
+          <h3>整箱换装与箱号复核</h3>
+          <p><strong>操作与工具</strong> Ideal-X 试航载 58 只箱。后来箱体尺寸、吊装和固定接口逐步协调，货装进箱后能随整箱在船、卡车与铁路之间交接。</p>
+          <p><strong>交什么、给谁</strong> 运输商把箱交到码头，理货或验箱岗位核对箱号与状态，装卸设备操作人员接到作业指令后转运整箱。箱号随单据继续流转。</p>
+          <p><strong>这一步怎样分出来</strong> 单件搬运的部分工作转成整箱吊装、堆场调度与核验。设备与规格让这些工作可以分由不同班组，既有劳工组织也围绕机械化重新谈判。</p>
+          <p class="step-sources"><a href="https://americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront">史密森尼 · 港口怎样转向集装箱 ↗</a><a href="https://www.iso.org/files/live/sites/isoorg/files/about%20ISO/docs/en/Friendship_among_equals.pdf#page=40">国际标准化组织 · 规格协调档案 ↗</a></p>
+        </li>
+        <li id="log-barcode">
+          <p class="step-date">1974 年 · 美国俄亥俄州超市</p>
+          <h3>用条码识别商品</h3>
+          <p><strong>操作与工具</strong> 商品包装印上可扫描的代码。收银员扫过包装就能读取商品识别号。后来同类标识也用于多件装和外箱。</p>
+          <p><strong>交什么、给谁</strong> 品牌方提供商品识别信息，零售侧用结算系统调取对应的商品资料。收银记录可以再给门店补货和核账使用。</p>
+          <p><strong>这一步怎样分出来</strong> 同一个识别号可以在印刷、零售和库房重复读取。维护商品资料、扫描进出库、处理错码遂成为不同的日常任务。</p>
+          <p class="step-sources"><a href="https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline">GS1 · 条码从收银扩展到外箱的记录 ↗</a></p>
+        </li>
+        <li id="log-events">
+          <p class="step-date">2022 年版标准 · 跨企业流通</p>
+          <h3>把出入库变成可交换的事件记录</h3>
+          <p><strong>操作与工具</strong> EPCIS 等标准给货物发生的事规定共同数据结构，记录物品、时间、地点、业务过程，必要时还可以共享温度等状态。</p>
+          <p><strong>交什么、给谁</strong> 例如发货人交箱的识别号、发出时间和位置，收货人记录收货时间与地点。遇到差异，按同一批号或箱号回看经过哪些站点。</p>
+          <p><strong>这一步怎样分出来</strong> 扫码记录可以供不同企业使用，出现漏扫、错位和货损时，还要有人核实现场、确认修改并通知下一班。</p>
+          <p class="step-sources"><a href="https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=13">GS1 · EPCIS 2.0 实施指南 ↗</a></p>
+        </li>
+        <li id="log-smart">
+          <p class="step-date">2025 年 · 中国增设智慧仓运维员工种</p>
+          <h3>管理自动设备并恢复中断的任务</h3>
+          <p><strong>操作与工具</strong> 智能仓的搬运与分拣设备接收任务，人员查看调度和设备状态，排查任务未完成、货位不一致等异常。</p>
+          <p><strong>交什么、给谁</strong> 例如交一张异常工单，附任务号、货位、设备状态、处置和复测结果，让仓储班组知道货物实际在哪、订单能否继续。</p>
+          <p><strong>这一步怎样分出来</strong> 账物核对仍要做。设备调度、电气运维与任务恢复成为专门职责，2025 年列为物流服务师下的工种。</p>
+          <p class="step-sources"><a href="https://csc.ncss.cn/ncss/jydt/jy/202507/20250722/2293394498.html">2025 年发布 · 智慧仓运维员工种 ↗</a><a href="https://chinajob.mohrss.gov.cn/h5/c/2026-07-01/563112.shtml">中国就业网 · 智慧仓运维的技能任务 ↗</a></p>
+        </li>
+      </ol>
+      <div class="role-track">
+        <h3>现代工位怎么接</h3>
+        <ul>
+          <li><strong>物流服务师</strong> 把订单要求转成发运方案，核对货物与运输方式，交订舱信息、运输单据与经手安排。<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-04-15/347809.shtml">职业画像 ↗</a></li>
+          <li><strong>仓储管理员</strong> 核对实物、货位和入库数量，交收发凭据、库存与盘点差异。<a href="https://rsj.xlgl.gov.cn/rsj/zwgk/gsgg/2025042911363847198/2025042911360419576.pdf#page=201">职业分类大典 ↗</a></li>
+          <li><strong>港口理货员</strong> 按作业单复核箱号、封条和残损，交可以核对的理货记录。<a href="https://www.yantian.gov.cn/cn/service/ldjy/ldgx/fwzy/content/post_10707460.html">盐田港岗位任务 ↗</a></li>
+          <li><strong>桥吊司机与远控工位</strong> 按装卸指令把指定箱送到指定位置，报告完成或异常。部分码头已在远控室完成这项工作。<a href="https://www.mot.gov.cn/xinwen/jiaotongyaowen/202605/t20260525_4206184.html">交通运输部 · 洋山码头作业 ↗</a></li>
+          <li><strong>智慧仓运维员</strong> 从异常任务找到设备与货位，记录恢复步骤与复查结果，再交回业务班组。<a href="https://chinajob.mohrss.gov.cn/h5/c/2026-07-01/563112.shtml">中国就业网技能案例 ↗</a></li>
+        </ul>
+      </div>
+      <p class="origin-note">泥板、砝码和港口遗址展现了早期记录、复秤和转运的办法。由现当代标准和岗位资料可以查到企业如何分工。当我们说早期“雏形”，指的是同类工作问题，具体师承与岗位制度还要有连续文书才能追溯。</p>
+    </section>
+
+  </main>
+  <footer><a href="society.html">← 技艺与社会总时间线</a><a href="#top">回到台账开头 ↑</a></footer>
+</body>
+</html>

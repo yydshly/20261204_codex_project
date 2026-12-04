@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 1000" width="1410" height="1000" role="img" aria-labelledby="name desc"><title id="name">木架竹编阅读落地灯原大样尺寸图</title><desc id="desc">断电样。含正视、侧视和俯视。底座480乘400，立柱60方、长1199，横臂295乘60乘40，罩160乘240乘120。灯位参考高1200，离柱中心180。具体孔位见工单。</desc><defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#874735"/></marker>
+<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#ece3c9"/><path d="M0 1h8M0 5h8M1 0v4M5 4v4" stroke="#c4ad7a" stroke-width=".65"/></pattern>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.title{font-size:37px;font-weight:750;fill:#263d34}.subtitle{font-size:17px;fill:#4b5a50}.copy{font-size:16px;fill:#273d34}.view-title{font-size:19px;font-weight:700;fill:#263d34}.measure{font-size:15px;font-weight:650;fill:#874735;paint-order:stroke;stroke:#faf7ed;stroke-width:3px;stroke-linejoin:round}
+.edge,.ext,.dim,.cross,.axis,.support{fill:none;stroke-linecap:round}.edge{stroke:#55685b;stroke-width:1.4}.ext{stroke:#b17e65;stroke-width:.78}.dim{stroke:#874735;stroke-width:1.1;marker-start:url(#arrow);marker-end:url(#arrow)}.axis{stroke:#818d7e;stroke-width:1;stroke-dasharray:6 4}.support{stroke:#557d6c;stroke-width:1.5;stroke-dasharray:7 4}.cross,.reference{fill:none;stroke:#9a512f;stroke-width:1.45}.wood,.base,.steel,.shade,.feet,.paper,.plan-base,.plan-shade,.box{stroke:#53685a;stroke-width:1.15}.wood{fill:#bd9770}.base{fill:#dbbc96}.steel{fill:#aab8b1}.shade{fill:url(#weave)}.feet{fill:#5d6a5d}.paper{fill:#faf7ed;stroke:none}.plan-base{fill:#ecd8b9}.plan-shade{fill:url(#weave);fill-opacity:.87}.box{fill:#f0ebdb;stroke:#c6bdab}.flag{fill:#244337;stroke:#fffdf3;stroke-width:1}.flag-text{font-size:14px;font-weight:700;fill:white}.light{font-size:14px;fill:#874735}.note{font-size:15px;fill:#536357}
+</style></defs>
+<rect x="0" y="0" width="1410" height="1000" class="paper"/>
+<text x="52" y="62" class="title" text-anchor="start">木架竹编阅读落地灯 · 原大样尺寸图</text>
+<text x="54" y="91" class="subtitle" text-anchor="start">首版断电结构样 · 单位 mm · 以标注为准，纸上量取无效。</text>
+<line x1="53" y1="107" x2="1357" y2="107" class="edge"/>
+<text x="55" y="143" class="view-title" text-anchor="start">正视 · 沿 Y 看 X–Z</text>
+<text x="488" y="143" class="view-title" text-anchor="start">侧视 · 沿 X 看 Y–Z</text>
+<text x="890" y="143" class="view-title" text-anchor="start">俯视 · 沿 Z 看 X–Y</text>
+<line x1="78" y1="725" x2="443" y2="725" class="edge"/>
+<line x1="255" y1="170.60000000000002" x2="255" y2="725" class="axis"/>
+<rect x="185.7" y="699.38" width="201.6" height="15.12" class="base"/>
+<line x1="185.7" y1="706.94" x2="387.29999999999995" y2="706.94" class="edge"/>
+<rect x="187.8" y="714.5" width="21" height="10.5" class="feet"/>
+<rect x="364.2" y="714.5" width="21" height="10.5" class="feet"/>
+<rect x="242.4" y="195.80000000000007" width="25.2" height="503.58" class="wood"/>
+<path d="M206.7 697.28 H240.3 V651.08 H242.4 V699.38 H206.7 Z M267.6 651.08 H269.7 V697.28 H303.3 V699.38 H267.6 Z" class="steel"/>
+<rect x="227.7" y="179" width="123.89999999999999" height="16.8" class="wood"/>
+<rect x="231.9" y="181.10000000000002" width="46.199999999999996" height="65.1" class="steel"/>
+<rect x="297" y="200.84000000000003" width="67.2" height="45.36" class="shade"/>
+<rect x="313.8" y="195.80000000000007" width="33.6" height="5.04" class="wood"/>
+<circle cx="330.6" cy="221" r="6" class="reference"/><line x1="320.6" y1="221" x2="340.6" y2="221" class="cross"/><line x1="330.6" y1="211" x2="330.6" y2="231" class="cross"/>
+<text x="348.6" y="226" class="light" text-anchor="start">灯位参考</text>
+<line x1="227.7" y1="179" x2="78" y2="179" class="ext"/><line x1="227.7" y1="725" x2="78" y2="725" class="ext"/><line x1="78" y1="179" x2="78" y2="725" class="dim"/><text x="72" y="452" class="measure" text-anchor="middle" transform="rotate(-90 72 452)">1300 顶高</text>
+<line x1="320.6" y1="221" x2="115" y2="221" class="ext"/><line x1="320.6" y1="725" x2="115" y2="725" class="ext"/><line x1="115" y1="221" x2="115" y2="725" class="dim"/><text x="109" y="473" class="measure" text-anchor="middle" transform="rotate(-90 109 473)">1200 灯位高度</text>
+<line x1="267.6" y1="195.80000000000007" x2="375" y2="195.80000000000007" class="ext"/><line x1="267.6" y1="699.38" x2="375" y2="699.38" class="ext"/><line x1="375" y1="195.80000000000007" x2="375" y2="699.38" class="dim"/><text x="369" y="447.59000000000003" class="measure" text-anchor="middle" transform="rotate(-90 369 447.59000000000003)">1199 柱长</text>
+<line x1="255" y1="179" x2="255" y2="143.80000000000007" class="ext"/><line x1="330.6" y1="179" x2="330.6" y2="143.80000000000007" class="ext"/><line x1="255" y1="143.80000000000007" x2="330.6" y2="143.80000000000007" class="dim"/><text x="292.8" y="137.80000000000007" class="measure" text-anchor="middle">180 偏心</text>
+<line x1="185.7" y1="725" x2="185.7" y2="764" class="ext"/><line x1="387.29999999999995" y1="725" x2="387.29999999999995" y2="764" class="ext"/><line x1="185.7" y1="764" x2="387.29999999999995" y2="764" class="dim"/><text x="286.5" y="758" class="measure" text-anchor="middle">480</text>
+<text x="164" y="788" class="note" text-anchor="start">底座下留 25，双层板厚 36</text>
+<circle cx="295" cy="680.48" r="14" class="flag"/><text x="295" y="685.48" class="flag-text" text-anchor="middle">J1</text>
+<circle cx="202" cy="215.96000000000004" r="14" class="flag"/><text x="202" y="220.96000000000004" class="flag-text" text-anchor="middle">J2</text>
+<circle cx="347" cy="173.80000000000007" r="14" class="flag"/><text x="347" y="178.80000000000007" class="flag-text" text-anchor="middle">J3</text>
+<line x1="501" y1="725" x2="751" y2="725" class="edge"/>
+<line x1="630" y1="170.60000000000002" x2="630" y2="725" class="axis"/>
+<rect x="546" y="699.38" width="168" height="15.12" class="base"/>
+<line x1="546" y1="706.94" x2="714" y2="706.94" class="edge"/>
+<rect x="548.1" y="714.5" width="21" height="10.5" class="feet"/>
+<rect x="690.9" y="714.5" width="21" height="10.5" class="feet"/>
+<rect x="617.4" y="195.80000000000007" width="25.2" height="503.58" class="wood"/>
+<rect x="617.4" y="179" width="25.2" height="16.8" class="wood"/>
+<rect x="579.6" y="200.84000000000003" width="100.8" height="45.36" class="shade"/>
+<rect x="579.6" y="195.80000000000007" width="100.8" height="5.04" class="wood"/>
+<circle cx="630" cy="221" r="6" class="reference"/><line x1="620" y1="221" x2="640" y2="221" class="cross"/><line x1="630" y1="211" x2="630" y2="231" class="cross"/>
+<line x1="680.4" y1="195.80000000000007" x2="731" y2="195.80000000000007" class="ext"/><line x1="680.4" y1="246.20000000000005" x2="731" y2="246.20000000000005" class="ext"/><line x1="731" y1="195.80000000000007" x2="731" y2="246.20000000000005" class="dim"/><text x="725" y="221.00000000000006" class="measure" text-anchor="middle" transform="rotate(-90 725 221.00000000000006)">120 罩高</text>
+<line x1="579.6" y1="246.20000000000005" x2="579.6" y2="257" class="ext"/><line x1="680.4" y1="246.20000000000005" x2="680.4" y2="257" class="ext"/><line x1="579.6" y1="257" x2="680.4" y2="257" class="dim"/><text x="630" y="251" class="measure" text-anchor="middle">240 罩宽</text>
+<line x1="546" y1="725" x2="546" y2="764" class="ext"/><line x1="714" y1="725" x2="714" y2="764" class="ext"/><line x1="546" y1="764" x2="714" y2="764" class="dim"/><text x="630" y="758" class="measure" text-anchor="middle">400</text>
+<text x="507" y="788" class="note" text-anchor="start">立柱 60 方，横臂同宽</text>
+<rect x="946.9" y="184" width="259.20000000000005" height="216" class="plan-base"/>
+<rect x="949.6" y="186.7" width="27" height="27" class="feet"/>
+<rect x="1176.4" y="186.7" width="27" height="27" class="feet"/>
+<rect x="949.6" y="370.3" width="27" height="27" class="feet"/>
+<rect x="1176.4" y="370.3" width="27" height="27" class="feet"/>
+<rect x="963.1" y="200.2" width="226.8" height="183.60000000000002" class="support"/>
+<line x1="941.5" y1="292" x2="1211.5" y2="292" class="axis"/>
+<line x1="1036" y1="177.51999999999998" x2="1036" y2="404.32" class="axis"/>
+<rect x="1090" y="227.2" width="86.4" height="129.60000000000002" class="plan-shade"/>
+<rect x="1111.6" y="227.2" width="43.2" height="129.60000000000002" class="wood"/>
+<rect x="1000.9" y="275.8" width="159.3" height="32.400000000000006" class="wood"/>
+<rect x="1019.8" y="275.8" width="32.400000000000006" height="32.400000000000006" class="steel"/>
+<circle cx="1133.2" cy="292" r="6" class="reference"/><line x1="1123.2" y1="292" x2="1143.2" y2="292" class="cross"/><line x1="1133.2" y1="282" x2="1133.2" y2="302" class="cross"/>
+<line x1="946.9" y1="184" x2="946.9" y2="166" class="ext"/><line x1="1206.1" y1="184" x2="1206.1" y2="166" class="ext"/><line x1="946.9" y1="166" x2="1206.1" y2="166" class="dim"/><text x="1076.5" y="160" class="measure" text-anchor="middle">480</text>
+<line x1="1206.1" y1="184" x2="1252" y2="184" class="ext"/><line x1="1206.1" y1="400" x2="1252" y2="400" class="ext"/><line x1="1252" y1="184" x2="1252" y2="400" class="dim"/><text x="1246" y="292" class="measure" text-anchor="middle" transform="rotate(-90 1246 292)">400</text>
+<line x1="1090" y1="356.8" x2="1090" y2="423" class="ext"/><line x1="1176.4" y1="356.8" x2="1176.4" y2="423" class="ext"/><line x1="1090" y1="423" x2="1176.4" y2="423" class="dim"/><text x="1133.2" y="417" class="measure" text-anchor="middle">160 罩深</text>
+<text x="883" y="453" class="note" text-anchor="start">绿虚线为脚垫中心连线，用于保守估算。</text>
+<text x="883" y="477" class="note" text-anchor="start">+X 朝灯头与阅读位；底板中心 X＝75。</text>
+<rect x="869" y="510" width="463" height="95" class="box"/>
+<text x="885" y="536" class="view-title" text-anchor="start">J1  柱脚落在底板上</text>
+<text x="885" y="562" class="copy" text-anchor="start">两只钢角码向 ±X 展开，沿 X 横穿柱身，</text>
+<text x="885" y="586" class="copy" text-anchor="start">各角码再从板面竖穿底座两次。</text>
+<rect x="869" y="620" width="463" height="95" class="box"/>
+<text x="885" y="646" class="view-title" text-anchor="start">J2  横臂坐在柱顶</text>
+<text x="885" y="672" class="copy" text-anchor="start">±Y 两侧钢夹板包住接头。柱身两孔、</text>
+<text x="885" y="696" class="copy" text-anchor="start">横臂两孔都沿 Y 对钻。</text>
+<rect x="869" y="730" width="463" height="95" class="box"/>
+<text x="885" y="756" class="view-title" text-anchor="start">J3  罩由挂桥承重</text>
+<text x="885" y="782" class="copy" text-anchor="start">桥从下贴横臂，两栓沿 Z 竖穿横臂和桥。</text>
+<text x="885" y="806" class="copy" text-anchor="start">罩后与底部敞开，拆卸向下托住。</text>
+<rect x="53" y="840" width="1279" height="109" class="box"/>
+<text x="68" y="866" class="view-title" text-anchor="start">基准与出图顺序</text>
+<text x="68" y="893" class="copy" text-anchor="start">Z＝0 取地面。X＝0、Y＝0 取柱轴。横臂 X＝−65～230，罩 X＝100～260，罩底 Z＝1140。</text>
+<text x="68" y="919" class="copy" text-anchor="start">先量支脚和叠板完成厚度，再下柱长。孔位以同一面放样并核对五金。灯位十字只用于坐姿与光位，配重另按实物重心核验。</text>
+</svg>

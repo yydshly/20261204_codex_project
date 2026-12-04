@@ -1,0 +1,40 @@
+.everyday [hidden] { display: none !important; }
+.daily-chronology { margin-top: 1.15rem; padding: .75rem .9rem; background: var(--case-tint); scroll-margin-top: .75rem; }
+.daily-chronology .case-heading { margin: 0 0 .45rem; }
+.daily-chronology label { margin-right: .4rem; font-weight: 700; font-size: .87rem; }
+.daily-chronology select { min-height: 2.3rem; max-width: 100%; padding: .22rem .42rem; border: 1px solid #909986; background: #fffdf4; color: var(--case-ink); font: inherit; font-size: .9rem; }
+.daily-chronology #chronology-status { margin-top: .34rem; color: var(--muted); font-size: .84rem; }
+.daily-chronology ol { list-style: none; padding: 0; margin: .4rem 0 0; background: var(--case-paper); }
+.daily-chronology li { border-top: 1px solid var(--case-line); }
+.daily-chronology li a { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(160px, 1fr) minmax(0, 2fr); gap: .2rem .72rem; padding: .26rem .5rem; align-items: baseline; color: var(--case-ink); }
+.index-date, .index-type { color: var(--muted); font-size: .8rem; }
+.daily-branches { display: grid; gap: 1.4rem; }
+.daily-branch { border-top: 2px solid var(--case-line); padding-top: .65rem; scroll-margin-top: .75rem; }
+.daily-branch:target { border-top-color: var(--red); }
+.daily-branch h3 { color: var(--case-ink); font-size: clamp(1.23rem, 2.3vw, 1.7rem); }
+.daily-branch > header > p { margin-top: .23rem; color: var(--muted); }
+.daily-timeline { list-style: none; margin: .62rem 0 0; padding: 0; border-left: 2px solid var(--case-line); }
+.daily-timeline li { display: grid; position: relative; grid-template-columns: minmax(155px, .85fr) minmax(0, 3.15fr); column-gap: .7rem; padding: .52rem 0 .61rem .85rem; border-bottom: 1px solid var(--case-line); scroll-margin-top: .75rem; }
+.daily-timeline li:target { background: #efe9d9; }
+.daily-timeline li::before { content: ""; position: absolute; left: -4px; top: .86rem; width: 7px; height: 7px; background: var(--red); border-radius: 50%; }
+.daily-timeline .date { grid-row: span 3; color: var(--red); font-weight: 700; font-size: .83rem; }
+.daily-timeline h4 { margin: 0; font: 700 1.02rem/1.45 var(--serif); color: var(--case-ink); }
+.daily-timeline h4 + p { margin-top: .17rem; }
+.daily-timeline p:not(.date) { font-size: .91rem; }
+.daily-timeline .evidence-links { margin-top: .2rem; }
+.daily-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .9rem; margin: .55rem 0 0; padding: .55rem .72rem; background: var(--case-tint); }
+.daily-work dt { font-weight: 700; color: var(--case-ink); }
+.daily-work dd { margin: .12rem 0 0; font-size: .9rem; }
+.daily-branch .case-next { margin-top: .28rem; }
+
+@media (max-width: 640px) {
+  .daily-timeline li, .daily-work { grid-template-columns: minmax(0, 1fr); }
+  .daily-timeline .date { grid-row: auto; margin-bottom: .15rem; }
+  .daily-chronology li a { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .index-title { line-height: 1.45; }
+}
+
+@media print {
+  .daily-chronology { display: none; }
+  .daily-timeline li, .daily-work { break-inside: avoid; }
+}

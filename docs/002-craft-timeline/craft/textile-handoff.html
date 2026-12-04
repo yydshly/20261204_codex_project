@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从棉包开清到成品卷，跟着一款素色后匹染的纯棉平纹梭织布，了解纺纱、织造、染整和检验怎样交接。">
+  <title>跟一匹棉布走完工厂 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .textile-handoff { margin-bottom: 3rem; }
+    .textile-head { padding: clamp(20px, 4.7vw, 64px); background: var(--green); color: var(--paper); }
+    .textile-head .kicker { color: #d2ddc8; }
+    .textile-head h1 { margin: .16em 0 .3em; font-size: clamp(1.85rem, 5vw, 4rem); }
+    .textile-head p { max-width: 41em; }
+    .textile-head nav { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: .95rem; }
+    .textile-head a:hover { color: #f7edc9; }
+    .textile-handoff section { padding-top: clamp(23px, 4.5vw, 54px); scroll-margin-top: 1rem; }
+    .textile-handoff h2 { font-size: clamp(1.35rem, 2.6vw, 2.18rem); color: var(--green); margin: 0 0 .5rem; }
+    .textile-handoff h3 { font-size: 1.17rem; color: var(--green); }
+    .textile-handoff section a { color: var(--red); }
+    .work-route { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; list-style: none; margin: 1rem 0; padding: 0; }
+    .work-route a { display: block; min-height: 100%; padding: .7rem .75rem; background: #e7ebdf; border-top: 2px solid #718470; text-decoration: none; }
+    .work-route span { display: block; margin-top: .16rem; font-size: .8rem; color: var(--muted); }
+    .work-route a:hover strong { text-decoration: underline; }
+    .handoff-list { list-style: none; margin: .9rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+    .handoff-list > li { display: grid; grid-template-columns: minmax(11.5rem, 1fr) minmax(0, 2.4fr); gap: .65rem clamp(16px, 4vw, 52px); padding: 1rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+    .handoff-list > li:target { background: #efeddf; }
+    .handoff-list dl { margin: 0; }
+    .handoff-list dl div + div { margin-top: .52rem; }
+    .handoff-list dt, .case-files h3 { color: var(--red); font-weight: 700; }
+    .handoff-list dd { margin: .1rem 0 0; }
+    .job-labels { font-size: .91rem; margin-top: .4rem; color: var(--muted); }
+    .case-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: .9rem 0; }
+    .case-files article { background: #ede9db; padding: .8rem .9rem; border-top: 2px solid #a08264; }
+    .case-files h3 { margin: 0 0 .35rem; }
+    .textile-handoff details { margin: .8rem 0; padding: .65rem .85rem; background: #e7ebdf; }
+    .textile-handoff summary { cursor: pointer; font-weight: 700; color: var(--green); }
+    .textile-handoff details p { margin-top: .38rem; }
+    .textile-handoff .exercise-link, .textile-handoff .next-link { display: inline-block; margin-top: .66rem; }
+    .textile-sources { margin: .3rem 0 0; padding-left: 1.3rem; }
+    @media (max-width: 850px) { .work-route { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .work-route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .handoff-list > li, .case-files { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .masthead, .textile-head nav, footer { display: none; }
+      .textile-handoff { width: auto; margin: 0; font-size: 10pt; }
+      .textile-head { padding: 0 0 .55rem; background: white; color: var(--ink); }
+      .textile-head .kicker { color: var(--ink); }
+      .work-route, .handoff-list > li, .case-files article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <a href="index.html">技艺研究室</a>
+    <nav aria-label="研究室导航">
+      <a href="textile.html#handoff">纺织发展时间线</a><a href="modern-trades.html#material">现代技术工</a><a href="textile-product.html">用布做一件东西</a>
+    </nav>
+  </header>
+  <main class="home textile-handoff" id="top">
+    <header class="textile-head">
+      <p class="kicker">现代技术工 / 纺织厂交接</p>
+      <h1>跟一匹棉布走完工厂</h1>
+      <p>先把棉纺成纱，再把经纱和纬纱交织成布，整匹染成素色。从料仓到成品卷，每一班都得知道接来的是什么、核对过什么、发现异常找谁。</p>
+      <nav aria-label="阅读路线"><a href="#flow">从棉包走到布卷 ↓</a><a href="#roles">查看工位与交接 ↓</a><a href="#exercise">试写一张异常单 ↓</a></nav>
+    </header>
+
+    <section id="flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">从棉包到一卷能裁剪的布</h2>
+      <p>全页用一款先织后染的素色纯棉平纹梭织布作教学模拟。清梳、并条、粗纱、细纱、络筒采用常见的普梳环锭纺路线。浆纱、前处理和后整理的具体安排由品种和工艺单决定。纱筒与布卷可能在不同工厂间交接，标签和批次记录也跟着走。</p>
+      <ol class="work-route" aria-label="棉纺织与染整六个环节">
+        <li><a href="#spinning"><strong>清梳与纺纱</strong><span>棉包 → 筒子纱</span></a></li>
+        <li><a href="#warp"><strong>整经与穿经</strong><span>筒子纱 → 上机织轴</span></a></li>
+        <li><a href="#weaving"><strong>织布</strong><span>经纱、纬纱 → 坯布卷</span></a></li>
+        <li><a href="#greige"><strong>坯布验修</strong><span>坯布卷 → 放行记录</span></a></li>
+        <li><a href="#dyeing"><strong>染色与整理</strong><span>坯布 → 染整成品布</span></a></li>
+        <li><a href="#finished"><strong>复验与卷装</strong><span>成品布 → 可交货布卷</span></a></li>
+      </ol>
+    </section>
+
+    <section id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">谁交什么，下一位怎么接</h2>
+      <ol class="handoff-list">
+        <li id="spinning">
+          <div><h3>棉纤维拉成连续的纱</h3><p class="job-labels">开清工位、纺织纤维梳理工、并条工、粗纱工、纺纱工</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>按配棉单开松、清杂，梳成生条。并条后送粗纱工，粗纱交给细纱工牵伸加捻。络筒后交筒子纱，随筒带纱支、批号与检验记录。</dd></div>
+            <div><dt>接手先核</dt><dd>准备经纬纱的人核对纱批、纱支和经纬用途。纱支是纱线粗细的规格。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>标签不清或纱支不符，先把筒纱分开，按纺纱记录核对，再决定能否配到同一个织造订单。</dd></div>
+          </dl>
+        </li>
+        <li id="warp">
+          <div><h3>让成排经纱按顺序上机</h3><p class="job-labels">整经工、浆纱浆染工、穿经工</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>整经工把多根经纱按数量和排列卷成经轴。需要浆纱的经纱做成浆轴，以应对织造时的摩擦。穿经工按工艺让纱线通过停经片、综丝和筘，交能上机的织轴和穿经记录。纬纱筒子另随工单进入织布工位。</dd></div>
+            <div><dt>接手先核</dt><dd>织布机操作工对织轴号、经纱根数和穿综穿筘顺序，并核纬纱批号。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>错穿或漏穿回穿经工位查图和改穿。整经根数不符时回查整经记录。</dd></div>
+          </dl>
+        </li>
+        <li id="weaving">
+          <div><h3>经纱和纬纱第一次成为布</h3><p class="job-labels">织布上轴工、织布机操作工、落布工</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>经纱分组抬落，纬纱横过开口，逐次形成一上一下的平纹。交出编号的坯布卷，关联机台、经轴、纬纱批次和断经断纬的停机记录。</dd></div>
+            <div><dt>接手先核</dt><dd>坯布验修工对照工艺卡看织纹、布幅和卷号，并核停机位置记录。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>见到重复经向条痕时，通知原机台对照停机和穿经记录，先核现象出现的范围，再判断源头。</dd></div>
+          </dl>
+        </li>
+        <li id="greige">
+          <div><h3>染色前先找出有疵点的布段</h3><p class="job-labels">织物验修工</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>在验布机上查布面，把破洞、断经或污染标在卷长位置，按工单分类处理。交坯布卷、疵点记录和可供染整的卷段。</dd></div>
+            <div><dt>接手先核</dt><dd>印染前处理工核卷号和布类，确认放行的是哪一段，准备接布和登记。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>发现未解释的破洞或卷签不对，暂停混入染批，请坯布验修工复核。需查织造原因时再转原机台。</dd></div>
+          </dl>
+        </li>
+        <li id="dyeing">
+          <div><h3>让整匹布达到同一个色号</h3><p class="job-labels">印染前处理工、纺织染色工、印染后整理工</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>前处理去掉妨碍吸液的浆料和杂质，交前处理记录。染色工对照标样与工艺单染布，交染批号与对色记录。后整理工按品种调整布幅、手感或尺寸稳定性，交成品布和整理记录。</dd></div>
+            <div><dt>接手先核</dt><dd>染色前核坯布卷与工艺单是否对应，核吸液等染前指标。整理接布和成品复验再核染批、色号和标样。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>有明显色差就先单列染批、留样并复验。核该批工艺、色样和处理记录，由相应工位评估。</dd></div>
+          </dl>
+        </li>
+        <li id="finished">
+          <div><h3>让裁剪的人知道能用多少布</h3><p class="job-labels">印染成品定等工、成品检验与卷装岗位</p></div>
+          <dl>
+            <div><dt>交出</dt><dd>按照订单复核幅宽、布面、色样和所需检验结果。卷装标签关联成品卷、染批和长度。裁剪方凭标签与验收记录找同批布，并据有效布幅排纸样。</dd></div>
+            <div><dt>接手先核</dt><dd>先问“幅宽量到哪”。做样前量能实际裁下来的宽度，再看染批与约定色样是否一致。</dd></div>
+            <div><dt>有疑问退到哪</dt><dd>把不符合订单的卷标待复核，确认量法和位置。复测仍不合要求，带卷号、染批和记录请整理或质检工位查实后再判。</dd></div>
+          </dl>
+        </li>
+      </ol>
+    </section>
+
+    <section id="exercise" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">纸上演练｜这卷布能直接裁吗？</h2>
+      <p>你是成品验收人。把下面三张资料抄在纸上，给下一班写一张异常单，再请第二个人只看单据决定先复核什么。以下幅宽是教学订单约定，单位为厘米。这里的可裁幅宽指布摊平后去掉两侧布边、实际允许裁剪的宽度。</p>
+      <div class="case-files">
+        <article><h3>教学工单 CT01</h3><p>素色纯棉平纹。可裁幅宽至少 148。图样排版沿同一方向，同一件产品的可见布片用经确认的同批布。</p></article>
+        <article><h3>流转标签</h3><p>成品卷 F-041，染批 D-208，关联坯布卷 G-017。与标样的颜色比较已通过。</p></article>
+        <article><h3>本班量布记录</h3><p>距卷头 2 米处 151，中段 145，距卷尾 2 米处 150。布已摊平，测量剔除两侧布边。</p></article>
+      </div>
+      <p>在单上写清卷号、测点、要求值和实测值，再写下谁负责复核、需要对照哪份记录、何时才能重新判定。</p>
+      <details>
+        <summary>对照一份交接写法</summary>
+        <p>先给 F-041 标待复核，中段 145 低于工单要求 148。请下一班按相同量法重测同一位置和邻近位置，再请整理与质检工位对照整理后的幅宽记录、坯布验收记录和该卷疵点位置。复测能确认窄幅范围，哪道工序引起变化还须核查。确认处理办法后，记录分段与放行结论，让裁剪方知道哪些长度可以用。</p>
+      </details>
+      <a class="exercise-link" href="record.html?topic=%E8%B7%9F%E4%B8%80%E5%8C%B9%E6%A3%89%E5%B8%83%E8%B5%B0%EF%BD%9C%E6%88%90%E5%93%81%E9%AA%8C%E6%94%B6%E4%BA%A4%E6%8E%A5&amp;source=%E3%80%8A%E8%B7%9F%E4%B8%80%E5%8C%B9%E6%A3%89%E5%B8%83%E8%B5%B0%E5%AE%8C%E5%B7%A5%E5%8E%82%E3%80%8B%E7%BA%B8%E4%B8%8A%E6%BC%94%E7%BB%83%EF%BC%8C%E6%A8%A1%E6%8B%9F%E5%B7%A5%E5%8D%95%20CT01%EF%BC%8C%E5%9D%AF%E5%B8%83%E5%8D%B7%20G-017%EF%BC%8C%E6%9F%93%E6%89%B9%20D-208%EF%BC%8C%E6%88%90%E5%93%81%E5%8D%B7%20F-041%E3%80%82&amp;method=%E6%95%99%E5%AD%A6%E5%B7%A5%E5%8D%95%20CT01%20%E8%A6%81%E6%B1%82%E5%8F%AF%E8%A3%81%E5%B9%85%E5%AE%BD%E8%87%B3%E5%B0%91%20148%20%E5%8E%98%E7%B1%B3%EF%BC%8C%E5%8D%B7%E5%A4%B4%E3%80%81%E4%B8%AD%E6%AE%B5%E3%80%81%E5%8D%B7%E5%B0%BE%E5%88%86%E5%88%AB%E5%AE%9E%E6%B5%8B%20151%E3%80%81145%E3%80%81150%20%E5%8E%98%E7%B1%B3%E3%80%82%E8%AF%B7%E5%A1%AB%EF%BC%9A%0A%E5%8D%B7%E5%8F%B7%EF%BC%8F%E6%9F%93%E6%89%B9%EF%BC%8F%E5%9D%AF%E5%B8%83%E5%8D%B7%EF%BC%9A%0A%E5%A4%8D%E6%B5%8B%E4%BD%8D%E7%BD%AE%E3%80%81%E7%BB%93%E6%9E%9C%E3%80%81%E6%89%80%E7%94%A8%E9%87%8F%E6%B3%95%EF%BC%9A%0A%E7%8E%B0%E5%9C%A8%E5%BA%94%E6%A0%87%E6%88%90%E5%BE%85%E5%A4%8D%E6%A0%B8%E8%BF%98%E6%98%AF%E5%8F%AF%E4%BB%A5%E6%94%BE%E8%A1%8C%EF%BC%9A%0A%E4%BA%A4%E7%BB%99%E8%B0%81%E3%80%81%E5%AF%B9%E7%85%A7%E5%93%AA%E4%B8%A4%E4%BB%BD%E8%AE%B0%E5%BD%95%EF%BC%9A%0A%E4%BB%80%E4%B9%88%E8%AF%81%E6%8D%AE%E5%88%B0%E9%BD%90%E5%90%8E%E9%87%8D%E6%96%B0%E5%88%A4%E5%AE%9A%EF%BC%9A">带入资料，填写并导出交接单 →</a>
+    </section>
+
+    <section id="product" aria-labelledby="product-title">
+      <h2 id="product-title">接到布卷后，从量一块可裁布开始</h2>
+      <p>挑同一批、手边已有的梭织棉布，先认经纬与布边、找出疵点，再记录小样洗前洗后的尺寸。留一张有布号和方向的纸样给下一位，这就是把工厂的交接方法用进自己的作品。</p>
+      <a class="next-link" href="textile-product.html">用这块布做一件日用品 →</a>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">行业资料与职业名称</h2>
+      <ul class="textile-sources">
+        <li><a href="https://rsj.xlgl.gov.cn/rsj/zwgk/gsgg/2025042911363847198/2025042911360419576.pdf#page=343">《中华人民共和国职业分类大典（2022 年版）》纺织、针织、印染人员节 ↗</a></li>
+        <li><a href="https://fzxnzx.zstu.edu.cn/projects/show/141.aspx">浙江理工大学 · 纺纱工序与设备教学 ↗</a> · <a href="https://www.changde.gov.cn/oldfiles/Upload/History/ChildSite/web41/site/attach/0/1511120950154426947.pdf#page=6">常德市公示工程资料中的普梳工艺流程图 ↗</a></li>
+        <li><a href="https://hrss.jining.gov.cn/module/download/downfile.jsp?classid=0&amp;filename=770fe48075e548749fee1269888da81c.pdf#page=8">《织布工国家职业技能标准》工作要求 ↗</a></li>
+        <li><a href="https://www.hengyang.gov.cn/DFS/network/gsgg/i3742355/1751858970872c61rw4.pdf#page=87">衡阳市公示工程资料中的棉染色布工艺流程图 ↗</a></li>
+        <li><a href="https://chinajob.mohrss.gov.cn/upload/resources/jnbzpdf/4ccc6a76ab911f3f45b90a.pdf">《印染后整理工国家职业技能标准》 ↗</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><a href="textile.html#handoff">← 回纺织发展时间线</a><a href="#top">回页首 ↑</a></footer>
+</body>
+</html>

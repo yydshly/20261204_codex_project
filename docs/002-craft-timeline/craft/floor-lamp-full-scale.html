@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="木架竹编阅读落地灯原大断电结构样，含三视尺寸图、木料五金清单、三个接头、试装与稳定性检查。">
+  <title>落地灯原大样尺寸图与开料单 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .full-lamp { width:min(calc(100% - var(--gutter) * 2),1170px); }
+    .full-lamp .article-head { max-width:68rem; }
+    .full-lamp .shop-nav { gap:.35rem 1rem; background:#e8eadf; padding:.65rem .9rem; }
+    .full-lamp .drawing { padding:.4rem; background:#e7eade; }
+    .full-lamp .drawing img { display:block; width:100%; height:auto; }
+    .full-lamp .drawing figcaption { padding:.45rem .65rem; }
+    .full-lamp .table-frame { overflow-x:auto; margin-top:.65rem; }
+    .full-lamp .table-frame:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    .full-lamp table { width:100%; min-width:560px; border-collapse:collapse; font-size:.91rem; }
+    .full-lamp th, .full-lamp td { text-align:left; padding:.35rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+    .full-lamp thead { background:var(--green); color:var(--paper); }
+    .full-lamp th b { white-space:nowrap; }
+    .full-lamp .part-table td:nth-child(2), .full-lamp .part-table td:nth-child(3) { white-space:nowrap; }
+    .full-lamp h3 { margin-top:1.15rem; color:var(--green); }
+    .full-lamp .joinery, .full-lamp .assembly { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; margin:.65rem 0 0; }
+    .full-lamp .joinery article, .full-lamp .assembly li { padding:.65rem .8rem; background:#efe9d9; }
+    .full-lamp .joinery h3 { font-size:1.1rem; margin:0; }
+    .full-lamp .joinery p, .full-lamp .assembly p { margin-top:.3rem; }
+    .full-lamp .assembly { margin-left:1.6rem; padding:0; }
+    .full-lamp .assembly li { margin-top:0; }
+    .full-lamp .example { background:#e8eadf; padding:.55rem .9rem; }
+    .full-lamp .records a { color:var(--paper); }
+    @media(max-width:720px) { .full-lamp .joinery, .full-lamp .assembly { grid-template-columns:minmax(0,1fr); } }
+    @media print {
+      @page { size:A4; margin:12mm; }
+      .full-lamp { width:100%; }
+      .full-lamp .article-head { padding:.3rem 0; }
+      .full-lamp .article-head h1 { font-size:1.8rem; }
+      .full-lamp .drawing { margin:.35rem 0; }
+      .full-lamp #drawing { break-after:page; padding-top:.4rem; }
+      .full-lamp tr, .full-lamp .joinery article, .full-lamp .drawing, .full-lamp .example { break-inside:avoid; }
+      .full-lamp table { min-width:0; }
+      .full-lamp th, .full-lamp td { padding:.25rem; }
+      .full-lamp thead { color:var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a>
+    <nav aria-label="研究室导航"><a href="floor-lamp.html">阅读落地灯创作</a><a href="wood-process.html">木工工序与岗位</a></nav>
+  </header>
+  <main class="article full-lamp">
+    <header class="article-head">
+      <p class="kicker">木架竹编阅读灯 · FL-01</p>
+      <h1>从桌面样做到原大样</h1>
+      <p class="lede">保留上一版 1200 毫米的灯位和 180 毫米的横向偏移，把 320 毫米的纸板占地示意改为 480 × 400 毫米的实物底座起点。先完成断电的木竹结构样，在家验证占地、拆装、重量分布及阅读姿势。</p>
+    </header>
+    <nav class="shop-nav" aria-label="工单目录"><a href="#drawing">尺寸图</a><a href="#stock">用料与开料</a><a href="#joints">接头和孔位</a><a href="#assembly">制作与试装</a><a href="#stability">怎样检查稳不稳</a><a href="#diy">自己能做哪些</a></nav>
+
+    <section id="drawing">
+      <h2>原大样三视尺寸图</h2>
+      <figure class="drawing">
+        <a href="floor-lamp-dimensions.svg"><img src="floor-lamp-dimensions.svg" width="1410" height="1000" alt="落地灯正、侧、俯视图。底板 480 × 400 × 36，脚高 25，柱身 60 × 60 × 1199，横臂 295 × 60 × 40，罩 160 × 240 × 120 毫米。灯位参考高 1200，朝横臂偏 180。底脚、横臂和挂罩的连接分别标 J1、J2、J3。"></a>
+        <figcaption>图上尺寸均为毫米，按标注放样。<a href="floor-lamp-dimensions.svg">打开 SVG 原图放大或另存</a></figcaption>
+      </figure>
+      <p><strong>统一从柱轴和地面量。</strong> +X 朝灯头，+Y 为横向，Z 从地面向上。孔位中 X=0、Y=0 都指柱轴。底板沿 X 从 −165 到 +315，沿 Y 从 −200 到 +200。四个脚块中心放在 X=−135 或 +285、Y=±170，给板底螺母和地面之间留空。</p>
+      <p><strong>先量底，再截柱。</strong> 脚块连防滑面设计高 25，双层底板设计厚 36，柱顶设计高 1260，因此柱长是 1260 − 25 − 36 = 1199。实际下料用脚块和板厚的实测值重算。想按坐姿调整灯位高度时，先改柱顶标高，罩的位置与横臂偏移随新图重核。<a href="floor-lamp.html#seat">回看坐姿、页高与走道测量</a></p>
+    </section>
+
+    <section id="stock">
+      <h2>用料与开料表</h2>
+      <p>表里是成品尺寸，毛料另外留修边余量。底板用两层平整胶合板。柱、臂和罩框用干燥、顺直的实木，承力区避开裂纹、松节和明显斜纹。采购时，罩框 20 × 15 条料可先备约 1.8 米，压条约 1.2 米。底座、柱臂总成和罩做好后分别称重。</p>
+      <div class="table-frame" role="region" aria-label="木料和竹编开料表" tabindex="0">
+        <table class="part-table">
+          <thead><tr><th scope="col">零件</th><th scope="col">成品尺寸（mm）</th><th scope="col">数量</th><th scope="col">材料和方向</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><b>B1</b> 底板</th><td>480 × 400 × 18</td><td>2</td><td>平整胶合板，全幅胶合后修齐，组合厚约 36。</td></tr>
+            <tr><th scope="row"><b>B2</b> 脚块</th><td>50 × 50 × 25 总高</td><td>4</td><td>等高木脚加防滑面。沉平固定件，脚块各自固定在底板上。</td></tr>
+            <tr><th scope="row"><b>P</b> 立柱</th><td>1199 × 60 × 60</td><td>1</td><td>直纹木方。底板叠合和脚块实测后再截长。</td></tr>
+            <tr><th scope="row"><b>A</b> 横臂</th><td>295 × 60 × 40</td><td>1</td><td>长沿 X、宽沿 Y、厚度 40 沿 Z。后端到柱轴 65。</td></tr>
+            <tr><th scope="row"><b>S1</b> 挂桥</th><td>240 × 80 × 12</td><td>1</td><td>胶合板，240 沿 Y、80 沿 X，顶面贴横臂底。</td></tr>
+            <tr><th scope="row"><b>S2</b> 正框横条</th><td>210 × 20 × 15</td><td>2</td><td>20 为面宽、15 为框厚，短条夹在两横条之间。</td></tr>
+            <tr><th scope="row"><b>S3</b> 侧框横条</th><td>160 × 20 × 15</td><td>4</td><td>左右侧各两根，正框夹在两侧框之间。</td></tr>
+            <tr><th scope="row"><b>S4</b> 框短条</th><td>68 × 20 × 15</td><td>6</td><td>每个框两根，成框外高 20 + 68 + 20 = 108。</td></tr>
+            <tr><th scope="row"><b>S5</b> 压条</th><td>正 210 × 12 × 5<br>侧 160 × 12 × 5</td><td>2<br>4</td><td>每框备两条。干装后避开角片和螺母再修长度。</td></tr>
+            <tr><th scope="row"><b>S6</b> 竹编面</th><td>正约 180 × 78<br>侧约 130 × 78</td><td>1<br>2</td><td>正面净口 170 × 68，侧面 120 × 68。先纸样实配，按各边约 5 的搭边修编片。可以先只编正面。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>五金备料</h3>
+      <div class="table-frame" role="region" aria-label="落地灯五金表" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">用在哪</th><th scope="col">备料</th><th scope="col">采购后核对</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">J1 柱脚</th><td>带加强的钢角码 2，只作起始外形参考为立翼高 115、底翼长 85、宽 60。M8 穿柱 2 套、穿底板 4 套。</td><td>两立翼能够同孔，底翼能容下螺栓、宽垫片及工具。板底的螺杆和螺母全部悬空。</td></tr>
+            <tr><th scope="row">J2 柱顶</th><td>去毛刺的钢夹板 110 × 155 × 4 两块，M8 通栓 4 套。</td><td>夹板贴实两边，四组同轴通孔。螺杆以实际叠厚加双垫片、锁紧螺母与所需露扣选长。</td></tr>
+            <tr><th scope="row">J3 吊罩</th><td>横臂与挂桥用 M6 通栓 2 套，挂桥与侧框用 M4 通栓 4 套。</td><td>M6 基材叠厚 52，M4 为 32。实配双平垫和防松螺母，确认螺母有效啮合、外露端留空。</td></tr>
+            <tr><th scope="row">脚块与三面框</th><td>脚块固定螺钉、适合室内胶合板的木胶、小夹板角片、罩框小角码、短木螺钉和磨边成品篾。</td><td>用夹板角片补强框角，让螺钉从背面咬入条料的面纹。先用同厚余料验证导孔和螺钉长度，保证尖端不穿出。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="joints">
+      <h2>三个承力接头怎么接</h2>
+      <p>标注的是这版工作孔位。先拿五金和木料试靠，核对垫片、翼缘、木材边距及扳手空间。需要改孔时整组重新放样，由能夹稳并对钻的木工房试加工。木连接的强度同样受顺纹、横纹和湿度变化影响。<a href="https://research.fs.usda.gov/treesearch/62253">美国林务局《木材手册》紧固连接章节</a></p>
+      <div class="joinery">
+        <article><h3>J1 · 立柱坐在底板上</h3>
+          <p>柱底贴合 B1，角码抵住柱的 ±X 两面，底翼各向外张开。两对柱孔走 X，位于 Y=0，分别距底板上表面 40、90。底翼每侧两孔沿 Z 穿过底板，示意 X=±80、Y=±16，共四孔，以实际加强角码放样。</p>
+          <p>板底用宽平垫和防松螺母，立柱通栓两端也用垫片。先点紧、校两向垂直，再按五金要求紧固。脚块压在平地上时，逐一确认板底五金没有碰地。</p>
+        </article>
+        <article><h3>J2 · 横臂直接坐柱顶</h3>
+          <p>柱顶方正后让横臂底面整面贴住它。两块钢板贴在 ±Y 两侧，板的 X 范围为 −55 到 +55，Z 为 1140 到 1295。夹住这一组从同侧放样并沿 Y 对钻。</p>
+          <p>柱孔在 X=0，Z=1180、1220。臂孔在 X=−35、+35，Z=1280。四处通栓后再查臂根贴合和平直，核对上部零件能否拆下。</p>
+        </article>
+        <article><h3>J3 · 两颗通栓让整个罩可拆</h3>
+          <p>挂桥顶面贴臂底，中心两颗 M6 在 X=155、205，Y=0，从上向下穿过臂和挂桥，桥下面可伸手托住并用扳手接触螺母。末孔离横臂前端 25。</p>
+          <p>挂桥横跨两个侧框顶部，每侧两颗 M4 在 X=155、205，Y=±112.5。实配后钻通，接件与垫片放在实木上。拆罩时一人托住整个罩，另一人拆中央两颗 M6，把罩垂直下移，四颗 M4 随罩留在原位。</p>
+        </article>
+        <article><h3>罩框承重，竹面从背后装</h3>
+          <p>三个 108 高的框先平放拼直，角片跨两条木料。用小角码把正框夹在左右侧框之间，背面和底部留空。盖上 12 厚的挂桥后，总外廓 X 向 160、Y 向 240、Z 向 120，底缘高 1140。</p>
+          <p>纸片试净口，竹编收边后用木压条夹住，压条固定在框料上。竹编件仅作遮挡和观察光位用。上架前提着挂桥在低桌上检查框角、压条和条端。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="assembly">
+      <h2>先做底座，最后才上罩</h2>
+      <ol class="assembly">
+        <li><strong>复尺、订料和留基准。</strong><p>地上先贴 480 × 400 的纸框，走一遍沙发侧道、试坐和起身。选定这版灯头朝向，再在每件标正面、基准端和件号。</p></li>
+        <li><strong>叠底板，实测后截柱。</strong><p>胶合底板、按胶的说明压紧养护、贴平码。先装脚块复量标高，再按 1260 减去实高截柱。底板靠平后装 J1，空柱过四脚接触和两向垂直检查。</p></li>
+        <li><strong>在低处预拼柱与臂。</strong><p>横放，用软垫托住木件，夹上同一对夹板校孔。先确认臂底贴柱顶，再装 J2。两人抬起定位，做无罩空架检查，记臂端高度。</p></li>
+        <li><strong>桌上做罩，先纸后篾。</strong><p>拼三框，量实际净口和两对角线。纸片试过才改编片。接挂桥并核对 J3 两个中央孔。两人扶持把罩装上，拆装一次确认没有卡手或掉落。</p></li>
+        <li><strong>最后加与拟用灯芯等效的断电假件。</strong><p>选到拟用部件后称重，模仿其安装位置和重心，用有机械约束的假件固定到预定点。装罩、装假件、卸载时都用同一测点复量臂端高度。</p></li>
+        <li><strong>把尺寸与返工写回同一张图。</strong><p>保存底座、柱顶和挂桥的实测照片，标注螺母见证线。若要改底座、灯头偏移或罩重，只改一项并按同样的顺序复查。</p></li>
+      </ol>
+    </section>
+
+    <section id="stability">
+      <h2>怎样判断需要返工</h2>
+      <ol>
+        <li><strong>平硬地看四脚和柱。</strong> 清出样件可能倒下的范围。用纸条试每脚是否压实，用水平尺从两个方向看柱。记录空架臂端高度与各紧固件见证线。虚脚优先查地面、脚块等高和底板平整。</li>
+        <li><strong>逐级上样，卸载复测。</strong> 从空架、装罩、装固定的等效假件到卸载，逐次看接缝、脚块、臂端和螺母。发现脚垫起翘或滑移、接缝张开、裂纹、螺母移位、异响，或卸载后横臂未回位，先卸上部再排查。</li>
+        <li><strong>条件齐备才做小力复验。</strong> 用独立可靠的限位绳预留少量松弛，由另一位成人在危险范围外协助。低量程测力计接软带，距地 1000 毫米沿前、后、左、右水平缓拉，从约 2 N 到 5 N。任何翘脚、滑移、异响或松动就卸力。限位已受力的该次作废。没有可靠限位时保留静置检查，由木工房做受控施力。</li>
+      </ol>
+      <p class="example"><strong>判断改哪里。</strong> 若一边先翘，先看这一边脚的实际接触位置，再考虑缩短横臂、减轻上部或扩大该方向的支撑。按四脚中心连线可作保守静态估算，四个方向分别查，重量乘各自重心到支撑线的有符号水平距离，再加总。5 N 拉在 1 米高处约是 5 N·m。这是原大样的小力复验档，稳定性还受地面、滑移、碰撞和接头变形影响。<a href="https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium">OpenStax · 静力平衡</a></p>
+      <p class="records"><a class="action" href="record.html?topic=%E6%9C%A8%E6%9E%B6%E7%AB%B9%E7%BC%96%E8%90%BD%E5%9C%B0%E7%81%AF%20%C2%B7%20%E5%8E%9F%E5%A4%A7%E6%96%AD%E7%94%B5%E6%A0%B7%E8%AF%95%E8%A3%85%E8%AE%B0%E5%BD%95&amp;source=%E5%8E%9F%E5%A4%A7%E6%A0%B7%E5%B0%BA%E5%AF%B8%E5%9B%BE%E4%B8%8E%E5%BC%80%E6%96%99%E8%A1%A8%EF%BC%8C%E5%9B%BE%E5%8F%B7%20FL-01%E3%80%82%E7%81%AF%E4%BD%8D%E9%AB%98%E5%BA%A6%201200%20mm%E3%80%81%E5%81%8F%E5%BF%83%20180%20mm%20%E4%B8%BA%E6%9C%AC%E7%89%88%E8%B5%B7%E7%82%B9%E3%80%82&amp;method=%E3%80%90%E5%9F%BA%E5%87%86%E3%80%91%E5%BA%95%E6%9D%BF%E5%AE%9E%E5%8E%9A__%E3%80%81%E8%84%9A%E5%9E%AB%E5%AE%9E%E9%AB%98__%E3%80%81%E6%9F%B1%E9%95%BF__%E6%AF%AB%E7%B1%B3%E3%80%82%E5%BA%95%E6%9D%BF%E8%B7%9D%E8%B5%B0%E9%81%93__%E6%AF%AB%E7%B1%B3%E3%80%82%E5%AE%9E%E9%99%85%E6%94%AF%E6%92%91%E8%BE%B9%E7%BA%BF%E6%88%96%E5%9B%9B%E8%84%9A%E4%B8%AD%E5%BF%83__%E3%80%82%0A%E3%80%90%E8%AF%95%E9%85%8D%E3%80%91J1%20%E5%BA%95%E8%84%9A__%EF%BC%8CJ2%20%E6%A8%AA%E8%87%82__%EF%BC%8CJ3%20%E6%8C%82%E6%A1%A5__%E3%80%82%E7%BD%A9%E7%9A%84%E8%B4%A8%E9%87%8F%E4%B8%8E%E9%87%8D%E5%BF%83__%EF%BC%8C%E7%AD%89%E6%95%88%E5%81%87%E4%BB%B6%E7%9A%84%E8%B4%A8%E9%87%8F%E4%B8%8E%E9%87%8D%E5%BF%83__%E3%80%82%0A%E3%80%90%E8%AF%BB%E6%95%B0%E3%80%91%E5%9E%82%E7%9B%B4%EF%BC%8C%E4%B8%A4%E5%90%91__%E3%80%82%E8%87%82%E7%AB%AF%E9%AB%98%E5%BA%A6%EF%BC%9A%E7%A9%BA%E6%9E%B6__%E3%80%81%E8%A3%85%E7%BD%A9__%E3%80%81%E6%A8%A1%E6%8B%9F%E7%81%AF%E8%8A%AF__%E3%80%81%E5%8D%B8%E8%BD%BD__%E6%AF%AB%E7%B1%B3%E3%80%82%E8%9E%BA%E6%AF%8D%E8%A7%81%E8%AF%81%E7%BA%BF__%E3%80%82%0A%E3%80%90%E7%A8%B3%E5%AE%9A%E6%80%A7%E3%80%91%E7%A9%BA%E6%9E%B6%E4%B8%8E%E8%A3%85%E7%BD%A9%E5%90%8E%E7%9A%84%E5%9B%9B%E8%84%9A%E6%8E%A5%E8%A7%A6__%E3%80%82%E5%89%8D%E5%90%8E%E5%B7%A6%E5%8F%B3%E8%BD%BB%E6%8B%89%E7%9A%84%E5%8A%9B%E4%B8%8E%E6%96%BD%E5%8A%9B%E9%AB%98%E5%BA%A6__%E3%80%82%E8%84%9A%E7%BF%98%E3%80%81%E6%BB%91%E7%A7%BB%E3%80%81%E5%BC%82%E5%93%8D%E5%92%8C%E7%81%AF%E7%BD%A9%E6%9D%BE%E8%84%B1__%E3%80%82%0A%E3%80%90%E4%B8%8B%E4%B8%80%E7%89%88%E3%80%91%E5%93%AA%E4%B8%AA%E6%8E%A5%E7%82%B9%E6%88%96%E5%93%AA%E6%9D%A1%E6%94%AF%E6%92%91%E8%BE%B9%E5%85%88%E5%BC%82%E5%B8%B8__%E3%80%82%E6%9B%B4%E6%94%B9__%EF%BC%8C%E5%90%8C%E6%9D%A1%E4%BB%B6%E5%A4%8D%E6%B5%8B__%E3%80%82">填写原大样试装与稳定性记录 →</a></p>
+    </section>
+
+    <section id="diy">
+      <h2>哪些可以自己做</h2>
+      <p><strong>在家能做</strong>　放样、量走道、给散件编号、做纸框和编面、用现成开好孔的部件断电装拆、称重、检查四脚和记录实测。手边准备卷尺、方尺、水平尺、秤和两把匹配的扳手。两人装卸罩，先在桌上练一遍。</p>
+      <p><strong>木工房更适合做</strong>　大板开料和叠合、承力角码和夹板选型、通孔对钻并复核边距。带上三视图、实际五金与木料，让木工师傅校完底座、柱身和臂的整套接头，再带回干装。</p>
+      <p><strong>通电版按最终整灯另行验证。</strong> 试读用原装成品灯独立摆在原大样旁。想把灯源装进木竹罩，先请有灯具经验的技术人员检查最终光源、罩型、固定、线缆防磨防拉、散热和稳定性。断电样的数字是样件检查记录。<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B83BD1A9B925E28D1FF179C598BD244E">现行 GB/T 7000.204-2023</a> · <a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=6871563323C9BB52E05397BE0A0AD063">官方项目说明</a></p>
+    </section>
+  </main>
+  <footer><a href="floor-lamp.html#workshop">← 回木架竹编手作</a><a href="wood-process.html">回木工工序与岗位</a></footer>
+</body>
+</html>

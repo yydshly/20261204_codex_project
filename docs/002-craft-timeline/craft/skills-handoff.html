@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="跟着商场一台空调机组看设备装配、现场安装、电工复核、楼宇监控与运行值守怎样交接，附资料冲突的纸上演练。">
+  <title>商场空调怎么装好、验收和交班 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .handoff { margin-bottom: 3.6rem; }
+    .handoff-head { padding: clamp(24px, 4.6vw, 62px); background: var(--green); color: var(--paper); }
+    .handoff-head .kicker { color: #ccd9c6; }
+    .handoff h1 { margin: .25em 0 .4em; font-size: clamp(1.95rem, 4.9vw, 3.7rem); }
+    .handoff-head p { max-width: 42em; }
+    .handoff-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: 1rem; font-size: .9rem; }
+    .handoff-nav a:hover { color: #e1d2a4; }
+    .handoff section { padding-top: clamp(24px, 4vw, 46px); scroll-margin-top: 1rem; }
+    .handoff h2 { margin-bottom: .55rem; color: var(--green); font-size: clamp(1.35rem, 2.6vw, 2rem); }
+    .handoff :where(.workflow, .role-list, .case-files) { margin: 1rem 0; }
+    .workflow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    .workflow li { background: #e9ebdf; padding: .78rem .9rem; border-top: 2px solid #627566; }
+    .workflow strong, .workflow span { display: block; }
+    .workflow span { margin-top: .24rem; color: var(--muted); font-size: .86rem; }
+    .role-list { border-top: 1px solid var(--rule); }
+    .role-list > div { display: grid; grid-template-columns: minmax(9.5rem, .7fr) minmax(0, 2fr); gap: .3rem 1.5rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+    .role-list dt { font-weight: 700; color: var(--green); }
+    .role-list dd { margin: 0; }
+    .case-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .case-files > div { padding: .82rem .95rem; background: #eee8d8; border-left: 2px solid #a88d6f; }
+    .case-files h3 { margin-bottom: .4rem; font-size: 1rem; color: var(--red); }
+    .handoff details { background: #e9ebdf; padding: .52rem .8rem; margin: .8rem 0; }
+    .handoff summary { cursor: pointer; font-weight: 700; color: var(--green); }
+    .handoff details p { margin-top: .42rem; }
+    .handoff section a { color: var(--red); }
+    .handoff .exercise-link { display: inline-block; margin-top: .55rem; }
+    .handoff .sources { margin-bottom: .25rem; }
+    @media(max-width: 800px) { .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media(max-width: 520px) {
+      .case-files, .role-list > div { grid-template-columns: 1fr; }
+      .workflow { column-gap: .45rem; }
+      .workflow li { padding: .55rem .63rem; }
+    }
+    @media print {
+      .masthead, .handoff-nav, .exercise-link, body > footer { display: none; }
+      .handoff { width: 100%; margin: 0; font-size: 10pt; }
+      .handoff-head { background: white; color: var(--ink); padding: 0 0 .8rem; }
+      .handoff-head .kicker { color: var(--ink); }
+      .handoff h1 { font-size: 22pt; }
+      .handoff section { padding-top: .85rem; }
+      .workflow li, .role-list > div, .case-files > div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <a href="index.html">技艺研究室</a>
+    <nav aria-label="研究室导航"><a href="modern-trades.html#handoff">现代工种图谱</a><a href="industry.html">从手艺到行业</a></nav>
+  </header>
+  <main class="home handoff">
+    <header class="handoff-head">
+      <p class="kicker">现代技术工 / 商场设备运维</p>
+      <h1>商场空调怎么装好、验收和交班</h1>
+      <p>二楼店员发现送风变弱，打电话给值班员。接到报修的人要知道是哪台机组、它管哪一区、上一班看到了什么。这些信息在工厂、安装、监控和运行值守之间一路交接。</p>
+      <nav class="handoff-nav" aria-label="案例阅读">
+        <a href="#flow">看交接顺序</a><a href="#roles">看五个岗位</a><a href="#exercise">试写一张工单</a>
+      </nav>
+    </header>
+
+    <section id="flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">一台机组从出厂走到值班台</h2>
+      <p>这里用典型项目的分工做教学示例。现场安装和电气等工作会并行，调试的组织和签字人员由具体项目确定。</p>
+      <ol class="workflow" aria-label="机组交接的四个环节">
+        <li><strong>出厂装配</strong><span>设备编号、配置清单与出厂检查资料</span></li>
+        <li><strong>现场安装</strong><span>安装与电气检查记录、竣工图</span></li>
+        <li><strong>调试与移交</strong><span>单机试运转、系统联合调试、监控点位核对</span></li>
+        <li><strong>日常运行</strong><span>巡检、异常工单和交班记录</span></li>
+      </ol>
+      <p>单机试运转回答一台设备是否按要求工作。联合调试看风、水、电与控制接在一起之后，系统是否达到设计要求。这两份资料都能帮助后面接班的人找出异常发生在哪一环。</p>
+    </section>
+
+    <section id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">五个岗位各交出什么</h2>
+      <dl class="role-list">
+        <div>
+          <dt>制冷空调设备装配工</dt>
+          <dd>在厂内按图装配设备和部件，记录装配检查。现场收货人凭铭牌、型号和配置清单核对。如果型号混了，安装人员手上的接口资料就可能对不上。</dd>
+        </div>
+        <div>
+          <dt>制冷空调系统安装维修工</dt>
+          <dd>在现场安装、调试或维修系统，交出安装检查与相关调试记录。接手人按设备编号核对安装位置、服务区域和图纸，日后才能找对机组检修。</dd>
+        </div>
+        <div>
+          <dt>电工</dt>
+          <dd>交出设备所对应回路的标识与检查资料。调试人员需要确认图纸、现场标识和记录指向同一台设备。编号错位时，维修工就可能找错设备对应的回路。</dd>
+        </div>
+        <div>
+          <dt>智能楼宇管理员</dt>
+          <dd>核对楼宇监控画面上的编号、运行状态、报警位置和现场设备的一致性。交给运行人员的点位表要说清屏幕上每一项对应哪台设备、在哪个区域。</dd>
+        </div>
+        <div>
+          <dt>中央空调系统运行操作员</dt>
+          <dd>接收调试报告、设备编号和监控点位表，按项目约定巡检、填运行记录。把异常发生时间、地点、现象和待处理事项交给维修人员与下一班。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="exercise" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">纸上演练｜北区报闷，系统却写南区</h2>
+      <p>周六 14:20，北区店员报告附近送风变弱。只用下面三份模拟资料，写一张值班员能交给同事的异常单。</p>
+      <div class="case-files">
+        <div><h3>店铺报修</h3><p>二楼北区 207 店外，14:20 感到送风比平时弱。</p></div>
+        <div><h3>现场设备与竣工图</h3><p>北区送风机组编号 F2-01，铭牌与竣工图一致。</p></div>
+        <div><h3>楼宇监控记录</h3><p>14:18，显示「F2-01 · 南区」出现送风异常。</p></div>
+      </div>
+      <p>写下时间、设备号、实际位置和系统显示的位置。把能确认的事实和待核对的问题分开。请另一人只看你的记录，指出他下一步会找谁、拿哪份资料复核。</p>
+      <details>
+        <summary>对照一份交接写法</summary>
+        <p>先把北区现场记录和南区监控显示一起报给运行值班和楼宇监控岗位，请他们对照竣工图与点位表。送风变弱的原因仍需安装维修人员核查。等设备编号与区域经复核、异常处理结果有记录后，再把结果交回给报修店员和下一班。</p>
+      </details>
+      <a class="exercise-link" href="record.html?topic=%E5%95%86%E5%9C%BA%E7%A9%BA%E8%B0%83%E4%BA%A4%E7%8F%AD%E6%BC%94%E7%BB%83&amp;source=%E6%8A%80%E8%89%BA%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8A%E5%95%86%E5%9C%BA%E7%A9%BA%E8%B0%83%E6%80%8E%E4%B9%88%E8%A3%85%E5%A5%BD%E3%80%81%E9%AA%8C%E6%94%B6%E5%92%8C%E4%BA%A4%E7%8F%AD%E3%80%8B&amp;method=%E5%8F%AA%E7%94%A8%E6%A1%88%E4%BE%8B%E8%B5%84%E6%96%99%E3%80%82%E5%86%99%E6%B8%85%E8%AE%BE%E5%A4%87%E7%BC%96%E5%8F%B7%E3%80%81%E5%AE%9E%E9%99%85%E4%BD%8D%E7%BD%AE%E3%80%81%E6%97%B6%E9%97%B4%E3%80%81%E7%8E%B0%E5%9C%BA%E7%8E%B0%E8%B1%A1%E3%80%81%E7%9B%91%E6%8E%A7%E6%98%BE%E7%A4%BA%E3%80%81%E9%9C%80%E6%A0%B8%E5%AF%B9%E7%9A%84%E6%96%87%E6%A1%A3%E3%80%81%E6%8E%A5%E6%89%8B%E5%B2%97%E4%BD%8D%E4%B8%8E%E9%94%80%E9%A1%B9%E6%9D%A1%E4%BB%B6%E3%80%82%E6%8A%8A%E8%A7%82%E5%AF%9F%E5%92%8C%E5%88%A4%E6%96%AD%E5%88%86%E5%88%AB%E5%86%99%E4%B8%8B%E3%80%82">带入情境，填写并导出交接练习 →</a>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">职业名称和交付资料从哪里查</h2>
+      <ul class="sources">
+        <li><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/t20211227_431359.html">人力资源社会保障部 · 制冷空调系统安装维修工、电工、智能楼宇管理员、中央空调系统运行操作员职业标准目录 ↗</a></li>
+        <li><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202402/W020240201347751332841.pdf">人力资源社会保障部 · 制冷空调设备装配工国家职业标准（试行） ↗</a></li>
+        <li><a href="https://www.qingdao.gov.cn/zwgk/xxgk/cxjs/gkml/gwfg/202010/t20201018_449041.shtml">青岛市住建局 · 工程质量资料示例，查 5.3.17 与 5.3.18 ↗</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><a href="modern-trades.html#handoff">← 回现代工种图谱</a><a href="industry.html">从手艺到行业</a></footer>
+</body>
+</html>

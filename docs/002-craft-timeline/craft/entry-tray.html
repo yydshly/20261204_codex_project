@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把木框、竹编面与可换装配做成玄关钥匙盘，附两种盘底的开料、装配、试用和复做方法。">
+  <title>可换竹编底的玄关盘 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .tray-brief a { color: var(--red); }
+    .tray-brief section { scroll-margin-top: 1rem; }
+    .tray-brief .lede { margin-top: .65rem; }
+    .tray-brief .record-link { display: inline-block; margin-top: 1rem; }
+    .tray-brief .spec-sheet { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .93rem; }
+    .spec-sheet th, .spec-sheet td { padding: .55rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: start; }
+    .spec-sheet thead { background: var(--green); color: var(--paper); }
+    .spec-sheet tbody th { width: 27%; color: var(--green); }
+    .tray-brief .tray-schematic { padding: clamp(14px, 3vw, 25px); background: #eae6d9; }
+    .tray-schematic .key { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .7rem; align-items: start; margin-bottom: .65rem; }
+    .tray-schematic .key strong { color: var(--green); display: block; font-size: .84rem; }
+    .tray-schematic .key span { color: var(--muted); display: block; font-size: .8rem; }
+    .tray-schematic .layer { width: 100%; aspect-ratio: 1.58; margin-bottom: .45rem; }
+    .layer.case { border: clamp(5px, 1vw, 11px) solid #705241; box-shadow: inset 0 0 0 5px #ad845d; background: #f7f4ea; }
+    .layer.core { border: 5px solid #b98d62; background: repeating-linear-gradient(0deg, #aa855d 0 4px, transparent 4px 8px), repeating-linear-gradient(90deg, #d0ad7e 0 4px, #fffaf0 4px 8px); }
+    .layer.liner { width: 92%; aspect-ratio: 1.46; border: 1px dashed #584d42; background: #d7cfc1; margin-top: 2px; }
+    .tray-brief .sources { padding-left: 1.2rem; margin: .65rem 0; }
+    .tray-brief .sources li { margin: .3rem 0; line-height: 1.7; }
+    @media(max-width: 420px) {
+      .spec-sheet th, .spec-sheet td { padding: .4rem .32rem; font-size: .85rem; }
+      .tray-schematic .key { gap: .45rem; }
+      .tray-schematic .key strong, .tray-schematic .key span { font-size: .74rem; }
+    }
+    @media print {
+      .masthead, .tray-brief nav, .record-link { display: none !important; }
+      .tray-brief { width: auto; margin: 0; font-size: 10pt; }
+      .tray-brief .article-head { padding: 0 0 .4rem; }
+      .tray-brief h1 { font-size: 23pt; }
+      .tray-brief figure, .tray-brief tr, .tray-brief li { break-inside: avoid; }
+      .tray-schematic .layer { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><a href="industry.html#product">从技艺到行业与产品</a></header>
+  <main class="article tray-brief">
+    <header class="article-head">
+      <p class="kicker">家居产品 / 第一轮原型</p>
+      <h1>可换竹编底的玄关盘</h1>
+      <p class="lede">给每天带钥匙、门禁卡出门的人。进门时顺手放下，出门时单手拿走。盘底能拿出来清理，也能换一块新的。</p>
+    </header>
+    <nav aria-label="产品档案导航">
+      <a href="#scene">使用场景</a><a href="#parts">开料尺寸</a><a href="#build">装配</a><a href="#test">对照试验</a><a href="#replicate">复做与交接</a>
+    </nav>
+    <section id="scene" aria-labelledby="scene-title">
+      <h2 id="scene-title">放下、取走、清理</h2>
+      <p>把盘放在家里实际进门会经过的位置。选常用的一串钥匙和一张门禁卡，试着一手提袋、一手放钥匙。观察钥匙从哪一端落下、手会不会撞到盘边。</p>
+      <figure class="tray-schematic">
+        <div class="key">
+          <div><div class="layer core" aria-hidden="true"></div><strong>可换编面</strong><span>从上方提起</span></div>
+          <div><div class="layer case" aria-hidden="true"></div><strong>架空外框</strong><span>承托编面边缘</span></div>
+          <div><div class="layer liner" aria-hidden="true"></div><strong>承接纸</strong><span>放在框底下方</span></div>
+        </div>
+        <figcaption>先把外框放到承接纸上方，放一块编面进框。提起编面的纸舌，就能清理或换上另一块。各件尺寸见开料表。</figcaption>
+      </figure>
+      <ul class="sources" aria-label="设计的史料来源">
+        <li>按相配部位试尺寸，借自<a href="wood.html#hemudu">河姆渡梁头榫</a>所展示的构件配合。</li>
+        <li>让做框与编底的人用同一份尺寸卡，借自<a href="wood.html#module">《营造法式》的共同尺寸</a>。</li>
+        <li>把硬框和编面各自做成一件，参考<a href="bamboo.html#ming-box">明代编竹漆盒</a>。给两套编面定不同孔隙，参考<a href="bamboo.html#nongshu">《农书》里的晒槃和谷筛</a>。</li>
+      </ul>
+    </section>
+    <section id="parts" aria-labelledby="parts-title">
+      <h2 id="parts-title">给第一版开料</h2>
+      <p>先用 2 毫米厚灰卡纸做外框，用薄硬卡片包住编面的条端。编织条用厚纸剪出。表内均为毫米，长是玄关台面上的横向。</p>
+      <table class="spec-sheet">
+        <thead><tr><th scope="col">零件</th><th scope="col">开料</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">底座与框边</th><td>底座 160 × 120 一块，中央开 132 × 92 矩形孔。长边 160 × 22 两块，短边 116 × 22 两块。四角各垫到约 8 高，垫脚底面约 12 × 12。</td></tr>
+          <tr><th scope="row">编面卡框</th><td>裁四片 152 × 112 的薄卡板，每片中央开 136 × 96 矩形孔。每块编面各用两片夹住条端，再贴一枚约 10 × 23 的纸舌作提手。</td></tr>
+          <tr><th scope="row">编面 A · 紧排</th><td>宽 8 的纸条竖向 17 根，长 112。横向 12 根，长 152。排齐条边，覆满 136 × 96 窗口。</td></tr>
+          <tr><th scope="row">编面 B · 留缝</th><td>同宽纸条竖向 12 根，长 112。横向 9 根，长 152。相邻条留 4 的间隙，排成 140 × 104 的编面，居中压在框下。</td></tr>
+          <tr><th scope="row">承接纸与工具</th><td>约 160 × 120 的白纸一张，另备尺、铅笔、剪刀、纸胶带和夹子。切内窗时也可把卡纸分成四根边条再拼合。</td></tr>
+        </tbody>
+      </table>
+      <p>如果换了板厚，先做外框，量框口最窄处。编面外轮廓按实际内宽和内长各减 4 起样，试合后再剪第二块。底座窗口要比编面卡框的外轮廓小，四边都留出实际承托面。</p>
+    </section>
+    <section id="build" aria-labelledby="build-title">
+      <h2 id="build-title">先试合，再封住条尾</h2>
+      <ol>
+        <li>把两根长边沿底座外边缘立起来，短边夹在两根长边之间。先用纸胶带临时固定，底部四角贴垫脚。理论内口为 156 × 116。把未挖窗的 152 × 112 试验卡放进去，手提能取出且能平放在四边，再继续。</li>
+        <li>按一上一下的<a href="bamboo-practice.html#pattern">穿编图</a>编两块底。A 把条边紧排，B 用一片宽 4 的废纸当间距规，穿完取出间距片。</li>
+        <li>把每块编面居中放在窗口卡框上，用纸胶带分段固定条尾，再盖第二片卡框并压紧边缘。纸舌夹在一个短边的两片框之间，沿框边翘起。把 A 和 B 分别放进外框，查看中央下方是否通到承接纸。</li>
+      </ol>
+      <p>纸样用来试换底动作和预留尺寸。换成木条和磨边竹篾时，重新量板厚与竹篾厚度，再试同样的槽口和提取动作。</p>
+    </section>
+    <section id="test" aria-labelledby="test-title">
+      <h2 id="test-title">同一串钥匙，换两块底来试</h2>
+      <ol>
+        <li>固定同一个盘位、同一串钥匙和同一张卡。每块底各放取 10 次，记下钥匙或环扣勾住几次、盘被带动几次，再试能否用一只手提起纸舌。</li>
+        <li>在每块底中央放 10 片 3 × 3 的干纸屑，铺出相同范围。先记落到承接纸上的片数，再用同一软刷清一次，计时并数残留片数。拍下卡住的位置。</li>
+        <li>有随身带的小件也拿实物试一次。选版时先确保必留物都能留下，再比较取放和清理。若两版都有勾挂，检查起翘的编条或条尾，修过再试。</li>
+      </ol>
+      <p>这轮记录填写纸样的实际用时和使用者反馈。换材料后可以复用同一套动作重测。</p>
+      <a class="record-link" href="record.html?topic=%E5%8F%AF%E6%8D%A2%E7%AB%B9%E7%BC%96%E5%BA%95%E7%8E%84%E5%85%B3%E7%9B%98%EF%BD%9C%E9%A6%96%E8%BD%AE%E6%A0%B7%E4%BB%B6&amp;source=%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%A2%81%E5%A4%B4%E6%A6%AB%E3%80%81%E5%8C%97%E5%AE%8B%E3%80%8A%E8%90%A5%E9%80%A0%E6%B3%95%E5%BC%8F%E3%80%8B%E3%80%811609%20%E5%B9%B4%E7%BC%96%E7%AB%B9%E6%BC%86%E7%9B%92%E3%80%81%E3%80%8A%E7%8E%8B%E7%A5%AF%E5%86%9C%E4%B9%A6%E3%80%8B%E6%99%92%E6%A7%83%E4%B8%8E%E7%AD%9B%E8%B0%B7%E7%AE%89%E3%80%82%E8%A7%81%E6%8A%80%E8%89%BA%E7%A0%94%E7%A9%B6%E5%AE%A4%E7%9A%84%E7%8E%84%E5%85%B3%E7%9B%98%E6%A1%A3%E6%A1%88%E3%80%82&amp;method=%E5%90%8C%E4%B8%80%E6%A1%86%E4%BD%93%EF%BC%8C%E7%BC%96%E9%9D%A2%20A%20%E7%B4%A7%E6%8E%92%E3%80%81B%20%E7%95%99%204%20%E6%AF%AB%E7%B1%B3%E9%97%B4%E9%9A%99%E3%80%82%E4%BD%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%B2%E9%92%A5%E5%8C%99%E3%80%81%E9%97%A8%E7%A6%81%E5%8D%A1%E5%92%8C%E8%BD%AF%E5%88%B7%E3%80%82%E6%AF%8F%E7%89%88%E5%90%84%E6%94%BE%E5%8F%96%2010%20%E6%AC%A1%EF%BC%8C%E8%AE%B0%E5%8B%BE%E6%8C%82%E6%AC%A1%E6%95%B0%EF%BC%8C%E6%B8%85%E4%B8%80%E6%AC%A1%EF%BC%8C%E8%AE%B0%E7%A7%92%E6%95%B0%E4%B8%8E%E6%AE%8B%E7%95%99%E6%95%B0%E3%80%82%E4%BF%9D%E6%8C%81%E6%A1%86%E3%80%81%E6%9D%A1%E5%AE%BD%E5%92%8C%E5%8A%A8%E4%BD%9C%E4%B8%80%E8%87%B4%EF%BC%8C%E5%8F%A6%E8%AE%B0%E5%AE%9E%E6%B5%8B%E5%B0%BA%E5%AF%B8%E3%80%81%E7%94%A8%E6%97%B6%E3%80%81%E5%8D%A1%E7%82%B9%E4%B8%8E%E5%A4%8D%E5%81%9A%E7%BB%93%E6%9E%9C%E3%80%82">带入条件，填写首轮对照记录 →</a>
+    </section>
+    <section id="replicate" aria-labelledby="replicate-title">
+      <h2 id="replicate-title">交给第二个人做，再决定怎么做三件</h2>
+      <ol>
+        <li><strong>留一份设计档案。</strong>收好带尺寸的开料图、拆分摆放的照片、两种底的试用记录和失败样。写清哪处配合经过试验，以及决定留用哪块底的理由。可用浏览器打印本页开料表。</li>
+        <li><strong>请第二个人独立复做。</strong>对方按同一页做一个框、一块底。两人交换编面试装，记下在哪一边卡住、是框口还是编面偏了多少。把易错的测量基准补进尺寸图。</li>
+        <li><strong>再尝试三份同规格。</strong>用修过的尺寸卡做三件，把三块底逐一与另外两个框互换。每件记录开料耗时、条料损耗和返工点。确认换装动作一致以后，这一版才有依据交给同伴继续做。</li>
+      </ol>
+    </section>
+    <nav aria-label="相关内容"><a href="industry.html#product">← 回技艺线与产品路线</a><a href="bamboo-practice.html#tray">看连续编围的浅盘</a></nav>
+  </main>
+</body>
+</html>

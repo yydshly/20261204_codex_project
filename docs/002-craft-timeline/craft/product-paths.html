@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿五条分支把十三种技艺用到自己的物件上，查历史来源、选产品、做小样和记录改动。">
+  <title>换一种产品 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .paths { width: min(calc(100% - var(--gutter) * 2), 1150px); margin: 0 auto; }
+    .paths h1 { font-size: clamp(2.2rem, 4vw, 3.7rem); margin: .18em 0; }
+    .paths .kicker { color: var(--red); }
+    .paths .lede { max-width: 46em; font: 1.1rem/1.85 var(--serif); }
+    .branch-map { --wire: #8d9e8b; margin: .35rem 0 3rem; }
+    .branch-map > h2 { width: fit-content; margin: auto; padding: .6rem 1.3rem; color: var(--paper); background: var(--green); font-size: 1.25rem; }
+    .branch-map > h2::after { content: ""; position: absolute; left: 50%; top: 100%; height: 18px; border-left: 1px solid var(--wire); }
+    .branch-map h2, .branch-list > li { position: relative; }
+    .branch-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); list-style: none; margin: 18px 0 0; padding: 0; }
+    .branch-list > li { display: grid; padding: 18px .3rem 0; }
+    .branch-list > li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--wire); }
+    .branch-list > li:first-child::before { left: 50%; }
+    .branch-list > li:last-child::before { right: 50%; }
+    .branch-list > li::after { content: ""; position: absolute; top: 0; left: 50%; height: 18px; border-left: 1px solid var(--wire); }
+    .branch-list a { display: block; padding: .7rem .8rem; border: 1px solid var(--wire); text-decoration: none; background: #eeeddf; }
+    .branch-list a:hover { background: #e4e6d6; }
+    .branch-list strong { display: block; font: 700 1.05rem/1.6 var(--serif); }
+    .branch-list span { font-size: .8rem; color: var(--muted); }
+    .project { border-top: 2px solid var(--green); padding: 1.3rem 0 2.4rem; scroll-margin-top: 1rem; }
+    .project:target { border-top-color: var(--red); }
+    .project h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: .7rem; }
+    .project-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem clamp(1.4rem, 5vw, 4rem); }
+    .project h3 { font: 700 1rem/1.6 var(--sans); color: var(--green); margin-bottom: .3rem; }
+    .project p + p, .project p + h3 { margin-top: .7rem; }
+    .project ol { margin: 0; padding-left: 1.4rem; }
+    .project li + li { margin-top: .45rem; }
+    .references { font-size: .87rem; line-height: 1.85; }
+    .project .closing { margin-top: 1rem; color: var(--red); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .9rem; }
+    @media(max-width: 740px) {
+      .branch-map > h2 { margin-left: 0; }
+      .branch-map > h2::after { left: 14px; height: 10px; }
+      .branch-list { display: block; margin-top: 10px; }
+      .branch-list > li { padding: 0 0 .5rem 32px; }
+      .branch-list > li::before, .branch-list > li:first-child::before, .branch-list > li:last-child::before { left: 14px; top: 0; bottom: 0; right: auto; width: 1px; height: auto; }
+      .branch-list > li:last-child::before { height: 1.5rem; }
+      .branch-list > li::after { left: 14px; top: 1.5rem; width: 18px; height: 1px; border: 0; background: var(--wire); }
+      .branch-list a { padding: .45rem .8rem; }
+      .project-columns { grid-template-columns: 1fr; }
+    }
+    @media print { .paths { width: 100%; } .project { break-before: auto; } .closing, footer { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><nav aria-label="研究导航"><a href="wood.html">木工发展时间线</a><a href="atlas.html">技艺与能力目录</a></nav></header>
+  <main class="paths">
+    <div class="article-head">
+      <p class="kicker">木工发展时间线 / 产品分支</p>
+      <h1>换一种产品</h1>
+      <p class="lede">有了木盒，接下来可能想给抽屉做标签，也可能想知道工具有没有收齐。下面的分叉按今天的使用需要画。每条路先回看原物和记录，再试做一个新产品，实际效果留待样品检验。</p>
+    </div>
+    <nav class="branch-map" id="branches" aria-labelledby="branch-title">
+      <h2 id="branch-title">我想解决什么问题？</h2>
+      <ul class="branch-list">
+        <li><a href="#labels"><strong>一眼认出抽屉</strong><span>造纸、剪纸、套印 → 双色标签</span></a></li>
+        <li><a href="#wrap"><strong>提手磨手了</strong><span>编织、扎染、织补 → 可换洗握套</span></a></li>
+        <li><a href="#portions"><strong>借出的棋子要点清</strong><span>盘筑、称量、珠算 → 清点盒</span></a></li>
+        <li><a href="#motions"><strong>让人学会一个手势</strong><span>皮影、琴谱、昆曲 → 动作翻页卡</span></a></li>
+        <li><a href="#return-board"><strong>看出哪件工具缺席</strong><span>蓝晒、编目 → 归位底图</span></a></li>
+      </ul>
+    </nav>
+
+    <article class="project" id="labels">
+      <h2>能随内容更换的双色抽屉标签</h2>
+      <div class="project-columns"><div>
+        <h3>从造纸、镂空和套印借什么</h3>
+        <p>《天工开物》记下还魂纸，旧纸重新成浆可以省去从竹料开始的部分工序。1633 年《十竹斋书画谱》把颜色分版，反复印出同一构图，落版位置随之成为印工要管的事。再看蔚县艺人周淑英讲的刻与染，镂空后仍连着的部分决定整张纸能否提起。这三件材料分别让我们看见纸基、纸桥和定位。</p>
+        <p class="references"><a href="paper.html">还魂纸与家庭抄纸</a> · <a href="materials.html#papercut">蔚县刻与染</a> · <a href="print.html#experiment">套印挡边做法</a> · <a href="https://www.clevelandart.org/art/1984.45.2.11">馆藏竹谱原页</a></p>
+      </div><div><h3>先做两只抽屉的标签</h3>
+        <ol>
+          <li>用晒干的自抄纸做两张 7 × 3 厘米的内卡，另裁两张普通纸作对照。用厚纸折两个上方开口的插袋，贴到抽屉前沿。</li>
+          <li>在两张废卡上分别剪出线轴轮廓、两道色带的漏印孔，保留连接中间小块的纸桥。把内卡抵住同一个直角，先后通过两张版轻拍不同颜色，留空处手写抽屉内容。</li>
+          <li>晾干后比较轮廓与色带的错位毫米数，以及不同纸面的渗边。每种纸抽换五次，看哪张先卷角。留下漏印版、最好读和最难读的两张标签。</li>
+        </ol>
+        <p><strong>换个用途。</strong>同一套版缩小后可标线轴盒，放大后可作书架分类牌。重新量使用者平常辨认标签的距离。</p>
+      </div></div>
+      <nav class="closing"><a href="record.html?topic=双色抽屉标签&amp;source=product-paths.html%23labels">记录我的标签试样</a><a href="#branches">换条路线 ↑</a></nav>
+    </article>
+
+    <article class="project" id="wrap">
+      <h2>可以拆下来洗的提袋握套</h2>
+      <div class="project-columns"><div>
+        <h3>从织物结构、留白和修补借什么</h3>
+        <p>阿尔伯斯把秘鲁织物收入《论编织》，又画出平纹与斜纹的经纬交叉，后来读者可以照图试结构。周城的扎染调查留下了拆线、扎花怎样从长辈传到初学者的记录。把 1814 年女校织补样布同野口光的可见修补并看，可观察制作者怎样从追求纹路接得顺，转到用醒目的针脚显出补过的地方。</p>
+        <p class="references"><a href="weave.html">平纹穿法</a> · <a href="materials.html#resist">周城的扎束与防染</a> · <a href="mend.html">两种补法</a> · <a href="https://www.metmuseum.org/art/collection/search/14063">女校织补样布</a></p>
+      </div><div><h3>做一片包在原提手外的握垫</h3>
+        <ol>
+          <li>量袋子提手的周长和自己手掌的宽。用旧棉布条一上一下穿成垫片，沿四边缝住。垫片沿提手方向比手掌稍宽，环绕提手的方向多留约 2 厘米搭片。</li>
+          <li>取一条相同棉布，在中心扎紧两处，依成品棉布染料的说明染洗后拆线。把有留白条纹的一面缝作外层，留一道对齐手掌中心的标记。两侧缝短系绳，围住原提手系好。</li>
+          <li>握垫中心的一半缝上可拆补片，另一半保留编织面。提同一只日常轻袋走一小段，量握垫沿提手滑动的距离。洗晾一次，再比较两侧散边处数和触感。</li>
+        </ol>
+        <p><strong>换个用途。</strong>去掉系绳，把相同织垫按肩带宽度做成包覆片。记录哪一层最先磨损，把那一层画成单独可换的纸样。</p>
+      </div></div>
+      <nav class="closing"><a href="record.html?topic=可拆洗提袋握套&amp;source=product-paths.html%23wrap">记录我的织垫试样</a><a href="#branches">换条路线 ↑</a></nav>
+    </article>
+
+    <article class="project" id="portions">
+      <h2>借出和收回都能核账的桌游清点盒</h2>
+      <div class="project-columns"><div>
+        <h3>从制坯、换盘和逐笔记数借什么</h3>
+        <p>楚地天秤的两盘和环权留下了一套比重的实物。程大位 1592 年编成的算书到 1675 年已有加训点的本子，读者得以跨语言学习计算。昌江陶工羊拜亮 1948 年跟母亲学艺，1998 年起收徒，手上的成形经验也能借一次现场示范传给别人。三种技能在桌游借还时各管一事：装得稳、量得出差异、查得到是哪一笔。</p>
+        <p class="references"><a href="materials.html#coil">昌江盘筑与接缝</a> · <a href="structures.html#equal-arm">双盘换边与校准</a> · <a href="observation.html#abacus">算盘上的进位</a> · <a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211027_251864.shtml">楚国天秤与环权</a></p>
+      </div><div><h3>做一个能清点同款棋子的盒芯</h3>
+        <ol>
+          <li>在空盒上描底样，用风干黏土捏薄底、盘矮边，加一条接牢的隔墙。晾干后标出“待点”和“已点”，各放一小张纸衬方便取棋。</li>
+          <li>另存十枚同款棋子作参照。把小天平两侧的空纸杯先调平，一侧放十枚参照棋子，另一侧依次放九枚、十枚、十一枚。每次都把两份棋子换边再称，看一枚的差异能否在两边都辨出。</li>
+          <li>从二十枚起借出六枚、归还四枚，用纸算盘逐笔拨出余额。把筹码从“待点”移至“已点”逐枚复点，核对余额十八枚。若天平分不出一枚，记录能分出的最小差别，逐枚计数保留作终检。</li>
+        </ol>
+        <p><strong>换个用途。</strong>把隔格换成小袋，做共享缝纫材料的领还包。每种纽扣另留自己的参考包，重量与枚数的关系要重新试。</p>
+      </div></div>
+      <nav class="closing"><a href="record.html?topic=桌游零件清点盒&amp;source=product-paths.html%23portions">记录我的清点试验</a><a href="#branches">换条路线 ↑</a></nav>
+    </article>
+
+    <article class="project" id="motions">
+      <h2>教人绑包裹的平结翻页卡</h2>
+      <div class="project-columns"><div>
+        <h3>从影人轮廓、琴谱和行腔借什么</h3>
+        <p>唐写本《碣石调幽兰第五》用文字叙述弹法；到南宋琴歌〈古怨〉的减字谱，手指、弦位等信息可以挤进组合符号。简写让读者一眼看到几个动作要素，演示仍能补上时值。唐山影人让肢体动作在侧影里可辨，昆曲〈游园〉的曲谱和演出片段则可逐字对听。今天可以借它们分别处理“手在哪、向哪动、停多久”。</p>
+        <p class="references"><a href="performance.html#shadow">唐山影人轮廓</a> · <a href="performance.html#qin">文字谱与减字谱</a> · <a href="performance.html#kunqu">曲谱与演出时间线</a> · <a href="https://emuseum.nich.go.jp/detail?content_base_id=100229&amp;content_part_id=0&amp;content_pict_id=0&amp;langId=zh&amp;webView=0">唐写本原卷</a></p>
+      </div><div><h3>把一个双手动作拆成四格</h3>
+        <ol>
+          <li>拿红、蓝两根短棉绳和空纸盒，先让右绳压左绳、绕下穿出，再让此刻的左绳压右绳、绕下穿出，拉整成平结。固定一个从操作者肩后看的角度，拍下两个交叉、第二次穿出和收紧的四个位置。</li>
+          <li>画成四张卡，各写哪只手、哪色绳、向哪边。对容易被手指遮住的穿出点加一处镂空小窗。录一遍自己系结的声音提示，在要停住看清的一格写上录音时间码。</li>
+          <li>请使用者先只看图系一次，再看图听提示系一次。把交叉处与样结并排比，记重翻哪一页、是否要翻转纸盒才能辨清右手。只重画最容易读反的那一格。</li>
+        </ol>
+        <p><strong>换个用途。</strong>把棉绳换成布和针，用同一拍摄角度画第一针如何从背面穿出。保留两次试读中问得最多的一句话作图注。</p>
+      </div></div>
+      <nav class="closing"><a href="record.html?topic=平结翻页卡&amp;source=product-paths.html%23motions">记录读卡人的反馈</a><a href="#branches">换条路线 ↑</a></nav>
+    </article>
+
+    <article class="project" id="return-board">
+      <h2>让空位自己显出来的工具归位底图</h2>
+      <div class="project-columns"><div>
+        <h3>从标本图册借什么</h3>
+        <p>英国的藻类手册已有名称，读者还需要看见标本的形状。阿特金斯沿用哈维手册的命名，把海藻摊在感光纸上，1843 年起分册印行蓝晒图谱，给图像加上手写名称。从她的页上可学到“轮廓配文字”。今天给外形相近的手工工具配编号，能把这条办法变成归位提示。</p>
+        <p class="references"><a href="observation.html#cyanotype">蓝晒与编目手记</a> · <a href="https://www.metmuseum.org/art/collection/search/286656">阿特金斯的馆藏图册</a> · <a href="https://www.metmuseum.org/art/collection/search/291634">单页与馆藏号</a></p>
+      </div><div><h3>先给抽屉里的三件小工具排位</h3>
+        <ol>
+          <li>选铅笔、直尺、橡皮等三件已有的小工具，按取用顺序在抽屉底纸上排开，沿外形描出位置。在废卡纸上描同样的轮廓剪下，摆在市售蓝晒纸上，按说明曝光、水洗、晾干。也可以先用描出的底纸测试布局。</li>
+          <li>在每个空位旁写工具名和编号，给实物贴相同的可移除编号。把图装进透明文件袋，平放回抽屉。一轮留齐三件，另一轮抽走一件，请人指出缺了什么、把混放的工具放回。</li>
+          <li>记找齐所用秒数和放错的次数。如果两样工具的外形相像，在第二张底图上仅加上长度刻度或不同朝向，保留前后两图让另一人再试。</li>
+        </ol>
+        <p><strong>换个用途。</strong>把底图缩成随身针线包的袋盖衬页。在针、线、顶针各自的位置旁，留一个“已借出”的可翻纸片。</p>
+      </div></div>
+      <nav class="closing"><a href="record.html?topic=工具归位底图&amp;source=product-paths.html%23return-board">记录我的归位测试</a><a href="#branches">换条路线 ↑</a></nav>
+    </article>
+  </main>
+  <footer><a href="wood.html">← 木工发展时间线</a><a href="record.html">实验记录单</a></footer>
+</body>
+</html>

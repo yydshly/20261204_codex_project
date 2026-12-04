@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给抽屉做一副十字分隔片 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <script src="wood-practice.js" defer></script>
+  <style>
+    .workbench [hidden] { display: none !important; }
+    .cut-controls { border: 1px solid var(--rule); padding: .9rem 1rem 1.2rem; background: #efede1; margin: 1.1rem 0 .5rem; }
+    .cut-controls legend { padding-inline: .4rem; font-weight: 650; }
+    .cut-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.2rem), 1fr)); gap: .7rem; }
+    .cut-fields label { display: grid; gap: .3rem; font-size: .88rem; }
+    .cut-fields input { width: 100%; min-width: 0; padding: .5rem; border: 1px solid #818b7d; color: var(--ink); background: #fffdf6; font: inherit; }
+    #cut-error { color: #852f21; font-weight: 650; }
+    .cut-table { border-collapse: collapse; width: 100%; margin-top: 1rem; table-layout: fixed; }
+    .cut-table th, .cut-table td { border-bottom: 1px solid var(--rule); padding: .42rem .5rem; text-align: left; overflow-wrap: anywhere; font-size: .93rem; }
+    .cut-table thead th { background: var(--green); color: var(--paper); }
+    .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .parts figure { margin: 0; padding: .85rem; min-width: 0; background: #efede1; display: flex; flex-direction: column; gap: .4rem; justify-content: end; }
+    .part-shape { --slit: 5%; width: var(--length); aspect-ratio: var(--aspect); max-height: 6.5rem; min-height: 1.8rem;
+      background: repeating-linear-gradient(2deg,#caac7c 0 5px,#c2a172 6px,#caac7c 7px 12px); margin: .4rem auto; }
+    .part-a { clip-path: polygon(0 0, calc(50% - var(--slit)) 0, calc(50% - var(--slit)) 50%, calc(50% + var(--slit)) 50%, calc(50% + var(--slit)) 0, 100% 0, 100% 100%, 0 100%); }
+    .part-b { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(50% + var(--slit)) 100%, calc(50% + var(--slit)) 50%, calc(50% - var(--slit)) 50%, calc(50% - var(--slit)) 100%, 0 100%); }
+    .parts figcaption { font-size: .88rem; color: var(--ink); }
+    .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin: 1rem 0; }
+    .sheet-actions button { background: var(--green); color: white; font: inherit; border: 0; padding: .45rem .9rem; cursor: pointer; }
+    @media (max-width: 430px) { .parts { grid-template-columns: 1fr; gap: .5rem; } .cut-table th, .cut-table td { padding-inline: .25rem; } }
+    @media print {
+      .workbench .article-head, .workbench > nav, .workbench > section:not(#design), .cut-controls, .measure-help, .sheet-actions, noscript { display: none; }
+      .workbench { width: 100%; }
+      #design { border: 0; }
+      .cut-table thead th { color: black; background: white; }
+      .part-shape { print-color-adjust: exact; }
+      .cut-table, .parts { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><a href="wood.html">木工发展时间线</a></header>
+  <main class="article workbench">
+    <div class="article-head"><p class="kicker">木工 / 自己做一件</p><h1>给抽屉做一副十字分隔片</h1>
+      <p class="lede">一个旧盒、两片薄木板，拼成能拆下清理的四格。先让纸样适合你的手、抽屉和物件，再把决定好的尺寸带到木板上。</p></div>
+    <nav aria-label="工作步骤"><a href="#prepare">量盒与备料</a><a href="#design">计算开料</a><a href="#build">试槽与干装</a><a href="#check">验收改版</a></nav>
+    <section id="prepare">
+      <h2>量实际的盒，试同一批料</h2>
+      <p>取尺、铅笔、直角尺、卡纸、两片同批次的薄胶合板、边角料、细齿手工线锯、夹具、小锉和砂纸。先量盒内底部和隔板顶端所在高度的长、宽，盒壁若内收，两个方向分别取最小值。关一次抽屉或盒盖，确认隔板高度和物件高度都能通过。</p>
+      <p>在槽口将经过的位置量两片板的实际厚度，记录到样料上。游标卡尺可直接读数，也可将几片同料叠齐，量总厚后除以片数作初估。若厚薄差异明显，两片各拿另一片作实物样规，分别划槽。下方开料单适用于两片厚度相近的板。</p>
+    </section>
+    <section id="design">
+      <h2>十字分隔片开料单</h2>
+      <p class="measure-help">所有尺寸均用毫米。每片比盒内相应的尺寸短 2 毫米，居中安装后两端各留约 1 毫米。槽的总宽度等于实测板厚加试配余量，槽口两边平分这个宽度。</p>
+      <fieldset class="cut-controls" id="dimensions" disabled><legend>按自己的尺寸计算（毫米）</legend>
+        <div class="cut-fields">
+          <label>盒内长<input id="box-length" type="number" min="0.1" step="0.1" value="180" required></label>
+          <label>盒内宽<input id="box-width" type="number" min="0.1" step="0.1" value="120" required></label>
+          <label>期望板高<input id="part-height" type="number" min="0.1" step="0.1" value="40" required></label>
+          <label>实测板厚<input id="part-thickness" type="number" min="0.1" step="0.1" value="3" required></label>
+          <label>试配余量<input id="slot-allowance" type="number" step="0.1" value="0.2" required></label>
+        </div>
+      </fieldset>
+      <noscript><p>当前是默认开料单。更换盒子时，可按上面的公式手算。</p></noscript>
+      <p id="cut-error" role="status" hidden></p>
+      <div id="cut-sheet">
+        <p id="stock-summary">盒内长 180、宽 120 毫米。板高 40、板厚 3 毫米。每片长度留空合计 2 毫米，试配余量 0.2 毫米。</p>
+        <table class="cut-table">
+          <thead><tr><th scope="col">开料标记</th><th scope="col">甲片 · 沿盒长</th><th scope="col">乙片 · 沿盒宽</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">成品长 × 高 × 厚</th><td id="size-a">178 × 40 × 3</td><td id="size-b">118 × 40 × 3</td></tr>
+            <tr><th scope="row">槽中心离左端</th><td id="center-a">89</td><td id="center-b">59</td></tr>
+            <tr><th scope="row">槽宽 × 槽深</th><td id="notch-a">3.2 × 20</td><td id="notch-b">3.2 × 20</td></tr>
+            <tr><th scope="row">槽从哪边开</th><td>长边上沿向下</td><td>长边下沿向上</td></tr>
+          </tbody>
+        </table>
+        <div class="parts" aria-label="两片的开槽方向示意，槽口夸大，尺寸以表中毫米数为准">
+          <figure><div aria-hidden="true" id="shape-a" class="part-shape part-a" style="--length:100%;--aspect:4.45"></div><figcaption id="label-a">甲片 · 自上向下开槽，槽中心距左端 89 毫米。</figcaption></figure>
+          <figure><div aria-hidden="true" id="shape-b" class="part-shape part-b" style="--length:66.3%;--aspect:2.95"></div><figcaption id="label-b">乙片 · 自下向上开槽，槽中心距左端 59 毫米。</figcaption></figure>
+        </div>
+        <p>图中槽口为辨识而放大。划线采用表中实数，从同一端找中心，向两边各量半个槽宽。甲片竖立，乙片转 90 度对准它，从上向下滑入。</p>
+        <div class="sheet-actions"><button type="button" id="print-cut" hidden>打印这张开料单</button><a id="cut-record" hidden>把这组尺寸带入实验记录 →</a></div>
+      </div>
+    </section>
+    <section id="build">
+      <h2>先切纸样，再试木槽</h2>
+      <ol>
+        <li><strong>卡纸试布局。</strong>按开料单剪两张纸片，从相反的边各剪到板高的一半，纸样的槽宽按卡纸自身厚度留。装进盒里摆上常用物件，试着取出最小的一件。若想偏移分格，在两片上分别写下新的中心位置；上面的计算器给出的是居中十字。</li>
+        <li><strong>边角料试配。</strong>在同批废板上划三条试槽，分别按实测厚度、厚度加 0.2 毫米、厚度加 0.4 毫米起试。用另一片真实木料试插。选手能压到位、拔出不撕毛、立起后摇晃较小的一档，将试成的槽宽减去板厚，把差值填回“试配余量”。实际锯路和修边都会影响这个数。</li>
+        <li><strong>划线、夹持、开槽。</strong>在板上标同一个基准端、顶边和甲乙，实木长边尽量顺纹，先避开开裂、翘曲或靠近槽口的节疤。在牺牲垫板上夹牢料件，给锯路留空，手放在锯路外。在槽内的废料一侧下锯，到深度线止锯，用线锯分次去掉槽底的废料，小锉找平；先试插，再少量修宽。顺着木纹磨掉毛刺。</li>
+        <li><strong>干装。</strong>不着胶，甲片上开口、乙片下开口对插。让上下边都对齐，试着将整副提起、放入盒内。遇阻时先在接触处用铅笔标出摩擦点，再修一面；若槽已过宽，就保留这块作失败样，从新料重做一片。</li>
+      </ol>
+      <p>古代梁头榫让人看到木料可以因连接位置而改变端头，宋代材分制展示了共同尺度的用处。这份十字分隔片采用现代桌面收纳的尺寸和半深交叉槽。木材含水变化会影响尺寸，实木不同纹向的变化也有差异，可在同一地点放置数日再复量关节。<a href="wood-origins.html#hemudu">河姆渡梁头榫实物</a> · <a href="structures.html#timber-module">《营造法式》的尺寸例</a> · <a href="https://research.fs.usda.gov/treesearch/62243">美国林务局《木材手册》第 4 章</a></p>
+    </section>
+    <section id="check">
+      <h2>三次检查，留下能复做的图</h2>
+      <ol>
+        <li><strong>装得下。</strong>在盒的实际使用位置放入四样物品，试关和打开一次。记录端部是否顶壁、隔板是否翘离盒底，以及最窄一格取物时手指的余量。</li>
+        <li><strong>站得稳。</strong>在平面上按住甲片，轻轻左右拨乙片顶端，在后方方格纸上记移动范围。对第二组试件用相同的手势复查，重点记录明显松旷和倾斜。</li>
+        <li><strong>拆得回。</strong>沿槽方向拆装五次，记哪一次出现卡滞、木屑或裂纹。写下板材、厚度、试槽宽度、合缝照片和实际开料尺寸。把纸样交给别人按说明装一次，补上他第一次拿反的方向标记。</li>
+      </ol>
+      <p>这件小作的用途是给轻小日用品分格。下次可把纸样换成茶包盒或线轴盒，重新量长宽和取物空间；板厚与槽宽仍由新材料的试样决定。</p>
+    </section>
+    <nav aria-label="实作导航"><a href="wood.html">回木工发展时间线</a><a href="record.html">打开空白实作记录</a></nav>
+  </main>
+</body>
+</html>

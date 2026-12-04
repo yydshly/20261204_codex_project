@@ -1,0 +1,64 @@
+.wood-process {
+  --timber-ink: #273e36;
+  --timber-rust: #734632;
+  --timber-line: #c9c5b1;
+  --timber-tint: #e6ebdf;
+  --timber-sand: #f0eadb;
+  width: min(calc(100% - 2 * var(--gutter)), 1200px);
+  margin: 0 auto 3rem;
+}
+
+.process-intro { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.process-intro > div { color: #f8f4e8; background: var(--timber-ink); padding: clamp(1.2rem, 4vw, 3rem); }
+.process-intro > aside { background: #e6dfca; padding: clamp(1.15rem, 3.2vw, 2.4rem); align-content: center; }
+.process-intro h1 { font-size: clamp(1.8rem, 4vw, 3.55rem); text-wrap: balance; margin: .2em 0 .35em; }
+.process-intro .kicker { color: #d8e0cc; }
+.process-intro p { max-width: 50em; }
+.process-intro aside h2 { color: var(--timber-ink); font-size: 1.3rem; }
+.process-intro aside p { margin: .3rem 0 .6rem; }
+.process-intro aside a, .wood-process .sources a { color: var(--timber-rust); }
+
+.process-directory { margin-top: 1.4rem; padding: clamp(.8rem, 2.3vw, 1.35rem); background: var(--timber-tint); }
+.process-directory h2, .process-application h2 { color: var(--timber-ink); font-size: clamp(1.35rem, 2.5vw, 1.85rem); }
+.process-directory ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; list-style: none; padding: 0; margin: .5rem 0 .65rem; background: var(--timber-line); }
+.process-directory li a { display: flex; flex-direction: column; height: 100%; padding: .44rem .62rem; background: #faf7eb; text-decoration: none; color: var(--timber-ink); }
+.process-directory li a:hover { text-decoration: underline; }
+.process-directory .period { color: var(--timber-rust); font-size: .75rem; }
+.process-directory > p { max-width: 66em; margin-top: .45rem; font-size: .87rem; }
+.operation-links { display: flex; flex-wrap: wrap; gap: .15rem .85rem; align-items: center; font-size: .87rem; color: var(--timber-ink); }
+
+.process-timeline { border-left: 2px solid var(--timber-line); margin-top: 1.7rem; }
+.wood-era { position: relative; padding: 1rem 0 1rem clamp(.8rem, 2.5vw, 1.65rem); border-bottom: 1px solid var(--timber-line); scroll-margin-top: .75rem; }
+.wood-era::before { content: ""; position: absolute; left: -5px; top: 1.42rem; width: 8px; height: 8px; background: var(--timber-rust); border-radius: 50%; }
+.wood-era:target, .wood-methods li:target { background: var(--timber-sand); }
+.wood-era header { max-width: 68em; }
+.wood-era .period { color: var(--timber-rust); font-size: .81rem; font-weight: 700; }
+.wood-era h2 { margin: .15rem 0 .35rem; font-size: clamp(1.25rem, 2.35vw, 1.8rem); color: var(--timber-ink); }
+.wood-era header p + p { margin-top: .32rem; }
+.wood-era .sources { margin-top: .65rem; display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .84rem; }
+.wood-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: .65rem 0 0; padding: 0; gap: .7rem; }
+.wood-methods li { border-top: 2px solid var(--timber-line); padding: .55rem .65rem .65rem; background: #fffdf5; font-size: .9rem; scroll-margin-top: .75rem; }
+.wood-methods h3 { font-size: 1.13rem; color: var(--timber-ink); margin: 0 0 .25rem; }
+.wood-methods p + p { margin-top: .34rem; }
+.wood-methods p strong, .wood-era header p strong { color: var(--timber-rust); }
+
+.process-application { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; background: var(--timber-tint); padding: 1rem; margin-top: 1.5rem; }
+.process-application p { max-width: 65em; margin-top: .35rem; }
+.process-application a { color: #f8f4e8; background: var(--timber-ink); padding: .58rem .8rem; text-decoration: none; }
+
+@media (max-width: 790px) {
+  .process-directory ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wood-methods { gap: .4rem; }
+}
+
+@media (max-width: 625px) {
+  .process-intro, .wood-methods, .process-application { grid-template-columns: minmax(0, 1fr); }
+  .process-application a { justify-self: start; }
+}
+
+@media print {
+  .wood-process { width: 100%; margin: 0; }
+  .process-intro > div { color: var(--ink); background: white; }
+  .process-intro .kicker { color: var(--ink); }
+  .wood-methods li { break-inside: avoid; }
+}

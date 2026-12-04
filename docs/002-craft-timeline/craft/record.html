@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的实验记录 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><a href="../index.html#culture">华夏纪事 · 文化档案</a></header>
+  <main class="article">
+    <div class="article-head">
+      <p class="kicker">工作台 / 实验记录</p>
+      <h1>我的实验记录</h1>
+      <p class="lede">做一件就留一页。可以先导出空白记录，也可以填好后导出，用文本编辑器继续写。</p>
+    </div>
+    <form class="record">
+      <label>作品名<input name="作品名" placeholder="例如，第一套竹叶书签"></label>
+      <label>日期与操作者<input name="日期与操作者"></label>
+      <label>参考的书页或实物<textarea name="参考的书页或实物" rows="2" placeholder="记下书名、图版、作者或藏品编号与出处。"></textarea></label>
+      <label>传习线索与待查之处<textarea name="传习线索与待查之处" rows="2" placeholder="在何时何地，谁向谁学习？写明哪份资料能支持这一段，哪里还缺证据。"></textarea></label>
+      <label>我想解决谁的什么问题<textarea name="我想解决谁的什么问题" rows="2"></textarea></label>
+      <label>材料、做法与对照条件<textarea name="材料、做法与对照条件" rows="3" placeholder="写下尺寸、关键手势、两组共同的条件，以及这次只改变了什么。"></textarea></label>
+      <label>样片、读数与工时<textarea name="样片、读数与工时" rows="4" placeholder="每个样片写一行，记编号、做法、观察值和单位、分钟数、照片所在位置。"></textarea></label>
+      <label>谁付出了劳动，谁愿意用成品<textarea name="谁付出了劳动，谁愿意用成品" rows="2" placeholder="使用者选了哪一件，为什么？"></textarea></label>
+      <label>留给下一次的技法与改动<textarea name="留给下一次的技法与改动" rows="3" placeholder="哪个动作需要示范？在哪些条件下值得重用？下一版想改什么？"></textarea></label>
+      <label>交给别人复做的结果<textarea name="交给别人复做的结果" rows="2" placeholder="留下图样或录音的文件名、样片编号，以及对方卡住的步骤和改版日期。"></textarea></label>
+      <button class="action" type="button" id="save" hidden>导出 Markdown 记录 ↓</button>
+      <a href="实验记录.md">打开纯文本空白模板</a>
+      <p id="saved" role="status"></p>
+    </form>
+    <nav aria-label="手记导航"><a href="atlas.html">← 回技艺与能力目录</a><a href="index.html#studies">纸与织物手记</a></nav>
+  </main>
+  <script>
+    const form = document.querySelector(".record");
+    const seed = new URLSearchParams(location.search);
+    if (seed.has("topic")) form.elements.namedItem("作品名").defaultValue = seed.get("topic");
+    if (seed.has("source")) form.elements.namedItem("参考的书页或实物").defaultValue = seed.get("source");
+    if (seed.has("method")) form.elements.namedItem("材料、做法与对照条件").defaultValue = seed.get("method");
+    const save = document.getElementById("save");
+    save.hidden = false;
+    save.addEventListener("click", () => {
+      const values = new FormData(form);
+      const title = values.get("作品名").trim() || "技艺实验记录";
+      const paragraphs = ["# " + title];
+      for (const [name, value] of values) {
+        if (name !== "作品名") paragraphs.push("## " + name, value.trim() || "　");
+      }
+      const url = URL.createObjectURL(new Blob([paragraphs.join("\n\n") + "\n"], {type: "text/markdown;charset=utf-8"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "手记-" + title.replace(/[\\/:*?"<>|]/g, " ").slice(0, 60) + ".md";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      document.getElementById("saved").textContent = "已生成记录文件，可在浏览器下载列表中查看。";
+    });
+  </script>
+</body>
+</html>

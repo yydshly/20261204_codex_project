@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用一块素色棉平纹布做可卷收的随身修补包，附经纬、下料、缝份、缝制和两种袋深的试用记录。">
+  <title>把一块布做成随身修补布卷 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <style>
+    .textile-kit .kit-plan { max-width: 42rem; padding: clamp(13px, 3vw, 24px); background: #eee8d9; }
+    .kit-plan .plan-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .65rem; color: #754632; font-size: .86rem; }
+    .kit-plan .body-plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 14 / 9;
+      margin: .4rem 0;
+      border: 2px solid #7c8f73;
+      background: #e6ebdc;
+      color: var(--green);
+    }
+    .kit-plan .body-plan::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px dashed #536c55; }
+    .kit-plan .body-plan > span { padding: .65rem; }
+    .kit-plan .pocket-plan { display: grid; grid-template-columns: 5fr 9fr; height: 44.45%; margin-top: auto; }
+    .kit-plan .pocket-plan > span { display: grid; padding: .2rem .3rem; place-items: center; text-align: center; background: #d8ad89; border-top: 1px dashed #74503d; font-size: .9rem; line-height: 1.35; }
+    .kit-plan .pocket-plan > span + span { border-left: 2px dashed #74503d; }
+    .textile-kit table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    .textile-kit th, .textile-kit td { border-bottom: 1px solid var(--rule); padding: .55rem .45rem; text-align: left; vertical-align: top; }
+    .textile-kit thead { background: #e5e9dd; }
+    .textile-kit tbody th { width: 24%; font-weight: 700; color: var(--green); }
+    .textile-kit h3 { margin: 1.25rem 0 .22rem; font-size: 1.08rem; color: var(--green); }
+    .textile-kit .callout { padding: .75rem .92rem; background: #e7eadc; border-left: 3px solid #8d9d80; }
+    .textile-kit .record-link { display: inline-block; margin-top: .85rem; padding: .55rem .8rem; background: var(--green); color: white; text-decoration: none; }
+    .textile-kit .record-link:hover { background: #704531; }
+    @media (max-width: 480px) {
+      .textile-kit th, .textile-kit td { font-size: .85rem; padding: .4rem .27rem; }
+      .kit-plan .pocket-plan > span { font-size: .77rem; }
+    }
+    @media print {
+      .masthead, footer, .textile-kit nav { display: none; }
+      .textile-kit { width: auto; margin: 0; }
+      .kit-plan, .textile-kit tr { break-inside: avoid; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><nav aria-label="纺织研究导航"><a href="textile.html#product">纺织时间线</a><a href="textile-handoff.html">一匹布怎样交接</a></nav></header>
+  <main class="article textile-kit">
+    <div class="article-head">
+      <p class="kicker">棉平纹布 / 家庭手作</p>
+      <h1>把一块布做成随身修补布卷</h1>
+      <p class="lede">一边放线卡，一边放布补丁和装针的小盒。摊开能一眼找到，卷起后用棉带绑住，出门拿走整卷就能补掉下来的纽扣。</p>
+    </div>
+    <nav aria-label="制作步骤"><a href="#parts">认识布与下料</a><a href="#sew">缝制六步</a><a href="#test">对比两种袋深</a><a href="#recording">故障与留样</a></nav>
+
+    <section id="parts">
+      <h2>接到一块布，先认方向和尺寸</h2>
+      <p>找一块无弹性素色棉平纹布。沿经向至少留 35 厘米，沿纬向至少留 70 厘米，方便把三片沿布幅并排裁出。半旧衬衫上平整的大片也可以，有明显薄损的地方留作返工练习。准备普通手缝针、线、剪刀、尺、布夹和宽约 8～12 毫米的棉带。按日后准备使用的方式洗净、晾干，展平后再量和裁。</p>
+      <p>有原布边时，经纱平行于原布边。两层布身和袋片的 300 毫米长边都顺经向，短边顺纬向。用可洗标记画一支经向箭头，保证两版一致。旧衬衫上找不到原布边时，沿完整的纵向纱线画一条裁剪基准并标记“方向推定”，两版沿同一方向裁。</p>
+      <figure class="kit-plan" aria-labelledby="kit-diagram-title">
+        <div class="plan-top" id="kit-diagram-title"><strong>摊开后，从袋口这一面看</strong><span>长 280 毫米 · 经向 →</span></div>
+        <div class="body-plan"><span>上半段留空，卷前向下折住袋口 ↓</span><div class="pocket-plan"><span>线卡袋<br>约 100 毫米宽</span><span>补丁与针盒袋<br>约 180 毫米宽</span></div></div>
+        <figcaption>成品展开高约 180 毫米。袋口并排朝上，竖虚线是分袋缝，横虚线是卷前的折位。系带从右边中部伸出，从左边开始卷。</figcaption>
+      </figure>
+      <table aria-label="修补布卷下料表">
+        <thead><tr><th scope="col">裁片</th><th scope="col">数量与尺寸 · 毫米</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">布身</th><td>两片 300 × 200。一片做外层，一片做内层。四周已各含 10 的缝份。</td></tr>
+          <tr><th scope="row">袋片 A</th><td>一片 300 × 110。袋口向反面折两道各 10，底边用掉 10，成品名义深 80。</td></tr>
+          <tr><th scope="row">袋片 B</th><td>一片 300 × 95。缝份与 A 相同，成品名义深 65。做对照样时代替 A。</td></tr>
+          <tr><th scope="row">系带</th><td>棉带一根约 620。在正中对折，留出两条约 300 的带尾。两端会散丝时折一道短边缝住。</td></tr>
+        </tbody>
+      </table>
+      <p>下剪前在纸上画出袋宽、袋深和折位，用实际要装的线卡和针盒比一下。把硬物最长的一边横放，手摸着能取出，竖向也不顶住折位。更宽的器物可改分袋线，留出几毫米拿取余量。同时做 A、B 两个完整样时，同批布沿经向约 35 厘米、沿纬向约 110 厘米更方便排料。</p>
+    </section>
+
+    <section id="sew">
+      <h2>从袋口开始的六步</h2>
+      <ol>
+        <li><strong>先做袋口。</strong>让袋片的长边朝上，向反面折 10 毫米，再折 10 毫米。压平，用针脚靠近内侧折边缝一条线。袋口来回拉两次，看看折边有没有翻出来。</li>
+        <li><strong>分出两个袋。</strong>内层正面朝上摆平，袋片正面也朝上，对齐两侧和底边。距左侧毛边 110 毫米画分袋线。从袋口往下缝到毛边，袋口处来回加固几针。此时只穿过袋片和内层，袋底日后由外圈缝合封住。</li>
+        <li><strong>夹好层和带。</strong>在右侧毛边的中间标线。把棉带对折，折点露出毛边约 15 毫米，两条带尾在布面中间收好。外层布正面朝下盖住袋片，与内层正面相对。夹住边缘，避开中央收起的带尾。</li>
+        <li><strong>缝外圈，留翻口。</strong>沿四周距毛边 10 毫米缝合，上边中央留约 65 毫米开口。手缝用回针缝，针距约 2～3 毫米。机缝用直线针脚。右侧夹带处沿缝线再走一次，确认只缝住出带的位置。</li>
+        <li><strong>翻出正面。</strong>剪掉四角一小片缝份，离缝线至少 3 毫米。由上边开口翻到正面，用钝头工具轻推角。把翻口的毛边折进 10 毫米，贴边缝合。压平后量两只袋的净宽与实际袋深。</li>
+        <li><strong>装进去后再卷。</strong>把针放进合盖小盒，布补丁叠平后入袋。把上半段沿图示横虚线向下折，盖住袋口。从没有系带的左边卷向右边，让两根带尾绕住布卷后打个活结。</li>
+      </ol>
+    </section>
+
+    <section id="test">
+      <h2>同一批布，比较两种袋深</h2>
+      <p>两版都用同样的裁片方向、布身尺寸、分袋位置和针距，只把袋深从 80 毫米改到 65 毫米。来不及做两只时，可先在深袋里放一条高度约 15 毫米的折布顶住袋底，临时试取物。要比较掉落和卷紧后的表现，再用两个完整样。</p>
+      <ol>
+        <li>把同一批线卡、布片和合盖针盒放入每一版。从完全卷合开始，解开、摊平、拿出同一件物品，再放回卷好。两版各做五次，记下单手卡住几次，卡在袋口还是被旁边东西挡住。</li>
+        <li>在桌面上方把卷好的两版各轻晃五下，分别检查有没有物件滑出袋口。再解开看袋口有没有开线、隔缝有没有拉长。记下东西滑到哪里，不把蓄意用力拉扯算作日常试用。</li>
+        <li>请另一位使用者只看成品，自己把东西放回去、卷好。把他说“拿不出来”或“找不到”的那个瞬间记下来，再决定改袋深还是改分袋线。</li>
+      </ol>
+      <p class="callout">可以先把成品标签写成“布料批次／预洗方式／实际袋深”。同一款布换批后，再把平整度、脱丝和卷收手感记一次。</p>
+    </section>
+
+    <section id="recording">
+      <h2>常见问题怎么返工，复做时留什么</h2>
+      <h3>摊开后，两边一直扭</h3>
+      <p>先看经向箭头和两层布四边有没有对齐。若缝到角上才偏，先拆那一段，重新从两边各夹中点后试合。若布身本身被拉斜，先摊平对正经纬再量，实在偏得多就把这片留作小样。</p>
+      <h3>袋口一拉就翘，针盒取不出来</h3>
+      <p>先检查袋口有没有漏缝第二道折边，分袋线的起针处是否松开。折边和隔缝都牢固的情况下，在余料上重划两条分袋线，请使用者先试拿再改版。</p>
+      <h3>系带往外滑</h3>
+      <p>用手沿系带方向轻拉，找出是哪一层的缝线先松了。重新拆开右边夹带的一段，确保两层布与棉带一起缝住。复测后把棉带的插入长度写回裁片表。</p>
+      <p>拍一张摊开图、一张卷起图，旁边放尺。把布料批次、裁片、针脚、两版袋深、试用结果与返工位置写在同一页，下次交给同伴按图复做。修补物本身可从研究室的<a href="mend.html">织补与贴布手记</a>选一个练习。</p>
+      <a class="record-link" href="record.html?topic=%E9%9A%8F%E8%BA%AB%E4%BF%AE%E8%A1%A5%E5%B8%83%E5%8D%B7%EF%BD%9C%E8%A2%8B%E6%B7%B1%E8%AF%95%E7%94%A8&amp;source=%E6%8A%80%E8%89%BA%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8A%E7%BA%BA%E7%BB%87%E5%8F%91%E5%B1%95%E6%97%B6%E9%97%B4%E7%BA%BF%E3%80%8B%E3%80%8A%E4%B8%80%E5%8C%B9%E5%B8%83%E7%9A%84%E5%B7%A5%E7%A7%8D%E4%BA%A4%E6%8E%A5%E3%80%8B%E5%92%8C%E3%80%8A%E6%8A%8A%E4%B8%80%E5%9D%97%E5%B8%83%E5%81%9A%E6%88%90%E9%9A%8F%E8%BA%AB%E4%BF%AE%E8%A1%A5%E5%B8%83%E5%8D%B7%E3%80%8B&amp;method=%E5%90%8C%E4%B8%80%E5%9D%97%E9%A2%84%E6%B4%97%E6%A3%89%E5%B9%B3%E7%BA%B9%E5%B8%83%E3%80%82%E5%B8%83%E8%BA%AB%E6%88%90%E5%93%81%20280%C3%97180%20%E6%AF%AB%E7%B1%B3%EF%BC%8C%E5%B7%A6%E8%A2%8B%E5%90%8D%E4%B9%89%E5%AE%BD%20100%20%E6%AF%AB%E7%B1%B3%EF%BC%8C%E5%8F%B3%E8%A2%8B%20180%20%E6%AF%AB%E7%B1%B3%EF%BC%8C%E4%B8%A4%E7%89%88%E8%A2%8B%E6%B7%B1%E5%88%86%E5%88%AB%E4%B8%BA%2080%20%E5%92%8C%2065%20%E6%AF%AB%E7%B1%B3%E3%80%82%E9%92%88%E7%BA%BF%E3%80%81%E7%BC%9D%E4%BB%BD%E3%80%81%E6%94%B6%E7%BA%B3%E7%89%A9%E4%B8%8E%E5%8D%B7%E6%B3%95%E4%B8%80%E8%87%B4%E3%80%82%0A%E5%B8%83%E5%8F%B7__%EF%BC%8F%E7%BB%8F%E5%90%91__%EF%BC%8F%E5%B0%BA%E5%AF%B8__%20%C3%97%20__%E3%80%82A%2FD80%20%E5%8F%96%E6%94%BE%E5%8D%A1%E4%BD%8F__%E6%AC%A1%E3%80%81%E5%8D%B7%E5%90%8E%E6%8E%89%E5%87%BA__%E4%BB%B6%E3%80%82B%2FD65%20%E5%8F%96%E6%94%BE%E5%8D%A1%E4%BD%8F__%E6%AC%A1%E3%80%81%E5%8D%B7%E5%90%8E%E6%8E%89%E5%87%BA__%E4%BB%B6%E3%80%82%E5%93%AA%E7%89%88%E9%80%89%E7%94%A8__%EF%BC%8C%E7%90%86%E7%94%B1__%E3%80%82%E4%B8%8B%E4%B8%80%E7%89%88%E6%83%B3%E6%94%B9__%E3%80%82">填入首轮条件，导出我的布卷记录 →</a>
+    </section>
+    <nav aria-label="继续阅读"><a href="textile-handoff.html">回到一匹布的工种交接</a><a href="textile.html#product">回到纺织发展时间线</a></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从磨粮、铺瓦、做玻璃到修伞、洗补和照护，按年代读生活技艺与史料，也可按一件日常事串读。">
+  <title>生活技艺时间线 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <link rel="stylesheet" href="research-detail.css">
+  <link rel="stylesheet" href="everyday-skills.css">
+  <script defer src="everyday-skills.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a><nav aria-label="研究室导航"><a href="society.html#reader">总时间线</a><a href="society.html#trails">技艺串读</a><a href="craft-capabilities.html">技艺能力档案</a></nav></header>
+  <main class="home craft-research everyday" id="top">
+    <header class="case-hero">
+      <div><p class="kicker">技艺与日常生活</p><h1>每天用到的技艺怎样发展</h1><p>从家里熟悉的一件事出发，按年代看人用过什么办法、为何改、谁做这些活。家里自己做、街坊接活、专业服务和公共设施常在同一个地方并存。</p></div>
+      <aside><h2>同一个年代的人，怎么过日子？</h2><p>可以先选年代，并读那时留下的器物、店铺和服务记录。想追一门技艺，就从下方按日常需要选一条线。</p><p><a href="#daily-chronology" data-catalog-jump hidden>按年代横读 ↓</a> <a href="#daily-index">按日常需要串读 ↓</a></p></aside>
+    </header>
+    <section class="daily-chronology" id="daily-chronology" aria-labelledby="chronology-title" hidden>
+      <header class="case-heading"><h2 id="chronology-title">按年代横读生活技艺</h2><p>按史料的代表年代分段，节点保留原有的年代范围。点一条即可进入对应技艺的详细介绍。</p></header>
+      <label for="daily-era">选择年代</label>
+      <select id="daily-era">
+        <option value="early" data-until="1">史前与公元前</option>
+        <option value="premodern" data-from="1" data-until="1800">公元 1–1799 年</option>
+        <option value="nineteenth" data-from="1800" data-until="1900">1800–1899 年</option>
+        <option value="early-modern" data-from="1900" data-until="1950">1900–1949 年</option>
+        <option value="postwar" data-from="1950" data-until="2000">1950–1999 年</option>
+        <option value="recent" data-from="2000">21 世纪以来</option>
+        <option value="all">全部年代</option>
+      </select>
+      <p id="chronology-status" role="status"></p>
+      <ol id="dated-results" aria-label="所选年代的生活技艺节点"></ol>
+    </section>
+    <nav class="case-nav" id="daily-index" aria-label="按生活需要跳转">
+      <a href="#food">做饭与保存</a><a href="#laundry">衣物洗护与修补</a><a href="#water">用水与清洁</a><a href="#home-repair">家居修配</a><a href="#lighting">照明与供能</a><a href="#mobility">出行与修车</a><a href="#care">照护与辅助器具</a><a href="#gardening">种植与园艺</a>
+      <a href="#footwear">鞋履与修鞋</a><a href="#barber">理发与个人护理</a><a href="#market">买卖与计量</a><a href="#postal">通信与邮递</a>
+      <a href="#grain-oil">磨粮与榨油</a><a href="#roof-rain">泥瓦与避雨防潮</a><a href="#glass-forming">玻璃成形</a><a href="#street-repair">磨刀与修伞</a>
+    </nav>
+    <section aria-labelledby="daily-title">
+      <header class="case-heading"><h2 id="daily-title">十六条生活技艺线</h2><p>每条线按已有证据的年代排列。不同地区的案例可以对读，各有各自的历史条件。工作名称用来说明今天有人分别负责哪些任务。</p></header>
+      <div class="daily-branches">
+        <section class="daily-branch" id="food" aria-labelledby="food-title">
+          <header><h3 id="food-title">做饭与保存</h3><p>让食物能熟、能放到下一餐，也让不同人能按同一要求备料和储运。</p></header>
+          <ol class="daily-timeline" aria-label="做饭与保存的年代节点">
+            <li id="food-jomon" data-year="-13000"><p class="date">距今约 1.5 万年前起 · 日本</p><h4>陶器让部分食物可以加热处理</h4><p>早期绳文陶器中的脂质和同位素支持加工过部分水生食物。容器让人能把食材和液体放在一起加热。样本可以说明这一用法，具体菜谱仍待查。</p><p class="evidence-links"><a href="society.html#jomon">总线·绳文陶器</a><a href="https://www.nature.com/articles/nature12109">残留物研究</a></p></li>
+            <li id="food-granary" data-year="-9350"><p class="date">距今约 11300–11175 年 · 约旦河谷</p><h4>粮仓让食物可以留到下一季</h4><p>Dhra’ 遗址发现有架高地面的储藏建筑遗迹，有利于粮食通风和防潮。谁负责保管、如何分粮，还要找其他证据。</p><p class="evidence-links"><a href="society.html#dhra">总线·早期储粮</a><a href="https://doi.org/10.1073/pnas.0812764106">粮仓发掘研究</a></p></li>
+            <li id="food-winter-vegetables" data-year="550"><p class="date">6 世纪 · 中国北方</p><h4>缺鲜菜的季节也能安排饮食</h4><p>《齐民要术》记作菹和窖藏生菜。书能说明有人将不同食物的保存办法写下来，使用范围和家庭实际效果还要另找记载。</p><p class="evidence-links"><a href="https://upload.wikimedia.org/wikipedia/commons/8/8f/NLC511-023031404016026-25680_%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93_%E9%99%84%E9%9B%9C%E8%AA%AA_%E4%BA%8C.pdf#page=85">《齐民要术》卷九书影</a></p></li>
+            <li id="food-refrigeration" data-year="1890"><p class="date">19 世纪末至 20 世纪上半叶 · 美国</p><h4>从等人送冰到用电持续冷藏</h4><p>馆藏照片有送冰人员和隔热冰柜，也有 1927 年推出的家用电冰箱型号。冷藏逐步从送冰转到电气与设备维护，家庭存放剩饭和易坏食材的条件也变了。</p><p class="evidence-links"><a href="https://www.americanhistory.si.edu/explore/stories/keeping-your-food-cool-ice-harvesting-electric-refrigeration">史密森尼·冰柜、送冰与冰箱</a></p></li>
+            <li id="food-cold-chain" data-year=""><p class="date">当代 · 餐饮与食品流通</p><h4>食物交到多人手里，需要各段都能复查</h4><p>餐饮和配送可能由不同人完成。备料、烹调、储运、食品安全检查分别留记录，下一个经手人能核对原料与批次。</p><p class="evidence-links"><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202402/W020240201347750811574.pdf#page=4">食品安全管理师职业技能标准</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>家庭烹调之外，还有备料与烹调、食品安全管理、冷链配送和制冷维修等工作。</dd></div><div><dt>可沉淀的能力</dt><dd>辨认食材状态、安排火候和顺序、判断储藏条件、按批次追查异常。可以保留饮食日记、储藏容器、交接和损耗记录。</dd></div></dl>
+          <p class="case-next"><a href="society.html#homes">放回取食、储藏与定居阶段</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="laundry" aria-labelledby="laundry-title">
+          <header><h3 id="laundry-title">衣物洗护与修补</h3><p>穿衣之前要整料，衣服用过之后还要洗、晾、熨、补。不同操作都要先看布料和状态。</p></header>
+          <ol class="daily-timeline" aria-label="衣物洗护与修补的年代节点">
+            <li id="laundry-silk" data-year="1100"><p class="date">12 世纪画卷 · 中国</p><h4>新织的丝料需要多人整治</h4><p>波士顿美术馆藏《捣练图》画有捶打、持布与熨整。图像能看到分工姿势与工具，画里处理的是新织丝料。</p><p class="evidence-links"><a href="https://www.mfa.org/exhibitions/court-ladies-or-pin-up-girls">波士顿美术馆·《捣练图》</a></p></li>
+            <li id="laundry-darning" data-year="1836"><p class="date">1836 年题记 · 馆藏织补样片</p><h4>补洞要读原来的织纹</h4><p>库珀·休伊特设计博物馆的样片有九格补织，不同格复现不同纹样，其中一格模仿针织。这能观察修补怎样被示范、比较和学习。</p><p class="evidence-links"><a href="https://www.si.edu/object/darning-sampler%3Achndm_1981-28-208">史密森尼·织补样片</a></p></li>
+            <li id="laundry-machines" data-year="1913"><p class="date">1913、1942 年实物 · 荷兰馆藏</p><h4>机器逐步合并重复的洗衣动作</h4><p>NEMO 科学博物馆的 1913 年电动滚筒仍需另备热水，1942 年馆藏已兼洗涤与离心脱水。分衣、看污损和收尾仍要有人判断。</p><p class="evidence-links"><a href="https://artsandculture.google.com/story/machines-make-doing-the-laundry-look-easy-nemo-science-museum/2wXhoidkwxl-JA?hl=en">NEMO·洗衣设备对照</a></p></li>
+            <li id="laundry-occupation" data-year=""><p class="date">当代 · 家政与洗染服务</p><h4>看洗标与面料，把洗护交给合适的人</h4><p>家政服务技能标准列出了分类、识别洗标和按材质判断洗护方法。连锁洗护与街坊缝补可以各接不同的工作。</p><p class="evidence-links"><a href="https://chinajob.mohrss.gov.cn/upload/resources/jnbzpdf/4ccc6a76ab911f6feae513.pdf#page=10">家政服务员职业技能标准</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>洗衣师、整烫工位、织补和改衣人员、提供衣物护理的家政服务员。</dd></div><div><dt>可沉淀的能力</dt><dd>分辨织纹、面料、污损和破口，判断该去污、整形还是补强。可保存洗标、损伤位置、处理分类和前后对照。</dd></div></dl>
+          <p class="case-next"><a href="mend.html">继续读织补怎样判断</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="water" aria-labelledby="water-title">
+          <header><h3 id="water-title">用水与清洁</h3><p>从找水、取水和留水，走到家庭用水由给水、排水与维护共同保障。</p></header>
+          <ol class="daily-timeline" aria-label="用水与清洁的年代节点">
+            <li id="water-wooden-well" data-year="-5000"><p class="date">距今约 7000 年 · 德国东部</p><h4>木井要先把井壁稳住</h4><p>新石器时代井壁保存了橡木构件和树轮。做井的人把木件配合起来，给取水留出稳定的空间。木构可以说明施工，家庭怎么轮流取水仍待查。</p><p class="evidence-links"><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0051374">新石器木井发掘研究</a></p></li>
+            <li id="water-sewers" data-year="1858"><p class="date">1858 年起 · 英国伦敦</p><h4>住宅排水接进城市管网</h4><p>砖砌干管和泵站把分散的排水接起来，施工、值守和维护要分别有人做。早期系统把污水送到下游，完整的净化与后续治理另有过程。</p><p class="evidence-links"><a href="society.html#london">总线·伦敦排污</a><a href="https://www.londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/">伦敦博物馆·地图与工程</a></p></li>
+            <li id="water-cleaning-service" data-year="1901"><p class="date">1901 年 · 英国</p><h4>吸尘也曾是一项上门服务</h4><p>英国科学博物馆记录早期动力吸尘设备体积大，设备停在室外，通过软管伸进建筑清洁。后来小型设备适合由住户自己操作。这一对照能看到设备条件怎样决定清洁由谁来做。</p><p class="evidence-links"><a href="https://collection.sciencemuseumgroup.org.uk/people/ap26719/british-vacuum-cleaner-company-limited">英国科学博物馆群·吸尘服务档案</a></p></li>
+            <li id="water-network" data-year=""><p class="date">当代 · 家庭与公共服务</p><h4>水从哪来、排到哪里，开始能分段记录</h4><p>家庭用水经过供水、楼内设施与排水。公共机构的用水与卫生监测也区分水源、设施和服务是否可获得，让不同地点的问题能被看到。</p><p class="evidence-links"><a href="https://washdata.org/reports/jmp-2025-wash-households">WHO 与 UNICEF 家庭用水卫生监测</a><a href="technique-ledger.html#utilities">营造、水利与机电工序</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>供水与水质检测、管网巡检、楼内给排水维修、排水设施值守，以及家庭和公共空间的保洁。</dd></div><div><dt>可沉淀的能力</dt><dd>区分水源、管路、使用和排放环节，凭读数、漏点与时间判断故障在哪里。可保留设施图、点位、检查记录和维修前后变化。</dd></div></dl>
+          <p class="case-next"><a href="society.html#london">回总线看城市公共卫生</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="home-repair" aria-labelledby="home-repair-title">
+          <header><h3 id="home-repair-title">家居修配</h3><p>住进去以后，门窗、家具和器具还会松动、磨损或坏掉。修配让物件能继续用，也改变谁负责查原因。</p></header>
+          <ol class="daily-timeline" aria-label="家居修配的年代节点">
+            <li id="home-repair-store" data-year="1836"><p class="date">清代开业、清末民初发展 · 北京</p><h4>店铺把收旧、制作和受托修理接在一起</h4><p>同兴和旧址的木器店标记仍可辨。历史建筑资料记它由做硬木马鞍扩展到制木器、收旧家具和修理，旧件主人可以找人辨料和修配。</p><p class="evidence-links"><a href="https://www.beijing.gov.cn/renwen/sy/whkb/201906/t20190621_1866445.html">北京市历史建筑资料·同兴和</a></p></li>
+            <li id="home-repair-visits" data-year="1957"><p class="date">1957 年报道 · 北京</p><h4>上门修配填补居民的实际需要</h4><p>木器生产合作化初期有居民找不到人修旧家具。同期报道记一些合作社门市接修配，另有人背工具箱入胡同上门。新家具供应和旧物维护需要不同安排。</p><p class="evidence-links"><a href="https://cn.govopendata.com/renminribao/1957/02/27/2/">同期报道·《木器生产的新门路》</a><a href="woodworkers.html#mill">木匠史·合作社与工厂</a></p></li>
+            <li id="home-repair-parts" data-year="2024"><p class="date">2024 年通过指令 · 欧盟</p><h4>修理还依赖备件与信息能否拿到</h4><p>指令为适用类别规定维修框架，涉及修理服务信息、企业义务和使用者选择。条文能说明制度如何安排，实际服务范围随品类和落实而异。</p><p class="evidence-links"><a href="society.html#repair">总线·维修进入使用周期</a><a href="https://eur-lex.europa.eu/eli/dir/2024/1799/oj">欧盟维修指令原文</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>家具与门窗维修、家电维修、售后受理、备件供应，以及负责现场判断的安装服务人员。</dd></div><div><dt>可沉淀的能力</dt><dd>找到故障所在部位，辨认旧件与新件能否匹配，修完按同一条件复验。可保留型号、故障照片、接口尺寸和更换记录。</dd></div></dl>
+          <p class="case-next"><a href="modern-trades.html#installation">看安装与维修工种</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="lighting" aria-labelledby="lighting-title">
+          <header><h3 id="lighting-title">照明与供能</h3><p>从让燃烧的位置和亮度合用，到家里靠设备、供电与维修一起获得照明。</p></header>
+          <ol class="daily-timeline" aria-label="照明与供能的年代节点">
+            <li id="lighting-han-lamp" data-year="-150"><p class="date">西汉 · 河北满城窦绾墓</p><h4>灯的亮处和烟路可以一起设计</h4><p>长信宫灯分件装配，可调灯罩限制照亮方向，灯烟经袖管进入中空灯体。这件宫廷用器给我们留下了可查的灯具结构。</p><p class="evidence-links"><a href="https://www.chnmus.net/ch/information/exhibition/details.html?id=511149249927145302">河南博物院展览·长信宫灯</a></p></li>
+            <li id="lighting-electric" data-year="1879"><p class="date">1879 年公众演示 · 美国门洛帕克</p><h4>光源向电气与供电系统交接</h4><p>史密森尼档案把灯泡和供电系统一起展示。照明要持续进入房间，灯泡之外还需有人把电送来、安装和维修。</p><p class="evidence-links"><a href="https://americanhistory.si.edu/explore/exhibitions/lighting-a-revolution">史密森尼·照明技术档案</a></p></li>
+            <li id="lighting-solar" data-year="2003"><p class="date">2003–2018 年项目 · 孟加拉乡村</p><h4>没有常规电网的家庭也要有人接装和维修</h4><p>户用太阳能项目将销售、融资、安装和售后连起来，一些家庭用它照明和为手机充电。覆盖和长期使用效果以项目记录的地区为限。</p><p class="evidence-links"><a href="society.html#bangladesh">总线·户用太阳能服务</a><a href="https://documents1.worldbank.org/curated/en/153291616567928411/pdf/Living-in-the-Light-The-Bangladesh-Solar-Home-Systems-Story.pdf#page=20">世界银行·项目档案</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>照明设计、灯具装配、供配电安装、设备检修及分布式能源售后。</dd></div><div><dt>可沉淀的能力</dt><dd>读懂使用场景和光的方向，把光源、供能和安装条件对上。可把实际使用位置、设备资料、失效现象与维护记录一起保存。</dd></div></dl>
+          <p class="case-next"><a href="society.html#network">回总线看现代服务与维护</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="mobility" aria-labelledby="mobility-title">
+          <header><h3 id="mobility-title">出行与修车</h3><p>买到一辆车只是开始。轮胎、传动和制动需要反复检查，才有持续可用的出行工具。</p></header>
+          <ol class="daily-timeline" aria-label="出行与修车的年代节点">
+            <li id="mobility-rover" data-year="1885"><p class="date">1885 年 · 英国考文垂</p><h4>链条让车轮尺寸和坐姿有了不同选择</h4><p>Rover 安全自行车馆藏以链条驱动后轮，设计可采用相近大小的车轮，骑乘位置比高轮车更接近地面。实物能看到这种传动布局。</p><p class="evidence-links"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co25833/rover-safety-bicycle-1885">英国科学博物馆群·Rover 实物</a></p></li>
+            <li id="mobility-neighborhood" data-year="1959"><p class="date">1959 年报道 · 中国太原</p><h4>车坏了，维修来到街巷</h4><p>同期报道记太原街道工厂增加自行车修理等业务。同一版报道也记下其他城市提供改衣、补锅等服务，从中能看见哪些修配活曾在住处附近就能找到人做。</p><p class="evidence-links"><a href="https://cn.govopendata.com/renminribao/1959/07/08/3/">1959 年《人民日报》版面</a></p></li>
+            <li id="mobility-fleet" data-year="2021"><p class="date">2021 年地方规范 · 中国北京</p><h4>有人要为一批共享车辆检查和调度</h4><p>市级服务规范把检查、维护、维修和调度分别写进共享自行车运营要求。价值从修好一辆车，扩展到确认车辆状态、让一批车持续可用。</p><p class="evidence-links"><a href="https://jtw.beijing.gov.cn/gxdc/zlybz/202302/P020230209427726477136.pdf#page=12">北京市共享自行车技术与服务规范</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>自行车装配、街坊修车、共享车巡检、维修与调度。</dd></div><div><dt>可沉淀的能力</dt><dd>查轮胎、传动和制动状态，辨认故障环节并复检。可保留故障特征、部件规格、维修和回投记录。</dd></div></dl>
+          <p class="case-next"><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="care" aria-labelledby="care-title">
+          <header><h3 id="care-title">照护与辅助器具</h3><p>照护也包括观察人怎样在家与外界行动，调整器具、空间和协助方式，让使用者有更多选择。</p></header>
+          <ol class="daily-timeline" aria-label="照护与辅助器具的年代节点">
+            <li id="care-wood-assistive" data-year="-300"><p class="date">约公元前 300–200 年 · 新疆吐鲁番</p><h4>木制器具也能回应一个人的移动需要</h4><p>胜金店墓地出土木质腿假肢。研究者根据遗物、骨骼及使用痕迹提出它实际用于辅助移动。这个个案留下了人与器具的关系，使用范围仍待查。</p><p class="evidence-links"><a href="https://publications.dainst.org/books/dai/catalog/book/2114/chapter/7899">吐鲁番木质腿假肢考古研究</a></p></li>
+            <li id="care-folding-chair" data-year="1953"><p class="date">1953–1963 年 · 英格兰</p><h4>折叠轮椅让移动和收纳有了更多办法</h4><p>Model 8 馆藏可折叠，既可由乘坐者自行推动，也可由他人协助。器物能看到收纳与使用方式，实际适用性要回到个人与环境。</p><p class="evidence-links"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co127502/model-8-folding-wheelchair-england-1953-1963-wheelchair">英国科学博物馆群·折叠轮椅</a></p></li>
+            <li id="care-matching" data-year="2022"><p class="date">2022 年职业标准 · 中国</p><h4>辅具适配成为可以查询的专业职责</h4><p>国家职业技能标准把康复辅助技术咨询师纳入公开的技能要求。照护者可关注使用者的日常行动，专业人员评估使用需求与环境、提供适配和使用指导。</p><p class="evidence-links"><a href="https://chinajob.mohrss.gov.cn/c/2022-08-05/357337.shtml">康复辅助技术咨询师职业标准通知</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>家庭照护者、居家照护服务人员、康复辅助技术咨询师和辅具售后维修人员。</dd></div><div><dt>可沉淀的能力</dt><dd>听使用者讲哪里不方便，观察实际空间和行动过程，用记录把需求、反馈和维护交给下一位。</dd></div></dl>
+          <p class="case-next"><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="gardening" aria-labelledby="gardening-title">
+          <header><h3 id="gardening-title">种植与园艺</h3><p>从安排播种和采收到共同养护一块地，种植也包含选择材料、记季节和组织劳动。</p></header>
+          <ol class="daily-timeline" aria-label="种植与园艺的年代节点">
+            <li id="gardening-crop-calendar" data-year="550"><p class="date">6 世纪成书 · 中国北方</p><h4>蔬菜怎样按季节供家用</h4><p>《齐民要术·种葵》及卷末《杂说》记作畦、播种时节和采收，让读者能同时考虑一段地怎么安排、菜何时能接着吃。书记录了一套办法，家家是否照做还要另查。</p><p class="evidence-links"><a href="https://www.shidianguji.com/book/SBCK071/chapter/SBCK071_22">《齐民要术·种葵》原文</a><a href="https://www.shidianguji.com/book/SBCK071/chapter/SBCK071_1">《齐民要术·杂说》原文</a></p></li>
+            <li id="gardening-wartime" data-year="1941"><p class="date">1941–1943 年 · 美国纽约</p><h4>种菜被当成战时供应的一项工作</h4><p>一张留存海报劝人提早规划小菜园并自己种蔬菜。海报能看到公共机构如何动员个人与家庭，实际参加和收成要另找种植记录。</p><p class="evidence-links"><a href="https://www.loc.gov/item/99400959/">美国国会图书馆·战时菜园海报</a></p></li>
+            <li id="gardening-community" data-year="2010"><p class="date">2010 年代以来 · 中国上海</p><h4>一小块绿地成为邻居共管的花园</h4><p>上海部分街道引入社区规划师与社会组织，让居民参与花园的选址、共建与养护。园艺本领还用来决定谁能进入、谁值日和如何处理场地的不同需求。</p><p class="evidence-links"><a href="https://mzj.sh.gov.cn/2022bsmz/20221120/bf23ed683490424486c158b7cf80784f.html">上海市民政局·浦东社区花园</a><a href="https://www.shyp.gov.cn/shypq/xwzx-jzdt/20260429/504628.html">杨浦区·百草园共建记录</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>家庭种植、苗圃和园林养护、社区花园运营、社区规划与组织。</dd></div><div><dt>可沉淀的能力</dt><dd>记下季节、光照、土壤和水，再看发芽与收成怎样对应。多人共管时还要保留物候记录和轮值交接。</dd></div></dl>
+          <p class="case-next"><a href="society.html#homes">回总线看早期食物与定居</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="footwear" aria-labelledby="footwear-title">
+          <header><h3 id="footwear-title">鞋履与修鞋</h3><p>双脚要走路，鞋面和鞋底承受的磨损不同。辨料、缝合和修配让同一双鞋可以继续穿。</p></header>
+          <ol class="daily-timeline" aria-label="鞋履与修鞋的年代节点">
+            <li id="footwear-loulan" data-year="25"><p class="date">东汉 · 新疆楼兰</p><h4>让织锦成为鞋面</h4><p>楼兰遗址出土的锦鞋用彩丝织成的提花锦作面。实物能看出织造如何接到制鞋，穿着者身份和当时常见鞋款还需其他证据。</p><p class="evidence-links"><a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211028_251943.shtml">中国国家博物馆·楼兰锦鞋</a></p></li>
+            <li id="footwear-beijing" data-year="1853"><p class="date">1853 年店铺开业 · 北京</p><h4>制靴工艺随顾客的需要转入布鞋</h4><p>非遗档案记录内联升早期经营朝靴，清亡后把相关本领用到千层底布鞋。纳底要控制厚度和针脚，绱鞋则要让鞋面与底结合。1853 年是开店年。</p><p class="evidence-links"><a href="https://www.ihchina.cn/project_details/14511/">国家非遗项目·内联升千层底布鞋</a></p></li>
+            <li id="footwear-village" data-year="1950"><p class="date">20 世纪 50 年代初 · 江苏胜浦</p><h4>皮匠带工具到家门口接活</h4><p>当地镇志记皮匠肩挑工具走村串户，接绱鞋、补鞋和钉掌。对居民而言，修配是在附近能找到人的服务。</p><p class="evidence-links"><a href="https://www.sipac.gov.cn/szdaglzx/yqfzspzz/202102/4a0e75c4052a44e589ca955b58469b80.shtml">苏州工业园区档案·胜浦旧行业</a></p></li>
+            <li id="footwear-repair-lane" data-year="2025"><p class="date">2025 年报道 · 天津河北区</p><h4>鞋面好好的，只换磨坏的底</h4><p>天津“修补巷”的报道记师傅按顾客要求保留一双靴子的完整鞋面、拆换旧底。判断依赖实际磨损和能否配到合适的底，使用者省去换整双鞋。</p><p class="evidence-links"><a href="https://www.tjftz.gov.cn/contents/5992/376912.html">天津·修补巷服务个案</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>制鞋环节可分做鞋帮、制底、帮底结合与检验。街坊修鞋接开胶、裂口、磨底等不同问题。</dd></div><div><dt>可沉淀的能力</dt><dd>区分鞋面、缝线、鞋底和连接处的损伤，判断哪一部分应保留、缝补或更换，试穿或复验是否仍合脚。可留磨损位置、材料和处理结果。</dd></div></dl>
+          <p class="case-next"><a href="everyday-skills.html#laundry">对读衣物洗护与修补</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="barber" aria-labelledby="barber-title">
+          <header><h3 id="barber-title">理发与个人护理</h3><p>从日常梳理和造型，到有人按顾客需求提供持续的剪、剃、洗、护服务。</p></header>
+          <ol class="daily-timeline" aria-label="理发与个人护理的年代节点">
+            <li id="barber-comb" data-year="25"><p class="date">东汉至唐代 · 中国器物</p><h4>整理头发与插戴装饰有不同工具</h4><p>韩国国立中央博物馆藏东汉木梳。故宫藏唐代玉花鸟纹梳器薄齿短，馆方认为它适合作头饰。两件器物并读，能看到梳理与装饰的不同需求。</p><p class="evidence-links"><a href="https://www.museum.go.kr/CHN/contents/M0502000000.do?relicId=47650&amp;schM=view">韩国国立中央博物馆·东汉木梳</a><a href="https://www.dpm.org.cn/collection/jade/229342.html">故宫·唐代玉梳</a></p></li>
+            <li id="barber-shanghai" data-year="1876"><p class="date">1876 年至 20 世纪 20 年代 · 上海</p><h4>店铺把剃剪办成可持续服务</h4><p>《上海通志》记 1876 年武昌路开设升发剃头店，后来当地理发业有同业公会和店铺分级。顾客可以按地点和服务条件找店，经营者要安排师傅与日常接待。</p><p class="evidence-links"><a href="https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E9%80%9A%E5%BF%97.pdf#page=242">《上海通志》理发业</a></p></li>
+            <li id="barber-four-shops" data-year="1956"><p class="date">1956 年 · 上海到北京</p><h4>师傅和做法会随店迁移</h4><p>北京非遗资料记录上海四家理发店整体迁京，组成四联理发馆。它留下了跨城市组织服务和师徒技艺如何进入新门店的个案。</p><p class="evidence-links"><a href="https://www.beijing.gov.cn/renwen/bjgk/dcgk/fy/202211/t20221111_2856957.html">北京市·四联理发技艺</a></p></li>
+            <li id="barber-occupation" data-year="2022"><p class="date">2022 年职业画像 · 中国</p><h4>剪之前先弄清顾客的需求</h4><p>美发师的职业画像把设计、修剪、清洁护理及选择工具列为工作。做造型要合乎发质和使用需求，护理和接待也能形成各自的岗位任务。</p><p class="evidence-links"><a href="https://chinajob.mohrss.gov.cn/h5/c/2022-04-15/347806.shtml">中国就业网·美发师职业画像</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>美发师、门店学徒与助理，以及负责洗护、接待或带教的人员。</dd></div><div><dt>可沉淀的能力</dt><dd>听懂顾客要怎样打理头发，观察发质和生长方向，再选择梳剪与护理方式。可留式样、工具清洁、师傅示范与顾客反馈。</dd></div></dl>
+          <p class="case-next"><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="market" aria-labelledby="market-title">
+          <header><h3 id="market-title">买卖与计量</h3><p>买菜、买盐、买熟食都要知道卖什么、怎么算、不同人能不能复核同一次交易。</p></header>
+          <ol class="daily-timeline" aria-label="买卖与计量的年代节点">
+            <li id="market-qin-weight" data-year="-221"><p class="date">公元前 221 年 · 秦</p><h4>把统一尺度刻到权衡实物上</h4><p>故宫藏权刻有秦始皇二十六年诏书。权衡和铭文留下统一计量标准的物证，用同一个尺度可以减少换算分歧。各地市集的实际做法还要另查。</p><p class="evidence-links"><a href="https://www.dpm.org.cn/collection/bronze/228543.html">故宫·秦始皇诏文权</a></p></li>
+            <li id="market-song-night" data-year="1120"><p class="date">12 世纪文本 · 北宋汴京市井回忆</p><h4>饭菜在夜市分品种、时节与价格售卖</h4><p>《东京梦华录·州桥夜市》记不同店家与摊贩卖的熟食、夏冬品种和个别价格。市场能让居民在家外取得食物，卖家则要安排备货、营业时间和计价。</p><p class="evidence-links"><a href="https://www.shidianguji.com/book/HY0001/chapter/HY0001_13">《东京梦华录·州桥夜市》原文</a></p></li>
+            <li id="market-salt-scale" data-year="1934"><p class="date">1934 年当地改用市秤 · 浙江舟山</p><h4>秤上写同样一斤，实重仍可能不同</h4><p>《舟山市盐业志》记近代收盐用过数种秤，1934 年当地开始按一市斤 500 克的市秤收盐。这个案例能看出更换单位怎样影响收料和结账。</p><p class="evidence-links"><a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2476/site/attach/0/3zyz-1-2/%E8%88%9F%E5%B1%B1%E5%B8%82%E7%9B%90%E4%B8%9A%E5%BF%97.pdf#page=204">《舟山市盐业志》计量条目</a></p></li>
+            <li id="market-fair-scale" data-year="2025"><p class="date">2025 年施行 · 中国集贸市场</p><h4>交易双方有了可再称一次的依据</h4><p>《集贸市场计量监督管理办法》分别写市场主办者、经营者的职责，也规定用于公平复核的计量器具。对顾客来说，买卖发生分歧时有共同依据可以核量。</p><p class="evidence-links"><a href="https://www.samr.gov.cn/jls/zcfg/jlfg/art/2025/art_5001e7ffe03e46b49cee8f45f26c13ac.html">市场监管总局·集贸市场计量办法</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>买卖经手人、市场管理人员、衡器修造和维护人员、计量检定与公平复核人员。</dd></div><div><dt>可沉淀的能力</dt><dd>辨认单位，用秤和记录核对数量、单价和结算。区分秤具误差、单位换算和经手错项，可以保存秤具、牌价与复核记录。</dd></div></dl>
+          <p class="case-next"><a href="society.html#trail-trade">对读总线中的交换与计量</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="postal" aria-labelledby="postal-title">
+          <header><h3 id="postal-title">通信与邮递</h3><p>把消息、衣物和钱送到不在场的人手里，需要懂得写清、交对、让下一位能核得上。</p></header>
+          <ol class="daily-timeline" aria-label="通信与邮递的年代节点">
+            <li id="postal-family-letter" data-year="-223"><p class="date">战国末期 · 湖北云梦睡虎地</p><h4>远方家人需要能接得住的消息</h4><p>黑夫、惊的出土木牍是写给家人的信，问家中情况，也请寄衣和钱。信能说明当事人的需要，具体经过谁传送仍待查。</p><p class="evidence-links"><a href="https://hbww.org.cn/zhujian/p/5381.html">湖北省博物馆·黑夫木牍</a></p></li>
+            <li id="postal-qing-stamp" data-year="1878"><p class="date">1878–1896 年 · 清代</p><h4>寄信需要邮资凭证和专门经手人</h4><p>1878 年五处海关试办邮政，大龙邮票成为付资凭证。1896 年开办国家邮政，收寄、付资、转运与投递逐渐形成分工，各地的使用程度还需地方资料。</p><p class="evidence-links"><a href="https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_253958.shtml">中国国家博物馆·大龙邮票</a><a href="https://www.cnapc.cn/zhuanti/zhongguoyoupiao/index.html">中国集邮公司·历代邮票专题</a></p></li>
+            <li id="postal-qiaopi" data-year="1937"><p class="date">1937 年 · 古巴哈瓦那到中国</p><h4>海外家书与家庭用钱可以一并交接</h4><p>广东省档案馆藏从哈瓦那寄出的侨批。家信和汇款凭证可以放在一起，服务家庭采购与日常支用，也要求经手人能核对款项和收件关系。</p><p class="evidence-links"><a href="https://www.qb.gd.gov.cn/qwdt/content/post_1328000.html">广东·档案馆侨批资料</a><a href="https://www.unesco.org/en/memory-world/qiaopi-and-yinxin-correspondence-and-remittance-documents-overseas-chinese?hub=1081">联合国教科文组织·侨批与银信</a></p></li>
+            <li id="postal-postcode" data-year="1980"><p class="date">1980 年 · 北京转发邮政文件</p><h4>邮编和标准信封让地址可按统一规则读取</h4><p>北京转发的邮政局报告记推广邮政编码和标准信封。寄信人多写一组编码，工作人员就可按统一规则分拣和转运。文件说明推广安排，各地进度可另查。</p><p class="evidence-links"><a href="https://www.beijing.gov.cn/zhengce/zfwj/zfwj/bgtwj/201905/t20190523_72770.html">1980 年邮编与信封文件</a></p></li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天有哪些人接手</dt><dd>邮政营业员、邮件分拣员、邮件转运员、邮政投递员、快递员和快件处理员。</dd></div><div><dt>可沉淀的能力</dt><dd>写清地址和收件人，按共同的分类规则处理，发现无法投递时记录状态和下一次动作。可留信封、邮痕、回执和交接记录。</dd></div></dl>
+          <p class="case-next"><a href="https://www.gov.cn/zhengce/zhengceku/202312/P020231218474918473634.pdf#page=1">邮政快递业职业目录</a><a href="society.html#sogdian">并读总线中的跨地书信</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="grain-oil" aria-labelledby="grain-oil-title">
+          <header><h3 id="grain-oil-title">磨粮与榨油</h3><p>籽粒怎样变成粗粒、面粉或油？磨的人要判断细度，榨的人还要把油与剩下的固体分开。</p></header>
+          <ol class="daily-timeline" aria-label="磨粮与榨油的年代节点">
+            <li id="grain-oil-peiligang" data-year="-6100">
+              <p class="date">约公元前 6100—5000 年 · 河南新郑</p><h4>石盘和磨棒配合，籽粒可以反复研压</h4>
+              <p>裴李岗文化留下了成套的石磨盘和石磨棒，平整的盘面便于把材料摊开研磨。器形说明工具怎样配合，这组实物具体磨过什么还需别的证据。</p>
+              <p class="evidence-links"><a href="https://m.chnmuseum.cn/Portals/0/web/zt/20151230henan/">国家博物馆展签 · 石磨盘与石磨棒</a></p>
+            </li>
+            <li id="grain-oil-han-mill" data-year="-202">
+              <p class="date">汉代 · 河南洛阳孟津</p><h4>进料和研磨能在转动中接起来</h4>
+              <p>河南博物院藏圆形石磨有进料孔，两扇石制磨面带磨齿和使用痕迹。上扇转动时，籽粒可从磨眼进入，磨出的粉还能过筛。馆藏只断为汉代，各地何时采用这种磨还需另查。</p>
+              <p class="evidence-links"><a href="https://www.chnmus.net/ch/collection/appraise/details.html?id=512151111973048080">河南博物院 · 汉代石磨</a></p>
+            </li>
+            <li id="grain-oil-tiangong" data-year="1637">
+              <p class="date">1637 年初刊 · 《天工开物》</p><h4>油怎样从籽里出来，再流进容器</h4>
+              <p>《膏液》讲不同籽料的用途与取油方法，也写下木榨压料、用槽导油入器的安排。可以顺着书看备料、施力和收油怎样接起来，书中也记有榨以外的取油法。</p>
+              <p class="evidence-links"><a href="https://www.shidianguji.com/book/7565147975920386074/chapter/1lijrlqilbs4y">《天工开物·膏液》原文</a></p>
+            </li>
+            <li id="grain-oil-flour-mill" data-year="1900">
+              <p class="date">1900 年投产及后续厂档 · 上海阜丰面粉厂</p><h4>机器成批磨粉，面粉也要按规格交付</h4>
+              <p>上海市档案馆保存阜丰投产时的小粉袋商标，也有后来形成的厂务分工和面粉检验档案。这些材料让人看到从磨出一批粉，到分工、检验并装袋销售，多了哪些工作。</p>
+              <p class="evidence-links"><a href="https://www.shda.gov.cn/daly/gczn/202509/t20250919_74641.html">上海市档案馆 · 阜丰面粉公司全宗指南</a></p>
+            </li>
+            <li id="grain-oil-shenmu" data-year="2019">
+              <p class="date">2019 年非遗记录 · 陕西神木</p><h4>磨、榨和滤分别处理不同问题</h4>
+              <p>陕西省艺术馆记录当地作坊从筛种、磨碎到压榨、沉淀、过滤。选料关系到混进哪些杂质，压后还要处理残渣。记录呈现的是当地的做法。</p>
+              <p class="evidence-links"><a href="https://www.sxfycc.com/home/Index/library_detail.html?id=431">陕西省艺术馆 · 神木传统榨油</a></p>
+            </li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天能用在哪</dt><dd>制粉、筛分和厨房备料都要判断颗粒粗细。筛出的不同部分可以各找用途。</dd></div><div><dt>值得探索</dt><dd>取同种谷物的两种粗细样，过同一张筛，比较留下的颗粒。记下结果，看看麸皮和粗粒是否值得分开收集。</dd></div></dl>
+          <p class="case-next"><a href="#food">接着看做饭与保存</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="roof-rain" aria-labelledby="roof-rain-title">
+          <header><h3 id="roof-rain-title">泥瓦与避雨防潮</h3><p>下雨时，从瓦面、屋檐到墙脚和院里，水要一路有地方去。这条线先看雨水怎样被接住、导走。</p></header>
+          <ol class="daily-timeline" aria-label="泥瓦与避雨防潮的年代节点">
+            <li id="roof-rain-qiaocun" data-year="-2400">
+              <p class="date">约公元前 2400—2200 年 · 甘肃灵台桥村</p><h4>底瓦走水，盖瓦遮住接缝</h4>
+              <p>桥村遗址出土了成批陶瓦碎片，研究团队测量并复原了底瓦与盖瓦组合的屋面。底瓦顺坡走水，盖瓦跨住接缝。出土物是瓦片，整片屋面来自研究复原。</p>
+              <p class="evidence-links"><a href="https://pkunews.pku.edu.cn/info/2881/2730261.htm">北京大学考古文博学院 · 瓦片和拼接复原</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10199015/">发掘与复原论文</a></p>
+            </li>
+            <li id="roof-rain-corner-tower" data-year="1420">
+              <p class="date">明清瓦件 · 北京故宫西南角楼</p><h4>坡面要固定，檐口要把水放出去</h4>
+              <p>角楼维修记录比较了明代背面带楞的板瓦与清代带钉眼的板瓦，两种做法都用来限制瓦片下滑。檐端瓦还做出向下的滴唇，让雨水落下，减少沿瓦底回流。</p>
+              <p class="evidence-links"><a href="https://img.dpm.org.cn/Uploads/File/2020/02/19/u5e4d00111f849.pdf#page=12">故宫博物院 · 西南角楼瓦件与示意图</a></p>
+            </li>
+            <li id="roof-rain-tulou" data-year="1821">
+              <p class="date">1821—1850 年 · 福建永定遗经楼</p><h4>地面、墙脚和柱脚用不同的材料衔接</h4>
+              <p>道光年间建成的遗经楼用大石砌墙基，木柱下有石垫。沿着墙脚能看到土墙、木柱和地面之间的材料分工。当地资料把土楼的石基放在潮湿环境中理解，这座楼实际的防潮效果仍需现场证据。</p>
+              <p class="evidence-links"><a href="https://www.yongding.gov.cn/yxyd/ydtl/200804/t20080420_1145764.htm">永定区政府 · 遗经楼记录</a><a href="https://www.yongding.gov.cn/yxyd/ydtl/201608/t20160801_1146189.htm">永定土楼与当地环境</a></p>
+            </li>
+            <li id="roof-rain-shenyang" data-year="1951">
+              <p class="date">1951—1954 年维修档案 · 沈阳故宫</p><h4>雨水从檐下落到院里，还需要出口</h4>
+              <p>1951 年维修计划记录院内积水与街面较高，提出衔接街道下水道。1954 年补修总结记下增设全院下水道。档案说明工程怎样扩大到院落，后来仍有积水记录。</p>
+              <p class="evidence-links"><a href="https://www.dpm.org.cn/Uploads/File/2020/04/15/u5e96d5c5b9da5.pdf#page=10">《故宫学刊》· 沈阳故宫排水档案</a></p>
+            </li>
+            <li id="roof-rain-yangxin" data-year="2015">
+              <p class="date">2015 年启动研究性保护 · 北京故宫养心殿</p><h4>修屋时把隐在里面的水路查出来</h4>
+              <p>修缮调查辨认出两片屋面交接处的天沟和柱内的金属排水管，还发现窗前遮雨的透光瓦由贝壳制成。修缮人员给明瓦编号、记下位置，便于之后复位。</p>
+              <p class="evidence-links"><a href="https://wwj.beijing.gov.cn/bjww/362760/362767/bwgxh/spzl/326108660/index.html">北京市文物局与故宫 · 养心殿修缮记录</a></p>
+            </li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天能用在哪</dt><dd>雨天查屋檐、外窗和庭院时，可以沿着水迹找来源和出口。墙自身返潮还需另查湿气从哪里来。</dd></div><div><dt>值得探索</dt><dd>做两个纸瓦小样，保持坡面相同，只换搭接方向，比较水滴从哪里流走或穿过缝隙。</dd></div></dl>
+          <p class="case-next"><a href="#water">接着看用水与清洁</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="glass-forming" aria-labelledby="glass-forming-title">
+          <header><h3 id="glass-forming-title">玻璃成形</h3><p>怎样让玻璃既有外形，里面又能装东西？可以借内芯、借外模，也可以让机器重复成形的动作。</p></header>
+          <ol class="daily-timeline" aria-label="玻璃成形的年代节点">
+            <li id="glass-forming-core" data-year="-1386">
+              <p class="date">约公元前 1386—1330 年 · 古埃及</p><h4>借内芯留出瓶子的空腔</h4>
+              <p>大都会艺术博物馆藏这件玻璃香水瓶，可与古埃及绕芯做玻璃器的材料对读。工匠在芯外包覆玻璃，内部由芯决定，外面能再加彩色纹样。这件瓶的具体出土地点未知。</p>
+              <p class="evidence-links"><a href="https://www.metmuseum.org/art/collection/search/544828">大都会艺术博物馆 · 香水瓶 26.7.1177</a></p>
+            </li>
+            <li id="glass-forming-ennion" data-year="30">
+              <p class="date">约公元 30—70 年 · 地中海东部</p><h4>用外模带出杯身的形状和纹样</h4>
+              <p>康宁玻璃博物馆藏一件带工匠埃尼翁名字的杯子，杯身在四片模具里吹成，杯把另装。模具能限定外形并留下纹样，成品杯口还要修整。</p>
+              <p class="evidence-links"><a href="https://glasscollection.cmog.org/objects/6137/cup">康宁玻璃博物馆 · 四片模吹玻璃杯</a></p>
+            </li>
+            <li id="glass-forming-owens" data-year="1904">
+              <p class="date">1904 年获专利 · 美国俄亥俄州托莱多</p><h4>取料、做初坯、吹成瓶变成重复的机器动作</h4>
+              <p>迈克尔·欧文斯的专利把取料、形成初坯、换模吹成瓶写进一个连续循环。工厂档案可用来追查批量生产怎样按统一规格供货。专利本身记录的是设备如何运作。</p>
+              <p class="evidence-links"><a href="https://patents.google.com/patent/US766768A/en">欧文斯制瓶机专利 US766768A</a><a href="https://www.utoledo.edu/library/virtualexhibitions/wtx/excase4-ch2.html">托莱多大学 · 企业档案展</a></p>
+            </li>
+            <li id="glass-forming-boshan" data-year="2014">
+              <p class="date">2014 年列入国家级非遗扩展名录 · 山东博山</p><h4>手工吹、转和拉，仍然适合做不同的形</h4>
+              <p>博山琉璃技艺记录有吹制、拉制和灯工等做法，器物包括花瓶和小饰件。工匠根据料的软硬变化控制形状。2014 年是名录公布年份。</p>
+              <p class="evidence-links"><a href="https://www.ihchina.cn/project_details/14445/">中国非遗数字博物馆 · 博山琉璃</a></p>
+            </li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天能用在哪</dt><dd>同规格的瓶罐需要外形重复，手工器物可以在轮廓与纹样上做变化。可以对读瓶身、瓶口和另外装上的部件。</dd></div><div><dt>值得探索</dt><dd>用软泥手捏两片纹样，再用同一模印压两片，比较边线和纹样能否重复。把结果用在陶作、纸浆成形等其他材料上。</dd></div></dl>
+          <p class="case-next"><a href="materials.html#coil">对读泥条盘筑</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+
+        <section class="daily-branch" id="street-repair" aria-labelledby="street-repair-title">
+          <header><h3 id="street-repair-title">磨刀与修伞</h3><p>菜刀钝了、伞面破了、开合不顺。维修先看物件坏在哪儿，再判断哪些部位还能继续用。</p></header>
+          <ol class="daily-timeline" aria-label="磨刀与修伞的年代节点">
+            <li id="street-repair-london" data-year="1880">
+              <p class="date">1880 年报刊记载 · 英国伦敦</p><h4>街头匠人给错位的伞骨归位</h4>
+              <p>《铁路评论》写记者在克拉珀姆公地遇见修伞匠，看到他处理一把阳伞错位的骨架。匠人谈到廉价新伞让生意难做。这是一次访谈留下的个案。</p>
+              <p class="evidence-links"><a href="https://warwick.ac.uk/services/library/mrc/collections/digital/unionjournals/bread/umbrellas/">华威大学档案馆 · 1880 年报刊档案</a></p>
+            </li>
+            <li id="street-repair-grinder" data-year="1933">
+              <p class="date">约 1933—1946 年的照片 · 中国</p><h4>磨刀剪的工作台可以随人搬动</h4>
+              <p>赫达·莫里循拍下流动磨刀剪匠人工作的样子，可看到坐在长凳边操作的身姿和工具位置。相片提供了手艺人怎样接近顾客的线索，拍摄地点和收费方式未标明。</p>
+              <p class="evidence-links"><a href="https://hpcbristol.net/visual/hv21-195">哈佛燕京图书馆藏照片 Hv21-195 · 布里斯托大学数字档案</a></p>
+            </li>
+            <li id="street-repair-kyoto" data-year="2024">
+              <p class="date">2024 年度认定个案 · 日本京都</p><h4>伞面和骨架能分开判断、分别修</h4>
+              <p>京都市收录的日吉屋工房仍接和伞维修，可视损伤补纸、局部或整面换纸、替换配件。还要考虑损伤程度、是否有合用的件以及修理费用。</p>
+              <p class="evidence-links"><a href="https://tumugu-1000nen.city.kyoto.lg.jp/meet/hiyoshiya/">京都市 · 日吉屋项目</a><a href="https://hiyoshiya.wagasa.com/contact/faq/">工房维修说明</a></p>
+            </li>
+            <li id="street-repair-nanjing" data-year="2025">
+              <p class="date">2025 年报道 · 江苏南京雨花台区</p><h4>退休钳工把自己的手艺带到社区</h4>
+              <p>上怡新村的志愿驿站提供磨菜刀和剪刀，退休钳工袁国正带出了一支服务队。居民在附近能找到人为旧工具维护，也有人跟着学这门手艺。</p>
+              <p class="evidence-links"><a href="https://shgz.nanjing.gov.cn/zyfw/gjzy/202507/t20250703_5599644.html">南京社会工作 · 社区磨刀志愿服务记录</a></p>
+            </li>
+          </ol>
+          <dl class="daily-work"><div><dt>今天能用在哪</dt><dd>修旧物时，先分清材料磨损、连接松脱和部件断裂，再问哪一处可单独修。找得到合用的替换件，也会影响能否继续使用。</dd></div><div><dt>值得探索</dt><dd>给旧伞拍下伞面、骨架和开合处，标注好坏。问维修人哪部分能保留，记录修前修后的开合感受和花费。</dd></div></dl>
+          <p class="case-next"><a href="#footwear">对读换鞋底的做法</a><a href="#daily-chronology" data-catalog-jump hidden>回年代索引 ↑</a><a href="#daily-index">回生活技艺目录 ↑</a></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><a href="society.html#trails">← 回总时间线的技艺目录</a><a href="#daily-index">回生活技艺目录 ↑</a></footer>
+</body>
+</html>

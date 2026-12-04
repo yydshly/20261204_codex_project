@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按年代读技艺与社会的八个阶段。可沿技艺串读史料、分工与现代岗位，也可组合地区、十二条技艺主线与关键词筛选。">
+  <title>技艺与社会发展总时间线 · 技艺研究室</title>
+  <link rel="stylesheet" href="craft.css">
+  <link rel="stylesheet" href="society.css">
+  <script defer src="society.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="index.html">技艺研究室</a>
+    <nav aria-label="研究室导航"><a href="../index.html#era-map">华夏纪事</a><a href="wood.html">木工</a><a href="bamboo.html">竹编</a><a href="textile.html">纺织</a><a href="modern-trades.html">现代技术工</a></nav>
+  </header>
+  <main class="social-history" id="top">
+    <header class="society-cover">
+      <div class="society-copy">
+        <p class="kicker">人怎样过日子，又怎样一起做事</p>
+        <h1><span>技艺与社会</span><span>发展总时间线</span></h1>
+        <p>从敲出一片可用的石缘，到把房子架起来、把粮留过冬、把货送到陌生人手里。沿实物、账目、工坊和工厂追问，新的技艺改变了谁的生活，哪些人又得接手新的工作？</p>
+        <nav aria-label="阅读起点"><a class="primary-read" href="#reader">按年代开始阅读 ↓</a><a href="#trails">按技艺串读 ↓</a><a href="everyday-skills.html">生活技艺 →</a><a href="#ways">按问题跨地区比较 ↓</a></nav>
+      </div>
+      <div class="society-path">
+        <h2>按年代读，从技艺看变化</h2>
+        <p class="scope-count"><strong>8 个阶段 · 65 个史料节点 · 12 条技艺主线</strong></p>
+        <p>每个节点用同一顺序呈现。</p>
+        <ol><li>先看年代与地点</li><li>读做法与对人的影响</li><li>查史料及还能追什么</li></ol>
+        <p>年代按代表性证据编排。阶段可以交叠，各地区的走向也各有不同。</p>
+      </div>
+    </header>
+
+    <div class="timeline-reader" id="reader">
+      <details class="mobile-era-menu" id="mobile-era-menu" hidden>
+        <summary>年代速查 <strong id="mobile-era-current"></strong></summary>
+        <nav aria-label="手机年代速查"></nav>
+      </details>
+      <aside class="society-rail">
+        <nav class="era-nav" aria-labelledby="era-nav-title">
+          <h2 id="era-nav-title">年代目录</h2>
+          <a href="#explore"><strong>材料探索</strong><small>约 330 万年前—约 3 万年前</small></a>
+          <a href="#homes"><strong>取食、储藏与定居</strong><small>约 2 万—7800 年前</small></a>
+          <a href="#exchange"><strong>聚落、城市与交换</strong><small>约公元前 7000–1900 年</small></a>
+          <a href="#public-works"><strong>公共工程与工坊</strong><small>公元前 12 世纪—公元 9 世纪</small></a>
+          <a href="#ports"><strong>港口与知识传播</strong><small>10—17 世纪</small></a>
+          <a href="#factory"><strong>工厂与城市生活</strong><small>18 世纪后半叶—20 世纪前半叶</small></a>
+          <a href="#standards"><strong>标准与跨地制造</strong><small>1950—1990 年代</small></a>
+          <a href="#network"><strong>联网服务与维护</strong><small>21 世纪以来</small></a>
+        </nav>
+      </aside>
+      <div class="society-track">
+        <section class="view-controls" id="view-controls" aria-labelledby="view-title">
+          <h2 id="view-title">缩小阅读范围</h2>
+          <p>可组合地区、技艺主线和关键词。结果仍按年代排列。从链接打开被筛掉的节点时，会恢复全部以显示该节点。</p>
+          <form id="society-filters" hidden>
+            <label>地区<select name="region"><option value="">全部地区</option><option value="africa">非洲</option><option value="east">东亚</option><option value="southeast">东南亚</option><option value="west">西亚、南亚及邻近地区</option><option value="europe">欧洲</option><option value="americas">美洲</option><option value="oceania">大洋洲</option><option value="cross">跨区域</option></select></label>
+            <label>技艺主线<select name="trail"><option value="">全部主线</option></select></label>
+            <label>检索节点<input type="search" name="query" placeholder="如 活字、上海、水利、1952" autocomplete="off"></label>
+            <button id="reset-filters" type="reset">恢复全部</button>
+          </form>
+          <div class="view-status">
+            <p id="case-count" role="status">共 8 个阶段，65 个史料节点。</p>
+            <button id="exit-trail" type="button" hidden>退出串读，恢复全部</button>
+          </div>
+          <p id="no-cases" class="empty-view" hidden>这个组合暂未找到节点。可以少选一个条件，或恢复全部。</p>
+        </section>
+        <details class="trail-panel" id="trails">
+          <summary><strong>按技艺串读</strong><span>12 条主线 · 每条按年代排，可接到专题和岗位</span></summary>
+          <section class="trail-matrix" id="era-trail-matrix" aria-labelledby="trail-matrix-title">
+            <h3 id="trail-matrix-title">时代 × 技艺</h3>
+            <p id="trail-matrix-guide" hidden>点主线进入串读，点数字跳到该阶段的第一条史料。矩阵按本页所有节点统计，同一条史料可计入多条主线，0 表示本页暂未收录。</p>
+            <p class="trail-matrix-scroll-hint" hidden>横向滚动可查看其余阶段。</p>
+            <div class="trail-matrix-scroll" tabindex="0" role="region" aria-labelledby="trail-matrix-title" hidden></div>
+            <noscript><p>可在下方按主线查看年代节点。</p></noscript>
+          </section>
+          <p class="trail-intro">点击年代节点可跳到总时间线。标有「专题页」的案例可跨页读，和总线节点一起连起早期做法、近代变化和今天的岗位。各地的案例按年代对读，传承关系要另看证据。</p>
+          <p class="trail-intro"><a href="index.html#craft-guide">从生活里的动作选一门技艺</a> · <a href="index.html#craft-ideas">看老技艺还能改善什么</a></p>
+          <div class="everyday-entry">
+            <p><a href="everyday-skills.html"><strong>生活技艺时间线 →</strong></a> 选年代横看日常生活，或挑一个生活专题沿年代细读。</p>
+            <p><a href="everyday-skills.html#grain-oil">磨粮与榨油</a> · <a href="everyday-skills.html#roof-rain">泥瓦与避雨防潮</a> · <a href="everyday-skills.html#glass-forming">玻璃成形</a> · <a href="everyday-skills.html#street-repair">磨刀与修伞</a></p>
+            <nav aria-label="生活技艺捷径"><a href="everyday-skills.html#food">做饭与保存</a><a href="everyday-skills.html#laundry">衣物洗护</a><a href="everyday-skills.html#water">用水与清洁</a><a href="everyday-skills.html#home-repair">家居修配</a><a href="everyday-skills.html#lighting">照明与供能</a><a href="everyday-skills.html#mobility">出行与修车</a><a href="everyday-skills.html#care">照护与辅具</a><a href="everyday-skills.html#gardening">种植与园艺</a><a href="everyday-skills.html#footwear">鞋履与修鞋</a><a href="everyday-skills.html#barber">理发与个人护理</a><a href="everyday-skills.html#market">买卖与计量</a><a href="everyday-skills.html#postal">通信与邮递</a></nav>
+          </div>
+          <div class="trail-grid">
+            <article class="trail" id="trail-wood" aria-labelledby="trail-wood-title">
+              <h3 id="trail-wood-title">木作与家具</h3><p>从木件能配合，读到木匠按图、按工序协作。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 依形试配 → 按模数开料 → 按件生产与装配 → 拆单与质检</p>
+              <button type="button" class="trail-focus-btn" data-trail="wood" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="木作与家具年代节点">
+                <li><a href="#kalambo"><small>至少约 47.6 万年前</small><span>搭接木料</span></a></li>
+                <li><a href="#gantangqing"><small>约 30 万年前</small><span>削出木制采食工具</span></a></li>
+                <li><a href="#hemudu"><small>距今约 7000–5000 年</small><span>河姆渡梁头榫</span></a></li>
+                <li><a href="#han-loom"><small>西汉</small><span>木制织机的提综机构</span></a></li>
+                <li><a href="#yingzao"><small>1103 年</small><span>同一尺度分作</span></a></li>
+                <li><a class="is-external-page" href="wood.html#bentwood"><small>1859 年</small><span>曲木椅分件生产与装运</span></a></li>
+                <li><a class="is-external-page" href="woodworkers.html#learning"><small>清末至民国</small><span>学徒和学校</span></a></li>
+                <li><a class="is-external-page" href="woodworkers.html#mill"><small>20 世纪中后期</small><span>工匠进厂</span></a></li>
+                <li><a class="is-external-page" href="wood-process.html#panel"><small>当代</small><span>拆单、封边与首件验收</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="woodworkers.html">木匠职业史 →</a><a href="woodworkers.html#jobs">当代木工工种 →</a><a href="craft-capabilities.html#timber">木纹、接口与试配 →</a></p>
+            </article>
+            <article class="trail" id="trail-bamboo" aria-labelledby="trail-bamboo-title">
+              <h3 id="trail-bamboo-title">竹编与植物编织</h3><p>从编席、容器与建筑中的竹作，读到异形编面和手艺传习。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 交编成面 → 起边与镶框 → 以图样和示范传习 → 按设计配合器胎</p>
+              <button type="button" class="trail-focus-btn" data-trail="bamboo" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="竹编与植物编织年代节点">
+                <li><a href="#jingtoushan"><small>距今约 8300–7800 年</small><span>井头山竹席</span></a></li>
+                <li><a class="is-external-page" href="bamboo.html#qianshanyang"><small>距今约 4400–4200 年</small><span>钱山漾竹篮</span></a></li>
+                <li><a href="#yingzao"><small>1103 年</small><span>营造书里的隔截壁竹编</span></a></li>
+                <li><a class="is-external-page" href="bamboo.html#ming-box"><small>1609 年</small><span>硬框与编面</span></a></li>
+                <li><a class="is-external-page" href="bamboo.html#beppu"><small>1902 年</small><span>别府面向竹器业开设竹笼科</span></a></li>
+                <li><a class="is-external-page" href="bamboo.html#gong-fan"><small>1953 年</small><span>龚扇师承</span></a></li>
+                <li><a href="#dongyang-bamboo"><small>1958–1978 年</small><span>东阳竹编进工艺厂</span></a></li>
+                <li><a class="is-external-page" href="bamboo.html#quxian"><small>2010 年以后</small><span>设计与编织分工</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="bamboo.html">竹编专题时间线 →</a><a href="craft-capabilities.html#bamboo">竹编判断与传习 →</a></p>
+            </article>
+            <article class="trail" id="trail-textile" aria-labelledby="trail-textile-title">
+              <h3 id="trail-textile-title">纺织与染整</h3><p>跟着纤维、织机、工厂记录和布卷走，看任务怎样分到不同工位。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 捻线备纱 → 按经纬重复花纹 → 组织动力工厂班组 → 自动织造与人工验布复核</p>
+              <button type="button" class="trail-focus-btn" data-trail="textile" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="纺织与染整年代节点">
+                <li><a href="#threads"><small>约 3 万年前</small><span>纤维加工</span></a></li>
+                <li><a href="#han-loom"><small>西汉</small><span>提花织机</span></a></li>
+                <li><a href="#arkwright"><small>1775 年</small><span>水力纺纱</span></a></li>
+                <li><a href="#lowell"><small>1830 年代</small><span>洛厄尔纺织女工</span></a></li>
+                <li><a href="#shanghai"><small>约 1890 年起</small><span>上海机器纺织</span></a></li>
+                <li><a href="#toyoda"><small>1924 年</small><span>自动补纬</span></a></li>
+                <li><a href="#vision"><small>2025 年案例</small><span>相机验布与人工复核</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="textile.html">纺织专题时间线 →</a><a href="textile-handoff.html#roles">一匹布的工种交接 →</a><a href="craft-capabilities.html#textiles">经纬顺序与张力 →</a></p>
+            </article>
+            <article class="trail" id="trail-print" aria-labelledby="trail-print-title">
+              <h3 id="trail-print-title">造纸、印刷与出版</h3><p>沿纸张、雕版、活字和照排，看文字怎样准确复制与传播。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 抄纸与雕版 → 活字排印和套色 → 动力印刷 → 数字组版与校样复查</p>
+              <button type="button" class="trail-focus-btn" data-trail="print" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="造纸、印刷与出版年代节点">
+                <li><a class="is-external-page" href="technique-ledger.html#pub-paper"><small>两汉</small><span>麻纤维纸遗存</span></a></li>
+                <li><a href="#diamond"><small>868 年</small><span>整版印经</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#pub-movable"><small>11 世纪</small><span>毕昇活字</span></a></li>
+                <li><a href="#jikji"><small>1377 年</small><span>高丽《直指》</span></a></li>
+                <li><a href="#gutenberg"><small>约 1455 年</small><span>《古腾堡圣经》</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#pub-color"><small>17 世纪</small><span>套色对准</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#pub-press"><small>1814 年</small><span>蒸汽动力接入印刷</span></a></li>
+                <li><a href="#laser-typesetting"><small>1987 年</small><span>中文报纸用激光照排</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#pub-digital"><small>当代</small><span>印前文件、出样与印后验收</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="technique-ledger.html#pub-metal-type">东亚与欧洲活字对读 →</a><a href="technique-ledger.html#printing">印刷工序与岗位 →</a><a href="craft-capabilities.html#print">分版、对位和校样 →</a></p>
+            </article>
+            <article class="trail" id="trail-ceramics" aria-labelledby="trail-ceramics-title">
+              <h3 id="trail-ceramics-title">陶器、窑业与工业陶瓷</h3><p>从烧陶、炊煮，读到窑场生产和陶瓷跨海流通。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 用泥做容器 → 配胎、釉与窑况 → 按使用需求设计卫生陶器 → 分段成形、烧成与检验</p>
+              <button type="button" class="trail-focus-btn" data-trail="ceramics" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="陶器、窑业与工业陶瓷年代节点">
+                <li><a href="#xianrendong"><small>距今约 2 万–1.9 万年</small><span>仙人洞陶器</span></a></li>
+                <li><a href="#jomon"><small>距今约 1.5 万年前起</small><span>绳文陶器</span></a></li>
+                <li><a href="#belitung"><small>9 世纪</small><span>勿里洞船上瓷器</span></a></li>
+                <li><a href="#quanzhou"><small>10–14 世纪</small><span>泉州窑场与港口</span></a></li>
+                <li><a class="is-external-page" href="craft-capabilities.html#ceramics"><small>成化朝</small><span>御窑胎釉与呈色</span></a></li>
+                <li><a href="#sanitary-earthenware"><small>1884–1888 年</small><span>独立式陶质坐便器</span></a></li>
+                <li><a href="#ceramic-production"><small>2024 年指南</small><span>注浆、烧成与冲水测试</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="craft-capabilities.html#ceramics">陶瓷烧成怎样留证据 →</a></p>
+            </article>
+            <article class="trail" id="trail-water" aria-labelledby="trail-water-title">
+              <h3 id="trail-water-title">营造、建筑与水利</h3><p>从聚落用水走到市政管网，再问建成后由谁运行维护。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 因地导水 → 按样分作与审查 → 管网和结构工程协作 → 机电调试与运行交班</p>
+              <button type="button" class="trail-focus-btn" data-trail="water" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="营造、建筑与水利年代节点">
+                <li><a href="#jericho"><small>公元前 9–8 千纪</small><span>泉水旁的聚落</span></a></li>
+                <li><a href="#hemudu"><small>距今约 7000–5000 年</small><span>湿地聚落的木构</span></a></li>
+                <li><a href="#budj-bim"><small>至少距今约 6600 年</small><span>布吉宾水道与渔场</span></a></li>
+                <li><a href="#liangzhu"><small>距今约 5100 年</small><span>良渚水系</span></a></li>
+                <li><a href="#strike"><small>公元前 12 世纪</small><span>王陵工班与给养</span></a></li>
+                <li><a href="#dujiangyan"><small>约公元前 256 年始建</small><span>都江堰</span></a></li>
+                <li><a href="#tikal"><small>公元 4–9 世纪</small><span>蒂卡尔蓄水与过滤</span></a></li>
+                <li><a href="#yingzao"><small>1103 年</small><span>建筑分作与核工</span></a></li>
+                <li><a href="#london"><small>1858 年起</small><span>伦敦排污工程</span></a></li>
+                <li><a href="#yangshi-lei"><small>1874 年初</small><span>样式雷图档与烫样</span></a></li>
+                <li><a href="#reinforced-concrete"><small>1905 年</small><span>钢筋混凝土车间</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#utilities-commissioning"><small>当代</small><span>机电安装、调试与运行</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="technique-ledger.html#utilities">营造与机电工序 →</a><a href="modern-trades.html#installation">安装与运维工种 →</a><a href="craft-capabilities.html#utilities">调试复测与运行交班 →</a></p>
+            </article>
+            <article class="trail" id="trail-machine" aria-labelledby="trail-machine-title">
+              <h3 id="trail-machine-title">机械、制造与自动化</h3><p>从检查尺寸到让设备按程序运行，再看产品交付后，谁来查故障、配备件和复验。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 用规检形 → 组织传动与零件互换 → 数控执行 → 诊断故障、核对备件与复验</p>
+              <button type="button" class="trail-focus-btn" data-trail="machine" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="机械、制造与自动化年代节点">
+                <li><a class="is-external-page" href="technique-ledger.html#machine-wheel"><small>先秦工艺知识</small><span>用规检车轮</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#machine-susong"><small>北宋</small><span>水运仪象台</span></a></li>
+                <li><a href="#arkwright"><small>1775 年</small><span>水力带动多锭纺纱</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#machine-thread"><small>1841 年</small><span>螺纹规格</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#machine-line"><small>1913 年</small><span>装配沿流水线交接</span></a></li>
+                <li><a href="#toyoda"><small>1924 年</small><span>运行中自动换梭</span></a></li>
+                <li><a href="#nc"><small>1952 年</small><span>数控铣床</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#machine-unimate"><small>1961 年</small><span>工业机器人</span></a></li>
+                <li><a href="#repair"><small>2024 年</small><span>家电维修如何接到售后和备件</span></a></li>
+                <li><a href="#vision"><small>2025 年案例</small><span>自动检测与人工复核</span></a></li>
+                <li><a class="is-external-page" href="modern-trades.html#automation"><small>当代</small><span>操作与运维工种</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="technique-ledger.html#machine">机械发展与工序 →</a><a href="craft-capabilities.html#metal">金工怎样校核量具 →</a></p>
+            </article>
+            <article class="trail" id="trail-trade" aria-labelledby="trail-trade-title">
+              <h3 id="trail-trade-title">交换、计量与流通</h3><p>从辨认货源、记数量，读到港口转运、标准货箱和智慧仓。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 认货源与记数量 → 按尺度交货和转运 → 统一箱号与商品编码 → 跨系统核对货、款与库存</p>
+              <button type="button" class="trail-focus-btn" data-trail="trade" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="交换、计量与流通年代节点">
+                <li><a href="#obsidian"><small>约公元前 7000–6300 年</small><span>追查石材来源</span></a></li>
+                <li><a href="#uruk"><small>约公元前 3100–2900 年</small><span>泥板粮账</span></a></li>
+                <li><a href="#harappa"><small>公元前 2600–1900 年</small><span>砝码与尺度</span></a></li>
+                <li><a href="#sogdian"><small>约公元 312–313 年</small><span>商旅书信</span></a></li>
+                <li><a href="#belitung"><small>9 世纪</small><span>海船上的批量瓷货</span></a></li>
+                <li><a href="#quanzhou"><small>10–14 世纪</small><span>泉州港口</span></a></li>
+                <li><a href="#zimbabwe"><small>11–15 世纪</small><span>内陆城市的外来商品</span></a></li>
+                <li><a href="#inca"><small>15 世纪</small><span>山地道路与仓库</span></a></li>
+                <li><a href="#potosi"><small>16 世纪后半叶起</small><span>银矿接入跨洲贸易</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#log-dock"><small>1846 年</small><span>码头与仓库连在一起</span></a></li>
+                <li><a href="#container"><small>1956 年试航</small><span>集装箱转运</span></a></li>
+                <li><a href="#retail-barcode"><small>1973–1974 年</small><span>商品编码与扫码收银</span></a></li>
+                <li><a href="#mpesa"><small>2007 年</small><span>手机汇款与代理点</span></a></li>
+                <li><a href="#supply-chain-events"><small>2022 年版标准</small><span>可跨系统核对的物流事件</span></a></li>
+                <li><a class="is-external-page" href="technique-ledger.html#log-smart"><small>2025 年工种发布</small><span>智慧仓运维</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="technique-ledger.html#trade-chain">流通工序与岗位 →</a><a href="craft-capabilities.html#metal">用共同尺度复核计量 →</a></p>
+            </article>
+            <article class="trail" id="trail-metallurgy" aria-labelledby="trail-metallurgy-title">
+              <h3 id="trail-metallurgy-title">冶金、采矿与基础材料</h3><p>先看早期石料的加工与来源，再读工坊、钢厂与半导体制造怎样取得合用的材料，并交给下一道工序。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 辨料与控制成形 → 取得原料并组织冶铸 → 连续供料与规格检验 → 管理批次、纯度和缺陷</p>
+              <button type="button" class="trail-focus-btn" data-trail="metallurgy" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="冶金、采矿与基础材料年代节点">
+                <li><a href="#lomekwi"><small>约 330 万年前</small><span>从石料断口辨认加工动作</span></a></li>
+                <li><a href="#obsidian"><small>约公元前 7000–6300 年</small><span>从成分追查黑曜石的来源</span></a></li>
+                <li><a href="#bronze-piece-mold"><small>商代晚期</small><span>陶范分块造铜器</span></a></li>
+                <li><a href="#iron-casting"><small>西汉中叶至东汉早期</small><span>冶铁工场与铁器陶范</span></a></li>
+                <li><a href="#potosi"><small>16 世纪后半叶起</small><span>采矿、冶炼和铸币连起来</span></a></li>
+                <li><a href="#bessemer"><small>1865 年试验转炉</small><span>一炉钢怎样批量炼成</span></a></li>
+                <li><a href="#chip"><small>1958–1960 年</small><span>从平面硅工艺看电子材料</span></a></li>
+                <li><a href="#steel-continuous"><small>1989 年</small><span>连铸接着轧出钢卷</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="modern-trades.html#metal">材料怎样交给车工、焊工与钳工 →</a><a href="modern-trades.html#quality">看样件、测量和质检 →</a></p>
+            </article>
+            <article class="trail" id="trail-energy" aria-labelledby="trail-energy-title">
+              <h3 id="trail-energy-title">能源、动力与电力</h3><p>从有火可用，读到一台工厂机器、一个用电街区和一处没有电网的乡村怎样获得稳定服务。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 保存与控制热源 → 按需照明和传递机械动力 → 发电、送电与接电 → 调度、安装及长期维保</p>
+              <button type="button" class="trail-focus-btn" data-trail="energy" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="能源、动力与电力年代节点">
+                <li><a href="#wonderwerk"><small>约 100 万年前</small><span>洞内用火的遗留证据</span></a></li>
+                <li><a class="is-external-page" href="everyday-skills.html#lighting-han-lamp"><small>西汉</small><span>长信宫灯的灯罩与烟路</span></a></li>
+                <li><a href="#arkwright"><small>1775 年实物</small><span>水力驱动纺纱工厂</span></a></li>
+                <li><a href="#watt-engine"><small>1788 年实物</small><span>蒸汽能带动工场机器</span></a></li>
+                <li><a href="#public-electricity"><small>1882 年</small><span>从点亮灯泡到街区供电</span></a></li>
+                <li><a href="#utility-power"><small>1989–1990 年</small><span>跨区域电能输送</span></a></li>
+                <li><a href="#bangladesh"><small>2003–2018 年</small><span>离网家庭的光伏安装与养护</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="everyday-skills.html#lighting">照明与供能专题 →</a><a href="modern-trades.html#installation">接电、安装与维修工种 →</a></p>
+            </article>
+            <article class="trail" id="trail-info" aria-labelledby="trail-info-title">
+              <h3 id="trail-info-title">信息、计算与通信</h3><p>从把粮数留在泥板上，读到按规则算账、把消息送远，以及今天让人和系统共同认一笔记录。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 写下可查的数量与信息 → 用共同规则计算和转发 → 把指令交给机器 → 让系统交换、人工复核</p>
+              <button type="button" class="trail-focus-btn" data-trail="info" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="信息、计算与通信年代节点">
+                <li><a href="#uruk"><small>约公元前 3100–2900 年</small><span>泥板留下粮食账目</span></a></li>
+                <li><a href="#sogdian"><small>约公元 312–313 年</small><span>粟特商旅通信</span></a></li>
+                <li><a href="#cheng-dawei"><small>1592 年</small><span>算书让珠算方法可重算</span></a></li>
+                <li><a href="#telegraph-atlantic"><small>1865–1866 年</small><span>电报协定与跨洋电缆</span></a></li>
+                <li><a href="#nc"><small>1952 年</small><span>机床按记录执行指令</span></a></li>
+                <li><a href="#chip"><small>1958–1960 年</small><span>运算器件集成到材料片上</span></a></li>
+                <li><a href="#foundry"><small>1987 年</small><span>芯片设计文件交给代工厂</span></a></li>
+                <li><a href="#mpesa"><small>2007 年</small><span>移动支付与现金代理网</span></a></li>
+                <li><a href="#supply-chain-events"><small>2022 年版标准</small><span>企业交换货物交接记录</span></a></li>
+                <li><a href="#vision"><small>2025 年</small><span>工业相机标出待复核的瑕疵</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="observation.html#abacus">算盘实物与算书 →</a><a href="everyday-skills.html#postal">从书信到邮政分拣 →</a><a href="modern-trades.html#automation">编程、调试与自动化工种 →</a></p>
+            </article>
+            <article class="trail" id="trail-food-health" aria-labelledby="trail-food-health-title">
+              <h3 id="trail-food-health-title">食品加工、医药与公共卫生</h3><p>从做熟、存下与稳定取食，读到城市公共卫生、食品加工、药品检验和今天的质量追溯。</p>
+              <p class="trail-sediment"><strong>能力沉淀</strong> 用器皿煮食与储粮 → 记下加工和保存差异 → 管理城市环境与工厂卫生 → 检验、留记录及追溯</p>
+              <button type="button" class="trail-focus-btn" data-trail="food-health" hidden>沿此线在时间线中聚焦阅读</button>
+              <ol aria-label="食品加工、医药与公共卫生年代节点">
+                <li><a href="#xianrendong"><small>距今约 2 万年</small><span>可加热的早期陶器</span></a></li>
+                <li><a href="#jomon"><small>距今约 1.5 万年前起</small><span>陶器内壁留下食物证据</span></a></li>
+                <li><a href="#dhra"><small>距今约 1.13 万年</small><span>粮仓通风与防潮</span></a></li>
+                <li><a href="#balsas"><small>距今约 8700 年</small><span>玉米与南瓜的早期证据</span></a></li>
+                <li><a href="#qimin-preserves"><small>6 世纪</small><span>农书留下蔬菜的季节储藏</span></a></li>
+                <li><a href="#london"><small>1858 年起</small><span>市政排污成为公共工作</span></a></li>
+                <li><a class="is-external-page" href="everyday-skills.html#food-refrigeration"><small>19 世纪末至 20 世纪上半叶</small><span>从送冰到家用电冰箱</span></a></li>
+                <li><a href="#food-pasteurization"><small>1907–1914 年</small><span>乳品的受控加工和灌装</span></a></li>
+                <li><a href="#pharmacopoeia"><small>1953 年</small><span>药品质量有共同检验依据</span></a></li>
+                <li><a href="#food-safety-records"><small>2020 年版标准</small><span>冷链交接留记录</span></a></li>
+              </ol>
+              <p class="trail-more"><a href="everyday-skills.html#food">做饭与保存专题 →</a><a href="everyday-skills.html#food-cold-chain">读食品安全管理师 →</a><a href="everyday-skills.html#care">看现代照护与辅具适配 →</a></p>
+            </article>
+          </div>
+        </details>
+        <section class="arc-era" id="explore" aria-labelledby="explore-title">
+          <header class="arc-era-header"><p class="era-time">约 330 万年前—约 3 万年前</p><h2 id="explore-title">材料探索</h2><p>人科成员怎样改变石、木等材料？在吃饭、搬运、搭结构之前，先要知道一块材料敲开以后会怎样，一根木料怎样搭得住。</p><p class="era-observation">遗址保住了石器、燃烧残留和少量木构件。用这些可以追加工动作，生活细节仍要靠更多现场证据。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>石器打制 · 控火 · 木器加工 · 纤维捻线</span></p></header>
+          <ol class="arc-cases" aria-label="材料能做什么的史料节点">
+          <li class="arc-case" id="lomekwi" data-region="africa" data-skills="tools food" data-trails="metallurgy">
+            <article aria-labelledby="lomekwi-title">
+              <p class="case-date">约 330 万年前 <span class="case-place">肯尼亚洛美奎 3</span></p>
+              <h3 id="lomekwi-title">敲出有用的石缘</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>有意敲击石料，可以从石核上剥下石片，也可以用石块敲砸，留下不同的断口和敲击痕。</dd></div>
+                <div><dt>生活与社会</dt><dd>拿到一块石料之后，可以改变它的边缘和形状。由此能讨论一项反复出现的加工能力，怎样判断手里的材料受力以后会发生什么变化。</dd></div>
+                <div><dt>凭什么知道</dt><dd>发掘团队依据原位出土石器及加工痕识别敲击与剥片。制作者属于哪一物种、各件石器的具体用途和这些动作怎样传习，仍需其他证据。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nature.com/articles/nature14464">洛美奎 3 地点发掘论文 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/25993961/">论文摘要与书目 ↗</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="wonderwerk" data-region="africa" data-skills="tools food" data-trails="energy">
+            <article aria-labelledby="wonderwerk-title">
+              <p class="case-date">约 100 万年前 <span class="case-place">南非旺德韦克洞穴</span></p>
+              <h3 id="wonderwerk-title">洞内留下了燃烧痕迹</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>洞层里积存烧过的骨头和植物灰。火在洞中可以提供热量和光，也带来热处理的可能。</dd></div>
+                <div><dt>生活与社会</dt><dd>照明或取暖会改变人在哪里停留、停留多久，但仅靠这处灰烬还不能量出改变。</dd></div>
+                <div><dt>凭什么知道</dt><dd>沉积微层支持洞内燃烧，点火者、控火方式和具体食谱仍待查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/22474385/">洞穴沉积原论文 ↗</a><a class="case-route" href="#trail-energy">串读·能源与动力</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="kalambo" data-region="africa" data-skills="tools housing" data-trails="wood">
+            <article aria-labelledby="kalambo-title">
+              <p class="case-date">至少约 47.6 万年前 <span class="case-place">赞比亚卡兰博瀑布</span></p>
+              <h3 id="kalambo-title">两根木料有了相配的位置</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>上层木料开凹口，搭在下层木料上，让两件材料互相约束。</dd></div>
+                <div><dt>生活与社会</dt><dd>可以把木材组织成比一根木头更大的结构。可能的平台或建筑用途仍属考古解释。</dd></div>
+                <div><dt>凭什么知道</dt><dd>湿地保存了木料和相接处。整件结构没有完整保存。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nature.com/articles/s41586-023-06557-9">卡兰博发掘论文 ↗</a><a href="wood.html#kalambo">拆开读木构细节</a><a class="case-route" href="#trail-wood">串读·木作</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="gantangqing" data-region="east" data-skills="tools food" data-trails="wood">
+            <article aria-labelledby="gantangqing-title">
+              <p class="case-date">约 30 万年前 <span class="case-place">云南甘棠箐</span></p>
+              <h3 id="gantangqing-title">木头也能做采食工具</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>有尖端削刮与磨损的木器出土。部分残留物支持工具用来挖掘地下植物。</dd></div>
+                <div><dt>生活与社会</dt><dd>当地缺合用石料，木器可以在采食中承担任务。它让我们看到石器以外的劳动。</dd></div>
+                <div><dt>凭什么知道</dt><dd>保留下来的木器和痕迹提供用途线索，实际采了哪些植物还要逐件判断。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.cas.cn/syky/202507/t20250702_5075121.shtml">中科院发掘报告 ↗</a><a href="wood.html#gantangqing">读工具怎样握持</a><a class="case-route" href="#trail-wood">串读·木作</a><a class="case-industry" href="wood-process.html#hemudu">今可对读 · 木材加工与手工具制作</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="threads" data-region="west" data-skills="writing tools" data-trails="textile">
+            <article aria-labelledby="threads-title">
+              <p class="case-date">约 3 万年前 <span class="case-place">格鲁吉亚 · Dzudzuana 洞穴</span></p>
+              <h3 id="threads-title">短纤维可以捻成能用的线</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>在洞穴微纤维中读到加工迹象。捻合、固定和着色拓展纤维的用途。</dd></div>
+                <div><dt>生活与社会</dt><dd>线可能用来缝合、制绳或编织。它给衣着、携带和装配提供新的材料选择。</dd></div>
+                <div><dt>凭什么知道</dt><dd>发掘保留的是微纤维，具体衣服、绳索和机具还不能复原。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/19745144/">早期亚麻纤维研究 ↗</a><a href="textile.html#flax">读纺织发展</a><a class="case-route" href="#trail-textile">串读·纺织</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>有了处理材料的办法，接下来可问，人靠什么把食物留到下一季？</p>
+            <nav aria-label="材料探索章末导航"><a class="era-step" data-step="prev" href="#explore" hidden></a><a class="era-step" data-step="next" href="#homes">下一阶段 · 取食、储藏与定居 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="homes" aria-labelledby="homes-title">
+          <header class="arc-era-header"><p class="era-time">约 2 万—7800 年前</p><h2 id="homes-title">取食、储藏与定居</h2><p>取食、制陶、储藏、建房在各地组合得不一样。要知道在哪儿留下来，先看水从哪来、吃的怎么处理、能不能留到下一季。</p><p class="era-observation">东亚留下陶器和竹席，西亚村落有早期粮仓，美洲人管理不同作物。各地留存的次序有交叠。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>制陶 · 植物编织 · 储粮设施营造 · 定居农事</span></p></header>
+          <ol class="arc-cases" aria-label="吃、储藏与安顿下来的史料节点">
+          <li class="arc-case" id="xianrendong" data-region="east" data-skills="tools food" data-trails="ceramics food-health">
+            <article aria-labelledby="xianrendong-title">
+              <p class="case-date">距今约 2 万–1.9 万年 <span class="case-place">江西仙人洞</span></p>
+              <h3 id="xianrendong-title">采猎人群也会烧制容器</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>泥土成器后可受热，研究者把部分烧痕与烹饪联系起来。</dd></div>
+                <div><dt>生活与社会</dt><dd>器具给采集和渔猎取得的食物增加处理方式。当地制陶出现在农业之前。</dd></div>
+                <div><dt>凭什么知道</dt><dd>这个范围来自陶片所在的层位。具体煮过什么不能只看火痕。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/22745428/">仙人洞原始研究 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="jomon" data-region="east" data-skills="tools food" data-trails="ceramics food-health">
+            <article aria-labelledby="jomon-title">
+              <p class="case-date">距今约 1.5 万年前起 <span class="case-place">日本早期绳文</span></p>
+              <h3 id="jomon-title">从锅壁残留找当时煮过的东西</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>部分陶片有炭化物和脂质残留。分子与同位素分析给出了加工水生食物的线索。</dd></div>
+                <div><dt>生活与社会</dt><dd>当地渔猎采集者可以借受热容器处理鱼等资源。这个用途有样品依据。</dd></div>
+                <div><dt>凭什么知道</dt><dd>研究涉及取样的陶器，其他陶器及其他地区的食物可能不同。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nature.com/articles/nature12109">陶器残留物原论文 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-route" href="everyday-skills.html#food">生活线·做饭与保存</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="dhra" data-region="west" data-skills="housing food" data-trails="food-health">
+            <article aria-labelledby="dhra-title">
+              <p class="case-date">距今约 11300–11175 年 <span class="case-place">约旦河谷 · Dhra’</span></p>
+              <h3 id="dhra-title">给存粮的地面留通风空间</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>把仓内地板抬高，让下方透气。研究者认为这也有助于防虫鼠。</dd></div>
+                <div><dt>生活与社会</dt><dd>有结构专门存放可以留到以后吃的食物，蕴含过季安排。储粮在植物充分驯化前已有实例。</dd></div>
+                <div><dt>凭什么知道</dt><dd>知道建仓，仍要找别的证据才知道粮归谁、怎样借还和分配。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://doi.org/10.1073/pnas.0812764106">粮仓发掘论文 ↗</a><a class="case-route" href="everyday-skills.html#food">生活线·做饭与保存</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><a class="case-industry" href="technique-ledger.html#trade-chain">今可对读 · 粮食储藏与仓库管理</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="jericho" data-region="west" data-skills="housing food" data-trails="water">
+            <article aria-labelledby="jericho-title">
+              <p class="case-date">公元前 9–8 千纪 <span class="case-place">约旦河谷 · 杰里科</span></p>
+              <h3 id="jericho-title">泉水让聚落可以长期停留</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>在常年泉旁形成永久聚落，留下石塔、墙和沟。</dd></div>
+                <div><dt>生活与社会</dt><dd>供水与长期占用土地会带来公共建造、维修和空间安排。</dd></div>
+                <div><dt>凭什么知道</dt><dd>墙和塔的形态还在，确切用途与主持建设的人仍有讨论。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/1687/">古耶利哥世界遗产档案 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="balsas" data-region="americas" data-skills="food tools" data-trails="food-health">
+            <article aria-labelledby="balsas-title">
+              <p class="case-date">距今约 8700 年 <span class="case-place">墨西哥巴尔萨斯河谷</span></p>
+              <h3 id="balsas-title">用当地植物形成另一条生计路线</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>磨石等器物上有玉米淀粉和南瓜植硅体，支持很早就有人加工这些植物。</dd></div>
+                <div><dt>生活与社会</dt><dd>当地人用可管理的作物拓展食物来源。可以与西亚谷物、东亚稻作并读。</dd></div>
+                <div><dt>凭什么知道</dt><dd>石器残留可以辨认部分作物，村落大小、土地归属和农事工时仍待查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/19307573/">玉米与南瓜残留物研究 ↗</a><a class="case-route" href="everyday-skills.html#gardening">生活线·种植与园艺</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="jingtoushan" data-region="east" data-skills="tools housing" data-trails="bamboo">
+            <article aria-labelledby="jingtoushan-title">
+              <p class="case-date">距今约 8300–7800 年 <span class="case-place">浙江余姚 · 井头山遗址</span></p>
+              <h3 id="jingtoushan-title">让细长的竹篾交错成一张席</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>中国丝绸博物馆记录了井头山出土的竹席。窄篾沿两个方向彼此交压，可以编成一大片可铺展的面。</dd></div>
+                <div><dt>生活与社会</dt><dd>席面能铺开和收起，使植物材料有了可移动的平面用途。一张席能否编得平整，取决于选料、排条和控制间距。</dd></div>
+                <div><dt>凭什么知道</dt><dd>年代是遗址断代，修复年报记录了出土编织物。席具体铺在哪里、谁负责制作和交换，现有实物还答不了。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.chinasilkmuseum.com/uploadfiles/2022/03/20220310150444039.pdf#page=30">中国丝绸博物馆 · 编织物修复年报 ↗</a><a href="https://www.sinoss.net/c/2021-03-29/560112.shtml">考古发掘介绍 ↗</a><a class="case-route" href="#trail-bamboo">串读·竹编</a><a class="case-industry" href="bamboo.html#jingtoushan">今可对读 · 篾材准备与编面</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>物资能留在一地，也能跨地方流动。下一段把矿源、粮账与砝码放在一起看。</p>
+            <nav aria-label="取食、储藏与定居章末导航"><a class="era-step" data-step="prev" href="#explore">← 上一阶段 · 材料探索</a><a class="era-step" data-step="next" href="#exchange">下一阶段 · 聚落、城市与交换 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="exchange" aria-labelledby="exchange-title">
+          <header class="arc-era-header"><p class="era-time">约公元前 7000–1900 年</p><h2 id="exchange-title">聚落、城市与交换</h2><p>住在同一片地方以后，人要处理用水、存粮和物件流动。工艺也开始为互不熟悉的人服务，要能量、能记，还要有人经手。</p><p class="era-observation">石材能跨地流动，城市也能组织水工、核对收发和采用相近的计量规格。看到流动要继续追谁参与，如何成交。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>木构与聚落水工 · 粮库记账 · 交易与度量衡</span></p></header>
+          <ol class="arc-cases" aria-label="从各家用具走到跨地交换的史料节点">
+          <li class="arc-case" id="obsidian" data-region="west" data-skills="trade tools" data-trails="trade metallurgy">
+            <article aria-labelledby="obsidian-title">
+              <p class="case-date">约公元前 7000–6300 年 <span class="case-place">安纳托利亚 · 恰塔霍裕克</span></p>
+              <h3 id="obsidian-title">石料走了六百多公里</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>把黑曜石样本的成分与矿源对照。少量当地遗物原料可追到东边六百多公里外。</dd></div>
+                <div><dt>生活与社会</dt><dd>聚落的工具材料来源可以超出步行采集圈，人与人之间有传递、带入或交换。</dd></div>
+                <div><dt>凭什么知道</dt><dd>成分能辨矿源。一次旅行、分段交换还是赠送，仅凭这些石刃无法判断。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.cambridge.org/core/journals/antiquity/article/eastern-anatolian-obsidians-at-catalhoyuk-and-the-reconfiguration-of-regional-interaction-in-the-early-ceramic-neolithic/F43C84ED4CE5A0910FE5938905D06BC5">黑曜石溯源论文 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="hemudu" data-region="east" data-skills="housing tools food" data-trails="wood water">
+            <article aria-labelledby="hemudu-title">
+              <p class="case-date">距今约 7000–5000 年 <span class="case-place">浙江余姚 · 河姆渡文化</span></p>
+              <h3 id="hemudu-title">一根梁的两头要接在不同地方</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>湿润低地的聚落留下木桩、梁件和不同形状的榫头。木屋结构要同时顾到木材方向、接合方式和地面水湿。</dd></div>
+                <div><dt>生活与社会</dt><dd>一家一户可以借相配的构件做较稳定的居住空间。加工顺序也要在开料与架设的人之间协调。</dd></div>
+                <div><dt>凭什么知道</dt><dd>一件梁头榫能说明加工形状，原来怎样配成整栋房还要对照桩列。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.chnmuseum.cn/portals/0/web/zt/202311hmdwh/">国博 · 河姆渡文化展 ↗</a><a href="wood.html#hemudu">读梁头榫及试配</a><a class="case-route" href="#trail-wood">串读·木作</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="modern-trades.html#material">今可对读 · 木构营造与木件装配</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="budj-bim" data-region="oceania" data-skills="housing food trade" data-trails="water">
+            <article aria-labelledby="budj-bim-title">
+              <p class="case-date">至少距今约 6600 年已有工程 <span class="case-place">澳大利亚东南部 · 布吉宾</span></p>
+              <h3 id="budj-bim-title">把熔岩地形改成可以管理的渔场</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>贡迪杰马拉人顺地势修筑水道、堰和池，引导、蓄养并捕捞短鳍鳗。</dd></div>
+                <div><dt>生活与社会</dt><dd>他们通过湿地水产取得食物并参与交换。管理水流与渔获需要世代积累，对本地经济和共同生活都有作用。</dd></div>
+                <div><dt>凭什么知道</dt><dd>年代来自特定鱼堰工程的考古证据。遗存与社区口述共同说明水系怎样被长期使用。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.budjbim.com.au/about-us/our-culture/">贡迪杰马拉社群 · 水产与传习 ↗</a><a href="https://www.dcceew.gov.au/parks-heritage/heritage/places/world/budj-bim">澳大利亚遗产资料 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="liangzhu" data-region="east" data-skills="housing food" data-trails="water">
+            <article aria-labelledby="liangzhu-title">
+              <p class="case-date">距今约 5100 年 <span class="case-place">浙江余杭 · 良渚</span></p>
+              <h3 id="liangzhu-title">从抬高一家的地面，到调节一片水域</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>城址周围的大坝、堤与沟渠改变水的走向。工程与城址、稻作地景相连。</dd></div>
+                <div><dt>生活与社会</dt><dd>用水变成多个聚落要处理的长期事务。工程尺度提示大量施工和维护劳动。</dd></div>
+                <div><dt>凭什么知道</dt><dd>发掘材料可追坝体、水系和年代，调工与分水的细则仍需另证。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5748178/">良渚水利考古论文 ↗</a><a href="../../001-disaster-governance-timeline/index.html#event/liangzhu-waterworks-3100-bce">对读良渚治水与聚落治理</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="technique-ledger.html#utilities">今可对读 · 水利工程建设与运行</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="uruk" data-region="west" data-skills="trade food writing" data-trails="trade info">
+            <article aria-labelledby="uruk-title">
+              <p class="case-date">约公元前 3100–2900 年 <span class="case-place">两河流域 · 很可能来自乌鲁克</span></p>
+              <h3 id="uruk-title">把发出去的粮写在泥板上</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>麦芽和大麦碎粒的记号与数目出现在同一块泥板。数量可以随记录交给另一人查。</dd></div>
+                <div><dt>生活与社会</dt><dd>机构有办法管理收发和核对粮食。大都会推测这件与神庙分配有关。</dd></div>
+                <div><dt>凭什么知道</dt><dd>泥板留下的是一种行政记录，发粮对象和市场价格仍要靠其他账目说明。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.metmuseum.org/art/collection/search/327385">大都会藏行政泥板 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-route" href="#trail-info">串读·信息与通信</a><a class="case-industry" href="modern-trades.html#logistics">今可对读 · 仓储收发与账物核对</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="harappa" data-region="west" data-skills="trade tools" data-trails="trade">
+            <article aria-labelledby="harappa-title">
+              <p class="case-date">公元前 2600–1900 年 <span class="case-place">印度河流域 · 哈拉帕城市阶段</span></p>
+              <h3 id="harappa-title">不同作坊能用可比的重量交货</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>遗址出土不同规格的方石砝码、印封与手工业遗存。称重和标记能帮助核对交割物。</dd></div>
+                <div><dt>生活与社会</dt><dd>珠饰等制品可以经过多个经手人。相近量制让分工与异地交易更方便。</dd></div>
+                <div><dt>凭什么知道</dt><dd>共同量制可以看见，贸易范围、定价和政治关系仍靠更多遗物推断。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.harappa.com/content/excavations-harappa-1994-1995-new-perspectives-indus-scripts-craft-activities-and-city">哈拉帕发掘团队记录 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="modern-trades.html#quality">今可对读 · 计量检定与检验</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>经手的人多了，哪些任务需要专人负责？下一段从工班、工坊与书信找线索。</p>
+            <nav aria-label="聚落、城市与交换章末导航"><a class="era-step" data-step="prev" href="#homes">← 上一阶段 · 取食、储藏与定居</a><a class="era-step" data-step="next" href="#public-works">下一阶段 · 公共工程与工坊 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="public-works" aria-labelledby="public-works-title">
+          <header class="arc-era-header"><p class="era-time">公元前 12 世纪—公元 9 世纪</p><h2 id="public-works-title">公共工程与工坊</h2><p>工程一大，工位会细分。水工程要有人每年维护，官营工坊要有人供料，旅行和交易要靠远处的人接到同一份消息。</p><p class="era-observation">王陵工班的实物工资、都江堰的水系、老官山织机模型和商人的书信，从不同侧面留下了跨人协作。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>官营营造与水利维护 · 制范冶铸 · 织机制作与备纱 · 食材储藏 · 商旅与雕版印工</span></p></header>
+          <ol class="arc-cases" aria-label="大型工程、专门工坊与文字交接的史料节点">
+          <li class="arc-case" id="strike" data-region="africa" data-skills="housing trade writing" data-trails="water">
+            <article aria-labelledby="strike-title">
+              <p class="case-date">公元前 12 世纪 <span class="case-place">埃及代尔麦地那</span></p>
+              <h3 id="strike-title">修王陵的人因口粮未到而停工</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>建造、装饰王陵的工班定期领取谷物。拉美西斯三世第 29 年有工人因口粮迟发而停工、提出要求。</dd></div>
+                <div><dt>生活与社会</dt><dd>专业工班靠持续供应生活物资维持。账目也让工人能指出哪些报酬没有兑现。</dd></div>
+                <div><dt>凭什么知道</dt><dd>纸草文书写这一工班的事件，不能视作当时各地劳动制度的全貌。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/">都灵埃及博物馆 · 罢工纸草 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="bronze-piece-mold" data-region="east" data-skills="tools industry" data-trails="metallurgy">
+            <article aria-labelledby="bronze-piece-mold-title">
+              <p class="case-date">公元前 12–11 世纪 · 商代晚期 <span class="case-place">河南安阳 · 殷墟孝民屯</span></p>
+              <h3 id="bronze-piece-mold-title">把器形和纹样分到几片陶范上</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>带纹饰的铜容器需要同时控制外形与内腔。工匠用几片陶范围出外形，配合内芯留出器壁空间，再浇铸、清理范缝。</dd></div>
+                <div><dt>生活与社会</dt><dd>宫廷礼器可以借专门作坊生产。制范、合范、熔铸和修整是能够交接的环节，器形与纹样也可以在浇铸前讨论和修正。</dd></div>
+                <div><dt>凭什么知道</dt><dd>孝民屯铸铜遗物发掘报告收录陶范等实物，馆藏研究介绍了合范与内芯。遗物可说明加工环节，具体由多少人、怎样分配工序仍要另查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://search.worldcat.org/zh-cn/title/1273962078">考古所发掘报告《安阳孝民屯（三）》书目 ↗</a><a href="https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552695.shtml">孝民屯陶范与商周铜器对读 ↗</a><a href="https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china">大都会艺术博物馆 · 合范与内芯 ↗</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><a class="case-industry" href="modern-trades.html#metal">今可对读 · 制模、铸造与加工</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="dujiangyan" data-region="east" data-skills="housing food" data-trails="water">
+            <article aria-labelledby="dujiangyan-title">
+              <p class="case-date">约公元前 256 年始建 <span class="case-place">四川成都平原 · 都江堰</span></p>
+              <h3 id="dujiangyan-title">借河流和地势分水、排沙</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>开渠引水，利用地势和河道分流。不同设施一起处理灌溉、排沙和洪水。</dd></div>
+                <div><dt>生活与社会</dt><dd>水利把田间生产和长期清淤、维护联系起来。工程随着后世扩建服务更大范围。</dd></div>
+                <div><dt>凭什么知道</dt><dd>现存系统经历史多次改修。选址、初建和现状各有年代。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/1001/">都江堰世界遗产档案 ↗</a><a href="../../001-disaster-governance-timeline/index.html#event/dujiangyan">对读都江堰的工程与治理</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="technique-ledger.html#utilities">今可对读 · 水利运行与维护</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="han-loom" data-region="east" data-skills="writing tools" data-trails="textile wood">
+            <article aria-labelledby="han-loom-title">
+              <p class="case-date">公元前 2 世纪后半叶 <span class="case-place">四川成都 · 老官山</span></p>
+              <h3 id="han-loom-title">脚踏选择一组经线，花纹可以重复</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>西汉墓的四台提花织机模型与整经、准备纬线的器具一起出土。复原实验可重演提综和织纹。</dd></div>
+                <div><dt>生活与社会</dt><dd>花纹设计、备纱、组织机器动作成为可以分开传递的活。</dd></div>
+                <div><dt>凭什么知道</dt><dd>它能证早期提花技术和分工线索。原织物产量与交易去处要另查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://doi.org/10.15184/aqy.2016.267">老官山发掘团队论文 ↗</a><a href="textile.html#han">读纺织时间线</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-route" href="#trail-wood">串读·木作</a><a class="case-industry" href="technique-ledger.html#textile-chain">今可对读 · 纺织跟单、备纱与织造</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="iron-casting" data-region="east" data-skills="tools food industry" data-trails="metallurgy">
+            <article aria-labelledby="iron-casting-title">
+              <p class="case-date">西汉中叶至东汉早期 <span class="case-place">河南郑州古荥 · 官营冶铁工场</span></p>
+              <h3 id="iron-casting-title">铁农具背后出现成套的炉、范和工场</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>农具要能反复供给。战国以来铸铁和范铸发展，到汉代，古荥工场把备矿、筑炉冶炼、制范和铸件组织在同一生产地点。</dd></div>
+                <div><dt>生活与社会</dt><dd>农业和日用器具获得较稳定的铁料与器件供应。大工场还需要有人看炉况、准备模具、处理成品，官营标记能帮助辨认生产出处。</dd></div>
+                <div><dt>凭什么知道</dt><dd>古荥遗址发掘出炉基、矿石、生铁、陶模和带铭文的遗物。国家博物馆另藏西汉带作坊标记的铁器陶范。两处材料可对读，单处遗址无法还原各地的农具产量和分配。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.zhengzhou.gov.cn/view22/6631970.jhtml">古荥汉代冶铁遗址博物馆 · 炉、陶模与铁器 ↗</a><a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211026_251836.shtml">中国国家博物馆藏铁器陶范 ↗</a><a href="https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail3.html">中国国家博物馆 · 春秋战国铁农具陈列 ↗</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><a class="case-industry" href="modern-trades.html#metal">今可对读 · 炉前操作、制模与金属加工</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="sogdian" data-region="cross east west" data-skills="trade writing" data-trails="trade info">
+            <article aria-labelledby="sogdian-title">
+              <p class="case-date">约公元 312–313 年 <span class="case-place">河西走廊至中亚 · 粟特书信</span></p>
+              <h3 id="sogdian-title">走得远，订单与消息要能传回来</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>敦煌附近保存一批粟特语纸信。商人及家庭用书信传递消息，有的寄往撒马尔罕一带。</dd></div>
+                <div><dt>生活与社会</dt><dd>跨地经营依赖书信、熟人网络和经手者。离家人的消息同货物流动一样重要。</dd></div>
+                <div><dt>凭什么知道</dt><dd>这是少数存信，部分没有送达，行程和交易总量需另外查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://sogdians.si.edu/ancient-letters/">史密森学会 · 粟特古信 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-route" href="#trail-info">串读·信息与通信</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="tikal" data-region="americas" data-skills="housing food tools" data-trails="water">
+            <article aria-labelledby="tikal-title">
+              <p class="case-date">公元 4–9 世纪 · 玛雅古典期 <span class="case-place">危地马拉 · 玛雅蒂卡尔</span></p>
+              <h3 id="tikal-title">用蓄水与过滤应对季节缺水</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>城中蓄水池承接雨水。研究组在一个水库的沉积里识别出外来的沸石和石英，提出曾用作过滤材料。</dd></div>
+                <div><dt>生活与社会</dt><dd>蓄水让蒂卡尔居民在干季也有水可取，支撑了城市的长期居住。修建水库、取得滤料和维护水路，都关系到这项供水能否持续。</dd></div>
+                <div><dt>凭什么知道</dt><dd>这是科连塔尔一处水库的沉积证据，整套滤器结构及其他水库做法仍待考。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://doi.org/10.1038/s41598-020-75023-7">水库沉积物考古论文 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="everyday-skills.html#water">今可对读 · 公共给水与水质监测</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="qimin-preserves" data-region="east" data-skills="food writing" data-trails="food-health">
+            <article aria-labelledby="qimin-preserves-title">
+              <p class="case-date">6 世纪 <span class="case-place">中国北方 · 贾思勰《齐民要术》卷九</span></p>
+              <h3 id="qimin-preserves-title">把留菜过冬的经验写成可查的篇目</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>鲜菜有收获季，也有缺菜的时候。《齐民要术》卷九将作菹与生菜储藏收入同一篇，按菜种和保存需要整理做法。</dd></div>
+                <div><dt>生活与社会</dt><dd>识字的读者可以据书参照备料和储藏，日常做饭也多了安排季节的办法。辨认原料、判断保存后还能否食用，今天仍是食品加工岗位面对的问题。</dd></div>
+                <div><dt>凭什么知道</dt><dd>卷九存有《作菹、藏生菜法》。书记录实践与作者的见闻，某种做法在多少家庭采用、保存是否合格，不能只凭一部农书判断。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://ctext.org/wiki.pl?chapter=75594&amp;if=gb">《齐民要术》卷九原文 ↗</a><a href="https://upload.wikimedia.org/wikipedia/commons/8/8f/NLC511-023031404016026-25680_%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93_%E9%99%84%E9%9B%9C%E8%AA%AA_%E4%BA%8C.pdf#page=85">国家图书馆藏本卷九书影 ↗</a><a href="everyday-skills.html#food-winter-vegetables">读季节与家庭储藏</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><span class="case-industry">今可对读 · 食材验收、加工与储存</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="belitung" data-region="southeast east cross" data-skills="trade tools" data-trails="ceramics trade">
+            <article aria-labelledby="belitung-title">
+              <p class="case-date">9 世纪 · 船货有 826 年款识 <span class="case-place">印度尼西亚勿里洞岛附近</span></p>
+              <h3 id="belitung-title">陶器成批出窑，还要装船过海</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>沉船上保留成批中国陶瓷，其中一只长沙窑碗带有可读作 826 年的款识。</dd></div>
+                <div><dt>生活与社会</dt><dd>一件器物能从内陆窑场走到东南亚海域。批量货物的出现让人追问谁收货、谁装船、谁承担途中损失。</dd></div>
+                <div><dt>凭什么知道</dt><dd>碗上的日期给沉船年代划出最早界限。船从哪起航、原来要开去哪，还须与其他物证和文献对读。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://archive.asia.si.edu/Shipwrecked/downloads/03WilsonFlecker.pdf#page=3">史密森学会 · 沉船船货与测年 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="modern-trades.html#logistics">今可对读 · 港口理货与装卸</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="diamond" data-region="east" data-skills="writing trade" data-trails="print">
+            <article aria-labelledby="diamond-title">
+              <p class="case-date">公元 868 年 <span class="case-place">唐代 · 敦煌藏经洞留存</span></p>
+              <h3 id="diamond-title">把经文刻成版，一页页印出来</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>《金刚经》印卷有纪年和出资施印的刊记，多张纸印好后接成一卷。</dd></div>
+                <div><dt>生活与社会</dt><dd>出资、刻版、印刷和散发可以分由不同的人完成。同版经文可印出多份传播。</dd></div>
+                <div><dt>凭什么知道</dt><dd>现存卷子及题记直接可读，原先一共印了几份、给了谁仍待查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/">国际敦煌项目 · 原卷 ↗</a><a href="print.html">接到手工印刷</a><a class="case-route" href="#trail-print">串读·造纸与印刷</a><a class="case-industry" href="technique-ledger.html#printing">今可对读 · 印前制版与印刷</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>书信和印本可以让消息离开做事现场。下一段并读港口怎样运物、印刷怎样传书。</p>
+            <nav aria-label="公共工程与工坊章末导航"><a class="era-step" data-step="prev" href="#exchange">← 上一阶段 · 聚落、城市与交换</a><a class="era-step" data-step="next" href="#ports">下一阶段 · 港口与知识传播 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="ports" aria-labelledby="ports-title">
+          <header class="arc-era-header"><p class="era-time">10—17 世纪</p><h2 id="ports-title">港口与知识传播</h2><p>工匠做出来的东西想走得更远，需要路、港口、经手人和可复制的知识。手工业的利润、公共设施和征发劳动也会在同一张网络上出现。</p><p class="era-observation">有的城市靠港口与税务，有的内陆聚落通过多站转手进入远洋市场。相同物品到达的地方未必共享同一制度。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>港口市舶与仓储 · 木作与竹作分工 · 活字出版与珠算对账 · 采矿冶炼与铸币</span></p></header>
+          <ol class="arc-cases" aria-label="港口、行路与知识复制的史料节点">
+          <li class="arc-case" id="quanzhou" data-region="east cross" data-skills="trade housing tools" data-trails="ceramics trade">
+            <article aria-labelledby="quanzhou-title">
+              <p class="case-date">10–14 世纪 <span class="case-place">中国东南海岸 · 泉州</span></p>
+              <h3 id="quanzhou-title">让窑场和山里的货接上海船</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>窑场、冶铁遗址、桥、码头与市舶管理设施构成水陆通道。</dd></div>
+                <div><dt>生活与社会</dt><dd>工匠、船运、商人和官署各自参与一件货的流动。贸易改变港口的工作与人口联系。</dd></div>
+                <div><dt>凭什么知道</dt><dd>遗址能定位物资和管理节点。某件货的售价与实际路线仍要对照商账或沉船。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/1561/">泉州世界遗产档案 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="modern-trades.html#logistics">今可对读 · 港口理货与仓储</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="zimbabwe" data-region="africa cross" data-skills="housing trade tools" data-trails="trade">
+            <article aria-labelledby="zimbabwe-title">
+              <p class="case-date">11–15 世纪 <span class="case-place">南部非洲 · 大津巴布韦</span></p>
+              <h3 id="zimbabwe-title">内陆石城也接得上印度洋货物</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>巨大的石墙以本地花岗岩干砌。遗址也有来自远方的陶瓷与玻璃珠等物品。</dd></div>
+                <div><dt>生活与社会</dt><dd>本地建造和生计能与远方商品网络同时存在。一件货在多个地方转手，也能走到内陆。</dd></div>
+                <div><dt>凭什么知道</dt><dd>外来物品能证明流动，谁建城、货物怎样转手要靠不同证据。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/364/">大津巴布韦遗址档案 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="yingzao" data-region="east" data-skills="housing writing tools" data-trails="wood bamboo water">
+            <article aria-labelledby="yingzao-title">
+              <p class="case-date">1103 年付梓 <span class="case-place">北宋 · 《营造法式》</span></p>
+              <h3 id="yingzao-title">让画样、开料和核工的人共用尺度</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>用材分、料例、功限与图样记录官营建造。书里把大木作与竹作等分开记，竹作一节写了怎样用经纬交编成隔壁。</dd></div>
+                <div><dt>生活与社会</dt><dd>不同工种能对接部件，管理者也有据可估工计料。技术标准同时改变工匠与管理者的工作。</dd></div>
+                <div><dt>凭什么知道</dt><dd>故宫著录的是后世摹抄本。个别工地以什么方式执行仍要查工程材料。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.dpm.org.cn/ancient/mingqing/149329.html">故宫藏《营造法式》 ↗</a><a href="https://www.shidianguji.com/book/JZ004/chapter/1l6pcmzpf17oi">卷十二·竹作制度 ↗</a><a href="wood.html#module">读共同尺度</a><a class="case-route" href="#trail-wood">串读·木作</a><a class="case-route" href="#trail-bamboo">串读·竹编</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="technique-ledger.html#making">今可对读 · 工程制图、备料与装配</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="jikji" data-region="east" data-skills="writing trade" data-trails="print">
+            <article aria-labelledby="jikji-title">
+              <p class="case-date">1377 年 <span class="case-place">高丽 · 清州</span></p>
+              <h3 id="jikji-title">用活字排出一部书，也能继续用木版</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>兴德寺以金属活字印《直指》，同书次年另有木版。两种办法可以在同一传播需求下并行。</dd></div>
+                <div><dt>生活与社会</dt><dd>字模可拆开再排，木版能保存整页反复印。工坊会按资金、印次、字库和使用习惯选办法。</dd></div>
+                <div><dt>凭什么知道</dt><dd>版别与题记有证据，一种办法当时用了多少、读者如何取得书仍待查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests">《直指》实物档案 ↗</a><a class="case-route" href="#trail-print">串读·造纸与印刷</a><a class="case-industry" href="technique-ledger.html#printing">今可对读 · 排版与印前制作</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="gutenberg" data-region="europe" data-skills="writing trade" data-trails="print">
+            <article aria-labelledby="gutenberg-title">
+              <p class="case-date">约 1455 年 <span class="case-place">欧洲 · 美因茨</span></p>
+              <h3 id="gutenberg-title">让金属字能反复排进不同的版</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>《古腾堡圣经》保存了活字排印的效果。相同规范的金属字、油墨和印压设备一起使长篇书可以复印。</dd></div>
+                <div><dt>生活与社会</dt><dd>铸字、排版、印刷和装订需要协作，刊本可以进入更广的书籍流通。</dd></div>
+                <div><dt>凭什么知道</dt><dd>存世刊本和约略印数有据，阅读是否普及仍要看价格、学校和识字资料。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html">美国国会图书馆 · 馆藏本 ↗</a><a class="case-route" href="#trail-print">串读·造纸与印刷</a><a class="case-industry" href="technique-ledger.html#printing">今可对读 · 出版排版、印刷与装订</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="inca" data-region="americas" data-skills="housing trade food" data-trails="trade">
+            <article aria-labelledby="inca-title">
+              <p class="case-date">15 世纪扩展至高峰 <span class="case-place">南美安第斯 · 印加道路系统</span></p>
+              <h3 id="inca-title">用道路、仓库和驿站接起来</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>把早有的道路并入跨山地网络，配桥、仓库与停驻点。</dd></div>
+                <div><dt>生活与社会</dt><dd>人、物资和命令可以在高山和谷地之间流动。修路和供给也是国家与地方社区之间的事务。</dd></div>
+                <div><dt>凭什么知道</dt><dd>现存道路有不同年代，各段服务的群体、用途和维护方式要分地点查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/1459/">安第斯道路遗产档案 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="technique-ledger.html#trade-chain">今可对读 · 道路设施养护与物资转运</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="potosi" data-region="americas cross" data-skills="tools trade housing" data-trails="trade metallurgy">
+            <article aria-labelledby="potosi-title">
+              <p class="case-date">16 世纪后半叶起 <span class="case-place">今玻利维亚 · 波托西</span></p>
+              <h3 id="potosi-title">银要出山，水和劳工也得进山</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>矿井、蓄水库、动力磨坊、冶炼和铸币把开采与货币连成一条线。</dd></div>
+                <div><dt>生活与社会</dt><dd>白银进入跨洲经济，殖民强制劳役让许多原住民承担矿山劳动。产量扩大和劳动负担落到不同人身上。</dd></div>
+                <div><dt>凭什么知道</dt><dd>遗址和制度文书能追一些环节，也要找工资、税赋和工人记录对读。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://whc.unesco.org/en/list/420/">波托西世界遗产档案 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><span class="case-industry">今可对读 · 采矿与冶金</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="cheng-dawei" data-region="east" data-skills="trade writing" data-trails="info">
+            <article aria-labelledby="cheng-dawei-title">
+              <p class="case-date">1592 年编成 <span class="case-place">中国明代徽州 · 程大位《算法统宗》</span></p>
+              <h3 id="cheng-dawei-title">把算盘口诀和算题留下来，别人也能复算</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>商贸中常要算数量、钱款和折算。程大位把珠算图、口诀和题目编进算书，让读者可以按步骤练习和重算。</dd></div>
+                <div><dt>生活与社会</dt><dd>账房、商人和学习者可以借同一套规则交接算账方法。到了后来，算书还有便于其他读者理解的训点本，留下知识再传播的痕迹。</dd></div>
+                <div><dt>凭什么知道</dt><dd>国家博物馆说明 1592 年的成书年代。京都大学藏有 1675 年带训点的七册本，为后续流传的实物。书能说明怎样教与学，各地商铺的使用频率需要账册证明。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://en.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/161120Chines-Epic/">中国国家博物馆 · 程大位与算书 ↗</a><a href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00000161">京都大学藏 1675 年《新编直指筭法统宗》 ↗</a><a href="observation.html#abacus">读算盘、算书与复算</a><a class="case-route" href="#trail-info">串读·信息与通信</a><a class="case-industry" href="modern-trades.html#logistics">今可对读 · 账物核对与数量复核</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>器物和知识走远后，生产地点也可能变化。往下看动力与厂房怎样改变人在哪里、何时做工。</p>
+            <nav aria-label="港口与知识传播章末导航"><a class="era-step" data-step="prev" href="#public-works">← 上一阶段 · 公共工程与工坊</a><a class="era-step" data-step="next" href="#factory">下一阶段 · 工厂与城市生活 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="factory" aria-labelledby="factory-title">
+          <header class="arc-era-header"><p class="era-time">18 世纪后半叶—20 世纪前半叶</p><h2 id="factory-title">工厂与城市生活</h2><p>机器一旦连续运行，动力、材料、工时和人手都要按同一节奏安排。工厂带来工资与商品，也带来轮班、住房、劳工争议。城市建筑则要接到市政网络。</p><p class="era-observation">把生产记录与工人的住宿、工资和抗议放在一起，才能判断技术给谁带来便利，谁承担代价。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>机器纺织与工厂班组 · 蒸汽机修与电气安装 · 批量炼钢与检验 · 电报收发 · 市政工程、卫生陶瓷与乳品加工</span></p></header>
+          <ol class="arc-cases" aria-label="工厂、工资与城市公共服务的史料节点">
+          <li class="arc-case" id="arkwright" data-region="europe" data-skills="tools writing industry" data-trails="textile machine energy">
+            <article aria-labelledby="arkwright-title">
+              <p class="case-date">1775 年实物 <span class="case-place">英国克罗姆福德 · 水力纺纱</span></p>
+              <h3 id="arkwright-title">把多锭纺纱集中到有动力的厂房</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>用水力带动滚轮牵伸和多锭纺纱，开松、梳理、纺纱可由不同设备接续。</dd></div>
+                <div><dt>生活与社会</dt><dd>人围着动力和机器来分工，出现备料、值机和修机等不同任务。</dd></div>
+                <div><dt>凭什么知道</dt><dd>一台馆藏机器能解释牵伸与供能。行业产量和工人待遇需另查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co44832/arkwrights-water-frame-1775">英国科学博物馆群 · 水力纺纱机 ↗</a><a href="textile.html#water-frame">读纺织工厂的发展</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-route" href="#trail-machine">串读·机械</a><a class="case-route" href="#trail-energy">串读·能源与动力</a><a class="case-industry" href="technique-ledger.html#textile-chain">今可对读 · 纺纱操作与机修</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="watt-engine" data-region="europe" data-skills="tools industry energy" data-trails="energy">
+            <article aria-labelledby="watt-engine-title">
+              <p class="case-date">1788 年实物 <span class="case-place">英国伯明翰 · 博尔顿的索霍工场</span></p>
+              <h3 id="watt-engine-title">蒸汽机转起来，工场可以少依赖河流</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>水力取决于河道与来水。瓦特让蒸汽在单独的冷凝器里冷却，气缸可以保持较热以减少耗热。博尔顿和瓦特把往复运动变成转动，使同一台蒸汽机能带动多台生产机器。</dd></div>
+                <div><dt>生活与社会</dt><dd>有燃料、用水与设备条件的地方，工厂选址多了一种可能。工场也要有人供汽、照管传动和检修，让动力连续交给机台。</dd></div>
+                <div><dt>凭什么知道</dt><dd>科学博物馆群保留 1788 年的索霍工场抛光动力机。实物能说明蒸汽动力进入该工场，水力在其他地区和行业持续使用了多久，要分地查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788-beam-engine-steam-engine">英国科学博物馆群藏博尔顿与瓦特旋转式蒸汽机 ↗</a><a href="technique-ledger.html#machine">看动力设备与机台交接</a><a class="case-route" href="#trail-energy">串读·能源与动力</a><a class="case-industry" href="modern-trades.html#installation">今可对读 · 锅炉与动力设备运行、机修</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="lowell" data-region="americas" data-skills="writing industry trade" data-trails="textile">
+            <article aria-labelledby="lowell-title">
+              <p class="case-date">1830 年代 <span class="case-place">美国马萨诸塞州 · 洛厄尔</span></p>
+              <h3 id="lowell-title">工厂钟也安排了女工的日常</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>公司把动力厂房、工位和宿舍组织在一起。机器连续运转，需要按班到岗。</dd></div>
+                <div><dt>生活与社会</dt><dd>年轻女工能获得工资，也须应对长工时和宿舍规则。1830 年代工人曾因降薪和住宿费等组织抗议。</dd></div>
+                <div><dt>凭什么知道</dt><dd>这是洛厄尔个案，待遇和抗议成效要看具体企业与阶段。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nps.gov/articles/000/early-strikes-in-lowell.htm">美国国家公园管理局 · 女工与罢工 ↗</a><a href="textile.html#lowell">看工厂里和工厂外的生活</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-industry" href="textile-handoff.html#roles">今可对读 · 纺织生产与班组组织</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="london" data-region="europe" data-skills="housing industry" data-trails="water food-health">
+            <article aria-labelledby="london-title">
+              <p class="case-date">1858 年起 <span class="case-place">英国伦敦 · 排污工程</span></p>
+              <h3 id="london-title">一家排水，变成全城要接起来的网</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>人口与家庭用水增加后，市政组织修砖拱主管、泵站，让排水进入大型工程。</dd></div>
+                <div><dt>生活与社会</dt><dd>住宅卫生开始依赖跨户设施与维护。工程需要砖工、掘工、泵站值守等接力。</dd></div>
+                <div><dt>凭什么知道</dt><dd>馆藏施工图和地图能定位项目，水质与健康变化要分时间和地点核对。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/">伦敦博物馆 · 地图与工程资料 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-route" href="everyday-skills.html#water">生活线·用水与清洁</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><a class="case-industry" href="technique-ledger.html#utilities">今可对读 · 市政排水施工与管网维护</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="bessemer" data-region="europe" data-skills="tools industry" data-trails="metallurgy">
+            <article aria-labelledby="bessemer-title">
+              <p class="case-date">1865 年试验转炉 <span class="case-place">英国巴罗因弗内斯 · 巴罗钢铁厂</span></p>
+              <h3 id="bessemer-title">炼钢从少量加工走到转炉批量生产</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>铁路等行业消耗大量钢材。贝塞麦法用空气吹过铁水，使碳等成分氧化，以较快的节奏得到一炉钢。原料成分和终点判断会影响成品。</dd></div>
+                <div><dt>生活与社会</dt><dd>大批钢材让铁路等工程更容易持续采购，也让炼钢工序分出供料、炉前操作、成分检验与后道轧制。</dd></div>
+                <div><dt>凭什么知道</dt><dd>英国科学博物馆群保存巴罗厂 1865 年试验用转炉及来源记录。它能证明该厂当年的实践，成本、产量和各地采用时间需要生产档案。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co19568">英国科学博物馆群藏 1865 年贝塞麦试验转炉 ↗</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><a class="case-industry" href="modern-trades.html#quality">今可对读 · 炉前冶炼、材料取样与检验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="telegraph-atlantic" data-region="cross europe americas" data-skills="trade writing industry" data-trails="info">
+            <article aria-labelledby="telegraph-atlantic-title">
+              <p class="case-date">1865–1866 年 <span class="case-place">法国巴黎与北大西洋 · 电报协定及海缆</span></p>
+              <h3 id="telegraph-atlantic-title">消息先于船抵达，还得能在多地交接</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>跨境通信需要线路和共同的转发规则。1865 年巴黎协定处理国际电报的协作，1866 年跨大西洋海缆则为欧美电报提供了较持久的物理线路。</dd></div>
+                <div><dt>生活与社会</dt><dd>能使用电报的商社、新闻机构和政府可更快获知远方消息。报务、收发转递、线缆铺设和故障检修逐渐成为专门工作。</dd></div>
+                <div><dt>凭什么知道</dt><dd>国际电信联盟藏巴黎协定及业务规则原件影印，英国科学博物馆群藏 1866 年海缆宣传印页。两件史料各自说明制度与线路，普通家庭能否用得起要另查资费与使用记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.1.43.fr.200.pdf#page=2">国际电信联盟藏 1865 年电报协定原文 ↗</a><a href="https://collection.sciencemuseumgroup.org.uk/objects/co8062899/the-atlantic-telegraph-broadsheet-1866">英国科学博物馆群藏 1866 年海缆印页 ↗</a><a href="everyday-skills.html#postal">对读邮递中的收寄与转运</a><a class="case-route" href="#trail-info">串读·信息与通信</a><span class="case-industry">今可对读 · 报务、通信线路施工与维护</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="yangshi-lei" data-region="east" data-skills="housing tools" data-trails="water">
+            <article aria-labelledby="yangshi-lei-title">
+              <p class="case-date">1874 年初 · 清同治末 <span class="case-place">北京圆明园 · 九洲清晏殿拟修</span></p>
+              <h3 id="yangshi-lei-title">用能揭顶的烫样审看室内方案</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>重修九洲清晏殿时，样式房留下草图和能打开看内部的缩尺模型。把图样、烫样与宫廷旨意并读，可以追到调整窗户和室内隔断的方案。</dd></div>
+                <div><dt>生活与社会</dt><dd>审看方案的人可以在开工前指出想改的位置。画图、做样与审定因此有了先后，后续工匠也可以照着确定的部位讨论怎样施工。</dd></div>
+                <div><dt>凭什么知道</dt><dd>模型现藏故宫，草图为国家图书馆样式雷图档 005 包 033 号。两者和档案反映设计往返，原定重修方案后来未能实施。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.dpm.org.cn/Uploads/File/2019/09/19/u5d82f1895f692.pdf#page=2">故宫博物院 · 烫样及样式雷原图研究 ↗</a><a href="structures.html#scale-model">对读模型与图档</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="modern-trades.html#installation">今可对读 · 图纸、施工与验收的交接</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="public-electricity" data-region="americas" data-skills="industry energy" data-trails="energy">
+            <article aria-labelledby="public-electricity-title">
+              <p class="case-date">1882 年投运 <span class="case-place">美国纽约 · 珍珠街电站</span></p>
+              <h3 id="public-electricity-title">灯泡要成为日常照明，先得把电送到用户</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>试验室能点亮灯，只解决了发光。珍珠街商业电站把集中发电、线路和用户端照明接在一起，向附近街区供应电力。</dd></div>
+                <div><dt>生活与社会</dt><dd>接入的店铺和办公室可以持续购买照明服务。发电值守、线路铺设、室内安装与故障维修也成为不同的工作。</dd></div>
+                <div><dt>凭什么知道</dt><dd>美国国家公园管理局记录了 1882 年珍珠街投运及服务范围。它能说明一个街区的接入，比较灯油、燃气与电灯在家庭中的普及要另查账单和电网资料。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nps.gov/edis/learn/historyculture/edison-biography.htm">美国国家公园管理局 · 门洛帕克与珍珠街供电史料 ↗</a><a href="everyday-skills.html#lighting-electric">对读 1879 年的电灯演示</a><a class="case-route" href="#trail-energy">串读·能源与动力</a><a class="case-industry" href="modern-trades.html#installation">今可对读 · 电站运行、线路施工与用户电工</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="sanitary-earthenware" data-region="europe" data-skills="industry housing tools" data-trails="ceramics">
+            <article aria-labelledby="sanitary-earthenware-title">
+              <p class="case-date">1884–1888 年 <span class="case-place">英国斯塔福德郡 · 特怀福德的卫生陶器</span></p>
+              <h3 id="sanitary-earthenware-title">把包在木柜里的便器改成独立陶件</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>1884 年，特怀福德推出独立式陶质便器 Unitas。英国国家档案馆还保存这家厂商在 1888 年登记的另一款冲洗式便器图。</dd></div>
+                <div><dt>生活与社会</dt><dd>器身露出后，原先木柜内难看见的位置更容易检查与清洁。不同款式也把陶器的造型和接入给排水的使用要求放到了同一件产品上。</dd></div>
+                <div><dt>凭什么知道</dt><dd>注册图和厂商广告能说明产品结构与设计目的。早期车间怎样成形、各住户何时采用和实际清洁效果，仍需厂档和使用记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/">英国国家档案馆 · 便器注册图 COPY 1/927 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-industry" href="#ceramic-production">今可对读 · 卫生陶瓷设计与检验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="shanghai" data-region="east" data-skills="writing industry trade" data-trails="textile">
+            <article aria-labelledby="shanghai-title">
+              <p class="case-date">约 1890 年起 <span class="case-place">中国上海 · 机器织布局及后继厂</span></p>
+              <h3 id="shanghai-title">工厂开始按原料、机器、班组和账表运行</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>沿江厂房定期处理原棉、纱线和布匹，也要进设备、管成本、发工资。</dd></div>
+                <div><dt>生活与社会</dt><dd>工厂带来按班组工作和城市就业。史料能追培训、工伤、工资和工会活动。</dd></div>
+                <div><dt>凭什么知道</dt><dd>上海市档案馆列有多厂账表与名册，工厂之间不能用同一组数据概括。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.shda.gov.cn/daly/gczn/202509/t20250919_74642.html">上海纺织企业档案指南 ↗</a><a href="textile.html#shanghai">读上海纺织现场</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-industry" href="textile-handoff.html#roles">今可对读 · 纺织生产、批次管理与验布</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="reinforced-concrete" data-region="americas" data-skills="housing industry" data-trails="water">
+            <article aria-labelledby="reinforced-concrete-title">
+              <p class="case-date">1905 年 <span class="case-place">美国底特律 · 帕卡德汽车厂第 10 厂房</span></p>
+              <h3 id="reinforced-concrete-title">用钢筋混凝土框架给车间留出更多窗面</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>建筑师阿尔伯特·卡恩与工程师朱利叶斯·卡恩合作设计新厂房，采用朱利叶斯开发的钢筋混凝土体系。框架让柱间距离可增大，外墙也能留更多空间开窗。</dd></div>
+                <div><dt>生活与社会</dt><dd>车间能得到更多自然光，柱子的位置也影响设备怎么摆。建筑布置、结构体系和专用加固件的供给，要从设计阶段就互相核对。</dd></div>
+                <div><dt>凭什么知道</dt><dd>美国历史工程记录整理了两人的合作、结构与采光特点。实际施工班组怎样交接，以及工人的使用感受，还须工地记录和当事人材料。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3300/ca3339/data/ca3339data.pdf#page=26">美国国会图书馆 · 厂房设计与采光档案 ↗</a><a href="https://tile.loc.gov/storage-services/master/pnp/habshaer/mo/mo1900/mo1991/data/mo1991data.pdf#page=17">美国历史工程记录 · 卡恩混凝土体系 ↗</a><a class="case-route" href="#trail-water">串读·营造与水利</a><a class="case-industry" href="skills-handoff.html#roles">今可对读 · 建筑、安装与运行的交接</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="food-pasteurization" data-region="americas" data-skills="food industry" data-trails="food-health">
+            <article aria-labelledby="food-pasteurization-title">
+              <p class="case-date">1907–1914 年 <span class="case-place">美国纽约 · 谢菲尔德乳品厂</span></p>
+              <h3 id="food-pasteurization-title">把散装牛奶的卫生问题带进加工流程</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>牛奶进入城市后要经历收运、处理和分装。谢菲尔德工厂把巴氏处理纳入工厂流程，让处理和灌装能够分段组织并持续运行。</dd></div>
+                <div><dt>生活与社会</dt><dd>城市消费者更有条件买到经过受控处理的瓶装奶。乳品厂要把原料验收、设备操作、灌装与卫生检验交给不同工位。</dd></div>
+                <div><dt>凭什么知道</dt><dd>美国国会图书馆收藏的工程档案记有公司 1907 年在曼哈顿建设的工厂，以及 1914 年完工的布朗克斯厂和它的工序。消费者能否负担、城市健康怎样变化，要另查价格和卫生档案。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1600/ny1699/data/ny1699data.pdf#page=18">美国国会图书馆 · 乳品厂工程档案原件 ↗</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><a class="case-industry" href="modern-trades.html#quality">今可对读 · 乳品加工、灌装与质量检验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="toyoda" data-region="east" data-skills="tools writing industry" data-trails="textile machine">
+            <article aria-labelledby="toyoda-title">
+              <p class="case-date">1924 年 <span class="case-place">日本 · 丰田 G 型自动织机</span></p>
+              <h3 id="toyoda-title">纬纱要续上，织机可以少停一次</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>在织机运行时换梭补纬，减少人工停机再开动。</dd></div>
+                <div><dt>生活与社会</dt><dd>车间更倚赖备料、观察断线和维护设备。机器专利还可以跨国许可。</dd></div>
+                <div><dt>凭什么知道</dt><dd>厂方记录支持机制与许可事实，产能和实际工作节奏要看车间记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.toyota-industries.com/company/history/toyoda_sakichi/">丰田自动织机档案 ↗</a><a href="textile.html#toyoda">在纺织线上比较自动换梭</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-route" href="#trail-machine">串读·机械</a><a class="case-industry" href="technique-ledger.html#textile-chain">今可对读 · 织机操作与设备维护</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>机器能在同一厂里重复加工，下一段看规格、货箱和质量怎样交给别处的人。</p>
+            <nav aria-label="工厂与城市生活章末导航"><a class="era-step" data-step="prev" href="#ports">← 上一阶段 · 港口与知识传播</a><a class="era-step" data-step="next" href="#standards">下一阶段 · 标准与跨地制造 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="standards" aria-labelledby="standards-title">
+          <header class="arc-era-header"><p class="era-time">1950—1990 年代</p><h2 id="standards-title">标准与跨地制造</h2><p>大量商品和部件在不同国家生产，需要统一的接口、稳定的运输与可复核的质量。生产同一件东西的人可能从未在同一间厂房见面。</p><p class="era-observation">程序可以跨机台交接，货箱可以在运输方式间换装，芯片的设计和制造也可以分别由不同企业承担。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>数控加工与质量检验 · 竹木工艺厂分工 · 集装箱联运与商品编码 · 芯片代工与计算机组版 · 连铸轧制 · 电力调度 · 药品检验</span></p></header>
+          <ol class="arc-cases" aria-label="标准、物流与跨地制造的史料节点">
+          <li class="arc-case" id="nc" data-region="americas" data-skills="tools industry" data-trails="machine info">
+            <article aria-labelledby="nc-title">
+              <p class="case-date">1952 年 <span class="case-place">美国 · MIT 数控铣床</span></p>
+              <h3 id="nc-title">用纸带把图纸要求交给机床</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>把所需加工路径转成数值，由穿孔纸带传给控制系统，机床执行运动。</dd></div>
+                <div><dt>生活与社会</dt><dd>机工工作扩展到准备指令、装夹和验尺寸。图纸与实际部件之间多了一道可保存的信息。</dd></div>
+                <div><dt>凭什么知道</dt><dd>这是早期数控演示实例。各国何时普及、各厂怎样分工须另查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://cdn.libraries.mit.edu/dissemination/diponline/AC0069_NewReleases/NewsRelease_1950/AC0069_1952/AC0069_195208_005.pdf#page=1">MIT 原始档案 ↗</a><a href="modern-trades.html#metal">看今天的车工和装配</a><a class="case-route" href="#trail-machine">串读·机械</a><a class="case-route" href="#trail-info">串读·信息与通信</a><a class="case-industry" href="modern-trades.html#metal">今可对读 · 数控加工与尺寸检验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="pharmacopoeia" data-region="east" data-skills="food writing industry" data-trails="food-health">
+            <article aria-labelledby="pharmacopoeia-title">
+              <p class="case-date">1953 年首版 <span class="case-place">中国 · 《中华人民共和国药典》</span></p>
+              <h3 id="pharmacopoeia-title">让不同药厂和检验机构按同一套质量要求交接</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>同名药品由不同厂商生产时，采购和检验需要共同依据。首版《中国药典》颁布后，品种标准与检验要求随新版继续更新。</dd></div>
+                <div><dt>生活与社会</dt><dd>采购、生产、质量检验和监管可以对照共同文件。药厂的生产操作、实验室检验与合格放行有了更明确的职责接口。</dd></div>
+                <div><dt>凭什么知道</dt><dd>日本国立国会图书馆有 1953 年纸本馆藏记录，药品监管部门的回顾记载这一首版，后续药典公告可对读标准怎样更新。药品实际合格率须另看检验记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000912907">日本国立国会图书馆藏 1953 年版《中国药典》 ↗</a><a href="https://yjj.beijing.gov.cn/yjj/zwgk20/gg17/1694968/index.html">药品监管部门档案 · 首版药典 ↗</a><a href="https://app.www.gov.cn/govdata/gov/202503/26/525844/article.html">国家药监局与国家卫健委 · 2025 年版颁布公告 ↗</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><span class="case-industry">今可对读 · 药品生产、质量检验与放行审核</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="container" data-region="cross americas europe" data-skills="trade industry" data-trails="trade">
+            <article aria-labelledby="container-title">
+              <p class="case-date">1956 年试航 · 其后规格协调 <span class="case-place">北美、欧洲与跨洋运输</span></p>
+              <h3 id="container-title">把清点货物和换车换船集中到箱体</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>Ideal-X 试航带 58 只箱。现代箱能按通用接口吊装，避免货物在船和陆运之间逐件重装。</dd></div>
+                <div><dt>生活与社会</dt><dd>货物可以更便捷地在不同运输方式间交接。机械化改变码头岗位，并产生新的劳工谈判。</dd></div>
+                <div><dt>凭什么知道</dt><dd>试航数据有据，码头、铁路和各地标准的配套时间不同。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront">史密森尼 · 港口工料与运输史 ↗</a><a href="https://www.iso.org/files/live/sites/isoorg/files/about%20ISO/docs/en/Friendship_among_equals.pdf#page=40">国际标准化组织档案 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="modern-trades.html#logistics">今可对读 · 港口装卸、承运与仓储</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="dongyang-bamboo" data-region="east" data-skills="tools industry" data-trails="bamboo">
+            <article aria-labelledby="dongyang-bamboo-title">
+              <p class="case-date">1958–1978 年 <span class="case-place">浙江东阳 · 木雕与竹编工艺厂</span></p>
+              <h3 id="dongyang-bamboo-title">编篾的人进了车间，和木雕工同厂做活</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>东阳竹编从生产合作社进入工艺厂，1958 年设有竹编车间。非遗项目档案记载，竹编与木雕在这一时期共同生产、相互交流。</dd></div>
+                <div><dt>生活与社会</dt><dd>工艺厂把不同手艺人组织到同一处。竹编工除了做篮筐，对立体陈设怎样造型、装饰，也能与木雕工交换办法。</dd></div>
+                <div><dt>凭什么知道</dt><dd>老字号档案能核对合作社、工厂沿革和竹编车间，非遗名录能说明两门工艺同厂。车间逐件怎样分工、工人如何计酬，还须查原厂记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b371c75752a84c94a2fd989b6184f58b">商务部老字号数字博物馆 · 建厂与竹编车间 ↗</a><a href="https://www.ihchina.cn/art/detail/id/14074.html">国家级非遗档案 · 东阳竹编与木雕同厂 ↗</a><a class="case-route" href="#trail-bamboo">串读·竹编</a><a class="case-industry" href="bamboo.html#quxian">今可对读 · 设计、备料与编织</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="chip" data-region="americas" data-skills="tools industry" data-trails="metallurgy info">
+            <article aria-labelledby="chip-title">
+              <p class="case-date">1958–1960 年 <span class="case-place">北美 · 早期集成电路</span></p>
+              <h3 id="chip-title">把分开的电子元件集成到材料片上</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>从基尔比的早期原型到仙童的平面硅集成电路，元件在同一片材料上制造。</dd></div>
+                <div><dt>生活与社会</dt><dd>可重复的工艺为电子产品量产提供基础，生产岗位也逐渐分出器件制造、封装与测试。</dd></div>
+                <div><dt>凭什么知道</dt><dd>馆藏和研发记录说明技术转折。不同产品的普及和岗位变化有各自时间。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.computerhistory.org/siliconengine/first-planar-integrated-circuit-is-fabricated/">计算机历史博物馆 · 平面集成电路 ↗</a><a href="modern-trades.html#quality">看精密装调与质检</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><a class="case-route" href="#trail-info">串读·信息与通信</a><span class="case-industry">今可对读 · 半导体器件制造、封装与测试</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="retail-barcode" data-region="americas" data-skills="trade industry" data-trails="trade">
+            <article aria-labelledby="retail-barcode-title">
+              <p class="case-date">1973–1974 年 <span class="case-place">美国零售业 · 通用商品代码</span></p>
+              <h3 id="retail-barcode-title">从包装读出商品是谁，再查价结账</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>美国零售行业在 1973 年选定通用商品编码方案。1974 年，俄亥俄州特洛伊一家超市扫描了印有 UPC 的口香糖包装。系统读出商品识别号，再匹配商品资料。</dd></div>
+                <div><dt>生活与社会</dt><dd>收银员可以按扫描结果结算。同一标识后来可以进入补货和仓储记录，需要有人维护商品资料，也需要有人复核错码和账物不符。</dd></div>
+                <div><dt>凭什么知道</dt><dd>GS1 的标准沿革和博物馆展品可核对试用发生在何时、用什么商品。一次扫描无法判断各地何时普及和实际节省多少时间。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline">GS1 · 1973 年方案及 1974 年扫描档案 ↗</a><a href="https://collections.si.edu/search/detail/edanmdm%3Anmah_1345835?print=yes">史密森学会 · 馆藏口香糖包装 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="technique-ledger.html#log-barcode">今可对读 · 门店结算、补货与仓库收发</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="foundry" data-region="east cross" data-skills="trade industry" data-trails="info">
+            <article aria-labelledby="foundry-title">
+              <p class="case-date">1987 年 <span class="case-place">中国台湾新竹 · 集成电路代工</span></p>
+              <h3 id="foundry-title">芯片设计与制造可由不同公司完成</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>专业代工厂按客户设计组织制造，客户可以专注设计。</dd></div>
+                <div><dt>生活与社会</dt><dd>专门工艺、昂贵设备和制造经验可以服务多家公司，也让产业依赖跨企业的规格和验证。</dd></div>
+                <div><dt>凭什么知道</dt><dd>公司历史可证这一经营模式。行业总体收益与供应风险需要其他资料。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.tsmc.com/english/aboutTSMC">台积电公司档案 ↗</a><a class="case-route" href="#trail-info">串读·信息与通信</a><span class="case-industry">今可对读 · 芯片设计、晶圆制造与测试</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="laser-typesetting" data-region="east" data-skills="writing industry" data-trails="print">
+            <article aria-labelledby="laser-typesetting-title">
+              <p class="case-date">1987 年 5 月 <span class="case-place">中国 · 《经济日报》与华光照排</span></p>
+              <h3 id="laser-typesetting-title">把整版排版和修改移到计算机上</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>《经济日报》用华光汉字激光照排系统在计算机上处理字形与版面，再用激光输出可供后道制版的胶片。</dd></div>
+                <div><dt>生活与社会</dt><dd>编辑改稿可以回到屏幕调整，排版交接转向文件和校样。出报前仍需要有人核对文字、图表与版序，读者最后拿到的仍是一张印好的报纸。</dd></div>
+                <div><dt>凭什么知道</dt><dd>北大王选计算机研究所的展览记录并列展示了 5 月 21 日最后一块铅版与激光照排的报纸胶片。它们说明一家报纸的切换，其他报社何时改用还要分别查。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://news.pku.edu.cn/ztrd/bwcxljsm/34c5d334bac9409082bf9cdaa66a5d78.htm">北大王选所 · 铅版与照排胶片展品记录 ↗</a><a href="technique-ledger.html#pub-laser">看照排怎样交给后道印刷</a><a class="case-route" href="#trail-print">串读·造纸与印刷</a><a class="case-industry" href="technique-ledger.html#pub-digital">今可对读 · 印前制作、数字出样与印后核验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="steel-continuous" data-region="americas europe cross" data-skills="tools industry" data-trails="metallurgy">
+            <article aria-labelledby="steel-continuous-title">
+              <p class="case-date">1989 年投产 <span class="case-place">美国克劳福兹维尔 · 纽柯薄板坯生产线</span></p>
+              <h3 id="steel-continuous-title">把铸出板坯和轧成钢板连起来</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>钢坯经传统流程要转运并重新加热。纽柯与设备商把薄板坯连铸接到连续生产线上，铸坯经均热后直接进入精轧。</dd></div>
+                <div><dt>生活与社会</dt><dd>下游可以连续拿到规格一致的板卷，产线减少了一些中间加热和搬运。铸机、轧机、自动化与质量岗位也得一起处理节奏和缺陷。</dd></div>
+                <div><dt>凭什么知道</dt><dd>设备参与方 SMS 的工程回顾记有 1989 年投产、连铸和轧制流程。它能说明这条产线的变化，各厂节能与成品效果要结合各自运行记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://live.cdn.cms.sms-group.com/SMS_group_website/DataStorage/13_whitepapers/SMS_insights_2025_1.pdf#page=8">SMS 工程档案 · 薄板坯连铸连轧项目 ↗</a><a class="case-route" href="#trail-metallurgy">串读·冶金与材料</a><a class="case-industry" href="modern-trades.html#automation">今可对读 · 连铸、轧制、产线自动化与质检</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="utility-power" data-region="east" data-skills="industry energy" data-trails="energy">
+            <article aria-labelledby="utility-power-title">
+              <p class="case-date">1989–1990 年分期投运 <span class="case-place">中国 · 葛洲坝至上海南桥</span></p>
+              <h3 id="utility-power-title">用远距离输电把两地电网接起来</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>发电地和用电中心相隔上千公里。葛南工程在两端换流站转换交流和直流，经高压直流线路把电送到上海，并由调度安排输送功率。</dd></div>
+                <div><dt>生活与社会</dt><dd>跨区送电给上海的居民和工商业增加了供电来源。发电、换流站运行、线路巡检、继电保护和调度需要分工协作。</dd></div>
+                <div><dt>凭什么知道</dt><dd>国家能源局可靠性报告分别列出两极的投运日期。国网上海电力的工程回顾可追项目路线与供电贡献，某户何时用上电仍须结合供电档案。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nea.gov.cn/dowm/kekaoxingbaogao2017.pdf#page=131">国家能源局 · 葛南两极投运记录 ↗</a><a href="https://www.sheitc.sh.gov.cn/djjcdt/20231222/4be7076e5dd64708be0a1c8bbb9412d5.html">国网上海电力 · 葛南直流与南桥换流站 ↗</a><a class="case-route" href="#trail-energy">串读·能源与动力</a><a class="case-industry" href="modern-trades.html#installation">今可对读 · 电力调度、换流站值守与线路运维</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>东西送到手只完成了一次交接。再往下看谁供能、谁复核、谁接手维修。</p>
+            <nav aria-label="标准与跨地制造章末导航"><a class="era-step" data-step="prev" href="#factory">← 上一阶段 · 工厂与城市生活</a><a class="era-step" data-step="next" href="#network">下一阶段 · 联网服务与维护 →</a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+
+        <section class="arc-era" id="network" aria-labelledby="network-title">
+          <header class="arc-era-header"><p class="era-time">21 世纪以来</p><h2 id="network-title">联网服务与维护</h2><p>东西送到家之后仍需接得住。电要有人安装与维修，汇款要有地方存取现，机器识别的异常要有人复核。现代技术也在重划谁负责售后和报废。</p><p class="era-observation">比较家庭的使用条件、工位的判断责任和服务的长期可持续性，才能知道技术是不是解决了原来的需要。</p><p class="era-industries"><strong>催生的行业与工种</strong> <span>光伏安装与售后 · 移动汇款代理 · 供应链数据与冷链追溯 · 陶瓷节能诊断 · 视觉检测与复核 · 维修服务</span></p></header>
+          <ol class="arc-cases" aria-label="联网服务、自动化与维护的史料节点">
+          <li class="arc-case" id="bangladesh" data-region="west" data-skills="industry energy" data-trails="energy">
+            <article aria-labelledby="bangladesh-title">
+              <p class="case-date">2003–2018 年项目 <span class="case-place">孟加拉乡村</span></p>
+              <h3 id="bangladesh-title">小型太阳能需要安装和日后养护</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>电网不易及时服务的乡村以家用光伏、小额融资与本地组织安装结合。</dd></div>
+                <div><dt>生活与社会</dt><dd>项目带来照明和手机充电，也形成乡村安装与维护工作。参与者报告记约 410 万套。</dd></div>
+                <div><dt>凭什么知道</dt><dd>数据是该项目口径，供电用途和持续效果还要按不同家庭核对。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://documents1.worldbank.org/curated/en/099352108302226093/pdf/IDU0f079d07805b72042b409168055fd585a8492.pdf#page=1">世界银行参与报告 ↗</a><a class="case-route" href="everyday-skills.html#lighting">生活线·照明与供能</a><a class="case-route" href="#trail-energy">串读·能源与动力</a><a class="case-industry" href="everyday-skills.html#lighting">今可对读 · 光伏安装、调试与售后</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="mpesa" data-region="africa" data-skills="trade energy" data-trails="trade info">
+            <article aria-labelledby="mpesa-title">
+              <p class="case-date">2007 年 <span class="case-place">肯尼亚 · M-PESA</span></p>
+              <h3 id="mpesa-title">把汇款变成手机与代理点的接力</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>手机发送支付指令，在地代理点办理存取现金，形成城乡间的资金交接。</dd></div>
+                <div><dt>生活与社会</dt><dd>城镇就业者给家乡汇款更方便，代理点、平台和监管也各自承担新的任务。</dd></div>
+                <div><dt>凭什么知道</dt><dd>肯尼亚央行的项目史能说明这段变化，其他地方的费用和覆盖差异应分别查看。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.centralbank.go.ke/wp-content/uploads/2023/02/Kenyas-Payments-Journey.pdf#page=6">肯尼亚央行支付档案 ↗</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-route" href="#trail-info">串读·信息与通信</a><span class="case-industry">今可对读 · 移动支付与代理服务</span></p>
+            </article>
+          </li>
+          <li class="arc-case" id="food-safety-records" data-region="east" data-skills="food trade industry" data-trails="food-health">
+            <article aria-labelledby="food-safety-records-title">
+              <p class="case-date">2020 年版标准 <span class="case-place">中国 · 食品冷链物流</span></p>
+              <h3 id="food-safety-records-title">冷藏车之外，每次收货和交货都要能复核</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>一批冷藏食物可能换车、进库、再出库。冷链标准把交接测温、仓储运输、记录和追溯纳入同一套要求，便于查出在哪一段出现异常。</dd></div>
+                <div><dt>生活与社会</dt><dd>前一段交出批次和状态，后段收货人核查再签收。收发、冷库运维、运输配送和食品安全管理彼此衔接，发现问题时有记录支持追查和召回。</dd></div>
+                <div><dt>凭什么知道</dt><dd>食品安全国家标准原文留有交接和文件管理要求，人社部职业标准可对读当代从业职责。两份文件能说明应当怎样做，市场执行情况要看抽检和企业记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.baiyinqu.gov.cn/upfiles/file/20210524/1621848741328870.pdf#page=2">食品安全国家标准 GB 31605—2020 原文 ↗</a><a href="https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202101/t20210118_2032.html">国家卫生健康委 · 冷链物流卫生标准发布说明 ↗</a><a href="https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202402/W020240201347750811574.pdf#page=4">人社部 · 食品安全管理师国家职业标准 ↗</a><a class="case-route" href="#trail-food-health">串读·食品、医药与卫生</a><a class="case-industry" href="everyday-skills.html#food-cold-chain">今可对读 · 冷库运维、冷链收发与食品安全管理</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="supply-chain-events" data-region="cross" data-skills="trade writing industry" data-trails="info trade">
+            <article aria-labelledby="supply-chain-events-title">
+              <p class="case-date">2022 年版标准 <span class="case-place">GS1 · 跨企业物流信息</span></p>
+              <h3 id="supply-chain-events-title">让不同公司的系统读得懂同一笔货物交接</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>一批货经过多家公司，记录格式容易对不上。GS1 的 EPCIS 2.0 规定了识别对象、时间、地点和业务状态等事件字段，可交接发出、收货及有关的传感器记录。</dd></div>
+                <div><dt>生活与社会</dt><dd>仓库、承运方和门店能把同一批次的记录接起来查。收发员核对实物，系统实施人员接通数据，质检和追溯人员处理漏报或异常。</dd></div>
+                <div><dt>凭什么知道</dt><dd>GS1 的 2.0 版原文与版本档案明确发布日期和可交换的数据。标准证明有哪些约定，企业是否采用、记录是否可靠仍要查实务。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://ref.gs1.org/standards/epcis/2.0.0/">GS1 · EPCIS 2.0 标准原文 ↗</a><a href="https://ref.gs1.org/standards/epcis/archive">GS1 · EPCIS 2.0 发布档案 ↗</a><a href="technique-ledger.html#log-events">看发货与收货如何核对事件</a><a class="case-route" href="#trail-info">串读·信息与通信</a><a class="case-route" href="#trail-trade">串读·计量与流通</a><a class="case-industry" href="technique-ledger.html#trade-chain">今可对读 · 仓储收发、系统实施与质量追溯</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="repair" data-region="europe" data-skills="industry energy trade" data-trails="machine">
+            <article aria-labelledby="repair-title">
+              <p class="case-date">2024 年通过指令 <span class="case-place">欧洲联盟</span></p>
+              <h3 id="repair-title">让维修进入产品的使用周期</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>家电能否修好，取决于能否找到维修服务、合用的备件和必要的信息。欧盟 2024 年指令为适用商品规定维修框架，附件二所列类别包括家用洗衣机和洗烘一体机。</dd></div>
+                <div><dt>生活与社会</dt><dd>维修给使用者多一种继续用现有设备的选择。售后人员登记机型和故障，备件人员核对配件，维修人员判断原因并在修好后复验。</dd></div>
+                <div><dt>凭什么知道</dt><dd>指令第五条和附件二说明义务及适用品类。维修需要等多久、能否及时配件、是否划算，要看具体产品的服务记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202401799#page=20">欧盟维修指令原文与适用品类 ↗</a><a href="https://www.consilium.europa.eu/en/press/press-releases/2024/05/30/circular-economy-council-gives-final-approval-to-right-to-repair-directive/">欧盟理事会通过公告 ↗</a><a href="modern-trades.html#installation">对读安装与维修工种</a><a class="case-route" href="#trail-machine">串读·机械</a><a class="case-route" href="everyday-skills.html#home-repair">生活线·家居修配</a><a class="case-industry" href="everyday-skills.html#home-repair">今可对读 · 维修服务与备件供应</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="ceramic-production" data-region="east" data-skills="industry tools housing" data-trails="ceramics">
+            <article aria-labelledby="ceramic-production-title">
+              <p class="case-date">2024 年指南 <span class="case-place">中国 · 建筑与卫生陶瓷行业</span></p>
+              <h3 id="ceramic-production-title">注浆之后还得烧成，再试一次冲水</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>卫生陶瓷生产流程示例把模具加工、注浆成形、修坯、施釉、烧制和检验分开列出。部分产品还要装配件，并做冲水试验。</dd></div>
+                <div><dt>生活与社会</dt><dd>接手成形、烧制及检验的人各自能核对上一步的结果。器物外观合格以后，还要查它能否与配件一起完成实际动作，才便于交给安装者和使用者。</dd></div>
+                <div><dt>凭什么知道</dt><dd>指南图 2 是行业节能诊断用的工艺流程示例。它说明有哪些工序和检查点，各厂怎样安排人员、设备及合格判据仍需查厂内记录。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.gov.cn/zhengce/zhengceku/202407/P020240719466364094263.pdf#page=9">工信部 · 卫生陶瓷工艺流程图 ↗</a><a class="case-route" href="#trail-ceramics">串读·陶瓷</a><a class="case-industry" href="craft-capabilities.html#ceramics">今可对读 · 成形、窑炉与成品检验</a></p>
+            </article>
+          </li>
+          <li class="arc-case" id="vision" data-region="east" data-skills="writing industry" data-trails="textile machine info">
+            <article aria-labelledby="vision-title">
+              <p class="case-date">2025 年项目案例 <span class="case-place">中国 · 工业纺织验布</span></p>
+              <h3 id="vision-title">把疑似瑕疵标回布卷的准确位置</h3>
+              <dl>
+                <div><dt>需要与做法</dt><dd>工业相机和训练样本可以筛出疑似污点、擦伤，记录位置供复核。</dd></div>
+                <div><dt>生活与社会</dt><dd>验布员可以处理例外、对照批次并把记录交给下一位。布能否放行仍要按工单验收。</dd></div>
+                <div><dt>凭什么知道</dt><dd>项目的检测指标和投入产出只对应报告设备、布种与场景。</dd></div>
+              </dl>
+              <p class="case-sources"><a href="https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1117/20251117165113410897042_pc.html">国家数据局 · 工业验布项目 ↗</a><a href="textile-handoff.html#roles">看验布怎样交给下一工序</a><a class="case-route" href="#trail-textile">串读·纺织</a><a class="case-route" href="#trail-machine">串读·机械</a><a class="case-route" href="#trail-info">串读·信息与通信</a><a class="case-industry" href="textile-handoff.html#roles">今可对读 · 机器视觉质检与人工复核</a></p>
+            </article>
+          </li>
+          </ol>
+          <footer class="era-footer">
+            <p>回到任意一条技艺线，可以把同一种工作在早期、工厂和当代的条件放在一起读。</p>
+            <nav aria-label="联网服务与维护章末导航"><a class="era-step" data-step="prev" href="#standards">← 上一阶段 · 标准与跨地制造</a><a class="era-step" data-step="next" href="#network" hidden></a><a href="#reader">回年代目录 ↑</a><a href="#trails">按技艺串读</a></nav>
+          </footer>
+        </section>
+      </div>
+    </div>
+
+    <section class="reading-ways" id="ways" aria-labelledby="ways-title">
+      <h2 id="ways-title">同一个问题，去不同地区找答案</h2>
+      <div class="ways-grid">
+        <article><h3>怎样从一家房子走到公共工程？</h3><p>河姆渡要把居住面架起来。良渚要让水在城址和田地间流动。伦敦面对的是许多家庭的排水接同一张城市管网。三个案例都可以问，谁出工，谁得益，日后谁维护。</p><nav aria-label="建房和公共工程案例"><a href="#hemudu">河姆渡的榫</a><a href="#liangzhu">良渚的水系</a><a href="#london">伦敦排污</a></nav></article>
+        <article><h3>物、钱和消息怎样跨地方？</h3><p>安纳托利亚的石刃能认矿源。泉州的窑场、码头和市舶设施把货接到海船。集装箱则靠可复用的规格跨交通方式交接。问清谁负责运、谁记录、怎样确认到了。</p><nav aria-label="跨地交换案例"><a href="#obsidian">石材溯源</a><a href="#quanzhou">泉州港口</a><a href="#container">集装箱</a></nav></article>
+        <article><h3>技术扩大生产以后，劳动怎样安排？</h3><p>埃及王陵工班为口粮停工，洛厄尔女工为工资与住宿费抗议，现代工厂要对数字系统报出的异常再作判断。制度和工具不一样，都留下了劳动者怎样接手、怎么表达问题的记录。</p><nav aria-label="劳动与分工案例"><a href="#strike">罢工纸草</a><a href="#lowell">纺织女工</a><a href="#vision">数字验布</a></nav></article>
+      </div>
+    </section>
+
+    <section class="reading-ways" aria-labelledby="deeper-title">
+      <h2 id="deeper-title">延伸阅读</h2>
+      <div class="topic-links"><a href="everyday-skills.html">生活技艺与服务怎样发展</a><a href="woodworkers.html">手艺人怎样学艺、接活和分工</a><a href="technique-ledger.html">工序怎样交接并分出岗位</a><a href="modern-trades.html">现代工种与职责</a><a href="craft-capabilities.html">各门技艺怎样沉淀能力</a></div>
+    </section>
+  </main>
+  <footer class="society-footer"><a href="index.html#timeline">← 研究室首页年代总览</a><a href="#trails">回技艺串读目录 ↑</a><a href="#top">回总线开头 ↑</a></footer>
+</body>
+</html>
