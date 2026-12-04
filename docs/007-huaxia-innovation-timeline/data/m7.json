@@ -1,0 +1,342 @@
+[
+  {
+    "id": "m7-world",
+    "moduleId": "M7",
+    "era": "晚清",
+    "yearSort": 1842,
+    "yearLabel": "1840年代起",
+    "figure": "林则徐与魏源",
+    "figureRole": "译介、编纂与地理研究者",
+    "title": "《海国图志》整理海外地理",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "译稿、地图和域外材料成为研究世界的资源。",
+    "painPoint": "随着对外交涉增多，清朝官员需要掌握更多域外地理与制度知识。",
+    "innovation": "林则徐组织翻译和资料收集，魏源以相关资料为基础编纂《海国图志》。",
+    "mechanism": "文本按国家、地理与制度汇编信息，刊印及流传扩大了读者范围。",
+    "socialShift": "对世界的认识逐渐有了可讨论的资料来源，作品在东亚其他地区亦有流传。",
+    "modernLegacy": "可借此理解翻译、资料来源和读者需求如何共同塑造世界知识。",
+    "keywords": [
+      "海国图志",
+      "翻译",
+      "世界地理"
+    ],
+    "quote": "",
+    "dateNote": "编纂阶段",
+    "sources": [
+      {
+        "label": "国家图书馆中阿电子图书馆 · 《海国图志》",
+        "url": "https://chn-las.nlc.cn/zyfw/stzy/djjs/53add9b8e2724b9da60e66b3bd4e500e.htm"
+      }
+    ]
+  },
+  {
+    "id": "m7-industry",
+    "moduleId": "M7",
+    "era": "晚清",
+    "yearSort": 1861,
+    "yearLabel": "1860年代起",
+    "figure": "曾国藩、李鸿章、张之洞及技术人员",
+    "figureRole": "洋务事业的组织者和参与者",
+    "title": "工厂、轮船、电报与新式学堂",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育",
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "一批机构把工程训练、工业生产和新式通讯联系起来。",
+    "painPoint": "传统作坊和教育体制难以承担新式设备的制造、维修与技术训练。",
+    "innovation": "各地组织机器生产、航运与电报企业，设置技术学校并派遣留学生。",
+    "mechanism": "官办、官督商办等模式汇集财政、商业资本和技术人员。",
+    "socialShift": "近代企业、工程人才和基础设施逐渐出现，局部发展受到资金与治理条件约束。",
+    "modernLegacy": "这一时期可用于比较技术引进、技能培养与企业组织怎样互相影响。",
+    "keywords": [
+      "洋务运动",
+      "工业化",
+      "电报"
+    ],
+    "quote": "",
+    "dateNote": "阶段起点",
+    "sources": [
+      {
+        "label": "中国国家博物馆藏 · 江南制造局在1865—1885年所造船只清单",
+        "url": "https://www.chnmuseum.cn/zp/zpml/gmww/202104/t20210406_249554.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m7-reform",
+    "moduleId": "M7",
+    "era": "晚清",
+    "yearSort": 1898,
+    "yearLabel": "1898年前后",
+    "figure": "康有为、梁启超与严复",
+    "figureRole": "制度改革论者、出版人与译者",
+    "title": "维新、报刊与跨语言政治观念",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "改革议论借报刊与译著进入更多读者的视野。",
+    "painPoint": "战败与外部压力引发对教育、行政和国家能力的追问。",
+    "innovation": "维新派通过奏议和报刊提出改革，严复以译著介绍欧洲学术与思想。",
+    "mechanism": "报刊加快时事传播，翻译创造术语供读者表达新的制度观念。",
+    "socialShift": "尽管戊戌变法迅速受挫，出版、教育与国家改革仍是持续议题。",
+    "modernLegacy": "对照不同版本的译著有助于理解词语怎样嵌入本地政治讨论。",
+    "keywords": [
+      "戊戌变法",
+      "天演论",
+      "报刊"
+    ],
+    "quote": "",
+    "dateNote": "思想与改革阶段",
+    "sources": [
+      {
+        "label": "中国国家博物馆藏 · 严复《天演论》译稿",
+        "url": "https://www.chnmuseum.cn/zp/zpml/gmww/202112/t20211214_253190.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m7-railway",
+    "moduleId": "M7",
+    "era": "晚清",
+    "yearSort": 1909,
+    "yearLabel": "1909年",
+    "figure": "詹天佑及京张铁路工程团队",
+    "figureRole": "铁路工程师、测绘与施工人员",
+    "title": "京张铁路积累本土工程经验",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "工程团队在山地条件下完成铁路勘测与建设。",
+    "painPoint": "跨越山区需解决坡度、曲线、隧道及运输组织等难题。",
+    "innovation": "铁路建设团队完成勘测和施工，青龙桥采用折返线路应对坡度。",
+    "mechanism": "不同工段的分工、现场测量与技术协调让同一线路能够贯通。",
+    "socialShift": "铁路扩展了北京与张家口之间的交通联系，也积累了工程管理经验。",
+    "modernLegacy": "京张铁路提供了理解地形、设计取舍和工程人才培养的实践案例。",
+    "keywords": [
+      "詹天佑",
+      "京张铁路",
+      "工程"
+    ],
+    "quote": "",
+    "dateNote": "通车纪年",
+    "sources": [
+      {
+        "label": "西南交通大学土木工程学院 · 京张铁路",
+        "url": "https://civil.swjtu.edu.cn/info/1333/61602.htm"
+      },
+      {
+        "label": "国家铁路局 · 百年京张",
+        "url": "https://www.nra.gov.cn/tlfc/tpsy/202204/t20220405_293018.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m7-republic",
+    "moduleId": "M7",
+    "era": "清末民初",
+    "yearSort": 1911,
+    "yearLabel": "1911—1912年",
+    "figure": "孙中山与各地革命参与者",
+    "figureRole": "革命组织者及共和建政参与者",
+    "title": "辛亥革命与共和建政",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "帝制终结，共和制度成为新的政治组织形式。",
+    "painPoint": "立宪争论、财政压力和地方冲突相互叠加，旧制度的合法性受到挑战。",
+    "innovation": "武昌起义后多省响应，中华民国建立，清帝退位。",
+    "mechanism": "各地军事、政治行动与南北协商共同促成权力移交和新政权的形成。",
+    "socialShift": "共和、国民和宪政成为制度议程，政权稳定及代表性仍经历波折。",
+    "modernLegacy": "当时的宪制文献可用于观察国民身份、权利表达与实际政治之间的关系。",
+    "keywords": [
+      "辛亥革命",
+      "中华民国",
+      "共和"
+    ],
+    "quote": "",
+    "dateNote": "革命与建政阶段",
+    "sources": [
+      {
+        "label": "辛亥革命博物院 · 共和之基",
+        "url": "https://www.1911museum.cn/view_59.html"
+      },
+      {
+        "label": "故宫博物院 · 辛亥革命",
+        "url": "https://www.dpm.org.cn/lemmas/241798.html"
+      }
+    ]
+  },
+  {
+    "id": "m7-banking",
+    "moduleId": "M7",
+    "era": "民国初期",
+    "yearSort": 1915,
+    "yearLabel": "1915年起",
+    "figure": "陈光甫与上海商业储蓄银行从业者",
+    "figureRole": "民族银行创办者与银行服务实践者",
+    "title": "小额储蓄走进近代城市金融",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "小额开户和储贷服务拓展城市居民使用银行的机会。",
+    "painPoint": "近代贸易和工业需要信用与资金调剂。部分普通家庭的积蓄较少，难进入原有的银行服务渠道。",
+    "innovation": "陈光甫等于1915年创立上海商业储蓄银行，推行小额储蓄、账户管理及面向实业和商业的融资服务。",
+    "mechanism": "银行通过网点与账户汇集储户资金，在风险控制和信用判断基础上向个人与企业提供金融服务。",
+    "socialShift": "银行业务逐步进入一部分家庭和商户的日常。服务仍较集中在有经营、交通和市场条件的地区。",
+    "modernLegacy": "该案例可与后来普惠金融比较，观察低门槛开户、网点覆盖以及审慎经营如何一起发挥作用。",
+    "keywords": [
+      "陈光甫",
+      "上海商业储蓄银行",
+      "小额储蓄"
+    ],
+    "quote": "",
+    "dateNote": "以银行创立排序",
+    "note": "节点以一家有代表性的银行为观察对象，近代银行与信用体系由多类机构共同发展。",
+    "sources": [
+      {
+        "label": "上海商业储蓄银行 · 行史（英文）",
+        "url": "https://www.scsb.com.tw/content/econtent/about_1.html"
+      },
+      {
+        "label": "上海商业银行 · 创办人陈光甫",
+        "url": "https://www1.shacombank.com.hk/sch/personal/75/mrchenkwang-pu.jsp"
+      },
+      {
+        "label": "上海市人民政府 · 《上海通志》金融篇",
+        "url": "https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E9%80%9A%E5%BF%97.pdf#page=330"
+      }
+    ]
+  },
+  {
+    "id": "m7-culture",
+    "moduleId": "M7",
+    "era": "民国初期",
+    "yearSort": 1915,
+    "yearLabel": "1915年起",
+    "figure": "陈独秀、胡适与鲁迅等人",
+    "figureRole": "出版人、学者和文学作者",
+    "title": "报刊、白话与新文化论争",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "白话写作降低部分阅读门槛，报刊也让性别伦理进入公共讨论。",
+    "painPoint": "传统书面语言、教育机会与出版渠道限制了言论的传播范围。",
+    "innovation": "《新青年》等刊物讨论科学、民主和文学改良，并发表质疑传统性别伦理的文章。胡适、鲁迅等人通过白话论说和文学创作参与讨论。",
+    "mechanism": "期刊、学校与文学作品构成互相传播的网络，读者也能进入公共争论。",
+    "socialShift": "白话文逐步进入教育与出版，性别角色、家庭和婚姻也成为公共讨论的一部分。阅读和表达机会的扩展仍取决于识字、教育和发行条件。",
+    "modernLegacy": "语言与读者之间的关系仍影响公共知识传播的可及性。",
+    "keywords": [
+      "新文化运动",
+      "白话文",
+      "新青年",
+      "性别伦理"
+    ],
+    "quote": "",
+    "dateNote": "刊物创办与传播",
+    "note": "列为民生平权是为了呈现读写机会和性别观念的改变。白话文学和出版仍属于思想教育的关联脉络。",
+    "sources": [
+      {
+        "label": "中国国家博物馆藏 · 《新青年》第二卷第一号",
+        "url": "https://www.chnmuseum.cn/zp/zpml/gmww/202104/t20210402_249485.shtml"
+      },
+      {
+        "label": "北京大学 · 胡适与《文学改良刍议》",
+        "url": "https://news.pku.edu.cn/info/7921/3140181.htm"
+      },
+      {
+        "label": "鲁迅《我之节烈观》",
+        "url": "https://zh.wikisource.org/wiki/%E6%88%91%E4%B9%8B%E7%AF%80%E7%83%88%E8%A7%80"
+      }
+    ]
+  },
+  {
+    "id": "m7-cai",
+    "moduleId": "M7",
+    "era": "民国初期",
+    "yearSort": 1917,
+    "yearLabel": "1917年起",
+    "figure": "蔡元培与北大师生",
+    "figureRole": "大学改革者与课程、学术制度的参与者",
+    "title": "北大改革扩大多元学术讨论",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "民生平权",
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "聘师、改课与开放讨论推动现代大学发展。",
+    "painPoint": "旧式仕途观念仍影响求学目标，课程体系和研究条件难以满足新学科与观念辩论的需要。",
+    "innovation": "蔡元培于1917年就任北大校长，调整师资和大学制度，提倡不同学术观点在共同规则下并存。",
+    "mechanism": "学校的教师聘任、内部治理、选科与研究活动，为有分歧的学者和学生提供持续交流的场所。",
+    "socialShift": "北大逐渐聚集多个思想与研究方向，后来也出现招收女学生等扩展受教育机会的实践。",
+    "modernLegacy": "这一阶段留下关于大学自治、证据讨论和跨学科教学如何落实在制度中的案例。",
+    "keywords": [
+      "蔡元培",
+      "北京大学",
+      "兼容并包"
+    ],
+    "quote": "",
+    "dateNote": "以就任校长排序",
+    "note": "1917年是就任北大校长的节点，各项学术与招生制度调整发生在此后数年。",
+    "sources": [
+      {
+        "label": "北京大学新闻网 · 蔡元培与北京大学（上）",
+        "url": "https://news.pku.edu.cn/info/3021/860211.htm"
+      }
+    ]
+  },
+  {
+    "id": "m7-soda",
+    "moduleId": "M7",
+    "era": "抗战时期",
+    "yearSort": 1943,
+    "yearLabel": "1940年代初",
+    "figure": "侯德榜及化工团队",
+    "figureRole": "工业化学研究与生产人员",
+    "title": "联合制碱改善原料利用",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "化工团队通过调整生产流程提高资源利用效率。",
+    "painPoint": "战时供应受阻，原料短缺加上外部技术限制给纯碱生产带来困难。",
+    "innovation": "侯德榜团队发展联合制碱工艺，使制碱和相关化工副产品进入协同生产。",
+    "mechanism": "产品与副产物统一考虑，调整了生产中的原料损耗和可利用产出。",
+    "socialShift": "本土化工企业积累工艺与运行经验，推动工业原料生产能力形成。",
+    "modernLegacy": "它展现了过程工程中资源利用、运输条件与产品结构之间的联系。",
+    "keywords": [
+      "侯德榜",
+      "制碱",
+      "过程工程"
+    ],
+    "quote": "",
+    "dateNote": "工艺发展阶段",
+    "sources": [
+      {
+        "label": "中国科学院 · 侯德榜院士介绍",
+        "url": "https://casad.cas.cn/ysxx2022/ygys/200906/t20090624_1810088.html"
+      },
+      {
+        "label": "清华大学化学系 · 侯德榜",
+        "url": "https://www.chem.tsinghua.edu.cn/info/1014/1023.htm"
+      }
+    ]
+  }
+]

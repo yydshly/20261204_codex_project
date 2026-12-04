@@ -28,6 +28,7 @@
 | [华夏对抗史](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/conflicts/#theme/frontier)、[中国疆域变迁](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) | 对照外战、边防、战后安置和各时期的疆域与控制点。 |
 | [技艺研究室](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline)、[天灾与治理](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/) | 分别细读生产技艺、劳动分工和灾害应对，回到通史理解它们的社会背景。 |
 | [思想经纬](https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline) | 沿年代读思想的传承、制度实践与海外同期争论，补充通史中的思想背景。 |
+| [华夏文明创新与社会跃迁](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#timeline) | 从通史转入治水、工艺、教育与民生等创新专题，比较新做法怎样运转以及改变了谁的日常。 |
 
 ## 发布
 

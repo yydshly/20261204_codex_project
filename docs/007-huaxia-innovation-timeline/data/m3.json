@@ -1,0 +1,264 @@
+[
+  {
+    "id": "m3-qin",
+    "moduleId": "M3",
+    "era": "秦",
+    "yearSort": -221,
+    "yearLabel": "公元前221年",
+    "figure": "秦始皇与李斯等人",
+    "figureRole": "统一六国后的制度建设者",
+    "title": "郡县、文字与度量衡标准化",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "科技工程",
+      "商业金融"
+    ],
+    "impactLevel": 5,
+    "tagline": "以可通行的文书和标准统筹不同地区。",
+    "painPoint": "战国各地文字、度量衡和货币不同，增加交易和传递政令的成本。",
+    "innovation": "秦推行郡县管理，并颁行跨区域通用的度量衡和文字规范。",
+    "mechanism": "官吏任命、通用文书和标准使政策得以逐层执行，也利于各地沟通。",
+    "socialShift": "跨区域行政和交易降低了部分制度障碍。高强度征发也加重了社会负担。",
+    "modernLegacy": "秦制留下理解统一标准、行政层级及其成本的历史案例。",
+    "keywords": [
+      "郡县",
+      "统一文字",
+      "度量衡"
+    ],
+    "quote": "",
+    "dateNote": "统一纪年",
+    "sources": [
+      {
+        "label": "《史记·秦始皇本纪》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006"
+      }
+    ]
+  },
+  {
+    "id": "m3-lingqu",
+    "moduleId": "M3",
+    "era": "秦",
+    "yearSort": -214,
+    "yearLabel": "约公元前214年",
+    "figure": "秦代工程人员与役夫",
+    "figureRole": "驰道、直道和灵渠的建设者",
+    "title": "道路与运河联通不同流域",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "兴农治水",
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "道路和水道让人力、物资与政令能走得更远。",
+    "painPoint": "跨越山地与水系分界需要解决换船换车、路线中断和行程过长的问题。",
+    "innovation": "秦修筑跨区域道路，并以灵渠把湘江与漓江水系相连。",
+    "mechanism": "水道及道路组合承载运输，建造与维护依赖投入劳力及材料。",
+    "socialShift": "南北之间的交通联系获得加强，也支撑国家调度人员与物资。",
+    "modernLegacy": "灵渠记录了地形、水位与跨区域运输共同决定工程形态的过程。",
+    "keywords": [
+      "灵渠",
+      "驰道",
+      "运输网络"
+    ],
+    "quote": "",
+    "dateNote": "通航约年",
+    "sources": [
+      {
+        "label": "江门市水利局 · 古代著名水利工程灵渠",
+        "url": "https://www.jiangmen.gov.cn/bmpd/jmsslj/zjsl/content/post_1485701.html"
+      },
+      {
+        "label": "《史记·秦始皇本纪》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006"
+      }
+    ]
+  },
+  {
+    "id": "m3-zhangqian",
+    "moduleId": "M3",
+    "era": "西汉",
+    "yearSort": -138,
+    "yearLabel": "公元前138年起",
+    "figure": "张骞与往来商旅",
+    "figureRole": "使节、向导与跨区域交流者",
+    "title": "西汉出使与中亚交流",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理",
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "使节跨越既有商路，增进对中亚诸地的认识。",
+    "painPoint": "汉廷对中亚地理和政局了解有限，远程结盟和往来面临障碍。",
+    "innovation": "张骞出使获得道路和诸国的信息，随后使节和商旅沿多条路线交流。",
+    "mechanism": "官方往来提供部分保障，民间贸易、地方中介与绿洲维持长期交换。",
+    "socialShift": "商品、技术与观念沿欧亚陆路多向传播，交流超出单次出使的范围。",
+    "modernLegacy": "丝绸之路研究关注多方参与、跨文化协商与交通网的长期演化。",
+    "keywords": [
+      "张骞",
+      "丝绸之路",
+      "中亚"
+    ],
+    "quote": "",
+    "dateNote": "出使起点",
+    "sources": [
+      {
+        "label": "《史记·大宛列传》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123"
+      },
+      {
+        "label": "识典古籍 · 《汉书·张骞李广利传》",
+        "url": "https://www.shidianguji.com/book/SK0704/chapter/1l9i99xxa9547"
+      }
+    ]
+  },
+  {
+    "id": "m3-han-governance",
+    "moduleId": "M3",
+    "era": "西汉",
+    "yearSort": -127,
+    "yearLabel": "公元前127年起",
+    "figure": "汉武帝、主父偃与董仲舒等人",
+    "figureRole": "中央治理和经学教育的参与者",
+    "title": "推恩令与官学的发展",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "诸侯国权力结构改变，经学进入中央官学。",
+    "painPoint": "中央面对地方王国势力，也需要培养能服务于广大郡国的官员。",
+    "innovation": "汉武帝时以推恩令推动诸侯王分封子弟，并发展以经学为内容的官学。",
+    "mechanism": "分封使部分王国资源分散，教育与选官相连后形成相对一致的知识框架。",
+    "socialShift": "中央与地方的权力关系被改写，经学在国家教育中地位上升。",
+    "modernLegacy": "可由此比较地方权力调整和官员选育在国家形成中的不同作用。",
+    "keywords": [
+      "推恩令",
+      "太学",
+      "经学"
+    ],
+    "quote": "",
+    "dateNote": "以推恩令排序",
+    "note": "公元前127年对应推恩令施行，太学与经学教育的发展另有其历程。",
+    "sources": [
+      {
+        "label": "《汉书·武帝纪》",
+        "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7006"
+      },
+      {
+        "label": "《汉书·董仲舒传》",
+        "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7056"
+      }
+    ]
+  },
+  {
+    "id": "m3-sang",
+    "moduleId": "M3",
+    "era": "西汉",
+    "yearSort": -119,
+    "yearLabel": "约公元前119年起",
+    "figure": "桑弘羊等财政官员",
+    "figureRole": "专营、均输与平准的实践者",
+    "title": "盐铁专营与国家调运",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "财税制度与物资调运共同服务于国家支出。",
+    "painPoint": "长期军事与交通支出增长，郡国之间物资价格和供应差异很大。",
+    "innovation": "国家参与盐铁产销，并通过均输、平准组织调运和储买。",
+    "mechanism": "财政机构接收、跨地运送并按情况买卖物资，从而集中资源并影响价格。",
+    "socialShift": "政府取得收入和调度能力，专营的社会影响也引起持续争论。",
+    "modernLegacy": "《盐铁论》记录了市场、民生与国家财政之间的政策争辩。",
+    "keywords": [
+      "盐铁官营",
+      "均输",
+      "财政"
+    ],
+    "quote": "",
+    "dateNote": "财政改革起点",
+    "note": "以盐铁官营实施的阶段起点排列。均输和平准的推行发生在后续年份。",
+    "sources": [
+      {
+        "label": "《史记·平准书》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7030"
+      }
+    ]
+  },
+  {
+    "id": "m3-paper",
+    "moduleId": "M3",
+    "era": "东汉",
+    "yearSort": 105,
+    "yearLabel": "公元105年",
+    "figure": "蔡伦与造纸工匠",
+    "figureRole": "宫廷监造者与技术实践者",
+    "title": "改良造纸，扩大书写材料来源",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育",
+      "商业金融"
+    ],
+    "impactLevel": 5,
+    "tagline": "扩展造纸原料，为纸张的普及创造条件。",
+    "painPoint": "简牍体积较大，缣帛价格较高。办公和书籍传播需要更便携的介质。",
+    "innovation": "据传世记载，蔡伦推动以树皮、旧布等纤维原料改良造纸并呈报朝廷。",
+    "mechanism": "原料扩大后，纸的生产和使用逐步增加。考古发现早于蔡伦的西汉古纸。",
+    "socialShift": "纸历经数世纪推广，与其他媒介长期并行，逐渐降低记录和传播成本。",
+    "modernLegacy": "纸作为信息基础设施，使技术改进与知识积累的关系具体可见。",
+    "keywords": [
+      "蔡伦",
+      "纸张",
+      "知识传播"
+    ],
+    "quote": "",
+    "dateNote": "文献记年",
+    "sources": [
+      {
+        "label": "国家图书馆 · 中国古代的纸和纸书",
+        "url": "https://www.nlc.cn/pcab/zlyj/zlyj_djsh/20190418_177780.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m3-zhang",
+    "moduleId": "M3",
+    "era": "东汉至汉末",
+    "yearSort": 132,
+    "yearLabel": "公元132年起",
+    "figure": "张衡与张仲景",
+    "figureRole": "东汉科学家与医学著述者",
+    "title": "仪器观测与临床经验整理",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "观测仪器和医学著述让经验可以传承。",
+    "painPoint": "天象、地动与病症难以凭零散记忆比较，需要积累记录并与同行交流。",
+    "innovation": "张衡留下天文观测和地动仪相关记载，张仲景整理疾病辨治经验。",
+    "mechanism": "仪器生成观测线索，医学知识经由分类著述、传抄和临床交流进入实践。",
+    "socialShift": "两个领域各自发展经验积累与知识传授方式，两人的工作分别发生在不同阶段。",
+    "modernLegacy": "比较仪器、文本与同行网络，有助于理解经验如何转化为知识。",
+    "keywords": [
+      "张衡",
+      "张仲景",
+      "观察记录"
+    ],
+    "quote": "",
+    "dateNote": "两项事迹合编",
+    "note": "132年是史载张衡制作候风地动仪的年份。张仲景的医学著述属于东汉末期和其后的传承阶段。",
+    "sources": [
+      {
+        "label": "《后汉书·张衡列传》",
+        "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B759"
+      },
+      {
+        "label": "《伤寒论》",
+        "url": "https://zh.wikisource.org/wiki/%E5%82%B7%E5%AF%92%E8%AB%96"
+      }
+    ]
+  }
+]

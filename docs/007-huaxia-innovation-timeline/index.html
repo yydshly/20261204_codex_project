@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿九个历史阶段，探索华夏文明中的技术、制度与社会变迁。">
+  <meta name="color-scheme" content="light dark">
+  <title>华夏文明｜创新与社会跃迁</title>
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#timeline">跳到时间线</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="华夏纪事，回到页首">
+        <span class="seal" aria-hidden="true">华</span>
+        <span>华夏纪事<small>文明创新时间线</small></span>
+      </a>
+      <nav class="header-links" aria-label="页面导航">
+        <a href="#timeline">时间线</a>
+        <a href="#insights">跨时代对照</a>
+        <a href="#approach">我们的理解</a>
+      </nav>
+      <div class="header-actions">
+        <button class="quiet-button" id="import-trigger" data-import-trigger type="button">导入数据</button>
+        <button class="theme-button" id="theme-toggle" data-theme-toggle type="button" aria-label="开启夜览" aria-pressed="false">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-period">自农耕聚落至数字时代</p>
+          <h1 id="hero-title">华夏文明<span>创新与社会跃迁</span></h1>
+          <p class="hero-description">一条时间线，回望制度、技艺与观念如何进入日常，改变人们耕作、出行、学习和参与社会的方式。</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#timeline">开始探索</a>
+            <a class="hero-compare" href="#insights">跨时代对照</a>
+          </div>
+        </div>
+        <span class="hero-caption">策展插图 · 河流与交通</span>
+      </div>
+    </section>
+
+    <div class="explorer" id="timeline">
+      <div class="pinned">
+        <div class="reading-track" aria-hidden="true"><div id="reading-progress"></div></div>
+        <div class="container">
+          <nav class="era-nav" aria-label="跳转时代">
+            <span class="control-label">时代</span>
+            <div class="era-links" id="era-links"></div>
+          </nav>
+          <div class="theme-nav">
+            <span class="control-label" id="filter-label">领域</span>
+            <div class="filter-list" id="filters" role="group" aria-labelledby="filter-label"></div>
+            <button class="quiet-button view-switch" type="button" id="view-switch" aria-label="精简视图" aria-pressed="false" aria-controls="timeline-content">精简视图</button>
+          </div>
+        </div>
+      </div>
+      <div class="container timeline-inner">
+        <div class="section-heading timeline-heading">
+          <div>
+            <h2>文明时间线</h2>
+            <p class="result-count" id="result-count" role="status">正在载入展签…</p>
+          </div>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="visually-hidden" for="search">搜索展签</label>
+            <input type="search" id="search" placeholder="搜索人物、事件或关键词" autocomplete="off">
+          </div>
+        </div>
+        <div id="timeline-content" aria-busy="true"></div>
+        <noscript><p>启用 JavaScript 后即可浏览和筛选时间线。</p></noscript>
+      </div>
+    </div>
+
+    <section class="insights container" id="insights" aria-labelledby="insights-title">
+      <div class="section-heading">
+        <div><h2 id="insights-title">跨时代对照</h2><p>从选录的节点中，沿领域与社会参与两条线索回看变化。</p></div>
+      </div>
+      <div class="insights-grid">
+        <section class="insight-panel" aria-labelledby="distribution-title">
+          <h3 id="distribution-title">各时代的创新领域</h3>
+          <p>按展签主领域统计。选择条形片段可跳到对应时代。</p>
+          <div id="distribution"></div>
+        </section>
+        <section class="insight-panel participation" aria-labelledby="participation-title">
+          <h3 id="participation-title">谁能参与公共事务</h3>
+          <ol>
+            <li><a href="#M2"><span class="stage-period">西周 · 分封与宗法</span><strong>宗族与礼制</strong><span>政治权力与亲族、封爵相连，诸侯通过礼制承担各自的义务。</span></a></li>
+            <li><a href="#M4"><span class="stage-period">隋唐 · 分科取士</span><strong>考试与仕途</strong><span>科举增加了入仕通道，读书资源仍影响谁能应试。</span></a></li>
+            <li><a href="#M8"><span class="stage-period">1949—1999 · 代表大会与公共服务</span><strong>法定代表与公共服务</strong><span>现代制度确立代表机关，扫盲和基层医疗扩大了服务覆盖。</span></a></li>
+            <li><a href="#M9"><span class="stage-period">2000年至今 · 一网通办</span><strong>线上办事与反馈</strong><span>数字政务增加了入口，线下渠道仍服务于不同能力与需求的人群。</span></a></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+    <section class="container project-reading" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="approach-title">我们的理解</h2>
+          <p>《华夏纪事》专题 · 沿着具体问题看创新如何改变日常生活。</p>
+        </div>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-panel">
+          <h3>从做法读到社会影响</h3>
+          <p>每张展签先交代难题，再看谁提出新办法、谁让它运转、谁得到机会或承担成本。沿「兴农治水」读都江堰、大运河和现代调水，可以比较分水、运输和跨地调度各自需要什么条件。</p>
+          <p>年代标注区分确切日期、约年和传说。对照图统计展签的主领域，适合寻找可接着读的主题。</p>
+        </div>
+        <nav class="insight-panel related-reading" aria-labelledby="related-reading-title">
+          <h3 id="related-reading-title">关联阅读</h3>
+          <ul>
+            <li><a href="https://yydshly.github.io/20261204_codex_project/005-huaxia-chronicle/">华夏纪事</a><span>补读一项创新发生时的通史背景。</span></li>
+            <li><a href="https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs">天灾与治理</a><span>从都江堰的分水原理继续读岁修。</span></li>
+            <li><a href="https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline">技艺研究室</a><span>从造纸与活字继续读工序和分工。</span></li>
+            <li><a href="https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline">思想经纬</a><span>从讲学和科举继续读原典与思想争论。</span></li>
+          </ul>
+          <p><a href="https://yydshly.github.io/20261204_codex_project/#project-007">研究库项目索引</a> · <a href="https://github.com/yydshly/20261204_codex_project/tree/main/projects/007-huaxia-innovation-timeline">项目整理说明</a></p>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>华夏纪事</strong><p>历史节点为选编。传说、约年与阶段性事件在展签中分别标注。</p></div>
+      <a href="#top">返回页首</a>
+    </div>
+  </footer>
+
+  <nav class="quick-actions" id="quick-actions" aria-label="长页快捷操作" hidden>
+    <button type="button" data-import-trigger aria-label="导入展签数据">导入</button>
+    <button class="quick-theme" type="button" data-theme-toggle aria-label="开启夜览" aria-pressed="false">夜览</button>
+    <a href="#top">回到顶部</a>
+  </nav>
+
+  <dialog class="drawer" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top"><span>节点展签</span><button class="close-button" type="button" data-close aria-label="关闭展签" autofocus>×</button></div>
+    <div class="drawer-content" id="detail-content" tabindex="0" role="region" aria-label="展签正文"></div>
+    <nav class="drawer-nav" aria-label="连续阅读">
+      <button class="quiet-button" type="button" id="previous-node" disabled><span aria-hidden="true">←</span> 上一节点</button>
+      <p id="node-position" role="status"><span id="node-counter"></span><span class="visually-hidden" id="node-announcement"></span></p>
+      <button class="quiet-button" type="button" id="next-node" disabled>下一节点 <span aria-hidden="true">→</span></button>
+    </nav>
+  </dialog>
+
+  <dialog class="import-dialog" id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-top"><h2 id="import-title">导入展签数据</h2><button class="close-button" type="button" data-close aria-label="关闭导入" autofocus>×</button></div>
+    <p>选择一个或多个 JSON 文件。每个文件应包含一组展签，时代编号使用 M1 到 M9。导入后，文件中涉及的时代将使用这批展签，数据保存在当前浏览器。</p>
+    <a class="template-link" href="data/example.json" download="华夏纪事展签模板.json">下载 JSON 模板</a>
+    <label class="file-label" for="import-files">选择 JSON 文件</label>
+    <input id="import-files" type="file" accept=".json,application/json" multiple disabled>
+    <p class="import-status" id="import-status" role="status"></p>
+    <div class="dialog-actions">
+      <button class="quiet-button" id="reset-data" type="button">恢复初始展签</button>
+      <button class="primary-button" id="apply-import" type="button" disabled>确认导入</button>
+    </div>
+  </dialog>
+</body>
+</html>

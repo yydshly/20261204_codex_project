@@ -1,0 +1,458 @@
+[
+  {
+    "id": "m9-wto",
+    "moduleId": "M9",
+    "era": "21世纪初",
+    "yearSort": 2001,
+    "yearLabel": "2001年12月11日",
+    "figure": "中国入世谈判代表、贸易企业与世贸组织",
+    "figureRole": "入世谈判、规则实施与产业调整的参与者",
+    "title": "中国加入世界贸易组织",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "多边贸易承诺加深了企业和市场之间的连接。",
+    "painPoint": "进出口企业需要更可预期的市场准入规则，国内也需处理不同产业的开放与调整。",
+    "innovation": "中国经过谈判接受议定书及相应承诺，于2001年12月11日成为世界贸易组织成员。",
+    "mechanism": "关税、服务贸易与监管等承诺按具体条款实施，企业由此调整市场选择、供应链和经营标准。",
+    "socialShift": "对外贸易与产业联系加深。不同企业和劳动群体也经历不同程度的竞争压力与转型成本。",
+    "modernLegacy": "入世议定书为研究国际规则怎样传导到制造、服务和国内制度提供了可查的文本。",
+    "keywords": [
+      "世贸组织",
+      "WTO",
+      "贸易规则"
+    ],
+    "quote": "",
+    "dateNote": "成员资格生效",
+    "note": "贸易增长还受到全球需求、投资、生产能力等因素影响。",
+    "sources": [
+      {
+        "label": "世界贸易组织 · 中国成员资料",
+        "url": "https://www.wto.org/english/thewto_e/countries_e/china_e.htm"
+      }
+    ]
+  },
+  {
+    "id": "m9-social-protection",
+    "moduleId": "M9",
+    "era": "21世纪",
+    "yearSort": 2003,
+    "yearLabel": "2003—2020年",
+    "figure": "基层医保、扶贫与公共服务团队",
+    "figureRole": "医疗保障筹资与困难群体服务的参与者",
+    "title": "居民医保和帮扶服务扩大覆盖",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "医疗筹资和定向帮扶覆盖了更多农村及困难家庭。",
+    "painPoint": "农村居民受到医疗支出和收入波动影响，交通、教育和就业条件也使部分家庭长期承压。",
+    "innovation": "2003年前后推广新型农村合作医疗，2016年部署整合城乡居民基本医保。此后实施的精准扶贫包含产业、教育与社会保障等措施。",
+    "mechanism": "基本医保采用财政补助与个人缴费等筹资安排，经办机构据规则结算。扶贫工作识别困难家庭并按实际条件提供帮扶。",
+    "socialShift": "农村居民医保覆盖扩大。按当时中国现行标准识别的农村贫困人口于2020年底全部脱贫，后续仍需关注返贫和服务差异。",
+    "modernLegacy": "评价公共服务既要看参保、入学和就业等覆盖，也要看服务能否使用、待遇水平和家庭实际负担。",
+    "keywords": [
+      "新农合",
+      "城乡居民医保",
+      "精准扶贫"
+    ],
+    "quote": "",
+    "dateNote": "两项制度进程合编",
+    "note": "医保整合与扶贫分别有自己的政策过程。贫困表述采用当时的中国农村贫困标准。",
+    "sources": [
+      {
+        "label": "《世界卫生组织公报》 · 中国新型农村合作医疗的进展与挑战（英文）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4047801/"
+      },
+      {
+        "label": "世界银行 · 中国新型农村合作医疗研究（英文）",
+        "url": "https://documents1.worldbank.org/curated/en/383551468029341290/pdf/wps4150.pdf"
+      },
+      {
+        "label": "国家卫生健康委员会 · 建立新型农村合作医疗制度的文件",
+        "url": "https://www.nhc.gov.cn/jws/c100073/200407/3a0152ec17084a3bade544f2dfa29124.shtml"
+      },
+      {
+        "label": "国家医疗保障局 · 整合城乡居民基本医疗保险制度的意见",
+        "url": "https://www.nhsa.gov.cn/art/2016/1/3/art_37_1171.html"
+      },
+      {
+        "label": "国务院新闻办公室 · 《人类减贫的中国实践》白皮书",
+        "url": "https://www.cac.gov.cn/2021-04/06/c_1619292662575527.htm"
+      }
+    ]
+  },
+  {
+    "id": "m9-three-gorges",
+    "moduleId": "M9",
+    "era": "21世纪初",
+    "yearSort": 2003,
+    "yearLabel": "2003年起",
+    "figure": "三峡工程建设与运维群体",
+    "figureRole": "水电、防洪、航运及移民项目参与者",
+    "title": "三峡工程综合调度长江水资源",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程"
+    ],
+    "impactLevel": 5,
+    "tagline": "同一枢纽承担防洪、水电与航运调度。",
+    "painPoint": "长江中下游面临汛期洪水，多地也需要能源和更稳定的航运条件。",
+    "innovation": "三峡工程建设大型多用途水利枢纽，2003年开始蓄水与分批发电。",
+    "mechanism": "水库调蓄、发电设备与通航设施配合，在不同水情下统筹多种目标。",
+    "socialShift": "区域防洪供电和航运条件发生变化，移民安置、泥沙和生态影响需长期处理。",
+    "modernLegacy": "大型工程可从公共收益、维护成本与地区影响三个方面持续观察。",
+    "keywords": [
+      "三峡工程",
+      "防洪",
+      "水电"
+    ],
+    "quote": "",
+    "dateNote": "蓄水与投产阶段",
+    "sources": [
+      {
+        "label": "《Journal of Hydrology》 · 三峡大坝对长江与鄱阳湖水文相互作用的影响（英文）",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0022169411008122"
+      },
+      {
+        "label": "中国三峡集团 · 三峡工程项目介绍（英文）",
+        "url": "https://www.ctg.com.cn/ctgenglish/business/clean_energy/hydropower7/2024080621171845881/index.html"
+      },
+      {
+        "label": "国家能源局 · 三峡电站大事记",
+        "url": "https://www.nea.gov.cn/2012-07/05/c_131696251.htm"
+      }
+    ]
+  },
+  {
+    "id": "m9-rail",
+    "moduleId": "M9",
+    "era": "21世纪",
+    "yearSort": 2008,
+    "yearLabel": "2008年起",
+    "figure": "铁路工程和运营团队",
+    "figureRole": "高速铁路与现代交通网络的建设者",
+    "title": "高铁网络改写城际出行时间",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "商业金融",
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "从单线通车到网络化运营，更多城市进入短时可达范围。",
+    "painPoint": "城际出行常受距离与时刻限制，人口和产业联系需要容量更高的交通。",
+    "innovation": "2008年京津城际开通后，高铁逐渐扩展。干线、支线和城乡交通协同连接。",
+    "mechanism": "枢纽、调度和票务等系统共同支撑不同线路间的换乘与运输。",
+    "socialShift": "沿线通勤和区域联系增强，收益也受站点、票价、接驳及班次影响。",
+    "modernLegacy": "交通可达性取决于全程时间、费用与接驳条件，线路速度只是其中一项。",
+    "keywords": [
+      "京津城际",
+      "八纵八横",
+      "高铁"
+    ],
+    "quote": "",
+    "dateNote": "运营与扩展阶段",
+    "sources": [
+      {
+        "label": "《地理研究》 · 京沪沿线铁路网络系统职能分工",
+        "url": "https://www.dlyj.ac.cn/CN/abstract/article/1000-0585/38549"
+      },
+      {
+        "label": "国家铁路局 · 京津城际与中国高铁",
+        "url": "https://www.nra.gov.cn/tlfc/tpsy/202204/t20220405_293050.shtml"
+      },
+      {
+        "label": "国家发展改革委 · 八纵八横高铁网",
+        "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/202104/t20210430_1278939_ext.html"
+      }
+    ]
+  },
+  {
+    "id": "m9-mobile-network",
+    "moduleId": "M9",
+    "era": "移动互联网普及期",
+    "yearSort": 2013,
+    "yearLabel": "2013年起",
+    "figure": "通信主管部门、运营商与乡村运维团队",
+    "figureRole": "移动网络和电信普遍服务的建设者",
+    "title": "4G、5G和普遍服务拓展连接范围",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "数字智能",
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "移动网络扩容与乡村通信建设共同改善接入。",
+    "painPoint": "偏远地区站点密度低、建设维护成本高，居民使用网络服务受地形、资费与终端条件限制。",
+    "innovation": "2013年发放4G牌照，2019年启动5G商用牌照。电信普遍服务项目以行政村宽带和部分偏远地区网络覆盖为目标。",
+    "mechanism": "无线接入、光纤回传、站址供电和维护协同部署，普遍服务机制支持商业回报较弱的区域。",
+    "socialShift": "更多人能够接入支付、教育、医疗等网络服务。信号稳定性和实际使用条件随地区和场景变化。",
+    "modernLegacy": "评估数字普惠需要同时观察覆盖、可负担性、终端使用能力以及线下服务的衔接。",
+    "keywords": [
+      "4G",
+      "5G",
+      "电信普遍服务"
+    ],
+    "quote": "",
+    "dateNote": "以发放4G牌照排序",
+    "note": "牌照发放、网络建设和用户实际可用的时间不同，覆盖仍受具体地形和站点条件影响。",
+    "sources": [
+      {
+        "label": "全球移动通信系统协会 · 中国移动经济报告2020（英文）",
+        "url": "https://www.gsma.com/mobileeconomy/wp-content/uploads/2020/03/GSMA_MobileEconomy2020_China_ENG.pdf#page=10"
+      },
+      {
+        "label": "中央网信办 · 中国全面进入4G时代",
+        "url": "https://www.cac.gov.cn/2015-02/28/c_1114461752.htm"
+      },
+      {
+        "label": "国家广电总局 · 工信部颁发5G牌照",
+        "url": "https://www.nrta.gov.cn/art/2019/6/6/art_114_46091.html"
+      },
+      {
+        "label": "工业和信息化部 · 新一轮电信普遍服务",
+        "url": "https://www.miit.gov.cn/ztzl/rdzt/fpgzztbd/ygsj/art/2020/art_f2ea68cb337a4884a320c5b6a10e7eab.html"
+      }
+    ]
+  },
+  {
+    "id": "m9-water",
+    "moduleId": "M9",
+    "era": "21世纪",
+    "yearSort": 2014,
+    "yearLabel": "2014年",
+    "figure": "南水北调工程建设者与居民",
+    "figureRole": "跨流域工程、调度与安置参与者",
+    "title": "南水北调中线一期通水",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程",
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "水资源在流域之间调配，增加北方部分城市水源。",
+    "painPoint": "北方部分地区存在城市供水和地下水承载压力，可供水源时空分布不均。",
+    "innovation": "工程建设输水干渠与配套设施，东、中线一期分别于2013、2014年通水。",
+    "mechanism": "渠系连接水源和受水区，多地协作处理水质、用水指标、生态与运维。",
+    "socialShift": "受水区水源结构改变，工程也涉及移民安置、生态调度和长期成本。",
+    "modernLegacy": "基础设施的效益需同流域保护、节水和配套管理一起评估。",
+    "keywords": [
+      "南水北调",
+      "中线",
+      "跨流域调水"
+    ],
+    "quote": "",
+    "dateNote": "中线一期通水",
+    "sources": [
+      {
+        "label": "Engineering · 南水北调中线一期工程论文",
+        "url": "https://doi.org/10.1016/j.eng.2022.07.001"
+      },
+      {
+        "label": "国家发展改革委 · 南水北调东、中线建设",
+        "url": "https://www.ndrc.gov.cn/wsdwhfz/202410/t20241017_1393672_ext.html"
+      }
+    ]
+  },
+  {
+    "id": "m9-payment",
+    "moduleId": "M9",
+    "era": "移动互联网普及期",
+    "yearSort": 2015,
+    "yearLabel": "2010年代中期",
+    "figure": "支付机构、商户与农村电商参与者",
+    "figureRole": "移动支付和县域流通的建设者",
+    "title": "扫码支付与线上销售扩展交易入口",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "数字智能",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "手机支付和电商降低了部分小商户接入市场的门槛。",
+    "painPoint": "面对面收款和管理账目需要设备，偏远商户受本地市场和物流范围限制。",
+    "innovation": "二维码收款、手机银行与网络平台逐步普及，部分县域接入电商与物流。",
+    "mechanism": "收款码、账户清算和订单配送相连，小额交易可在手机等终端完成。",
+    "socialShift": "小微销售流程简化，数字能力、资费、平台规则与支付安全仍影响便利性。",
+    "modernLegacy": "可将支付普及与现金服务、隐私保护和数字接入一起比较。",
+    "keywords": [
+      "移动支付",
+      "二维码",
+      "农村电商"
+    ],
+    "quote": "",
+    "dateNote": "以移动支付普及阶段排序",
+    "note": "以移动支付在2010年代中期的快速扩展作为排序锚点。条码支付规范和农村电商建设各有时间线。",
+    "sources": [
+      {
+        "label": "国际清算银行 · 二维码支付与金融普惠研究（英文）",
+        "url": "https://www.bis.org/publ/work1011.htm"
+      },
+      {
+        "label": "中国人民银行 · 条码支付业务规范解读",
+        "url": "https://xian.pbc.gov.cn/xian/129483/132892/3567292/2018062714332521243.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "id": "m9-services",
+    "moduleId": "M9",
+    "era": "全国一体化政务平台建设期",
+    "yearSort": 2018,
+    "yearLabel": "2018年起",
+    "figure": "各地政务平台和公共服务团队",
+    "figureRole": "政务服务与社会保障办理的参与者",
+    "title": "一网通办与公共服务线上化",
+    "category": "数字智能",
+    "secondaryCategories": [
+      "制度治理",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "统一入口让部分政务事项可跨地提交和办理。",
+    "painPoint": "办事者原需在不同部门反复提交材料，异地办理或查询的成本较高。",
+    "innovation": "各地推广线上政务入口、电子证照和跨部门协作，部分医保等事项纳入线上服务。",
+    "mechanism": "政务事项、身份校验与证照目录相连，部门后台按权限复用所需信息。",
+    "socialShift": "部分办事时间下降，线下窗口、无障碍与数据管理仍决定普惠程度。",
+    "modernLegacy": "衡量政务线上化可同时考察办成率、服务可达性和信息保护。",
+    "keywords": [
+      "一网通办",
+      "数字政务",
+      "社会保障"
+    ],
+    "quote": "",
+    "dateNote": "平台建设阶段",
+    "sources": [
+      {
+        "label": "中国政府网 · 全国一体化政务服务平台建设指引（英文）",
+        "url": "https://english.www.gov.cn/policies/latest_releases/2018/07/31/content_281476243645640.htm"
+      },
+      {
+        "label": "国务院 · 全国一体化在线政务服务平台指导意见",
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/201808/t20180801_2976881.htm"
+      }
+    ]
+  },
+  {
+    "id": "m9-energy",
+    "moduleId": "M9",
+    "era": "能源和交通转型期",
+    "yearSort": 2020,
+    "yearLabel": "2020年代",
+    "figure": "光伏、电网和新能源汽车团队",
+    "figureRole": "清洁能源及交通电动化的参与者",
+    "title": "光伏、电网与交通电动化协同发展",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "商业金融"
+    ],
+    "impactLevel": 5,
+    "tagline": "发电、输电和用能方式的变动进入同一转型过程。",
+    "painPoint": "交通燃油消耗和电力排放带来转型压力，风光供电也有地域及时间波动。",
+    "innovation": "光伏制造和应用规模扩大，电网、储能和新能源汽车配套基础设施持续建设。",
+    "mechanism": "产业链、充换电网络和电网调度共同影响新技术采用及其实际减排。",
+    "socialShift": "出行与能源消费选择增多，资源利用、回收和电力结构仍影响长期效益。",
+    "modernLegacy": "理解绿色转型需要比较产品全生命周期和基础设施的配合。",
+    "keywords": [
+      "光伏",
+      "特高压",
+      "新能源汽车"
+    ],
+    "quote": "",
+    "dateNote": "转型阶段",
+    "sources": [
+      {
+        "label": "国际能源署 · 中国分布式能源接入研究（英文）",
+        "url": "https://www.iea.org/reports/integrating-distributed-energy-resources-in-china/executive-summary"
+      },
+      {
+        "label": "国务院办公厅 · 新能源汽车产业发展规划",
+        "url": "https://www.miit.gov.cn/xwdt/szyw/art/2020/art_4390362916324365a260ed97d7558f18.html"
+      }
+    ]
+  },
+  {
+    "id": "m9-space",
+    "moduleId": "M9",
+    "era": "中国航天长期工程",
+    "yearSort": 2020,
+    "yearLabel": "2020—2024年",
+    "figure": "北斗、探月与空间站工程团队",
+    "figureRole": "导航、深空探测和载人航天参与者",
+    "title": "北斗全球服务与深空科学平台",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "数字智能"
+    ],
+    "impactLevel": 5,
+    "tagline": "定位授时进入更多应用，探月和空间站扩大科研场景。",
+    "painPoint": "定位、授时和空间科研都依赖能够维护的长期基础设施。",
+    "innovation": "2020年北斗三号正式开通，空间站项目推进，2024年嫦娥六号实现月背取样返回。",
+    "mechanism": "卫星、地面网和应用设备支持导航，科学任务依赖多专业及多机构协作。",
+    "socialShift": "导航支持交通、物流等实践，空间活动留下科研样品和长期观测机会。",
+    "modernLegacy": "同一技术体系可以兼顾基础能力和开放应用，两方面都有各自的评估目标。",
+    "keywords": [
+      "北斗",
+      "嫦娥六号",
+      "天宫"
+    ],
+    "quote": "",
+    "dateNote": "多项目节点",
+    "sources": [
+      {
+        "label": "《Nature》 · 嫦娥六号玄武岩揭示的月背火山活动（英文）",
+        "url": "https://www.nature.com/articles/s41586-024-08382-0"
+      },
+      {
+        "label": "中国科学院国家天文台 · 嫦娥六号月背样品研究（英文）",
+        "url": "https://english.nao.cas.cn/focus/202409/t20240924_690449.html"
+      },
+      {
+        "label": "国家航天局 · 嫦娥六号采样返回",
+        "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10565180/content.html"
+      },
+      {
+        "label": "科技部 · 北斗三号开通",
+        "url": "https://www.most.gov.cn/ztzl/zdzx/mtjj/202008/t20200803_6608.html"
+      }
+    ]
+  },
+  {
+    "id": "m9-ai",
+    "moduleId": "M9",
+    "era": "开放权重模型发展期",
+    "yearSort": 2025,
+    "yearLabel": "2025年",
+    "figure": "DeepSeek团队与开放模型社区",
+    "figureRole": "语言模型研发、发布和复用的参与者",
+    "title": "开放模型权重扩大试用与复用机会",
+    "category": "数字智能",
+    "secondaryCategories": [
+      "思想教育",
+      "科技工程"
+    ],
+    "impactLevel": 4,
+    "tagline": "开发者可下载部分模型，在不同工具和场景中尝试改造。",
+    "painPoint": "训练通用模型的成本较高，只经在线接口使用时也难独立研究或适配。",
+    "innovation": "2025年 DeepSeek-R1 等模型开放部分或完整权重，文档与社区推动使用。",
+    "mechanism": "权重和许可支持本地运行、评估与应用开发，同时仍需要算力、数据和专业判断。",
+    "socialShift": "研究者和小团队获得新的部署选择。医疗、教育等尝试仍有验证和隐私要求。",
+    "modernLegacy": "开放权重要同训练资料、评测可复现性和应用责任分别考察。",
+    "keywords": [
+      "DeepSeek",
+      "人工智能",
+      "开放权重"
+    ],
+    "quote": "",
+    "dateNote": "代表性发布节点",
+    "sources": [
+      {
+        "label": "DeepSeek · R1 官方模型仓库",
+        "url": "https://github.com/deepseek-ai/DeepSeek-R1"
+      }
+    ]
+  }
+]

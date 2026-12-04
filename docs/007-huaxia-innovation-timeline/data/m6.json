@@ -1,0 +1,255 @@
+[
+  {
+    "id": "m6-zheng",
+    "moduleId": "M6",
+    "era": "明初",
+    "yearSort": 1405,
+    "yearLabel": "1405—1433年",
+    "figure": "郑和与远洋船队",
+    "figureRole": "明代远航使节与航海人员",
+    "title": "七次远航连接海上交流节点",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "商业金融",
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "船队在既有航路上开展长距离使节和物资往来。",
+    "painPoint": "远洋航行需要协调季风、补给、船队协作和不同港口的关系。",
+    "innovation": "郑和船队先后前往东南亚、印度洋沿岸和东非等地区。",
+    "mechanism": "港口提供停泊与补给，船队经使节、向导和贸易网络与当地联系。",
+    "socialShift": "跨海外交与交流扩大，航行结束后各地的海上往来仍以不同方式延续。",
+    "modernLegacy": "远航可放回既有的印度洋海路，观察多地如何共同形成海上网络。",
+    "keywords": [
+      "郑和",
+      "季风",
+      "印度洋"
+    ],
+    "quote": "",
+    "dateNote": "航行阶段",
+    "sources": [
+      {
+        "label": "《明史》卷三〇四 · 郑和传",
+        "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7304"
+      }
+    ]
+  },
+  {
+    "id": "m6-wang",
+    "moduleId": "M6",
+    "era": "明中期",
+    "yearSort": 1508,
+    "yearLabel": "16世纪初",
+    "figure": "王阳明与讲学群体",
+    "figureRole": "心学思想者和传授者",
+    "title": "知行合一与个人道德实践",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "心学把知识是否落实到行动带进日常修养。",
+    "painPoint": "学者对于读书、理解道理与付诸行动之间的关系有不同看法。",
+    "innovation": "王阳明提出知行合一、致良知等命题，并通过讲学传播。",
+    "mechanism": "书信、讲会与门人记录让道德问题进入具体生活和处事场景。",
+    "socialShift": "心学形成多个学派，在地方讲学和思想论争中持续发展。",
+    "modernLegacy": "今天仍可借知行关系，思考伦理知识如何转成实际判断与行动。",
+    "keywords": [
+      "王阳明",
+      "心学",
+      "知行合一"
+    ],
+    "quote": "",
+    "dateNote": "思想发展阶段",
+    "sources": [
+      {
+        "label": "王守仁《传习录》",
+        "url": "https://zh.wikisource.org/wiki/%E5%82%B3%E7%BF%92%E9%8C%84"
+      }
+    ]
+  },
+  {
+    "id": "m6-tax",
+    "moduleId": "M6",
+    "era": "明中后期",
+    "yearSort": 1581,
+    "yearLabel": "16世纪后期",
+    "figure": "张居正与地方官员",
+    "figureRole": "赋役调整和推广的参与者",
+    "title": "一条鞭法合并部分赋役并折银",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "集中征收减少项目，也把生计和白银市场连得更紧。",
+    "painPoint": "赋税和差役项目繁杂，各地征收标准及执行方法不一。",
+    "innovation": "在多地实践基础上，朝廷推动把部分赋役项目归并，更多采用白银折纳。",
+    "mechanism": "按土地及户丁核计赋役，货币纳税要求农户通过交易取得银两。",
+    "socialShift": "财政征收更依赖货币和市场，银价变化也会改变家庭承担的实际税负。",
+    "modernLegacy": "赋税货币化展示了行政便利与市场风险可能同时进入家庭账本。",
+    "keywords": [
+      "一条鞭法",
+      "白银",
+      "赋役"
+    ],
+    "quote": "",
+    "dateNote": "推广阶段",
+    "sources": [
+      {
+        "label": "《明史·食货志二》四库全书本",
+        "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2%20(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B7082"
+      }
+    ]
+  },
+  {
+    "id": "m6-encyclopedia",
+    "moduleId": "M6",
+    "era": "晚明",
+    "yearSort": 1596,
+    "yearLabel": "1596年起",
+    "figure": "李时珍与宋应星",
+    "figureRole": "医学与工艺著述者",
+    "title": "把药物与工艺写入大型专书",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "《本草纲目》和《天工开物》系统整理了两类实践。",
+    "painPoint": "药物称谓、产地和工艺知识分散在文献、作坊和个人经验中。",
+    "innovation": "李时珍重整本草知识。宋应星描述农业、纺织、冶铸等生产过程。",
+    "mechanism": "分类、图像和操作描述让材料可被查找、讨论和传抄。",
+    "socialShift": "不同地区的经验得到保存，著述也为后人比较技术变迁提供线索。",
+    "modernLegacy": "历史专书帮助研究实践如何进入出版，以及书面分类如何影响知识传承。",
+    "keywords": [
+      "本草纲目",
+      "天工开物",
+      "技术著述"
+    ],
+    "quote": "",
+    "dateNote": "以首部著作刊行排序",
+    "note": "1596年为《本草纲目》金陵本刊刻的常用纪年，用作本展签的起点。《天工开物》初刊于1637年，晚于1607年《几何原本》前六卷的中译本。",
+    "sources": [
+      {
+        "label": "天津中医药大学学报 · 《本草纲目》明清版本述要",
+        "url": "https://tjzhongyiyao.tjutcm.edu.cn/html/tjzyy/2017/7/20170709.htm"
+      },
+      {
+        "label": "中国国家博物馆藏 · 《天工开物》",
+        "url": "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254061.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m6-xu",
+    "moduleId": "M6",
+    "era": "晚明",
+    "yearSort": 1607,
+    "yearLabel": "1607年起",
+    "figure": "徐光启与利玛窦",
+    "figureRole": "经典译介与农业整理的合作者",
+    "title": "翻译《几何原本》与整理农学",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "科技工程",
+      "兴农治水"
+    ],
+    "impactLevel": 4,
+    "tagline": "新术语和证明方式通过译本进入汉语读者的知识体系。",
+    "painPoint": "跨语言交流缺少稳定术语，不同地区的农政经验也难互通。",
+    "innovation": "徐光启与利玛窦合译《几何原本》前六卷，徐光启另著《农政全书》。",
+    "mechanism": "合作者用例题、定义和推演磨合术语，并以典籍和实践整理农政资料。",
+    "socialShift": "译本扩展了汉语数学著述方式，农书为后世保留生产和赈济思路。",
+    "modernLegacy": "这一案例说明翻译也是建立概念、争论方法和检验理解的过程。",
+    "keywords": [
+      "几何原本",
+      "徐光启",
+      "农政全书"
+    ],
+    "quote": "",
+    "dateNote": "以中译本刊行排序",
+    "note": "1607年，徐光启与利玛窦合译的《几何原本》前六卷在北京刊行。《农政全书》属徐光启后续的编撰工作。",
+    "sources": [
+      {
+        "label": "故宫博物院藏 · 《几何原本》",
+        "url": "https://www.dpm.org.cn/ancient/mingqing/142246.html"
+      }
+    ]
+  },
+  {
+    "id": "m6-huang",
+    "moduleId": "M6",
+    "era": "明清之际",
+    "yearSort": 1663,
+    "yearLabel": "17世纪中后期",
+    "figure": "黄宗羲与顾炎武",
+    "figureRole": "政治反思与经世学术的代表人物",
+    "title": "反思君权与重视天下公议",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "明清之际的著述追问政权的责任与约束。",
+    "painPoint": "易代、战争与制度失灵促使士人反思权力及公共责任。",
+    "innovation": "黄宗羲讨论君主与天下的关系，顾炎武重视地方实践、学术考证和经世。",
+    "mechanism": "著述把兴亡经验、制度批评和个人责任带入可公开讨论的文字。",
+    "socialShift": "文字流传并在晚清等时代被赋予新的解释，成为改革讨论的思想资源。",
+    "modernLegacy": "可结合其时代理解公共利益与权力约束的表达如何演变。",
+    "keywords": [
+      "明夷待访录",
+      "公共利益",
+      "经世"
+    ],
+    "quote": "",
+    "dateNote": "著述阶段",
+    "sources": [
+      {
+        "label": "黄宗羲《明夷待访录》",
+        "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%A4%B7%E5%BE%85%E8%A8%AA%E9%8C%84"
+      },
+      {
+        "label": "顾炎武《日知录》",
+        "url": "https://zh.wikisource.org/wiki/%E6%97%A5%E7%9F%A5%E9%8C%84"
+      }
+    ]
+  },
+  {
+    "id": "m6-landtax",
+    "moduleId": "M6",
+    "era": "清前期",
+    "yearSort": 1723,
+    "yearLabel": "18世纪前期",
+    "figure": "康熙、雍正时期各地官员",
+    "figureRole": "丁银定额与赋税改革的参与者",
+    "title": "摊丁入亩调整人丁负担",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "商业金融",
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "将丁银按地亩并入地税，改变税负分配依据。",
+    "painPoint": "依户丁征收的部分税目面临隐报和征收不均等问题。",
+    "innovation": "清廷先冻结丁银总额，随后在各地逐步将丁银摊入田赋。",
+    "mechanism": "征税依据从部分人头负担转向土地责任，实际标准因地和田亩而异。",
+    "socialShift": "无地人口的部分税负受到调整，土地登记对财政的作用相应增强。",
+    "modernLegacy": "此例适合观察税基变化如何重新分配负担，以及地方怎样执行统一政策。",
+    "keywords": [
+      "摊丁入亩",
+      "丁银",
+      "田赋"
+    ],
+    "quote": "",
+    "dateNote": "逐步推行",
+    "note": "主领域关注税负在有地和无地家庭之间的转移。补缴、地租与地方执行会改变实际承担者。",
+    "sources": [
+      {
+        "label": "《清史稿·食货志》户口、田赋",
+        "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7120"
+      }
+    ]
+  }
+]

@@ -1,0 +1,331 @@
+[
+  {
+    "id": "m5-song-city",
+    "moduleId": "M5",
+    "era": "宋初至北宋",
+    "yearSort": 960,
+    "yearLabel": "10—11世纪",
+    "figure": "赵匡胤与宋代官商、居民",
+    "figureRole": "行政调整与城市经济的参与者",
+    "title": "文官治理与城市商业扩展",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "街市、夜市与区域贸易带来更多城市职业。",
+    "painPoint": "新王朝需要调整武将与中央的关系，人口密集城市也需要容纳更多交易。",
+    "innovation": "宋初发展文官行政，北宋城市商业随时段、空间限制的松动向街巷扩张。",
+    "mechanism": "税务、店铺、行旅和服务业形成网络，城市市场在日常运作中不断变化。",
+    "socialShift": "市民就业和消费空间增加，城市影响力通过流通渠道延及周边。",
+    "modernLegacy": "可从城市文本和图像观察商业规则与街道生活的互动。",
+    "keywords": [
+      "宋代城市",
+      "夜市",
+      "文官"
+    ],
+    "quote": "",
+    "dateNote": "渐进变化",
+    "sources": [
+      {
+        "label": "孟元老《东京梦华录》",
+        "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84"
+      }
+    ]
+  },
+  {
+    "id": "m5-jiaozi",
+    "moduleId": "M5",
+    "era": "北宋",
+    "yearSort": 1023,
+    "yearLabel": "1023年起",
+    "figure": "四川商人与北宋官府",
+    "figureRole": "交子发行与流通参与者",
+    "title": "交子把支付凭据变成纸币",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "纸质凭据减轻了大额交易携带铁钱的负担。",
+    "painPoint": "四川大额交易使用铁钱，运输和验收成本较高。",
+    "innovation": "地方商人使用纸质凭据，北宋在益州设交子务后转入官府发行。",
+    "mechanism": "票面、发行期限和兑付安排使凭据可以在一定范围内流通。",
+    "socialShift": "纸币扩展交易方式，持续流通依赖发行纪律与兑付信用。",
+    "modernLegacy": "与现代支付相比，纸币案例让发行者和公众信任的关系更清晰。",
+    "keywords": [
+      "交子",
+      "纸币",
+      "货币信用"
+    ],
+    "quote": "",
+    "dateNote": "官署设立",
+    "sources": [
+      {
+        "label": "《宋朝事实》卷十五 · 钱币",
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9C%9D%E4%BA%8B%E5%AF%A6%20(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B715"
+      },
+      {
+        "label": "国家民委 · 宋代交子与印章",
+        "url": "https://www.neac.gov.cn/seac/c103391/202312/1169354.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m5-printing",
+    "moduleId": "M5",
+    "era": "北宋",
+    "yearSort": 1041,
+    "yearLabel": "1041—1048年",
+    "figure": "毕昇",
+    "figureRole": "泥活字印刷的早期创制者",
+    "title": "活字把整页制版拆成可重排的字块",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "常用字能在不同页面间重复排印。",
+    "painPoint": "雕版印刷制作新版需要重新刻板，频繁改版成本明显。",
+    "innovation": "毕昇以单字制成可排印的字块，并用组合排版处理不同文本。",
+    "mechanism": "字块可在印毕后拆下、存放再利用，排检和字库管理成为新工序。",
+    "socialShift": "活字增加了印刷技术的选择。雕版因多种成本与需求亦长期使用。",
+    "modernLegacy": "可从活字理解标准部件、复用和生产规模之间的关系。",
+    "keywords": [
+      "毕昇",
+      "印刷",
+      "知识传播"
+    ],
+    "quote": "",
+    "dateNote": "文献所记阶段",
+    "sources": [
+      {
+        "label": "中国非物质文化遗产网 · 活字印刷术",
+        "url": "https://www.ihchina.cn/art/detail/id/22243.html"
+      }
+    ]
+  },
+  {
+    "id": "m5-wang",
+    "moduleId": "M5",
+    "era": "北宋",
+    "yearSort": 1069,
+    "yearLabel": "1069年起",
+    "figure": "王安石与变法官员",
+    "figureRole": "熙宁变法推动者",
+    "title": "熙宁新法重组信贷与差役",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "商业金融",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "官贷、募役等制度尝试在地方重配资源。",
+    "painPoint": "政府开支紧张，农户在农时需要周转，传统差役负担也分布不均。",
+    "innovation": "青苗法提供官贷，募役法以缴费筹措雇役，另有多项财政与基层改革。",
+    "mechanism": "国家用制度连接信用和行政需求。地方执行方法影响政策成本及受益范围。",
+    "socialShift": "财政收入和基层治理安排发生改变，执行中的强制与负担引起争论。",
+    "modernLegacy": "同一种政策在不同地区的结果提醒人们同时考察设计与执行。",
+    "keywords": [
+      "王安石",
+      "青苗法",
+      "募役法"
+    ],
+    "quote": "",
+    "dateNote": "改革阶段",
+    "sources": [
+      {
+        "label": "《宋史·王安石传》",
+        "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7327"
+      }
+    ]
+  },
+  {
+    "id": "m5-quanzhou",
+    "moduleId": "M5",
+    "era": "宋至元",
+    "yearSort": 1087,
+    "yearLabel": "1087年起",
+    "figure": "泉州市舶司及海商群体",
+    "figureRole": "港口管理者、船员、商人与手工业者",
+    "title": "泉州以市舶制度组织远洋贸易",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理",
+      "科技工程"
+    ],
+    "impactLevel": 5,
+    "tagline": "港口管理让跨洋贸易与内陆生产连接起来。",
+    "painPoint": "海上货物流动跨越税关、地方市场和多种语言，船舶靠港、纳税和商品流通需要规则。",
+    "innovation": "北宋于1087年在泉州设置市舶司。港口、官署、码头与手工业遗址共同记录了宋元时期海贸网络。",
+    "mechanism": "市舶机构处理舶货登记与征税，商人、工匠和运输从业者依靠港口与航路衔接区域产地和海外市场。",
+    "socialShift": "港城连接跨海人员与商品往来，多元社群及其宗教建筑在泉州留下痕迹。",
+    "modernLegacy": "泉州的案例使贸易规则、地方生产、海运设施和跨文化网络可以放在一个港城中考察。",
+    "keywords": [
+      "泉州港",
+      "市舶司",
+      "海上丝绸之路"
+    ],
+    "quote": "",
+    "dateNote": "以泉州市舶司设置排序",
+    "note": "1087年是泉州设市舶司的时间，节点同时呈现后续宋元两代的港口发展。",
+    "sources": [
+      {
+        "label": "华侨大学 · 泉州宋元海洋贸易遗产",
+        "url": "https://culture.hqu.edu.cn/info/1015/5245.htm"
+      },
+      {
+        "label": "联合国教科文组织 · 泉州：宋元中国的世界海洋商贸中心",
+        "url": "https://whc.unesco.org/en/list/1561/"
+      }
+    ]
+  },
+  {
+    "id": "m5-shen",
+    "moduleId": "M5",
+    "era": "北宋",
+    "yearSort": 1088,
+    "yearLabel": "约1088年",
+    "figure": "沈括",
+    "figureRole": "《梦溪笔谈》作者",
+    "title": "《梦溪笔谈》记录磁针与工艺",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "手艺和自然现象进入可比较的书面记录。",
+    "painPoint": "许多技术经验靠作坊或口传延续，同类现象难以跨地比较。",
+    "innovation": "沈括记录毕昇活字、磁针偏向、地质观察及多方面的技术见闻。",
+    "mechanism": "笔记以实例保存现象、制作过程和判断，可供后世与其他记录对照。",
+    "socialShift": "私人著述补充了官修文献，许多重要工艺由此留下可查线索。",
+    "modernLegacy": "对观察条件和例外的记载帮助今人理解技术史证据。",
+    "keywords": [
+      "沈括",
+      "梦溪笔谈",
+      "磁针"
+    ],
+    "quote": "",
+    "dateNote": "成书约年",
+    "sources": [
+      {
+        "label": "沈括《梦溪笔谈》",
+        "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87"
+      }
+    ]
+  },
+  {
+    "id": "m5-zhuxi",
+    "moduleId": "M5",
+    "era": "南宋",
+    "yearSort": 1179,
+    "yearLabel": "1179年起",
+    "figure": "朱熹与宋代书院师生",
+    "figureRole": "地方书院组织者与儒学教育者",
+    "title": "白鹿洞书院与四书教学",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "书院和教材为持续讲学提供了可复制的框架。",
+    "painPoint": "士人读书和讲学需要稳定场所、可循的学习步骤以及便于讨论的经典文本。",
+    "innovation": "朱熹任南康军时推动修复白鹿洞书院，订立学规，并在多年讲学中编注《四书章句集注》。",
+    "mechanism": "书院借讲授、读书和师友问答组织学习。规约规定学习生活，注本帮助不同地方的读者使用同一文本。",
+    "socialShift": "地方书院的教育网络获得可参考的制度和文本。《四书》在后世科举中地位上升，读书机会仍受资源和身份约束。",
+    "modernLegacy": "书院案例可用于追问学校组织、课程材料与成长机会之间的联系。",
+    "keywords": [
+      "朱熹",
+      "白鹿洞书院",
+      "四书章句集注"
+    ],
+    "quote": "",
+    "dateNote": "以重修书院起点排序",
+    "note": "1179年对应朱熹任南康军并推行书院修复的阶段。四书编注经历长期修订。",
+    "sources": [
+      {
+        "label": "南昌大学 · 白鹿洞书院的教育史",
+        "url": "https://www.ncu.edu.cn/info/1010/212181.htm"
+      }
+    ]
+  },
+  {
+    "id": "m5-yuan",
+    "moduleId": "M5",
+    "era": "元初",
+    "yearSort": 1271,
+    "yearLabel": "13世纪后期",
+    "figure": "忽必烈、郭守敬与元代官员",
+    "figureRole": "行省、历法和水运建设者",
+    "title": "行省与跨地域的测量、运输",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "科技工程",
+      "兴农治水"
+    ],
+    "impactLevel": 5,
+    "tagline": "辖区、历法和漕运从各自层面支持大范围组织。",
+    "painPoint": "广域国家需要传递政令、协调计时，并保障都城物资供应。",
+    "innovation": "元代发展行省制度，郭守敬等人参与《授时历》制定和通惠河营建。",
+    "mechanism": "行省承担区域政务，观测网络支持历法改订，漕渠连接运输节点。",
+    "socialShift": "元朝加强了对广阔区域的行政和物资联系，后世区划也受到影响。",
+    "modernLegacy": "可比较行政区、统一测量和运输网络在大型治理体系中的各自作用。",
+    "keywords": [
+      "行省制",
+      "授时历",
+      "通惠河"
+    ],
+    "quote": "",
+    "dateNote": "不同事迹合编",
+    "sources": [
+      {
+        "label": "《元史·地理志一》",
+        "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7058"
+      },
+      {
+        "label": "《元史》卷一六四 · 王恂与《授时历》",
+        "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7164"
+      }
+    ]
+  },
+  {
+    "id": "m5-huang",
+    "moduleId": "M5",
+    "era": "元",
+    "yearSort": 1290,
+    "yearLabel": "约13世纪末",
+    "figure": "黄道婆与棉纺织者",
+    "figureRole": "沿海棉纺织技术传播者",
+    "title": "棉纺织技艺在松江扩散",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "科技工程",
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "纺织工具与工序改良扩大家庭生产机会。",
+    "painPoint": "处理棉籽、松解棉纤维和纺纱需要大量时间，限制了织造产量。",
+    "innovation": "传世记载将多项棉纺织工具及操作改进与黄道婆在松江的传播联系起来。",
+    "mechanism": "家庭和作坊学习、模仿并调整器具，使工艺能在地方网络中扩散。",
+    "socialShift": "松江逐步成为重要棉纺织地区，棉布供应和家庭经济发生变化。",
+    "modernLegacy": "它显示技能交流、家庭劳动与地区产业是怎样相互影响的。",
+    "keywords": [
+      "黄道婆",
+      "棉纺织",
+      "松江"
+    ],
+    "quote": "",
+    "dateNote": "活动约年",
+    "note": "主领域着眼于棉纺改良对家庭生产、劳动机会和布匹供应的影响。纺织工具与工序仍归为关联领域。",
+    "sources": [
+      {
+        "label": "中国非物质文化遗产网 · 黄道婆民间信仰及保护调查",
+        "url": "https://www.ihchina.cn/project_details/8198"
+      },
+      {
+        "label": "上海市民族和宗教事务局 · 从上海到海南，中华纺织“女神”是怎样练成的？",
+        "url": "https://mzzj.sh.gov.cn/2021xwzx_rdyw/20240417/f1da584a541a416eaf37112698877f51.html"
+      }
+    ]
+  }
+]

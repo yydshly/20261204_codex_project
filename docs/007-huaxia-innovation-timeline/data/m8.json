@@ -1,0 +1,421 @@
+[
+  {
+    "id": "m8-governance",
+    "moduleId": "M8",
+    "era": "中华人民共和国成立初期",
+    "yearSort": 1949,
+    "yearLabel": "1949—1954年",
+    "figure": "毛泽东及新中国早期制度建设者",
+    "figureRole": "建政、土地改革与代表机关建设的参与者",
+    "title": "新中国建立与人民代表大会制度",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "建政与制宪确立了新的国家组织框架。",
+    "painPoint": "长期战争后，国家面临重建政权、调整土地关系和建立公共治理体系的任务。",
+    "innovation": "中华人民共和国于1949年成立。土地改革相继推进，1954年首届全国人大通过宪法。",
+    "mechanism": "国家重整行政和土地制度，宪法规定国家机关构成及基本权利。",
+    "socialShift": "地方社会与土地关系发生改变，人民代表大会成为国家制度的一部分。",
+    "modernLegacy": "这一时期可从法定代表机制、土地关系和治理实践三个方面观察制度变迁。",
+    "keywords": [
+      "1949年",
+      "人民代表大会",
+      "土地改革"
+    ],
+    "quote": "",
+    "dateNote": "建政与制度建设",
+    "sources": [
+      {
+        "label": "《中华人民共和国宪法》（1954年）",
+        "url": "https://zh.wikisource.org/wiki/%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9C%8B%E6%86%B2%E6%B3%95_(1954%E5%B9%B4)"
+      }
+    ]
+  },
+  {
+    "id": "m8-equality",
+    "moduleId": "M8",
+    "era": "中华人民共和国成立初期",
+    "yearSort": 1950,
+    "yearLabel": "1950年代起",
+    "figure": "妇女组织、基层教师和学习者",
+    "figureRole": "婚姻制度改革和扫盲的实践者",
+    "title": "婚姻自主、平等原则与识字教育",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "思想教育",
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "新的法律和识字教育改变了部分人的家庭与社会机会。",
+    "painPoint": "包办婚姻、性别不平等和识字率的地区差异制约社会参与。",
+    "innovation": "1950年《婚姻法》确立婚姻自由、男女权利平等原则，多地相继组织扫盲。",
+    "mechanism": "政策经基层组织落实，识字班以在地时间和生产条件组织学习。",
+    "socialShift": "部分人获得更多识字、书写、就业和参加公共活动的机会，落实随地区和时期而异。",
+    "modernLegacy": "法律权利与基本能力的配合，仍是理解公共参与的重要线索。",
+    "keywords": [
+      "婚姻法",
+      "扫盲",
+      "男女平等"
+    ],
+    "quote": "",
+    "dateNote": "法律与教育阶段",
+    "sources": [
+      {
+        "label": "《人民日报》1950年4月16日 · 婚姻法相关版面",
+        "url": "https://cn.govopendata.com/renminribao/1950/04/16/1/"
+      },
+      {
+        "label": "国家档案局 · 新中国第一部《婚姻法》起草经过",
+        "url": "https://www.saac.gov.cn/daj/yaow/202004/5eb333c462844e3eafab4bdeac5f6c49.shtml"
+      },
+      {
+        "label": "教育部 · 普及九年义务教育和扫除青壮年文盲报告",
+        "url": "https://www.moe.gov.cn/jyb_xwfb/s5147/201209/t20120910_142013.html"
+      }
+    ]
+  },
+  {
+    "id": "m8-education",
+    "moduleId": "M8",
+    "era": "中华人民共和国",
+    "yearSort": 1956,
+    "yearLabel": "1956年起",
+    "figure": "语言文字工作者与义务教育实施者",
+    "figureRole": "文字规范、语言推广与学校教育的参与者",
+    "title": "统一读写工具与保障义务教育",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "民生平权",
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "语言文字规范和义务教育共同扩大基础学习机会。",
+    "painPoint": "不同地区的方言、书写习惯和教育资源各异，跨地域沟通和基础入学面临门槛。",
+    "innovation": "1956年国务院公布汉字简化方案并部署推广普通话。1986年《义务教育法》通过，规定实行九年制义务教育。",
+    "mechanism": "教材、教师培训和公共传播推广通用语言文字，法律将适龄儿童就学、学校供给及有关责任写入制度。",
+    "socialShift": "统一读写规则方便一部分跨地区学习和事务沟通。义务教育逐步扩大覆盖，地方供给能力影响实际进程。",
+    "modernLegacy": "基础教育的普及需要教材、教师、法定权利与学校资源共同建设。",
+    "keywords": [
+      "汉字简化",
+      "普通话",
+      "义务教育"
+    ],
+    "quote": "",
+    "dateNote": "两阶段政策合编",
+    "note": "1956年为展签的排布起点。义务教育法在1986年通过，此后经过修订并逐步落实。",
+    "sources": [
+      {
+        "label": "香港大学学术库 · 中国1986年义务教育法研究（英文）",
+        "url": "https://hub.hku.hk/bitstream/10722/54925/4/1997_v3_review.pdf#page=121"
+      },
+      {
+        "label": "教育部 · 国务院发布汉字简化和推广普通话文件五十周年",
+        "url": "https://www.moe.gov.cn/jyb_xxgk/gk_gbgg/moe_0/moe_1133/moe_1237/tnull_17032.html"
+      },
+      {
+        "label": "教育部 · 九年义务教育开始实施",
+        "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3581/moe_2669/moe_2921/tnull_51639.html"
+      }
+    ]
+  },
+  {
+    "id": "m8-cooperative-health",
+    "moduleId": "M8",
+    "era": "工业与公共服务建设时期",
+    "yearSort": 1968,
+    "yearLabel": "1960—1970年代",
+    "figure": "赤脚医生与合作医疗参与者",
+    "figureRole": "乡村基层医疗服务人员及村社",
+    "title": "基层医疗服务走向村社",
+    "category": "民生平权",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "基层卫生人员让部分基本医疗与防疫进入乡村。",
+    "painPoint": "偏远地区医疗人员和设施不足，居民到县城就诊需要时间和费用。",
+    "innovation": "各地开展合作医疗，并培训基层卫生人员承担防疫、健康教育和常见病初诊。",
+    "mechanism": "基层人员借助集体筹资与转诊网络提供服务，条件随地区而异。",
+    "socialShift": "村社成为部分居民可及的医疗起点，积累了乡村公共卫生实践。",
+    "modernLegacy": "服务距离、基层人员能力与筹资可持续性依然是乡村医疗的核心问题。",
+    "keywords": [
+      "赤脚医生",
+      "合作医疗",
+      "农村公卫"
+    ],
+    "quote": "",
+    "dateNote": "普及阶段",
+    "sources": [
+      {
+        "label": "世界卫生组织 · 中国城乡医疗比较（英文）",
+        "url": "https://iris.who.int/bitstream/handle/10665/261693/PMC2393531.pdf?sequence=1#page=2"
+      }
+    ]
+  },
+  {
+    "id": "m8-satellite",
+    "moduleId": "M8",
+    "era": "共和国早期工业化",
+    "yearSort": 1970,
+    "yearLabel": "1970年",
+    "figure": "钱学森等科研与工程团队",
+    "figureRole": "跨机构科研和航天工程参与者",
+    "title": "东方红一号与早期航天体系",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "首颗人造地球卫星标志着中国航天的一次工程跨越。",
+    "painPoint": "航天任务要求多个工业与科研部门在有限资源下合作。",
+    "innovation": "多部门完成东方红一号工程，1970年将卫星送入预定空间轨道。",
+    "mechanism": "项目管理、试验设施、制造人员和地面支持长期配合，形成跨机构协作模式。",
+    "socialShift": "中国进入能够自主发射人造地球卫星的国家行列，积累了航天科研和工程能力。",
+    "modernLegacy": "后来通信、导航及遥感等应用逐步成为日常基础设施。",
+    "keywords": [
+      "东方红一号",
+      "航天",
+      "科研协作"
+    ],
+    "quote": "",
+    "dateNote": "发射纪年",
+    "sources": [
+      {
+        "label": "中国科学院国家空间科学中心 · 东方红一号卫星总体工作回忆",
+        "url": "https://nssc.cas.cn/ztzl2015/zgkjkxzl2015/jnwj/201609/t20160906_4659267.html"
+      },
+      {
+        "label": "国家航天局 · 东方红一号",
+        "url": "https://www.cnsa.gov.cn/n6758968/n6758972/c10004149/content.html"
+      }
+    ]
+  },
+  {
+    "id": "m8-artemisinin",
+    "moduleId": "M8",
+    "era": "共和国公共卫生科研",
+    "yearSort": 1972,
+    "yearLabel": "1972年",
+    "figure": "屠呦呦与抗疟研究团队",
+    "figureRole": "青蒿素相关研究的参与者",
+    "title": "青蒿素进入抗疟药物研究",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "传统文献线索与科研协作推动了新的抗疟治疗研究。",
+    "painPoint": "疟疾给许多地区造成公共卫生负担，已有药物面临耐药等挑战。",
+    "innovation": "研究人员沿文献和药物筛选线索识别出青蒿素，开展相关临床研究。",
+    "mechanism": "不同机构分担药物研究、评估与临床转化，推动证据逐步积累。",
+    "socialShift": "青蒿素及其衍生物进入抗疟药物体系，为全球疟疾防治提供重要手段。",
+    "modernLegacy": "这一过程显示跨学科协作以及从研究到公共卫生应用的长期价值。",
+    "keywords": [
+      "屠呦呦",
+      "青蒿素",
+      "公共卫生"
+    ],
+    "quote": "",
+    "dateNote": "研究里程碑",
+    "sources": [
+      {
+        "label": "诺贝尔奖官网 · 屠呦呦自述",
+        "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/"
+      }
+    ]
+  },
+  {
+    "id": "m8-rice",
+    "moduleId": "M8",
+    "era": "共和国农业科技",
+    "yearSort": 1973,
+    "yearLabel": "1973年前后",
+    "figure": "袁隆平与杂交水稻科研团队",
+    "figureRole": "育种研究、试验和推广人员",
+    "title": "杂交水稻从育种走向推广",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程",
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "合作选育与试种扩大了部分地区粮食增产的空间。",
+    "painPoint": "在人口增长及耕地约束下，粮食生产需要更适应各地条件的高产品种。",
+    "innovation": "科研团队通过反复杂交、选育和田间试验，培育出可推广的组合。",
+    "mechanism": "科研、制种、推广及农户协作，使品种逐步进入不同地区的生产。",
+    "socialShift": "部分种植区域的粮食产量和育种能力提高，效果也受环境与投入影响。",
+    "modernLegacy": "杂交育种案例说明试验网络和推广制度同技术突破一样影响公共收益。",
+    "keywords": [
+      "袁隆平",
+      "杂交水稻",
+      "育种"
+    ],
+    "quote": "",
+    "dateNote": "育种阶段",
+    "sources": [
+      {
+        "label": "世界粮食奖基金会 · 袁隆平",
+        "url": "https://www.worldfoodprize.org/blog/2021/05/24/the-world-food-prize-foundation-offers-tribute-to-2004-laureate-dr-yuan-longping/"
+      }
+    ]
+  },
+  {
+    "id": "m8-reform",
+    "moduleId": "M8",
+    "era": "改革开放初期",
+    "yearSort": 1978,
+    "yearLabel": "1977—1980年代",
+    "figure": "邓小平、小岗村村民与各地改革者",
+    "figureRole": "城乡经济改革与教育恢复的参与者",
+    "title": "教育恢复、农村承包与经济特区",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "商业金融",
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "新的学习、家庭经营及地区试验机会逐步打开。",
+    "painPoint": "升学机会有限，农业劳动与收益联系较弱，对外贸易与投资渠道需要拓展。",
+    "innovation": "恢复统一高考，多地探索家庭承包经营，经济特区试行开放政策。",
+    "mechanism": "招生制度、经营权与产出激励改变个人机会，地方试验提供政策反馈。",
+    "socialShift": "大学招生、农村生产和沿海产业发生变化，改革效应随地区和行业而异。",
+    "modernLegacy": "制度试验与推广的节奏可用来理解改革如何回应不同地域条件。",
+    "keywords": [
+      "改革开放",
+      "小岗村",
+      "高考"
+    ],
+    "quote": "",
+    "dateNote": "多项改革合编",
+    "sources": [
+      {
+        "label": "北京大学 · 纪念高考恢复三十周年",
+        "url": "https://news.pku.edu.cn/info/2981/2720621.htm"
+      },
+      {
+        "label": "中国农业大学 · 中国共产党百年土地制度变革",
+        "url": "https://clst.cau.edu.cn/art/2021/7/1/art_31156_767038.html"
+      },
+      {
+        "label": "教育部 · 恢复高考",
+        "url": "https://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2606/moe_2074/moe_2436/moe_2441/tnull_39413.html"
+      }
+    ]
+  },
+  {
+    "id": "m8-typesetting",
+    "moduleId": "M8",
+    "era": "改革开放时期",
+    "yearSort": 1987,
+    "yearLabel": "1980—1990年代",
+    "figure": "王选与汉字照排团队",
+    "figureRole": "计算机排版研发和出版应用人员",
+    "title": "汉字激光照排进入出版流程",
+    "category": "数字智能",
+    "secondaryCategories": [
+      "科技工程",
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "数字字体与排版软件逐步替代重复的铅字排印劳动。",
+    "painPoint": "传统印刷需储存大量铅字，排版、修改与出样的成本较高。",
+    "innovation": "科研团队开发适合大字符集的汉字存储、编辑和激光照排系统。",
+    "mechanism": "文字由单枚铅字转成可编排的数字表示，编辑结果经设备输出。",
+    "socialShift": "新闻和书刊生产周期缩短，传统印刷工种与技能结构随之变化。",
+    "modernLegacy": "数字照排揭示文本编码、字形和出版流程如何一起演进。",
+    "keywords": [
+      "王选",
+      "汉字照排",
+      "数字出版"
+    ],
+    "quote": "",
+    "dateNote": "研制与推广阶段",
+    "sources": [
+      {
+        "label": "北京大学王选计算机研究所 · 汉字激光照排系统",
+        "url": "https://wict.pku.edu.cn/kxyj/kycg/1201844icst1222285.htm"
+      }
+    ]
+  },
+  {
+    "id": "m8-exchanges",
+    "moduleId": "M8",
+    "era": "改革开放深化阶段",
+    "yearSort": 1990,
+    "yearLabel": "1990年起",
+    "figure": "沪深证券交易所、企业与投资者",
+    "figureRole": "早期交易制度及市场的建设者",
+    "title": "沪深交易所与现代证券市场起步",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "集中交易、信息披露和监管逐步形成市场基础。",
+    "painPoint": "企业融资和已有证券流转需要更集中、可记录和可管理的交易场所与规则。",
+    "innovation": "上海、深圳先后启动证券交易所的设立和运营。1992年，中国共产党第十四次全国代表大会提出建立社会主义市场经济体制的目标。",
+    "mechanism": "交易所将上市、成交、清算和信息披露纳入集中流程，监管规范随市场发展逐步建立。",
+    "socialShift": "股权融资和证券投资获得专门市场，企业治理与投资者保护成为持续的制度建设议题。",
+    "modernLegacy": "可从市场的初期发展观察公开信息、交易制度与资本配置如何互相配合。",
+    "keywords": [
+      "上海证券交易所",
+      "深圳证券交易所",
+      "市场经济"
+    ],
+    "quote": "",
+    "dateNote": "以交易所先期运营排序",
+    "note": "上海证券交易所于1990年11月成立并在同年12月开业。深圳证券交易所于1990年12月试营业，1991年获批准成立。",
+    "sources": [
+      {
+        "label": "上海证券交易所 · 本所简介",
+        "url": "https://www.sse.com.cn/aboutus/sseintroduction/introduction/c/c_20260319_10812314.shtml"
+      },
+      {
+        "label": "深圳证券交易所 · 改革开放中的深交所",
+        "url": "https://www.szse.cn/aboutus/trends/news/t20181220_563710.html"
+      },
+      {
+        "label": "中央党史和文献研究院 · 确立社会主义市场经济体制的改革目标",
+        "url": "https://cpc.people.com.cn/n1/2019/1025/c429559-31420324.html"
+      }
+    ]
+  },
+  {
+    "id": "m8-internet",
+    "moduleId": "M8",
+    "era": "改革开放深化阶段",
+    "yearSort": 1994,
+    "yearLabel": "1994年4月20日",
+    "figure": "胡启恒、钱华林与中国科研网络团队",
+    "figureRole": "全功能接入工程的组织和技术参与者",
+    "title": "中国全功能接入国际互联网",
+    "category": "数字智能",
+    "secondaryCategories": [
+      "科技工程",
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "科研网络通过国际专线开展双向互联网通信。",
+    "painPoint": "早期跨国网络通信功能有限，科研机构需要更稳定、通用的通信连接与协议支持。",
+    "innovation": "中国国家计算机与网络设施项目的相关团队推进国际连接，1994年4月20日实现全功能接入国际互联网。",
+    "mechanism": "科研机构协调专线、路由、协议和域名管理，使国内相关网络可以与境外网络按共同协议交换数据。",
+    "socialShift": "接入首先扩大科研交流，随后网络基础设施和服务逐步面向更多学校、企业与公众。",
+    "modernLegacy": "互联网的初期建设说明开放标准、电信设施和协作机制共同决定网络能服务哪些人。",
+    "keywords": [
+      "NCFC",
+      "国际互联网",
+      "科研网络"
+    ],
+    "quote": "",
+    "dateNote": "接入纪年",
+    "note": "全功能接入与后来的居民普及是不同阶段。本展签以科研网络的接入节点排序。",
+    "sources": [
+      {
+        "label": "中国科学院计算机网络信息中心 · 中国互联网从中科院起步",
+        "url": "https://cnic.cas.cn/jdtw/202204/t20220420_6433715.html"
+      }
+    ]
+  }
+]

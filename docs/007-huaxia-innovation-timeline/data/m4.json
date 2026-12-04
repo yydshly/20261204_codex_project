@@ -1,0 +1,340 @@
+[
+  {
+    "id": "m4-zuchongzhi",
+    "moduleId": "M4",
+    "era": "刘宋",
+    "yearSort": 462,
+    "yearLabel": "462年",
+    "figure": "祖冲之",
+    "figureRole": "南朝历算家",
+    "title": "《大明历》与圆周率的精密推算",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "改历和数学推算让天文数据与计算互相校验。",
+    "painPoint": "沿用旧历时，节气、月相和实际观测之间会出现累积误差。圆周率的计算也需要更精细的数值。",
+    "innovation": "祖冲之于462年提出《大明历》，重新考察岁差与历法参数。传世文献还记载了他对圆周率所给出的上下界和密率。",
+    "mechanism": "历法以实测与推算相互校核。数学方面则以几何计算缩小上下界，得到在当时十分精细的比值。",
+    "socialShift": "《大明历》提出时经历争论，后于梁代施行。历算工作展示了南朝积累、比较和修正定量知识的能力。",
+    "modernLegacy": "观测误差、上下界和模型修订，仍是理解科学计算如何建立可信结果的基本方法。",
+    "keywords": [
+      "祖冲之",
+      "大明历",
+      "圆周率"
+    ],
+    "quote": "",
+    "dateNote": "以历法提出年份排序",
+    "note": "462年指《大明历》的提出。圆周率成果由后世史书记载，具体完成时间缺少细记。",
+    "sources": [
+      {
+        "label": "《南齐书》卷五十二 · 祖冲之传",
+        "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B752#祖沖之"
+      },
+      {
+        "label": "南京地方志 · 祖冲之与《大明历》",
+        "url": "https://dfz.nanjing.gov.cn/gzdt/202407/t20240718_4717029.html"
+      }
+    ]
+  },
+  {
+    "id": "m4-wei",
+    "moduleId": "M4",
+    "era": "北魏",
+    "yearSort": 485,
+    "yearLabel": "485年起",
+    "figure": "北魏孝文帝及改革者",
+    "figureRole": "土地、户籍与行政改革推动者",
+    "title": "均田、迁都与制度调整",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "兴农治水"
+    ],
+    "impactLevel": 5,
+    "tagline": "北魏以土地登记和迁都重新组织统治区域。",
+    "painPoint": "战乱与人口迁徙使田地和户籍需要重新管理。",
+    "innovation": "北魏推行均田制，后在孝文帝时期迁都洛阳并调整服制、语言和礼仪。",
+    "mechanism": "土地分配与户籍、税役相连，迁都促进北方政治和文化网络重组。",
+    "socialShift": "农耕地区与北方诸族双向交流加深，改革也引发部分群体抵触。",
+    "modernLegacy": "北魏留下观察迁徙、制度整合与身份变动的案例。",
+    "keywords": [
+      "均田制",
+      "洛阳",
+      "制度变迁"
+    ],
+    "quote": "",
+    "dateNote": "改革阶段",
+    "sources": [
+      {
+        "label": "《魏书·食货志》",
+        "url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B7110"
+      }
+    ]
+  },
+  {
+    "id": "m4-qimin",
+    "moduleId": "M4",
+    "era": "北魏末至东魏",
+    "yearSort": 540,
+    "yearLabel": "约6世纪中叶",
+    "figure": "贾思勰",
+    "figureRole": "农学著述者",
+    "title": "《齐民要术》汇集农作经验",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "耕作、选种、畜养和加工经验进入可传抄的农书。",
+    "painPoint": "农时和气候不同，局部经验难以稳定地传到其他地区。",
+    "innovation": "《齐民要术》按生产活动组织材料，记载耕作、储藏和加工等方法。",
+    "mechanism": "作者将前代文献与地方实践并置，让读者可以按时令和条件查找。",
+    "socialShift": "农书让部分生产经验在书写与传授中保存下来。",
+    "modernLegacy": "它记录了古代农业技术如何与气候、土地和家庭经营相适应。",
+    "keywords": [
+      "齐民要术",
+      "农书",
+      "耕作"
+    ],
+    "quote": "",
+    "dateNote": "成书约年",
+    "sources": [
+      {
+        "label": "贾思勰《齐民要术》",
+        "url": "https://zh.wikisource.org/wiki/%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93"
+      }
+    ]
+  },
+  {
+    "id": "m4-sui",
+    "moduleId": "M4",
+    "era": "隋初",
+    "yearSort": 581,
+    "yearLabel": "隋开皇年间",
+    "figure": "隋文帝与隋代官员",
+    "figureRole": "统一后行政和选官改革的推动者",
+    "title": "分理政务与扩展考试选官",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "思想教育",
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "中央行政逐渐定型，选才加入了更稳定的考试途径。",
+    "painPoint": "南北统一后，旧有行政体系需要整合，选官渠道也较依赖门第与荐举。",
+    "innovation": "隋朝重整中央机构，并在荐举传统中逐步发展分科选官。",
+    "mechanism": "行政人员按职责处理政令与事务，考试为候选者提供可比较的表现。",
+    "socialShift": "隋唐逐渐将考试纳入选官制度，家世与教育资源仍影响机会。",
+    "modernLegacy": "它可用来比较职责分工、公开规则和进入公共岗位的历史关系。",
+    "keywords": [
+      "隋文帝",
+      "三省六部",
+      "科举"
+    ],
+    "quote": "",
+    "dateNote": "制度阶段",
+    "sources": [
+      {
+        "label": "《隋书·百官志下》",
+        "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B728"
+      },
+      {
+        "label": "《新唐书·选举志上》",
+        "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7044"
+      }
+    ]
+  },
+  {
+    "id": "m4-canal",
+    "moduleId": "M4",
+    "era": "隋",
+    "yearSort": 605,
+    "yearLabel": "605年起",
+    "figure": "隋炀帝与运河建设者",
+    "figureRole": "隋代漕渠组织者、役夫及历代运维者",
+    "title": "大运河连接南北物资网络",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程",
+      "商业金融"
+    ],
+    "impactLevel": 5,
+    "tagline": "河道相接后，粮食和商品能大批量跨区域运输。",
+    "painPoint": "北方政治中心与东南粮产区相距较远，陆路运输成本高。",
+    "innovation": "隋在既有水道基础上开通通济渠等河段，将多条河流水系联成网络。",
+    "mechanism": "河渠、仓储、船运和沿线管理共同承担漕运。大规模征发也带来沉重负担。",
+    "socialShift": "沿河城镇、货物流通和区域分工发展，历代对线路不断调整。",
+    "modernLegacy": "大运河遗产保留了水工、城市形态与长期物流如何互相塑造的实例。",
+    "keywords": [
+      "大运河",
+      "漕运",
+      "南北交通"
+    ],
+    "quote": "",
+    "dateNote": "营建阶段",
+    "sources": [
+      {
+        "label": "《隋书·炀帝纪上》",
+        "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B703"
+      },
+      {
+        "label": "中国国家博物馆 · 舟楫千里，大运河文化展（英文）",
+        "url": "https://www2.chnmuseum.cn/exhibition/exhibition_series/temporary_exhibitions/historical_and_cultural_exhibition/202011/t20201102_247981.html"
+      },
+      {
+        "label": "联合国教科文组织 · 大运河",
+        "url": "https://whc.unesco.org/en/list/1443/"
+      }
+    ]
+  },
+  {
+    "id": "m4-tang",
+    "moduleId": "M4",
+    "era": "唐初",
+    "yearSort": 627,
+    "yearLabel": "627—649年",
+    "figure": "唐太宗与贞观官僚群体",
+    "figureRole": "政务、律令及对外往来的参与者",
+    "title": "贞观时期的律令与对外合作",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "政务分工和区域交往共同支撑早唐治理。",
+    "painPoint": "统一后的国家需要恢复生产、规范行政并维持与周边地区的联系。",
+    "innovation": "唐初完善律令和官僚运作，扶持生产恢复并展开多方面的外交往来。",
+    "mechanism": "官署分工和进谏提供政策反馈，往来使团和边疆合作维系对外联系。",
+    "socialShift": "部分地区进入恢复与发展阶段，长安成为跨区域交流中心。",
+    "modernLegacy": "可从律令、外交和商旅记录观察古代首都的多元联系。",
+    "keywords": [
+      "贞观",
+      "律令",
+      "长安"
+    ],
+    "quote": "",
+    "dateNote": "年号范围",
+    "sources": [
+      {
+        "label": "吴兢《贞观政要》",
+        "url": "https://zh.wikisource.org/wiki/%E8%B2%9E%E8%A7%80%E6%94%BF%E8%A6%81"
+      }
+    ]
+  },
+  {
+    "id": "m4-wu",
+    "moduleId": "M4",
+    "era": "武周",
+    "yearSort": 690,
+    "yearLabel": "690—705年",
+    "figure": "武则天与考试官员",
+    "figureRole": "选官方式的改革者",
+    "title": "策问、武举与进入仕途的渠道",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "新考察方式让更多类型的人才有机会进入选官程序。",
+    "painPoint": "门第与荐举仍影响仕途，中央希望扩大人才来源。",
+    "innovation": "武则天时期开展亲自策问贡士等做法，并设置武举。",
+    "mechanism": "不同选拔方式为受教育者及具有军事技能者提供进入候选名单的途径。",
+    "socialShift": "官员来源有所变化，读书成本及既有社会条件仍制约参与。",
+    "modernLegacy": "今天审视选拔制度时，仍可比较同一规则背后的起点差异。",
+    "keywords": [
+      "武则天",
+      "武举",
+      "人才选拔"
+    ],
+    "quote": "",
+    "dateNote": "制度实践阶段",
+    "sources": [
+      {
+        "label": "《新唐书·选举志上》",
+        "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7044"
+      }
+    ]
+  },
+  {
+    "id": "m4-calendar-tea",
+    "moduleId": "M4",
+    "era": "唐",
+    "yearSort": 724,
+    "yearLabel": "约724年起",
+    "figure": "僧一行与陆羽",
+    "figureRole": "历法观测参与者与《茶经》作者",
+    "title": "从天文观测到制茶著述",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "科技工程",
+      "商业金融"
+    ],
+    "impactLevel": 4,
+    "tagline": "测量与分类让两种实践都留下可比较的记录。",
+    "painPoint": "历法需要新观测来校订，制茶饮茶的经验也分散在地方实践中。",
+    "innovation": "一行等人以多地测量支持历法改订。陆羽把种植、制茶和饮茶知识写成专书。",
+    "mechanism": "测量与著述都将地方经验逐步整理成可复查、可传授的材料。",
+    "socialShift": "历法改良服务国家计时，茶书推动茶知识在产地与消费地传播。",
+    "modernLegacy": "二者提示知识传播始于对过程、差异与条件的细致记录。",
+    "keywords": [
+      "一行",
+      "历法",
+      "茶经"
+    ],
+    "quote": "",
+    "dateNote": "两项事迹合编",
+    "note": "以一行参与组织天文和地理测量的早期活动排序。《茶经》成书于8世纪后半叶。",
+    "sources": [
+      {
+        "label": "《新唐书》卷二〇四 · 一行传",
+        "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7204"
+      },
+      {
+        "label": "陆羽《茶经》",
+        "url": "https://zh.wikisource.org/wiki/%E8%8C%B6%E7%B6%93"
+      }
+    ]
+  },
+  {
+    "id": "m4-tang-crafts",
+    "moduleId": "M4",
+    "era": "唐",
+    "yearSort": 750,
+    "yearLabel": "唐代中后期",
+    "figure": "江东农具工匠与雕版工匠",
+    "figureRole": "水田农具与早期印刷的改进者",
+    "title": "曲辕犁与雕版印刷进入生产",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程",
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "耕具适应小块水田，木版让同一文本能重复印刷。",
+    "painPoint": "水田耕作需要便于调节与转向的器具。经卷、历书等依靠抄写时，产量受到人力限制。",
+    "innovation": "唐代江东使用构件与操作更灵活的犁具，陆龟蒙在《耒耜经》中记录了形制。唐代多地也留下早期雕版印刷品。",
+    "mechanism": "犁具通过犁辕和深浅调节等结构适应不同田块。雕版把刻制与印刷分工，一块版可用于反复印刷同一页。",
+    "socialShift": "农具改良作用于地区农业，雕版印刷逐渐扩大部分文本的复制规模。两项实践通过各自的工匠网络传承。",
+    "modernLegacy": "农具实物、农书和印本可用于比较技术如何随着地方条件、材料和使用需求调整。",
+    "keywords": [
+      "曲辕犁",
+      "耒耜经",
+      "雕版印刷"
+    ],
+    "quote": "",
+    "dateNote": "两项技艺合编",
+    "note": "两项技艺的传播时间因地而异，唐代中后期作为并列观察的时段。",
+    "sources": [
+      {
+        "label": "陆龟蒙《耒耜经》",
+        "url": "https://zh.wikisource.org/wiki/%E8%80%92%E8%80%9C%E7%B6%93"
+      },
+      {
+        "label": "中国国家博物馆 · 最早的雕版印刷品",
+        "url": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_33179.shtml"
+      }
+    ]
+  }
+]

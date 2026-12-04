@@ -1,0 +1,287 @@
+[
+  {
+    "id": "m2-zhou",
+    "moduleId": "M2",
+    "era": "西周初年",
+    "yearSort": -1045,
+    "yearLabel": "约公元前11世纪",
+    "figure": "周公旦与西周统治者",
+    "figureRole": "西周初政治和礼制的参与者",
+    "title": "分封与礼制如何维系西周",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "西周以封地、亲族关系和礼仪联系远近诸侯。",
+    "painPoint": "周灭商后需要维持广域秩序，交通和信息条件限制中央直接管理。",
+    "innovation": "王室分封宗亲、功臣及部分旧族，以册命、祭祀和等级礼仪规定职责。",
+    "mechanism": "贵族凭封授取得土地和政治身份，并向周王室承担贡赋、军事或礼仪义务。",
+    "socialShift": "分封扩大了统治网络，也使封国拥有持续的地方权力。",
+    "modernLegacy": "西周礼制提供了观察身份、仪式和政治关系如何相互作用的材料。",
+    "keywords": [
+      "分封",
+      "宗法",
+      "礼乐"
+    ],
+    "quote": "",
+    "dateNote": "历史约年",
+    "sources": [
+      {
+        "label": "《史记·周本纪》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7004"
+      }
+    ]
+  },
+  {
+    "id": "m2-guanzhong",
+    "moduleId": "M2",
+    "era": "春秋",
+    "yearSort": -685,
+    "yearLabel": "约公元前7世纪",
+    "figure": "管仲与齐国政治群体",
+    "figureRole": "齐国相臣及治理实践者",
+    "title": "齐国的资源与市场治理",
+    "category": "商业金融",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "税收和资源经营成为齐国的财政治理工具。",
+    "painPoint": "诸侯竞争需要稳定财源，各地的土地条件和盐铁资源不同。",
+    "innovation": "传世文献把按土地条件区别征赋、经营盐铁等思路与管仲相联系。",
+    "mechanism": "国家通过税收和资源经营参与分配，从贸易和生产中取得收入。",
+    "socialShift": "财政能力为齐国霸政提供条件。部分记载也可能包含后世积累的思想。",
+    "modernLegacy": "资源收益、税负和政府支出是思考财政如何影响当时市场的三个切口。",
+    "keywords": [
+      "齐国",
+      "财政",
+      "盐铁"
+    ],
+    "quote": "",
+    "dateNote": "活动约年",
+    "sources": [
+      {
+        "label": "《史记·管晏列传》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7062"
+      },
+      {
+        "label": "《管子》",
+        "url": "https://zh.wikisource.org/wiki/%E7%AE%A1%E5%AD%90"
+      }
+    ]
+  },
+  {
+    "id": "m2-laozi",
+    "moduleId": "M2",
+    "era": "春秋战国时期",
+    "yearSort": -550,
+    "yearLabel": "约公元前6—前4世纪",
+    "figure": "老子与《道德经》传统",
+    "figureRole": "道家思想的早期文本传统",
+    "title": "道法自然与治理节制",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "以自然、自发秩序和节制来思考治理。",
+    "painPoint": "政治竞争与制度扩张让思想者追问干预总是有益吗。",
+    "innovation": "《道德经》以道、自然和无为讨论秩序，强调节制与顺应变化。",
+    "mechanism": "简短章句借水、谷、柔弱等意象，把抽象议题带入生活经验。",
+    "socialShift": "道家思路持续进入政治哲学与修身传统，也在不同时期被重新诠释。",
+    "modernLegacy": "今天仍可以借它讨论治理干预的边界和自发秩序。",
+    "keywords": [
+      "老子",
+      "道家",
+      "道法自然"
+    ],
+    "quote": "",
+    "dateNote": "成书有争议",
+    "sources": [
+      {
+        "label": "《道德经》",
+        "url": "https://zh.wikisource.org/wiki/%E9%81%93%E5%BE%B7%E7%B6%93"
+      }
+    ]
+  },
+  {
+    "id": "m2-confucius",
+    "moduleId": "M2",
+    "era": "春秋末期",
+    "yearSort": -500,
+    "yearLabel": "约公元前5世纪",
+    "figure": "孔子与弟子",
+    "figureRole": "教师、思想者及早期儒学传承者",
+    "title": "私人讲学与公共伦理",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "民生平权"
+    ],
+    "impactLevel": 5,
+    "tagline": "授徒问答扩大了礼与学的传播渠道。",
+    "painPoint": "礼乐知识依托贵族制度传承，政治变化带来对公共伦理的追问。",
+    "innovation": "孔子授徒并讨论仁、礼、学习与为政，门人保存并传续其言论。",
+    "mechanism": "私人讲学让出身不同的学习者能经由学业进入新的师友与思想网络。",
+    "socialShift": "儒学逐步形成跨地域传承，其教育观对后世学术和政治产生影响。",
+    "modernLegacy": "教育机会、道德实践与公共责任之间的联系，仍可沿这条线索讨论。",
+    "keywords": [
+      "孔子",
+      "私人讲学",
+      "儒学"
+    ],
+    "quote": "有教无类。——《论语·卫灵公》",
+    "dateNote": "活动约年",
+    "sources": [
+      {
+        "label": "《论语·卫灵公》",
+        "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E8%A1%9E%E9%9D%88%E5%85%AC%E7%AC%AC%E5%8D%81%E4%BA%94"
+      }
+    ]
+  },
+  {
+    "id": "m2-mozi",
+    "moduleId": "M2",
+    "era": "战国早期",
+    "yearSort": -430,
+    "yearLabel": "约公元前5—前4世纪",
+    "figure": "墨子与墨家",
+    "figureRole": "思想者及其学派",
+    "title": "兼爱、尚贤与论辩",
+    "category": "思想教育",
+    "secondaryCategories": [
+      "科技工程",
+      "民生平权"
+    ],
+    "impactLevel": 4,
+    "tagline": "墨家把用人标准、公共利害与技术实践带入论辩。",
+    "painPoint": "诸侯战争消耗民力，世袭地位也限制人才选用。",
+    "innovation": "墨家主张兼爱、非攻、尚贤，并讨论论证、光学和机械等问题。",
+    "mechanism": "学派通过授学、辩论与实践把伦理主张和可检验的经验联系起来。",
+    "socialShift": "墨学成为先秦重要思想流派，为知识论、公共伦理和技术史留下材料。",
+    "modernLegacy": "从论证到经验检验的思路，是观察中国古代科学思想的一个窗口。",
+    "keywords": [
+      "墨子",
+      "兼爱",
+      "尚贤"
+    ],
+    "quote": "",
+    "dateNote": "活动约年",
+    "sources": [
+      {
+        "label": "《墨子·兼爱中》",
+        "url": "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E5%85%BC%E6%84%9B%E4%B8%AD"
+      },
+      {
+        "label": "《墨子·尚贤上》",
+        "url": "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E5%B0%9A%E8%B3%A2%E4%B8%8A"
+      }
+    ]
+  },
+  {
+    "id": "m2-shangyang",
+    "moduleId": "M2",
+    "era": "战国",
+    "yearSort": -356,
+    "yearLabel": "公元前356年起",
+    "figure": "商鞅与秦国变法者",
+    "figureRole": "秦孝公时期的改革推动者",
+    "title": "秦国以县制和军功爵重组权力",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "兴农治水"
+    ],
+    "impactLevel": 5,
+    "tagline": "秦国以新的行政和奖惩体系加强动员。",
+    "painPoint": "人口、土地和赋役制度限制了秦国组织战争与生产的能力。",
+    "innovation": "改革涉及军功授爵、县制、户籍及农业奖惩，调整土地和赋役的管理。",
+    "mechanism": "统一规则把军功、农业产出与奖惩相连，基层编组便于征税和征兵。",
+    "socialShift": "行政与动员能力增强，部分民众也受到更严格的约束和惩处。",
+    "modernLegacy": "可从这一案例分析激励、行政控制和社会流动之间的张力。",
+    "keywords": [
+      "商鞅变法",
+      "县制",
+      "军功爵"
+    ],
+    "quote": "",
+    "dateNote": "变法阶段",
+    "sources": [
+      {
+        "label": "《史记·商君列传》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7068"
+      }
+    ]
+  },
+  {
+    "id": "m2-dujiangyan",
+    "moduleId": "M2",
+    "era": "战国末期",
+    "yearSort": -256,
+    "yearLabel": "约公元前256年",
+    "figure": "李冰与蜀地工匠",
+    "figureRole": "秦国蜀郡官员和水利建设者",
+    "title": "都江堰让岷江水进入成都平原",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程"
+    ],
+    "impactLevel": 5,
+    "tagline": "借地形分流、排沙和引水，兼顾防洪与灌溉。",
+    "painPoint": "成都平原面临洪水与季节性缺水，泥沙还会阻塞通道。",
+    "innovation": "都江堰利用河道和地势修筑分流、泄洪设施，将部分江水引入灌区。",
+    "mechanism": "分水、泄洪排沙与引水环节配合，河床、渠堰靠后世不断维护。",
+    "socialShift": "灌溉改善农业生产条件，也让人口聚居和粮食供应拥有更稳定的水源。",
+    "modernLegacy": "都江堰呈现了顺应地形的设计和持续运维的重要性。",
+    "keywords": [
+      "都江堰",
+      "岷江",
+      "灌溉"
+    ],
+    "quote": "",
+    "dateNote": "建设约年",
+    "sources": [
+      {
+        "label": "中国科学院南京地理与湖泊研究所 · 水利工程家李冰",
+        "url": "https://niglas.cas.cn/yjsjy_165790/dsjs/shshshdsh/zrdl/202507/t20250709_7881956.html"
+      },
+      {
+        "label": "联合国教科文组织 · 都江堰",
+        "url": "https://whc.unesco.org/en/list/1001/"
+      }
+    ]
+  },
+  {
+    "id": "m2-hanfei",
+    "moduleId": "M2",
+    "era": "战国末期",
+    "yearSort": -233,
+    "yearLabel": "公元前3世纪后期",
+    "figure": "韩非",
+    "figureRole": "韩国思想者、法家代表人物",
+    "title": "法、术、势的治理框架",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 4,
+    "tagline": "韩非把规则、官员监督与职位权威放在同一框架中。",
+    "painPoint": "扩张中的国家需要管理官员、减少私门权力并执行政令。",
+    "innovation": "《韩非子》把法令、统御官吏的手段和职位权威联系起来。",
+    "mechanism": "君主按职责与办事结果实施赏罚，以应对委派官员的信息不对称。",
+    "socialShift": "有关行政的主张影响后世治理讨论，对权势的强调也带来约束它的问题。",
+    "modernLegacy": "可以借这些文本比较制度化行政与权力监督的不同历史思路。",
+    "keywords": [
+      "韩非子",
+      "法家",
+      "行政监督"
+    ],
+    "quote": "",
+    "dateNote": "活动阶段",
+    "sources": [
+      {
+        "label": "《韩非子·二柄》",
+        "url": "https://zh.wikisource.org/wiki/%E9%9F%93%E9%9D%9E%E5%AD%90/%E4%BA%8C%E6%9F%84"
+      }
+    ]
+  }
+]

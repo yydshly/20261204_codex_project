@@ -1,0 +1,41 @@
+[
+  {
+    "id": "m1-liangzhu",
+    "moduleId": "M1",
+    "era": "良渚文化",
+    "yearSort": -3300,
+    "yearLabel": "约公元前3300年起",
+    "figure": "良渚聚落与水利建设者",
+    "figureRole": "长江下游史前社会",
+    "title": "良渚古城与外围水利",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "古城、堤坝和稻田揭示了治水与城市组织的联系。",
+    "painPoint": "季节性水量变化影响长江下游聚落的居住、运输和农业。",
+    "innovation": "良渚先民在古城外围修筑堤坝等水工设施，并形成城址和水网。",
+    "mechanism": "水利和城址营建涉及长期调集劳力、组织物资与维持不同工段的协作。",
+    "socialShift": "工程、专业手工业和不同等级的墓葬，为研究区域早期国家提供材料。",
+    "modernLegacy": "遗址和地质证据可用于研究防洪、运输与城市发展之间的联系。",
+    "keywords": [
+      "良渚",
+      "史前城市",
+      "公共工程"
+    ],
+    "quote": "",
+    "dateNote": "文化阶段起点",
+    "sources": [
+      {
+        "label": "南京大学 · 良渚古城遗址保护研究团队",
+        "url": "https://www.nju.edu.cn/info/1056/376051.htm"
+      },
+      {
+        "label": "联合国教科文组织 · 良渚古城遗址",
+        "url": "https://whc.unesco.org/en/list/1592/"
+      }
+    ],
+    "note": "良渚古城遗址所代表的良渚文化约自公元前3300年延续至公元前2300年。这一展签按该阶段的起点排布。"
+  }
+]

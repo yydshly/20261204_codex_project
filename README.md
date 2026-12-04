@@ -12,6 +12,7 @@
 | 004 | [华夏兴衰更替](./projects/004-huaxia-transitions/)（《华夏纪事》子项目） | 从早期都邑沿时间线读到 1949 年，用关键人物、史事和并立地图追问政权怎样筹钱粮、调军队、用官吏，旧政权为何失势，新政权怎样接手，又继承和改变了什么。 | 已发布 | [打开兴衰时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/transitions/) · [项目导读](https://yydshly.github.io/20261204_codex_project/004-huaxia-transitions/) |
 | 005 | [华夏纪事](./projects/005-huaxia-chronicle/) | 沿 17 个时期的通史时间线，从早期人类起源读到当代。每到一个转折，追问局势如何形成、君主和地方官怎样抉择、制度怎样落到普通人身上，以及哪些变化延续到后世。可按年代顺读，也可沿税役、战事、技艺和环境等问题串读。先看要点，按需展开史料。 | 已发布 | [项目导读](https://yydshly.github.io/20261204_codex_project/005-huaxia-chronicle/) · [通史时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/#era-map) |
 | 006 | [思想经纬](./projects/006-sixiang-timeline/) | 从史前聚落到当代，沿中国思想史时间线读学派的争论、传承与变化。用原典和真实案例追踪思想怎样影响社会，并与海外同期思想对读，联系今天的实际问题。 | 已发布 | [打开思想时间线](https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline) |
+| 007 | [华夏文明创新与社会跃迁](./projects/007-huaxia-innovation-timeline/)（《华夏纪事》子项目） | 从早期农业聚落读到数字时代，用九个阶段、77 条展签追踪制度、技艺和观念怎样运转，如何改变生产、生活与参与机会。可按七个领域对读，每条展签附出处。 | 已发布 | [打开创新时间线](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#timeline) · [跨时代对照](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#insights) |
 
 [在线项目索引](https://yydshly.github.io/20261204_codex_project/#project-index)
 

@@ -1,0 +1,221 @@
+[
+  {
+    "id": "m1-farming",
+    "moduleId": "M1",
+    "era": "新石器时代早期",
+    "yearSort": -8000,
+    "yearLabel": "约公元前8000年起",
+    "figure": "稻作与粟作先民（炎帝传说）",
+    "figureRole": "长江和黄河流域的早期农业群体",
+    "title": "从采集到耕种",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "科技工程"
+    ],
+    "impactLevel": 5,
+    "tagline": "留种、耕作与储粮让定居聚落逐渐发展。",
+    "painPoint": "采集和狩猎的收获有明显季节波动，长期食物供给需要新的办法。",
+    "innovation": "先民在长期栽培中选择稻、粟、黍等作物，发展储粮和加工工具。",
+    "mechanism": "部分食物可以跨季节使用，聚落劳作逐渐围绕农业周期组织起来。",
+    "socialShift": "耕作和采集长期并存。部分地区逐渐形成规模更大的定居聚落和生产分工。",
+    "modernLegacy": "植物遗存、农具与聚落布局帮助我们理解不同地区如何走向农业。",
+    "keywords": [
+      "定居",
+      "稻作",
+      "粟作"
+    ],
+    "quote": "",
+    "dateNote": "考古约年",
+    "note": "炎帝、神农氏是后世农耕起源传说中的人物。早期农业的年代和区域主要由考古材料研究。",
+    "sources": [
+      {
+        "label": "中国国家博物馆 · 浙江上山文化考古特展",
+        "url": "https://www.chnmuseum.cn/portals/0/web/zt/202111sswhkg/"
+      },
+      {
+        "label": "北京大学 · 中国农业起源的植物考古研究与展望",
+        "url": "https://fh.pku.edu.cn/docs/2018-11/20181114233905111492.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "m1-liangzhu",
+    "moduleId": "M1",
+    "era": "良渚文化",
+    "yearSort": -3300,
+    "yearLabel": "约公元前3300年起",
+    "figure": "良渚聚落与水利建设者",
+    "figureRole": "长江下游史前社会",
+    "title": "良渚古城与外围水利",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 4,
+    "tagline": "古城、堤坝和稻田揭示了治水与城市组织的联系。",
+    "painPoint": "季节性水量变化影响长江下游聚落的居住、运输和农业。",
+    "innovation": "良渚先民在古城外围修筑堤坝等水工设施，并形成城址和水网。",
+    "mechanism": "水利和城址营建涉及长期调集劳力、组织物资与维持不同工段的协作。",
+    "socialShift": "工程、专业手工业和不同等级的墓葬，为研究区域早期国家提供材料。",
+    "modernLegacy": "遗址和地质证据可用于研究防洪、运输与城市发展之间的联系。",
+    "keywords": [
+      "良渚",
+      "史前城市",
+      "公共工程"
+    ],
+    "quote": "",
+    "dateNote": "文化阶段起点",
+    "sources": [
+      {
+        "label": "南京大学 · 良渚古城遗址保护研究团队",
+        "url": "https://www.nju.edu.cn/info/1056/376051.htm"
+      },
+      {
+        "label": "联合国教科文组织 · 良渚古城遗址",
+        "url": "https://whc.unesco.org/en/list/1592/"
+      }
+    ],
+    "note": "良渚古城遗址所代表的良渚文化约自公元前3300年延续至公元前2300年。这一展签按该阶段的起点排布。"
+  },
+  {
+    "id": "m1-huangdi",
+    "moduleId": "M1",
+    "era": "上古传说时代",
+    "yearSort": -2600,
+    "yearLabel": "传统叙事约公元前2600年",
+    "figure": "黄帝",
+    "figureRole": "华夏祖先传说中的人物",
+    "title": "族群联盟与共同祖先的记忆",
+    "category": "制度治理",
+    "secondaryCategories": [
+      "思想教育"
+    ],
+    "impactLevel": 3,
+    "tagline": "后世借黄帝故事解释族群如何结成共同体。",
+    "painPoint": "不同聚落在迁徙、交换与冲突中，需要理解彼此的联系与秩序。",
+    "innovation": "传说将联盟、历法和舟车等发明归于黄帝及其臣属，形成共同祖先叙事。",
+    "mechanism": "世系、祭祀和典籍把不同地域的故事编入共享记忆，随时代增补和重释。",
+    "socialShift": "共同祖先的观念影响后世认同，具体事迹及发明归属有待分别辨析。",
+    "modernLegacy": "祖先叙事帮助理解文化认同，也可与考古证据分开阅读。",
+    "keywords": [
+      "黄帝",
+      "族群联盟",
+      "祖先记忆"
+    ],
+    "quote": "",
+    "dateNote": "传统推年 · 传说",
+    "note": "传统纪年用于展线编排。黄帝故事属传世叙事，与良渚文化的考古年代各有证据来源。",
+    "sources": [
+      {
+        "label": "《史记·五帝本纪》",
+        "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7001"
+      }
+    ]
+  },
+  {
+    "id": "m1-dayu",
+    "moduleId": "M1",
+    "era": "夏代建立传说",
+    "yearSort": -2070,
+    "yearLabel": "传统叙事约公元前2070年",
+    "figure": "大禹",
+    "figureRole": "先秦以来文献中的治水人物",
+    "title": "大禹治水与早期国家叙事",
+    "category": "兴农治水",
+    "secondaryCategories": [
+      "制度治理"
+    ],
+    "impactLevel": 5,
+    "tagline": "古代治水故事保存了跨聚落协作的政治想象。",
+    "painPoint": "洪水影响耕地与居所，跨地域水患需要相邻聚落协调行动。",
+    "innovation": "后世叙事以禹疏导洪水和统筹各地为核心，并将其与夏的建立联系起来。",
+    "mechanism": "跨聚落工程需要调度劳力和物资，这为讨论公共权力的形成提供一种解释。",
+    "socialShift": "禹与启的故事被用来讨论世袭王权的变化，细节仍有史学争议。",
+    "modernLegacy": "治水叙事长期进入公共工程与政治伦理的讨论，考古提供独立的证据路径。",
+    "keywords": [
+      "治水",
+      "夏代",
+      "公共协作"
+    ],
+    "quote": "禹抑洪水十三年，过家不入门。——《孟子·滕文公上》",
+    "dateNote": "传说与传统纪年",
+    "note": "此年沿用传统纪年框架，作为展线排序用的约年。传世叙事与考古发现采用各自的证据体系。",
+    "sources": [
+      {
+        "label": "《孟子·滕文公上》",
+        "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%BB%95%E6%96%87%E5%85%AC%E4%B8%8A"
+      }
+    ]
+  },
+  {
+    "id": "m1-shang",
+    "moduleId": "M1",
+    "era": "早商",
+    "yearSort": -1600,
+    "yearLabel": "约公元前1600年",
+    "figure": "商汤与伊尹",
+    "figureRole": "传世文献所记的早商政治人物",
+    "title": "早商王权与都邑网络",
+    "category": "制度治理",
+    "secondaryCategories": [],
+    "impactLevel": 4,
+    "tagline": "大型都邑扩大了作坊、仓储和礼仪的组织范围。",
+    "painPoint": "大型聚落需要统筹食物、运输、工匠和来自周边聚落的劳力。",
+    "innovation": "郑州商城等遗址所见的城垣、作坊和宫殿区留下了早商权力组织的线索。",
+    "mechanism": "中心都邑集结人力和物资，专业作坊与礼仪活动将周边地区带入更广分工。",
+    "socialShift": "地域政治与经济分工出现更明显的层次。遗址和传世王系的对应仍有讨论。",
+    "modernLegacy": "并置遗址与文献，可观察早期城市及政治组织的形成线索。",
+    "keywords": [
+      "早商",
+      "郑州商城",
+      "都邑"
+    ],
+    "quote": "",
+    "dateNote": "传统约年",
+    "sources": [
+      {
+        "label": "中国国家博物馆 · 郑州小双桥商代都邑布局探索",
+        "url": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_36560.shtml"
+      }
+    ]
+  },
+  {
+    "id": "m1-yinxu",
+    "moduleId": "M1",
+    "era": "晚商",
+    "yearSort": -1250,
+    "yearLabel": "约公元前1250年起",
+    "figure": "商王室、史官与工匠",
+    "figureRole": "殷墟卜辞和青铜工艺的参与者",
+    "title": "甲骨书写与青铜工艺",
+    "category": "科技工程",
+    "secondaryCategories": [
+      "制度治理",
+      "思想教育"
+    ],
+    "impactLevel": 5,
+    "tagline": "成体系的卜辞给晚商留下了可读的文字记录。",
+    "painPoint": "王都需要组织祭祀和记录决策，同时维持复杂的手工业生产。",
+    "innovation": "商人在甲骨上刻下占卜问题与结果，并以分工明确的工序制作礼仪青铜器。",
+    "mechanism": "专业书写者和工匠依托王室活动工作。文字使部分时间与人物可以互相校验。",
+    "socialShift": "殷墟提供了研究晚商王系、社会关系与经济活动的同时期材料。",
+    "modernLegacy": "卜辞和青铜器共同构成理解中国早期文字及物质文化的证据。",
+    "keywords": [
+      "殷墟",
+      "甲骨文",
+      "青铜器"
+    ],
+    "quote": "",
+    "dateNote": "考古约年",
+    "sources": [
+      {
+        "label": "故宫博物院数字文物库 · 殷墟甲骨文专题",
+        "url": "https://digicol.dpm.org.cn/specialTopic/detail?id=5&page=1"
+      },
+      {
+        "label": "联合国教科文组织 · 殷墟",
+        "url": "https://whc.unesco.org/en/list/1114/"
+      }
+    ]
+  }
+]
