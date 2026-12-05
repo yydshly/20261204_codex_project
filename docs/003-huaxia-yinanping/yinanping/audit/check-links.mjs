@@ -151,7 +151,9 @@ const rows = urlKeys.map(key => {
   totals[verdict] = (totals[verdict] || 0) + 1;
   const note = review.note || error || (!fetched ? "无可提取 HTML 标题，需人工核题" :
     (verdict === "mismatch" ? "自动标题低相似，须区分异名、繁简、卷名、错链" : ""));
-  const finalPublic = final && hasSession(final) ? new URL(final).origin : final;
+  const redirected = final ? new URL(final) : null;
+  const signed = redirected && [...redirected.searchParams.keys()].some(key => /^(?:signature|x-amz-signature|ossaccesskeyid)$/i.test(key));
+  const finalPublic = redirected && (signed || hasSession(final)) ? redirected.origin : final;
   return [key, title, review.previous || original, verdict, finalPublic, review.replacement, status || "", fetched,
     similarity.toFixed(2), contentType, note, original];
 });
