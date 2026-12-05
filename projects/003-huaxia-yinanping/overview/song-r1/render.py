@@ -135,7 +135,7 @@ def main():
         ap.error("select --video or --proof")
     server=LocalServer(("127.0.0.1",0),partial(LocalHandler,directory=str(ROOT)))
     Thread(target=server.serve_forever,daemon=True).start()
-    url=f"http://127.0.0.1:{server.server_port}/docs/003-huaxia-yinanping/yinanping/tour.html?render=1"
+    url=f"http://127.0.0.1:{server.server_port}/docs/003-huaxia-yinanping/yinanping/tour-song.html?render=1"
     try:
         if args.proof:
             artwork(url,args.proof,checks=True)

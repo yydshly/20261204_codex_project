@@ -1,6 +1,6 @@
 # 宋辽金元 · 整段样板
 
-意难平首页的「地图导览」进入这一段。可逐单元浏览、选择五条线索，或从当前画面播放 5 分 33 秒的 MiniMax 配音导览。完成的故事逐步留在图上，甲层的「读全文」通往原条目。
+[宋辽金元配音样板](../../../../docs/003-huaxia-yinanping/yinanping/tour-song.html)可逐单元浏览、选择五条线索，或从当前画面播放 5 分 33 秒的 MiniMax 配音导览。完成的故事逐步留在图上，甲层的「读全文」通往原条目。意难平首页的「地图导览」进入全史滚动导览。
 
 - [旁白稿](narration.md) · [逐秒审片帧](frames/) · [皮影素材总图](stage-sheet.jpg)
 - [审片视频](https://github.com/yydshly/20261204_codex_project/tree/review/overview/projects/003-huaxia-yinanping/overview/song-r1)

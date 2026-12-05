@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe2c2">
+  <meta name="description" content="借五条线索，在舆图上读宋辽金元的三十个故事。">
+  <title>宋辽金元 · 华夏意难平地图导览</title>
+  <link rel="icon" href="../assets/seal.svg">
+  <link rel="stylesheet" href="overview/song.css">
+  <script type="module" src="overview/player.mjs"></script>
+</head>
+<body>
+  <main aria-label="宋辽金元地图导览">
+    <canvas id="map" aria-label="宋辽金元舆图与故事位置"></canvas>
+    <header class="top">
+      <a class="icon" aria-label="返回意难平首页" href="index.html">‹</a>
+      <span class="overview-label">地图导览</span>
+      <button type="button" class="icon" id="source" aria-label="本图依据">i</button>
+    </header>
+    <p id="message" role="status">正在加载舆图。</p>
+    <p id="caption" class="accessible" aria-live="off"></p>
+    <nav class="controls" aria-label="导览操作" hidden>
+      <button type="button" id="root-play" class="icon" aria-label="播放导览">▷</button>
+      <button type="button" id="prior" aria-label="上一单元">〈</button>
+      <button type="button" id="next" aria-label="下一单元">〉</button>
+      <button type="button" id="chapter-picker">线索</button>
+      <button type="button" id="full-panel" hidden>画格</button>
+      <label class="accessible" for="position">导览时间</label>
+      <input type="range" id="position" min="0" max="333000" step="250" value="0">
+    </nav>
+    <a class="panel-link" id="panel-link" hidden>读全文</a>
+    <dialog id="dialog">
+      <header><h1 id="dialog-title"></h1><button type="button" id="close" aria-label="关闭">×</button></header>
+      <div id="dialog-content"></div>
+    </dialog>
+    <noscript><a href="index.html">返回故事时间线</a></noscript>
+  </main>
+</body>
+</html>
