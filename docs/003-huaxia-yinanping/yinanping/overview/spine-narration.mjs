@@ -8,6 +8,10 @@ export function spineLines({unit, shot}) {
     ...narration(unit.opening.line),
     ...Object.entries(unit.chapter.background).map(([kind, text]) => ({kind, text})),
   ];
+  if (unit.kind === "guide") {
+    const {when,before,stakes} = unit.group.context;
+    return [when + "。", before, stakes].flatMap(text => sentences(text).map(text => ({kind:"context",text})));
+  }
   if (unit.kind === "closing") return narration(unit.opening.end);
   if (unit.kind === "prologue") return [...narration(introLine), ...narration(unit.chapter.caption)];
   if (unit.kind === "epilogue") return narration(unit.chapter.line);

@@ -64,7 +64,7 @@ export function directVisual({shot, story, scene, group, kind, order}) {
       const places = ["changan","longyou","hexi","dunhuang","yizhou"];
       if (places.every(id => scene.places[id])) {
         cues.unshift({type:kind === "guide" ? "route" : "break", paths:[places], approximate:true,
-          ...cue(kind === "guide" ? "河西" : "路断", 450)});
+          ...cue(kind === "guide" ? "过敦煌" : "路断", 450)});
       }
     }
     return {...shot, actions:cues};

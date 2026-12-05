@@ -44,7 +44,7 @@
   const expanded = new Set();
   let atlas, bounds, current, controller, currentMarker, previousMark, selectedStep, frame, positionScene, trackUntil = 0;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
-  let speech, visual, introLine;
+  let speech, visual, introLine, camera;
   const listen = get("tour-listen");
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
@@ -96,6 +96,12 @@
     sheet.append(background);
   }
 
+  function contextLabels(place) {
+    const row = node("p","tour-context-labels");
+    row.append(node("span","",place.when), node("span","",place.area));
+    return row;
+  }
+
   function createStep(frame, parent, onBranch = false) {
     const { unit, shot, order } = frame;
     const { story, group, opening } = unit;
@@ -108,24 +114,40 @@
     sheet.dataset.chapter = chapter.id;
     if (group) sheet.dataset.theme = group.id;
     if (story) sheet.dataset.story = story.story_id;
+    const original = (shot.originalOrder ?? order) + 1;
+    const orientation = camera.orientShot({shot, scene:shot.scene, story, group, kind, order:original});
     const step = { chapter, kind, story, sheet, shot, scene: shot.scene, group, dots: unit.dots, onBranch,
-      voiceKey: unit.key, voiceShot: order };
+      orientation, voiceKey: unit.key, voiceShot: order };
     const controls = node("div", "tour-scene-controls");
     if (kind === "background") {
       introduction(chapter, sheet, opening);
       controls.append(button("跳到本时代主题", () => contents(chapter)));
     } else if (kind === "guide" || kind === "handoff") {
+      const guiding = kind === "guide";
       sheet.append(node("p", "tour-step-meta", group.number + " / " + spine.groups.length + " · " +
-        group.theme.title + (kind === "guide" ? " · 看地图" : " · 回到地图")),
-        node("h2", "", group.title), node("p", "tour-line", shot.narration));
-      if (kind === "handoff") sheet.append(node("p", "tour-scene-closing", group.link));
-      controls.append(button("进入代表故事", () => openStory(group.story)), button("本主题 · " + group.stories.length + " 篇", () => contents(chapter, group)));
+        group.theme.title + (guiding ? " · 当时的处境" : " · 回到地图")),
+        node("h2", "", group.title), contextLabels(orientation));
+      if (guiding) {
+        sheet.append(node("p","tour-line",group.context.before), node("p","tour-context-stakes",group.context.stakes));
+        controls.append(button("看代表故事 →", () => navigate(step, 1, true)));
+      } else {
+        sheet.append(node("p","tour-line",shot.narration), node("p","tour-scene-closing",group.link));
+        controls.append(button("继续下一站 →", () => navigate(step, 1, true)));
+      }
+      controls.append(button("本主题 · " + group.stories.length + " 篇", () => contents(chapter, group)));
     } else if (kind === "scene") {
       const final = order === unit.frames.length - 1;
       sheet.dataset.shot = String(order + 1);
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
         (onBranch ? "故事支线" : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
-        node("h2", "", story.shortName), node("p", "tour-line", shot.narration));
+        node("h2", "", story.shortName), contextLabels(orientation));
+      if (onBranch && order === 0) {
+        const context = node("details","tour-scene-context");
+        context.open = true;
+        context.append(node("summary","","本主题背景"), node("p","",group.context.before));
+        sheet.append(context);
+      }
+      sheet.append(node("p", "tour-line", shot.narration));
       if (onBranch && final && shot.scene?.closing) sheet.append(node("p", "tour-scene-closing", shot.scene.closing));
       if (onBranch) controls.append(button("返回地图主线", () => leaveStory()));
       else controls.append(button("展开完整故事", () => openStory(story.story_id)));
@@ -343,7 +365,10 @@
     bounds = result.bounds;
     stage.dataset.map = id;
     const period = window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues).find(cue => cue.id === id)?.label;
-    get("tour-map-cue").textContent = id === "today" ? "当代全图" : period || "";
+    const heading = get("tour-map-cue");
+    const area = stage.dataset.overview === "true" ? "全段地点" : current?.orientation?.area;
+    heading.textContent = area || (id === "today" ? "当代全图" : period || "");
+    heading.title = [current?.orientation?.when, period].filter(Boolean).join(" · ");
     requestPosition(true);
   }
 
@@ -373,7 +398,11 @@
     const names = new Set((shot?.actions || []).filter(action => action.type === "light")
       .flatMap(action => action.places.map(id => scene?.places[id]?.name).filter(Boolean)));
     for (const name of atlas.querySelectorAll(".territory-place-name")) {
-      name.classList.toggle("tour-repeated-place", names.has(name.textContent.trim()));
+      const text = name.textContent.trim();
+      name.classList.toggle("tour-repeated-place", [...names].some(place => text.startsWith(place)));
+    }
+    for (const name of atlas.querySelectorAll(".territory-detail-labels text")) {
+      name.classList.toggle("tour-repeated-place", Boolean(shot && scene && name.textContent === "现代河道"));
     }
   }
 
@@ -383,6 +412,7 @@
     const scene = sceneFrame.scene;
     const order = sceneFrame.shot.originalOrder === undefined ? Number(sheet.dataset.shot) : sceneFrame.shot.originalOrder + 1;
     const shot = visual.directVisual({ ...sceneFrame, story, group:step.group, kind, order });
+    const view = camera.stageView({shot, scene, story, kind}, overlay.clientWidth, overlay.clientHeight);
     const overview = expanded.has(chapter.id);
     current?.sheet.removeAttribute("data-active");
     current = step;
@@ -400,9 +430,9 @@
     delete stage.dataset.focus;
     updateTimeline(step);
     const map = shot?.map || story?.map_id || (kind === "closing" ? chapter.maps.at(-1) : chapter.lead_in_map || chapter.maps[0]);
-    const focus = overview ? undefined : shot?.camera?.center;
-    await placeMap(map, signal, { focus, zoom: shot?.camera?.zoom, edition: shot?.edition, segment: shot?.segment,
-      fade: !shot?.actions?.some(action => action.type === "recede" && action.from) });
+    const lens = overview ? {} : view;
+    await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment,
+      fade: !shot.actions?.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
     deconflictLabels(overview ? null : shot, scene);
     if (chapter.eras) {
@@ -412,7 +442,7 @@
       if (story) markCurrent(story);
       if (scene && !overview) {
         const cues = speech?.isCurrent(step) ? speech.recording(step)?.cues : null;
-        positionScene = scenes.render(scene, shot, story, atlas, signal,
+        positionScene = scenes.render(scene, {...shot, lens}, story, atlas, signal,
           action => visual.cueStart(action, cues), () => speech?.elapsed(step));
       }
       requestPosition(true);
@@ -424,13 +454,14 @@
       }
     }
     if (!signal.aborted) sheet.dataset.ready = "true";
-    if (overview || (!positionScene && !shot.next_map)) return;
+    const hasCut = Boolean(shot.next_map && (kind !== "guide" || speech?.isCurrent(step)));
+    if (overview || (!positionScene && !hasCut)) return;
     const start = performance.now();
     const cues = speech?.recording(step)?.cues || [];
-    const day = cues.find(item => /吐蕃|收缩|降元/u.test(item.text)) || cues[1];
+    const change = cues.find(item => /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
     let changed = false;
     async function changeMap() {
-      await placeMap(shot.next_map, signal, { focus, zoom: shot.camera?.zoom, instant: reducedMotion.matches });
+      await placeMap(shot.next_map, signal, {...lens, instant:reducedMotion.matches});
       if (signal.aborted) return;
       deconflictLabels(shot, scene);
       if (shot.afterCaption) {
@@ -443,12 +474,12 @@
       const played = speech?.elapsed(step);
       const elapsed = played ?? (reducedMotion.matches ? Infinity : now - start);
       if (positionScene?.advance(elapsed)) requestPosition();
-      const cutAt = played !== null && played !== undefined && day ? day.start : shot.cutAfter ?? 1100;
-      if (!changed && shot.next_map && elapsed >= cutAt) {
+      const cutAt = played != null && change ? change.start : shot.cutAfter ?? 1100;
+      if (!changed && hasCut && elapsed >= cutAt) {
         changed = true;
         changeMap().catch(error => { if (!signal.aborted) console.error(error); });
       }
-      if (positionScene?.pending() || (shot.next_map && !changed)) requestAnimationFrame(advance);
+      if (positionScene?.pending() || (hasCut && !changed)) requestAnimationFrame(advance);
     }
     requestAnimationFrame(advance);
   }
@@ -741,8 +772,10 @@
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
     import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
     import("./overview/guide-speech.mjs"), import("./overview/spine-narration.mjs"),
-  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, narration]) => {
+    import("./overview/spine-camera.mjs"),
+  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, narration, mapCamera]) => {
       visual = visuals;
+      camera = mapCamera;
       introLine = narration.introLine;
       library = data.buildSeries(definition, stories, screenplay.scenes, catalog);
       spine = route.buildSpine(library);

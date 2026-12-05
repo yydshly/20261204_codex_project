@@ -46,20 +46,30 @@ def split(text):
     return re.findall(r"[^。！？；，]+[。！？；，]*|[。！？；，]+", text)
 
 
-def request_clip(text, speed, authorization, cache):
-    key, endpoint = authorization
+def clip_request(text, speed):
     packet = {"model": MODEL, "text": text, "language_boost": "Chinese", "stream": False,
               "output_format": "hex", "voice_setting": {"voice_id": VOICE, "speed": speed, "vol": 1, "pitch": 0},
               "audio_setting": {"sample_rate": RATE, "bitrate": 64000, "format": "mp3", "channel": 1}}
-    encoded = json.dumps(packet, ensure_ascii=False).encode()
-    target = cache / (hashlib.sha256(encoded).hexdigest()[:16] + ".mp3")
+    return json.dumps(packet, ensure_ascii=False).encode()
+
+
+def clip_cache(encoded, cache):
+    return cache / (hashlib.sha256(encoded).hexdigest()[:16] + ".mp3")
+
+
+def request_clip(text, speed, authorization, cache, before_request=None):
+    key, endpoint = authorization
+    encoded = clip_request(text, speed)
+    target = clip_cache(encoded, cache)
     if not target.exists():
         req = Request(endpoint, data=encoded,
                       headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         error = "empty audio"
-        for delay in (0, 2, 7, 15, 25):
+        for delay in (0, 2, 7, 15, 30, 55):
             if delay:
                 time.sleep(delay)
+            if before_request:
+                before_request()
             try:
                 with urlopen(req, timeout=70) as response:
                     result = json.load(response)

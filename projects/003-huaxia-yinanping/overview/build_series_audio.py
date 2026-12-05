@@ -1,7 +1,7 @@
 """Record the full 003 overview using one voice throughout."""
 
 from argparse import ArgumentParser
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 from pathlib import Path
@@ -9,6 +9,8 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+from threading import Lock
 from tempfile import TemporaryDirectory
 import wave
 
@@ -19,7 +21,7 @@ ROOT = HERE.parents[2]
 OUTPUT = ROOT / "docs/003-huaxia-yinanping/yinanping/overview/voice"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "tour-tools"))
-from build_audio import MODEL, RATE, VOICE, config, request_clip
+from build_audio import MODEL, RATE, VOICE, clip_cache, clip_request, config, request_clip
 
 
 def at(milliseconds):
@@ -37,8 +39,78 @@ def prepare_wave(data):
     return waveform * min(.90 / peak, .113 / max(volume, .01), 1.7)
 
 
-def voice_clip(text, speed, authorization, cache):
-    return prepare_wave(request_clip(text, speed, authorization, cache))
+def voice_clip(text, speed, authorization, cache, before_request):
+    return prepare_wave(request_clip(text, speed, authorization, cache, before_request))
+
+
+def request_batch(lines, authorization, cache, before_request):
+    if len(lines) == 1:
+        return {lines[0]: voice_clip(*lines[0], authorization, cache, before_request)}
+    # MiniMax's explicit pause marker keeps each cue separable while making
+    # one TTS request. The waveform is measured before subtitle assembly.
+    joined = "<#1.7#>".join(text for text, _ in lines)
+    data = request_clip(joined, lines[0][1], authorization, cache, before_request)
+    waveform = np.frombuffer(data, dtype="<i2")
+    active = np.flatnonzero(np.abs(waveform.astype(np.int32)) > 163)
+    gaps = np.flatnonzero(np.diff(active) > at(1000))
+    if len(gaps) != len(lines) - 1:
+        return {line: voice_clip(*line, authorization, cache, before_request) for line in lines}
+    cuts = (active[gaps] + active[gaps + 1]) // 2
+    clips = {}
+    for line, part in zip(lines, np.split(waveform, cuts), strict=True):
+        raw = part.tobytes()
+        clips[line] = prepare_wave(raw)
+        clip_cache(clip_request(*line), cache).with_suffix(".pcm").write_bytes(raw)
+    return clips
+
+
+def minimax_recordings(order, authorization, cache, workers, batch):
+    batches = []
+    if batch:
+        waiting = {}
+        for line in order:
+            entry = clip_cache(clip_request(*line), cache)
+            if entry.exists() or entry.with_suffix(".pcm").exists():
+                batches.append([line])
+            else:
+                waiting.setdefault(line[1], []).append(line)
+        for lines in waiting.values():
+            batches.extend(lines[i:i + batch] for i in range(0, len(lines), batch))
+    else:
+        batches = [[line] for line in order]
+
+    recordings = {}
+    gate = Lock()
+    next_request = 0.0
+
+    def wait_turn():
+        nonlocal next_request
+        with gate:
+            time.sleep(max(0.0, next_request - time.monotonic()))
+            next_request = time.monotonic() + 2.4
+
+    def record(lines):
+        if len(lines) == 1:
+            key = lines[0]
+            raw = clip_cache(clip_request(*key), cache).with_suffix(".pcm")
+            if raw.exists():
+                return {key: prepare_wave(raw.read_bytes())}
+        return request_batch(lines, authorization, cache, wait_turn)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = [pool.submit(record, lines) for lines in batches]
+        checkpoint = 50
+        try:
+            for job in as_completed(jobs):
+                recordings.update(job.result())
+                if len(recordings) >= checkpoint:
+                    print(f"MiniMax clips: {len(recordings)}/{len(order)}", flush=True)
+                    checkpoint += 50
+        except BaseException:
+            for job in jobs:
+                job.cancel()
+            raise
+    return recordings
 
 
 def windows_recordings(order, stage):
@@ -132,6 +204,7 @@ def main():
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument("--batch", type=int, choices=range(2, 9), help="Group missing MiniMax cues per request")
     args = parser.parse_args()
     if args.provider == "minimax" and not args.cache:
         parser.error("--cache is required for MiniMax")
@@ -150,9 +223,7 @@ def main():
             provider, model, voice = "MiniMax", MODEL, VOICE
             authorization = config(args.env_file)
             args.cache.mkdir(parents=True, exist_ok=True)
-            with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                jobs = {line: pool.submit(voice_clip, *line, authorization, args.cache) for line in order}
-                recordings = {line: job.result() for line, job in jobs.items()}
+            recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
         tracks = [chapter_track(part, recordings, stage, output) for part in plan]
     manifest = {"provider": provider, "model": model, "voice": voice,
                 "duration": sum(track["duration"] for track in tracks), "tracks": tracks}

@@ -6,6 +6,7 @@ import {buildSeries,yearText} from "../../../docs/003-huaxia-yinanping/yinanping
 import {buildSpine,storyBranch} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine.mjs";
 import {spineLines} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-narration.mjs";
 import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-visuals.mjs";
+import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
 import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 
@@ -40,6 +41,7 @@ for(const group of spine.groups){
   assert.deepEqual([map.kind,feature.kind,back.kind],["guide","feature","handoff"]);
   assert([map,feature,back].every(unit=>unit.group===group));
   assert(group.mapLine&&group.turn&&group.link,group.id);
+  assert(Object.values(group.context).every(Boolean),group.id);
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
   assert(feature.frames.some(frame=>directVisual({shot:frame.shot, scene:frame.shot.scene,
@@ -76,6 +78,16 @@ for(const [i,frame] of spine.frames.entries()){
   }
 }
 console.log("音画校验通过："+audio.shots.size+" 个讲述画面，"+manifest.tracks.length+" 条音轨，"+(manifest.duration/60000).toFixed(1)+" 分钟。");
+const hexi=spine.groups.find(group=>group.id==="emotion-fl-yuan-guangting");
+const [wide]=hexi.entry.frames;
+const close=spine.units[hexi.entry.index+1].frames.find(frame=>frame.shot.originalOrder===2);
+for(const [width,height] of [[390,425],[1120,850]]){
+  const panorama=stageView({shot:wide.shot,scene:wide.shot.scene,kind:"guide"},width,height);
+  const region=stageView({shot:close.shot,scene:close.shot.scene,story:close.unit.story,kind:"scene"},width,height);
+  assert((panorama.bounds[2]-panorama.bounds[0])/(region.bounds[2]-region.bounds[0])>1.6);
+  assert.deepEqual(orientShot({shot:close.shot,scene:close.shot.scene,story:close.unit.story,order:3}),
+    {when:"与长安隔绝期间",area:"伊州 · 北庭 · 安西"});
+}
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","","先看城、边界和道路怎么变，再看人在这些地方怎么守、怎么走、怎么把日子接下去。","","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
 for(const chapter of spine.chapters.filter(item=>item.eras)){
   const opener=openings[chapter.id];
@@ -83,7 +95,9 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
-      "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",group.mapLine,"",
+      "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
+      "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
+      group.context.before,"",group.context.stakes,"",
       "**代表故事**　"+feature.story.shortName,"",
       ...feature.frames.map((frame,i)=>(i+1)+". "+frame.shot.narration),"",
       "**回到地图**　"+group.turn,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",

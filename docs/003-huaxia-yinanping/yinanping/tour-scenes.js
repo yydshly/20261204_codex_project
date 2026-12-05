@@ -44,7 +44,7 @@
     if (action.from && !motion.matches) {
       const { map, edition } = action.from;
       window.drawTerritoryEmbed(map, comparison, {
-        edition, focus: shot.camera.center, zoom: shot.camera.zoom, instant: true, signal,
+        ...shot.lens, edition, instant:true, signal,
       }).then(result => {
         if (!result || signal.aborted) return;
         comparison.hidden = false;

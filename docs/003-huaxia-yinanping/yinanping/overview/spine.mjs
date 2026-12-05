@@ -1,5 +1,6 @@
 import {clamp} from "./timeline.mjs";
 import {moments,openings} from "./spine-script.mjs";
+import {contexts} from "./spine-context.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
 const dot=story=>({story,place:story.event_place});
@@ -27,7 +28,8 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
   const range=Math.max(...limits.map(([a,b])=>b-a));
   return {
     map:maps[0],next_map:maps[1],cutAfter:3500,
-    afterCaption:group.id==="emotion-fl-yuan-guangting"?"800 年例为格局参照｜三城坚守见故事":"",
+    caption:group.id==="emotion-fl-yuan-guangting"?"长安通往西域的旧路（走向示意）":"",
+    afterCaption:group.id==="emotion-fl-yuan-guangting"?"底色参照 800 年格局 · 标点为此前唐军镇":"",
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
     actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
     scene:{places:group.id==="emotion-fl-yuan-guangting"?{...scenePlaces,...anchors}:anchors},narration:text,
@@ -42,8 +44,9 @@ function split(library) {
     if(unit.kind==="thread"){
       const id=unit.key.slice(0,-"-thread".length);
       const plan=moments[id];
-      if(!plan)throw new Error("主题缺少地图讲述："+id);
-      group={...plan,id,chapter:unit.chapter,theme:unit.theme,stories:[]};
+      const context=contexts[id];
+      if(!plan||!context)throw new Error("主题缺少地图讲述或前情："+id);
+      group={...plan,id,context,chapter:unit.chapter,theme:unit.theme,stories:[]};
       groups.push(group);
     }else if(unit.story){
       group.stories.push(unit.story);
@@ -90,7 +93,7 @@ export function buildSpine(library) {
         ...frame.shot,time:Math.max(4700,frame.shot.time),originalOrder:frame.order,
       })));
       add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},
-        [{...overview,map:group.maps.at(-1),next_map:null,narration:group.turn,
+        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.turn,
           time:READ(group.turn+group.link,8500,15000)}]);
       seen.push(...pins);
     }
