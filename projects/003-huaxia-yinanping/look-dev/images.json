@@ -1,6 +1,72 @@
 {
   "images": [
     {
+      "id": "overview-song-atlas-scenery",
+      "purpose": "布景图谱",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../overview/song-r1/art/atlas-scenery.webp",
+      "transparent": true,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nExactly a clean 3-column × 3-row atlas of nine separate small stage-prop cutouts. True transparent RGBA background, wide plain gutters; each item stays in its cell. In row-major order TOP: (1) rammed-earth mountain pass gate with roof, (2) fortified city gate and low wall, (3) wooden Song palace gate. MIDDLE: (4) low dark canvas encampment tents, (5) chained wooden Song junk ships in a stage silhouette, (6) ordinary Jiangnan houses. BOTTOM: (7) simple wood scholar room with window and moon, (8) riverside ferry pier, (9) Sichuan mountaintop city walls and plain gate. Side-elevated handmade shadow props, semi-transparent dark browns, ink and ochre, scale proportions consistent. No words or marks."
+    },
+    {
+      "id": "overview-song-atlas-props",
+      "purpose": "道具图谱",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../overview/song-r1/art/atlas-props.webp",
+      "transparent": true,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nExactly an aligned 3×3 atlas of nine separate isolated Song-era shadow convention objects, ample transparent gutters and genuine alpha. TOP: sealed folded letter, wooden storage chest, rolled bound book. MIDDLE: folded memorial sheet tied with cord, unmarked court order scroll, unmarked orange hanging lantern. BOTTOM: plain empty clay water jar, plain wooden hand loom with yarn, a folded undyed cotton quilt. No text, emblems or faces, just silhouette and engraved decorative patterns."
+    },
+    {
+      "id": "overview-song-atlas-effects",
+      "purpose": "势与牢狱图谱",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../overview/song-r1/art/atlas-effects.webp",
+      "transparent": true,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nExactly an aligned 3-column x 3-row atlas of nine separate cut-paper theatre pieces, empty transparent gutters. TOP: soft low shaped flames, rising curved dark gray cut-paper smoke, blue gray crest of waves. MIDDLE: brown low dust drift, diagonal rain strokes grouped as a soft plume, sparse white falling snow dots within faded bluegray paper shadow. BOTTOM: dark far-away junks with plain sails, black silhouette of horsemen without flags or weapons, plain dim wooden prison bars against a tiny slate paper backing. Traditional stage pieces, empty transparent alpha outside silhouettes, avoid words."
+    },
+    {
+      "id": "overview-song-panel-zong",
+      "purpose": "宗泽连环画格",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../../../docs/003-huaxia-yinanping/yinanping/overview/stage/panel-zong.webp",
+      "transparent": false,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nSingle rectangular Song dynasty ink-wash picture for a historical strip, 4:3, muted paper. The gate of Bianjing and a solitary older dark profile puppet in restrained cinnabar robe holding one rolled memorial; a few plain silhouette militia wait by the walls. Focus is held paper and the still gate. No crowd detail or faces, no writing, no effects, no border."
+    },
+    {
+      "id": "overview-song-panel-yue",
+      "purpose": "岳飞班师连环画格",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../../../docs/003-huaxia-yinanping/yinanping/overview/stage/panel-yue.webp",
+      "transparent": false,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nSingle elegant 4:3 Chinese Song ink-on-paper picture of departure after a court order: plain dark captain puppet with scroll turned toward a few townspeople on the road, ends of simple camp tents, a procession gradually fading to the south. Several flags must be absent. Ink-grain layered and open, leave no resemblance to a photo or forgery; no combat, no faces or words."
+    },
+    {
+      "id": "overview-song-panel-diao",
+      "purpose": "钓鱼城连环画格",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "../../../docs/003-huaxia-yinanping/yinanping/overview/stage/panel-diao.webp",
+      "transparent": false,
+      "reference": "hero/proofs/prologue-a-r3.jpg",
+      "reference_notes": "同时参考 Song 皮影组的镂空和侧身造型。",
+      "prompt": "A hand-dyed Chinese Song-era cut-leather shadow-puppet stage, understated sumi ink with muted cinnabar and mineral blue, Song paper grain and carved patterns, profile figures with dark blank faces. No writing, glyphs, signatures, seals, flags, banners, readable faces or photo realism.\nSingle elegant 4:3 Chinese Song ink-on-paper picture of a remote Sichuan mountain fortress, the late scene where the gate opens after a prolonged siege. Make open modest wooden gate and street the focus, a few waiting shadow people crossing from the river drawn small, no dramatic battle, no flames, no text, no readable faces, paper with softly visible ink grain and subdued ochre and slate."
+    },
+    {
       "id": "figures-tang",
       "purpose": "唐代六角色透明图谱",
       "tool": "OpenAI ImageGen",

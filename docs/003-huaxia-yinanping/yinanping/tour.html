@@ -3,79 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C2629">
-  <meta name="description" content="沿华夏历史时间线，在地图上浅读 252 个意难平故事。">
-  <title>地图导览 · 华夏意难平</title>
+  <meta name="theme-color" content="#efe2c2">
+  <meta name="description" content="借五条线索，在舆图上读宋辽金元的三十个故事。">
+  <title>宋辽金元 · 华夏意难平地图导览</title>
   <link rel="icon" href="../assets/seal.svg">
-  <link rel="stylesheet" href="../geography/atlas.css">
-  <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=5">
-  <script defer src="../geography/basemap.js"></script>
-  <script defer src="../geography/territory-shapes.js"></script>
-  <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
-  <script defer src="../geography/estuary-shapes.js"></script>
-  <script defer src="../geography/territory-qin-shapes.js?v=2"></script>
-  <script defer src="../geography/territory-era-northern-song-shapes.js"></script>
-  <script defer src="../geography/territory-era-northwest-shapes.js?v=2"></script>
-  <script defer src="../geography/territory-chapters.js?v=8"></script>
-  <script defer src="../geography/territory-amur-shapes.js"></script>
-  <script defer src="../geography/territory-modern.js?v=10"></script>
-  <script defer src="../geography/chapters.js"></script>
-  <script defer src="../geography/territory-events.js?v=10"></script>
-  <script defer src="../geography/territory-climate.js"></script>
-  <script defer src="../geography/territory-physical.js?v=5"></script>
-  <script defer src="../geography/territory-changes.js?v=2"></script>
-  <script defer src="../geography/territory-era-early-shapes.js"></script>
-  <script defer src="../geography/territory-era-early.js?v=9"></script>
-  <script defer src="../geography/territory-era-late-shapes.js?v=6"></script>
-  <script defer src="../geography/territory-era-late.js?v=4"></script>
-  <script defer src="../geography/territory-story.js?v=7"></script>
-  <script defer src="../geography/territory-context.js?v=15"></script>
-  <script defer src="../geography/territory-visuals.js?v=12"></script>
-  <script defer src="../geography/territory-modern-reference.js"></script>
-  <script defer src="../geography/territory-era-northern-song.js?v=8"></script>
-  <script defer src="../geography/territory-era-northwest.js?v=11"></script>
-  <script defer src="../geography/territory-map.js?v=42"></script>
-  <script defer src="../geography/territory-guide-transition-shapes.js?v=6"></script>
-  <script defer src="../geography/territory-guide-transition-maps.js?v=5"></script>
-  <script defer src="../geography/territory-milestones.js?v=13"></script>
-  <script defer src="../geography/territory-postwar.js?v=8"></script>
-  <script defer src="../geography/territory-guide-data.js?v=20"></script>
-  <script defer src="../geography/territory-guide-context.js?v=7"></script>
-  <script defer src="../geography/territory-embed.js?v=5"></script>
-
-  <script defer src="tour.js?v=5"></script>
-  <script type="module" src="tour/main.mjs"></script>
+  <link rel="stylesheet" href="overview/song.css">
+  <script type="module" src="overview/player.mjs"></script>
 </head>
-<body class="tour-page" data-mode="browse">
-  <main class="tour-view" aria-label="华夏意难平地图导览">
-    <div class="tour-stage">
-      <canvas id="tour-map" aria-label="地图和故事地点"></canvas>
-      <div id="tour-silhouette" class="tour-silhouette" aria-hidden="true" hidden></div>
-      <div id="tour-ink" class="tour-ink" aria-hidden="true" hidden></div>
-    </div>
-    <header id="tour-hud" class="tour-hud">
-      <span id="tour-era">序章</span>
-      <button id="tour-info" class="tour-info-button" type="button" aria-label="本图依据" title="本图依据">i</button>
-      <button id="tour-progress" type="button" aria-label="展开时代时间轴" title="展开时代时间轴"><span></span></button>
+<body>
+  <main aria-label="宋辽金元地图导览">
+    <canvas id="map" aria-label="宋辽金元舆图与故事位置"></canvas>
+    <header class="top">
+      <a class="icon" aria-label="返回意难平首页" href="index.html">‹</a>
+      <span class="overview-label">地图导览</span>
+      <button type="button" class="icon" id="source" aria-label="本图依据">i</button>
     </header>
-    <div id="tour-play-controls" class="tour-play-controls">
-      <button type="button" id="tour-pause">暂停</button>
-      <button type="button" id="tour-jump">跳段</button>
-    </div>
-    <div class="tour-scrim"></div>
-    <div id="tour-reading" class="tour-reading"></div>
-    <div id="tour-module" class="tour-module" hidden></div>
-    <p id="tour-subtitles" class="tour-subtitles" hidden></p>
-    <p id="tour-status" class="tour-status" role="status">正在加载地图导览…</p>
-    <noscript><p class="tour-status">此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
-    <dialog id="tour-dialog" class="tour-dialog" aria-labelledby="tour-dialog-title">
-      <header><h2 id="tour-dialog-title"></h2><button type="button" id="tour-dialog-close" aria-label="关闭">×</button></header>
-      <div id="tour-dialog-content"></div>
+    <p id="message" role="status">正在加载舆图。</p>
+    <p id="caption" class="accessible" aria-live="off"></p>
+    <nav class="controls" aria-label="导览操作" hidden>
+      <button type="button" id="root-play" class="icon" aria-label="播放导览">▷</button>
+      <button type="button" id="prior" aria-label="上一单元">〈</button>
+      <button type="button" id="next" aria-label="下一单元">〉</button>
+      <button type="button" id="chapter-picker">线索</button>
+      <button type="button" id="full-panel" hidden>画格</button>
+      <label class="accessible" for="position">导览时间</label>
+      <input type="range" id="position" min="0" max="333000" step="250" value="0">
+    </nav>
+    <a class="panel-link" id="panel-link" hidden>读全文</a>
+    <dialog id="dialog">
+      <header><h1 id="dialog-title"></h1><button type="button" id="close" aria-label="关闭">×</button></header>
+      <div id="dialog-content"></div>
     </dialog>
-    <label id="tour-play-scrub" class="tour-play-scrub" hidden>播放进度
-      <input type="range" min="0" max="1000" step="50" value="0" id="tour-play-range">
-    </label>
+    <noscript><a href="index.html">返回故事时间线</a></noscript>
   </main>
 </body>
 </html>

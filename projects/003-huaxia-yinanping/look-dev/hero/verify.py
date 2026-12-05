@@ -42,7 +42,8 @@ def main():
             actual_image=Image.open(BytesIO(z.read("mergedimage.png"))).convert("RGBA")
             assert not ImageChops.difference(merged,actual_image).convert("RGB").getbbox(),id
 
-    manifest=json.loads((HERE.parent/"images.json").read_text(encoding="utf-8"))["images"]
+    manifest=[m for m in json.loads((HERE.parent/"images.json").read_text(encoding="utf-8"))["images"]
+              if m["file"].startswith("hero/materials/")]
     assert len({m["file"] for m in manifest})==len(manifest)
     assert {Path(m["file"]).stem for m in manifest}=={p.stem for p in (HERE/"materials").glob("*.webp")}
     for m in manifest:

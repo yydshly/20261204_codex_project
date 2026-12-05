@@ -1,0 +1,29 @@
+@font-face{font-family:Song;src:url("../assets/tour/serif.woff2") format("woff2");font-display:swap}
+:root{background:#efe2c2;color:#39352d;font-family:Song,"Songti SC","Microsoft YaHei",serif}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+main{position:fixed;inset:0;touch-action:none;isolation:isolate}
+canvas{display:block;width:100%;height:100%;background:#efe2c2}
+.top{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:11px}
+.overview-label{font-size:13px;letter-spacing:.13em}
+#source{margin-left:auto;font-style:italic}
+button,a,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.icon{border:1px solid #74634b;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;background:#f8edcda6;text-decoration:none;font-size:18px;line-height:1;padding:0}
+.controls{position:absolute;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.controls[hidden],button[hidden],.panel-link[hidden]{display:none}
+.controls button:not(.icon){border:0;background:transparent;padding:5px 3px;font-size:14px}
+.controls input{flex:1;min-width:42px;accent-color:#9e452f}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #a44734;outline-offset:2px}
+.accessible{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.panel-link{position:absolute;display:block;color:transparent;text-decoration:none}
+dialog{border:1px solid #867154;color:#39352d;background:#f4e9ce;max-width:min(410px,92vw);width:100%;padding:16px 20px}
+dialog::backdrop{background:#26262177}
+dialog header{display:flex;gap:12px;justify-content:space-between;align-items:center}
+dialog h1{font-size:23px;margin:0 0 8px}
+dialog button{background:none;border:0}
+dialog p{line-height:1.7}
+dialog .links{display:grid;gap:7px}
+dialog .links button{text-align:left;border-bottom:1px solid #b9a583;padding:6px 0}
+#message{position:absolute;bottom:80px;left:20px;right:20px;text-align:center}
+@media (min-width:850px){.controls{left:6vw;right:6vw}.top{left:23px;right:23px}}

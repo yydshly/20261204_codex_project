@@ -11,10 +11,12 @@ const scenes = data("tour-scenes.json").scenes;
 const chapters = data("tour-chapters.json").chapters;
 const archive = new Map(stories.map(story => [story.id, story]));
 const kit = {window:{}};
-const html = fs.readFileSync(new URL("tour.html",guide),"utf8");
-for (const match of html.matchAll(/<script[^>]*src="(\.\.\/geography\/[^"?]+)(?:\?[^"]*)?"/gu)) {
-  if (/territory-(embed|map)\.js$/u.test(match[1])) continue;
-  const src = new URL(match[1],guide);
+const directory = new URL("../geography/",guide);
+const html = fs.readFileSync(new URL("index.html",directory),"utf8");
+for (const match of html.matchAll(/<script[^>]*src="([^"/?]+\.js)(?:\?[^"]*)?"/gu)) {
+  if (match[1]==="territory-guide-audio.js") break;
+  if (["territory-map.js","cities-timeline.js","territory-city-panel.js"].includes(match[1])) continue;
+  const src = new URL(match[1],directory);
   vm.runInNewContext(fs.readFileSync(src,"utf8"),kit,{filename:fileURLToPath(src)});
 }
 const geo = kit.window;
@@ -56,7 +58,8 @@ const geography={
   rivers:geo.GEO_BASE.rivers.filter(r=>/^(Yangtze|Yellow|Huai|Pearl|Yalu|Amur|Mekong|Chang Jiang|Huang He)( |$)/iu.test(r.name)).map(r=>r.path),
   ridges:Object.values(geo.TERRITORY_PHYSICAL||{}).flatMap(group=>(group.lines||[]).filter(line=>line.kind==="ridge").map(line=>line.coordinates)),
   maps:{ today:projectionSource("today"), song:projectionSource(south.maps[0]), south:projectionSource("yuan-linan","baseline"),
-    yuan:projectionSource("yuan-linan","result"), tang:projectionSource("tang-before-rebellion"), retreat:projectionSource("tang-retreat","result") }
+    yuan:projectionSource("yuan-linan","result"), tang:projectionSource("tang-before-rebellion"), retreat:projectionSource("tang-retreat","result"),
+    ...Object.fromEntries(south.maps.map(id=>[id,projectionSource(id)])) }
 };
 const sound = JSON.parse(fs.readFileSync(new URL("audio.json",import.meta.url),"utf8"));
 const info={ actors:graph, rules, sound, south, geography, yashan:place("guard-medieval-yashan"), yizhou:place("emotion-fl-yuan-guangting"), voice };
