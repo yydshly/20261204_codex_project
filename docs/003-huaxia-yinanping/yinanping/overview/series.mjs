@@ -71,11 +71,29 @@ function sceneShots(scene,story) {
   });
 }
 
-export function buildSeries(definition,stops,scenes,catalog,voice) {
+function episodeShots(story, featureShots, hasScreenplay) {
+  const {opening,action,outcome,memory}=story.episode;
+  const place=story.event_place;
+  const focus=place.off_map?{}:{center:place.coords,zoom:3.2};
+  const anchor=mapShot(story.map_id,focus,place.off_map?[]:[{type:"light",places:["event"]}]);
+  const scene={places:{event:place}};
+  const framing=(phase,narration)=>({...anchor,scene,phase,narration,time:reading(narration,3500,11000)});
+  const body=featureShots.map((shot,originalOrder)=>({
+    ...shot,originalOrder,phase:"action",
+    ...(hasScreenplay?{}:{narration:action,time:reading(action,3500,10500)}),
+  }));
+  return [
+    framing("opening",opening),
+    ...body,
+    {...framing("aftermath",outcome+memory),outcome,memory},
+  ];
+}
+
+export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true}={}) {
   const entries=new Map(scenes.map(scene=>[scene.story_id,scene]));
   const ordered=[...stops].sort((a,b)=>a.order-b.order).map(stop=>{
     const data=catalog[stop.story_id];
-    if(!data)throw new Error("故事缺少原始索引："+stop.story_id);
+    if(!data?.episode)throw new Error("故事缺少完整讲述索引："+stop.story_id);
     const story={...stop,...data,shortName:entries.get(stop.story_id)?.title||compactTitle(data.title)};
     story.mark=marker(story);
     return story;
@@ -121,9 +139,10 @@ export function buildSeries(definition,stops,scenes,catalog,voice) {
       }
       if(!theme)throw new Error("本段缺少开场线索："+chapter.id);
       const scene=entries.get(story.story_id);
-      const shots=scene?sceneShots(scene,story):[basicShot(story)];
-      if(!scene)shots[0].time=reading(shots[0].narration,3350,5100);
-      add({key:story.story_id,kind:"story",chapter,theme,story,previous,dots:[...seen]},shots);
+      const featureShots=scene?sceneShots(scene,story):[basicShot(story)];
+      if(!scene)featureShots[0].time=reading(featureShots[0].narration,3350,5100);
+      add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,dots:[...seen]},
+        episodes?episodeShots(story,featureShots,Boolean(scene)):featureShots);
       seen.push(placeDot(story));
       previous=story;
     }

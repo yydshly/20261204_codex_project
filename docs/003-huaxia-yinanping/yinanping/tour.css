@@ -103,9 +103,8 @@
   color: #754927; font: .91rem/1.45 var(--serif);
 }
 .tour-step[data-role="guide"] .tour-line { font-size: clamp(1rem, 2.5vw, 1.15rem); }
-.tour-scene-context { margin-top: 8px; color: #545c49; font: .86rem/1.55 var(--sans); }
-.tour-scene-context summary { color: #794627; cursor: pointer; }
-.tour-scene-context p { margin-top: 3px; }
+.tour-memory-title { margin-top: 12px; color: #754927; font: 700 .8rem/1.4 var(--sans); }
+.tour-memory { margin-top: 6px; color: #4f5140; font: .99rem/1.55 var(--serif); }
 .tour-step h2:focus { outline: none; }
 .tour-caption { margin-top: 5px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .tour-background { margin-top: 9px; display: grid; gap: 3px; }

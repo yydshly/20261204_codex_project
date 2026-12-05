@@ -29,7 +29,7 @@ const [definition,stops,sceneData,catalog,coast,manifest]=await Promise.all([
 await Promise.all(Object.values(textures).map(image=>image.decode()));
 
 const voice=manifest&&voiceTiming(manifest);
-const library=buildSeries(definition,stops,sceneData.scenes,catalog,voice);
+const library=buildSeries(definition,stops,sceneData.scenes,catalog,voice,{episodes:false});
 const series=guided?buildSpine(library):library;
 const map=createMap(canvas,coast,textures,true);
 const controls={play:get("play"),back:get("back"),next:get("next"),seek:get("seek")};

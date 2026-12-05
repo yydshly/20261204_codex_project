@@ -13,6 +13,7 @@
 - `series-themes.mjs` 用篇目 ID 固定各时代线索的起点。移动线索时先核对该时代的篇目次序。
 - `spine-script.mjs` 是地图主线的讲述稿数据，含 015 底图、代表场面、地图回扣和段间过渡。运行 `node projects/003-huaxia-yinanping/overview/verify-spine.mjs --write-guide` 校验并生成读稿。
 - `spine-storytelling.mjs` 维护序章、时代、主题问题和结局的口语讲稿。`spine-context.mjs` 记录每个主题的时间、区域和故事支线背景。镜头按故事中已有的坐标取景，尽量在同一画面保留路线两端。人物、物件和路线的配置在 `spine-visuals.mjs`。主线音轨位于 `overview/spine-voice/`。重新合成时，在制作命令后添加 `--spine`，再运行 `verify-spine.mjs` 核对背景旁白和画面对齐。
-- `overview/catalog.json` 来自故事库中的标题、人物、证据类别、原声和寻迹资料。正文或地图数据更新后，运行 `node projects/003-huaxia-yinanping/overview/prepare-series.mjs` 刷新索引。
+- `overview/catalog.json` 来自故事库中的标题、人物、证据类别、原声和寻迹资料。252 篇独立故事都有当时的处境、经过、结局和后续记忆，摘编依据记录在同一目录的索引里。正文或地图数据更新后，运行 `node projects/003-huaxia-yinanping/overview/prepare-series.mjs` 刷新索引。
+- 完整故事录音在 `overview/episode-voice/`，制作命令添加 `--episodes`，校验命令使用 `verify-series-audio.mjs --episodes`。只有全部旁白均到齐的故事进完整配音清单，可以使用 `--episodes --cached-only` 复用已经合成的 MiniMax 片段。页面将暂未合成的镜头标为配音待补，原有场面的旁白仍可播放。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series.mjs` 核对 252 篇覆盖、时代线索、分镜底图和派生索引。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series-audio.mjs` 核对音轨、实际录音时长、字幕与声音覆盖。音轨与配音清单在 `overview/voice/`。改稿后用 `python projects/003-huaxia-yinanping/overview/build_series_audio.py --provider minimax --env-file <现有配置> --cache <缓存目录> --batch 6` 合成。批次使用 MiniMax 的停顿标记，再按测得的音频组装字幕时间。旁白和可选原声从现有导览与故事资料派生。[MiniMax 合成接口](https://platform.minimax.io/docs/api-reference/speech-t2a-http)

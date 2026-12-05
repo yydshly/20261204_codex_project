@@ -43,6 +43,7 @@ for(const group of spine.groups){
   assert(group.narrative.question.endsWith("？")&&group.narrative.lead&&group.narrative.outcome&&group.link,group.id);
   assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
   assert.equal(spineLines(back.frames[0])[0].kind,"resolution",group.id);
+  assert(spineLines(back.frames[0]).some(cue=>cue.kind==="memory"),group.id);
   assert(Object.values(group.context).every(Boolean),group.id);
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
@@ -102,7 +103,8 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
       "**这一站的问题**　"+group.narrative.question,"",group.narrative.lead,"",
       "**代表故事**　"+feature.story.shortName,"",
       ...feature.frames.map((frame,i)=>(i+1)+". "+frame.shot.narration),"",
-      "**结果**　"+group.narrative.outcome,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",
+      "**结果**　"+group.narrative.outcome,"",
+      "**后续**　"+feature.story.episode.memory,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",
       ...group.stories.map(story=>"- "+yearText(story)+" · "+story.event_place.name+"｜["+story.shortName+
         "](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-"+story.story_id+")"),"");
   }

@@ -89,16 +89,18 @@ export function buildSpine(library) {
       if(!feature||forStory.get(feature.key)!==group)throw new Error("代表故事须在本主题内："+group.id);
       const pins=group.stories.map(dot);
       const nextDots=[...seen,...pins];
-      const overview=overviewShot(group.maps,group,feature,group.narrative.lead,feature.frames[0].shot.scene?.places);
+      const overview=overviewShot(group.maps,group,feature,group.narrative.lead,feature.featureShots[0].scene?.places);
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
-      const chosen=group.shots.length?group.shots.map(number=>feature.frames[number-1]):feature.frames.slice(0,1);
-      if(chosen.some(frame=>!frame))throw new Error("代表故事缺少分镜："+group.id);
-      add({...feature,kind:"feature",group,dots:nextDots},chosen.map(frame=>({
-        ...frame.shot,time:Math.max(4700,frame.shot.time),originalOrder:frame.order,
+      const selected=group.shots.length?group.shots:[1];
+      const chosen=selected.map(number=>feature.featureShots[number-1]);
+      if(chosen.some(shot=>!shot))throw new Error("代表故事缺少分镜："+group.id);
+      add({...feature,kind:"feature",group,dots:nextDots},chosen.map((shot,i)=>({
+        ...shot,time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
       })));
+      const memory=feature.story.episode.memory;
       add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},
-        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.narrative.outcome,
-          time:READ(group.narrative.outcome+group.link,8500,15000)}]);
+        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.narrative.outcome,memory,
+          time:READ(group.narrative.outcome+memory+group.link,8500,17500)}]);
       seen.push(...pins);
     }
     const originalEnd=library.units.find(unit=>unit.key===chapter.id+"-end");

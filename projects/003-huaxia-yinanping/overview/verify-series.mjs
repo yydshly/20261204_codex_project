@@ -24,7 +24,7 @@ const actual=series.units.filter(unit=>unit.kind==="story");
 assert.equal(actual.length,252);
 assert.deepEqual(actual.map(unit=>unit.key),stops.map(story=>story.story_id));
 assert.equal(series.byStory.size,catalog&&Object.keys(catalog).length);
-assert.equal(actual.filter(unit=>unit.frames.length>1).length,32);
+assert.equal(actual.filter(unit=>unit.featureShots.length>1).length,32);
 assert.equal(series.chapters.filter(chapter=>chapter.eras).length,9);
 for(const chapter of series.chapters.filter(chapter=>chapter.eras)){
   const entries=actual.filter(unit=>unit.chapter.id===chapter.id);
@@ -38,7 +38,14 @@ for(const chapter of series.chapters.filter(chapter=>chapter.eras)){
 for(const unit of actual) {
   assert(marks[unit.story.mark],unit.key);
   assert(unit.frames.every(frame=>frame.shot.narration&&!/（015）/u.test(frame.shot.narration)),unit.key);
-  if(unit.frames.length===1)assert.equal(unit.frames[0].shot.map,unit.story.map_id,unit.key);
+  const {frames,featureShots}=unit;
+  assert.equal(frames.length,featureShots.length+2,unit.key);
+  assert.equal(frames[0].shot.phase,"opening",unit.key);
+  assert(frames.slice(1,-1).every(({shot},i)=>shot.phase==="action"&&shot.originalOrder===i),unit.key);
+  const last=frames.at(-1).shot;
+  assert.equal(last.phase,"aftermath",unit.key);
+  assert(last.outcome&&last.memory&&unit.story.episode.sources.length,unit.key);
+  if(featureShots.length===1)assert.equal(featureShots[0].map,unit.story.map_id,unit.key);
   if(unit.story.event_place.off_map)assert(unit.frames.every(frame=>!frame.shot.camera.center),unit.key);
 }
 for(const [i,frame] of series.frames.entries()){

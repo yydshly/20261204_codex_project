@@ -9,10 +9,17 @@ export function linesFor(frame) {
     }));
   }
   if(unit.kind==="story"){
-    if(unit.frames.length===1)return [{kind:"narration",text:story.intro+"。"}];
-    const lines=[];
-    if(frame.order===0)lines.push({kind:"title",text:story.shortName+"。"});
-    lines.push(...(shot.narration.match(/[^。！？；]+[。！？；]?/gu)||[]).map(text=>({kind:"narration",text})));
+    const captions=(text,kind)=>(text.match(/[^。！？；]+[。！？；]?/gu)||[]).map(text=>({kind,text}));
+    if(!shot.phase&&unit.frames.length===1)return [{kind:"narration",text:story.intro+"。"}];
+    if(shot.phase==="opening"){
+      const label={legend:"这是一则传说。",literature:"这一篇讲的是文学作品及其流传。"}[story.evidence];
+      return [...(label?[{kind:"context",text:label}]:[]),...captions(shot.narration,"narration")];
+    }
+    if(shot.phase==="aftermath")return [
+      ...captions(shot.outcome,"resolution"),...captions(shot.memory,"memory"),
+    ];
+    const lines=captions(shot.narration,"narration");
+    if(!shot.phase&&frame.order===0)lines.unshift({kind:"title",text:story.shortName+"。"});
     if(shot.quote)lines.push({kind:"quote",text:shot.quote.text});
     return lines;
   }

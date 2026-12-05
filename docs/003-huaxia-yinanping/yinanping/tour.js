@@ -131,30 +131,35 @@
       if (guiding) {
         controls.append(button("看代表故事 →", () => navigate(step, 1, true)));
       } else {
+        if (shot.memory) sheet.append(node("p","tour-memory",shot.memory));
         sheet.append(node("p","tour-scene-closing",group.link));
         controls.append(button("继续下一站 →", () => navigate(step, 1, true)));
       }
       controls.append(button("本主题 · " + group.stories.length + " 篇", () => contents(chapter, group)));
     } else if (kind === "scene") {
       const final = order === unit.frames.length - 1;
-      sheet.dataset.shot = String(order + 1);
+      const phase = {opening:"当时的处境",action:"经过",aftermath:"结局与后续"}[shot.phase];
+      if (onBranch && shot.phase) sheet.dataset.phase = shot.phase;
+      if (!onBranch || shot.originalOrder !== undefined) sheet.dataset.shot = String(onBranch ? original : order + 1);
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
-        (onBranch ? "故事支线" : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
+        (onBranch ? phase : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
         node("h2", "", story.shortName), contextLabels(orientation));
       if (!onBranch) sheet.append(node("p","tour-episode-question",group.narrative.question));
-      if (onBranch && order === 0) {
-        const context = node("details","tour-scene-context");
-        context.open = true;
-        context.append(node("summary","","本主题背景"), node("p","",group.context.before));
-        sheet.append(context);
+      if (onBranch && story.evidence !== "history") {
+        sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
       }
-      sheet.append(node("p", "tour-line", shot.narration));
-      if (onBranch && final && shot.scene?.closing) sheet.append(node("p", "tour-scene-closing", shot.scene.closing));
+      sheet.append(node("p", "tour-line", shot.outcome || shot.narration));
+      if (onBranch && shot.memory) {
+        sheet.append(node("h3","tour-memory-title","后来"), node("p","tour-memory",shot.memory));
+      }
       if (onBranch) controls.append(button("返回地图主线", () => leaveStory()));
       else controls.append(button("展开完整故事", () => openStory(story.story_id)));
       if (unit.frames.length > 1 && order) controls.append(button("← 上一镜", () => navigate(step, -1, true)));
-      if (unit.frames.length > 1 && !final) controls.append(button("下一镜 →", () => navigate(step, 1, true)));
-      if (!onBranch && final) controls.append(button("回到地图 →", () => navigate(step, 1, true)));
+      if (unit.frames.length > 1 && !final) {
+        const next = unit.frames[order + 1].shot.phase;
+        controls.append(button(next === "aftermath" ? "看结局与后续 →" : "下一镜 →", () => navigate(step, 1, true)));
+      }
+      if (!onBranch && final) controls.append(button("看这件事的后续 →", () => navigate(step, 1, true)));
       if (onBranch) controls.append(link("阅读全文 →", readLink(story)));
     } else if (kind === "closing") {
       sheet.dataset.ready = "false";
@@ -375,7 +380,7 @@
 
   function sceneFor(step) {
     const {shot, story, scene, sheet} = step;
-    if (!story || !scene) return { shot, scene };
+    if (!story || !scene || (shot.phase && shot.phase !== "action")) return { shot, scene };
     const order = shot.originalOrder ?? Number(sheet.dataset.shot) - 1;
     const sailed = story.story_id === "guard-medieval-yashan" && order === 2;
     const walked = (story.story_id === "return-yue-fei-withdrawal" && order === 3) ||
@@ -417,6 +422,7 @@
     const overview = expanded.has(chapter.id);
     current?.sheet.removeAttribute("data-active");
     current = step;
+    updateListen();
     sheet.dataset.ready = "false";
     sheet.dataset.active = "true";
     stage.dataset.mode = kind;
@@ -612,10 +618,11 @@
     else reveal(step, true);
   }
 
-  function openStory(id, shotNumber = 1) {
+  function openStory(id, shotNumber) {
     const group = spine.forStory.get(id);
     if (!group) return;
-    if (speech?.active()) speech.pause();
+    const listening = speech?.active();
+    if (listening) speech.pause();
     if (modal.open) modal.close();
     const fromSameTheme = group === current?.group;
     const back = branch && fromSameTheme ? branch.back : fromSameTheme && current ? current : themeSteps.get(group.id);
@@ -628,7 +635,9 @@
     mainReading.hidden = true;
     branchReading.hidden = false;
     filterScroll();
-    reveal(branch.steps[shotNumber - 1] || branch.steps[0], true);
+    const entry = branch.steps.find(step => step.shot.originalOrder === shotNumber - 1) || branch.steps[0];
+    if (listening) speech.start(branch.steps, entry);
+    else reveal(entry, true);
   }
 
   function filterScroll() {
@@ -655,7 +664,7 @@
   }
 
   function activeSceneAt(target) {
-    return current?.kind === "scene" && !modal.open &&
+    return current?.kind === "scene" && current.shot.phase !== "aftermath" && !modal.open &&
       !target.closest(".tour-timeline, .tour-header, .tour-popover, button, a");
   }
 
@@ -743,25 +752,34 @@
     }
   });
 
+  function updateListen() {
+    if (!current || !speech) return;
+    const playing = speech.active();
+    const available = speech.recording(current);
+    const original = current.onBranch && !speech.complete(current);
+    listen.disabled = !playing && !available;
+    listen.textContent = playing ? "暂停讲解" : !available ? "本镜配音待补" :
+      original ? "播放原有旁白" : "播放讲解";
+    listen.setAttribute("aria-pressed", String(playing));
+  }
+
   function enableSpeech(create) {
-    Promise.all([request("overview/spine-voice/manifest.json","json"), request("overview/voice/manifest.json","json")])
-      .then(([main, branches]) => {
-        speech = create({main,branches}, {
+    Promise.all(["spine-voice","voice","episode-voice"].map(folder =>
+      request("overview/"+folder+"/manifest.json","json")))
+      .then(([main, branches, complete]) => {
+        speech = create({main,branches,complete}, {
           onFrame: step => reveal(step),
           onCue: cue => {
             subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
             subtitle.hidden = !cue;
           },
-          onState: active => {
-            listen.textContent = active ? "暂停讲解" : "播放讲解";
-            listen.setAttribute("aria-pressed", String(active));
-          },
+          onState: updateListen,
           onError: error => {
             hint.hidden = false;
             hint.textContent = "讲解音频暂时无法播放。" + (error?.message || "");
           },
         });
-        listen.disabled = false;
+        updateListen();
       }).catch(() => {
         listen.textContent = "讲解音频未载入";
       });
@@ -795,7 +813,7 @@
       const theme = themeSteps.get(query.get("theme"));
       const era = chapterSteps.get(query.get("era"));
       const hash = steps.find(step => step.sheet.id === location.hash.slice(1));
-      if (story && spine.forStory.has(story)) openStory(story, Number(query.get("shot")) || 1);
+      if (story && spine.forStory.has(story)) openStory(story, Number(query.get("shot")) || undefined);
       else if (theme || era || hash) reveal(theme || era || hash);
       else selectStep();
     }).catch(error => {

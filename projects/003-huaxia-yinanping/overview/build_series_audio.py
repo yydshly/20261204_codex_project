@@ -198,10 +198,27 @@ def chapter_track(chapter, recordings, build_dir, output):
     return {"chapter": chapter["chapter"], "file": path.name, "duration": duration, "frames": frames}
 
 
+def cached_episode_plan(plan, cache):
+    def available(line):
+        path = clip_cache(clip_request(line["text"], pace(line)), cache)
+        return path.is_file() or path.with_suffix(".pcm").is_file()
+
+    selected = []
+    for chapter in plan:
+        incomplete = {frame["key"] for frame in chapter["frames"] if not all(map(available, frame["lines"]))}
+        frames = [frame for frame in chapter["frames"] if frame["key"] not in incomplete]
+        if frames:
+            selected.append({**chapter, "frames": frames})
+    return selected
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("minimax", "windows"), default="minimax")
-    parser.add_argument("--spine", action="store_true", help="Record the map-led overview")
+    output_kind = parser.add_mutually_exclusive_group()
+    output_kind.add_argument("--spine", action="store_true", help="Record the map-led overview")
+    output_kind.add_argument("--episodes", action="store_true", help="Record the complete story episodes")
+    parser.add_argument("--cached-only", action="store_true", help="Assemble only episodes with every cue cached")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--workers", type=int, default=5)
@@ -209,10 +226,19 @@ def main():
     args = parser.parse_args()
     if args.provider == "minimax" and not args.cache:
         parser.error("--cache is required for MiniMax")
-    output = OUTPUT.with_name("spine-voice") if args.spine else OUTPUT
+    if args.cached_only and (not args.episodes or args.provider != "minimax"):
+        parser.error("--cached-only requires MiniMax episodes")
+    directory = "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
+    output = OUTPUT.with_name(directory)
     output.mkdir(parents=True, exist_ok=True)
     plan_script = "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
-    plan = json.loads(subprocess.check_output(["node", str(HERE / plan_script)], encoding="utf-8"))
+    command = ["node", str(HERE / plan_script)]
+    if args.episodes:
+        command.append("--episodes")
+    plan = json.loads(subprocess.check_output(command, encoding="utf-8"))
+    if args.cached_only:
+        plan = cached_episode_plan(plan, args.cache)
+        print(f"Complete cached stories: {len({frame['key'] for part in plan for frame in part['frames']})}", flush=True)
     order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"] for line in frame["lines"])
     print(f"Recording {len(order)} unique lines with {args.provider}", flush=True)
     with TemporaryDirectory(prefix="huaxia-series-voice-") as build_dir:
@@ -222,7 +248,7 @@ def main():
             recordings = windows_recordings(order, stage)
         else:
             provider, model, voice = "MiniMax", MODEL, VOICE
-            authorization = config(args.env_file)
+            authorization = None if args.cached_only else config(args.env_file)
             args.cache.mkdir(parents=True, exist_ok=True)
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
         tracks = [chapter_track(part, recordings, stage, output) for part in plan]

@@ -1,13 +1,18 @@
 import {voicePlayer} from "./series-audio.mjs";
 import {voiceKey, voiceTiming} from "./series-voice.mjs";
 
-export function guideSpeech({main, branches}, {onFrame, onCue, onState, onError}) {
+export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState, onError}) {
   const guide = voiceTiming(main, "spine-voice");
   const archive = voiceTiming(branches, "voice");
+  const episodes = voiceTiming(complete, "episode-voice");
   const player = voicePlayer(finish, fail);
   let steps = [], index = -1, running = false, handle = 0, version = 0;
   let previousCue, elapsed = null;
-  const recording = step => (step.onBranch ? archive : guide).shots.get(voiceKey(step.voiceKey, step.voiceShot));
+  const recording = step => {
+    const key = voiceKey(step.voiceKey, step.voiceShot);
+    if (!step.onBranch) return guide.shots.get(key);
+    return episodes.shots.get(key) ?? archive.shots.get(voiceKey(step.voiceKey, step.shot.originalOrder));
+  };
 
   function stopped() {
     running = false;
@@ -51,7 +56,7 @@ export function guideSpeech({main, branches}, {onFrame, onCue, onState, onError}
       }
       const row = recording(steps[index]);
       const after = recording(next);
-      if (after.track !== row.track || after.start !== row.start + row.length) {
+      if (!after || after.track !== row.track || after.start !== row.start + row.length) {
         start(steps, next);
         return;
       }
@@ -79,7 +84,9 @@ export function guideSpeech({main, branches}, {onFrame, onCue, onState, onError}
     index = list.indexOf(step);
     const row = recording(step);
     if (!row || index < 0) {
-      fail(new Error("缺少这一幕的配音"));
+      elapsed = null;
+      pause();
+      if (index >= 0) onFrame(step);
       return;
     }
     previousCue = undefined;
@@ -91,8 +98,8 @@ export function guideSpeech({main, branches}, {onFrame, onCue, onState, onError}
     try {
       if (await player.start(row.track, row.start + Math.min(offset, row.length - 80)) && request === version) {
         handle = requestAnimationFrame(update);
-        const upcoming = steps.slice(index + 1).find(item => recording(item)?.track !== row.track);
-        if (upcoming) player.warm(recording(upcoming).track).catch(() => {});
+        const upcoming = steps.slice(index + 1).map(recording).find(item => item && item.track !== row.track);
+        if (upcoming) player.warm(upcoming.track).catch(() => {});
       }
     } catch (error) {
       if (request === version) fail(error);
@@ -105,5 +112,6 @@ export function guideSpeech({main, branches}, {onFrame, onCue, onState, onError}
     elapsed: step => steps[index] === step ? elapsed : null,
     isCurrent: step => steps[index] === step,
     recording,
+    complete: step => episodes.shots.has(voiceKey(step.voiceKey, 0)),
   };
 }

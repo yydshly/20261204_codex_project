@@ -58,10 +58,12 @@ def clip_cache(encoded, cache):
 
 
 def request_clip(text, speed, authorization, cache, before_request=None):
-    key, endpoint = authorization
     encoded = clip_request(text, speed)
     target = clip_cache(encoded, cache)
     if not target.exists():
+        if authorization is None:
+            raise RuntimeError("MiniMax clip is not cached")
+        key, endpoint = authorization
         req = Request(endpoint, data=encoded,
                       headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         error = "empty audio"

@@ -6,7 +6,7 @@ export function spineLines({unit, shot}) {
     {kind:"question",text:unit.group.narrative.question}, ...byKind(shot.narration,"context"),
   ];
   if (unit.kind === "handoff") return [
-    ...byKind(shot.narration,"resolution"), ...byKind(unit.group.link),
+    ...byKind(shot.narration,"resolution"), ...byKind(shot.memory,"memory"), ...byKind(unit.group.link),
   ];
   const lines = byKind(shot.narration);
   if (shot.quote) lines.push({kind:"quote",text:shot.quote.text});
