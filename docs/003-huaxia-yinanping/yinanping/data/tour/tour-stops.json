@@ -1,0 +1,6169 @@
+[
+  {
+    "story_id": "emotion-exp-bigan-boyi",
+    "chapter_id": "pre-qin",
+    "map_id": "late-shang",
+    "map_year": -1200,
+    "year": -1046,
+    "date": "前1046年前后 · 商周易代",
+    "approximate": true,
+    "intro": "约前1046年，殷都一带：比干进谏后被处死",
+    "event_place": {
+      "name": "殷都一带",
+      "coords": [
+        114.31,
+        36.12
+      ],
+      "precision": "region",
+      "basis": "《史记》卷三 · 殷本纪（expYin）。殷墟仅作晚商王都参照，受刑地点未详 015 殷墟分镜 late-shang 的都城区域",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 1
+  },
+  {
+    "story_id": "emotion-v4-boyi-shuqi",
+    "chapter_id": "pre-qin",
+    "map_id": "late-shang",
+    "map_year": -1200,
+    "year": -1046,
+    "date": "约前1046年后 · 商周易代，生卒与首阳山具体位置均未定",
+    "approximate": true,
+    "intro": "约前1046年，首阳山：伯夷叔齐退居首阳",
+    "event_place": {
+      "name": "首阳山",
+      "coords": [
+        110.447,
+        34.866
+      ],
+      "precision": "region",
+      "basis": "《史记·伯夷列传》（v4Boyi）。今山西永济为传统地望之一",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 2
+  },
+  {
+    "story_id": "emotion-v4-zhou-zhaowang",
+    "chapter_id": "pre-qin",
+    "map_id": "late-shang",
+    "map_year": -1200,
+    "year": -977,
+    "date": "西周昭王末年 · 南征未归，前977年为约定排序年",
+    "approximate": true,
+    "intro": "约前977年，汉水中游：周昭王南征未归",
+    "event_place": {
+      "name": "汉水中游",
+      "coords": [
+        112.147,
+        32.043
+      ],
+      "precision": "region",
+      "basis": "《左传·僖公四年》（v4Zuo）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 3
+  },
+  {
+    "story_id": "emotion-v4-niulang-zhinu",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou-west",
+    "map_year": -950,
+    "year": -850,
+    "date": "西周晚期文献线索 · 《诗经·大东》写星名；人间故事较晚形成",
+    "approximate": true,
+    "intro": "约前850年，昆明池：牛郎织女传说在当地留下石像",
+    "event_place": {
+      "name": "昆明池",
+      "coords": [
+        108.74,
+        34.201
+      ],
+      "precision": "region",
+      "basis": "陕西师范大学学报 · 七夕文化源流考论（v4NiuStars）。依文中传统指认地，年代为诗歌线索锚点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "legend",
+    "order": 4
+  },
+  {
+    "story_id": "emotion-v4-yu-ding-soldiers",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou-west",
+    "map_year": -950,
+    "year": -850,
+    "date": "西周晚期 · 禹鼎年代未能落实到某年",
+    "approximate": true,
+    "intro": "约前850年，江汉与淮河间：禹奉命出战并俘获噩侯",
+    "event_place": {
+      "name": "江汉与淮河间",
+      "coords": [
+        113.7,
+        32.1
+      ],
+      "precision": "region",
+      "basis": "中国国家博物馆藏“禹”青铜鼎（v4YuMuse）。据鼎铭所述冲突的大区示意，交战地点未能定位",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 5
+  },
+  {
+    "story_id": "emotion-v4-shao-gong",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou-west",
+    "map_year": -950,
+    "year": -841,
+    "date": "常用纪年前841年 · 周厉王出奔、共和开始",
+    "approximate": false,
+    "intro": "前841年，丰镐一带：太子避入召公家",
+    "event_place": {
+      "name": "丰镐一带",
+      "coords": [
+        108.738,
+        34.194
+      ],
+      "precision": "region",
+      "basis": "《史记·周本纪》（v4Zhou）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 6
+  },
+  {
+    "story_id": "emotion-folk-xian-gao",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -627,
+    "date": "前627年 · 弦高与报信者在滑地",
+    "approximate": false,
+    "intro": "前627年，滑地：弦高遇秦军并派人报信",
+    "event_place": {
+      "name": "滑地",
+      "coords": [
+        112.77,
+        34.702
+      ],
+      "precision": "region",
+      "basis": "《春秋左氏传》僖公三十三年（ancLivesXianZuo）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 7
+  },
+  {
+    "story_id": "emotion-v4-zhao-orphan",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -583,
+    "date": "春秋晋国赵氏事件前后（排序约前583年）；《史记》成于西汉，纪君祥杂剧为元代",
+    "approximate": true,
+    "intro": "约前583年，盂县藏山：《史记》载程婴救下赵武",
+    "event_place": {
+      "name": "盂县藏山",
+      "coords": [
+        113.413,
+        38.204
+      ],
+      "precision": "region",
+      "basis": "中国非物质文化遗产网 · 盂县赵氏孤儿传说（v4ZhaoFolk）。盂县为地方传说指认地，史书未定位",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "literature",
+    "order": 8
+  },
+  {
+    "story_id": "civilian-spring-qi-liang-wife",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -550,
+    "date": "前550年 · 《左传》记杞梁妻，兼读后出的孟姜女传说",
+    "approximate": false,
+    "intro": "前550年，莒地：《左传》记杞梁妻辞谢郊吊",
+    "event_place": {
+      "name": "莒地",
+      "coords": [
+        118.837,
+        35.579
+      ],
+      "precision": "region",
+      "basis": "《春秋左氏传》襄公二十三年 · 杞梁妻辞郊吊（reviewMengZuo）。取攻莒和回程对应区域，郊吊原址未详",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "legend",
+    "order": 9
+  },
+  {
+    "story_id": "emotion-fl-confucius",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -497,
+    "date": "约前497—前484年 · 离鲁、周游与返鲁",
+    "approximate": true,
+    "intro": "约前497年，陈蔡之间：孔子一行周游途中绝粮",
+    "event_place": {
+      "name": "陈蔡之间",
+      "coords": [
+        114.6,
+        33.4
+      ],
+      "precision": "region",
+      "basis": "《史记》卷四七 · 孔子世家（flConfuciusShiji）。据《论语》《史记》，仅示陈蔡之间",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 10
+  },
+  {
+    "story_id": "emotion-hero-wu-zixu",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -484,
+    "date": "前484年 · 鲁哀公十一年",
+    "approximate": false,
+    "intro": "前484年，吴都：伍子胥进谏夫差暂勿攻齐",
+    "event_place": {
+      "name": "吴都",
+      "coords": [
+        120.62,
+        31.3
+      ],
+      "precision": "city",
+      "basis": "《史记》卷六十六 · 伍子胥列传（emHeroWu）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 11
+  },
+  {
+    "story_id": "emotion-v3-yurang-houying",
+    "chapter_id": "pre-qin",
+    "map_id": "zhou",
+    "map_year": -770,
+    "year": -453,
+    "date": "前5世纪中叶至前257年前后 · 两代战国门客",
+    "approximate": true,
+    "intro": "约前453年，晋阳一带：智氏败后豫让决意为智伯复仇",
+    "event_place": {
+      "name": "晋阳一带",
+      "coords": [
+        112.45,
+        37.71
+      ],
+      "precision": "region",
+      "basis": "《史记》卷八十六 · 刺客列传所载豫让（branchYu）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 12
+  },
+  {
+    "story_id": "emotion-exp-shang-yang",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -338,
+    "date": "前338年 · 秦孝公死后，商鞅出逃",
+    "approximate": false,
+    "intro": "前338年，秦边关：商鞅逃亡时因无凭证被拒留",
+    "event_place": {
+      "name": "秦边关",
+      "coords": [
+        108.9,
+        34.42
+      ],
+      "precision": "region",
+      "basis": "《史记》卷六十八 · 商君列传（expShang）。传文只记关下，点示秦咸阳附近的区域参照",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 13
+  },
+  {
+    "story_id": "emotion-v4-jingwei",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -300,
+    "date": "《山海经》相关材料约战国至汉间形成；传说本身无纪年",
+    "approximate": true,
+    "intro": "约前300年，发鸠山：《山海经》记精卫衔木填海",
+    "event_place": {
+      "name": "发鸠山",
+      "coords": [
+        112.718,
+        36.067
+      ],
+      "precision": "region",
+      "basis": "《山海经·北山经》发鸠山条（v4JingHist）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "legend",
+    "order": 14
+  },
+  {
+    "story_id": "emotion-v4-kuafu",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -300,
+    "date": "《山海经》文本约战国至汉间形成；传说中的逐日无纪年",
+    "approximate": true,
+    "intro": "约前300年，沅陵夸父山：传说里夸父追日未到大泽",
+    "event_place": {
+      "name": "沅陵夸父山",
+      "coords": [
+        110.43,
+        28.889
+      ],
+      "precision": "region",
+      "basis": "湖南省交通运输厅 · 沅陵夸父山传说（v4KuaVisit）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "legend",
+    "order": 15
+  },
+  {
+    "story_id": "emotion-exp-lianpo",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -279,
+    "date": "前279年渑池会后至战国晚期 · 廉颇、蔺相如",
+    "approximate": false,
+    "intro": "前279年，邯郸：廉颇向蔺相如负荆请罪",
+    "event_place": {
+      "name": "邯郸",
+      "coords": [
+        114.48,
+        36.6
+      ],
+      "precision": "city",
+      "basis": "《史记》卷八十一 · 廉颇蔺相如列传（expLian）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 16
+  },
+  {
+    "story_id": "qu-yuan-poetry",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -278,
+    "date": "战国晚期",
+    "approximate": true,
+    "intro": "约前278年，汨罗江：史传记屈原自沉汨罗",
+    "event_place": {
+      "name": "汨罗江",
+      "coords": [
+        113.073,
+        28.822
+      ],
+      "precision": "region",
+      "basis": "《史记·屈原贾生列传》（shijiQuyuan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 17
+  },
+  {
+    "story_id": "emotion-v4-bai-qi",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -257,
+    "date": "前257年 · 秦昭王五十年，古书记月有异",
+    "approximate": false,
+    "intro": "前257年，杜邮：白起被贬后奉命自尽",
+    "event_place": {
+      "name": "杜邮",
+      "coords": [
+        108.663,
+        34.342
+      ],
+      "precision": "region",
+      "basis": "《史记·白起王翦列传》（v4Bai）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 18
+  },
+  {
+    "story_id": "perspective-dujiangyan",
+    "chapter_id": "pre-qin",
+    "map_id": "jin-after",
+    "map_year": -400,
+    "year": -256,
+    "date": "战国晚期始建，历代续修",
+    "approximate": true,
+    "intro": "约前256年，都江堰：李冰主持蜀地治水",
+    "event_place": {
+      "name": "都江堰",
+      "coords": [
+        103.605,
+        31.01
+      ],
+      "precision": "site",
+      "basis": "国际古迹遗址理事会｜都江堰世界遗产评估报告（psAssessment）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 19
+  },
+  {
+    "story_id": "emotion-v4-li-mu",
+    "chapter_id": "pre-qin",
+    "map_id": "qin-before",
+    "map_year": -250,
+    "year": -229,
+    "date": "前229年前后 · 秦王政十八年伐赵，次年邯郸失守",
+    "approximate": true,
+    "intro": "约前229年，赵地军中：赵王撤换李牧并将他杀害",
+    "event_place": {
+      "name": "赵地军中",
+      "coords": [
+        114.48,
+        36.59
+      ],
+      "precision": "region",
+      "basis": "《史记·廉颇蔺相如列传》附李牧（v4LiMu）。赵邯郸故城仅作赵国腹地参照，军中确址未详",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 20
+  },
+  {
+    "story_id": "jing-ke-qin",
+    "chapter_id": "pre-qin",
+    "map_id": "qin-before",
+    "map_year": -250,
+    "year": -227,
+    "date": "公元前227年",
+    "approximate": false,
+    "intro": "前227年，秦咸阳：荆轲献图刺秦王未成",
+    "event_place": {
+      "name": "秦咸阳",
+      "coords": [
+        108.87,
+        34.4
+      ],
+      "precision": "region",
+      "basis": "《史记·刺客列传》（shijiJingke）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 21
+  },
+  {
+    "story_id": "civilian-qin-family-letter",
+    "chapter_id": "qin-han",
+    "map_id": "qin",
+    "map_year": -230,
+    "year": -223,
+    "date": "约公元前223年 · 秦灭楚前后",
+    "approximate": true,
+    "intro": "约前223年，淮阳：秦军士卒黑夫和惊写信问家安",
+    "event_place": {
+      "name": "淮阳",
+      "coords": [
+        114.89,
+        33.73
+      ],
+      "precision": "city",
+      "basis": "云梦县博物馆文物介绍 · 睡虎地秦军家书的释文及断代（earlyCivilQinLetter）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": false,
+    "order": 22
+  },
+  {
+    "story_id": "emotion-treachery-zhao-gao",
+    "chapter_id": "qin-han",
+    "map_id": "qin",
+    "map_year": -230,
+    "year": -210,
+    "date": "前210—前207年 · 沙丘至秦末",
+    "approximate": false,
+    "intro": "前210年，沙丘：始皇死后赵高等改立继承人",
+    "event_place": {
+      "name": "沙丘",
+      "coords": [
+        115.182,
+        36.965
+      ],
+      "precision": "region",
+      "basis": "《史记》卷六 · 秦始皇本纪（emPowerQin）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 23
+  },
+  {
+    "story_id": "chu-han-struggle",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -202,
+    "date": "公元前206年—前202年",
+    "approximate": false,
+    "intro": "前202年，垓下：刘邦军围住项羽",
+    "event_place": {
+      "name": "垓下",
+      "coords": [
+        117.421,
+        33.319
+      ],
+      "precision": "region",
+      "basis": "司马迁《史记》｜电子原文（midShiji）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 24
+  },
+  {
+    "story_id": "emotion-folk-tian-heng",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -202,
+    "date": "约前202年 · 汉初田横及海岛追随者",
+    "approximate": true,
+    "intro": "约前202年，尸乡一带：田横奉召赴洛阳途中自尽",
+    "event_place": {
+      "name": "尸乡一带",
+      "coords": [
+        112.791,
+        34.729
+      ],
+      "precision": "region",
+      "basis": "《史记》卷九十四 · 田儋列传末田横和岛中客（folkTianShi）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 25
+  },
+  {
+    "story_id": "emotion-v4-xiang-yu-wujiang",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -202,
+    "date": "前202年 · 垓下至乌江（终战地点有讨论）",
+    "approximate": false,
+    "intro": "前202年，乌江：《史记》载项羽至乌江未渡",
+    "event_place": {
+      "name": "乌江",
+      "coords": [
+        118.445,
+        31.873
+      ],
+      "precision": "region",
+      "basis": "山东师范大学陈元锋论李清照《乌江》（v4XiangPoem）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 26
+  },
+  {
+    "story_id": "emotion-v4-han-xin",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -196,
+    "date": "前196年 · 汉高帝十一年，长乐宫钟室（未央宫为常见误传）",
+    "approximate": false,
+    "intro": "前196年，长乐宫：韩信被杀于长乐宫钟室",
+    "event_place": {
+      "name": "长乐宫",
+      "coords": [
+        108.896,
+        34.315
+      ],
+      "precision": "region",
+      "basis": "《史记·淮阴侯列传》（v4HanXin）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 27
+  },
+  {
+    "story_id": "emotion-exp-jia-yi",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -174,
+    "date": "前170年代 · 贾谊谪长沙、宣室与梁国",
+    "approximate": true,
+    "intro": "约前174年，长沙：贾谊出任长沙王太傅",
+    "event_place": {
+      "name": "长沙",
+      "coords": [
+        112.976,
+        28.196
+      ],
+      "precision": "city",
+      "basis": "《史记》卷八十四 · 屈原贾生列传（expJia）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 28
+  },
+  {
+    "story_id": "emotion-early-tiying-petition",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -167,
+    "date": "前167年 · 据《汉书》汉文帝十三年",
+    "approximate": false,
+    "intro": "前167年，长安：缇萦上书请求免父肉刑",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《史记》卷一〇五 · 扁鹊仓公列传、缇萦上书（emEarlyTiyingShiji）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 29
+  },
+  {
+    "story_id": "emotion-exp-zhou-yafu",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -154,
+    "date": "前154—前143年 · 七国之乱至狱中结局，兼记早年细柳",
+    "approximate": false,
+    "intro": "前154年，长安：周亚夫平七国乱后被交廷尉",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《史记》卷五十七 · 绛侯周勃世家（expZhou）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 30
+  },
+  {
+    "story_id": "emotion-horizon-chao-cuo",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -154,
+    "date": "前154年 · 汉景帝三年七国之乱",
+    "approximate": false,
+    "intro": "前154年，长安：七国起兵后晁错被处死",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《汉书》卷四十九 · 晁错传（emHorChao）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 31
+  },
+  {
+    "story_id": "civilian-han-ganfu",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -139,
+    "date": "约公元前139年起 · 西汉建元年间",
+    "approximate": true,
+    "intro": "约前139年，陇西：甘父随张骞使团出发",
+    "event_place": {
+      "name": "陇西",
+      "coords": [
+        104.63,
+        35.01
+      ],
+      "precision": "region",
+      "basis": "《史记》卷一百二十三《大宛列传》 · 堂邑父给食和使团还汉（earlyCivilGanShiji）。起点取陇西郡区域，终点取正文大月氏活动区域",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "陇西",
+        "coords": [
+          104.63,
+          35.01
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "大月氏活动区域",
+        "coords": [
+          67.0,
+          37.2
+        ],
+        "overseas": true
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 32
+  },
+  {
+    "story_id": "emotion-ed-ji-an",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -135,
+    "date": "汉武帝初年 · 河内巡察与河南赈济",
+    "approximate": true,
+    "intro": "约前135年，汉河南郡：汲黯开仓赈济后回朝请罪",
+    "event_place": {
+      "name": "汉河南郡",
+      "coords": [
+        112.483,
+        34.687
+      ],
+      "precision": "region",
+      "basis": "《史记》卷一百二十 · 汲郑列传（edJiShi）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 33
+  },
+  {
+    "story_id": "guard-ancient-wei-qing",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -127,
+    "date": "公元前127年 · 元朔二年，兼及此后",
+    "approximate": false,
+    "intro": "前127年，河套：卫青出击后汉在河套置朔方",
+    "event_place": {
+      "name": "河套",
+      "coords": [
+        108.7,
+        40.75
+      ],
+      "precision": "region",
+      "basis": "《史记》卷一百一十一 · 卫将军骠骑列传（ancientHanCampaign）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 34
+  },
+  {
+    "story_id": "guard-ancient-huo-qu-bing",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -121,
+    "date": "公元前121年起 · 河西远征与受降",
+    "approximate": false,
+    "intro": "前121年，河西走廊：霍去病领兵远征河西",
+    "event_place": {
+      "name": "河西走廊",
+      "coords": [
+        99.2,
+        39.08
+      ],
+      "precision": "region",
+      "basis": "《史记》卷一百一十一 · 卫将军骠骑列传（ancientHanCampaign）。近似通道，具体行军轨迹未定",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "陇西",
+        "coords": [
+          104.63,
+          35.01
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "河西走廊",
+        "coords": [
+          99.2,
+          39.08
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 35
+  },
+  {
+    "story_id": "emotion-hero-li-guang",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -119,
+    "date": "前119年 · 元狩四年漠北之役",
+    "approximate": false,
+    "intro": "前119年，漠北：李广行军失道后自尽",
+    "event_place": {
+      "name": "漠北",
+      "coords": [
+        106.8,
+        45.7
+      ],
+      "precision": "region",
+      "basis": "《史记》卷一〇九 · 李将军列传（emHeroLi）。只示漠北范围，幕府地点未详",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 36
+  },
+  {
+    "story_id": "return-li-ling-su-wu",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -100,
+    "date": "公元前100年—前74年，兼及此后",
+    "approximate": false,
+    "intro": "前100年，匈奴地：苏武出使被扣，李陵后来降匈奴",
+    "event_place": {
+      "name": "匈奴地",
+      "coords": [
+        106.5,
+        47.5
+      ],
+      "precision": "region",
+      "basis": "《汉书》卷五十四 · 李广苏建传（returnHanLiSu）。古代活动区域示意，扣留与归路地点各异",
+      "overseas": true
+    },
+    "stop": true,
+    "dynamic_type": "cutoff",
+    "has_original_voice": false,
+    "order": 37
+  },
+  {
+    "story_id": "sima-qian-shiji",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -99,
+    "date": "公元前1世纪初",
+    "approximate": true,
+    "intro": "约前99年，汉长安：司马迁继续撰写《史记》",
+    "event_place": {
+      "name": "汉长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "司马迁《史记》｜电子原文（midShiji）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 38
+  },
+  {
+    "story_id": "emotion-sent-juyan-clerks",
+    "chapter_id": "qin-han",
+    "map_id": "western-han-founded",
+    "map_year": -202,
+    "year": -61,
+    "date": "西汉前1世纪起的出土文书 · 居延与敦煌悬泉置",
+    "approximate": true,
+    "intro": "约前61年，居延：军吏元托朋友代买鞋",
+    "event_place": {
+      "name": "居延",
+      "coords": [
+        101.066,
+        41.96
+      ],
+      "precision": "region",
+      "basis": "中研院史语所历史文物陈列馆·居延汉简馆藏及廪名籍（sentJuyanMuseum）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 39
+  },
+  {
+    "story_id": "emotion-hero-chen-tang",
+    "chapter_id": "qin-han",
+    "map_id": "hexi",
+    "map_year": -50,
+    "year": -36,
+    "date": "前36年 · 建昭三年，兼记此后处分",
+    "approximate": false,
+    "intro": "前36年，汉长安：朝廷评议陈汤擅发兵的战功",
+    "event_place": {
+      "name": "汉长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《汉书》卷七十 · 陈汤传（emHeroChen）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 40
+  },
+  {
+    "story_id": "emotion-fl-wang-zhaojun",
+    "chapter_id": "qin-han",
+    "map_id": "hexi",
+    "map_year": -50,
+    "year": -33,
+    "date": "前33年 · 王昭君出塞及其后在匈奴的生活",
+    "approximate": false,
+    "intro": "前33年，汉长安：汉元帝以王昭君与呼韩邪结亲",
+    "event_place": {
+      "name": "汉长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《汉书》卷九四下 · 匈奴传下（flZhaojunHan）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 41
+  },
+  {
+    "story_id": "emotion-early-li-shan-care",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 25,
+    "date": "东汉建武年间（25—56年），兼述李续十岁归乡",
+    "approximate": true,
+    "intro": "约25年，淯阳：李善带襁褓中的李续离开",
+    "event_place": {
+      "name": "淯阳",
+      "coords": [
+        112.529,
+        32.99
+      ],
+      "precision": "region",
+      "basis": "《后汉书》卷八一 · 独行列传·李善（emEarlyLiHan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 42
+  },
+  {
+    "story_id": "emotion-exp-ma-yuan",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 49,
+    "date": "49年 · 马援远征病逝，兼记归葬与申诉",
+    "approximate": false,
+    "intro": "49年，武陵壶头：马援远征中病逝",
+    "event_place": {
+      "name": "武陵壶头",
+      "coords": [
+        110.393,
+        28.495
+      ],
+      "precision": "region",
+      "basis": "《后汉书》卷二十四 · 马援列传（expMa）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 43
+  },
+  {
+    "story_id": "emotion-early-meng-guang-home",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 75,
+    "date": "东汉初期至章帝时期前后 · 具体迁居年未定",
+    "approximate": true,
+    "intro": "约75年，吴中：孟光和梁鸿迁居吴地",
+    "event_place": {
+      "name": "吴中",
+      "coords": [
+        120.62,
+        31.303
+      ],
+      "precision": "city",
+      "basis": "《后汉书》卷八三 · 逸民列传·梁鸿（emEarlyMengHan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 44
+  },
+  {
+    "story_id": "emotion-exp-geng-gong",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 75,
+    "date": "75—76年 · 疏勒孤城与归玉门的十三人",
+    "approximate": false,
+    "intro": "75年，疏勒城：耿恭守城粮尽后等到援军",
+    "event_place": {
+      "name": "疏勒城",
+      "coords": [
+        89.763,
+        43.616
+      ],
+      "precision": "region",
+      "basis": "北京市文物局 · 新疆文物考古研究所石城子遗址调查结论（expGengSite）。依正文所引石城子遗址考古判断 新疆自治区人民政府 · 石城子遗址保护范围 https://www.xinjiang.gov.cn/xinjiang/gfxwj/201204/8c6399fa120043448ca561d96eac2245.shtml",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "siege",
+    "has_original_voice": true,
+    "order": 45
+  },
+  {
+    "story_id": "emotion-fl-fan-qiang",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 76,
+    "date": "75—76年 · 迎耿恭部归玉门",
+    "approximate": false,
+    "intro": "76年，疏勒城：范羌雪夜接出耿恭和守卒",
+    "event_place": {
+      "name": "疏勒城",
+      "coords": [
+        89.763,
+        43.616
+      ],
+      "precision": "region",
+      "basis": "新疆文旅厅 · 奇台石城子遗址发掘及年代（flFanSite）。疏勒城取石城子遗址，玉门关为归途中通道参照 新疆自治区人民政府 · 石城子遗址保护范围 https://www.xinjiang.gov.cn/xinjiang/gfxwj/201204/8c6399fa120043448ca561d96eac2245.shtml",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "疏勒城",
+        "coords": [
+          89.763,
+          43.616
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "玉门关通道",
+        "coords": [
+          93.863,
+          40.351
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 46
+  },
+  {
+    "story_id": "garrison-ban-chao-return",
+    "chapter_id": "qin-han",
+    "map_id": "eastern-han-founded",
+    "map_year": 25,
+    "year": 100,
+    "date": "东汉永元十二至十四年（100—102年）",
+    "approximate": false,
+    "intro": "100年，西域都护辖地：班超上书请求返回汉地",
+    "event_place": {
+      "name": "西域都护辖地",
+      "coords": [
+        83.25,
+        41.78
+      ],
+      "precision": "region",
+      "basis": "《后汉书》卷四十七 · 班超、班勇与梁慬（garrisonHanBan）。西域以龟兹附近示意，始末参考正文",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "西域龟兹一带",
+        "coords": [
+          83.25,
+          41.78
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "洛阳",
+        "coords": [
+          112.57,
+          34.72
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 47
+  },
+  {
+    "story_id": "emotion-early-bao-chu-family",
+    "chapter_id": "qin-han",
+    "map_id": "han-breakup",
+    "map_year": 180,
+    "year": 194,
+    "date": "194—195年间 · 兴平年间三辅之乱，下及200年归乡",
+    "approximate": false,
+    "intro": "194年，新丰：鲍出与兄弟找回被掳的母亲",
+    "event_place": {
+      "name": "新丰",
+      "coords": [
+        109.215,
+        34.391
+      ],
+      "precision": "region",
+      "basis": "《三国志》卷十八·魏志·庞淯传裴松之注引《魏略》鲍出事（emEarlyBaoWei）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 48
+  },
+  {
+    "story_id": "emotion-exp-zhouyu-guojia",
+    "chapter_id": "qin-han",
+    "map_id": "han-breakup",
+    "map_year": 180,
+    "year": 207,
+    "date": "207年、210年 · 郭嘉与周瑜相继病逝",
+    "approximate": false,
+    "intro": "207年，柳城一带：郭嘉随曹操北征后病逝",
+    "event_place": {
+      "name": "柳城一带",
+      "coords": [
+        120.45,
+        41.58
+      ],
+      "precision": "region",
+      "basis": "《三国志》卷十四 · 郭嘉传（expGuoJia）。柳城仅作北征范围参照，传记未判定病逝坐标",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 49
+  },
+  {
+    "story_id": "emotion-horizon-cai-wenji",
+    "chapter_id": "qin-han",
+    "map_id": "han-breakup",
+    "map_year": 180,
+    "year": 207,
+    "date": "东汉末归汉 · 传统约建安年间，确年待考",
+    "approximate": true,
+    "intro": "约207年，汉末中原：曹操遣使赎回蔡琰",
+    "event_place": {
+      "name": "汉末中原",
+      "coords": [
+        114.0,
+        34.2
+      ],
+      "precision": "region",
+      "basis": "《后汉书》卷八十四 · 蔡琰传、《悲愤诗》（emHorCai）。只取正文所称中原范围",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 50
+  },
+  {
+    "story_id": "guard-early-jiangling",
+    "chapter_id": "wei-jin",
+    "map_id": "jingzhou-hanzhong",
+    "map_year": 215,
+    "year": 219,
+    "date": "东汉建安二十四年（219年）",
+    "approximate": false,
+    "intro": "219年，江陵：孙权一方夺取江陵",
+    "event_place": {
+      "name": "江陵",
+      "coords": [
+        112.19,
+        30.353
+      ],
+      "precision": "region",
+      "basis": "《三国志》卷五十四 · 吕蒙传（guardEarlyLuMeng）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "retreat",
+    "order": 51
+  },
+  {
+    "story_id": "emotion-v4-cao-zhi",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 223,
+    "date": "223年 · 魏黄初四年，入朝与归藩途中",
+    "approximate": false,
+    "intro": "223年，洛阳：曹植赴洛阳朝见后与曹彪分路",
+    "event_place": {
+      "name": "洛阳",
+      "coords": [
+        112.645,
+        34.722
+      ],
+      "precision": "region",
+      "basis": "曹植《赠白马王彪》（v4Biaoshi）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 52
+  },
+  {
+    "story_id": "guard-ancient-wuzhangyuan",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 234,
+    "date": "公元234年 · 蜀汉建兴十二年",
+    "approximate": false,
+    "intro": "234年，五丈原：诸葛亮军驻扎渭滨并屯田",
+    "event_place": {
+      "name": "五丈原",
+      "coords": [
+        107.626,
+        34.318
+      ],
+      "precision": "site",
+      "basis": "《三国志》卷三十五 · 诸葛亮传与五丈原屯田（ancientZhuge）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 53
+  },
+  {
+    "story_id": "emotion-sent-cao-mao",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 260,
+    "date": "260年 · 甘露五年，曹髦在洛阳遇害",
+    "approximate": false,
+    "intro": "260年，洛阳：曹髦带近臣出宫后遇害",
+    "event_place": {
+      "name": "洛阳",
+      "coords": [
+        112.483,
+        34.687
+      ],
+      "precision": "city",
+      "basis": "《三国志》卷四·高贵乡公纪及裴松之注（sentCaoAnnals）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 54
+  },
+  {
+    "story_id": "emotion-v4-ji-kang",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 263,
+    "date": "约263年 · 魏景元末，具体年份有异说",
+    "approximate": true,
+    "intro": "约263年，洛阳：史传记嵇康临刑弹琴",
+    "event_place": {
+      "name": "洛阳",
+      "coords": [
+        112.645,
+        34.722
+      ],
+      "precision": "region",
+      "basis": "《晋书·嵇康、向秀传》（v4Ji）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 55
+  },
+  {
+    "story_id": "expansion-shu-han-successors",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 263,
+    "date": "234—263年",
+    "approximate": false,
+    "intro": "263年，成都：蜀汉失去诸葛亮后继续守巴蜀",
+    "event_place": {
+      "name": "成都",
+      "coords": [
+        104.066,
+        30.572
+      ],
+      "precision": "city",
+      "basis": "《三国志》卷四十四｜蒋琬、费祎、姜维传（xmShu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 56
+  },
+  {
+    "story_id": "emotion-v4-jiang-wei",
+    "chapter_id": "wei-jin",
+    "map_id": "three-kingdoms",
+    "map_year": 220,
+    "year": 264,
+    "date": "264年 · 魏景元五年正月，成都兵变",
+    "approximate": false,
+    "intro": "264年，成都：姜维参与成都兵变并被杀",
+    "event_place": {
+      "name": "成都",
+      "coords": [
+        104.071,
+        30.66
+      ],
+      "precision": "city",
+      "basis": "《资治通鉴》卷七十八 · 魏克蜀与成都乱事（v4JiangTong）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 57
+  },
+  {
+    "story_id": "emotion-ed-northern-forts",
+    "chapter_id": "wei-jin",
+    "map_id": "western-jin",
+    "map_year": 280,
+    "year": 301,
+    "date": "4世纪初 · 从颍川禹山到河朔诸坞",
+    "approximate": true,
+    "intro": "约301年，颍川禹山：庾衮带乡人入山结寨避乱",
+    "event_place": {
+      "name": "颍川禹山",
+      "coords": [
+        113.489,
+        34.141
+      ],
+      "precision": "region",
+      "basis": "《晋书》卷八十八 · 庾衮传影印本，第1376页（edFortYu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 58
+  },
+  {
+    "story_id": "emotion-hero-liu-kun",
+    "chapter_id": "wei-jin",
+    "map_id": "western-jin",
+    "map_year": 280,
+    "year": 307,
+    "date": "307—318年 · 经营并州至死于幽州",
+    "approximate": false,
+    "intro": "307年，晋阳：刘琨到晋阳重整并州守备",
+    "event_place": {
+      "name": "晋阳",
+      "coords": [
+        112.447,
+        37.711
+      ],
+      "precision": "region",
+      "basis": "《晋书》卷六十二 · 刘琨传与《重赠卢谌》（emHeroLiu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 59
+  },
+  {
+    "story_id": "guard-early-zu-ti",
+    "chapter_id": "wei-jin",
+    "map_id": "yongjia",
+    "map_year": 311,
+    "year": 313,
+    "date": "313—321年 · 兼及永嘉年间南迁",
+    "approximate": false,
+    "intro": "313年，雍丘：祖逖北伐后经营雍丘",
+    "event_place": {
+      "name": "雍丘",
+      "coords": [
+        114.781,
+        34.55
+      ],
+      "precision": "region",
+      "basis": "《晋书》卷六十二 · 祖逖传（guardEarlyJinshu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": false,
+    "order": 60
+  },
+  {
+    "story_id": "guard-ancient-feishui",
+    "chapter_id": "wei-jin",
+    "map_id": "yongjia",
+    "map_year": 311,
+    "year": 383,
+    "date": "公元383年 · 东晋太元八年",
+    "approximate": false,
+    "intro": "383年，淝水：东晋与前秦在淝水交战",
+    "event_place": {
+      "name": "淝水",
+      "coords": [
+        116.77,
+        32.57
+      ],
+      "precision": "region",
+      "basis": "《晋书》卷七十九 · 谢安、谢玄与淝水之战（ancientFeishui）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 61
+  },
+  {
+    "story_id": "emotion-sent-tao-yuanming",
+    "chapter_id": "wei-jin",
+    "map_id": "yongjia",
+    "map_year": 311,
+    "year": 405,
+    "date": "405年 · 乙巳岁十一月，自彭泽归田",
+    "approximate": false,
+    "intro": "405年，彭泽：陶渊明辞彭泽令归田",
+    "event_place": {
+      "name": "彭泽",
+      "coords": [
+        116.555,
+        29.896
+      ],
+      "precision": "city",
+      "basis": "陶渊明《归去来辞并序》·辞官自述（sentTaoReturn）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 62
+  },
+  {
+    "story_id": "civilian-jin-changan-fathers",
+    "chapter_id": "wei-jin",
+    "map_id": "yongjia",
+    "map_year": 311,
+    "year": 417,
+    "date": "公元417—418年 · 东晋义熙十三至十四年",
+    "approximate": false,
+    "intro": "417年，长安：三秦父老挽留将要离开的刘裕",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.867,
+        34.316
+      ],
+      "precision": "region",
+      "basis": "中国社会科学网 · 汉长安城的沿用、变迁与考古（earlyCivilJinSite）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 63
+  },
+  {
+    "story_id": "emotion-v4-tan-daoji",
+    "chapter_id": "wei-jin",
+    "map_id": "yongjia",
+    "map_year": 311,
+    "year": 436,
+    "date": "436年 · 刘宋元嘉十三年，檀道济在建康被诛",
+    "approximate": false,
+    "intro": "436年，建康：檀道济奉召回朝后被诛",
+    "event_place": {
+      "name": "建康",
+      "coords": [
+        118.79,
+        32.04
+      ],
+      "precision": "city",
+      "basis": "《宋书·檀道济传》（v4TanSong）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 64
+  },
+  {
+    "story_id": "emotion-folk-mulan-fubing",
+    "chapter_id": "wei-jin",
+    "map_id": "jiankang",
+    "map_year": 450,
+    "year": 550,
+    "date": "5—6世纪北朝语境 · 诗篇纪年待定，兼读西魏军户",
+    "approximate": true,
+    "intro": "约550年，北朝北方：《木兰诗》写木兰替父从军",
+    "event_place": {
+      "name": "北朝北方",
+      "coords": [
+        112.7,
+        40.0
+      ],
+      "precision": "region",
+      "basis": "郭茂倩《乐府诗集》卷二十五 · 《木兰诗》及韦元甫拟作（folkMulanPoem）。以北朝北方为文学语境，诗中没有可定位的战场",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "literature",
+    "order": 65
+  },
+  {
+    "story_id": "emotion-hero-hulu-guang",
+    "chapter_id": "wei-jin",
+    "map_id": "jiankang",
+    "map_year": 450,
+    "year": 572,
+    "date": "572年 · 北齐武平三年",
+    "approximate": false,
+    "intro": "572年，邺城：斛律光奉召入宫后被杀",
+    "event_place": {
+      "name": "邺城",
+      "coords": [
+        114.57,
+        36.329
+      ],
+      "precision": "site",
+      "basis": "《北齐书》卷十七 · 斛律光传（emHeroHulu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 66
+  },
+  {
+    "story_id": "emotion-exp-gao-changgong",
+    "chapter_id": "wei-jin",
+    "map_id": "jiankang",
+    "map_year": 450,
+    "year": 573,
+    "date": "564—573年 · 芒山获胜与兰陵王死于君命",
+    "approximate": false,
+    "intro": "573年，金墉城：高长恭曾驰援金墉，后来被赐死",
+    "event_place": {
+      "name": "金墉城",
+      "coords": [
+        112.65,
+        34.74
+      ],
+      "precision": "region",
+      "basis": "《北齐书》卷十一 · 兰陵武王传（expLanling）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 67
+  },
+  {
+    "story_id": "emotion-exp-xuanzang",
+    "chapter_id": "sui-tang-five",
+    "map_id": "sui",
+    "map_year": 589,
+    "year": 629,
+    "date": "唐贞观初年西行，645年归长安，兼记归国译经",
+    "approximate": true,
+    "intro": "约629年，长安：玄奘离长安西行后归国译经",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "慧立、彦悰《大唐大慈恩寺三藏法师传》卷一（expXuanzang）。取正文的离唐与留学目的地，线路仅示两端",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "长安",
+        "coords": [
+          108.89,
+          34.31
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "那烂陀",
+        "coords": [
+          85.443,
+          25.136
+        ],
+        "overseas": true
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 68
+  },
+  {
+    "story_id": "emotion-sent-wang-bo",
+    "chapter_id": "sui-tang-five",
+    "map_id": "sui",
+    "map_year": 589,
+    "year": 675,
+    "date": "675年前后 · 洪州饯宴与赴交趾省亲",
+    "approximate": true,
+    "intro": "约675年，洪州：王勃参加饯宴后继续赴交趾",
+    "event_place": {
+      "name": "洪州",
+      "coords": [
+        115.876,
+        28.684
+      ],
+      "precision": "site",
+      "basis": "《新唐书》卷二百一·王勃传（sentWangBoAnnals）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 69
+  },
+  {
+    "story_id": "emotion-treachery-li-yang",
+    "chapter_id": "sui-tang-five",
+    "map_id": "sui",
+    "map_year": 589,
+    "year": 736,
+    "date": "736—756年 · 相权变动至安史之乱初起",
+    "approximate": false,
+    "intro": "736年，长安：李林甫入相，后来范阳兵起",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《旧唐书》卷一〇六 · 李林甫、杨国忠（emPowerTang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 70
+  },
+  {
+    "story_id": "emotion-fl-jianzhen",
+    "chapter_id": "sui-tang-five",
+    "map_id": "sui",
+    "map_year": 589,
+    "year": 742,
+    "date": "742—754年 · 扬州受请至成功东渡，兼记唐招提寺",
+    "approximate": false,
+    "intro": "742年，扬州：鉴真受邀东渡，后抵日本",
+    "event_place": {
+      "name": "扬州",
+      "coords": [
+        119.42,
+        32.4
+      ],
+      "precision": "city",
+      "basis": "淡海三船《唐大和上东征传》· CBETA《大正藏》T2089（flJianzhenBiography）。取正文启程地与在日活动地",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "扬州",
+        "coords": [
+          119.42,
+          32.4
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "奈良",
+        "coords": [
+          135.783,
+          34.676
+        ],
+        "overseas": true
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 71
+  },
+  {
+    "story_id": "emotion-sent-libai-gaoshi",
+    "chapter_id": "sui-tang-five",
+    "map_id": "sui",
+    "map_year": 589,
+    "year": 744,
+    "date": "744年前后至762年 · 梁宋旧游与安史之乱",
+    "approximate": true,
+    "intro": "约744年，开封吹台：李白与高适等同游梁宋",
+    "event_place": {
+      "name": "开封吹台",
+      "coords": [
+        114.36,
+        34.782
+      ],
+      "precision": "region",
+      "basis": "《李太白集注》卷三十五·引杜甫《遣怀》等（sentTangDu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 72
+  },
+  {
+    "story_id": "city-changshan",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 755,
+    "date": "755—758年",
+    "approximate": false,
+    "intro": "755年，常山：常山陷落后颜泉明寻访亲族",
+    "event_place": {
+      "name": "常山",
+      "coords": [
+        114.568,
+        38.144
+      ],
+      "precision": "region",
+      "basis": "《旧唐书》卷一八七下 · 颜杲卿、颜泉明（cityTangChangshan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 73
+  },
+  {
+    "story_id": "emotion-exp-du-fu",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 755,
+    "date": "755—770年 · 安史之乱、成都草堂与湖湘晚年",
+    "approximate": false,
+    "intro": "755年，成都浣花溪：杜甫写茅屋破损与众人居处",
+    "event_place": {
+      "name": "成都浣花溪",
+      "coords": [
+        104.03,
+        30.661
+      ],
+      "precision": "region",
+      "basis": "杜甫《茅屋为秋风所破歌》（expDuPoem）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 74
+  },
+  {
+    "story_id": "emotion-v4-gao-feng-tongguan",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 756,
+    "date": "天宝十四载十二月 · 约公元756年初",
+    "approximate": false,
+    "intro": "756年，潼关：高仙芝、封常清在军中被处死",
+    "event_place": {
+      "name": "潼关",
+      "coords": [
+        110.269,
+        34.606
+      ],
+      "precision": "region",
+      "basis": "《旧唐书·高仙芝、封常清列传》（v4TangFeng）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 75
+  },
+  {
+    "story_id": "emotion-v4-mawei",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 756,
+    "date": "756年 · 唐天宝十五载六月丙申，马嵬驿",
+    "approximate": false,
+    "intro": "756年，马嵬驿：军士停驻马嵬，杨贵妃被赐死",
+    "event_place": {
+      "name": "马嵬驿",
+      "coords": [
+        108.379,
+        34.317
+      ],
+      "precision": "region",
+      "basis": "《资治通鉴》卷二一八（v4Mawei）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 76
+  },
+  {
+    "story_id": "city-suiyang",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 757,
+    "date": "757年",
+    "approximate": false,
+    "intro": "757年，睢阳：睢阳守军粮尽后城陷",
+    "event_place": {
+      "name": "睢阳",
+      "coords": [
+        115.648,
+        34.389
+      ],
+      "precision": "region",
+      "basis": "《旧唐书》卷一八七下 · 张巡、许远（cityTangSuiyang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "siege",
+    "has_original_voice": false,
+    "order": 77
+  },
+  {
+    "story_id": "emotion-ed-nan-jiyun",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 757,
+    "date": "757年 · 睢阳求援与城破，兼及唐代双庙",
+    "approximate": false,
+    "intro": "757年，临淮：南霁云到临淮请求增援",
+    "event_place": {
+      "name": "临淮",
+      "coords": [
+        118.04,
+        32.92
+      ],
+      "precision": "region",
+      "basis": "韩愈《张中丞传后叙》（cityHanSuiyang）。正文写求援，城市坐标只示临淮故地一带",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 78
+  },
+  {
+    "story_id": "guard-medieval-two-capitals",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 757,
+    "date": "唐至德二载（757年）",
+    "approximate": false,
+    "intro": "757年，长安：唐军和回纥援军收复长安",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "city",
+      "basis": "《资治通鉴》卷二二〇 · 两京收复与回纥援军（medievalTongjian220）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 79
+  },
+  {
+    "story_id": "emotion-fl-yuan-guangting",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 781,
+    "date": "天宝末至781年 · 伊州被围，长安收到死讯",
+    "approximate": true,
+    "intro": "约781年，伊州：袁光庭与外地失联仍守伊州",
+    "event_place": {
+      "name": "伊州",
+      "coords": [
+        93.515,
+        42.822
+      ],
+      "precision": "city",
+      "basis": "《资治通鉴》卷二二七 · 建中二年安西、北庭遣使入朝（garrisonTangMessages）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "cutoff",
+    "has_original_voice": true,
+    "order": 80
+  },
+  {
+    "story_id": "garrison-tang-anxi-beiting",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 781,
+    "date": "唐建中二年至贞元六年（781—790年）",
+    "approximate": false,
+    "intro": "781年，北庭：安西北庭使者重新向长安通报",
+    "event_place": {
+      "name": "北庭",
+      "coords": [
+        89.178,
+        44.02
+      ],
+      "precision": "site",
+      "basis": "《资治通鉴》卷二二七 · 建中二年安西、北庭遣使入朝（garrisonTangMessages）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "cutoff",
+    "order": 81
+  },
+  {
+    "story_id": "emotion-sent-bai-yuan",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 803,
+    "date": "803—831年及其后 · 校书郎旧友、两地唱和",
+    "approximate": false,
+    "intro": "803年，唐长安：元稹白居易相识后多次唱和",
+    "event_place": {
+      "name": "唐长安",
+      "coords": [
+        108.94,
+        34.26
+      ],
+      "precision": "city",
+      "basis": "《旧唐书》卷一百六十六·元稹与白居易传（sentYuanBaiHist）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 82
+  },
+  {
+    "story_id": "emotion-early-liu-liu-farewell",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 815,
+    "date": "815年 · 元和十年外任，下及819年柳宗元去世",
+    "approximate": false,
+    "intro": "815年，长安：柳宗元想与刘禹锡交换任所",
+    "event_place": {
+      "name": "长安",
+      "coords": [
+        108.94,
+        34.26
+      ],
+      "precision": "city",
+      "basis": "韩愈《柳子厚墓志铭》（emEarlyLiuEpitaph）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 83
+  },
+  {
+    "story_id": "emotion-horizon-zhang-yichao",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 848,
+    "date": "848—872年 · 沙州起事、归义军建立与晚年入朝",
+    "approximate": false,
+    "intro": "848年，沙州：张议潮在沙州起事并遣人入唐",
+    "event_place": {
+      "name": "沙州",
+      "coords": [
+        94.66,
+        40.14
+      ],
+      "precision": "city",
+      "basis": "敦煌研究院 · 莫高窟第156窟及归义军（hexiCave156）。只示送图籍两端，不画确切路径",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "route",
+    "has_original_voice": true,
+    "route": {
+      "start": {
+        "name": "沙州",
+        "coords": [
+          94.66,
+          40.14
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "长安",
+        "coords": [
+          108.94,
+          34.26
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 84
+  },
+  {
+    "story_id": "emotion-fl-hehuang-elders",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 849,
+    "date": "849—851年 · 延喜门的河陇老幼与沙州图籍",
+    "approximate": false,
+    "intro": "849年，长安延喜门：河陇老幼入朝的场面见于记载",
+    "event_place": {
+      "name": "长安延喜门",
+      "coords": [
+        108.89,
+        34.31
+      ],
+      "precision": "region",
+      "basis": "《新唐书》卷二一六下 · 沙州受围与岁时衣冠（flHehuangTibet）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 85
+  },
+  {
+    "story_id": "emotion-middle-luoyang-return",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 907,
+    "date": "907年起 · 后梁时期的洛阳经营，兼述唐末招户与后唐接管",
+    "approximate": false,
+    "intro": "907年，洛阳：后梁经营洛阳并招集返乡者",
+    "event_place": {
+      "name": "洛阳",
+      "coords": [
+        112.483,
+        34.687
+      ],
+      "precision": "city",
+      "basis": "北宋张齐贤《洛阳缙绅旧闻记》卷二 · 屯户、耕织与祠祀（emMidLuoyangLocal）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 86
+  },
+  {
+    "story_id": "emotion-fl-cao-yijin",
+    "chapter_id": "sui-tang-five",
+    "map_id": "tang-retreat",
+    "map_year": 755,
+    "year": 914,
+    "date": "914年起 · 曹议金接掌沙州，兼记曹氏后人造窟",
+    "approximate": false,
+    "intro": "914年，沙州：曹议金掌沙州，曹氏后来开窟",
+    "event_place": {
+      "name": "沙州",
+      "coords": [
+        94.66,
+        40.14
+      ],
+      "precision": "city",
+      "basis": "荣新江《敦煌城与莫高窟的历史概观》（flCaoHistory）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 87
+  },
+  {
+    "story_id": "emotion-folk-dunhuang-scribes",
+    "chapter_id": "sui-tang-five",
+    "map_id": "five-dynasties",
+    "map_year": 923,
+    "year": 934,
+    "date": "7—10世纪 · 唐至五代的敦煌书手与画工，重点读五代道真",
+    "approximate": true,
+    "intro": "约934年，敦煌：道真等书手抄经留下题记",
+    "event_place": {
+      "name": "敦煌",
+      "coords": [
+        94.803,
+        40.042
+      ],
+      "precision": "city",
+      "basis": "故宫博物院院刊 · 敦煌画工题记、供养人与分工（folkDunhuangPaint）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 88
+  },
+  {
+    "story_id": "guard-five-jianzhou-945",
+    "chapter_id": "sui-tang-five",
+    "map_id": "five-dynasties",
+    "map_year": 923,
+    "year": 945,
+    "date": "945年 · 南唐围建州，闽亡",
+    "approximate": false,
+    "intro": "945年，建州：南唐军围取建州，闽亡",
+    "event_place": {
+      "name": "建州",
+      "coords": [
+        118.321,
+        27.035
+      ],
+      "precision": "city",
+      "basis": "《资治通鉴》卷二八四 · 建州围战与福州政局（fiveSouthT284）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 89
+  },
+  {
+    "story_id": "civilian-dunhuang-womens-association",
+    "chapter_id": "sui-tang-five",
+    "map_id": "five-dynasties",
+    "map_year": 923,
+    "year": 959,
+    "date": "公元959年 · 后周显德六年正月，兼看961年沙州账簿",
+    "approximate": false,
+    "intro": "959年，沙州：敦煌妇女重立互助约定",
+    "event_place": {
+      "name": "沙州",
+      "coords": [
+        94.66,
+        40.14
+      ],
+      "precision": "city",
+      "basis": "大英图书馆 · 敦煌《女人社再立条件》S.527原件（dunhuangCivilCharter）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 90
+  },
+  {
+    "story_id": "emotion-horizon-chai-rong",
+    "chapter_id": "sui-tang-five",
+    "map_id": "five-dynasties",
+    "map_year": 923,
+    "year": 959,
+    "date": "959年 · 显德六年后周北进及世宗去世",
+    "approximate": false,
+    "intro": "959年，瓦桥关：柴荣北进取关城后病重",
+    "event_place": {
+      "name": "瓦桥关",
+      "coords": [
+        116.107,
+        38.99
+      ],
+      "precision": "region",
+      "basis": "《旧五代史》卷一一九 · 显德六年，四库本（emHorChaiYear）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 91
+  },
+  {
+    "story_id": "emotion-sent-li-yu",
+    "chapter_id": "sui-tang-five",
+    "map_id": "song-before",
+    "map_year": 960,
+    "year": 975,
+    "date": "975—978年 · 金陵失守与李煜北去",
+    "approximate": false,
+    "intro": "975年，金陵：南唐都城失守后李煜北去",
+    "event_place": {
+      "name": "金陵",
+      "coords": [
+        118.78,
+        32.06
+      ],
+      "precision": "city",
+      "basis": "陆游《南唐书》卷三·后主本纪（sentLiYuAnnals）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "retreat",
+    "has_original_voice": true,
+    "order": 92
+  },
+  {
+    "story_id": "emotion-v4-li-yu",
+    "chapter_id": "sui-tang-five",
+    "map_id": "song-before",
+    "map_year": 960,
+    "year": 975,
+    "date": "961—975年 · 南唐李煜在位至金陵陷落，兼记入宋",
+    "approximate": false,
+    "intro": "975年，金陵：宋军攻下金陵，李煜降宋",
+    "event_place": {
+      "name": "金陵",
+      "coords": [
+        118.79,
+        32.02
+      ],
+      "precision": "city",
+      "basis": "《新五代史·南唐世家》（v4LiYu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 93
+  },
+  {
+    "story_id": "guard-medieval-yang-ye",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 986,
+    "date": "宋雍熙三年（986年）",
+    "approximate": false,
+    "intro": "986年，陈家谷一带：杨业撤至陈家谷一带后被俘",
+    "event_place": {
+      "name": "陈家谷一带",
+      "coords": [
+        112.15,
+        39.27
+      ],
+      "precision": "region",
+      "basis": "《宋史》卷二七二 · 杨业传（medievalYangYe）。战场在雁门以北，点作区域示意",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "retreat",
+    "order": 94
+  },
+  {
+    "story_id": "guard-medieval-chanzhou",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1004,
+    "date": "宋景德元年末至次年初（1004—1005年）",
+    "approximate": false,
+    "intro": "1004年，澶州：宋辽交战后达成和议",
+    "event_place": {
+      "name": "澶州",
+      "coords": [
+        115.044,
+        35.709
+      ],
+      "precision": "city",
+      "basis": "《宋史》卷二八一 · 寇准传，澶州北城及和议（medievalKouZhun）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 95
+  },
+  {
+    "story_id": "emotion-ed-bi-sheng",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1041,
+    "date": "1041—1048年间 · 北宋庆历",
+    "approximate": true,
+    "intro": "约1041年，旌德一带：沈括记毕昇以泥字制活板",
+    "event_place": {
+      "name": "旌德一带",
+      "coords": [
+        118.54,
+        30.287
+      ],
+      "precision": "region",
+      "basis": "旌德县人民政府 · 《农书》自述及《旌德县志》木活字排印（edBiJingde）。制作地点未详，采用篇目所述人物地望之一",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 96
+  },
+  {
+    "story_id": "emotion-middle-fan-estate",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1050,
+    "date": "1050年起 · 北宋皇祐二年范氏义庄规矩，兼看1064年范纯仁奏状",
+    "approximate": false,
+    "intro": "1050年，苏州：范仲淹设义庄按户给米",
+    "event_place": {
+      "name": "苏州",
+      "coords": [
+        120.62,
+        31.296
+      ],
+      "precision": "city",
+      "basis": "苏州市方志馆 · 范氏义庄及苏州义庄遗存（emMidFanLocal）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 97
+  },
+  {
+    "story_id": "emotion-exp-di-qing",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1053,
+    "date": "1053—1057年 · 受任南征、入枢密与出判陈州",
+    "approximate": false,
+    "intro": "1053年，昆仑关：狄青南征越过昆仑关",
+    "event_place": {
+      "name": "昆仑关",
+      "coords": [
+        108.662,
+        23.106
+      ],
+      "precision": "site",
+      "basis": "《宋史》卷二百九十 · 狄青传（expDi）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 98
+  },
+  {
+    "story_id": "emotion-middle-zheng-refugees",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1074,
+    "date": "1074年 · 北宋熙宁七年旱荒和郑侠进《流民图》",
+    "approximate": false,
+    "intro": "1074年，开封：郑侠把灾民画进《流民图》",
+    "event_place": {
+      "name": "开封",
+      "coords": [
+        114.35,
+        34.8
+      ],
+      "precision": "city",
+      "basis": "郑侠《西塘集》卷一 · 论新法进流民图疏及事后所行事目（emMidZhengPetition）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 99
+  },
+  {
+    "story_id": "emotion-v4-su-shi-wang-fu",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1075,
+    "date": "1075年 · 宋熙宁八年乙卯正月二十日夜记梦",
+    "approximate": false,
+    "intro": "1075年，密州：苏轼在密州写词悼念亡妻",
+    "event_place": {
+      "name": "密州",
+      "coords": [
+        119.41,
+        35.997
+      ],
+      "precision": "city",
+      "basis": "苏轼《江城子·乙卯正月二十日夜记梦》（v4SuCi）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 100
+  },
+  {
+    "story_id": "su-shi-huangzhou-writing",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yanyun",
+    "map_year": 979,
+    "year": 1080,
+    "date": "公元1080年—1084年",
+    "approximate": false,
+    "intro": "1080年，黄州：苏轼贬居黄州，后来写下赤壁赋",
+    "event_place": {
+      "name": "黄州",
+      "coords": [
+        114.864,
+        30.446
+      ],
+      "precision": "city",
+      "basis": "台北故宫博物院｜苏轼《书黄州寒食诗》手迹及释文（midSuShiColdFood）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 101
+  },
+  {
+    "story_id": "emotion-ed-bazi-army",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "jingkang",
+    "map_year": 1126,
+    "year": 1127,
+    "date": "1127年起 · 共城西山、汴京与顺昌",
+    "approximate": false,
+    "intro": "1127年，共城西山：王彦在共城组织八字军",
+    "event_place": {
+      "name": "共城西山",
+      "coords": [
+        113.806,
+        35.459
+      ],
+      "precision": "region",
+      "basis": "《宋史》卷三百六十八 · 王彦传（edBaziWang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 102
+  },
+  {
+    "story_id": "li-qingzhao-jinshi",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "jingkang",
+    "map_year": 1126,
+    "year": 1127,
+    "date": "公元12世纪上半叶",
+    "approximate": true,
+    "intro": "约1127年，青州：李清照夫妇所藏金石随战乱流散",
+    "event_place": {
+      "name": "青州",
+      "coords": [
+        118.478,
+        36.685
+      ],
+      "precision": "city",
+      "basis": "《金石录》卷三十｜李清照《金石录后序》（midLiQingzhao）。只示离开青州南下的两处节点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "青州",
+        "coords": [
+          118.478,
+          36.685
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "建康",
+        "coords": [
+          118.79,
+          32.04
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 103
+  },
+  {
+    "story_id": "emotion-hero-zong-ze",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "jingkang",
+    "map_year": 1126,
+    "year": 1128,
+    "date": "1127—1128年 · 汴京留守与赴援奏议",
+    "approximate": false,
+    "intro": "1128年，汴京：宗泽留守汴京并请朝廷回銮",
+    "event_place": {
+      "name": "汴京",
+      "coords": [
+        114.35,
+        34.8
+      ],
+      "precision": "city",
+      "basis": "《宋史》卷三六〇 · 宗泽传（emHeroZong）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 104
+  },
+  {
+    "story_id": "return-yue-fei-withdrawal",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "jingkang",
+    "map_year": 1126,
+    "year": 1140,
+    "date": "1140—1142年",
+    "approximate": false,
+    "intro": "1140年，郾城：岳飞在北进后奉命班师",
+    "event_place": {
+      "name": "郾城",
+      "coords": [
+        114.016,
+        33.568
+      ],
+      "precision": "city",
+      "basis": "《宋史》卷三百六十五 · 岳飞传（returnSongYue）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "retreat",
+    "has_original_voice": true,
+    "order": 105
+  },
+  {
+    "story_id": "emotion-treachery-qin-hui",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1141,
+    "date": "1141—1142年初 · 绍兴十一年岁末和议与赐死",
+    "approximate": false,
+    "intro": "1141年，临安：岳飞在临安被处死",
+    "event_place": {
+      "name": "临安",
+      "coords": [
+        120.16,
+        30.25
+      ],
+      "precision": "city",
+      "basis": "《宋史》卷四七三 · 秦桧传（emPowerQinHui）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 106
+  },
+  {
+    "story_id": "emotion-hero-xin-qiji",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1162,
+    "date": "1162—1207年 · 渡江南归、任官与退居",
+    "approximate": false,
+    "intro": "1162年，江淮：辛弃疾渡江南归，后来上书议事",
+    "event_place": {
+      "name": "江淮",
+      "coords": [
+        118.8,
+        32.1
+      ],
+      "precision": "region",
+      "basis": "《宋史》卷四〇一 · 辛弃疾传（emHeroXin）。区域示意，正文无渡江坐标",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 107
+  },
+  {
+    "story_id": "emotion-v4-liang-zhu",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1169,
+    "date": "南宋乾道年间 · 《四明图经》可确见文本，故事托于更早",
+    "approximate": true,
+    "intro": "约1169年，宁波：《四明图经》记载梁祝故事",
+    "event_place": {
+      "name": "宁波",
+      "coords": [
+        121.477,
+        29.896
+      ],
+      "precision": "region",
+      "basis": "宁波海曙区文旅局 · 梁祝文化园（v4LiangPark）。以四明记载及当地传说区作标记",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "legend",
+    "order": 108
+  },
+  {
+    "story_id": "emotion-v4-lu-you-shen-garden",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1199,
+    "date": "1199年 · 南宋庆元五年陆游《沈园》，兼记早年题壁异说",
+    "approximate": false,
+    "intro": "1199年，绍兴沈园：陆游重访沈园后写诗",
+    "event_place": {
+      "name": "绍兴沈园",
+      "coords": [
+        120.593,
+        29.993
+      ],
+      "precision": "site",
+      "basis": "《人文绍兴》· 陆游沈园诗的编年及文献异说（v4Shen）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 109
+  },
+  {
+    "story_id": "emotion-exp-lu-you",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1210,
+    "date": "1210年 · 陆游《示儿》及其一生所望",
+    "approximate": false,
+    "intro": "1210年，山阴：陆游把《示儿》留给子孙",
+    "event_place": {
+      "name": "山阴",
+      "coords": [
+        120.582,
+        30
+      ],
+      "precision": "city",
+      "basis": "邹志方《〈宋史·陆游传〉若干问题之探讨》· 引于北山年谱和《山阴陆氏族谱》（expLuChronology）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 110
+  },
+  {
+    "story_id": "emotion-fl-yu-jie",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1243,
+    "date": "1243—1253年 · 余玠治蜀与山城续建",
+    "approximate": false,
+    "intro": "1243年，合州：余玠治蜀并推动迁治修筑山城",
+    "event_place": {
+      "name": "合州",
+      "coords": [
+        106.28,
+        29.97
+      ],
+      "precision": "city",
+      "basis": "《宋史》卷四一六 · 余玠传（flYuSong）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 111
+  },
+  {
+    "story_id": "emotion-exp-diaoyucheng",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "huai",
+    "map_year": 1141,
+    "year": 1259,
+    "date": "1259年钓鱼城守御，兼记1279年开城",
+    "approximate": false,
+    "intro": "1259年，钓鱼城：王坚等守住合州钓鱼城",
+    "event_place": {
+      "name": "钓鱼城",
+      "coords": [
+        106.31,
+        29.99
+      ],
+      "precision": "site",
+      "basis": "重庆市合川区政府 · 《跟我一起读合川》钓鱼城保卫战（expDiaoyuLocal）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "siege",
+    "has_original_voice": true,
+    "order": 112
+  },
+  {
+    "story_id": "guard-yuan-linan",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1274,
+    "date": "1274—1276年 · 元至元十一至十三年",
+    "approximate": false,
+    "intro": "1274年，临安：伯颜军渡江南下，临安后来归降",
+    "event_place": {
+      "name": "临安",
+      "coords": [
+        120.16,
+        30.25
+      ],
+      "precision": "city",
+      "basis": "《元史》卷一二七 · 伯颜传，渡江、临安受降与处置诸军（yuanGuardBayan）。以章节所写渡江和临安归降为节点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "丁家洲沿江一带",
+        "coords": [
+          117.88,
+          31.0
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "临安",
+        "coords": [
+          120.16,
+          30.25
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 113
+  },
+  {
+    "story_id": "guard-medieval-yashan",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1279,
+    "date": "南宋祥兴元至二年（1278—1279年）",
+    "approximate": false,
+    "intro": "1279年，崖山：宋军船队退守崖山后覆灭",
+    "event_place": {
+      "name": "崖山",
+      "coords": [
+        113.131,
+        22.279
+      ],
+      "precision": "region",
+      "basis": "《宋史》卷四十七 · 二王本纪，崖山战事（medievalYashan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "retreat",
+    "has_original_voice": false,
+    "order": 114
+  },
+  {
+    "story_id": "emotion-v4-wen-tianxiang",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1283,
+    "date": "1283年初 · 元至元十九年旧历岁末，大都柴市",
+    "approximate": false,
+    "intro": "1283年，大都柴市：文天祥在大都柴市就义",
+    "event_place": {
+      "name": "大都柴市",
+      "coords": [
+        116.41,
+        39.939
+      ],
+      "precision": "region",
+      "basis": "北京市文物局 · 文天祥祠（v4WenHall）。文天祥祠附近仅示柴市一带",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 115
+  },
+  {
+    "story_id": "emotion-v4-zheng-sixiao",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1283,
+    "date": "宋元易代后 · 1283年为阅读排序约位，1638年有启函记载",
+    "approximate": true,
+    "intro": "约1283年，苏州承天寺：《心史》以郑思肖署名，明末记启函",
+    "event_place": {
+      "name": "苏州承天寺",
+      "coords": [
+        120.616,
+        31.309
+      ],
+      "precision": "region",
+      "basis": "陈宗之《承天寺藏书并碑阴记》（v4XinMing）。1283年为阅读锚点，启函记载在1638年",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 116
+  },
+  {
+    "story_id": "emotion-v4-xie-fangde",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1289,
+    "date": "1289年 · 元至元二十六年四月，谢枋得到大都后去世",
+    "approximate": false,
+    "intro": "1289年，大都悯忠寺：谢枋得到大都后绝食而死",
+    "event_place": {
+      "name": "大都悯忠寺",
+      "coords": [
+        116.374,
+        39.883
+      ],
+      "precision": "site",
+      "basis": "北京市文物局《北京史地》· 悯忠寺相关记载（v4XieTemple）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 117
+  },
+  {
+    "story_id": "emotion-ed-huang-daopo",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1295,
+    "date": "1295—1297年间归乡，兼及1362年迁祠",
+    "approximate": false,
+    "intro": "1295年，乌泥泾：黄道婆归乡后传授棉纺织技艺",
+    "event_place": {
+      "name": "乌泥泾",
+      "coords": [
+        121.462,
+        31.128
+      ],
+      "precision": "region",
+      "basis": "中国非物质文化遗产数字博物馆 · 乌泥泾手工棉纺织技艺（cylIntangible）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 118
+  },
+  {
+    "story_id": "emotion-v4-zhao-mengfu",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "yuan-linan",
+    "map_year": 1273,
+    "year": 1295,
+    "date": "1295年 · 元元贞元年，《鹊华秋色》为周密而作",
+    "approximate": false,
+    "intro": "1295年，吴兴一带：赵孟頫为周密画济南山水",
+    "event_place": {
+      "name": "吴兴一带",
+      "coords": [
+        120.1,
+        30.87
+      ],
+      "precision": "region",
+      "basis": "台北故宫 · 元赵孟頫《鹊华秋色》卷及作者题识（auditZhaoPainting）。依正文地点，取赠画相关的吴兴附近区域；未定落笔原址。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 119
+  },
+  {
+    "story_id": "emotion-v4-dou-e",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "dadu",
+    "map_year": 1300,
+    "year": 1300,
+    "date": "元代关汉卿杂剧；约1300年为作品年代排序，非案发年",
+    "approximate": true,
+    "intro": "约1300年，楚州：关汉卿杂剧写窦娥死后昭雪",
+    "event_place": {
+      "name": "楚州",
+      "coords": [
+        119.147,
+        33.507
+      ],
+      "precision": "region",
+      "basis": "淮安政协 · 《窦娥冤》版本、场景与古地名（v4DouVersions）。楚州为剧中地望，年份用于作品排序",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "evidence": "literature",
+    "order": 120
+  },
+  {
+    "story_id": "emotion-middle-deng-letter",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "dadu",
+    "map_year": 1300,
+    "year": 1319,
+    "date": "约1319—1322年 · 邓文原任江东道期间的家书",
+    "approximate": true,
+    "intro": "约1319年，宣州：邓文原在任时托人送家书",
+    "event_place": {
+      "name": "宣州",
+      "coords": [
+        118.758,
+        30.946
+      ],
+      "precision": "city",
+      "basis": "故宫博物院 · 邓文原致妻《家书帖》原件、释文与断代（emMidDengToWife）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 121
+  },
+  {
+    "story_id": "guard-yuan-anqing",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "dadu",
+    "map_year": 1300,
+    "year": 1352,
+    "date": "1352—1358年 · 余阙在安庆驻守至城破",
+    "approximate": false,
+    "intro": "1352年，安庆：余阙守安庆，城破后遇害",
+    "event_place": {
+      "name": "安庆",
+      "coords": [
+        117.035,
+        30.506
+      ],
+      "precision": "city",
+      "basis": "安庆博物馆 · 余阙墓与大观亭遗址的地方沿革（yuAnqingMuseum）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 122
+  },
+  {
+    "story_id": "civilian-yuan-wang-qingfu",
+    "chapter_id": "song-liao-jin-yuan",
+    "map_id": "dadu",
+    "map_year": 1300,
+    "year": 1362,
+    "date": "元至正二十二年（1362年纪年）十二月 · 兴州王清甫典地",
+    "approximate": false,
+    "intro": "1362年，隆化一带：王清甫立契典出祖田",
+    "event_place": {
+      "name": "隆化一带",
+      "coords": [
+        117.739,
+        41.317
+      ],
+      "precision": "region",
+      "basis": "党宝海 · 隆化鸽子洞出土文书，王清甫典地契录文与考释（folkYuanWangReading）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 123
+  },
+  {
+    "story_id": "emotion-hero-fang-xiaoru",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1402,
+    "date": "1402年 · 建文四年，南京易主",
+    "approximate": false,
+    "intro": "1402年，南京：南京易主后方孝孺拒草诏",
+    "event_place": {
+      "name": "南京",
+      "coords": [
+        118.78,
+        32.06
+      ],
+      "precision": "city",
+      "basis": "《明史》· 方孝孺传（emLateFang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 124
+  },
+  {
+    "story_id": "guard-middle-yu-qian-beijing",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1449,
+    "date": "明正统十四年（1449年，兼及1457年以后）",
+    "approximate": false,
+    "intro": "1449年，北京：土木堡败后于谦等组织守城",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "首都博物馆 · 北京西裱褙胡同于谦祠及其祭祀记载（middleBeijingMemorial）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 125
+  },
+  {
+    "story_id": "emotion-treachery-duomen",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1457,
+    "date": "1457年 · 景泰八年正月与后续追复",
+    "approximate": false,
+    "intro": "1457年，北京：英宗复位后于谦被杀",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "首都博物馆 · 北京西裱褙胡同于谦祠及其祭祀记载（middleBeijingMemorial）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 126
+  },
+  {
+    "story_id": "emotion-fl-wang-yangming",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1506,
+    "date": "1506—1508年 · 被贬与到达贵州龙场，兼记当地兴学",
+    "approximate": false,
+    "intro": "1506年，龙场：王阳明获罪贬官，后来赴龙场",
+    "event_place": {
+      "name": "龙场",
+      "coords": [
+        106.59,
+        26.841
+      ],
+      "precision": "city",
+      "basis": "《明史》卷一九五 · 王守仁传（flYangmingMing）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 127
+  },
+  {
+    "story_id": "emotion-v4-gui-youguang",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1540,
+    "date": "明嘉靖年间 · 《项脊轩志》前后两次写作，具体纪年采用约位",
+    "approximate": true,
+    "intro": "约1540年，昆山：归有光写旧屋和家人往事",
+    "event_place": {
+      "name": "昆山",
+      "coords": [
+        121.0,
+        31.39
+      ],
+      "precision": "city",
+      "basis": "昆山市人民政府 · 归有光纪念馆和项脊轩场景（v4GuiSite）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 128
+  },
+  {
+    "story_id": "emotion-v4-yang-jisheng",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1555,
+    "date": "1555年 · 明嘉靖三十四年，杨继盛在京师被处决",
+    "approximate": false,
+    "intro": "1555年，京师：杨继盛弹劾严嵩后在京被杀",
+    "event_place": {
+      "name": "京师",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "《明史·杨继盛传》（v4Yang）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 129
+  },
+  {
+    "story_id": "guard-mq-taizhou",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1559,
+    "date": "明嘉靖三十八至四十一年（1559—1562年）",
+    "approximate": false,
+    "intro": "1559年，台州：戚继光率义乌募兵投身台州守御",
+    "event_place": {
+      "name": "台州",
+      "coords": [
+        121.536,
+        28.829
+      ],
+      "precision": "region",
+      "basis": "浙江省地方志 · 《台州市志》戚继光在台州与义乌募兵（mqTaizhouGazette）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 130
+  },
+  {
+    "story_id": "emotion-fl-pan-jixun",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1565,
+    "date": "1565—1592年 · 四次受命治河及其记录",
+    "approximate": false,
+    "intro": "1565年，淮安清口：潘季驯主持治河并留下记录",
+    "event_place": {
+      "name": "淮安清口",
+      "coords": [
+        118.965,
+        33.629
+      ],
+      "precision": "region",
+      "basis": "《明史》卷二二三 · 潘季驯传（flPanMing）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 131
+  },
+  {
+    "story_id": "emotion-exp-hai-rui",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1566,
+    "date": "1566年 · 嘉靖四十五年上疏，兼及1587年南京送丧",
+    "approximate": false,
+    "intro": "1566年，北京：海瑞上疏劝嘉靖帝回朝理政",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "《明史》卷二二六·海瑞传（lateExpHaiMing）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 132
+  },
+  {
+    "story_id": "emotion-horizon-zhang-juzheng",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1582,
+    "date": "1582—1584年 · 张居正死后追夺与籍家",
+    "approximate": false,
+    "intro": "1582年，江陵：张居正死后被追夺，家属遭查抄",
+    "event_place": {
+      "name": "江陵",
+      "coords": [
+        112.19,
+        30.353
+      ],
+      "precision": "city",
+      "basis": "《明史》卷二一三 · 张居正传（emHorZhang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 133
+  },
+  {
+    "story_id": "emotion-folk-ge-cheng",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1601,
+    "date": "1601年起 · 苏州机工停织案及葛成后来的处境",
+    "approximate": false,
+    "intro": "1601年，苏州：苏州机户停织，葛成投案",
+    "event_place": {
+      "name": "苏州",
+      "coords": [
+        120.62,
+        31.3
+      ],
+      "precision": "city",
+      "basis": "《明神宗实录》卷三百六十一｜孙隆、曹时聘奏苏州事件（jiangnanMingWeavers）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 134
+  },
+  {
+    "story_id": "emotion-sent-xu-guangqi",
+    "chapter_id": "ming",
+    "map_id": "ming-beijing",
+    "map_year": 1368,
+    "year": 1607,
+    "date": "1607—1633年 · 译算学、试种甘薯与修历",
+    "approximate": false,
+    "intro": "1607年，北京：徐光启和利玛窦合译《几何原本》",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "美国国会图书馆藏万历三十九年再校本《几何原本》·徐光启序跋与原件影像（sentXuEdition）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 135
+  },
+  {
+    "story_id": "civilian-late-liaodong-refugees",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1621,
+    "date": "1619年萨尔浒战败后，1621年辽沈失守至1628年海岛查饷",
+    "approximate": false,
+    "intro": "1621年，辽阳：辽沈失守后部分居民渡海避难",
+    "event_place": {
+      "name": "辽阳",
+      "coords": [
+        123.172,
+        41.274
+      ],
+      "precision": "city",
+      "basis": "《明史》卷二五九 · 杨镐、袁应泰、袁崇焕等传（mqYuan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "retreat",
+    "order": 136
+  },
+  {
+    "story_id": "emotion-horizon-qin-liangyu",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1621,
+    "date": "1621年起 · 浑河失利及其后的石砫守御",
+    "approximate": false,
+    "intro": "1621年，浑河：浑河一战秦良玉部亲属与土兵死伤",
+    "event_place": {
+      "name": "浑河",
+      "coords": [
+        123.43,
+        41.74
+      ],
+      "precision": "region",
+      "basis": "《明史》· 秦良玉传（emHorQin）。河段约位，不定位阵亡地点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 137
+  },
+  {
+    "story_id": "emotion-treachery-late-ming",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1624,
+    "date": "1620年代至1640年代 · 党狱、边关与降附",
+    "approximate": true,
+    "intro": "约1624年，苏州：苏州百姓筹钱送别被捕官员",
+    "event_place": {
+      "name": "苏州",
+      "coords": [
+        120.62,
+        31.303
+      ],
+      "precision": "city",
+      "basis": "清光绪《苏州府志》卷一四二·五人之墓碑条目（emPowerFiveGazetteer）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 138
+  },
+  {
+    "story_id": "emotion-v4-xiong-tingbi",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1625,
+    "date": "1625年 · 明天启五年处刑传首，崇祯初准收葬",
+    "approximate": false,
+    "intro": "1625年，北京：熊廷弼被处死后传首边镇",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "《明史·熊廷弼传》（v4XiongMing）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 139
+  },
+  {
+    "story_id": "emotion-v4-zuo-shi",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1625,
+    "date": "1625年 · 明天启五年党狱，兼读清初方苞追述",
+    "approximate": false,
+    "intro": "1625年，北京厂狱一带：左光斗被投入厂狱后死于狱中",
+    "event_place": {
+      "name": "北京厂狱一带",
+      "coords": [
+        116.4,
+        39.925
+      ],
+      "precision": "region",
+      "basis": "《明史·左光斗传》（v4ZuoMing）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 140
+  },
+  {
+    "story_id": "civilian-ming-suzhou-five",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1626,
+    "date": "1626年起 · 天启六年周顺昌被逮及五人墓",
+    "approximate": false,
+    "intro": "1626年，苏州：周顺昌被捕后五名苏州人被处死",
+    "event_place": {
+      "name": "苏州",
+      "coords": [
+        120.62,
+        31.3
+      ],
+      "precision": "city",
+      "basis": "苏州市地方志办公室 · 五人墓、周顺昌与车渡浜地方记忆（folkFiveSuzhou）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 141
+  },
+  {
+    "story_id": "guard-mq-ningyuan",
+    "chapter_id": "ming",
+    "map_id": "later-jin-established",
+    "map_year": 1616,
+    "year": 1626,
+    "date": "明天启六年、后金天命十一年（1626年）",
+    "approximate": false,
+    "intro": "1626年，宁远：明军守住宁远，觉华岛遭袭",
+    "event_place": {
+      "name": "宁远",
+      "coords": [
+        120.717,
+        40.616
+      ],
+      "precision": "site",
+      "basis": "《明史》卷二五九 · 杨镐、袁应泰、袁崇焕等传（mqYuan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 142
+  },
+  {
+    "story_id": "emotion-folk-she-guardian",
+    "chapter_id": "ming",
+    "map_id": "qing-before",
+    "map_year": 1630,
+    "year": 1630,
+    "date": "1630年袁崇焕遇害 · 兼记清代碑刻和近现代的佘氏守护",
+    "approximate": false,
+    "intro": "1630年，北京东花市：袁崇焕遇害后佘家世代守墓",
+    "event_place": {
+      "name": "北京东花市",
+      "coords": [
+        116.442,
+        39.892
+      ],
+      "precision": "site",
+      "basis": "北京市文物局 · 袁崇焕墓和祠、道光墓碑及保护信息（folkSheSite）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 143
+  },
+  {
+    "story_id": "emotion-ming-xu-jingwen",
+    "chapter_id": "ming",
+    "map_id": "qing-before",
+    "map_year": 1630,
+    "year": 1637,
+    "date": "1637年至1639年前后 · 湘江遇盗与远赴鸡足山",
+    "approximate": false,
+    "intro": "1637年，鸡足山：徐霞客把静闻遗骨送往鸡足山",
+    "event_place": {
+      "name": "鸡足山",
+      "coords": [
+        100.378,
+        25.958
+      ],
+      "precision": "site",
+      "basis": "《徐霞客游记》卷十二影本 · 入鸡足山及移寓悉檀寺（lateEmotionXuYunnan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 144
+  },
+  {
+    "story_id": "emotion-sent-song-yingxing",
+    "chapter_id": "ming",
+    "map_id": "qing-before",
+    "map_year": 1630,
+    "year": 1637,
+    "date": "1637年及其后 · 《天工开物》刻行与重印",
+    "approximate": false,
+    "intro": "1637年，分宜：宋应星任教时编成《天工开物》",
+    "event_place": {
+      "name": "分宜",
+      "coords": [
+        114.69,
+        27.82
+      ],
+      "precision": "city",
+      "basis": "宋应星《天工开物·自序》（sentSongPreface）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 145
+  },
+  {
+    "story_id": "emotion-hero-lu-xiangsheng",
+    "chapter_id": "ming",
+    "map_id": "qing-before",
+    "map_year": 1630,
+    "year": 1638,
+    "date": "崇祯十一年十二月 · 公历1639年初巨鹿战死",
+    "approximate": false,
+    "intro": "1638年，巨鹿一带：卢象升军在巨鹿附近缺援",
+    "event_place": {
+      "name": "巨鹿一带",
+      "coords": [
+        115.04,
+        37.221
+      ],
+      "precision": "region",
+      "basis": "《明史》· 卢象升传（emLateLu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 146
+  },
+  {
+    "story_id": "civilian-ming-wu-youxing",
+    "chapter_id": "ming",
+    "map_id": "qing-before",
+    "map_year": 1630,
+    "year": 1641,
+    "date": "1641—1643年 · 明末疫病、《温疫论》与潼关战事",
+    "approximate": false,
+    "intro": "1641年，苏州一带：吴有性在明末记录疫病和诊治",
+    "event_place": {
+      "name": "苏州一带",
+      "coords": [
+        120.62,
+        31.303
+      ],
+      "precision": "region",
+      "basis": "吴有性《温疫论》自序 · 崇祯辛巳疫况及壬午署年（saWuPreface）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 147
+  },
+  {
+    "story_id": "emotion-sent-chongzhen",
+    "chapter_id": "ming",
+    "map_id": "qing-entry",
+    "map_year": 1644,
+    "year": 1644,
+    "date": "1644年 · 崇祯十七年，北京城破",
+    "approximate": false,
+    "intro": "1644年，北京景山：北京陷落后崇祯死于景山",
+    "event_place": {
+      "name": "北京景山",
+      "coords": [
+        116.396,
+        39.925
+      ],
+      "precision": "site",
+      "basis": "《明史》卷二十四·庄烈帝纪（sentMingAnnals）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 148
+  },
+  {
+    "story_id": "city-yangzhou",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1645,
+    "date": "1645年",
+    "approximate": false,
+    "intro": "1645年，扬州：扬州城陷，居民寻找亲人和粮食",
+    "event_place": {
+      "name": "扬州",
+      "coords": [
+        119.44,
+        32.4
+      ],
+      "precision": "city",
+      "basis": "王秀楚《扬州十日记》传本（cityYangzhouAccount）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 149
+  },
+  {
+    "story_id": "emotion-ed-jiading-1645",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1645,
+    "date": "1645年 · 明清易代的嘉定",
+    "approximate": false,
+    "intro": "1645年，嘉定：嘉定居民参与筑防，后来城破",
+    "event_place": {
+      "name": "嘉定",
+      "coords": [
+        121.251,
+        31.387
+      ],
+      "precision": "city",
+      "basis": "朱子素《嘉定乙酉纪事》 · 守城和城破实录（edJiadingWitness）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 150
+  },
+  {
+    "story_id": "emotion-exp-jiangyin",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1645,
+    "date": "1645年 · 乙酉江阴守城",
+    "approximate": false,
+    "intro": "1645年，江阴：阎应元组织军民守江阴",
+    "event_place": {
+      "name": "江阴",
+      "coords": [
+        120.279,
+        31.91
+      ],
+      "precision": "city",
+      "basis": "《江阴县志》卷二十 · 阎应元、陈明遇守城、给粮与伤亡（mqJiangyinGazette）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "siege",
+    "has_original_voice": true,
+    "order": 151
+  },
+  {
+    "story_id": "emotion-fl-gu-yanwu",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1645,
+    "date": "1645—1682年 · 顾炎武由江南易代流离到北游著述",
+    "approximate": false,
+    "intro": "1645年，昆山：顾炎武经历明清易代后北游著述",
+    "event_place": {
+      "name": "昆山",
+      "coords": [
+        121.003,
+        31.273
+      ],
+      "precision": "city",
+      "basis": "华东师范大学古籍研究所 · 《顾炎武全书》编纂及昆山故居（flGuCollected）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 152
+  },
+  {
+    "story_id": "emotion-hero-xia-wanchun",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1647,
+    "date": "1647年 · 南明、清初苏松与狱中家书",
+    "approximate": false,
+    "intro": "1647年，南京：夏完淳在狱中写信托付家事",
+    "event_place": {
+      "name": "南京",
+      "coords": [
+        118.79,
+        32.04
+      ],
+      "precision": "city",
+      "basis": "夏完淳《别云间》传世文本（emLateXiaPoem）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 153
+  },
+  {
+    "story_id": "emotion-hero-li-dingguo",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1652,
+    "date": "1652—1664年 · 南明西南与东南海上",
+    "approximate": false,
+    "intro": "1652年，衡州：李定国军入衡州交战",
+    "event_place": {
+      "name": "衡州",
+      "coords": [
+        112.572,
+        26.894
+      ],
+      "precision": "city",
+      "basis": "《清史稿》卷二二四 · 李定国传（emLateLiPrimary）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 154
+  },
+  {
+    "story_id": "guard-mq-zeelandia",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1661,
+    "date": "南明永历十五至十六年（1661—1662年）",
+    "approximate": false,
+    "intro": "1661年，台南安平：郑成功围热兰遮堡后达成开城约",
+    "event_place": {
+      "name": "台南安平",
+      "coords": [
+        120.16,
+        23.001
+      ],
+      "precision": "site",
+      "basis": "国家文化记忆库 · 热兰遮堡遗构（mqZhengFort）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 155
+  },
+  {
+    "story_id": "emotion-v4-huang-zongxi",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1663,
+    "date": "1663年 · 癸卯十月《明夷待访录》题识，兼记余姚讲学",
+    "approximate": false,
+    "intro": "1663年，余姚：黄宗羲为《明夷待访录》题识",
+    "event_place": {
+      "name": "余姚",
+      "coords": [
+        121.18,
+        30.04
+      ],
+      "precision": "city",
+      "basis": "《清史稿·黄宗羲传》（v4HuangBio）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 156
+  },
+  {
+    "story_id": "emotion-v4-liu-rushi",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1664,
+    "date": "1664年 · 清康熙三年，钱谦益去世及柳如是家难",
+    "approximate": false,
+    "intro": "1664年，常熟：钱谦益死后柳如是遇家难",
+    "event_place": {
+      "name": "常熟",
+      "coords": [
+        120.74,
+        31.65
+      ],
+      "precision": "city",
+      "basis": "常熟市政府 · 钱谦益、柳如是墓（v4LiuTomb）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 157
+  },
+  {
+    "story_id": "emotion-v4-zhang-huangyan",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1664,
+    "date": "1664年 · 清康熙三年，张煌言自浙东被捕至杭州",
+    "approximate": false,
+    "intro": "1664年，杭州：张煌言被捕后押到杭州就义",
+    "event_place": {
+      "name": "杭州",
+      "coords": [
+        120.15,
+        30.25
+      ],
+      "precision": "city",
+      "basis": "江苏省纪委监委转载杭州纪念史 · 张苍水墓（v4ZhangTomb）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 158
+  },
+  {
+    "story_id": "emotion-v4-nalan-lushi",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1677,
+    "date": "1677年 · 清康熙十六年卢氏去世，兼记后作悼亡词",
+    "approximate": false,
+    "intro": "1677年，北京：卢氏去世后纳兰性德写词悼亡",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.9
+      ],
+      "precision": "city",
+      "basis": "徐乾学等《纳兰家族墓碑铭文》（v4NalanIns）。取家庭生活城市，词作具体地点未详",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 159
+  },
+  {
+    "story_id": "emotion-v4-dai-mingshi",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1713,
+    "date": "1711—1713年 · 清康熙五十年至五十二年《南山集》案",
+    "approximate": false,
+    "intro": "1713年，北京：戴名世因《南山集》案被处死",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.9
+      ],
+      "precision": "city",
+      "basis": "《清史稿·戴名世传》（v4Dai）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 160
+  },
+  {
+    "story_id": "emotion-v4-cao-xueqin",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1763,
+    "date": "乾隆中期 · 1763年为常见卒年说之一，兼记甲戌本与程甲本",
+    "approximate": true,
+    "intro": "约1763年，北京西郊：曹雪芹所写《红楼梦》以抄本流传",
+    "event_place": {
+      "name": "北京西郊",
+      "coords": [
+        116.213,
+        40.004
+      ],
+      "precision": "region",
+      "basis": "北京园林绿化局 · 敦诚文献与曹雪芹西山故地（v4CaoSite）。卒年有异说，西郊取正文所述晚年生活范围",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 161
+  },
+  {
+    "story_id": "civilian-qing-chen-yun",
+    "chapter_id": "qing",
+    "map_id": "qing-south",
+    "map_year": 1645,
+    "year": 1780,
+    "date": "1780年前后 · 乾隆四十五年成婚，兼及婚前与婚后",
+    "approximate": true,
+    "intro": "约1780年，苏州：沈复与陈芸成婚，书中记其针线",
+    "event_place": {
+      "name": "苏州",
+      "coords": [
+        120.63,
+        31.299
+      ],
+      "precision": "city",
+      "basis": "苏州图书馆 · 《浮生六记》1878年初刊本及馆藏版本展（qingLifeYunEdition）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 162
+  },
+  {
+    "story_id": "emotion-qing-xie-hailu",
+    "chapter_id": "qing",
+    "map_id": "qing",
+    "map_year": 1820,
+    "year": 1820,
+    "date": "1820年 · 嘉庆二十五年春在澳门口述《海录》，兼及早年远航",
+    "approximate": false,
+    "intro": "1820年，澳门：谢清高口述航海见闻成《海录》",
+    "event_place": {
+      "name": "澳门",
+      "coords": [
+        113.549,
+        22.199
+      ],
+      "precision": "city",
+      "basis": "澳门文化局《文化杂志》 · 《海录》异本、谢清高生平与不同序文（lateEmotionXieMacao）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 163
+  },
+  {
+    "story_id": "emotion-exp-lin-zexu",
+    "chapter_id": "qing",
+    "map_id": "qing",
+    "map_year": 1820,
+    "year": 1839,
+    "date": "1839—1842年 · 虎门销烟、撤职与赴戍",
+    "approximate": false,
+    "intro": "1839年，虎门：林则徐主持销毁收缴的鸦片",
+    "event_place": {
+      "name": "虎门",
+      "coords": [
+        113.664,
+        22.836
+      ],
+      "precision": "site",
+      "basis": "《清史稿》卷三六九·林则徐、邓廷桢传（lateExpLinQing）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 164
+  },
+  {
+    "story_id": "emotion-hero-guan-chen",
+    "chapter_id": "qing",
+    "map_id": "qing",
+    "map_year": 1820,
+    "year": 1841,
+    "date": "1841—1842年 · 虎门与吴淞",
+    "approximate": false,
+    "intro": "1841年，虎门：关天培在虎门炮台战死",
+    "event_place": {
+      "name": "虎门",
+      "coords": [
+        113.621,
+        22.798
+      ],
+      "precision": "site",
+      "basis": "淮安市淮安区 · 关忠节公祠与虎门立祠记载（emLateGuanShrine）。以篇目对应地点的现有坐标定位。",
+      "overseas": false,
+      "coastal": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 165
+  },
+  {
+    "story_id": "civilian-late-zhenjiang-1842",
+    "chapter_id": "qing",
+    "map_id": "qing",
+    "map_year": 1820,
+    "year": 1842,
+    "date": "清道光二十二年（1842年），7月镇江战事及战前的避难",
+    "approximate": false,
+    "intro": "1842年，镇江：镇江战时有人逃难，村民指路",
+    "event_place": {
+      "name": "镇江",
+      "coords": [
+        119.449,
+        32.209
+      ],
+      "precision": "city",
+      "basis": "法芝瑞《京口偾城录》 · 亲历镇江、丹徒一带避难的记录（civLateFa）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 166
+  },
+  {
+    "story_id": "emotion-ed-wei-yuan",
+    "chapter_id": "qing",
+    "map_id": "qing",
+    "map_year": 1820,
+    "year": 1842,
+    "date": "1842—1852年 · 《海国图志》三次主要成书与刊行",
+    "approximate": false,
+    "intro": "1842年，扬州：魏源据译稿编成《海国图志》",
+    "event_place": {
+      "name": "扬州",
+      "coords": [
+        119.444,
+        32.393
+      ],
+      "precision": "city",
+      "basis": "魏源《海国图志》五十卷本原叙（edWeiPreface）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 167
+  },
+  {
+    "story_id": "emotion-folk-wu-xun",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1858,
+    "date": "1858—1896年 · 武训筹资兴办三处义学",
+    "approximate": false,
+    "intro": "1858年，堂邑柳林：武训募款后办起义学",
+    "event_place": {
+      "name": "堂邑柳林",
+      "coords": [
+        115.574,
+        36.564
+      ],
+      "precision": "region",
+      "basis": "《清史稿》卷四九九 · 武训传（folkWuDraft）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 168
+  },
+  {
+    "story_id": "emotion-v4-yuanmingyuan",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1860,
+    "date": "1860年10月 · 清咸丰十年，圆明园遭劫掠及焚毁",
+    "approximate": false,
+    "intro": "1860年，圆明园：圆明园遭劫掠和焚毁",
+    "event_place": {
+      "name": "圆明园",
+      "coords": [
+        116.302,
+        40.008
+      ],
+      "precision": "site",
+      "basis": "圆明园管理处研究资料 · 1860年劫掠与焚毁（v4YuanFire）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 169
+  },
+  {
+    "story_id": "emotion-v4-shi-dakai",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1863,
+    "date": "1863年5—6月 · 石达开部抵大渡河及兵败",
+    "approximate": false,
+    "intro": "1863年，大渡河安顺场：石达开部抵大渡河后未能渡河",
+    "event_place": {
+      "name": "大渡河安顺场",
+      "coords": [
+        102.218,
+        29.233
+      ],
+      "precision": "region",
+      "basis": "四川大学学报《太平军在四川的战斗》引清代禀稿、方志和纪实碑（v4ShiRecords）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "cutoff",
+    "order": 170
+  },
+  {
+    "story_id": "emotion-ed-guo-songtao",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1876,
+    "date": "1876—1879年 · 出任驻英公使、日记刊毁与归国",
+    "approximate": false,
+    "intro": "1876年，伦敦：郭嵩焘出使英国并写下见闻",
+    "event_place": {
+      "name": "伦敦",
+      "coords": [
+        -0.128,
+        51.507
+      ],
+      "precision": "city",
+      "basis": "中国人民大学清史研究所 · 王晓秋《郭嵩焘对西方的认识与思考》引日记（edGuoDiary）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 171
+  },
+  {
+    "story_id": "emotion-fl-zuogong-willow",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1876,
+    "date": "1876—1880年 · 西征及其前后的驿路植柳",
+    "approximate": false,
+    "intro": "1876年，甘肃驿道：西征前后驿道沿线栽柳",
+    "event_place": {
+      "name": "甘肃驿道",
+      "coords": [
+        103.83,
+        36.06
+      ],
+      "precision": "region",
+      "basis": "甘肃省档案馆 · 档案中的左公柳（flWillowArchive）。兰州仅作甘肃驿道区域参照",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 172
+  },
+  {
+    "story_id": "guard-mq-western-campaign",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1876,
+    "date": "清光绪二至四年（1876—1878年），兼及筹饷和伊犁交涉",
+    "approximate": false,
+    "intro": "1876年，河西肃州：左宗棠西征诸军筹运粮饷",
+    "event_place": {
+      "name": "河西肃州",
+      "coords": [
+        98.494,
+        39.732
+      ],
+      "precision": "city",
+      "basis": "《清史稿》卷四一二 · 左宗棠与新疆军务（mqZuo）。取筹运节点与西征叙述中的哈密",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "肃州",
+        "coords": [
+          98.494,
+          39.732
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "哈密",
+        "coords": [
+          93.515,
+          42.822
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 173
+  },
+  {
+    "story_id": "emotion-late-qing-iron-tears",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1878,
+    "date": "1878年 · 光绪四年募赈图册与报刊来函",
+    "approximate": false,
+    "intro": "1878年，苏州桃花坞：募赈者刊印《铁泪图》",
+    "event_place": {
+      "name": "苏州桃花坞",
+      "coords": [
+        120.618,
+        31.323
+      ],
+      "precision": "region",
+      "basis": "1878年《河南奇荒铁泪图》理雅各伦敦译刊本及原版画影件（lateEmotionFamineBook）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 174
+  },
+  {
+    "story_id": "emotion-v4-chinese-exclusion",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1882,
+    "date": "1882年5月6日 · 美国《排华法案》签署",
+    "approximate": false,
+    "intro": "1882年，美国旧金山：美国施行《排华法案》限制华工入境",
+    "event_place": {
+      "name": "美国旧金山",
+      "coords": [
+        -122.399,
+        37.795
+      ],
+      "precision": "city",
+      "basis": "美国国家档案馆 · 1882年排华法案原件及全文（v4Exclusion）。以篇目对应地点的现有坐标定位。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 175
+  },
+  {
+    "story_id": "guard-mq-zhennan",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1885,
+    "date": "清光绪十一年（1885年）",
+    "approximate": false,
+    "intro": "1885年，镇南关：冯子材等在关前迎战法军",
+    "event_place": {
+      "name": "镇南关",
+      "coords": [
+        106.698,
+        21.97
+      ],
+      "precision": "region",
+      "basis": "《清史稿》卷四五九 · 冯子材、苏元春及镇南关（mqFeng）。点示现友谊关的边境区域。015 轮廓有概化，与关口现场位置有少量偏差。",
+      "overseas": false,
+      "coastal": false,
+      "border": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 176
+  },
+  {
+    "story_id": "emotion-exp-zuo-baogui",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1894,
+    "date": "1894年9月 · 甲午战争平壤之战",
+    "approximate": false,
+    "intro": "1894年，平壤：左宝贵守平壤玄武门时阵亡",
+    "event_place": {
+      "name": "平壤",
+      "coords": [
+        125.753,
+        39.033
+      ],
+      "precision": "city",
+      "basis": "《清史稿》卷四六〇·左宝贵传（lateExpZuoQing）。以篇目对应地点的现有坐标定位。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 177
+  },
+  {
+    "story_id": "emotion-hero-deng-shichang",
+    "chapter_id": "qing",
+    "map_id": "amur",
+    "map_year": 1858,
+    "year": 1894,
+    "date": "1894年9月17日 · 黄海海战",
+    "approximate": false,
+    "intro": "1894年，黄海大东沟近海：致远舰在黄海海战中沉没",
+    "event_place": {
+      "name": "黄海大东沟近海",
+      "coords": [
+        124.011,
+        39.746
+      ],
+      "precision": "region",
+      "basis": "《清史稿》· 邓世昌传（emLateDengBook）。沿用战区海面示意，未定位沉没点",
+      "overseas": false,
+      "coastal": true
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 178
+  },
+  {
+    "story_id": "emotion-ed-taiwan-1895",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1895,
+    "date": "1895年乙未战事，兼及殖民统治时期的诗社",
+    "approximate": false,
+    "intro": "1895年，彰化八卦山：台湾军民在彰化抵抗日军",
+    "event_place": {
+      "name": "彰化八卦山",
+      "coords": [
+        120.554,
+        24.075
+      ],
+      "precision": "site",
+      "basis": "客家文化资产数位网 · 新苗军会合及苗栗乡勇带来水粮（edTaiwanMiaoli）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 179
+  },
+  {
+    "story_id": "emotion-sent-zhang-jian",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1895,
+    "date": "1895—1926年 · 大生创办、南通兴学与银团接管",
+    "approximate": false,
+    "intro": "1895年，南通唐闸：张謇筹办大生纱厂并兴学",
+    "event_place": {
+      "name": "南通唐闸",
+      "coords": [
+        120.798,
+        32.075
+      ],
+      "precision": "site",
+      "basis": "江苏省档案馆·大生纱厂创办初期档案（sentZhangArchive）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 180
+  },
+  {
+    "story_id": "guard-mq-liugongdao",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1895,
+    "date": "清光绪二十一年（1895年）",
+    "approximate": false,
+    "intro": "1895年，刘公岛：威海卫被围后守岛官兵议降",
+    "event_place": {
+      "name": "刘公岛",
+      "coords": [
+        122.192,
+        37.499
+      ],
+      "precision": "region",
+      "basis": "刘公岛 · 中国甲午战争博物院馆址与北洋水师学堂（mqLiugongMuseum）。依据威海市人民政府所述岛址。取全岛区域点，015 简化轮廓未绘岛屿。 https://www.weihai.gov.cn/art/2019/6/4/art_58900_1733906.html",
+      "overseas": false,
+      "coastal": true
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 181
+  },
+  {
+    "story_id": "emotion-horizon-tan-sitong",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1898,
+    "date": "1898年9月 · 戊戌政变与六君子遇害",
+    "approximate": false,
+    "intro": "1898年，北京：戊戌政变后谭嗣同遇害",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.4,
+        39.9
+      ],
+      "precision": "city",
+      "basis": "梁启超《谭嗣同传》全文 · 见《戊戌政变记》卷六（emHorTan）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 182
+  },
+  {
+    "story_id": "emotion-sent-guangxu",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1898,
+    "date": "1898—1908年 · 明定国是、戊戌政变与瀛台岁月",
+    "approximate": false,
+    "intro": "1898年，瀛台：戊戌政变后光绪被幽禁瀛台",
+    "event_place": {
+      "name": "瀛台",
+      "coords": [
+        116.381,
+        39.906
+      ],
+      "precision": "site",
+      "basis": "故宫博物院·光绪皇帝生平（sentQingPalace）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 183
+  },
+  {
+    "story_id": "emotion-ed-zhan-tianyou",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1905,
+    "date": "1905—1909年筑路，兼及2019年京张高铁通车",
+    "approximate": false,
+    "intro": "1905年，京张铁路：詹天佑主持修筑京张铁路",
+    "event_place": {
+      "name": "京张铁路",
+      "coords": [
+        116.029,
+        40.355
+      ],
+      "precision": "region",
+      "basis": "北京市文物局《北京文博文丛》 · 京张铁路工程草案与旧线保护（edZhanPlan）。取正文起讫地，青龙桥为导览定位",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "丰台",
+        "coords": [
+          116.29,
+          39.86
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "张家口",
+        "coords": [
+          114.89,
+          40.81
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 184
+  },
+  {
+    "story_id": "emotion-horizon-qiu-jin",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1907,
+    "date": "1907年 · 《中国女报》、大通学堂与轩亭口",
+    "approximate": false,
+    "intro": "1907年，绍兴轩亭口：秋瑾被捕后在绍兴遇害",
+    "event_place": {
+      "name": "绍兴轩亭口",
+      "coords": [
+        120.582,
+        30
+      ],
+      "precision": "region",
+      "basis": "上海博物馆 · 馆藏《中国女报》第一、二期（emHorQiuPaper）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 185
+  },
+  {
+    "story_id": "emotion-sent-qiaopi",
+    "chapter_id": "qing",
+    "map_id": "taiwan",
+    "map_year": 1895,
+    "year": 1908,
+    "date": "1908—1937年及其后 · 泰国和古巴寄向闽粤的两封银信",
+    "approximate": false,
+    "intro": "1908年，泰国侨批寄出地：华侨从泰国寄钱和信回闽",
+    "event_place": {
+      "name": "泰国侨批寄出地",
+      "coords": [
+        100.5,
+        13.75
+      ],
+      "precision": "region",
+      "basis": "广东省档案馆藏 G2013-侨批-0191·谢微生1908年寄母侨批影像（sentQiaoThailand）。寄出城市以泰国区域示意，正文另记一封古巴侨批",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "泰国",
+        "coords": [
+          100.5,
+          13.75
+        ],
+        "overseas": true
+      },
+      "end": {
+        "name": "泉州",
+        "coords": [
+          118.59,
+          24.91
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 186
+  },
+  {
+    "story_id": "emotion-v3-wu-liande",
+    "chapter_id": "qing",
+    "map_id": "qing-ending",
+    "map_year": 1910,
+    "year": 1910,
+    "date": "1910—1911年 · 哈尔滨疫事与奉天会议",
+    "approximate": false,
+    "intro": "1910年，哈尔滨傅家甸：伍连德到哈尔滨参与鼠疫防治",
+    "event_place": {
+      "name": "哈尔滨傅家甸",
+      "coords": [
+        126.638,
+        45.779
+      ],
+      "precision": "region",
+      "basis": "国家档案局 · 黑龙江省档案馆藏清末民初黑龙江鼠疫防治档案（branchWuArchive）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 187
+  },
+  {
+    "story_id": "emotion-hero-lin-juemin",
+    "chapter_id": "qing",
+    "map_id": "qing-ending",
+    "map_year": 1910,
+    "year": 1911,
+    "date": "1911年 · 广州起义前后",
+    "approximate": false,
+    "intro": "1911年，广州：林觉民参加广州起义后遇害",
+    "event_place": {
+      "name": "广州",
+      "coords": [
+        113.27,
+        23.13
+      ],
+      "precision": "city",
+      "basis": "福建省退役军人事务厅、福州博物馆 · 《与妻书》影像与书信沿革（emLateLinHand）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 188
+  },
+  {
+    "story_id": "emotion-v4-angel-island",
+    "chapter_id": "republic",
+    "map_id": "qing-ending",
+    "map_year": 1910,
+    "year": 1910,
+    "date": "1910—1940年 · 美国天使岛移民站时期",
+    "approximate": false,
+    "intro": "1910年，美国天使岛：赴美移民候审时在站内题诗",
+    "event_place": {
+      "name": "美国天使岛",
+      "coords": [
+        -122.426,
+        37.869
+      ],
+      "precision": "site",
+      "basis": "美国国家公园管理局 · 天使岛移民站地标提名表与遗址范围（auditAngelBoundary）。以篇目对应地点的现有坐标定位。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 189
+  },
+  {
+    "story_id": "emotion-v4-song-jiaoren",
+    "chapter_id": "republic",
+    "map_id": "republic-formed",
+    "map_year": 1912,
+    "year": 1913,
+    "date": "1913年3月20日遇刺、22日去世 · 上海",
+    "approximate": false,
+    "intro": "1913年，上海北站一带：宋教仁在北站遭枪击后去世",
+    "event_place": {
+      "name": "上海北站一带",
+      "coords": [
+        121.473,
+        31.253
+      ],
+      "precision": "region",
+      "basis": "湖南省档案局 · 宋教仁事迹（v4SongArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 190
+  },
+  {
+    "story_id": "emotion-republic-shen-embroidery",
+    "chapter_id": "republic",
+    "map_id": "republic-formed",
+    "map_year": 1912,
+    "year": 1914,
+    "date": "1914—1919年 · 南通女工传习所及绣谱形成",
+    "approximate": false,
+    "intro": "1914年，南通：沈寿在传习所授绣并口述绣谱",
+    "event_place": {
+      "name": "南通",
+      "coords": [
+        120.866,
+        32.016
+      ],
+      "precision": "city",
+      "basis": "南通海门张謇研究会 · 引张謇日记、书序和《传习所记事序》（lateEmotionShenDiary）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 191
+  },
+  {
+    "story_id": "emotion-v4-wang-guowei",
+    "chapter_id": "republic",
+    "map_id": "republic-formed",
+    "map_year": 1912,
+    "year": 1927,
+    "date": "1927年6月2日 · 旧历五月初二，北京颐和园",
+    "approximate": false,
+    "intro": "1927年，北京颐和园：王国维留下遗书后在昆明湖自沉",
+    "event_place": {
+      "name": "北京颐和园",
+      "coords": [
+        116.27,
+        39.99
+      ],
+      "precision": "site",
+      "basis": "清华大学 · 王国维故居与纪念碑（v4WangStele）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 192
+  },
+  {
+    "story_id": "emotion-horizon-palace-relics",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1933,
+    "date": "1933—1949年 · 文物南迁、西迁及战后分途",
+    "approximate": false,
+    "intro": "1933年，北平故宫：故宫文物从北平启运南迁",
+    "event_place": {
+      "name": "北平故宫",
+      "coords": [
+        116.397,
+        39.918
+      ],
+      "precision": "site",
+      "basis": "故宫博物院 · 故宫文物南迁研究所与档案整理（emHorPalaceInstitute）。取第一阶段运输节点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "北平故宫",
+        "coords": [
+          116.397,
+          39.918
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "上海",
+        "coords": [
+          121.47,
+          31.23
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 193
+  },
+  {
+    "story_id": "emotion-exp-ji-hongchang",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1934,
+    "date": "1933—1934年 · 察哈尔抗日同盟军与北平绝笔",
+    "approximate": false,
+    "intro": "1934年，北平：吉鸿昌在狱中写绝笔家书",
+    "event_place": {
+      "name": "北平",
+      "coords": [
+        116.4,
+        39.9
+      ],
+      "precision": "city",
+      "basis": "中国人民大学家书博物馆·吉鸿昌给胡红霞的短札与营救经过（lateExpJiMuseum）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 194
+  },
+  {
+    "story_id": "emotion-exp-fang-zhimin",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1935,
+    "date": "1935年1—8月 · 德兴被俘与南昌写作",
+    "approximate": false,
+    "intro": "1935年，南昌：方志敏在狱中留下手稿",
+    "event_place": {
+      "name": "南昌",
+      "coords": [
+        115.858,
+        28.683
+      ],
+      "precision": "city",
+      "basis": "方志敏《清贫》·1935年5月26日，长沙理工大学所载释文（lateExpFangText）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 195
+  },
+  {
+    "story_id": "emotion-hero-zhao-yiman",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1936,
+    "date": "1936年8月2日 · 绝笔与殉难",
+    "approximate": false,
+    "intro": "1936年，珠河一带：赵一曼写给儿子遗书后遇害",
+    "event_place": {
+      "name": "珠河一带",
+      "coords": [
+        127.97,
+        45.21
+      ],
+      "precision": "region",
+      "basis": "赵一曼审讯档案及遗书日译本的发现经过（emLateZhaoFile）。取珠河相关地区，不把哈尔滨纪念馆当作遇害点",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 196
+  },
+  {
+    "story_id": "emotion-ed-burma-road",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1937,
+    "date": "1937年末至1939年 · 滇缅公路中国段",
+    "approximate": false,
+    "intro": "1937年，腾冲一带：民工修筑滇缅公路中国段",
+    "event_place": {
+      "name": "腾冲一带",
+      "coords": [
+        98.491,
+        25.021
+      ],
+      "precision": "region",
+      "basis": "云南省档案馆展陈 · 筑路照片、民工代电和工程移交表（edBurmaYunnan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 197
+  },
+  {
+    "story_id": "emotion-horizon-sichuan-army",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1937,
+    "date": "1937年 · 川军出川及送别的后世复原",
+    "approximate": false,
+    "intro": "1937年，安县：王建堂随川军出川抗战",
+    "event_place": {
+      "name": "安县",
+      "coords": [
+        104.566,
+        31.534
+      ],
+      "precision": "city",
+      "basis": "新华社 · 建川博物馆的川军抗战展及王者成送旗记载（emHorSichuan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 198
+  },
+  {
+    "story_id": "emotion-v4-tong-zhao-nanyuan",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1937,
+    "date": "1937年7月28日 · 北平南苑守卫战",
+    "approximate": false,
+    "intro": "1937年，北平南苑：佟麟阁、赵登禹在南苑战事中殉国",
+    "event_place": {
+      "name": "北平南苑",
+      "coords": [
+        116.398,
+        39.806
+      ],
+      "precision": "site",
+      "basis": "北京市大兴区 · 团河、南苑守卫战（v4Nanyuan）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 199
+  },
+  {
+    "story_id": "guard-modern-sihang",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1937,
+    "date": "1937年10月下旬，兼及撤离后的孤军生活",
+    "approximate": false,
+    "intro": "1937年，上海四行仓库：守军坚守四行仓库后奉命撤离",
+    "event_place": {
+      "name": "上海四行仓库",
+      "coords": [
+        121.473,
+        31.243
+      ],
+      "precision": "site",
+      "basis": "上海市政府 · 四行仓库抗战纪念馆、遗址与纪念广场（mSihangMemory）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "siege",
+    "has_original_voice": false,
+    "order": 200
+  },
+  {
+    "story_id": "civilian-republic-nanjing-evidence-album",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年起 · 南京相册的洗印、保管与呈交",
+    "approximate": false,
+    "intro": "1938年，南京：罗瑾私下加洗日军暴行照片",
+    "event_place": {
+      "name": "南京",
+      "coords": [
+        118.79,
+        32.06
+      ],
+      "precision": "city",
+      "basis": "国家档案局 · 中国第二历史档案馆藏南京大屠杀相册（screenRepublicAlbum）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 201
+  },
+  {
+    "story_id": "emotion-exp-wang-mingzhang",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年3月14—18日 · 山东滕县守御",
+    "approximate": false,
+    "intro": "1938年，滕县：日军攻入滕县，王铭章殉国",
+    "event_place": {
+      "name": "滕县",
+      "coords": [
+        117.166,
+        35.084
+      ],
+      "precision": "city",
+      "basis": "广东政协《文史纵横》·滕县作战经过与接回遗体的记述（lateExpWangMemoir）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 202
+  },
+  {
+    "story_id": "emotion-fl-eight-women",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年10月 · 乌斯浑河畔抗联八名女战士殉难",
+    "approximate": false,
+    "intro": "1938年，乌斯浑河：抗联八名女战士在河畔殉难",
+    "event_place": {
+      "name": "乌斯浑河",
+      "coords": [
+        130.269,
+        45.279
+      ],
+      "precision": "region",
+      "basis": "周保中1938年11月4日日记 · 河海大学乌斯浑河专题引文（flWomenDiary）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 203
+  },
+  {
+    "story_id": "emotion-hero-chen-huaimin",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年4月29日 · 武汉空战",
+    "approximate": false,
+    "intro": "1938年，武汉：陈怀民在武汉空战中牺牲",
+    "event_place": {
+      "name": "武汉",
+      "coords": [
+        114.305,
+        30.593
+      ],
+      "precision": "city",
+      "basis": "武汉市政协文史资料 · 所录1938年中央社四二九空战消息（emLateChenNews）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 204
+  },
+  {
+    "story_id": "emotion-sent-lu-zuofu",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年 · 宜昌港的战时抢运",
+    "approximate": false,
+    "intro": "1938年，宜昌：卢作孚组织船队抢运人员物资",
+    "event_place": {
+      "name": "宜昌",
+      "coords": [
+        111.286,
+        30.692
+      ],
+      "precision": "city",
+      "basis": "宜昌市档案馆·鄂西码头工人协作和宜昌大抢运展（sentLuYichang）。终点用正文叙述的四川航线目的地",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "宜昌",
+        "coords": [
+          111.286,
+          30.692
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "重庆",
+        "coords": [
+          106.57,
+          29.56
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 205
+  },
+  {
+    "story_id": "emotion-v3-xinan-lianda",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年2月20日—4月28日 · 湘黔滇旅行团，兼及抵昆后的学校",
+    "approximate": false,
+    "intro": "1938年，昆明：旅行团由长沙步行辗转抵昆明",
+    "event_place": {
+      "name": "昆明",
+      "coords": [
+        102.71,
+        25.05
+      ],
+      "precision": "city",
+      "basis": "清华大学校史馆 · 长沙临时大学史料与当时《大公报》图片（branchUniversityReport）。取游学发足和到达的两端",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "route",
+    "has_original_voice": true,
+    "route": {
+      "start": {
+        "name": "长沙",
+        "coords": [
+          112.98,
+          28.2
+        ],
+        "overseas": false
+      },
+      "end": {
+        "name": "昆明",
+        "coords": [
+          102.71,
+          25.05
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 206
+  },
+  {
+    "story_id": "guard-modern-taierzhuang",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1938,
+    "date": "1938年3—4月",
+    "approximate": false,
+    "intro": "1938年，台儿庄：守军在台儿庄与日军交战",
+    "event_place": {
+      "name": "台儿庄",
+      "coords": [
+        117.743,
+        34.555
+      ],
+      "precision": "site",
+      "basis": "国家档案局 · 台儿庄战报与战区电文影件（mTaierzhuangArchive）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 207
+  },
+  {
+    "story_id": "emotion-ed-nanqiao-drivers",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1939,
+    "date": "1939年赴滇，兼及战时调遣与战后复员",
+    "approximate": false,
+    "intro": "1939年，新加坡：南侨机工自新加坡等地赴滇",
+    "event_place": {
+      "name": "新加坡",
+      "coords": [
+        103.85,
+        1.29
+      ],
+      "precision": "city",
+      "basis": "福建日报 · 1939年南侨总会第六号通告引文（edNanqiaoAppeal）。取正文列出的募集与接收节点",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "新加坡",
+        "coords": [
+          103.85,
+          1.29
+        ],
+        "overseas": true
+      },
+      "end": {
+        "name": "昆明",
+        "coords": [
+          102.71,
+          25.05
+        ],
+        "overseas": false
+      },
+      "basis": "据本篇正文列出的行程节点，供以后展示。"
+    },
+    "order": 208
+  },
+  {
+    "story_id": "emotion-hero-yang-jingyu",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1940,
+    "date": "1940年2—3月 · 濛江牺牲及日伪内部通报",
+    "approximate": false,
+    "intro": "1940年，濛江一带：杨靖宇在濛江作战时牺牲",
+    "event_place": {
+      "name": "濛江一带",
+      "coords": [
+        126.811,
+        42.386
+      ],
+      "precision": "region",
+      "basis": "吉林地方志 · 濛江县为纪念杨靖宇更名（v33YangPlace）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 209
+  },
+  {
+    "story_id": "emotion-v4-zhang-zizhong",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1940,
+    "date": "1940年5月16日 · 枣宜会战，湖北宜城一带",
+    "approximate": false,
+    "intro": "1940年，宜城一带：张自忠渡汉水后在宜城战死",
+    "event_place": {
+      "name": "宜城一带",
+      "coords": [
+        112.44,
+        31.727
+      ],
+      "precision": "site",
+      "basis": "《人民日报》2025年6月18日第20版 · 张自忠致部属亲笔信引文（v4ZhangLetter）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 210
+  },
+  {
+    "story_id": "emotion-v4-langyashan",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1941,
+    "date": "1941年9月25日 · 河北易县狼牙山",
+    "approximate": false,
+    "intro": "1941年，狼牙山：五名战士坚守，三人牺牲",
+    "event_place": {
+      "name": "狼牙山",
+      "coords": [
+        115.168,
+        39.127
+      ],
+      "precision": "site",
+      "basis": "中央党史和文献研究院所载《“狼牙山五壮士”的英雄事迹史载有据》（auditWolfHistory）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 211
+  },
+  {
+    "story_id": "civilian-republic-henan-famine-railway",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1942,
+    "date": "1942—1943年 · 河南饥荒中的陇海铁路",
+    "approximate": false,
+    "intro": "1942年，洛阳陇海线：饥荒中的家庭在铁路站等车",
+    "event_place": {
+      "name": "洛阳陇海线",
+      "coords": [
+        112.445,
+        34.693
+      ],
+      "precision": "region",
+      "basis": "威斯康星大学密尔沃基分校图书馆 · 福尔曼约1943年拍摄的河南灾民底片（screenRepublicHenanPhoto）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 212
+  },
+  {
+    "story_id": "emotion-exp-zuo-quan",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1942,
+    "date": "1942年5月22—25日 · 最后一封家书与十字岭",
+    "approximate": false,
+    "intro": "1942年，十字岭：左权在掩护部队转移时牺牲",
+    "event_place": {
+      "name": "十字岭",
+      "coords": [
+        113.476,
+        37.066
+      ],
+      "precision": "region",
+      "basis": "退役军人事务部·左权在十字岭组织突围与殉难（lateExpQuanBattle）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 213
+  },
+  {
+    "story_id": "emotion-fl-jizhong-tunnels",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1942,
+    "date": "1942年起 · 冀中军民抗战，兼记冉庄口述与电影",
+    "approximate": false,
+    "intro": "1942年，冉庄：冀中军民挖地道应对扫荡",
+    "event_place": {
+      "name": "冉庄",
+      "coords": [
+        115.368,
+        38.711
+      ],
+      "precision": "site",
+      "basis": "河北省文物局 · 冉庄地道战遗址的年代和国保记录（flTunnelsHeritage）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 214
+  },
+  {
+    "story_id": "emotion-folk-lisbon-maru",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1942,
+    "date": "1942年10月 · 舟山渔民救助里斯本丸号英军战俘",
+    "approximate": false,
+    "intro": "1942年，舟山东极：青浜等地渔民救起落水英俘",
+    "event_place": {
+      "name": "舟山东极",
+      "coords": [
+        122.705,
+        30.202
+      ],
+      "precision": "region",
+      "basis": "国家海洋局《我国部分海域海岛标准名称》· 青浜岛（auditQingbangLocation）。以篇目对应地点的现有坐标定位。",
+      "overseas": false,
+      "coastal": true
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 215
+  },
+  {
+    "story_id": "expedition-burma",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1942,
+    "date": "1942年",
+    "approximate": false,
+    "intro": "1942年，缅甸同古：戴安澜率部在同古迎战日军",
+    "event_place": {
+      "name": "缅甸同古",
+      "coords": [
+        96.435,
+        18.942
+      ],
+      "precision": "city",
+      "basis": "国家档案局 · 中国第二历史档案馆所藏远征军电报与转进记录（expeditionBurmaArchive）。以篇目对应地点的现有坐标定位。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 216
+  },
+  {
+    "story_id": "emotion-horizon-chang-shuhong",
+    "chapter_id": "republic",
+    "map_id": "wartime-control",
+    "map_year": 1931,
+    "year": 1943,
+    "date": "1943年起 · 敦煌研究所筹设与长期保护",
+    "approximate": false,
+    "intro": "1943年，莫高窟：常书鸿等人筹设敦煌研究所",
+    "event_place": {
+      "name": "莫高窟",
+      "coords": [
+        94.803,
+        40.042
+      ],
+      "precision": "site",
+      "basis": "敦煌研究院 · 数字化团队与莫高窟第130窟（hexiConservation）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 217
+  },
+  {
+    "story_id": "emotion-v4-wen-yiduo",
+    "chapter_id": "republic",
+    "map_id": "postwar-surrender",
+    "map_year": 1945,
+    "year": 1946,
+    "date": "1946年7月15日 · 昆明至公堂讲演与闻一多遇害",
+    "approximate": false,
+    "intro": "1946年，昆明至公堂：闻一多到至公堂讲演，当日遇害",
+    "event_place": {
+      "name": "昆明至公堂",
+      "coords": [
+        102.706,
+        25.06
+      ],
+      "precision": "site",
+      "basis": "云南大学 · 至公堂讲演采访与《学生报》刊行记录（v4WenSpeak）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 218
+  },
+  {
+    "story_id": "emotion-v4-liu-hulan",
+    "chapter_id": "republic",
+    "map_id": "postwar-surrender",
+    "map_year": 1945,
+    "year": 1947,
+    "date": "1947年1月12日 · 山西文水云周西村",
+    "approximate": false,
+    "intro": "1947年，文水云周西村：刘胡兰在村中被捕遇害",
+    "event_place": {
+      "name": "文水云周西村",
+      "coords": [
+        112.137,
+        37.468
+      ],
+      "precision": "site",
+      "basis": "《吕梁市人民政府公报》· 刘胡兰就义处保护范围（v4HuLanSite）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 219
+  },
+  {
+    "story_id": "emotion-folk-wheelbarrow",
+    "chapter_id": "republic",
+    "map_id": "civil-war-advance",
+    "map_year": 1948,
+    "year": 1948,
+    "date": "1948—1949年 · 淮海支前中的赣榆女民工董力生",
+    "approximate": false,
+    "intro": "1948年，赣榆一带：董力生推小车参加淮海支前",
+    "event_place": {
+      "name": "赣榆一带",
+      "coords": [
+        118.909,
+        34.856
+      ],
+      "precision": "region",
+      "basis": "中国国家博物馆藏 · 董力生推过的独轮车（folkCartMuseum）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 220
+  },
+  {
+    "story_id": "emotion-v4-jiang-zhuyun",
+    "chapter_id": "republic",
+    "map_id": "civil-war-advance",
+    "map_year": 1948,
+    "year": 1949,
+    "date": "1949年11月14日 · 重庆尚未解放，江竹筠在电台岚垭遇害",
+    "approximate": false,
+    "intro": "1949年，歌乐山电台岚垭：江竹筠被囚后在歌乐山遇害",
+    "event_place": {
+      "name": "歌乐山电台岚垭",
+      "coords": [
+        106.426,
+        29.58
+      ],
+      "precision": "site",
+      "basis": "重庆市档案馆 · 江竹筠学籍及革命经历（v4JiangArchive）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 221
+  },
+  {
+    "story_id": "emotion-ed-abing",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1950,
+    "date": "1950年9月 · 无锡的六首录音",
+    "approximate": false,
+    "intro": "1950年，无锡：阿炳在无锡录下六首曲子",
+    "event_place": {
+      "name": "无锡",
+      "coords": [
+        120.3,
+        31.574
+      ],
+      "precision": "city",
+      "basis": "中国艺术研究院艺术与文献馆藏 · 阿炳六首钢丝原录音及转录（edAbingWire）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 222
+  },
+  {
+    "story_id": "emotion-exp-qian-xuesen",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1950,
+    "date": "1950—1955年 · 归国受阻与赴日内瓦的求援信",
+    "approximate": false,
+    "intro": "1950年，美国加州：钱学森归国受阻，后写信求援",
+    "event_place": {
+      "name": "美国加州",
+      "coords": [
+        -118.14,
+        34.15
+      ],
+      "precision": "region",
+      "basis": "上海交通大学钱学森图书馆·钱学森生平和赴美、返国经过（lateExpQianLife）。取正文中的洛杉矶地区，其信辗转跨国",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "cutoff",
+    "order": 223
+  },
+  {
+    "story_id": "emotion-folk-tomb-keepers",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1950,
+    "date": "1950年代以来 · 无名遗骸认亲，兼记1931年起的民间守墓",
+    "approximate": true,
+    "intro": "约1950年，吉安东固：黄富财一家持续照看无名墓",
+    "event_place": {
+      "name": "吉安东固",
+      "coords": [
+        115.326,
+        26.81
+      ],
+      "precision": "region",
+      "basis": "退役军人事务部转载央视 · 黄富财三代守护与张忠认亲访问（folkTombHuang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 224
+  },
+  {
+    "story_id": "emotion-modern-yang-qiu",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1950,
+    "date": "1950、1952年 · 两场不同战斗",
+    "approximate": false,
+    "intro": "1950年，朝鲜小高岭一带：杨根思在朝鲜战场牺牲",
+    "event_place": {
+      "name": "朝鲜小高岭一带",
+      "coords": [
+        127.32,
+        40.45
+      ],
+      "precision": "region",
+      "basis": "中国军网 · 杨根思战友及老班长家人回忆（emDevYang）。以长津湖战区表示小高岭附近，另一事在391高地",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 225
+  },
+  {
+    "story_id": "emotion-v4-liang-city-wall",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1950,
+    "date": "1950年起 · 北京新行政中心选址与旧城保护争论",
+    "approximate": false,
+    "intro": "1950年，北京旧城：梁思成参与北京新行政中心选址讨论",
+    "event_place": {
+      "name": "北京旧城",
+      "coords": [
+        116.4,
+        39.91
+      ],
+      "precision": "city",
+      "basis": "清华大学艺术博物馆 · 梁陈方案与北京城墙手稿（v4LiangArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 226
+  },
+  {
+    "story_id": "guard-modern-shangganling",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1952,
+    "date": "1952年10—11月",
+    "approximate": false,
+    "intro": "1952年，上甘岭战区：坑道卫生员为受伤士兵救护",
+    "event_place": {
+      "name": "上甘岭战区",
+      "coords": [
+        127.545,
+        38.327
+      ],
+      "precision": "region",
+      "basis": "国防部 · 上甘岭战役、卫生员王清珍与坑道后勤（mShangganlingMedical）。以篇目对应地点的现有坐标定位。",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "siege",
+    "order": 227
+  },
+  {
+    "story_id": "civilian-modern-dachen",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1955,
+    "date": "1955年2月起",
+    "approximate": false,
+    "intro": "1955年，基隆：离开大陈的家庭抵台并获安置",
+    "event_place": {
+      "name": "基隆",
+      "coords": [
+        121.744,
+        25.138
+      ],
+      "precision": "city",
+      "basis": "台湾文化记忆库 · 大陈居民抵台与安置影像馆藏（civDachenFootage）。以出发和抵达口岸示迁居",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "route",
+    "route": {
+      "start": {
+        "name": "大陈岛",
+        "coords": [
+          121.89,
+          28.45
+        ],
+        "overseas": false,
+        "coastal": true
+      },
+      "end": {
+        "name": "基隆",
+        "coords": [
+          121.744,
+          25.138
+        ],
+        "overseas": false
+      },
+      "basis": "据正文列出的迁居节点。出发地以椒江区大陈岛省级森林公园总体规划所列岛域参照。 https://www.jj.gov.cn/module/download/downfile.jsp?classid=0&filename=5a0a304cd22e4ba29b1a4f341bfa3288.pdf#page=39"
+    },
+    "order": 228
+  },
+  {
+    "story_id": "emotion-v3-tang-feifan",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1955,
+    "date": "1955—1958年 · 沙眼研究公开至汤飞凡去世",
+    "approximate": false,
+    "intro": "1955年，北京：汤飞凡和同事的沙眼研究公开",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.418,
+        39.905
+      ],
+      "precision": "city",
+      "basis": "中国科学院院士文库 · 汤飞凡档案与《沙眼病原研究》著录（branchTangResearch）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 229
+  },
+  {
+    "story_id": "emotion-modern-deng-jiaxian",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1958,
+    "date": "1958—1986年 · 调任保密工作至晚年家书",
+    "approximate": false,
+    "intro": "1958年，北京：邓稼先受调参与保密科研",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.39,
+        39.93
+      ],
+      "precision": "city",
+      "basis": "杨振宁《没有任何外国人参加——追忆两弹元勋邓稼先》（emDevDengFriend）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 230
+  },
+  {
+    "story_id": "civilian-modern-duguima",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1960,
+    "date": "1960年代初 · 四子王旗接收和照护孩子",
+    "approximate": true,
+    "intro": "约1960年，四子王旗：都贵玛在保育点照顾孩子",
+    "event_place": {
+      "name": "四子王旗",
+      "coords": [
+        111.706,
+        41.534
+      ],
+      "precision": "region",
+      "basis": "新华每日电讯 · 都贵玛、扎拉木吉、孙保卫等人的回忆（screenDuInterview）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 231
+  },
+  {
+    "story_id": "emotion-ed-saihanba-hongqi",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1960,
+    "date": "1960年代以来 · 林县引水与塞罕坝造林",
+    "approximate": true,
+    "intro": "约1960年，林县：林县组织人力开凿红旗渠",
+    "event_place": {
+      "name": "林县",
+      "coords": [
+        113.738,
+        36.542
+      ],
+      "precision": "region",
+      "basis": "杨贵《红旗渠建设的回顾》 · 应林县编志所写的亲历记（edCanalYang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 232
+  },
+  {
+    "story_id": "emotion-modern-yu-min",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1961,
+    "date": "1961年起 · 于敏接受保密科研任务",
+    "approximate": false,
+    "intro": "1961年，北京：于敏接受保密科研任务",
+    "event_place": {
+      "name": "北京",
+      "coords": [
+        116.39,
+        39.93
+      ],
+      "precision": "city",
+      "basis": "于敏自述《艰辛的岁月，时代的使命》（emDevYu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 233
+  },
+  {
+    "story_id": "emotion-exp-jiao-yulou",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1962,
+    "date": "1962—1964年 · 兰考查灾、治沙与病中托付",
+    "approximate": false,
+    "intro": "1962年，兰考：焦裕禄到兰考查灾治沙",
+    "event_place": {
+      "name": "兰考",
+      "coords": [
+        114.82,
+        34.822
+      ],
+      "precision": "city",
+      "basis": "兰考焦裕禄纪念馆所藏藤椅·时任县新闻干事刘俊生见闻（lateExpJiaoChair）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 234
+  },
+  {
+    "story_id": "emotion-v4-yu-you-ren",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1962,
+    "date": "1962年 · 于右任写《望大陆》；1964年卒于台北",
+    "approximate": false,
+    "intro": "1962年，台北：于右任写《望大陆》寄托乡思",
+    "event_place": {
+      "name": "台北",
+      "coords": [
+        121.56,
+        25.04
+      ],
+      "precision": "city",
+      "basis": "监察院《中华民国精彩100：监察档案展特辑》· 于右任《望大陆》（v4YuPoem）。取在台北一带的生活范围，未据文献定位写作房址",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 235
+  },
+  {
+    "story_id": "emotion-ed-yuan-longping",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1964,
+    "date": "1964—2021年 · 从安江农校试验田到全国协作育种",
+    "approximate": false,
+    "intro": "1964年，安江：袁隆平与同事在稻田寻找育种材料",
+    "event_place": {
+      "name": "安江",
+      "coords": [
+        110.14,
+        27.331
+      ],
+      "precision": "city",
+      "basis": "中国工程院 · 1976年杂交水稻成功推广，袁隆平口述（edYuanRecall）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 236
+  },
+  {
+    "story_id": "emotion-sent-third-front",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1964,
+    "date": "1964年起 · 三线建设中的攀枝花",
+    "approximate": false,
+    "intro": "1964年，攀枝花：建设者在攀枝花筹建钢铁工业",
+    "event_place": {
+      "name": "攀枝花",
+      "coords": [
+        101.719,
+        26.582
+      ],
+      "precision": "city",
+      "basis": "中国科技馆·攀枝花中国三线建设博物馆馆藏与实物（sentThirdMuse）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 237
+  },
+  {
+    "story_id": "emotion-modern-guo-yonghuai",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1968,
+    "date": "1968年12月5日 · 郭永怀、牟方东遇难",
+    "approximate": false,
+    "intro": "1968年，北京近郊：郭永怀与牟方东返京途中遇难",
+    "event_place": {
+      "name": "北京近郊",
+      "coords": [
+        116.58,
+        40.04
+      ],
+      "precision": "region",
+      "basis": "中国科学院力学研究所 · 同行所作《永远的怀念》（emDevGuo）。北京近郊区域约位，未定位飞机坠落点",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 238
+  },
+  {
+    "story_id": "emotion-v4-tangshan-earthquake",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1976,
+    "date": "1976年7月28日 · 唐山地震与后续救援重建",
+    "approximate": false,
+    "intro": "1976年，唐山：唐山地震后居民和救援人员搜救",
+    "event_place": {
+      "name": "唐山",
+      "coords": [
+        118.18,
+        39.63
+      ],
+      "precision": "city",
+      "basis": "国家档案局 · 唐山抗震救灾和恢复重建档案申报书（v4TangArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 239
+  },
+  {
+    "story_id": "emotion-modern-liu-gaokao",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1977,
+    "date": "1977年秋冬 · 福建龙岩",
+    "approximate": false,
+    "intro": "1977年，龙岩：刘海峰等到恢复高考的消息",
+    "event_place": {
+      "name": "龙岩",
+      "coords": [
+        117.017,
+        25.076
+      ],
+      "precision": "city",
+      "basis": "刘海峰 ·《1977年，我考上了大学》（emotionGaokaoLiu）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 240
+  },
+  {
+    "story_id": "emotion-modern-chen-typesetting",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1979,
+    "date": "1979—1980年 · 出样张与样书",
+    "approximate": false,
+    "intro": "1979年，北京大学：陈堃銶等做出汉字激光照排样张",
+    "event_place": {
+      "name": "北京大学",
+      "coords": [
+        116.305,
+        39.99
+      ],
+      "precision": "site",
+      "basis": "北京大学王选计算机研究所 · 样书、样张与手稿入藏中国国家博物馆（emotionPrintObjects）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 241
+  },
+  {
+    "story_id": "emotion-sent-rural-teacher",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1980,
+    "date": "1980年起 · 奉新山区泥洋小学、白洋教学点",
+    "approximate": false,
+    "intro": "1980年，奉新山区：支月英到山区教当地孩子",
+    "event_place": {
+      "name": "奉新山区",
+      "coords": [
+        115.21,
+        28.751
+      ],
+      "precision": "region",
+      "basis": "教育部·支月英2016年全国乡村教师队伍建设推进会发言（sentTeacherVoice）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 242
+  },
+  {
+    "story_id": "emotion-folk-wang-shunyou",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1985,
+    "date": "1985—2017年 · 木里马班邮路及后续投递",
+    "approximate": false,
+    "intro": "1985年，木里：王顺友沿马班邮路给村民送信",
+    "event_place": {
+      "name": "木里",
+      "coords": [
+        101.28,
+        27.928
+      ],
+      "precision": "region",
+      "basis": "中国邮政转载采访 · 歌词本、王银海与木里邮路续接（folkPostNotebook）。只示邮路覆盖县域，站点位置未核定",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 243
+  },
+  {
+    "story_id": "civilian-modern-kaishan-island",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1986,
+    "date": "1986—2018年 · 王继才、王仕花守开山岛",
+    "approximate": false,
+    "intro": "1986年，开山岛：王继才、王仕花驻守开山岛",
+    "event_place": {
+      "name": "开山岛",
+      "coords": [
+        119.872,
+        34.53
+      ],
+      "precision": "site",
+      "basis": "2018年采访 · 王志国对开山岛和姐姐王苏的回忆（screenModernIslandFamily）。以《我国部分海域海岛标准名称》公布的开山岛位置标点 国家公布《我国部分海域海岛标准名称》· 开山岛 https://www.gov.cn/xinwen/2018-06/08/5297114/files/c598d7ab3259486b846cb4f0777ce44c.pdf#page=36",
+      "overseas": false,
+      "coastal": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 244
+  },
+  {
+    "story_id": "emotion-v4-veterans-return",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1987,
+    "date": "1987年11月起 · 台湾开放赴大陆探亲，兼记常州回乡个案",
+    "approximate": false,
+    "intro": "1987年，常州武进：台湾开放探亲后王灿金回到常州",
+    "event_place": {
+      "name": "常州武进",
+      "coords": [
+        119.916,
+        31.716
+      ],
+      "precision": "region",
+      "basis": "两岸亲情跨海来——两岸开放初期常州市对台工作回忆（v4HomeChang）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 245
+  },
+  {
+    "story_id": "emotion-modern-huang-xuhua",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1988,
+    "date": "1987—1988年 · 母亲收到杂志，兼记此前长期保密",
+    "approximate": false,
+    "intro": "1988年，广东海丰：黄旭华回乡探望母亲",
+    "event_place": {
+      "name": "广东海丰",
+      "coords": [
+        115.325,
+        22.967
+      ],
+      "precision": "city",
+      "basis": "黄旭华《此生属于祖国 因而无怨无悔》· 自述原刊《学习时报》（emDevHuangWords）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 246
+  },
+  {
+    "story_id": "emotion-exp-nan-rendong",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 1994,
+    "date": "1994—2017年 · FAST选址至南仁东去世，兼及2020年验收",
+    "approximate": false,
+    "intro": "1994年，平塘大窝凼：南仁东等为射电望远镜选址",
+    "event_place": {
+      "name": "平塘大窝凼",
+      "coords": [
+        106.857,
+        25.653
+      ],
+      "precision": "site",
+      "basis": "国家天文台 · 钱磊、岳友岭《The ITRF coordinates of the spherical center of FAST》（auditFASTCoordinates）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 247
+  },
+  {
+    "story_id": "emotion-modern-wang-wei",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 2001,
+    "date": "2001年4月 · 南海撞机及此后的纪念",
+    "approximate": false,
+    "intro": "2001年，海南岛东南海域：王伟所驾飞机相撞后坠海",
+    "event_place": {
+      "name": "海南岛东南海域",
+      "coords": [
+        110.85,
+        17.55
+      ],
+      "precision": "region",
+      "basis": "外交部2001年4月3日 · 南海撞机中方通报（emDevWangNews）。外交部通报所述海域，点位是离岸方向示意",
+      "overseas": true
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 248
+  },
+  {
+    "story_id": "emotion-modern-sun-zhigang-2003",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 2003,
+    "date": "2003年3—8月 · 广州收容事件和制度调整",
+    "approximate": false,
+    "intro": "2003年，广州：孙志刚在收容期间遭殴打后死亡",
+    "event_place": {
+      "name": "广州",
+      "coords": [
+        113.28,
+        23.1
+      ],
+      "precision": "city",
+      "basis": "人民网2003年6月9日报道 · 广州法院一审认定和判决（emotionSunTrial）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 249
+  },
+  {
+    "story_id": "emotion-folk-zhang-guimei",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 2008,
+    "date": "2008年起 · 华坪女高开办与毕业生返乡",
+    "approximate": false,
+    "intro": "2008年，华坪县城：华坪女子高中开办并招收学生",
+    "event_place": {
+      "name": "华坪县城",
+      "coords": [
+        101.265,
+        26.629
+      ],
+      "precision": "city",
+      "basis": "《中国教育报》· 华坪女高毕业生周云丽返校任教（folkSchoolAlumni）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": true,
+    "dynamic_type": "point",
+    "has_original_voice": true,
+    "order": 250
+  },
+  {
+    "story_id": "emotion-modern-yingxiu-rescue",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 2008,
+    "date": "2008年5月18—20日 · 映秀湾",
+    "approximate": false,
+    "intro": "2008年，映秀湾：地震后救援人员找到被困职工",
+    "event_place": {
+      "name": "映秀湾",
+      "coords": [
+        103.49,
+        31.065
+      ],
+      "precision": "region",
+      "basis": "财新记者现场报道 · 马元江在映秀获救（emotionWenchuanMa）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 251
+  },
+  {
+    "story_id": "emotion-exp-huang-danian",
+    "chapter_id": "modern",
+    "map_id": "postwar-islands-ports",
+    "map_year": 1950,
+    "year": 2009,
+    "date": "2009—2017年 · 回到吉林大学与深部探测项目",
+    "approximate": false,
+    "intro": "2009年，长春：黄大年回到吉林大学开展研究",
+    "event_place": {
+      "name": "长春",
+      "coords": [
+        125.312,
+        43.879
+      ],
+      "precision": "site",
+      "basis": "吉林大学·2017年1月8日黄大年去世及长春告别仪式（lateExpHuangObit）。以篇目对应地点的现有坐标定位。",
+      "overseas": false
+    },
+    "stop": false,
+    "dynamic_type": "point",
+    "order": 252
+  }
+]
