@@ -1,6 +1,67 @@
 {
   "images": [
     {
+      "id": "figures-tang",
+      "purpose": "唐代六角色透明图谱",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/figures-tang.webp",
+      "transparent": true,
+      "reference": "hero/materials/figures-song.webp",
+      "prompt": "Chinese traditional dyed translucent leather shadow-puppetry and dry-brush ink on xuan paper, restrained cinnabar, stone blue, ochre and charcoal. No printed text, seals, logos, flags, badges, recognizable face, facial anatomy details or photograph. Authentic artwork style, no rendering mockup, no 3D.\nMatch the attached Song reference's carved perforated leather craft, black featureless profile and separate decorative arm and leg joints, but paint original Tang-era period silhouettes. STRICT EXACT 3 columns × 2 rows with large empty gutters. Top: general with Tang Mingguang armor silhouette with a pair of prominent round brass chest plates, regular Tang infantry with simple lamellar armor in ochre, Tang civil scholar with futou headwear in teal. Bottom: Tang woman with high waist ruqun and shawl, child plain ochre loose clothes without any insignia, mounted Tang courier. Every person strictly 90 degree right-facing side profile, solid completely featureless dark ink head (no flesh, eye, nose details apart from contour, no mouth). Feet and horse fully visible, genuine transparent RGBA, 3:2."
+    },
+    {
+      "id": "figures-modern-r3",
+      "purpose": "近现代六角色皮影图谱",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/figures-modern-r3.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "Six Traditional Chinese pierced leather shadow puppets in modern 1930s everyday clothes, clean flat black faceless side profiles, all face right. Transparent 3 by 2 game atlas, separate complete silhouettes. Top row plain officer coat and cap, unmarked work clothes and canvas cap, scholar in straight blue gray long gown. Bottom row woman in simple straight qipao and bobbed hair, child in plain short sleeve shirt and shorts with bare collar, horse courier wearing simple western cut dark trousers and cloth cap. Deep burgundy, indigo and ochre leather. No text, marks, neck ribbons, flags, emblems or insignia."
+    },
+    {
+      "id": "modern-mounted-r3",
+      "purpose": "近现代骑马使者透明角色",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/modern-mounted-r3.webp",
+      "transparent": true,
+      "reference": "hero/materials/figures-modern-r3.webp",
+      "reference_note": "以该角色图谱铺在米色底上的审看图为工艺参考。",
+      "prompt": "Create ONE isolated mounted messenger, or courier, as a true transparent-background Traditional Chinese shadow puppet. Use the attached image only as a leather craft reference. Show a complete horse large in this image, facing right in true side profile, all four legs and tail visible, and one person SITTING astride in a plain saddle holding reins. Messenger wears an ordinary 1930s unmarked dark burgundy hip length work jacket and dark straight trousers, rounded gray cloth cap with NO signs, entirely black featureless face and hands. Horse in dark brown dyed leather, decorative openwork and small visible hinge rivets at horse legs and rider elbows, no flags or robes, no armor, no gun, no modern insignia. No letters, go right, matte cut leather. Single pair of rider and horse only, substantial transparent outer margins, landscape 4:3."
+    },
+    {
+      "id": "yi-wall-earth",
+      "purpose": "伊州夯土城墙透明剪景",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yi-wall-earth.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "Chinese traditional dyed translucent leather shadow-puppetry and dry-brush ink on xuan paper, restrained cinnabar, stone blue, ochre and charcoal. No printed text, seals, logos, flags, badges, recognizable face, facial anatomy details or photograph. Authentic artwork style, no rendering mockup, no 3D.\nA single wide dry-brush, low ochre Tang-era weather-eroded rammed-earth city wall cutout for Yizhou/Hami dramatic foreground. Inspired by Gaochang and Jiaohe weathered compacted earth, rounded irregular battered sloping silhouette and traces of horizontal rammed earth bands, primitive uneven uninterrupted parapet, low depth, adjacent sandy rubble. Right third contains a reasonably level top on which a guard can stand. NO brickwork or masonry rows, NO brick crenellations, NO roofed structures, NO towers, NO gatehouse, NO windows, NO letters, NO characters. Wide location silhouette on clear true transparent alpha. Painterly desaturated sand not orange, softer Gaochang earthen silhouette."
+    },
+    {
+      "id": "yi-watch-tang",
+      "purpose": "唐代甲胄守望者透明剪景",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yi-watch-tang.webp",
+      "transparent": true,
+      "reference": "hero/materials/figures-song.webp",
+      "prompt": "Chinese traditional dyed translucent leather shadow-puppetry and dry-brush ink on xuan paper, restrained cinnabar, stone blue, ochre and charcoal. No printed text, seals, logos, flags, badges, recognizable face, facial anatomy details or photograph. Authentic artwork style, no rendering mockup, no 3D.\nA single Tang dynasty Yizhou weathered-earth-wall guard, full length facing right, one elbow raised and hand shading brow looking at the horizon, other hangs quietly. Same colorful pierced dyed-leather SIDE-profile craft of reference, raised arm visibly jointed, rounded Mingguang armor paired bright-but-tarnished round bronze discs on chest (side-on one disc most apparent), shoulder plates, tired ochre cuffs, stone-blue fabric and restrained garnet. Narrow simple rounded Tang helmet, fine gold line, solid dark black featureless side head, no color flesh. Head and feet fully inside, same scale/proportional maturity as Song reference, distinct Tang armor cut. Isolated true transparent alpha, no lighting baked in, no ground. Portrait."
+    },
+    {
+      "id": "fleet-b-unlit",
+      "purpose": "崖山锁定 B 版无灯船阵（动画用）",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/fleet-b-unlit.webp",
+      "transparent": true,
+      "reference": "hero/materials/ya-boats-b.webp",
+      "prompt": "Chinese traditional dyed translucent leather shadow-puppetry and dry-brush ink on xuan paper, restrained cinnabar, stone blue, ochre and charcoal. No printed text, seals, logos, flags, badges, recognizable face, facial anatomy details or photograph. Authentic artwork style, no rendering mockup, no 3D.\nEDIT THE ATTACHED locked fleet composition. Preserve positions, shapes, number, ropes and large central palace deck from reference pixel closely. Remove the bright orange light entirely, replace the golden blown-out central patch with subdued brown textured wood; keep exactly one central hanging lantern as a small UNLIT soot-colored lantern. Remove any residual stray vivid red/yellow marks. Gently soften the fine stipple and contrast with an even translucent diluted blue-grey ink glaze, soft dry brush with readable outlines. TAUT ropes linking the ships retained. Overall unlit purple blue gray, retain clear true transparent alpha outside ships, no background/no water/no sea, clear top and bottom. Wide composition, 2:1-ish."
+    },
+    {
       "id": "atlas-a",
       "purpose": "序章暖宣纸古舆图",
       "tool": "OpenAI ImageGen",

@@ -30,13 +30,14 @@
 <main></main>
 <script>
   const groups = [
-    {title: '序章 · 三千年的人', files: [['prologue-a', '暖宣纸'], ['prologue-b', '青墨']],
-      note: '海岸、河流和底图范围取自 015 现有地理数据。32 个皮影是停靠故事，220 则普通故事用朱砂点表示。数字为合并的故事数，边缘数字来自图幅外故事。避让的皮影用细线连回真实锚点。皮影和墨纹为 AI 生成示意。'},
-    {title: '崖山 · 夜', files: [['yashan-a', '靛蓝'], ['yashan-b', '墨青'], ['yashan-wide', 'iPad 横屏']],
-      note: '海岸和崖山锚点来自 015 已接入的 Natural Earth 与本项目剧本。两侧山、系缆船阵和灯为 AI 生成的舞台示意，船只数量和位置均不作史实依据。旁白取自第 4 镜。'},
-    {title: '伊州 · 守望', files: [['yizhou-a', '暖棕'], ['yizhou-b', '青灰']],
-      note: '伊州锚点沿用现有场景数据。土城、戈壁、天山和守望者为 AI 生成的舞台示意。签条沿用本故事的场景台本。'},
-    {title: '彩色皮影角色设计稿', files: [['roles', '宋代与近现代']], note: '两套各有将领、士卒、文士、妇人、孩子和骑马使者。服饰为 AI 生成的艺术示意。'},
+    {title: '序章 · 三千年的人', files: [['prologue-a-r3', '暖宣纸 · 修订']],
+      note: '海岸、河流和范围取自 015。32 个停靠故事用彩色皮影表示，220 则普通故事用朱砂点表示。重叠处的数字为合并的故事数，画幅外故事计入边缘。细线把移开的皮影连回真实锚点。皮影和墨纹为 AI 生成示意。'},
+    {title: '崖山 · 夜', files: [['yashan-b-r3', '墨青 · 修订'], ['yashan-wide-r3', 'iPad 横屏 · 修订']],
+      note: '平视布景由 AI 生成绘画、船只、夜雾与水面反光组成。船的数量和阵列为舞台示意。地图定位来自既有剧本，字幕取自第 4 镜。'},
+    {title: '伊州 · 守望', files: [['yizhou-b-r3', '青灰 · 修订']],
+      note: '城墙取高昌、交河生土建筑的视觉参考，甲胄参照唐代明光铠轮廓。近景为 AI 生成的舞台示意。签条沿用本故事的台本。'},
+    {title: '彩色皮影角色设计稿', files: [['roles-tang-r3', '唐代'], ['roles-modern-r3', '近现代']],
+      note: '每套六个角色，脸和手用纯墨剪影，服饰为 AI 生成的舞台示意。'},
   ];
   const main = document.querySelector('main');
   for (const group of groups) {
@@ -47,13 +48,14 @@
     grid.className = 'grid';
     for (const [file,label] of group.files) {
       const proof = document.createElement('figure');
-      if (file === 'yashan-wide') proof.className = 'wide';
-      if (file === 'roles') proof.className = 'roles';
+      const landscape = file.startsWith('yashan-wide');
+      if (landscape) proof.className = 'wide';
+      if (file.startsWith('roles')) proof.className = 'roles';
       const img = document.createElement('img');
       img.src = 'proofs/' + file + '.jpg';
       img.alt = group.title + ' · ' + label;
-      img.width = file === 'yashan-wide' ? 1366 : 1080;
-      img.height = file === 'yashan-wide' ? 1024 : 1920;
+      img.width = landscape ? 1366 : 1080;
+      img.height = landscape ? 1024 : 1920;
       img.style.height = 'auto';
       img.loading = 'lazy';
       const info = document.createElement('details');

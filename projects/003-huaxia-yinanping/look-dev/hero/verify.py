@@ -10,11 +10,16 @@ from PIL import Image, ImageChops
 
 from accuracy import HERE, PLANES, get_data
 from compose import LAYER_NAMES, SHEET_SIZE
+from revise import CROP
 
 
 def main():
     expected = {id:(plane.width,plane.height) for id,plane in PLANES.items()}
     expected["roles"] = SHEET_SIZE
+    expected.update({
+        "prologue-a-r3":SHEET_SIZE,"yashan-b-r3":SHEET_SIZE,"yizhou-b-r3":SHEET_SIZE,
+        "yashan-wide-r3":(1366,1024),"roles-tang-r3":SHEET_SIZE,"roles-modern-r3":SHEET_SIZE,
+    })
     actual = {p.stem for p in (HERE/"proofs").glob("*.jpg")}
     assert actual==set(expected),actual
     assert {p.stem for p in (HERE/"sources").glob("*.ora")}==actual
@@ -71,8 +76,33 @@ def main():
             assert not any(p["off_map"] for p in items),mark
             actual=tuple(sum(plane.point(p["coords"])[coord] for p in items)/len(items) for coord in (0,1))
             assert all(abs(a-b)<.01 for a,b in zip(actual,[mark["x"],mark["y"]])),mark
+    updated=json.loads((HERE/"prologue-r3-placement.json").read_text(encoding="utf-8"))
+    marks=updated["marks"]
+    people=updated["puppets"]
+    assert len(people)==32 and sum(len(g["ids"]) for g in marks)==220
+    ids=[p["story_id"] for p in people]+[i for g in marks for i in g["ids"]]
+    assert Counter(ids)==Counter(by_id.keys())
+    boxes=[]
+    edge={i for ids in updated["edge_groups"].values() for i in ids}
+    for p in people:
+        exact=CROP.point(by_id[p["story_id"]]["event_place"]["coords"])
+        assert all(abs(a-b)<.01 for a,b in zip(exact,p["anchor"]))
+        l,t,r,b=p["bounds"]
+        assert all(not(l<q[2] and r>q[0] and t<q[3] and b>q[1]) for q in boxes)
+        assert all(not(l-7 < x < r+7 and t-7 < y < b+7) for x,y in (g["point"] for g in marks))
+        boxes.append(p["bounds"])
+    for mark in marks:
+        x,y=mark["point"]
+        assert 0<=x<1080 and 0<=y<1920
+        if set(mark["ids"]).issubset(edge):
+            continue
+        coords=[CROP.point(by_id[k]["event_place"]["coords"]) for k in mark["ids"]]
+        assert sum(a for a,_ in coords)/len(coords)==x and sum(b for _,b in coords)/len(coords)==y
+        assert all(any(0<(a-c)**2+(b-d)**2<25 or j!=n and a==c and b==d
+                       for j,(c,d) in enumerate(coords)) or len(coords)==1
+                   for n,(a,b) in enumerate(coords)),mark
     print(f"Hero proofs: {len(expected)} posters, four independently composited layers each.")
-    print(f"Assets: {len(manifest)} ImageGen records. Both prologues: 32 puppets + 220 story marks.")
+    print(f"Assets: {len(manifest)} ImageGen records. All prologues: 32 puppets + 220 story marks.")
 
 
 if __name__=="__main__":
