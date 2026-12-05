@@ -1,0 +1,3951 @@
+{
+  "explore": [
+    {
+      "id": "lomekwi",
+      "date": "约 330 万年前",
+      "place": "肯尼亚洛美奎 3",
+      "title": "敲出有用的石缘",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "有意敲击石料，可以从石核上剥下石片，也可以用石块敲砸，留下不同的断口和敲击痕。",
+      "impact": "拿到一块石料之后，可以改变它的边缘和形状。由此能讨论一项反复出现的加工能力，怎样判断手里的材料受力以后会发生什么变化。",
+      "evidence": "发掘团队依据原位出土石器及加工痕识别敲击与剥片。制作者属于哪一物种、各件石器的具体用途和这些动作怎样传习，仍需其他证据。另一组研究者复查地层、年代与石片关系，提醒应分开讨论遗址测年和单件石器的出土位置。",
+      "links": [
+        {
+          "url": "https://www.nature.com/articles/nature14464",
+          "label": "洛美奎 3 地点发掘论文 ↗",
+          "source": "lomekwi-record"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25993961/",
+          "label": "论文摘要与书目 ↗",
+          "source": "lomekwi-record"
+        },
+        {
+          "url": "https://paleoanthropology.org/ojs/index.php/paleo/article/view/742",
+          "label": "独立研究｜对年代和石料出土背景的复核 ↗",
+          "source": "lomekwi-parallel-record"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "wonderwerk",
+      "date": "约 100 万年前",
+      "place": "南非旺德韦克洞穴",
+      "title": "洞内留下了燃烧痕迹",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "energy"
+      ],
+      "method": "洞层里积存烧过的骨头和植物灰。火在洞中可以提供热量和光，也带来热处理的可能。",
+      "impact": "照明或取暖会改变人在哪里停留、停留多久，但仅靠这处灰烬还不能量出改变。",
+      "evidence": "另一项测年说明洞内沉积的年代框架，燃烧物是否由人在洞内用火仍要读微地层分析。",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22474385/",
+          "label": "洞穴沉积原论文 ↗",
+          "source": "wonderwerk-original-1"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0047248408000274",
+          "label": "研究｜旺德韦克洞穴早期地层的放射测年 ↗",
+          "source": "wonderwerk-parallel-record"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "kalambo",
+      "date": "至少约 47.6 万年前",
+      "place": "赞比亚卡兰博瀑布",
+      "title": "两根木料有了相配的位置",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "tools",
+        "housing"
+      ],
+      "trails": [
+        "wood"
+      ],
+      "method": "上层木料开凹口，搭在下层木料上，让两件材料互相约束。",
+      "impact": "可以把木材组织成比一根木头更大的结构。可能的平台或建筑用途仍属考古解释。",
+      "evidence": "早期发掘另有专刊。约 47.6 万年的测年和两木相接的判断来自 2023 年报告，应和早期发掘的材料分开。",
+      "links": [
+        {
+          "url": "https://www.nature.com/articles/s41586-023-06557-9",
+          "label": "卡兰博发掘论文 ↗",
+          "source": "kalambo-original-1"
+        },
+        {
+          "url": "https://www.si.edu/object/kalambo-falls-prehistoric-site-jd-clark-contributions-ch-cole-and-others%3Asiris_sil_1296",
+          "label": "另一轮发掘档案｜J. D. Clark《卡兰博瀑布史前遗址》 ↗",
+          "source": "kalambo-parallel-record"
+        },
+        {
+          "url": "wood.html#kalambo",
+          "label": "拆开读木构细节"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "gantangqing",
+      "date": "约 30 万年前",
+      "place": "云南甘棠箐",
+      "title": "木头也能做采食工具",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "wood"
+      ],
+      "method": "有尖端削刮与磨损的木器出土。部分残留物支持工具用来挖掘地下植物。",
+      "impact": "当地缺合用石料，木器可以在采食中承担任务。它让我们看到石器以外的劳动。",
+      "evidence": "旧发掘简讯可与后续发表的木器研究对照。采挖用途是从形状、磨耗和环境推断，未保存每件工具的工作对象。",
+      "links": [
+        {
+          "url": "https://www.cas.cn/syky/202507/t20250702_5075121.shtml",
+          "label": "中科院发掘报告 ↗",
+          "source": "gantangqing-original-1"
+        },
+        {
+          "url": "https://bjkg.jlu.edu.cn/info/1048/1597.htm",
+          "label": "阶段性发掘记录｜吉林大学边疆考古研究中心 ↗",
+          "source": "gantangqing-parallel-record"
+        },
+        {
+          "url": "wood.html#gantangqing",
+          "label": "读工具怎样握持"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        },
+        {
+          "url": "wood-process.html#hemudu",
+          "label": "今可对读 · 木材加工与手工具制作",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "threads",
+      "date": "约 3 万年前",
+      "place": "格鲁吉亚 · Dzudzuana 洞穴",
+      "title": "短纤维可以捻成能用的线",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "writing",
+        "tools"
+      ],
+      "trails": [
+        "textile"
+      ],
+      "method": "在洞穴微纤维中读到加工迹象。捻合、固定和着色拓展纤维的用途。",
+      "impact": "线可能用来缝合、制绳或编织。它给衣着、携带和装配提供新的材料选择。",
+      "evidence": "独立的洞穴标本研究补充文化层和人群活动背景，具体纤维是否捻过仍以纤维本身的显微记录为证。",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19745144/",
+          "label": "早期亚麻纤维研究 ↗",
+          "source": "threads-original-1"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0047248416302391",
+          "label": "遗址研究｜独立标本研究中的洞穴地层与考古背景 ↗",
+          "source": "threads-parallel-record"
+        },
+        {
+          "url": "textile.html#flax",
+          "label": "读纺织发展"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        }
+      ]
+    }
+  ],
+  "homes": [
+    {
+      "id": "xianrendong",
+      "date": "距今约 2 万–1.9 万年",
+      "place": "江西仙人洞",
+      "title": "采猎人群也会烧制容器",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "ceramics",
+        "food-health"
+      ],
+      "method": "泥土成器后可受热，研究者把部分烧痕与烹饪联系起来。",
+      "impact": "器具给采集和渔猎取得的食物增加处理方式。当地制陶出现在农业之前。",
+      "evidence": "区域比较研究也列入仙人洞及其他早期陶器遗址。附近材料的测年、陶片功能和各地制陶是否相互传入是三个问题。",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22745428/",
+          "label": "仙人洞原始研究 ↗",
+          "source": "xianrendong-original-1"
+        },
+        {
+          "url": "https://sites.ucmerced.edu/files/fiizuka/files/2019_iizuka_pottery_origins_east_and_northeast_asia_peopling_americas.pdf#page=6",
+          "label": "比较研究｜Iizuka 对东亚早期陶器年代的复核 ↗",
+          "source": "xianrendong-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "jomon",
+      "date": "距今约 1.5 万年前起",
+      "place": "日本早期绳文",
+      "title": "从锅壁残留找当时煮过的东西",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "ceramics",
+        "food-health"
+      ],
+      "method": "部分陶片有炭化物和脂质残留。分子与同位素分析给出了加工水生食物的线索。",
+      "impact": "当地渔猎采集者可以借受热容器处理鱼等资源。这个用途有样品依据。",
+      "evidence": "大平山元等遗址的陶片可对照早期器皿的年代。原论文以器壁残留判断部分容器的食物用途，两个材料对应不同样品。",
+      "links": [
+        {
+          "url": "https://www.nature.com/articles/nature12109",
+          "label": "陶器残留物原论文 ↗",
+          "source": "jomon-original-1"
+        },
+        {
+          "url": "https://jomon-japan.jp/en/visit/summary-of-each-archaeological-site",
+          "label": "世界遗产资料｜大平山元等绳文早期陶器遗址 ↗",
+          "source": "jomon-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#food",
+          "label": "生活线·做饭与保存",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "dhra",
+      "date": "距今约 11300–11175 年",
+      "place": "约旦河谷 · Dhra’",
+      "title": "给存粮的地面留通风空间",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "housing",
+        "food"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "把仓内地板抬高，让下方透气。研究者认为这也有助于防虫鼠。",
+      "impact": "有结构专门存放可以留到以后吃的食物，蕴含过季安排。储粮在植物充分驯化前已有实例。",
+      "evidence": "现场通报可核对遗址结构，储粮论文再解释特定地面和支架。通风有助于保存是对结构的解释。",
+      "links": [
+        {
+          "url": "https://doi.org/10.1073/pnas.0812764106",
+          "label": "粮仓发掘论文 ↗",
+          "source": "dhra-original-1"
+        },
+        {
+          "url": "https://www.cbrl.ac.uk/wp-content/uploads/2021/03/CBRL-Newsletter-2005.pdf#page=38",
+          "label": "发掘记录｜2004 年 Dhra’ 遗址工作通报 ↗",
+          "source": "dhra-parallel-record"
+        },
+        {
+          "url": "everyday-skills.html#food",
+          "label": "生活线·做饭与保存",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#trade-chain",
+          "label": "今可对读 · 粮食储藏与仓库管理",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "jericho",
+      "date": "公元前 9–8 千纪",
+      "place": "约旦河谷 · 杰里科",
+      "title": "泉水让聚落可以长期停留",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "housing",
+        "food"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "在常年泉旁形成永久聚落，留下石塔、墙和沟。",
+      "impact": "供水与长期占用土地会带来公共建造、维修和空间安排。",
+      "evidence": "发掘报告记录聚落遗迹和地层，遗产档案给出泉水与居住的地理背景。各期的用水安排仍需逐层核对。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/1687/",
+          "label": "古耶利哥世界遗产档案 ↗",
+          "source": "jericho-original-1"
+        },
+        {
+          "url": "https://iris.uniroma1.it/bitstream/11573/1729743/1/Nigro_interim-report-excavations_2024.pdf",
+          "label": "发掘记录｜杰里科 2019–2023 年发掘简报 ↗",
+          "source": "jericho-parallel-record"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "balsas",
+      "date": "距今约 8700 年",
+      "place": "墨西哥巴尔萨斯河谷",
+      "title": "用当地植物形成另一条生计路线",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "food",
+        "tools"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "磨石等器物上有玉米淀粉和南瓜植硅体，支持很早就有人加工这些植物。",
+      "impact": "当地人用可管理的作物拓展食物来源。可以与西亚谷物、东亚稻作并读。",
+      "evidence": "年代与出土环境有独立的考古论文，作物鉴定则来自淀粉和植硅体分析。单处遗址不能代表整个谷地的食物构成。",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19307570/",
+          "label": "玉米与南瓜残留物研究 ↗",
+          "source": "balsas-original-1"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19307573/",
+          "label": "独立分析｜同一地点的考古地层和年代测定 ↗",
+          "source": "balsas-parallel-record"
+        },
+        {
+          "url": "everyday-skills.html#gardening",
+          "label": "生活线·种植与园艺",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "jingtoushan",
+      "date": "距今约 8300–7800 年",
+      "place": "浙江余姚 · 井头山遗址",
+      "title": "让细长的竹篾交错成一张席",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "housing"
+      ],
+      "trails": [
+        "bamboo"
+      ],
+      "method": "中国丝绸博物馆记录了井头山出土的竹席。窄篾沿两个方向彼此交压，可以编成一大片可铺展的面。",
+      "impact": "席面能铺开和收起，使植物材料有了可移动的平面用途。一张席能否编得平整，取决于选料、排条和控制间距。",
+      "evidence": "年代是遗址断代，修复年报记录了出土编织物。席具体铺在哪里、谁负责制作和交换，现有实物还答不了。",
+      "links": [
+        {
+          "url": "https://www.chinasilkmuseum.com/uploadfiles/2022/03/20220310150444039.pdf#page=30",
+          "label": "中国丝绸博物馆 · 编织物修复年报 ↗",
+          "source": "jingtoushan-original-1"
+        },
+        {
+          "url": "https://www.sinoss.net/c/2021-03-29/560112.shtml",
+          "label": "考古发掘介绍 ↗",
+          "source": "jingtoushan-original-2"
+        },
+        {
+          "url": "#trail-bamboo",
+          "label": "串读·竹编",
+          "class": "case-route"
+        },
+        {
+          "url": "bamboo.html#jingtoushan",
+          "label": "今可对读 · 篾材准备与编面",
+          "class": "case-industry"
+        }
+      ]
+    }
+  ],
+  "exchange": [
+    {
+      "id": "obsidian",
+      "date": "约公元前 7000–6300 年",
+      "place": "安纳托利亚 · 恰塔霍裕克",
+      "title": "石料走了六百多公里",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "trade",
+        "tools"
+      ],
+      "trails": [
+        "trade",
+        "metallurgy"
+      ],
+      "method": "把黑曜石样本的成分与矿源对照。少量当地遗物原料可追到东边六百多公里外。",
+      "impact": "聚落的工具材料来源可以超出步行采集圈，人与人之间有传递、带入或交换。",
+      "evidence": "发掘报告另记石器与废料的分布，化学溯源论文才负责把特定样本与远方矿源配对。",
+      "links": [
+        {
+          "url": "https://www.cambridge.org/core/journals/antiquity/article/eastern-anatolian-obsidians-at-catalhoyuk-and-the-reconfiguration-of-regional-interaction-in-the-early-ceramic-neolithic/F43C84ED4CE5A0910FE5938905D06BC5",
+          "label": "黑曜石溯源论文 ↗",
+          "source": "obsidian-original-1"
+        },
+        {
+          "url": "https://www.catalhoyuk.com/archive_reports/2005/ar05_31.html",
+          "label": "发掘记录｜恰塔霍裕克石器原料和加工废料 ↗",
+          "source": "obsidian-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "hemudu",
+      "date": "距今约 7000–5000 年",
+      "place": "浙江余姚 · 河姆渡文化",
+      "title": "一根梁的两头要接在不同地方",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "housing",
+        "tools",
+        "food"
+      ],
+      "trails": [
+        "wood",
+        "water"
+      ],
+      "method": "湿润低地的聚落留下木桩、梁件和不同形状的榫头。木屋结构要同时顾到木材方向、接合方式和地面水湿。",
+      "impact": "一家一户可以借相配的构件做较稳定的居住空间。加工顺序也要在开料与架设的人之间协调。",
+      "evidence": "国博展陈提供具体木构件，建筑遗产研究比较柱列与榫口。完整房屋的样式是据构件和堆积复原。",
+      "links": [
+        {
+          "url": "https://www.chnmuseum.cn/portals/0/web/zt/202311hmdwh/",
+          "label": "国博 · 河姆渡文化展 ↗",
+          "source": "hemudu-original-1"
+        },
+        {
+          "url": "https://icomoschina.org.cn/Upload/File/202108/20210804181048_6645.pdf#page=14",
+          "label": "研究｜木构遗存、榫卯与居住面分析 ↗",
+          "source": "hemudu-parallel-record"
+        },
+        {
+          "url": "wood.html#hemudu",
+          "label": "读梁头榫及试配"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#material",
+          "label": "今可对读 · 木构营造与木件装配",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "budj-bim",
+      "date": "至少距今约 6600 年已有工程",
+      "place": "澳大利亚东南部 · 布吉宾",
+      "title": "把熔岩地形改成可以管理的渔场",
+      "region": [
+        "oceania"
+      ],
+      "skills": [
+        "housing",
+        "food",
+        "trade"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "贡迪杰马拉人顺地势修筑水道、堰和池，引导、蓄养并捕捞短鳍鳗。",
+      "impact": "他们通过湿地水产取得食物并参与交换。管理水流与渔获需要世代积累，对本地经济和共同生活都有作用。",
+      "evidence": "年代来自特定鱼堰工程的考古证据。遗存与社区口述共同说明水系怎样被长期使用。",
+      "links": [
+        {
+          "url": "https://www.budjbim.com.au/about-us/our-culture/",
+          "label": "贡迪杰马拉社群 · 水产与传习 ↗",
+          "source": "budj-bim-original-1"
+        },
+        {
+          "url": "https://www.dcceew.gov.au/parks-heritage/heritage/places/world/budj-bim",
+          "label": "澳大利亚遗产资料 ↗",
+          "source": "budj-bim-original-2"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "liangzhu",
+      "date": "约公元前 3100 年起",
+      "place": "浙江余杭 · 良渚",
+      "title": "从抬高一家的地面，到调节一片水域",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "housing",
+        "food"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "城址周围的大坝、堤与沟渠改变水的走向。工程与城址、稻作地景相连。",
+      "impact": "用水变成多个聚落要处理的长期事务。工程尺度提示大量施工和维护劳动。",
+      "evidence": "水坝断代来自遗址考古；石笋等独立环境记录用于讨论后期降水变化。某次洪水如何影响每道堤坝，须另查工程层位。",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5748178/",
+          "label": "良渚水利考古论文 ↗",
+          "source": "liangzhu-original-1"
+        },
+        {
+          "url": "https://doi.org/10.1126/sciadv.abi9275",
+          "label": "测年研究｜气候与良渚水利系统的使用背景 ↗",
+          "source": "liangzhu-parallel-record"
+        },
+        {
+          "url": "../../001-disaster-governance-timeline/index.html#event/liangzhu-waterworks-3100-bce",
+          "label": "对读良渚治水与聚落治理"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#utilities",
+          "label": "今可对读 · 水利工程建设与运行",
+          "class": "case-industry"
+        }
+      ],
+      "sharedId": "liangzhu-waterworks-3100-bce",
+      "year": -3100
+    },
+    {
+      "id": "uruk",
+      "date": "约公元前 3100–2900 年",
+      "place": "两河流域 · 很可能来自乌鲁克",
+      "title": "把发出去的粮写在泥板上",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "trade",
+        "food",
+        "writing"
+      ],
+      "trails": [
+        "trade",
+        "info"
+      ],
+      "method": "麦芽和大麦碎粒的记号与数目出现在同一块泥板。数量可以随记录交给另一人查。",
+      "impact": "机构有办法管理收发和核对粮食。大都会推测这件与神庙分配有关。",
+      "evidence": "CDLI 刊布另一件同类谷物账板的释读，能比较计量记号。两件账板不足以复原完整的发粮规则。",
+      "links": [
+        {
+          "url": "https://www.metmuseum.org/art/collection/search/327385",
+          "label": "大都会藏行政泥板 ↗",
+          "source": "uruk-original-1"
+        },
+        {
+          "url": "https://cdli.earth/articles/cdlb/2003-4",
+          "label": "释读研究｜另一件原始楔形文字谷物账板 ↗",
+          "source": "uruk-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#logistics",
+          "label": "今可对读 · 仓储收发与账物核对",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "harappa",
+      "date": "公元前 2600–1900 年",
+      "place": "印度河流域 · 哈拉帕城市阶段",
+      "title": "不同作坊能用可比的重量交货",
+      "region": [
+        "south"
+      ],
+      "skills": [
+        "trade",
+        "tools"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "遗址出土不同规格的方石砝码、印封与手工业遗存。称重和标记能帮助核对交割物。",
+      "impact": "珠饰等制品可以经过多个经手人。相近量制让分工与异地交易更方便。",
+      "evidence": "发掘记录和独立馆藏均保留砝码材料与器形，重量级差可比较。具体是店铺、手工场还是管理机构使用仍要看出土位置。",
+      "links": [
+        {
+          "url": "https://www.harappa.com/content/excavations-harappa-1994-1995-new-perspectives-indus-scripts-craft-activities-and-city",
+          "label": "哈拉帕发掘团队记录 ↗",
+          "source": "harappa-original-1"
+        },
+        {
+          "url": "https://jameelcentre.ashmolean.org/collection/921/per_page/100/offset/0/sort_by/size/start/-750/end/-49/object/11119",
+          "label": "馆藏｜阿什莫林博物馆立方砝码 ↗",
+          "source": "harappa-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#quality",
+          "label": "今可对读 · 计量检定与检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "qianshanyang-silk",
+      "year": -2400,
+      "date": "距今约 4400–4200 年",
+      "place": "浙江湖州 · 钱山漾",
+      "title": "竹篮里留下了丝线、带和绢片",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "writing"
+      ],
+      "trails": [
+        "bamboo",
+        "textile"
+      ],
+      "method": "线需要收拢，织成的带和布也要放稳。出土竹篮把丝线、丝带和绢片保存在一起，织物上可以观察不同的交错结构。",
+      "impact": "制作纤维、织面、编篮与收纳本是不同动作。这组遗物让人看到纺织材料从制备到存放的联系。",
+      "evidence": "藏品与发掘回顾记竹篮内的发现，显微研究辨纤维与组织。年代按文化层范围编排，不能从残片推定蚕桑规模、工匠身份或使用者。",
+      "links": [
+        {
+          "url": "https://chinasilkmuseum.com/jz/info_15.aspx?itemid=5376",
+          "label": "中国丝绸博物馆｜钱山漾丝织品 ↗",
+          "source": "qianshanyang-silk-1"
+        },
+        {
+          "url": "https://www.cqkaogu.cn/web/article/1544006831573762048/web/content_1544006831573762048.html",
+          "label": "考古视域下的先秦丝织业成就｜纤维与组织对读 ↗",
+          "source": "qianshanyang-silk-2"
+        },
+        {
+          "url": "textile.html#qianshanyang",
+          "label": "读钱山漾织物"
+        },
+        {
+          "url": "bamboo.html#qianshanyang",
+          "label": "看竹篮如何收纳"
+        },
+        {
+          "url": "#trail-bamboo",
+          "label": "串读·竹编",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        }
+      ]
+    }
+  ],
+  "public-works": [
+    {
+      "id": "strike",
+      "date": "公元前 12 世纪",
+      "place": "埃及代尔麦地那",
+      "title": "修王陵的人因口粮未到而停工",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "housing",
+        "trade",
+        "writing"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "建造、装饰王陵的工班定期领取谷物。拉美西斯三世第 29 年有工人因口粮迟发而停工、提出要求。",
+      "impact": "专业工班靠持续供应生活物资维持。账目也让工人能指出哪些报酬没有兑现。",
+      "evidence": "都灵纸草 Cat. 1880 记录当时诉求；后世研究另以供给和其他文献核对事件背景。停工之后的劳动关系不能从一次记录外推。",
+      "links": [
+        {
+          "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+          "label": "都灵埃及博物馆 · 罢工纸草 ↗",
+          "source": "strike-original-1"
+        },
+        {
+          "url": "https://etheses.bham.ac.uk/id/eprint/7624/1/Mushett_Cole17PhD.pdf#page=140",
+          "label": "独立研究｜Mushett Cole 对新王国末年工队和供给的讨论 ↗",
+          "source": "strike-parallel-record"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "bronze-piece-mold",
+      "date": "公元前 12–11 世纪 · 商代晚期",
+      "place": "河南安阳 · 殷墟孝民屯",
+      "title": "把器形和纹样分到几片陶范上",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "带纹饰的铜容器需要同时控制外形与内腔。工匠用几片陶范围出外形，配合内芯留出器壁空间，再浇铸、清理范缝。",
+      "impact": "宫廷礼器可以借专门作坊生产。制范、合范、熔铸和修整是能够交接的环节，器形与纹样也可以在浇铸前讨论和修正。",
+      "evidence": "孝民屯铸铜遗物发掘报告收录陶范等实物，馆藏研究介绍了合范与内芯。遗物可说明加工环节，具体由多少人、怎样分配工序仍要另查。",
+      "links": [
+        {
+          "url": "https://search.worldcat.org/zh-cn/title/1273962078",
+          "label": "考古所发掘报告《安阳孝民屯（三）》书目 ↗",
+          "source": "bronze-piece-mold-original-1"
+        },
+        {
+          "url": "https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552695.shtml",
+          "label": "孝民屯陶范与商周铜器对读 ↗",
+          "source": "bronze-piece-mold-original-2"
+        },
+        {
+          "url": "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china",
+          "label": "大都会艺术博物馆 · 合范与内芯 ↗",
+          "source": "bronze-piece-mold-original-3"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#metal",
+          "label": "今可对读 · 制模、铸造与加工",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "dujiangyan",
+      "date": "约公元前 256 年始建",
+      "place": "四川成都平原 · 都江堰",
+      "title": "借河流和地势分水、排沙",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "housing",
+        "food"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "开渠引水，利用地势和河道分流。不同设施一起处理灌溉、排沙和洪水。",
+      "impact": "水利把田间生产和长期清淤、维护联系起来。工程随着后世扩建服务更大范围。",
+      "evidence": "灌排工程资料可对照分水、排沙及灌区设施。现存工程经历历代重修，今天的设施并非秦代原样。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/1001/",
+          "label": "都江堰世界遗产档案 ↗",
+          "source": "dujiangyan-original-1"
+        },
+        {
+          "url": "https://www.icid-ciid.org/award/his_details/99",
+          "label": "工程档案｜国际灌排委员会都江堰灌溉工程遗产 ↗",
+          "source": "dujiangyan-parallel-record"
+        },
+        {
+          "url": "../../001-disaster-governance-timeline/index.html#event/dujiangyan",
+          "label": "对读都江堰的工程与治理"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#utilities",
+          "label": "今可对读 · 水利运行与维护",
+          "class": "case-industry"
+        }
+      ],
+      "sharedId": "dujiangyan"
+    },
+    {
+      "id": "han-loom",
+      "date": "公元前 2 世纪后半叶",
+      "place": "四川成都 · 老官山",
+      "title": "脚踏选择一组经线，花纹可以重复",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "tools"
+      ],
+      "trails": [
+        "textile",
+        "wood"
+      ],
+      "method": "西汉墓的四台提花织机模型与整经、准备纬线的器具一起出土。复原实验可重演提综和织纹。",
+      "impact": "花纹设计、备纱、组织机器动作成为可以分开传递的活。",
+      "evidence": "发掘记录给出木制模型与出土位置，复原试验可检查一种提综方案能否工作。模型无法证明实际织户的产量。",
+      "links": [
+        {
+          "url": "https://doi.org/10.15184/aqy.2016.267",
+          "label": "老官山发掘团队论文 ↗",
+          "source": "han-loom-original-1"
+        },
+        {
+          "url": "https://www.chinasilkmuseum.com/gskt/info_319.aspx?itemid=28182",
+          "label": "复原研究｜中国丝绸博物馆老官山提花织机 ↗",
+          "source": "han-loom-parallel-record"
+        },
+        {
+          "url": "textile.html#han",
+          "label": "读纺织时间线"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#textile-chain",
+          "label": "今可对读 · 纺织跟单、备纱与织造",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "iron-casting",
+      "date": "西汉中叶至东汉早期",
+      "place": "河南郑州古荥 · 官营冶铁工场",
+      "title": "铁农具背后出现成套的炉、范和工场",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "food",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "农具要能反复供给。战国以来铸铁和范铸发展，到汉代，古荥工场把备矿、筑炉冶炼、制范和铸件组织在同一生产地点。",
+      "impact": "农业和日用器具获得较稳定的铁料与器件供应。大工场还需要有人看炉况、准备模具、处理成品，官营标记能帮助辨认生产出处。",
+      "evidence": "古荥遗址发掘出炉基、矿石、生铁、陶模和带铭文的遗物。国家博物馆另藏西汉带作坊标记的铁器陶范。两处材料可对读，单处遗址无法还原各地的农具产量和分配。",
+      "links": [
+        {
+          "url": "https://www.zhengzhou.gov.cn/view22/6631970.jhtml",
+          "label": "古荥汉代冶铁遗址博物馆 · 炉、陶模与铁器 ↗",
+          "source": "iron-casting-original-1"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202110/t20211026_251836.shtml",
+          "label": "中国国家博物馆藏铁器陶范 ↗",
+          "source": "iron-casting-original-2"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail3.html",
+          "label": "中国国家博物馆 · 春秋战国铁农具陈列 ↗",
+          "source": "iron-casting-original-3"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#metal",
+          "label": "今可对读 · 炉前操作、制模与金属加工",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "han-paper",
+      "year": 105,
+      "date": "西汉至东汉 · 105 年见造纸记载",
+      "place": "敦煌悬泉置与东汉宫廷",
+      "title": "纸进入书写，和简牍一同使用",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "writing"
+      ],
+      "trails": [
+        "print",
+        "info"
+      ],
+      "method": "纸可提供一整片轻薄的书写面。悬泉置保有汉代纸类遗物；《后汉书》记蔡伦以不同纤维材料造纸并在元兴元年进呈。",
+      "impact": "记录可以在简牍、帛和纸等载体中选择。改善用料与成纸质量，让记录和保存有了另一种办法，书写材料的更替经历了并用。",
+      "evidence": "古纸是可观察的实物，《后汉书》卷七十八是后世成书的传记。两类材料应分别核对，不能把 105 年写成纸的发明年份或普及年份。",
+      "links": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2021/05/27/9336.html",
+          "label": "甘肃简牍博物馆馆藏｜悬泉置古纸 ↗",
+          "source": "han-paper-1"
+        },
+        {
+          "url": "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B778",
+          "label": "《后汉书》卷七十八〈蔡伦传〉 ↗",
+          "source": "han-paper-2"
+        },
+        {
+          "url": "paper.html",
+          "label": "回造纸专题"
+        },
+        {
+          "url": "../index.html#culture/culture-early-paper-material",
+          "label": "看文化档案选读"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "sogdian",
+      "date": "约公元 312–313 年",
+      "place": "河西走廊至中亚 · 粟特书信",
+      "title": "走得远，订单与消息要能传回来",
+      "region": [
+        "cross",
+        "east",
+        "west"
+      ],
+      "skills": [
+        "trade",
+        "writing"
+      ],
+      "trails": [
+        "trade",
+        "info"
+      ],
+      "method": "敦煌附近保存一批粟特语纸信。商人及家庭用书信传递消息，有的寄往撒马尔罕一带。",
+      "impact": "跨地经营依赖书信、熟人网络和经手者。离家人的消息同货物流动一样重要。",
+      "evidence": "英国国家图书馆保有信件实物，史密森资料另给人物位置与释读。单批遗存不足以掌握整条商路的传信频率。",
+      "links": [
+        {
+          "url": "https://sogdians.si.edu/ancient-letters/",
+          "label": "史密森学会 · 粟特古信 ↗",
+          "source": "sogdian-original-1"
+        },
+        {
+          "url": "https://idp.bl.uk/collection/A141F9841B0B4BE1BDDA4FE6E2265948/",
+          "label": "原件｜英国国家图书馆粟特古信二 Or.8212/95 ↗",
+          "source": "sogdian-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "tikal",
+      "date": "公元 4–9 世纪 · 玛雅古典期",
+      "place": "危地马拉 · 玛雅蒂卡尔",
+      "title": "用蓄水与过滤应对季节缺水",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "housing",
+        "food",
+        "tools"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "城中蓄水池承接雨水。研究组在一个水库的沉积里识别出外来的沸石和石英，提出曾用作过滤材料。",
+      "impact": "蓄水让蒂卡尔居民在干季也有水可取，支撑了城市的长期居住。修建水库、取得滤料和维护水路，都关系到这项供水能否持续。",
+      "evidence": "水库工程调查可与 Corriental 水库沉积物中的石英和沸石分析对读。过滤解释对应取样水库，各池并不共用相同设施。",
+      "links": [
+        {
+          "url": "https://doi.org/10.1038/s41598-020-75023-7",
+          "label": "水库沉积物考古论文 ↗",
+          "source": "tikal-original-1"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3411963/",
+          "label": "独立发掘研究｜蒂卡尔水利构筑与土地利用 ↗",
+          "source": "tikal-parallel-record"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#water",
+          "label": "今可对读 · 公共给水与水质监测",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "qimin-preserves",
+      "date": "6 世纪",
+      "place": "中国北方 · 贾思勰《齐民要术》卷九",
+      "title": "把留菜过冬的经验写成可查的篇目",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "food",
+        "writing"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "鲜菜有收获季，也有缺菜的时候。《齐民要术》卷九将作菹与生菜储藏收入同一篇，按菜种和保存需要整理做法。",
+      "impact": "识字的读者可以据书参照备料和储藏，日常做饭也多了安排季节的办法。辨认原料、判断保存后还能否食用，今天仍是食品加工岗位面对的问题。",
+      "evidence": "卷九存有《作菹、藏生菜法》。书记录实践与作者的见闻，某种做法在多少家庭采用、保存是否合格，不能只凭一部农书判断。农史研究可核对版本和农书性质，实际保存范围及效果仍需地方资料。",
+      "links": [
+        {
+          "url": "https://ctext.org/wiki.pl?chapter=75594&if=gb",
+          "label": "《齐民要术》卷九原文 ↗",
+          "source": "qimin-preserves-record"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/NLC511-023031404016026-25680_%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93_%E9%99%84%E9%9B%9C%E8%AA%AA_%E4%BA%8C.pdf#page=85",
+          "label": "国家图书馆藏本卷九书影 ↗",
+          "source": "qimin-preserves-record"
+        },
+        {
+          "url": "https://agri-history.ihns.ac.cn/history/chapter04.htm",
+          "label": "独立研究｜中国农业史《齐民要术》的流传和研究 ↗",
+          "source": "qimin-preserves-parallel-record"
+        },
+        {
+          "url": "everyday-skills.html#food-winter-vegetables",
+          "label": "读季节与家庭储藏"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 食材验收、加工与储存"
+      ]
+    },
+    {
+      "id": "abbasid-blue-glaze",
+      "year": 810,
+      "date": "9 世纪馆藏断代",
+      "place": "阿拔斯时期 · 两河流域",
+      "title": "用浅色釉面衬出钴蓝纹样",
+      "region": [
+        "west"
+      ],
+      "skills": [
+        "tools",
+        "trade"
+      ],
+      "trails": [
+        "ceramics",
+        "metallurgy"
+      ],
+      "method": "制陶者在胎体上做浅色釉面，再用蓝色装饰，使器皿在色彩和图案上有新的选择。钴蓝显色与陶胎、釉层和烧成相互有关。",
+      "impact": "陶工、原料供应者和购买者共同支撑了跨地区的器物选择。同一蓝白视觉效果可以用不同胎釉工艺达到。",
+      "evidence": "LACMA 和阿什莫林的实物属相近技术传统的不同样品。它们可说明阿拔斯时期的釉陶尝试，不能凭蓝色外观推定后来景德镇的所有钴料来自同一矿区。",
+      "links": [
+        {
+          "url": "https://collections.lacma.org/object/32495",
+          "label": "洛杉矶郡立艺术博物馆｜9 世纪蓝白陶碗 ↗",
+          "source": "abbasid-blue-glaze-1"
+        },
+        {
+          "url": "https://islamicceramics.ashmolean.org/Abbasid/ceramics.htm",
+          "label": "阿什莫林博物馆｜阿拔斯陶器实物与工艺 ↗",
+          "source": "abbasid-blue-glaze-2"
+        },
+        {
+          "url": "#jingdezhen-blue-white",
+          "label": "对照景德镇青花的胎、釉和钴料"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "belitung",
+      "date": "9 世纪 · 船货有 826 年款识",
+      "place": "印度尼西亚勿里洞岛附近",
+      "title": "陶器成批出窑，还要装船过海",
+      "region": [
+        "southeast",
+        "east",
+        "cross"
+      ],
+      "skills": [
+        "trade",
+        "tools"
+      ],
+      "trails": [
+        "ceramics",
+        "trade"
+      ],
+      "method": "沉船上保留成批中国陶瓷，其中一只长沙窑碗带有可读作 826 年的款识。",
+      "impact": "一件器物能从内陆窑场走到东南亚海域。批量货物的出现让人追问谁收货、谁装船、谁承担途中损失。",
+      "evidence": "馆藏碗标注 826 年，沉船考古将器物、船体及其他货物合读。碗款提供装船年代的下限。",
+      "links": [
+        {
+          "url": "https://archive.asia.si.edu/Shipwrecked/downloads/03WilsonFlecker.pdf#page=3",
+          "label": "史密森学会 · 沉船船货与测年 ↗",
+          "source": "belitung-original-1"
+        },
+        {
+          "url": "https://www.roots.gov.sg/collection-landing/listing/1308235",
+          "label": "馆藏｜新加坡亚洲文明博物馆纪年碗 826 年 ↗",
+          "source": "belitung-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#logistics",
+          "label": "今可对读 · 港口理货与装卸",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "arabic-paper",
+      "year": 866,
+      "date": "866 年写本",
+      "place": "阿拉伯语文献 · 莱顿藏本 Or. 298",
+      "title": "纸成了阿拉伯文书籍的一种载体",
+      "region": [
+        "west",
+        "cross"
+      ],
+      "skills": [
+        "tools",
+        "writing",
+        "trade"
+      ],
+      "trails": [
+        "print",
+        "info"
+      ],
+      "method": "写书需要表面平整、能成册装订的材料。现存日期明确的阿拉伯语纸本说明，当时已有可用于抄写和成册的纸。",
+      "impact": "纸给抄书人、读者和收藏者增加了一种保存和传阅文本的办法。纸张与手抄可以一同传播，也可能分别由不同地区供应。",
+      "evidence": "有纪年写本与独立纸张研究可以对读。写本能证明使用，不能证明造纸作坊的地点，也不足以确认纸沿撒马尔罕到巴格达的某条唯一路径。",
+      "links": [
+        {
+          "url": "https://heritage.sci-database.com/recipes/ad14-944a",
+          "label": "Islamic Ink Atlas｜莱顿 866 年纸本及材料观察 ↗",
+          "source": "arabic-paper-1"
+        },
+        {
+          "url": "https://ghazali.org/manuscript/research/IslamicPaper.pdf#page=30",
+          "label": "纸史研究｜早期伊斯兰纸样及传播背景 ↗",
+          "source": "arabic-paper-2"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "diamond",
+      "date": "公元 868 年",
+      "place": "唐代 · 敦煌藏经洞留存",
+      "title": "把经文刻成版，一页页印出来",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "trade"
+      ],
+      "trails": [
+        "print"
+      ],
+      "method": "《金刚经》印卷有纪年和出资施印的刊记，多张纸印好后接成一卷。",
+      "impact": "出资、刻版、印刷和散发可以分由不同的人完成。同版经文可印出多份传播。",
+      "evidence": "敦煌原卷题记纪年，日本的陀罗尼印本则为另一处宗教印刷证据。跨地区的做法和传播路径要分别判断。",
+      "links": [
+        {
+          "url": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/",
+          "label": "国际敦煌项目 · 原卷 ↗",
+          "source": "diamond-original-1"
+        },
+        {
+          "url": "https://www.narahaku.go.jp/english/collection/1087-0.html",
+          "label": "另一处实物｜奈良国立博物馆《百万塔陀罗尼》 ↗",
+          "source": "diamond-parallel-record"
+        },
+        {
+          "url": "print.html",
+          "label": "接到手工印刷"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#printing",
+          "label": "今可对读 · 印前制版与印刷",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "yue-celadon",
+      "year": 874,
+      "date": "晚唐 · 874 年法门寺封藏",
+      "place": "浙江越窑与陕西法门寺",
+      "title": "从窑口烧出的青瓷进入供奉场合",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "trade"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "窑工要让胎体、釉层与火候配合，得到相对细洁的青瓷。法门寺地宫器物留下越窑产品进入远地供奉的物证。",
+      "impact": "瓷器能同时服务盛装、观赏与礼仪。窑场之外，还有配器、运送和供奉的人，经手过程改变了器物的去向和意义。",
+      "evidence": "国家博物馆藏地宫瓷碗可与故宫的越窑器物比对。封藏年代给地宫器物提供界限，某一件器物由哪炉哪位工匠制成仍需窑址或作坊记录。",
+      "links": [
+        {
+          "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202203/t20220315_254325.shtml",
+          "label": "中国国家博物馆｜法门寺出土秘色瓷碗 ↗",
+          "source": "yue-celadon-1"
+        },
+        {
+          "url": "https://www.dpm.org.cn/collection/ceramic/227521.html",
+          "label": "故宫博物院｜越窑秘色瓷八棱净瓶 ↗",
+          "source": "yue-celadon-2"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "quanzhou",
+      "date": "10–14 世纪",
+      "place": "中国东南海岸 · 泉州",
+      "title": "让窑场和山里的货接上海船",
+      "region": [
+        "east",
+        "cross"
+      ],
+      "skills": [
+        "trade",
+        "housing",
+        "tools"
+      ],
+      "trails": [
+        "ceramics",
+        "trade"
+      ],
+      "method": "窑场、冶铁遗址、桥、码头与市舶管理设施构成水陆通道。",
+      "impact": "工匠、船运、商人和官署各自参与一件货的流动。贸易改变港口的工作与人口联系。",
+      "evidence": "窑址展示可对查生产地和不同器类，海港档案用于讨论贸易网络。证据不能精确给出某件器物的整条物流路径。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/1561/",
+          "label": "泉州世界遗产档案 ↗",
+          "source": "quanzhou-original-1"
+        },
+        {
+          "url": "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202107/t20210730_2595992.htm",
+          "label": "文物调查｜泉州文物部门的磁灶、德化窑址说明 ↗",
+          "source": "quanzhou-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#logistics",
+          "label": "今可对读 · 港口理货与仓储",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "zimbabwe",
+      "date": "11–15 世纪",
+      "place": "南部非洲 · 大津巴布韦",
+      "title": "内陆石城也接得上印度洋货物",
+      "region": [
+        "africa",
+        "cross"
+      ],
+      "skills": [
+        "housing",
+        "trade",
+        "tools"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "巨大的石墙以本地花岗岩干砌。遗址也有来自远方的陶瓷与玻璃珠等物品。",
+      "impact": "本地建造和生计能与远方商品网络同时存在。一件货在多个地方转手，也能走到内陆。",
+      "evidence": "玻璃珠等材料与城址资料可独立对照远方货物。出土地点只能说明货到过哪里，不能单凭它确定商人的路线。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/364/",
+          "label": "大津巴布韦遗址档案 ↗",
+          "source": "zimbabwe-original-1"
+        },
+        {
+          "url": "https://www.arch.cam.ac.uk/research/projects/recently-completed-projects/archaeological-science-and-globalisation-great",
+          "label": "考古项目｜剑桥大学大津巴布韦材料科学研究 ↗",
+          "source": "zimbabwe-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "susong-clock",
+      "year": 1092,
+      "date": "11 世纪末",
+      "place": "北宋开封 · 苏颂《新仪象法要》",
+      "title": "把观星、报时与传动接到同一装置",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "machine",
+        "info"
+      ],
+      "method": "不同机构要按同一节奏行动。图文记录了以水力驱动、以定时机构控制传动的安排，并用图示区分各部件作用。",
+      "impact": "观测者、制作者和维护者有了可以对读的图文。日后重造仍要有人核对图中的比例、受力和传动是否合用。",
+      "evidence": "传世《新仪象法要》卷下是图文依据，现代独立复原研究可以检验其中一种解读。复原模型不能直接证明北宋机器每个细节。",
+      "links": [
+        {
+          "url": "https://www.shidianguji.com/book/CADAL08000340/chapter/1l1w9ucns7y1w",
+          "label": "《新仪象法要》卷下原文与图 ↗",
+          "source": "susong-clock-1"
+        },
+        {
+          "url": "https://jdn.ucas.ac.cn/home/journal/view/id/3566",
+          "label": "复原研究｜水运仪象台复原之路 ↗",
+          "source": "susong-clock-2"
+        },
+        {
+          "url": "technique-ledger.html#machine-susong",
+          "label": "对读机械工序"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "yingzao",
+      "date": "1103 年付梓",
+      "place": "北宋 · 《营造法式》",
+      "title": "让画样、开料和核工的人共用尺度",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "housing",
+        "writing",
+        "tools"
+      ],
+      "trails": [
+        "wood",
+        "bamboo",
+        "water"
+      ],
+      "method": "用材分、料例、功限与图样记录官营建造。书里把大木作与竹作等分开记，竹作一节写了怎样用经纬交编成隔壁。",
+      "impact": "不同工种能对接部件，管理者也有据可估工计料。技术标准同时改变工匠与管理者的工作。",
+      "evidence": "故宫著录的是后世摹抄本。个别工地以什么方式执行仍要查工程材料。抄本与卷十二同属一部书。另可用建筑研究检验书上列出的尺度如何对应实物。",
+      "links": [
+        {
+          "url": "https://www.dpm.org.cn/ancient/mingqing/149329.html",
+          "label": "故宫藏《营造法式》 ↗",
+          "source": "yingzao-record"
+        },
+        {
+          "url": "https://www.shidianguji.com/book/JZ004/chapter/1l6pcmzpf17oi",
+          "label": "卷十二·竹作制度 ↗",
+          "source": "yingzao-record"
+        },
+        {
+          "url": "https://ir.pku.edu.cn/handle/20.500.11897/496858",
+          "label": "《故宫博物院院刊》｜《营造法式》大木作控制性尺度规律研究 ↗",
+          "source": "yingzao-parallel-record"
+        },
+        {
+          "url": "wood.html#module",
+          "label": "读共同尺度"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-bamboo",
+          "label": "串读·竹编",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#making",
+          "label": "今可对读 · 工程制图、备料与装配",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "longquan-celadon",
+      "year": 1150,
+      "date": "南宋 · 12–13 世纪",
+      "place": "浙江龙泉 · 窑址标本与馆藏",
+      "title": "同一产区也能烧出不同的青瓷",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "trade"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "不同窑点选择的胎土、釉和烧成条件不尽相同。制作者在器形、色面和胎体厚薄之间反复调整，以适应日用、陈设等需求。",
+      "impact": "窑场可向不同买家供给器物。把同产区的残片与完整器比较，能看出分类不能只靠颜色，也帮助理解制坯、施釉、烧成和拣选的分工。",
+      "evidence": "故宫研究用窑址标本讨论龙泉黑胎青瓷的器形与生产地点，馆藏青瓷补充完整器形。窑口归属与官民订货仍须逐件核实。",
+      "links": [
+        {
+          "url": "https://www.dpm.org.cn/journal/372849.html",
+          "label": "故宫博物院院刊｜南宋龙泉窑黑胎青瓷类型研究 ↗",
+          "source": "longquan-celadon-1"
+        },
+        {
+          "url": "https://www.metmuseum.org/art/collection/search/48408",
+          "label": "大都会艺术博物馆｜南宋龙泉窑青瓷碗 ↗",
+          "source": "longquan-celadon-2"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "jingdezhen-blue-white",
+      "year": 1351,
+      "date": "1351 年铭文",
+      "place": "元代 · 江西景德镇",
+      "title": "在瓷胎上画钴蓝，用釉封住纹样",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "trade"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "制好瓷坯后用钴料绘纹，再施透明釉并烧成。画工和窑工要配合控制釉下纹样的呈色，才能烧出适合成对供奉的大瓶。",
+      "impact": "瓶上的题记留下施主张文进和道观捐奉的用途。细看器形、题字和成对生产，可以把窑场的制坯、绘饰、施釉和烧成接到使用者的需求。",
+      "evidence": "大英博物馆藏对瓶 PDF B613、B614 以铭文定年。材料论文检测的是景德镇窑址瓷片，并与肯尼亚出土的伊斯兰釉陶对照。它们没有检测这对瓶，也不能仅凭蓝白外观判定矿源和传播路线。",
+      "links": [
+        {
+          "url": "https://www.britishmuseum.org/sites/default/files/2021-05/large_print_guide_room_95_chinese_ceramics.pdf#page=3",
+          "label": "大英博物馆｜1351 年大维德对瓶，PDF B613、B614 ↗",
+          "source": "jingdezhen-david-vases"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0272884215008093",
+          "label": "《Ceramics International》｜元青花窑址瓷片钴料分析，第 9878–9884 页 ↗",
+          "source": "jingdezhen-yuan-pigment-analysis"
+        },
+        {
+          "url": "#abbasid-blue-glaze",
+          "label": "对照阿拔斯时期的蓝白釉陶"
+        },
+        {
+          "url": "#qing-porcelain",
+          "label": "接读清代景德镇御窑"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "jikji",
+      "date": "1377 年",
+      "place": "高丽 · 清州",
+      "title": "用活字排出一部书，也能继续用木版",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "trade"
+      ],
+      "trails": [
+        "print"
+      ],
+      "method": "兴德寺以金属活字印《直指》，同书次年另有木版。两种办法可以在同一传播需求下并行。",
+      "impact": "字模可拆开再排，木版能保存整页反复印。工坊会按资金、印次、字库和使用习惯选办法。",
+      "evidence": "刊记与韩国申报档案的排印释读可以并看，存世下卷只能说明这次出版。",
+      "links": [
+        {
+          "url": "https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests",
+          "label": "《直指》实物档案 ↗",
+          "source": "jikji-original-1"
+        },
+        {
+          "url": "https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf#page=11",
+          "label": "申报档案｜韩国提交的《直指》卷末刊记与活字分析 ↗",
+          "source": "jikji-parallel-record"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#printing",
+          "label": "今可对读 · 排版与印前制作",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "gutenberg",
+      "date": "约 1455 年",
+      "place": "欧洲 · 美因茨",
+      "title": "让金属字能反复排进不同的版",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "writing",
+        "trade"
+      ],
+      "trails": [
+        "print"
+      ],
+      "method": "《古腾堡圣经》保存了活字排印的效果。相同规范的金属字、油墨和印压设备一起使长篇书可以复印。",
+      "impact": "铸字、排版、印刷和装订需要协作，刊本可以进入更广的书籍流通。",
+      "evidence": "不同馆藏版本可比较印版、材料和手工装饰，发行规模仍需另找账簿和流传记录。",
+      "links": [
+        {
+          "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html",
+          "label": "美国国会图书馆 · 馆藏本 ↗",
+          "source": "gutenberg-original-1"
+        },
+        {
+          "url": "https://www.themorgan.org/exhibitions/online/imperial-splendor/gutenberg-bible",
+          "label": "另一馆藏｜摩根图书馆《古腾堡圣经》 ↗",
+          "source": "gutenberg-parallel-record"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#printing",
+          "label": "今可对读 · 出版排版、印刷与装订",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "inca",
+      "date": "15 世纪扩展至高峰",
+      "place": "南美安第斯 · 印加道路系统",
+      "title": "用道路、仓库和驿站接起来",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "housing",
+        "trade",
+        "food"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "把早有的道路并入跨山地网络，配桥、仓库与停驻点。",
+      "impact": "人、物资和命令可以在高山和谷地之间流动。修路和供给也是国家与地方社区之间的事务。",
+      "evidence": "遗产档案给出道路网络，仓址资料用于说明储藏。各地站点由谁供给和管理仍需本地记录。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/1459/",
+          "label": "安第斯道路遗产档案 ↗",
+          "source": "inca-original-1"
+        },
+        {
+          "url": "https://americanindian.si.edu/nk360/inka-water/preservation/preservation",
+          "label": "分项档案｜史密森学会印加仓储与保存案例 ↗",
+          "source": "inca-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#trade-chain",
+          "label": "今可对读 · 道路设施养护与物资转运",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "potosi",
+      "date": "16 世纪后半叶起",
+      "place": "今玻利维亚 · 波托西",
+      "title": "银要出山，水和劳工也得进山",
+      "region": [
+        "americas",
+        "cross"
+      ],
+      "skills": [
+        "tools",
+        "trade",
+        "housing"
+      ],
+      "trails": [
+        "trade",
+        "metallurgy"
+      ],
+      "method": "矿井、蓄水库、动力磨坊、冶炼和铸币把开采与货币连成一条线。",
+      "impact": "白银进入跨洲经济，殖民强制劳役让许多原住民承担矿山劳动。产量扩大和劳动负担落到不同人身上。",
+      "evidence": "器物和遗址说明冶炼设施，后世研究依据征役、雇佣文书追踪不同身份矿工，不能用一种关系概括全部年代。",
+      "links": [
+        {
+          "url": "https://whc.unesco.org/en/list/420/",
+          "label": "波托西世界遗产档案 ↗",
+          "source": "potosi-original-1"
+        },
+        {
+          "url": "https://www.cambridge.org/core/journals/international-review-of-social-history/article/dynamics-of-continuity-and-change-shifts-in-labour-relations-in-the-potosi-mines-16801812/D71140DC3C8D3AB2D160B89264812FA0",
+          "label": "独立研究｜波托西矿工劳动关系与征役档案 ↗",
+          "source": "potosi-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 采矿与冶金"
+      ]
+    },
+    {
+      "id": "cheng-dawei",
+      "date": "1592 年编成",
+      "place": "中国明代徽州 · 程大位《算法统宗》",
+      "title": "把算盘口诀和算题留下来，别人也能复算",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "trade",
+        "writing"
+      ],
+      "trails": [
+        "info"
+      ],
+      "method": "商贸中常要算数量、钱款和折算。程大位把珠算图、口诀和题目编进算书，让读者可以按步骤练习和重算。",
+      "impact": "账房、商人和学习者可以借同一套规则交接算账方法。到了后来，算书还有便于其他读者理解的训点本，留下知识再传播的痕迹。",
+      "evidence": "国家博物馆说明 1592 年的成书年代。京都大学藏有 1675 年带训点的七册本，为后续流传的实物。书能说明怎样教与学，各地商铺的使用频率需要账册证明。",
+      "links": [
+        {
+          "url": "https://en.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/161120Chines-Epic/",
+          "label": "中国国家博物馆 · 程大位与算书 ↗",
+          "source": "cheng-dawei-original-1"
+        },
+        {
+          "url": "https://rmda.kulib.kyoto-u.ac.jp/item/rb00000161",
+          "label": "京都大学藏 1675 年《新编直指筭法统宗》 ↗",
+          "source": "cheng-dawei-original-2"
+        },
+        {
+          "url": "observation.html#abacus",
+          "label": "读算盘、算书与复算"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#logistics",
+          "label": "今可对读 · 账物核对与数量复核",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "ming-woven-lacquer",
+      "year": 1609,
+      "date": "1609 年 · 明万历",
+      "place": "克利夫兰艺术博物馆藏 · 1965.30",
+      "title": "竹编做面，木作定边，漆饰收尾",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "trade"
+      ],
+      "trails": [
+        "wood",
+        "bamboo"
+      ],
+      "method": "把竹编面板嵌入木框，可以让盒口和边线稳定。盖面另用漆、螺钿和金装饰，材料分别承担围合、定边和表面表现。",
+      "impact": "装得住、合得齐和可以近看，是使用者能够分开判断的几种效果。成品也让编篾、木框与装饰工序的衔接有迹可循。",
+      "evidence": "馆藏 1965.30 可查年代、材料和接缝。故宫另一件嵌竹丝盒可对读复合做法；两件器物的具体作坊与工钱仍待档案。",
+      "links": [
+        {
+          "url": "https://www.clevelandart.org/art/1965.30",
+          "label": "克利夫兰艺术博物馆｜1609 年编竹漆盒 1965.30 ↗",
+          "source": "ming-woven-lacquer-1"
+        },
+        {
+          "url": "https://www.dpm.org.cn/collection/bamboo/230069.html",
+          "label": "故宫博物院｜文竹八宝嵌竹丝四瓣盒 ↗",
+          "source": "ming-woven-lacquer-2"
+        },
+        {
+          "url": "bamboo.html#ming-box",
+          "label": "对照盒盖与木框"
+        },
+        {
+          "url": "#trail-wood",
+          "label": "串读·木作",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-bamboo",
+          "label": "串读·竹编",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "tiangong-kaiwu",
+      "year": 1637,
+      "date": "1637 年初刊",
+      "place": "明末 · 宋应星《天工开物》",
+      "title": "把分散的生产经验放进一部书",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "print",
+        "textile",
+        "metallurgy"
+      ],
+      "method": "种植、织造、造纸和冶铸跨越多个工序。作者用图和文字分别记原料、工具、动作和成品，让读者可以按次序对读。",
+      "impact": "原本分散在不同作坊的经验，有了可以讨论和传抄的版本。读者可以把图示与器物并看，归纳出了哪些共通的工序交接。",
+      "evidence": "书影可核对卷中〈杀青〉与卷下〈五金〉。校注可帮助辨认不同版次，谢菲尔的研究把技术写作放回同时代的工匠知识与制度中。各地作坊怎样执行仍需工账或实物证据。",
+      "links": [
+        {
+          "url": "https://www.loc.gov/resource/gdcwdl.wdl_03021/?sp=2&st=list",
+          "label": "国会图书馆数字馆｜《天工开物》书影 ↗",
+          "source": "tiangong-kaiwu-1"
+        },
+        {
+          "url": "https://www.yuntaigo.com/book.action?recordid=a29sbnp6a2M5Nzg3NTM1Nzk5ODkw",
+          "label": "版本对照｜国图藏明崇祯十年刻本的整理书目 ↗",
+          "source": "tiangong-kaiwu-1"
+        },
+        {
+          "url": "https://academic.oup.com/chicago-scholarship-online/book/17856/chapter-abstract/175636193",
+          "label": "谢菲尔｜《十七世纪中国的知识与技术》工匠知识研究 ↗",
+          "source": "tiangong-kaiwu-schafer"
+        },
+        {
+          "url": "paper.html#paper-history",
+          "label": "读造纸的杀青卷"
+        },
+        {
+          "url": "textile.html#tiangong",
+          "label": "看纺织工序拆解"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "ifugao-water",
+      "year": 1650,
+      "date": "约 16–17 世纪的稻作变化",
+      "place": "菲律宾吕宋岛 · 伊富高基央安",
+      "title": "梯田要年年修，水才能送到下一块田",
+      "region": [
+        "southeast"
+      ],
+      "skills": [
+        "tools",
+        "food",
+        "housing"
+      ],
+      "trails": [
+        "water",
+        "food-health"
+      ],
+      "method": "山地开田要协调坡面的挡土、林地供水和沟渠分水。稻田长期运行依赖蓄水、疏通和修补田埂。",
+      "impact": "水和劳力要在邻接田块之间协调。农户、修堤者和维护水源的社区共同承担运行成本。",
+      "evidence": "基央安测年研究讨论当地湿稻与梯田扩展，世界遗产档案说明分水和社区维护。一个地点的转变年代不能给整个科迪勒拉的梯田定年。",
+      "links": [
+        {
+          "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/bayesian-approach-to-dating-agricultural-terraces-a-case-from-the-philippines/B1CB948E5331670A5136E87DB9D49FC0",
+          "label": "考古测年｜梯田年代的贝叶斯模型 ↗",
+          "source": "ifugao-water-1"
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/722/",
+          "label": "联合国教科文组织｜菲律宾科迪勒拉梯田 ↗",
+          "source": "ifugao-water-2"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "wootz-ingots",
+      "year": 1650,
+      "date": "17 世纪中叶—19 世纪初文献",
+      "place": "南亚特伦甘纳 · 坩埚钢锭和访察记录",
+      "title": "钢锭出坩埚，再交给远处的加工者",
+      "region": [
+        "south",
+        "cross"
+      ],
+      "skills": [
+        "tools",
+        "industry",
+        "trade"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "制造者在坩埚里得到成锭的高碳钢，钢锭离开炉场后还可再锻造。商人按产地、数量和用途收购，再交给其他地区的加工者。",
+      "impact": "炼钢、成锭、运输与锻造可以由不同人承担。购买者要了解原料品质与加工适用性，炉场的生产也会受到远方需求影响。",
+      "evidence": "17 世纪访察与 19 世纪初采购记录可对读，另有特伦甘纳出土钢锭的成分与测年研究。研究发现碳同位素会受冶金过程影响，不能把一批样品的表观年代当成当地坩埚钢的起点。",
+      "links": [
+        {
+          "url": "https://repository.cyi.ac.cy/bitstream/CyI/1188/1/Jaikishan%20et%20al%202021%20Early%20studies%20wootz%20ingots%20India%20AdIA%202.pdf#page=8",
+          "label": "考古与文献研究｜特伦甘纳坩埚钢锭及贸易 ↗",
+          "source": "wootz-field-and-archives"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0305440323000857",
+          "label": "材料研究｜特伦甘纳坩埚钢锭的 AMS 测年 ↗",
+          "source": "wootz-isotope-tests"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "qing-household-weaving",
+      "year": 1696,
+      "date": "康熙时期刊本 · 17 世纪末",
+      "place": "清代《御制耕织图》",
+      "title": "家里织一匹布，也要安排许多道工序",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "food",
+        "tools"
+      ],
+      "trails": [
+        "textile"
+      ],
+      "method": "图册将养蚕、缫丝、理经和织造分成画面，让读者看到连续劳动需要安排空间、工具与时序。",
+      "impact": "图中女性承担多道纺织动作。材料、成品和劳力可能在家内交接，相关劳动常与照料、备料和季节安排并行。",
+      "evidence": "《御制耕织图》是宫廷刊本，另有故宫藏《胤禛耕织图册·经页》作对读。图画呈现规范化的劳动图景，实际性别分工、工时与收入要查家账、方志和地方记载。",
+      "links": [
+        {
+          "url": "https://www.loc.gov/item/2014514383/",
+          "label": "国会图书馆｜《御制耕织全图》书影 ↗",
+          "source": "qing-household-weaving-1"
+        },
+        {
+          "url": "https://www.dpm.org.cn/collection/paint/231819.html",
+          "label": "故宫博物院｜《胤禛耕织图册·经页》实物 ↗",
+          "source": "qing-household-weaving-2"
+        },
+        {
+          "url": "https://jsma.uoregon.edu/sites/default/files/2024-08/JSMA%20-%20Myriad%20Treasures%20-%20Bilingual%20Gallery%20Guide%202021-compressed.pdf#page=52",
+          "label": "俄勒冈大学乔丹·施尼策艺术博物馆｜1696 年刊本著录 MWCH51:C1.17–18 ↗",
+          "source": "qing-household-oregon-print"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "indian-chintz",
+      "year": 1720,
+      "date": "18 世纪前期至中叶",
+      "place": "印度科罗曼德尔海岸 · 印花棉布",
+      "title": "花纹要能随棉布远渡，也要合订户的用法",
+      "region": [
+        "south",
+        "cross"
+      ],
+      "skills": [
+        "writing",
+        "trade",
+        "industry"
+      ],
+      "trails": [
+        "textile",
+        "trade"
+      ],
+      "method": "制作者利用媒染、防染和绘印在棉布上形成花纹。布幅、颜色与纹样可依用途或不同地区的订购需要调整。",
+      "impact": "港口贸易把种棉、织布、印染和订货接起来。欧洲等地用户可用作床帷或衣物，制作者则要应对变化的批次和样式要求。",
+      "evidence": "馆藏科罗曼德尔棉布给出材质与图案，大都会对跨洋服饰与室内用布有独立实物对读。由一件成品无法确定全部工价、作坊和航线。",
+      "links": [
+        {
+          "url": "https://emuseum.mfah.org/objects/160913/coromandel-coast-chintz-palampore-panel",
+          "label": "休斯敦美术馆｜约 1700–1720 年科罗曼德尔印染棉布 ↗",
+          "source": "indian-chintz-1"
+        },
+        {
+          "url": "https://www.metmuseum.org/exhibitions/listings/2013/interwoven-globe",
+          "label": "大都会艺术博物馆｜跨洋纺织实物展 ↗",
+          "source": "indian-chintz-2"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "qing-porcelain",
+      "year": 1743,
+      "date": "18 世纪前中叶 · 1743 年《陶冶图说》",
+      "place": "江西景德镇 · 清代御窑",
+      "title": "按工序安排烧瓷，再按样和质量验收",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "industry",
+        "tools"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "成批供瓷要反复备泥、制坯、施釉、入窑和拣选。唐英的分段说明为进入下一工序记录了做法和检查要点。",
+      "impact": "订制器物有了可以沟通的样式、批次和质量要求。窑场要由不同工位配合，次品处理也成为生产的一环。",
+      "evidence": "唐英的图说记录工序，故宫藏乾隆款仿汝釉花囊提供一种御窑成品对照。图说的规范不能代替每个窑户的工资、产量或名册。",
+      "links": [
+        {
+          "url": "https://escholarship.org/content/qt43w755pg/qt43w755pg_noSplash_f5089bc7bdf41a3d4371894941282313.pdf#page=131",
+          "label": "陶瓷生产史研究｜《陶冶图说》的编写年代与背景 ↗",
+          "source": "qing-porcelain-1"
+        },
+        {
+          "url": "https://www.dpm.org.cn/collection/ceramic/227333.html",
+          "label": "故宫博物院｜乾隆款仿汝釉花囊 ↗",
+          "source": "qing-porcelain-2"
+        },
+        {
+          "url": "https://www.dpm.org.cn/ceramics/talk/209009.html",
+          "label": "故宫研究｜督陶官唐英 ↗",
+          "source": "qing-porcelain-3"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        }
+      ]
+    }
+  ],
+  "factory": [
+    {
+      "id": "arkwright",
+      "date": "1775 年实物",
+      "place": "英国克罗姆福德 · 水力纺纱",
+      "title": "把多锭纺纱集中到有动力的厂房",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "tools",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "textile",
+        "machine",
+        "energy"
+      ],
+      "method": "用水力带动滚轮牵伸和多锭纺纱，开松、梳理、纺纱可由不同设备接续。",
+      "impact": "人围着动力和机器来分工，出现备料、值机和修机等不同任务。 德文特河谷的研究把英国机器纺纱与大西洋原棉供应中的奴隶劳动联系起来，具体厂区、年份和棉批仍需账簿。",
+      "evidence": "现存厂房资料可与保存的水力纺纱机对读，工厂名录不能还原每一批棉花来源。",
+      "links": [
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co44832/arkwrights-water-frame-1775",
+          "label": "英国科学博物馆群 · 水力纺纱机 ↗",
+          "source": "arkwright-original-1"
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1030",
+          "label": "遗址档案｜德文特河谷工厂世界遗产 ↗",
+          "source": "arkwright-parallel-record"
+        },
+        {
+          "url": "textile.html#water-frame",
+          "label": "读纺织工厂的发展"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#textile-chain",
+          "label": "今可对读 · 纺纱操作与机修",
+          "class": "case-industry"
+        },
+        {
+          "url": "https://www.derwentvalleymills.org/wp-content/uploads/2022/11/Arkwrights-and-Slavery-report.pdf",
+          "label": "德文特河谷｜阿克莱特家族与奴隶贸易调查 ↗",
+          "source": "arkwright-global-cotton"
+        }
+      ]
+    },
+    {
+      "id": "watt-engine",
+      "date": "1788 年实物",
+      "place": "英国伯明翰 · 博尔顿的索霍工场",
+      "title": "蒸汽机转起来，工场可以少依赖河流",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "tools",
+        "industry",
+        "energy"
+      ],
+      "trails": [
+        "energy"
+      ],
+      "method": "水力取决于河道与来水。瓦特让蒸汽在单独的冷凝器里冷却，气缸可以保持较热以减少耗热。博尔顿和瓦特把往复运动变成转动，使同一台蒸汽机能带动多台生产机器。",
+      "impact": "有燃料、用水与设备条件的地方，工厂选址多了一种可能。工场也要有人供汽、照管传动和检修，让动力连续交给机台。",
+      "evidence": "专利说明如何分开冷凝，索霍工场实物则保存旋转输出方案。燃料和选址效果要结合不同厂址考察。",
+      "links": [
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788-beam-engine-steam-engine",
+          "label": "英国科学博物馆群藏博尔顿与瓦特旋转式蒸汽机 ↗",
+          "source": "watt-engine-original-1"
+        },
+        {
+          "url": "https://collection.powerhouse.com.au/object/119115",
+          "label": "专利实物｜澳大利亚动力博物馆所藏独立冷凝器说明 ↗",
+          "source": "watt-engine-parallel-record"
+        },
+        {
+          "url": "technique-ledger.html#machine",
+          "label": "看动力设备与机台交接"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#installation",
+          "label": "今可对读 · 锅炉与动力设备运行、机修",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "lowell",
+      "date": "1830 年代",
+      "place": "美国马萨诸塞州 · 洛厄尔",
+      "title": "工厂钟也安排了女工的日常",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "writing",
+        "industry",
+        "trade"
+      ],
+      "trails": [
+        "textile"
+      ],
+      "method": "公司把动力厂房、工位和宿舍组织在一起。机器连续运转，需要按班到岗。",
+      "impact": "年轻女工能获得工资，也须应对长工时和宿舍规则。1830 年代工人曾因降薪和住宿费等组织抗议。 厂房里的女工和种植园里的奴隶劳动同属一条棉布供应链，却受到不同的工时、收入和人身制度约束。",
+      "evidence": "工人请愿、罢工记录和棉花贸易资料回答不同的问题，不能据某次行动概括全部厂史。",
+      "links": [
+        {
+          "url": "https://www.nps.gov/articles/000/early-strikes-in-lowell.htm",
+          "label": "美国国家公园管理局 · 女工与罢工 ↗",
+          "source": "lowell-original-1"
+        },
+        {
+          "url": "https://www.uml.edu/tsongas/resources/remote-learning-resources/slavery-cotton.aspx",
+          "label": "独立档案教育资料｜麻省大学洛厄尔工业史中心的棉花与奴隶制 ↗",
+          "source": "lowell-parallel-record"
+        },
+        {
+          "url": "textile.html#lowell",
+          "label": "看工厂里和工厂外的生活"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "textile-handoff.html#roles",
+          "label": "今可对读 · 纺织生产与班组组织",
+          "class": "case-industry"
+        },
+        {
+          "url": "https://www.nps.gov/lowe/learn/historyculture/southern-ties-northern-gospels.htm",
+          "label": "美国国家公园管理局｜洛厄尔与南方原棉 ↗",
+          "source": "lowell-cotton-records"
+        }
+      ]
+    },
+    {
+      "id": "factory-act-1833",
+      "year": 1833,
+      "date": "1833 年通过工厂法",
+      "place": "英国 · 纺织工厂及工厂督察",
+      "title": "机台要连续转，也要有人检查工时",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "textile",
+        "machine"
+      ],
+      "method": "机器工厂可按钟表、班次和工位集中生产。英国 1833 年《工厂法》约束部分纺织厂使用童工的年龄和工时，并安排督察。",
+      "impact": "监管把检查职责交给厂外人员。工人家庭、厂主与监督者都要面对工时变化，家庭收入和实际执行情况仍因工种和地区而异。",
+      "evidence": "英国档案馆的法令文本记录规则，1839 年议会记录讨论执行问题。出台规定和每一家厂照办是两份不同的证据。",
+      "links": [
+        {
+          "url": "https://cdn.nationalarchives.gov.uk/documents/education/factory-actdoc.pdf#page=2",
+          "label": "英国国家档案馆｜1833 年《工厂法》原文 ↗",
+          "source": "factory-act-1833-1"
+        },
+        {
+          "url": "https://hansard.parliament.uk/commons/1839-07-01/debates/2dda19b9-e7d4-4cf0-9374-41c28d0dcf52/Factories",
+          "label": "英国议会记录｜1839 年工厂问题辩论 ↗",
+          "source": "factory-act-1833-2"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "date": "1858 年起",
+      "place": "英国伦敦 · 排污工程",
+      "title": "一家排水，变成全城要接起来的网",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "housing",
+        "industry"
+      ],
+      "trails": [
+        "water",
+        "food-health"
+      ],
+      "method": "人口与家庭用水增加后，市政组织修砖拱主管、泵站，让排水进入大型工程。",
+      "impact": "住宅卫生开始依赖跨户设施与维护。工程需要砖工、掘工、泵站值守等接力。",
+      "evidence": "工程师自述可核对设计目的，与馆藏地图互看；疾病减少有多种影响因素。",
+      "links": [
+        {
+          "url": "https://www.londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/",
+          "label": "伦敦博物馆 · 地图与工程资料 ↗",
+          "source": "london-original-1"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/On_the_metropolitan_system_of_drainage%2C_and_the_interception_of_the_sewage_from_the_river_Thames_%28microform%29%3B_%28IA_onmetropolitansy00baza%29.pdf",
+          "label": "工程师原文｜Bazalgette 的截污和排水方案 ↗",
+          "source": "london-parallel-record"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#water",
+          "label": "生活线·用水与清洁",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#utilities",
+          "label": "今可对读 · 市政排水施工与管网维护",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "bessemer",
+      "date": "1865 年试验转炉",
+      "place": "英国巴罗因弗内斯 · 巴罗钢铁厂",
+      "title": "炼钢从少量加工走到转炉批量生产",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "铁路等行业消耗大量钢材。贝塞麦法用空气吹过铁水，使碳等成分氧化，以较快的节奏得到一炉钢。原料成分和终点判断会影响成品。",
+      "impact": "大批钢材让铁路等工程更容易持续采购，也让炼钢工序分出供料、炉前操作、成分检验与后道轧制。",
+      "evidence": "专利记下空气吹炼的办法，1865 年转炉为另一处现场实物。两个材料分别说明方案和实践。",
+      "links": [
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co19568",
+          "label": "英国科学博物馆群藏 1865 年贝塞麦试验转炉 ↗",
+          "source": "bessemer-original-1"
+        },
+        {
+          "url": "https://patents.google.com/patent/US16083A/en",
+          "label": "专利｜美国专利 US16083，1856 年 ↗",
+          "source": "bessemer-parallel-record"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#quality",
+          "label": "今可对读 · 炉前冶炼、材料取样与检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "telegraph-atlantic",
+      "date": "1865–1866 年",
+      "place": "法国巴黎与北大西洋 · 电报协定及海缆",
+      "title": "消息先于船抵达，还得能在多地交接",
+      "region": [
+        "cross",
+        "europe",
+        "americas"
+      ],
+      "skills": [
+        "trade",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "info"
+      ],
+      "method": "跨境通信需要线路和共同的转发规则。1865 年巴黎协定处理国际电报的协作，1866 年跨大西洋海缆则为欧美电报提供了较持久的物理线路。",
+      "impact": "能使用电报的商社、新闻机构和政府可更快获知远方消息。报务、收发转递、线缆铺设和故障检修逐渐成为专门工作。",
+      "evidence": "国际电信联盟藏巴黎协定及业务规则原件影印，英国科学博物馆群藏 1866 年海缆宣传印页。两件史料各自说明制度与线路，普通家庭能否用得起要另查资费与使用记录。",
+      "links": [
+        {
+          "url": "https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.1.43.fr.200.pdf#page=2",
+          "label": "国际电信联盟藏 1865 年电报协定原文 ↗",
+          "source": "telegraph-atlantic-original-1"
+        },
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8062899/the-atlantic-telegraph-broadsheet-1866",
+          "label": "英国科学博物馆群藏 1866 年海缆印页 ↗",
+          "source": "telegraph-atlantic-original-2"
+        },
+        {
+          "url": "everyday-skills.html#postal",
+          "label": "对读邮递中的收寄与转运"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 报务、通信线路施工与维护"
+      ]
+    },
+    {
+      "id": "yangshi-lei",
+      "date": "1874 年初 · 清同治末",
+      "place": "北京圆明园 · 九洲清晏殿拟修",
+      "title": "用能揭顶的烫样审看室内方案",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "housing",
+        "tools"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "重修九洲清晏殿时，样式房留下草图和能打开看内部的缩尺模型。把图样、烫样与宫廷旨意并读，可以追到调整窗户和室内隔断的方案。",
+      "impact": "审看方案的人可以在开工前指出想改的位置。画图、做样与审定因此有了先后，后续工匠也可以照着确定的部位讨论怎样施工。",
+      "evidence": "图纸、烫样与旨意档可以区分画案和模型，不能单靠模型判断是否按图竣工。",
+      "links": [
+        {
+          "url": "https://www.dpm.org.cn/Uploads/File/2019/09/19/u5d82f1895f692.pdf#page=2",
+          "label": "故宫博物院 · 烫样及样式雷原图研究 ↗",
+          "source": "yangshi-lei-original-1"
+        },
+        {
+          "url": "https://www.mhymy.com/dasl/ysltd/11901.html",
+          "label": "图纸实物｜九洲清晏总平面图（二）著录 ↗",
+          "source": "yangshi-lei-parallel-record"
+        },
+        {
+          "url": "structures.html#scale-model",
+          "label": "对读模型与图档"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#installation",
+          "label": "今可对读 · 图纸、施工与验收的交接",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "public-electricity",
+      "date": "1882 年投运",
+      "place": "美国纽约 · 珍珠街电站",
+      "title": "灯泡要成为日常照明，先得把电送到用户",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "industry",
+        "energy"
+      ],
+      "trails": [
+        "energy"
+      ],
+      "method": "试验室能点亮灯，只解决了发光。珍珠街商业电站把集中发电、线路和用户端照明接在一起，向附近街区供应电力。",
+      "impact": "接入的店铺和办公室可以持续购买照明服务。发电值守、线路铺设、室内安装与故障维修也成为不同的工作。",
+      "evidence": "博物馆另列早期供电宣传和用户材料，可与投运史实对照。街区接入时间与各住宅消费水平仍需地方账册。",
+      "links": [
+        {
+          "url": "https://www.nps.gov/edis/learn/historyculture/edison-biography.htm",
+          "label": "美国国家公园管理局 · 门洛帕克与珍珠街供电史料 ↗",
+          "source": "public-electricity-original-1"
+        },
+        {
+          "url": "https://americanhistory.si.edu/lighting/19thcent/promo19.htm",
+          "label": "档案展陈｜史密森学会的珍珠街供电用户材料 ↗",
+          "source": "public-electricity-parallel-record"
+        },
+        {
+          "url": "everyday-skills.html#lighting-electric",
+          "label": "对读 1879 年的电灯演示"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#installation",
+          "label": "今可对读 · 电站运行、线路施工与用户电工",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "dianshizhai",
+      "year": 1884,
+      "date": "1884 年创刊",
+      "place": "上海 · 申报馆《点石斋画报》",
+      "title": "把图与时事排进可定期发行的画报",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "industry",
+        "trade"
+      ],
+      "trails": [
+        "print"
+      ],
+      "method": "石印配合绘图、排版和编辑，使印本能把图像与题解成组复制。画报按期结集，把同一幅图交给更广的读者。",
+      "impact": "画工观察或转译新闻，编辑决定材料和版面，印工稳住每期复制。城市读者可以用图像和简短文字讨论新闻。",
+      "evidence": "展览保存画报和印刷资料，MIT 图像研究另按创刊号分析。画面有作者选择，不能当作事件的照片或直接证明销量。",
+      "links": [
+        {
+          "url": "https://www.publishingmuseum.net/exhibition/71.html",
+          "label": "中国近现代新闻出版博物馆｜点石斋画报展藏品 ↗",
+          "source": "dianshizhai-1"
+        },
+        {
+          "url": "https://opencw.aprende.org/OcwExport/Akamai/21f/21f.027/dianshizhai/dsz_essay01.pdf#page=7",
+          "label": "MIT Visualizing Cultures｜1884 年创刊号图像分析 ↗",
+          "source": "dianshizhai-2"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "sanitary-earthenware",
+      "date": "1884–1888 年",
+      "place": "英国斯塔福德郡 · 特怀福德的卫生陶器",
+      "title": "把包在木柜里的便器改成独立陶件",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "industry",
+        "housing",
+        "tools"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "1884 年，特怀福德推出独立式陶质便器 Unitas。英国国家档案馆还保存这家厂商在 1888 年登记的另一款冲洗式便器图。",
+      "impact": "器身露出后，原先木柜内难看见的位置更容易检查与清洁。不同款式也把陶器的造型和接入给排水的使用要求放到了同一件产品上。",
+      "evidence": "注册图写设计主张，博物馆中的独立卫生器具及沿革可比对结构。真实使用仍要看住户和维修资料。",
+      "links": [
+        {
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/business-finance-and-innovation/toilet-design/",
+          "label": "英国国家档案馆 · 便器注册图 COPY 1/927 ↗",
+          "source": "sanitary-earthenware-original-1"
+        },
+        {
+          "url": "https://blog.sciencemuseum.org.uk/a-flushing-story/",
+          "label": "馆藏研究｜英国科学博物馆群的便器演变 ↗",
+          "source": "sanitary-earthenware-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "#ceramic-production",
+          "label": "今可对读 · 卫生陶瓷设计与检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "shanghai",
+      "date": "约 1890 年起",
+      "place": "中国上海 · 机器织布局及后继厂",
+      "title": "工厂开始按原料、机器、班组和账表运行",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "industry",
+        "trade"
+      ],
+      "trails": [
+        "textile"
+      ],
+      "method": "沿江厂房定期处理原棉、纱线和布匹，也要进设备、管成本、发工资。",
+      "impact": "工厂带来按班组工作和城市就业。史料能追培训、工伤、工资和工会活动。 经元善筹办时已按女工负责多少台机器盘算用工，生产分工和报酬由此可以用工账再追查。",
+      "evidence": "企业档案目录可追账册与名册，史语所研究据文字资料辨析筹办、开工和产业扩展的时间。",
+      "links": [
+        {
+          "url": "https://www.shda.gov.cn/daly/gczn/202509/t20250919_74642.html",
+          "label": "上海纺织企业档案指南 ↗",
+          "source": "shanghai-original-1"
+        },
+        {
+          "url": "https://www11.ihp.sinica.edu.tw/storage/w2_file/4188PGwWYci.pdf#page=9",
+          "label": "研究｜中央研究院史语所对 1890 年投产的档案分析 ↗",
+          "source": "shanghai-parallel-record"
+        },
+        {
+          "url": "textile.html#shanghai",
+          "label": "读上海纺织现场"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "textile-handoff.html#roles",
+          "label": "今可对读 · 纺织生产、批次管理与验布",
+          "class": "case-industry"
+        },
+        {
+          "url": "https://yangtze.silkroadinfo.org.cn/2017/1/20/20170120104635.pdf#page=2",
+          "label": "戴鞍钢｜经元善关于织布局女工用工的记载 ↗",
+          "source": "shanghai-employment-memo"
+        }
+      ]
+    },
+    {
+      "id": "reinforced-concrete",
+      "date": "1905 年",
+      "place": "美国底特律 · 帕卡德汽车厂第 10 厂房",
+      "title": "用钢筋混凝土框架给车间留出更多窗面",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "housing",
+        "industry"
+      ],
+      "trails": [
+        "water"
+      ],
+      "method": "建筑师阿尔伯特·卡恩与工程师朱利叶斯·卡恩合作设计新厂房，采用朱利叶斯开发的钢筋混凝土体系。框架让柱间距离可增大，外墙也能留更多空间开窗。",
+      "impact": "车间能得到更多自然光，柱子的位置也影响设备怎么摆。建筑布置、结构体系和专用加固件的供给，要从设计阶段就互相核对。",
+      "evidence": "美国历史工程记录整理了两人的合作、结构与采光特点。实际施工班组怎样交接，以及工人的使用感受，还须工地记录和当事人材料。",
+      "links": [
+        {
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3300/ca3339/data/ca3339data.pdf#page=26",
+          "label": "美国国会图书馆 · 厂房设计与采光档案 ↗",
+          "source": "reinforced-concrete-original-1"
+        },
+        {
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/mo/mo1900/mo1991/data/mo1991data.pdf#page=17",
+          "label": "美国历史工程记录 · 卡恩混凝土体系 ↗",
+          "source": "reinforced-concrete-original-2"
+        },
+        {
+          "url": "#trail-water",
+          "label": "串读·营造与水利",
+          "class": "case-route"
+        },
+        {
+          "url": "skills-handoff.html#roles",
+          "label": "今可对读 · 建筑、安装与运行的交接",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "bakelite",
+      "year": 1907,
+      "date": "1907 年试验，1909 年美国专利",
+      "place": "美国 · 贝克兰与早期塑料",
+      "title": "把易成形的材料用于绝缘外壳",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy",
+        "energy"
+      ],
+      "method": "电器需要耐热、绝缘又便于制造的部件。早期酚醛类塑料可在受控条件下成形，适合一些开关、把手和电气部件。",
+      "impact": "设计者可以把绝缘、握持和外观一起考虑。批量生产随之需要模具、成形与电气检验的配合。",
+      "evidence": "贝克兰的专利给出权利主张，史密森档案保有实物材料和实验文稿。哪种应用何时进入家庭，要另查商品和使用记录。",
+      "links": [
+        {
+          "url": "https://patents.google.com/patent/US942699A",
+          "label": "美国专利 US942699｜早期酚醛材料文件 ↗",
+          "source": "bakelite-1"
+        },
+        {
+          "url": "https://sirismm.si.edu/EADpdfs/NMAH.AC.0005.pdf",
+          "label": "史密森学会｜贝克兰实验与产业文书档案 AC.0005 ↗",
+          "source": "bakelite-2"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "food-pasteurization",
+      "date": "1907–1914 年",
+      "place": "美国纽约 · 谢菲尔德乳品厂",
+      "title": "把散装牛奶的卫生问题带进加工流程",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "food",
+        "industry"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "牛奶进入城市后要经历收运、处理和分装。谢菲尔德工厂把巴氏处理纳入工厂流程，让处理和灌装能够分段组织并持续运行。",
+      "impact": "城市消费者更有条件买到经过受控处理的瓶装奶。乳品厂要把原料验收、设备操作、灌装与卫生检验交给不同工位。",
+      "evidence": "农业部公报可对照当时的乳品加工厂房布局，国会图书馆的工程档案记录谢菲尔德厂，实际安全成效另需公共卫生数据。",
+      "links": [
+        {
+          "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1600/ny1699/data/ny1699data.pdf#page=18",
+          "label": "美国国会图书馆 · 乳品厂工程档案原件 ↗",
+          "source": "food-pasteurization-original-1"
+        },
+        {
+          "url": "https://archive.org/details/citymilkplants00kell",
+          "label": "同期工程资料｜美国农业部 1920 年乳厂设计公报第 849 号 ↗",
+          "source": "food-pasteurization-parallel-record"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#quality",
+          "label": "今可对读 · 乳品加工、灌装与质量检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "toyoda",
+      "date": "1924 年",
+      "place": "日本 · 丰田 G 型自动织机",
+      "title": "纬纱要续上，织机可以少停一次",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "textile",
+        "machine"
+      ],
+      "method": "在织机运行时换梭补纬，减少人工停机再开动。",
+      "impact": "车间更倚赖备料、观察断线和维护设备。机器专利还可以跨国许可。",
+      "evidence": "保留下来的试验织机能和厂史比对。馆藏机经过长期使用及部件更换。",
+      "links": [
+        {
+          "url": "https://www.toyota-industries.com/company/history/toyoda_sakichi/",
+          "label": "丰田自动织机档案 ↗",
+          "source": "toyoda-original-1"
+        },
+        {
+          "url": "https://db.kahaku.go.jp/exh/detail?cls=col_z1_01&pkey=1747327",
+          "label": "另一馆藏｜日本国立科学博物馆的 G 型试验织机 ↗",
+          "source": "toyoda-parallel-record"
+        },
+        {
+          "url": "textile.html#toyoda",
+          "label": "在纺织线上比较自动换梭"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#textile-chain",
+          "label": "今可对读 · 织机操作与设备维护",
+          "class": "case-industry"
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "id": "nc",
+      "date": "1952 年",
+      "place": "美国 · MIT 数控铣床",
+      "title": "用纸带把图纸要求交给机床",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "machine",
+        "info"
+      ],
+      "method": "把所需加工路径转成数值，由穿孔纸带传给控制系统，机床执行运动。",
+      "impact": "机工工作扩展到准备指令、装夹和验尺寸。图纸与实际部件之间多了一道可保存的信息。",
+      "evidence": "MIT 资料记录 1952 年演示；劳工部门后续报告适合比较普及与分工，距离原型已逾十年。",
+      "links": [
+        {
+          "url": "https://cdn.libraries.mit.edu/dissemination/diponline/AC0069_NewReleases/NewsRelease_1950/AC0069_1952/AC0069_195208_005.pdf#page=1",
+          "label": "MIT 原始档案 ↗",
+          "source": "nc-original-1"
+        },
+        {
+          "url": "https://fraser.stlouisfed.org/files/docs/publications/bls/bls_1437_1965.pdf#page=20",
+          "label": "独立政府研究｜美国劳工统计局第 1437 号报告 ↗",
+          "source": "nc-parallel-record"
+        },
+        {
+          "url": "modern-trades.html#metal",
+          "label": "看今天的车工和装配"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#metal",
+          "label": "今可对读 · 数控加工与尺寸检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "pharmacopoeia",
+      "date": "1953 年首版",
+      "place": "中国 · 《中华人民共和国药典》",
+      "title": "让不同药厂和检验机构按同一套质量要求交接",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "food",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "同名药品由不同厂商生产时，采购和检验需要共同依据。首版《中国药典》颁布后，品种标准与检验要求随新版继续更新。",
+      "impact": "采购、生产、质量检验和监管可以对照共同文件。药厂的生产操作、实验室检验与合格放行有了更明确的职责接口。",
+      "evidence": "日本国立国会图书馆有 1953 年纸本馆藏记录，药品监管部门的回顾记载这一首版，后续药典公告可对读标准怎样更新。药品实际合格率须另看检验记录。",
+      "links": [
+        {
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000912907",
+          "label": "日本国立国会图书馆藏 1953 年版《中国药典》 ↗",
+          "source": "pharmacopoeia-original-1"
+        },
+        {
+          "url": "https://yjj.beijing.gov.cn/yjj/zwgk20/gg17/1694968/index.html",
+          "label": "药品监管部门档案 · 首版药典 ↗",
+          "source": "pharmacopoeia-original-2"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202503/26/525844/article.html",
+          "label": "国家药监局与国家卫健委 · 2025 年版颁布公告 ↗",
+          "source": "pharmacopoeia-original-3"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 药品生产、质量检验与放行审核"
+      ]
+    },
+    {
+      "id": "container",
+      "date": "1956 年试航 · 其后规格协调",
+      "place": "北美、欧洲与跨洋运输",
+      "title": "把清点货物和换车换船集中到箱体",
+      "region": [
+        "cross",
+        "americas",
+        "europe"
+      ],
+      "skills": [
+        "trade",
+        "industry"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "Ideal-X 试航带 58 只箱。现代箱能按通用接口吊装，避免货物在船和陆运之间逐件重装。",
+      "impact": "货物可以更便捷地在不同运输方式间交接。机械化改变码头岗位，并产生新的劳工谈判。",
+      "evidence": "试航数据有据，码头、铁路和各地标准的配套时间不同。",
+      "links": [
+        {
+          "url": "https://americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront",
+          "label": "史密森尼 · 港口工料与运输史 ↗",
+          "source": "container-original-1"
+        },
+        {
+          "url": "https://www.iso.org/files/live/sites/isoorg/files/about%20ISO/docs/en/Friendship_among_equals.pdf#page=40",
+          "label": "国际标准化组织档案 ↗",
+          "source": "container-original-2"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#logistics",
+          "label": "今可对读 · 港口装卸、承运与仓储",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "dongyang-bamboo",
+      "date": "1958–1978 年",
+      "place": "浙江东阳 · 木雕与竹编工艺厂",
+      "title": "编篾的人进了车间，和木雕工同厂做活",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "bamboo"
+      ],
+      "method": "东阳竹编从生产合作社进入工艺厂，1958 年设有竹编车间。非遗项目档案记载，竹编与木雕在这一时期共同生产、相互交流。",
+      "impact": "工艺厂把不同手艺人组织到同一处。竹编工除了做篮筐，对立体陈设怎样造型、装饰，也能与木雕工交换办法。",
+      "evidence": "老字号档案能核对合作社、工厂沿革和竹编车间，非遗名录能说明两门工艺同厂。车间逐件怎样分工、工人如何计酬，还须查原厂记录。",
+      "links": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b371c75752a84c94a2fd989b6184f58b",
+          "label": "商务部老字号数字博物馆 · 建厂与竹编车间 ↗",
+          "source": "dongyang-bamboo-original-1"
+        },
+        {
+          "url": "https://www.ihchina.cn/art/detail/id/14074.html",
+          "label": "国家级非遗档案 · 东阳竹编与木雕同厂 ↗",
+          "source": "dongyang-bamboo-original-2"
+        },
+        {
+          "url": "#trail-bamboo",
+          "label": "串读·竹编",
+          "class": "case-route"
+        },
+        {
+          "url": "bamboo.html#quxian",
+          "label": "今可对读 · 设计、备料与编织",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "chip",
+      "date": "1958–1960 年",
+      "place": "北美 · 早期集成电路",
+      "title": "把分开的电子元件集成到材料片上",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy",
+        "info"
+      ],
+      "method": "从基尔比的早期原型到仙童的平面硅集成电路，元件在同一片材料上制造。",
+      "impact": "可重复的工艺为电子产品量产提供基础，生产岗位也逐渐分出器件制造、封装与测试。",
+      "evidence": "馆藏原型与计算机历史博物馆的平面工艺记录分别说明集成构想和制造路线，不能从一件样品代表全部量产。",
+      "links": [
+        {
+          "url": "https://www.computerhistory.org/siliconengine/first-planar-integrated-circuit-is-fabricated/",
+          "label": "计算机历史博物馆 · 平面集成电路 ↗",
+          "source": "chip-original-1"
+        },
+        {
+          "url": "https://americanhistory.si.edu/collections/object/nmah_689592",
+          "label": "馆藏｜史密森学会基尔比早期集成电路原型 ↗",
+          "source": "chip-parallel-record"
+        },
+        {
+          "url": "modern-trades.html#quality",
+          "label": "看精密装调与质检"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 半导体器件制造、封装与测试"
+      ]
+    },
+    {
+      "id": "unimate",
+      "year": 1961,
+      "date": "1961 年装上线",
+      "place": "美国新泽西 · 通用汽车工厂",
+      "title": "把重复而费力的搬运交给机械臂",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "machine",
+        "info"
+      ],
+      "method": "固定工位的零件搬运要能反复执行。早期工业机器人把一组动作写进控制程序，使取放零件与其他工位的节拍接上。",
+      "impact": "现场要有人校对动作、设安全范围和处理停机。原来亲手搬的工作，可以分成操作、调试、程序修改和设备维修。",
+      "evidence": "专利说明可编程传递装置，亨利·福特博物馆收藏实际装过线的设备。一个工厂的例子不能衡量各行业的就业变化。",
+      "links": [
+        {
+          "url": "https://www.thehenryford.org/collections/explore/artifact/183434",
+          "label": "亨利·福特博物馆｜1961 年 Unimate 实物 76.115.1 ↗",
+          "source": "unimate-1"
+        },
+        {
+          "url": "https://patents.google.com/patent/US2988237A",
+          "label": "美国专利局｜Devol 程序控制搬运装置 US2988237 ↗",
+          "source": "unimate-2"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "retail-barcode",
+      "date": "1973–1974 年",
+      "place": "美国零售业 · 通用商品代码",
+      "title": "从包装读出商品是谁，再查价结账",
+      "region": [
+        "americas"
+      ],
+      "skills": [
+        "trade",
+        "industry"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "美国零售行业在 1973 年选定通用商品编码方案。1974 年，俄亥俄州特洛伊一家超市扫描了印有 UPC 的口香糖包装。系统读出商品识别号，再匹配商品资料。",
+      "impact": "收银员可以按扫描结果结算。同一标识后来可以进入补货和仓储记录，需要有人维护商品资料，也需要有人复核错码和账物不符。",
+      "evidence": "GS1 的标准沿革和博物馆展品可核对试用发生在何时、用什么商品。一次扫描无法判断各地何时普及和实际节省多少时间。",
+      "links": [
+        {
+          "url": "https://support.gs1.org/support/solutions/articles/43000734073-gs1-historical-timeline",
+          "label": "GS1 · 1973 年方案及 1974 年扫描档案 ↗",
+          "source": "retail-barcode-original-1"
+        },
+        {
+          "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_1345835?print=yes",
+          "label": "史密森学会 · 馆藏口香糖包装 ↗",
+          "source": "retail-barcode-original-2"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#log-barcode",
+          "label": "今可对读 · 门店结算、补货与仓库收发",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "hokulea",
+      "year": 1976,
+      "date": "1976 年夏威夷至塔希提航次",
+      "place": "太平洋 · Hōkūleʻa 双体远航舟",
+      "title": "用星、浪和航向记忆组织远航",
+      "region": [
+        "oceania",
+        "cross"
+      ],
+      "skills": [
+        "tools",
+        "housing",
+        "trade"
+      ],
+      "trails": [
+        "trade"
+      ],
+      "method": "为实践海上导航，团队造双体舟，并由密克罗尼西亚导航者 Mau Piailug 带航，结合星位、浪向和日常观察判断进路。",
+      "impact": "造舟、备粮、掌舵和导航要共同交接。航行也让太平洋社区能以带教和实航保存知识，而不只靠文字转述。",
+      "evidence": "航海参与者记录 1976 年路线，史密森的太平洋舟船藏品可作结构比较。不同复造舟选用的材料和工艺各异，现代实航说明一套导航技艺可怎样运行，不能复原每次古代航次。",
+      "links": [
+        {
+          "url": "https://archive.hokulea.com/holokai/1976/ben_finney.html",
+          "label": "航海参与者 Ben Finney｜1976 年航程记录 ↗",
+          "source": "hokulea-1"
+        },
+        {
+          "url": "https://naturalhistory.si.edu/research/anthropology/programs/recovering-voices/outreach/news-research-updates/canoe-collections-pacific-islands",
+          "label": "史密森自然史博物馆｜太平洋独木舟藏品 ↗",
+          "source": "hokulea-2"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "foundry",
+      "date": "1987 年",
+      "place": "中国台湾新竹 · 集成电路代工",
+      "title": "芯片设计与制造可由不同公司完成",
+      "region": [
+        "east",
+        "cross"
+      ],
+      "skills": [
+        "trade",
+        "industry"
+      ],
+      "trails": [
+        "info"
+      ],
+      "method": "专业代工厂按客户设计组织制造，客户可以专注设计。",
+      "impact": "专门工艺、昂贵设备和制造经验可以服务多家公司，也让产业依赖跨企业的规格和验证。",
+      "evidence": "台积电公司材料记录代工定位，工研院档案另提供技术组织与人员背景；客户间的实际交接细节仍需图档和工艺记录。",
+      "links": [
+        {
+          "url": "https://www.tsmc.com/english/aboutTSMC",
+          "label": "台积电公司档案 ↗",
+          "source": "foundry-original-1"
+        },
+        {
+          "url": "https://itritoday.itri.org/114/content/en/unit_01-2.html",
+          "label": "原参与机构档案｜台湾工研院半导体产业项目史 ↗",
+          "source": "foundry-parallel-record"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 芯片设计、晶圆制造与测试"
+      ]
+    },
+    {
+      "id": "laser-typesetting",
+      "date": "1987 年 5 月",
+      "place": "中国 · 《经济日报》与华光照排",
+      "title": "把整版排版和修改移到计算机上",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "print"
+      ],
+      "method": "《经济日报》用华光汉字激光照排系统在计算机上处理字形与版面，再用激光输出可供后道制版的胶片。",
+      "impact": "编辑改稿可以回到屏幕调整，排版交接转向文件和校样。出报前仍需要有人核对文字、图表与版序，读者最后拿到的仍是一张印好的报纸。",
+      "evidence": "北大保存原铅版和胶片，报社的记录能说明应用和后续改进，两者不能代替各报馆的转型档案。",
+      "links": [
+        {
+          "url": "https://news.pku.edu.cn/ztrd/bwcxljsm/34c5d334bac9409082bf9cdaa66a5d78.htm",
+          "label": "北大王选所 · 铅版与照排胶片展品记录 ↗",
+          "source": "laser-typesetting-original-1"
+        },
+        {
+          "url": "https://www.ce.cn/about/jjrb/xs/200507/20/t20050720_4233566.shtml",
+          "label": "用户档案｜《经济日报》印刷厂变迁 ↗",
+          "source": "laser-typesetting-parallel-record"
+        },
+        {
+          "url": "technique-ledger.html#pub-laser",
+          "label": "看照排怎样交给后道印刷"
+        },
+        {
+          "url": "#trail-print",
+          "label": "串读·造纸与印刷",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#pub-digital",
+          "label": "今可对读 · 印前制作、数字出样与印后核验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "steel-continuous",
+      "date": "1989 年投产",
+      "place": "美国克劳福兹维尔 · 纽柯薄板坯生产线",
+      "title": "把铸出板坯和轧成钢板连起来",
+      "region": [
+        "americas",
+        "europe",
+        "cross"
+      ],
+      "skills": [
+        "tools",
+        "industry"
+      ],
+      "trails": [
+        "metallurgy"
+      ],
+      "method": "钢坯经传统流程要转运并重新加热。纽柯与设备商把薄板坯连铸接到连续生产线上，铸坯经均热后直接进入精轧。",
+      "impact": "下游可以连续拿到规格一致的板卷，产线减少了一些中间加热和搬运。铸机、轧机、自动化与质量岗位也得一起处理节奏和缺陷。",
+      "evidence": "设备商和使用企业分别记录投产，节能幅度、合格率仍需与工厂实测条件对照。",
+      "links": [
+        {
+          "url": "https://live.cdn.cms.sms-group.com/SMS_group_website/DataStorage/13_whitepapers/SMS_insights_2025_1.pdf#page=8",
+          "label": "SMS 工程档案 · 薄板坯连铸连轧项目 ↗",
+          "source": "steel-continuous-original-1"
+        },
+        {
+          "url": "https://nucor.com/company/history/",
+          "label": "使用企业档案｜纽柯首条薄板坯产线的投产记录 ↗",
+          "source": "steel-continuous-parallel-record"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#automation",
+          "label": "今可对读 · 连铸、轧制、产线自动化与质检",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "utility-power",
+      "date": "1989–1990 年分期投运",
+      "place": "中国 · 葛洲坝至上海南桥",
+      "title": "用远距离输电把两地电网接起来",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "industry",
+        "energy"
+      ],
+      "trails": [
+        "energy"
+      ],
+      "method": "发电地和用电中心相隔上千公里。葛南工程在两端换流站转换交流和直流，经高压直流线路把电送到上海，并由调度安排输送功率。",
+      "impact": "跨区送电给上海的居民和工商业增加了供电来源。发电、换流站运行、线路巡检、继电保护和调度需要分工协作。",
+      "evidence": "国家能源局可靠性报告分别列出两极的投运日期。国网上海电力的工程回顾可追项目路线与供电贡献，某户何时用上电仍须结合供电档案。",
+      "links": [
+        {
+          "url": "https://www.nea.gov.cn/dowm/kekaoxingbaogao2017.pdf#page=131",
+          "label": "国家能源局 · 葛南两极投运记录 ↗",
+          "source": "utility-power-original-1"
+        },
+        {
+          "url": "https://www.sheitc.sh.gov.cn/djjcdt/20231222/4be7076e5dd64708be0a1c8bbb9412d5.html",
+          "label": "国网上海电力 · 葛南直流与南桥换流站 ↗",
+          "source": "utility-power-original-2"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "modern-trades.html#installation",
+          "label": "今可对读 · 电力调度、换流站值守与线路运维",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "lithium-ion",
+      "year": 1991,
+      "date": "1991 年商业化",
+      "place": "日本 · 早期锂离子电池",
+      "title": "小设备的供电可以反复充用",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "industry",
+        "energy",
+        "tools"
+      ],
+      "trails": [
+        "energy",
+        "metallurgy"
+      ],
+      "method": "便携设备既需要储电，又受重量和体积约束。可反复充电的锂离子电池把材料研发、成组制造和使用管理联系起来。",
+      "impact": "相机等便携设备有了可重复使用的电源。生产与售后分别需要材料工程、性能检测、充放电管理和回收处理。",
+      "evidence": "诺贝尔奖技术背景与电池开发参与者的早期回顾都讨论原型与商业化的区别。原料、循环寿命和安全表现需按电池型号与试验条件判断。",
+      "links": [
+        {
+          "url": "https://www.nobelprize.org/uploads/2019/10/advanced-chemistryprize2019-2.pdf#page=10",
+          "label": "诺贝尔奖化学奖技术背景｜锂离子电池 ↗",
+          "source": "lithium-ion-1"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7215417/",
+          "label": "研究者技术史｜Brief History of Early Lithium-Battery Development ↗",
+          "source": "lithium-ion-2"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-metallurgy",
+          "label": "串读·冶金与材料",
+          "class": "case-route"
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "id": "kenya-ixp",
+      "year": 2002,
+      "date": "2002 年运行资料",
+      "place": "肯尼亚内罗毕 · 本地互联网交换节点",
+      "title": "本地的网络流量可以在本地交接",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "writing",
+        "industry",
+        "trade"
+      ],
+      "trails": [
+        "info",
+        "machine",
+        "trade"
+      ],
+      "method": "不同网络之间要交换连接。建立本地交换节点，让参加的网络能在本地送交互相访问的流量，并统一处理接入和故障通报。",
+      "impact": "运营商、机房和网络运维有了新的交接任务。对使用者，效果可能体现在访问本地服务的时延和可用性。",
+      "evidence": "NSRC 保存 2002 年运行通信，后期影响研究记录接入和流量变化。不能从一个节点推算全国用户的价格和访问质量。",
+      "links": [
+        {
+          "url": "https://nsrc.org/db/lookup/report.php?fromISO=KE&id=1019656561967%3A488869631",
+          "label": "NSRC｜2002 年肯尼亚网络互联通信档案 ↗",
+          "source": "kenya-ixp-1"
+        },
+        {
+          "url": "https://www.opensocietyfoundations.org/uploads/578437ee-f61e-4c94-a7e2-2ae9397e2257/ixp-impact-20090801.pdf#page=20",
+          "label": "独立研究报告｜肯尼亚互联网交换节点的影响 ↗",
+          "source": "kenya-ixp-2"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        }
+      ]
+    },
+    {
+      "id": "bangladesh",
+      "date": "2003–2018 年项目",
+      "place": "孟加拉乡村",
+      "title": "小型太阳能需要安装和日后养护",
+      "region": [
+        "south"
+      ],
+      "skills": [
+        "industry",
+        "energy"
+      ],
+      "trails": [
+        "energy"
+      ],
+      "method": "电网不易及时服务的乡村以家用光伏、小额融资与本地组织安装结合。",
+      "impact": "项目带来照明和手机充电，也形成乡村安装与维护工作。参与者报告记约 410 万套。",
+      "evidence": "项目方年报给出实施记录，世界银行报告提供分地区调查和项目总结；样本之外的长期维修情况须另查。",
+      "links": [
+        {
+          "url": "https://documents1.worldbank.org/curated/en/099352108302226093/pdf/IDU0f079d07805b72042b409168055fd585a8492.pdf#page=1",
+          "label": "世界银行参与报告 ↗",
+          "source": "bangladesh-original-1"
+        },
+        {
+          "url": "https://idcol.org/annual_report/IDCOL-Annual-Report_2018.pdf#page=36",
+          "label": "项目机构档案｜IDCOL 2018 年年报 ↗",
+          "source": "bangladesh-parallel-record"
+        },
+        {
+          "url": "everyday-skills.html#lighting",
+          "label": "生活线·照明与供能",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-energy",
+          "label": "串读·能源与动力",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#lighting",
+          "label": "今可对读 · 光伏安装、调试与售后",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "mpesa",
+      "date": "2007 年",
+      "place": "肯尼亚 · M-PESA",
+      "title": "把汇款变成手机与代理点的接力",
+      "region": [
+        "africa"
+      ],
+      "skills": [
+        "trade",
+        "energy"
+      ],
+      "trails": [
+        "trade",
+        "info"
+      ],
+      "method": "手机发送支付指令，在地代理点办理存取现金，形成城乡间的资金交接。",
+      "impact": "城镇就业者给家乡汇款更方便，代理点、平台和监管也各自承担新的任务。",
+      "evidence": "央行档案给出支付网络发展，研究者的住户调查讨论长期影响。所得结论对应调查地区与期间。",
+      "links": [
+        {
+          "url": "https://www.centralbank.go.ke/wp-content/uploads/2023/02/Kenyas-Payments-Journey.pdf#page=6",
+          "label": "肯尼亚央行支付档案 ↗",
+          "source": "mpesa-original-1"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.aah5309",
+          "label": "独立实证研究｜Suri 和 Jack 对长期采用和家庭变化的研究 ↗",
+          "source": "mpesa-parallel-record"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        }
+      ],
+      "industry": [
+        "今可对读 · 移动支付与代理服务"
+      ]
+    },
+    {
+      "id": "food-safety-records",
+      "date": "2020 年版标准",
+      "place": "中国 · 食品冷链物流",
+      "title": "冷藏车之外，每次收货和交货都要能复核",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "food",
+        "trade",
+        "industry"
+      ],
+      "trails": [
+        "food-health"
+      ],
+      "method": "一批冷藏食物可能换车、进库、再出库。冷链标准把交接测温、仓储运输、记录和追溯纳入同一套要求，便于查出在哪一段出现异常。",
+      "impact": "前一段交出批次和状态，后段收货人核查再签收。收发、冷库运维、运输配送和食品安全管理彼此衔接，发现问题时有记录支持追查和召回。",
+      "evidence": "食品安全国家标准原文留有交接和文件管理要求，人社部职业标准可对读当代从业职责。两份文件能说明应当怎样做，市场执行情况要看抽检和企业记录。",
+      "links": [
+        {
+          "url": "https://www.baiyinqu.gov.cn/upfiles/file/20210524/1621848741328870.pdf#page=2",
+          "label": "食品安全国家标准 GB 31605—2020 原文 ↗",
+          "source": "food-safety-records-record"
+        },
+        {
+          "url": "https://zwfw.nhc.gov.cn/kzx/tzgg/sptjjxpzsp_224/202101/t20210118_2032.html",
+          "label": "国家卫生健康委 · 冷链物流卫生标准发布说明 ↗",
+          "source": "food-safety-records-record"
+        },
+        {
+          "url": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202402/W020240201347750811574.pdf#page=4",
+          "label": "人社部 · 食品安全管理师国家职业标准 ↗",
+          "source": "food-safety-records-original-3"
+        },
+        {
+          "url": "#trail-food-health",
+          "label": "串读·食品、医药与卫生",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#food-cold-chain",
+          "label": "今可对读 · 冷库运维、冷链收发与食品安全管理",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "supply-chain-events",
+      "date": "2022 年版标准",
+      "place": "GS1 · 跨企业物流信息",
+      "title": "让不同公司的系统读得懂同一笔货物交接",
+      "region": [
+        "cross"
+      ],
+      "skills": [
+        "trade",
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "info",
+        "trade"
+      ],
+      "method": "一批货经过多家公司，记录格式容易对不上。GS1 的 EPCIS 2.0 规定了识别对象、时间、地点和业务状态等事件字段，可交接发出、收货及有关的传感器记录。",
+      "impact": "仓库、承运方和门店能把同一批次的记录接起来查。收发员核对实物，系统实施人员接通数据，质检和追溯人员处理漏报或异常。",
+      "evidence": "GS1 的 2.0 版原文与版本档案明确发布日期和可交换的数据。标准证明有哪些约定，企业是否采用、记录是否可靠仍要查实务。标准的字段定义与独立实现论文可相互对照，开源实现能运行不代表所有企业已采用。",
+      "links": [
+        {
+          "url": "https://ref.gs1.org/standards/epcis/2.0.0/",
+          "label": "GS1 · EPCIS 2.0 标准原文 ↗",
+          "source": "supply-chain-events-record"
+        },
+        {
+          "url": "https://ref.gs1.org/standards/epcis/archive",
+          "label": "GS1 · EPCIS 2.0 发布档案 ↗",
+          "source": "supply-chain-events-record"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S2352711023001735",
+          "label": "独立实现论文｜Oliot EPCIS 2.0 开源系统 ↗",
+          "source": "supply-chain-events-parallel-record"
+        },
+        {
+          "url": "technique-ledger.html#log-events",
+          "label": "看发货与收货如何核对事件"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-trade",
+          "label": "串读·计量与流通",
+          "class": "case-route"
+        },
+        {
+          "url": "technique-ledger.html#trade-chain",
+          "label": "今可对读 · 仓储收发、系统实施与质量追溯",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "date": "2024 年通过指令",
+      "place": "欧洲联盟",
+      "title": "让维修进入产品的使用周期",
+      "region": [
+        "europe"
+      ],
+      "skills": [
+        "industry",
+        "energy",
+        "trade"
+      ],
+      "trails": [
+        "machine"
+      ],
+      "method": "家电能否修好，取决于能否找到维修服务、合用的备件和必要的信息。欧盟 2024 年指令为适用商品规定维修框架，附件二所列类别包括家用洗衣机和洗烘一体机。",
+      "impact": "维修给使用者多一种继续用现有设备的选择。售后人员登记机型和故障，备件人员核对配件，维修人员判断原因并在修好后复验。",
+      "evidence": "指令第五条和附件二说明义务及适用品类。维修需要等多久、能否及时配件、是否划算，要看具体产品的服务记录。法国的标签实施文件可对照家电可修性如何呈现给使用者。它与欧盟指令规定的是不同层次的措施。",
+      "links": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202401799#page=20",
+          "label": "欧盟维修指令原文与适用品类 ↗",
+          "source": "repair-record"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2024/05/30/circular-economy-council-gives-final-approval-to-right-to-repair-directive/",
+          "label": "欧盟理事会通过公告 ↗",
+          "source": "repair-record"
+        },
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17994?lang=en",
+          "label": "独立实施资料｜法国洗衣机耐用性指数说明 ↗",
+          "source": "repair-parallel-record"
+        },
+        {
+          "url": "modern-trades.html#installation",
+          "label": "对读安装与维修工种"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#home-repair",
+          "label": "生活线·家居修配",
+          "class": "case-route"
+        },
+        {
+          "url": "everyday-skills.html#home-repair",
+          "label": "今可对读 · 维修服务与备件供应",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "ceramic-production",
+      "date": "2024 年指南",
+      "place": "中国 · 建筑与卫生陶瓷行业",
+      "title": "注浆之后还得烧成，再试一次冲水",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "industry",
+        "tools",
+        "housing"
+      ],
+      "trails": [
+        "ceramics"
+      ],
+      "method": "卫生陶瓷生产流程示例把模具加工、注浆成形、修坯、施釉、烧制和检验分开列出。部分产品还要装配件，并做冲水试验。",
+      "impact": "接手成形、烧制及检验的人各自能核对上一步的结果。器物外观合格以后，还要查它能否与配件一起完成实际动作，才便于交给安装者和使用者。",
+      "evidence": "流程图与另一份审核指南可核对质量、能耗采集点。地方执行结果不能直接外推。",
+      "links": [
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240719466364094263.pdf#page=9",
+          "label": "工信部 · 卫生陶瓷工艺流程图 ↗",
+          "source": "ceramic-production-original-1"
+        },
+        {
+          "url": "https://sthjj.baoding.gov.cn/upload/portal/20220930/b8a3679fbbd5d98d38c48967f91360ba.pdf#page=22",
+          "label": "监管技术文件｜建筑卫生陶瓷清洁生产审核指南 ↗",
+          "source": "ceramic-production-parallel-record"
+        },
+        {
+          "url": "#trail-ceramics",
+          "label": "串读·陶瓷",
+          "class": "case-route"
+        },
+        {
+          "url": "craft-capabilities.html#ceramics",
+          "label": "今可对读 · 成形、窑炉与成品检验",
+          "class": "case-industry"
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "date": "2025 年项目案例",
+      "place": "中国 · 工业纺织验布",
+      "title": "把疑似瑕疵标回布卷的准确位置",
+      "region": [
+        "east"
+      ],
+      "skills": [
+        "writing",
+        "industry"
+      ],
+      "trails": [
+        "textile",
+        "machine",
+        "info"
+      ],
+      "method": "工业相机、训练样本和 AI 模型可以筛出疑似污点、擦伤，记录位置供复核。",
+      "impact": "验布员可以处理例外、对照批次并把记录交给下一位。布能否放行仍要按工单验收。",
+      "evidence": "独立基准可对读缺陷标注和人工复核。它使用另一套布样，不为本项目的效率指标背书。",
+      "links": [
+        {
+          "url": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1117/20251117165113410897042_pc.html",
+          "label": "国家数据局 · 工业验布项目 ↗",
+          "source": "vision-original-1"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/document/9346038/",
+          "label": "独立数据研究｜ZJU-Leaper 布匹缺陷基准数据集 ↗",
+          "source": "vision-parallel-record"
+        },
+        {
+          "url": "textile-handoff.html#roles",
+          "label": "看验布怎样交给下一工序"
+        },
+        {
+          "url": "#trail-textile",
+          "label": "串读·纺织",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-machine",
+          "label": "串读·机械",
+          "class": "case-route"
+        },
+        {
+          "url": "#trail-info",
+          "label": "串读·信息与通信",
+          "class": "case-route"
+        },
+        {
+          "url": "textile-handoff.html#roles",
+          "label": "今可对读 · 机器视觉质检与人工复核",
+          "class": "case-industry"
+        }
+      ]
+    }
+  ]
+}

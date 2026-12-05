@@ -66,6 +66,10 @@
 .coverage-crosswalk ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; list-style: none; padding: 0; margin: .55rem 0; }
 .coverage-crosswalk li { padding: .36rem 0; border-top: 1px solid var(--rule); font-size: .82rem; overflow-wrap: anywhere; }
 .coverage-crosswalk li strong { display: block; color: var(--green); }
+.coverage-table { margin-top: .65rem; overflow-x: auto; }
+.coverage-table table { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; font-size: .86rem; }
+.coverage-table :is(th, td) { padding: .4rem .65rem; border-bottom: 1px solid var(--rule); }
+.coverage-table thead { color: var(--green); background: #eae9da; }
 
 @media (max-width: 800px) {
   .industry-grid, .craft-guide-grid, .coverage-grid, .coverage-crosswalk ul { grid-template-columns: repeat(2,minmax(0,1fr)); }

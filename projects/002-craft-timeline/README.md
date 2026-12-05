@@ -15,14 +15,26 @@
 
 | 页面 | 可以查到什么 |
 | --- | --- |
-| [首页年代总览](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline) | 189 个年代节点。可横读各时期，也可进入专题、工艺台账和工种档案。 |
-| [技艺与社会总时间线](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#reader) | 8 个阶段、65 个总线史料节点。按地区、技艺主线与关键词组合筛选。 |
+| [首页年代总览](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline) | 213 个年代节点。可横读各时期，也可进入专题、工艺台账和工种档案。 |
+| [技艺与社会总时间线](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#reader) | 8 个阶段、87 个总线史料节点。按地区、技艺主线与关键词组合筛选。 |
 | [时代与技艺矩阵](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#era-trail-matrix) | 12 条技艺主线与 8 个阶段的交叉索引。点阶段交点即可跳到对应史料。 |
 | [能力档案](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/craft-capabilities.html)与[现代技术工](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/modern-trades.html) | 从史料对应关键能力，再看今天的岗位、工位和交付物。 |
 | [文化档案选读](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/#culture)与[天灾与治理](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#engineering-hub) | 前者与纺织、造纸和印刷专题对读，后者从公共工程与治理的角度补读营造、水利和后续维护。 |
+| [行业链路与分类对照](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#classification-map) | 对照 12 条主线与生活、行业入口。用一餐饭、一个水龙头和一件辅具看上下游怎么接。 |
+| [实践](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#practice) | 把原型、制作和实验记录集中放在一个入口。 |
+
+## 出处与覆盖
+
+总线每条史料至少列两项彼此独立的材料。实物和原始文书可与研究论文、另一次调查或另一份执行档案对读。原文、镜像、摘要和同一文件的发布说明共享出处标识。对读材料只用于支持它能回答的问题，用途推定、法规要求与实际工作记录分别标明。12 条主线各有至少 5 个总线节点，并覆盖至少 4 个阶段。
+
+已补钱山漾丝织、汉代纸、越窑与龙泉青瓷、景德镇元青花和清代御窑、《天工开物》，以及阿拔斯陶器、南亚印染和坩埚钢、菲律宾梯田与太平洋航法。劳动线补进家内织造、上游奴隶劳动与英国工厂法，现代工种线补进机械臂、材料、锂电池和互联网交换节点。良渚与都江堰有两项目共用的事件标识，原总线锚点也可访问。
+
+图片的出处、作者、授权与待确认项见[图片署名表](./image-credits.md)。
 
 ## 本地使用
 
 打开仓库内 [演示首页](../../docs/002-craft-timeline/craft/index.html)。静态网页和筛选可离线使用，馆藏和论文等外部史料需要联网。
 
-在仓库根目录运行 `node docs/002-craft-timeline/craft/check-society.mjs` 校验内部锚点、总线计数、史料三栏和外链格式。更新专题史料后，运行 `python docs/002-craft-timeline/craft/tools/build_home_timeline.py` 同步首页，再用同一命令加 `--check` 复核。
+总线条目的唯一编辑来源是 [society-cases.json](../../docs/002-craft-timeline/craft/society-cases.json)。在仓库根目录先运行 `python docs/002-craft-timeline/craft/tools/build_society.py` 生成总线卡片，再运行 `python docs/002-craft-timeline/craft/tools/build_home_timeline.py` 同步首页。两个生成命令都加 `--check` 可核对发布文件。
+
+运行 `node docs/002-craft-timeline/craft/check-society.mjs` 校验内部锚点、总线计数、史料三栏和不同出处标识。出版权限、出版物内容和材料能证明的范围由内容核对确认。

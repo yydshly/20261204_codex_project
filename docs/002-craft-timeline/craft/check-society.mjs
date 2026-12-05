@@ -151,6 +151,22 @@ function isExternalSource(href) {
   }
 }
 
+function evidenceCount(content) {
+  const records = new Set();
+  const urls = new Set();
+  for (const link of content) {
+    const href = link.attrs.get("href");
+    const record = link.attrs.get("data-evidence")?.trim();
+    if (link.tag !== "a" || !record || !isExternalSource(href)) continue;
+    const address = new URL(href);
+    address.hash = "";
+    if (records.has(record) || urls.has(address.href)) continue;
+    records.add(record);
+    urls.add(address.href);
+  }
+  return records.size;
+}
+
 function checkCases(page, cases, errors) {
   for (const card of cases) {
     const id = card.attrs.get("id")?.trim();
@@ -170,8 +186,9 @@ function checkCases(page, cases, errors) {
       return term.tag === "dt" && text(term) === name && definition.tag === "dd" && text(definition);
     });
     if (!hasThreeFields) errors.push(where + " 缺少完整的三栏 dl（需要与做法／生活与社会／凭什么知道）");
-    if (!content.some(element => element.tag === "a" && isExternalSource(element.attrs.get("href")))) {
-      errors.push(where + " 缺少有效格式的 HTTP(S) 史料外链");
+    const sources = evidenceCount(content);
+    if (sources < 2) {
+      errors.push(where + " 只有 " + sources + " 项有效的独立出处标记，至少需要 2 项");
     }
   }
 }

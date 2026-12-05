@@ -150,8 +150,10 @@ SHARED_CASES = [
     "society#supply-chain-events technique-ledger#log-events",
     "society#repair everyday-skills#home-repair-parts",
     "society#vision textile#vision",
-    "bamboo#qianshanyang textile#qianshanyang wood-process#qianshanyang technique-ledger#making-basket",
-    "bamboo#ming-box wood-process#box technique-ledger#making-frame",
+    "society#qianshanyang-silk bamboo#qianshanyang textile#qianshanyang wood-process#qianshanyang technique-ledger#making-basket",
+    "society#ming-woven-lacquer bamboo#ming-box wood-process#box technique-ledger#making-frame",
+    "society#susong-clock technique-ledger#machine-susong",
+    "society#unimate technique-ledger#machine-unimate",
     "bamboo#akari wood#akari",
     "wood#kaogong technique-ledger#machine-wheel wood-origins#kaogong",
     "wood#furniture wood-process#table technique-ledger#making-table wood-workshops#furniture index#home-people-orders",
@@ -170,7 +172,7 @@ PAGE_GROUPS = {
     "年代表与工艺专题": "society everyday-skills technique-ledger wood woodworkers wood-process wood-origins wood-workshops bamboo textile",
     "行业、工位与交接": "modern-trades industry textile-handoff skills-handoff",
     "能力、典籍与观察": "craft-capabilities atlas materials structures observation performance print paper weave mend craft-reading-card",
-    "应用参考与记录": "floor-lamp floor-lamp-full-scale wood-practice bamboo-practice textile-product entry-tray product-paths record",
+    "实践与记录": "floor-lamp floor-lamp-full-scale wood-practice bamboo-practice textile-product entry-tray product-paths record",
 }
 
 BOOK_NODES = [
@@ -239,9 +241,11 @@ def read_entries(documents):
         date = node.first(css_class="case-date")
         when = " ".join(part.strip() for part in date.children if isinstance(part, str)).strip()
         why, impact, _ = list(node.elements("dd"))
+        key = node.attrs.get("data-sort-year")
         add("society", node, when + " · " + date.first("span").text, node.first("h3").text,
             why.text, "／".join(topics) or node.first("h3").text, "society",
-            classify_year(f"society.html#{node.attrs['id']}", when), effect=impact.text)
+            int(key) if key is not None else classify_year(f"society.html#{node.attrs['id']}", when),
+            effect=impact.text)
 
     for series in documents["everyday-skills"].elements("section", "daily-branch"):
         for node in series.first("ol", "daily-timeline").elements("li"):
@@ -426,7 +430,7 @@ def build(documents):
     kind_options = "".join(f'<option value="{key}">{name}</option>' for key, name in KINDS.items())
     return f"""{START}
     <section class="home-overview" id="timeline" aria-labelledby="overview-title">
-      <header class="overview-heading"><h2 id="overview-title">年代总览</h2><p>从最早的材料与工具顺读到当代，跨期记录按起点归档。每个节点都可直接看摘要，同一实物或史事的多篇解读并列在同一处。</p><p><strong>{len(grouped)} 个年代节点 · {len(entries)} 条来源记录 · {page_count} 个专题页面</strong></p></header>
+      <header class="overview-heading"><h2 id="overview-title">年代总览</h2><p>从最早的材料与工具顺读到当代，跨期记录按起点归档。每个节点都可直接看摘要，同一实物或史事的多篇解读并列在同一处。</p><p><strong>{len(grouped)} 个年代节点 · {len(entries)} 条站内记录 · {page_count} 个专题页面</strong></p></header>
       <div class="overview-layout">
         <nav class="overview-years" aria-label="首页年代目录"><h3>年代目录</h3>{era_nav}<a href="#overview-trails"><strong>技艺主线</strong></a><a href="#craft-guide"><strong>生活里的技艺</strong></a><a href="#craft-ideas"><strong>创新与价值</strong></a><a href="#overview-references"><strong>能力、工种与资料</strong></a></nav>
         <div class="overview-track">
