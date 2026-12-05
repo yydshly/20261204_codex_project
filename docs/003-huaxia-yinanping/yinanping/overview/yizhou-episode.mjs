@@ -6,34 +6,45 @@ const oldRoad = ["changan","longyou","hexi","dunhuang","yizhou"];
 const forts = ["yizhou","beiting","anxi"];
 const label = (places, options={}) => ({type:"light",places,...options});
 const route = (paths, tone, options={}) => ({type:"route",paths,tone,approximate:true,...options});
-const evidence = (place, symbol, label, cue, fallback=900) => ({type:"evidence",place,symbol,label,cue,fallback});
+const at = (cue,cueOffset,fallback) => ({cue,cueOffset,fallback});
+const focus = (place,beat,symbol,title,detail,timing={},tone="ink") => ({type:"focus",place,beat,symbol,title,detail,tone,...timing});
 const speak = (text, kind="narration") => ({kind,text});
 const yizhouHere = "伊州（今哈密一带）";
 const eastward = "边兵东调";
 const brokenRoad = "路一段一段断了";
+
+function direction(places, from, toward, portion) {
+  return {coords:places[from].coords.map((value,index)=>value+(places[toward].coords[index]-value)*portion)};
+}
 
 export function editYizhou(episode, story) {
   const [,traffic,blocked,waiting,siege,dispatch] = episode;
   const places = {...traffic.scene.places};
   places.yizhou = {...places.yizhou,name:"伊州（约位）"};
   places.dunhuang = {...places.dunhuang,name:"沙州（今敦煌）"};
+  places.eastward = direction(places,"longyou","changan",.64);
+  const outwardPaths = forts.map(id => {
+    const end = id + "-outward";
+    places[end] = direction(places,id,"dunhuang",id === "yizhou" ? .39 : .26);
+    return [id,end];
+  });
   const scene = {...traffic.scene,places};
   const edit = (shot, {title, when, area, spoken, ...visual}) => ({
-    ...shot, ...visual, scene, spoken, heading:title, orientation:{when,area},
+    ...shot, ...visual, scene, spoken, heading:title, showStoryMarkers:false, orientation:{when,area},
     narration:spoken.filter(line=>line.kind!=="quote").map(line=>line.text).join(""),
   });
   return [
     edit(episode[0],{
-      title:"袁光庭是谁？", when:"天宝末年", area:yizhouHere,
-      map:traffic.map, lensPlaces:oldRoad, physical_map:true,
-      caption:"唐伊州治伊吾县，约在今哈密一带", sources:[
+      title:"袁光庭到伊州任刺史", when:"天宝末年", area:yizhouHere,
+      map:traffic.map, lensPlaces:["yizhou"], lensSpan:3.25, physical_map:true,
+      caption:"古今在同一处对照 · 伊州州治为区域约位", sources:[
         ["《旧唐书·袁光庭传》","https://zh.wikisource.org/zh-hant/舊唐書/卷187下#袁光庭"],
         ["伊吾县人民政府 · 历史沿革","https://www.xjyiwu.gov.cn/xjyiwu/c119601/list_tt.shtml"],
       ],
       actions:[
-        label(["changan","hexi","dunhuang"]), label(["yizhou"],{outline:"Tang Dynasty"}),
-        {type:"actor",place:"hexi",symbol:"soldier",fallback:250},
-        evidence("yizhou","fort","由河西戍将出任伊州刺史","到伊州任刺史",1600),
+        focus("yizhou","frontier-town","fort","唐 · 伊州","州治伊吾县"),
+        focus("yizhou","appointment","official","袁光庭到任","河西戍将出任伊州刺史",at("到伊州任刺史",1490,1800)),
+        focus("yizhou","modern-hami","fort","今 · 新疆哈密一带","同一地图位置 · 区域约位",at("今天的哈密",600,4300),"geography"),
       ],
       noteText:"《旧唐书》称他是河西戍将，也就是驻守河西的唐军将领。",
       spoken:[speak("天宝末年，袁光庭到伊州任刺史。"),speak("伊州在今天的哈密一带。","context")],
@@ -42,9 +53,14 @@ export function editYizhou(episode, story) {
       title:"他要守的城，在河西通道的西头", when:"安史之乱前", area:"长安 · 河西 · 沙州 · 伊州",
       caption:"青绿虚线 · 唐代通道走向示意", lensPlaces:oldRoad, physical_map:true,
       actions:[
-        label(["changan","hexi","dunhuang"]), label(["yizhou"],{outline:"Tang Dynasty"}),
-        route([oldRoad],"supply",{cue:"沿河西走廊",fallback:500,traveler:"cargo",travelMs:4250}),
-        evidence("hexi","letter","交通线 · 运人、运粮、传文书","文书、粮食和人",5100),
+        label(["changan","hexi"]),
+        route([["changan","longyou","hexi"]],"supply",{...at("沿河西走廊",0,300),arrow:true}),
+        route([["hexi","dunhuang"]],"supply",at("过敦煌",1510,1800)),
+        label(["dunhuang"],at("过敦煌",1510,1800)),
+        route([["dunhuang","yizhou"]],"supply",at("通往伊州",2770,3050)),
+        label(["yizhou"],{outline:"Tang Dynasty",...at("通往伊州",2770,3050)}),
+        route([oldRoad],"supply",{...at("文书、粮食和人",0,4800),steady:true,traveler:"supply",travelMs:4070}),
+        {type:"note",text:"沿同一条通道：文书、粮食、往来的人",...at("文书、粮食和人",0,4800)},
       ],
       spoken:[
         speak("沿河西走廊西行，过敦煌一带，就是通往伊州的方向。","context"),
@@ -63,12 +79,11 @@ export function editYizhou(episode, story) {
         label(["changan","longyou","hexi","dunhuang"]),
         label(["yizhou"],{outline:"Tang Dynasty"}),
         route([oldRoad],"supply",{steady:true,until:brokenRoad,untilAt:5850}),
-        route([["hexi","longyou","changan"]],"march",{cue:eastward,cueOffset:1320,fallback:1220,
+        route([["hexi","longyou","eastward"]],"march",{cue:eastward,cueOffset:1320,fallback:1620,
           traveler:"garrison",travelMs:2530,arrow:true}),
-        {type:"note",text:"蓝箭头 · 西部部分边兵向东平叛（方向示意）",cue:eastward,cueOffset:1320,fallback:1220},
+        {type:"note",text:"蓝箭头 · 部分边兵转向内地平叛（方向示意）",cue:eastward,cueOffset:1320,fallback:1620},
         {type:"break",paths:[["longyou","hexi","dunhuang","yizhou"]],tone:"cut",fragment:true,
           remaining:[["changan","longyou"]],cue:brokenRoad,fallback:5850},
-        evidence("hexi","pass","河西交通中断",brokenRoad,5850),
         {type:"note",text:"蓝箭头 · 东调　斜纹 · 易手　灰线 · 断路",cue:brokenRoad,fallback:5850},
       ],
       spoken:[
@@ -80,9 +95,15 @@ export function editYizhou(episode, story) {
       title:"使者出去，音问十余年不通", when:"与长安隔绝期间", area:"伊州 · 北庭 · 安西",
       lensPlaces:[...forts,"dunhuang"], caption:"朱砂城标 · 当时仍驻守的唐军镇；底色为800年例",
       actions:[
-        label(forts,{stagger:270,outline:"Tang Dynasty"}),
+        label(["yizhou"],{outline:"Tang Dynasty"}),
+        label(["beiting"],{outline:"Tang Dynasty",...at("伊州、北庭",780,1080)}),
+        label(["anxi"],{outline:"Tang Dynasty",...at("北庭、安西",1630,1930)}),
+        label(["dunhuang"],{state:"dim"}),
         route([["yizhou","dunhuang"]],"cut",{steady:true}),
-        evidence("yizhou","letter","与长安失联十余年","音问隔绝十余年",1500),
+        route(outwardPaths,"attempt",{...at("多次派出使者",2440,2740),traveler:"letter",travelMs:1420,allPaths:true,
+          until:"音问隔绝十余年",untilAt:4340}),
+        focus("yizhou","no-reply","letter","音问隔绝十余年","短虚线只示使者离开驻地",at("音问隔绝十余年",3920,4220),"blocked"),
+        focus("yizhou","no-relief","fort","援军始终未至","伊州仍在固守",at("援军始终没有到",0,6150),"blocked"),
       ],
       spoken:[
         speak("伊州、北庭、安西多次派出使者，音问隔绝十余年。"),
@@ -93,9 +114,8 @@ export function editYizhou(episode, story) {
       title:"伊州固守：援军未至，城中粮尽", when:"伊州被围期间", area:"伊州（今哈密一带）",
       lensPlaces:["yizhou"], physical_map:true, caption:"守势示意 · 伊州为区域约位",
       actions:[
-        {type:"stronghold",place:"yizhou",siege:{cue:"反复招降",fallback:320},
-          hold:{cue:"始终拒绝",cueOffset:1520,fallback:1820},
-          exhausted:{cue:"粮尽兵竭",fallback:3750}},
+        {type:"stronghold",place:"yizhou",commander:true,siege:at("反复招降",490,790),
+          hold:at("始终拒绝",2040,2340),exhausted:at("粮尽兵竭",0,3750),ending:at("死在城中",3000,6750)},
         {type:"shade",opacity:.38,cue:"粮尽兵竭",fallback:3750},
         {type:"note",text:"城内粮尽 · 援兵未至",cue:"粮尽兵竭",fallback:3750},
       ],
@@ -108,12 +128,15 @@ export function editYizhou(episode, story) {
       title:"使者终于把死讯带到长安", when:"781年（唐建中二年）", area:"西域 · 长安",
       lensPlaces:["anxi","beiting","changan","yizhou"], caption:"781年的奏报 · 底色参照800年例；虚线为往来示意",
       actions:[
-        label(["changan","dunhuang"]), label(["anxi","beiting"],{outline:"Tang Dynasty"}),
+        label(["changan","dunhuang"]), label(forts,{outline:"Tang Dynasty"}),
         route([oldRoad],"cut",{steady:true}),
-        route([["anxi","changan"],["beiting","changan"]],"dispatch",{arc:true,lift:123,
-          cue:"西域的奏报",fallback:650,traveler:"rider"}),
-        evidence("changan","letter","长安收到伊州死讯",story.quote.text,3200),
-        {type:"float",voice:true,cueKind:"quote",fallback:4050},
+        focus("anxi","dispatch-out","letter","郭昕遣使","伊州的消息由安西使者带回",at("西域的奏报",1720,2020),"message"),
+        route([["anxi","changan"]],"dispatch",{arc:true,lift:110,
+          ...at("西域的奏报",1820,2120),traveler:"letter",travelMs:1510}),
+        focus("changan","dispatch-arrived","letter","长安收到奏报","建中二年（781年）",at("到了长安",3160,3460),"message"),
+        focus("changan","death-reported","letter","朝廷得知伊州死讯","奏报抵达时，袁光庭已死",at("得知他的死讯",4560,4860),"blocked"),
+        focus("changan","posthumous-title","book","追赠工部尚书","官命在死讯之后下达",at("追赠了官职",5870,6170)),
+        {type:"float",voice:true,cueKind:"quote",fallback:7860},
       ],
       spoken:[
         speak("公元781年，西域的奏报终于到了长安，朝廷才得知他的死讯，追赠了官职。","resolution"),
@@ -122,9 +145,12 @@ export function editYizhou(episode, story) {
     }),
     edit(episode.at(-1),{
       title:"史书留下了谁的名字", when:"后世的记忆", area:"伊州（今哈密一带）",
-      map:blocked.map, edition:blocked.edition, lensPlaces:["yizhou"], physical_map:true,
+      map:blocked.map, edition:blocked.edition, lensPlaces:["yizhou"], lensSpan:3.25, physical_map:true,
       caption:"故事发生地 · 《新唐书》后来写入袁光庭的事",
-      actions:[label(["yizhou"]),evidence("yizhou","book","《新唐书·忠义传》","编修《新唐书》",750)],
+      actions:[
+        focus("yizhou","recorded","book","《新唐书·忠义传》","留下袁光庭的姓名",at("编修《新唐书》",360,660)),
+        focus("yizhou","unrecorded","resident","城里还有士卒和居民","多数人的姓名已难追寻",at("城里大多数",2010,6360),"blocked"),
+      ],
       outcome:"后来编修《新唐书》的人，把袁光庭写进《忠义传》。",
       memory:"书上留下了守将的姓名，城里大多数士卒和居民的名字已经难以追寻。",
       spoken:[
@@ -136,11 +162,14 @@ export function editYizhou(episode, story) {
 }
 
 export function hexiHandoff(shot, episodeScene) {
-  const scene = {...episodeScene,places:{...episodeScene.places,
+  const places = {...episodeScene.places,
     luoyang:{name:"洛阳",coords:[112.57,34.72]},
-  }};
+    tiande:{name:"天德军（约位）",coords:[108.20,41]},
+  };
+  places.luoyangOutskirts = direction(places,"luoyang","changan",.52);
+  const scene = {...episodeScene,places};
   const beat = (heading,when,area,spoken,visual) => ({
-    ...shot,scene,heading,orientation:{when,area},spoken,
+    ...shot,scene,heading,orientation:{when,area},spoken,showStoryMarkers:false,
     narration:spoken.map(line=>line.text).join(""),time:15000,...visual,
   });
   return [
@@ -152,20 +181,25 @@ export function hexiHandoff(shot, episodeScene) {
       caption:"底色参照800年例 · 848年沙州起事以城标呈现",
       noteText:"781年，长安得知伊州的结局。再沿旧路往东看敦煌。约七十年后，沙州的局势变了。",
       sources:[["中国社会科学网 · 敦煌文献中的沙州起事年代","https://www.cssn.cn/dkzgxp/zgxp_zgshkx/2021nd8q/202208/t20220822_5479840.shtml"]],
-      actions:[label(["yizhou","dunhuang","changan"]),route([oldRoad],"cut",{steady:true}),
-        evidence("dunhuang","fort","848年 · 沙州起事","张议潮",5000)],
+      actions:[label(["yizhou","changan"]),route([oldRoad],"cut",{steady:true}),
+        focus("dunhuang","shazhou-tibetan","fort","吐蕃治下的沙州","今甘肃敦煌",at("沙州在吐蕃治下",1460,1760),"blocked"),
+        focus("dunhuang","zhang-rises","official","张议潮在沙州起事","848年 · 据敦煌文献",at("张议潮",1200,5720)),
+        focus("dunhuang","shazhou-retaken","fort","沙州易手","此处城标只标沙州的变化",at("夺下沙州",4250,8770))],
     }),
     beat("长安在沙州设归义军", "851年 · 唐宣宗大中五年", "沙州（今敦煌） · 长安", [
       speak("往东的关城仍在别人手里。","resolution"),
       speak("851年，天德军报告沙州使者到了。"),
       speak("他的兄长把十一州的图籍送到长安，唐在沙州设归义军。"),
     ],{
-      map:"tang-retreat",edition:"result",lensPlaces:oldRoad,
-      caption:"底色参照800年例 · 弧线只表示沙州与长安的往来",
+      map:"tang-retreat",edition:"result",lensPlaces:["dunhuang","tiande","changan"],
+      caption:"天德军为区域约位 · 虚线只示报信绕行方向",
       noteText:"伊州守的是联络中断之后的一座城。几十年后，沙州的人从同一条走廊向东送出了消息。",
-      actions:[label(["yizhou","dunhuang","changan"]),
-        route([["dunhuang","changan"]],"dispatch",{arc:true,lift:62,traveler:"rider",cue:"天德军报告",fallback:2400}),
-        evidence("dunhuang","fort","851年 · 归义军","唐在沙州",6700)],
+      actions:[label(["dunhuang","changan"]),route([oldRoad.slice(0,4)],"cut",{steady:true}),
+        route([["dunhuang","tiande"]],"dispatch",{arc:true,lift:44,traveler:"rider",travelMs:1470,...at("851年",0,3120)}),
+        focus("tiande","tiande-report","letter","天德军报告来使","851年 · 沙州使者辗转入朝",at("天德军报告",1490,4590),"message"),
+        route([["tiande","changan"]],"dispatch",{traveler:"letter",travelMs:1840,...at("天德军报告",1680,4780)}),
+        focus("changan","registers-delivered","book","图籍送到长安","张议潮的兄长携图籍入朝",at("图籍送到长安",2170,9370),"message"),
+        focus("dunhuang","guiyi-founded","fort","唐廷在沙州设归义军","851年 · 沙州（今敦煌）",at("唐在沙州设归义军",3420,10620))],
     }),
     beat("从沙州转向唐廷的新都", "904—907年 · 唐末", "沙州 · 长安 · 洛阳", [
       speak("到九百零四年，朱温迫使唐廷迁到洛阳，三年后取代唐朝。","resolution"),
@@ -174,8 +208,9 @@ export function hexiHandoff(shot, episodeScene) {
       caption:"905年例 · 标出904年迁洛方向",
       noteText:"从设立归义军到唐亡，又过了半个多世纪。",
       actions:[label(["dunhuang","changan","luoyang"]),
-        route([["changan","luoyang"]],"dispatch",{traveler:"direction",arrow:true,cue:"迁到洛阳",cueOffset:1230,fallback:2400}),
-        {...evidence("luoyang","fort","907年 · 唐亡，后梁建立","取代唐朝",5600),cueOffset:3400},
+        route([["changan","luoyang"]],"dispatch",{traveler:"direction",arrow:true,travelMs:850,...at("迁到洛阳",2050,2350)}),
+        focus("luoyang","court-relocated","fort","唐廷迁到洛阳","904年 · 朱温迫使唐廷东迁",at("迁到洛阳",2780,3080)),
+        focus("luoyang","tang-ends","fort","唐亡，后梁建立","907年 · 迁都三年后",at("取代唐朝",4120,4420),"blocked"),
       ],
     }),
     beat("唐亡以后，两地的日子接着过", "907—959年 · 五代", "洛阳 · 沙州（今敦煌）", [
@@ -187,9 +222,11 @@ export function hexiHandoff(shot, episodeScene) {
       caption:"923年例 · 地图上的年份签标示各自的事件时间",
       noteText:"洛阳招回离散的人，沙州仍有人补写经卷、相约照应邻里。下一站沿地图向东南，看五代后期的金陵。",
       actions:[label(["dunhuang","luoyang"]),
-        evidence("luoyang","resident","907年 · 洛阳招集归人","招集返乡者",400),
-        {...evidence("dunhuang","book","约934年 · 敦煌书手留下题记","道真",4000),until:"重立互助约定",untilAt:8000},
-        evidence("dunhuang","letter","959年 · 敦煌妇女重立互助约定","重立互助约定",8000),
+        route([["luoyangOutskirts","luoyang"]],"supply",{traveler:"party",travelMs:1250,...at("招集返乡者",2570,2870),
+          until:"约934年",untilAt:5000}),
+        focus("luoyang","luoyang-returning","resident","洛阳招集归人","907年 · 行进方向为示意",at("招集返乡者",2990,3290),"geography"),
+        focus("dunhuang","dunhuang-scribes","book","敦煌书手留下题记","约934年 · 道真等人修抄经卷",at("道真",2270,7270),"geography"),
+        focus("dunhuang","dunhuang-charter","letter","敦煌妇女重立社约","959年 · 给邻里互助订下约定",at("敦煌妇女重立",2550,13130),"geography"),
       ],
     }),
   ];

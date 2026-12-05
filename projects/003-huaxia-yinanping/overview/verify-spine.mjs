@@ -49,7 +49,7 @@ for(const group of spine.groups){
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
   assert(feature.frames.some(frame=>directVisual({shot:frame.shot, scene:frame.shot.scene,
-    story:feature.story, order:frame.shot.originalOrder+1}).actions.some(action=>action.type==="evidence")),group.id);
+    story:feature.story, order:frame.shot.originalOrder+1}).actions.some(action=>["evidence","focus"].includes(action.type))),group.id);
   assert(group.maps.every(id=>cues.has(id)),group.id);
   for(const entry of group.stories){
     const branch=storyBranch(library,spine,entry.story_id);
@@ -109,9 +109,29 @@ const [wide]=hexi.entry.frames;
 const feature=spine.units[hexi.entry.index+1];
 assert.deepEqual(feature.frames.map(frame=>frame.shot),yizhou);
 assert.equal(feature.frames[0].shot.physical_map,true);
+assert.deepEqual(yizhou[0].lensPlaces,["yizhou"]);
+assert.deepEqual(yizhou[0].actions.map(action=>[action.beat,action.place]),
+  [["frontier-town","yizhou"],["appointment","yizhou"],["modern-hami","yizhou"]]);
+assert.equal(yizhou[3].actions.find(action=>action.tone==="attempt").paths.length,3);
+assert.deepEqual(yizhou[5].actions.filter(action=>action.type==="focus").map(action=>action.beat),
+  ["dispatch-out","dispatch-arrived","death-reported","posthumous-title"]);
 assert.deepEqual(hexi.handoff.frames.map(frame=>frame.shot.orientation.when),
   ["约七十年后 · 848年","851年 · 唐宣宗大中五年","904—907年 · 唐末","907—959年 · 五代"]);
 assert.equal(spine.units[hexi.handoff.index+1].group.id,"emotion-middle-luoyang-return");
+for(const frame of [...feature.frames,...hexi.handoff.frames]){
+  const {shot}=frame;
+  const record=audio.shots.get(voiceKey(frame.unit.key,frame.order));
+  const actions=shot.actions.flatMap(action=>[
+    action,...(action.type==="stronghold"?[action.siege,action.hold,action.exhausted,action.ending]:[]),
+  ]);
+  for(const action of actions){
+    if(!action.cue) continue;
+    const line=record.cues.find(item=>item.text.includes(action.cue));
+    assert(line,action.cue);
+    assert(cueStart(action,record.cues)<line.end,action.cue);
+    assert(action.fallback<record.length,action.cue);
+  }
+}
 const close=feature.frames[3];
 for(const [width,height] of [[390,425],[1120,850]]){
   const panorama=stageView({shot:wide.shot,scene:wide.shot.scene,kind:"guide"},width,height);

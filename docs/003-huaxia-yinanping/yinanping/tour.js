@@ -436,6 +436,7 @@
     const order = sceneFrame.shot.originalOrder === undefined ? Number(sheet.dataset.shot) : sceneFrame.shot.originalOrder + 1;
     const shot = visual.directVisual({ ...sceneFrame, story, group:step.group, kind, order });
     const view = camera.stageView({shot, scene, story, kind}, overlay.clientWidth, overlay.clientHeight);
+    if (speech?.active()) expanded.delete(chapter.id);
     const overview = expanded.has(chapter.id);
     current?.sheet.removeAttribute("data-active");
     current = step;
@@ -460,8 +461,7 @@
     if (signal.aborted) return;
     deconflictLabels(overview ? null : shot, scene);
     if (chapter.eras) {
-      const directedHandoff = kind === "handoff" && shot.heading;
-      const entries = overview ? chapter.entries : directedHandoff ? [] : (step.group?.stories || chapter.entries);
+      const entries = overview ? chapter.entries : shot.showStoryMarkers === false ? [] : (step.group?.stories || chapter.entries);
       entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (story) markCurrent(story);

@@ -70,8 +70,12 @@ export function directVisual({shot, story, scene, group, kind, order}) {
     if (route && kind === "guide") {
       const places = ["changan","longyou","hexi","dunhuang","yizhou"];
       if (places.every(id => scene.places[id])) {
-        cues.unshift({type:"route",paths:[places],tone:"supply",approximate:true,...cue("先看唐都长安",450)});
+        cues.unshift({type:"route",paths:[places],tone:"cut",approximate:true,steady:true});
         cues.find(action=>action.places?.includes("yizhou")).outline="Tang Dynasty";
+        cues.push({type:"focus",place:"yizhou",beat:"opening-question",symbol:"fort",title:"伊州 · 河西路断",
+          detail:"守军还能等到援兵吗？",tone:"blocked",...cue("伊州守军",550),cueOffset:1340},
+        {type:"focus",place:"changan",beat:"capital-context",symbol:"fort",title:"唐都长安",
+          detail:"官命、文书要从这里通往西域",...cue("先看唐都长安",3450)});
       }
     }
     const ending = kind === "handoff" && outcomes[group.id];

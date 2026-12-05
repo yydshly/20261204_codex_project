@@ -44,7 +44,7 @@ export function stageView({shot, scene, story, kind}, width, height) {
   const cos = Math.cos(focus[1] * Math.PI / 180);
   const ratio = Math.max(.65, width / height);
   const chain = kind === "guide" || kind === "handoff";
-  const floor = chain ? 9 : shot.physical_map ? 1.9 : 3.4;
+  const floor = shot.lensSpan ?? (chain ? 9 : shot.physical_map ? 1.9 : 3.4);
   const span = Math.max(floor, (max[1]-min[1]) * 1.55, (max[0]-min[0]) * cos / ratio * 1.46);
   const halfLat = span / 2;
   const halfLon = halfLat * ratio / cos;

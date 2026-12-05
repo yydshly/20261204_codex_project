@@ -146,6 +146,7 @@
     rail: "M-11,4H11 M-8,3V-3H-2V-8H5V3H9 M-5,4a2,2 0 1,0 .01,0 M5,4a2,2 0 1,0 .01,0",
     music: "M-10,4Q0,8 10,4L8,-2H-8Z M-5,0H5 M-6,2H6 M-7,4H7",
     soldier: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M0,-4L6,-2 M6,-10V6",
+    official: "M-6 -6H6M-3 -6V-9H3V-6M-2 -5V-3Q0 -1 2 -3V-5M-3 0-7 6H7L3 0ZM0 0V6",
     resident: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M-1,-4L-5,-2 M-8,-5H-4V1H-8Z",
     rider: "M-11,4L-9,-2L1,-1L5,-7L9,-5L7,1L4,3L6,8 M-6,3L-7,8 M-3,-4L-2,-8L1,-9 M-2,-8L3,-4",
     direction: "M-5,-4L1,0L-5,4 M0,-4L6,0L0,4",
@@ -153,11 +154,12 @@
 
   function travelers(group, route, action, signal, clock) {
     const kind = action.traveler;
-    const shapes = {party:["resident","person"],column:["soldier","resident"],garrison:["soldier","soldier","soldier"],cargo:["chest"]}[kind] || [kind];
+    const shapes = {party:["resident","person"],column:["soldier","resident"],garrison:["soldier","soldier","soldier"],cargo:["chest"],supply:["letter","grain","resident"]}[kind] || [kind];
     const count = kind === "boat" ? 3 : shapes.length;
     const figures = Array.from({ length: count }, (_, index) => {
-      const item = svg(group, "g", { class: "tour-route-traveler", "data-travel": kind });
-      svg(item, "path", { d:symbols[shapes[index % shapes.length]], "stroke-linecap":"round", "stroke-linejoin":"round" });
+      const symbol = shapes[index % shapes.length];
+      const item = svg(group, "g", {class:"tour-route-traveler","data-travel":kind,"data-symbol":symbol});
+      svg(item, "path", {d:symbols[symbol],"stroke-linecap":"round","stroke-linejoin":"round"});
       return item;
     });
     const start = performance.now();
@@ -184,7 +186,7 @@
     signal.addEventListener("abort", () => cancelAnimationFrame(handle), { once: true });
   }
 
-  function stronghold(parent, site, signal) {
+  function stronghold(parent, site, action, signal) {
     const group = svg(parent,"g",{class:"tour-stronghold","data-state":"garrison"});
     svg(group,"ellipse",{class:"tour-stronghold-ring",rx:83,ry:54,pathLength:1});
     const city = svg(group,"g",{class:"tour-stronghold-city"});
@@ -194,7 +196,9 @@
     svg(gate,"path",{d:"M-13 22H0V30H-13Z"});
     svg(gate,"path",{d:"M0 22H13V30H0Z"});
     for (const x of [-24,0,24]) {
-      svg(city,"path",{class:"tour-stronghold-guard",d:symbols.soldier,transform:`translate(${x} -9) scale(.82)`});
+      const commander = x === 0 && action.commander;
+      svg(city,"path",{class:commander ? "tour-stronghold-commander" : "tour-stronghold-guard",
+        d:symbols[commander ? "official" : "soldier"],transform:`translate(${x} -9) scale(${commander ? 1.12 : .82})`});
     }
     svg(city,"path",{class:"tour-stronghold-grain",d:symbols.grain,transform:"translate(0 11) scale(.8)"});
     const caption = svg(group,"text",{class:"tour-stronghold-caption",x:0,y:75,"text-anchor":"middle"});
@@ -208,7 +212,7 @@
       group.dataset.state = state;
       if (state === "siege") animate(group.firstChild,[{strokeDashoffset:1,opacity:0},{strokeDashoffset:0,opacity:1}],
         {duration:870,fill:"backwards"},signal);
-      caption.textContent = {siege:"伊州 · 被围",hold:"伊州 · 拒降固守",exhausted:"伊州 · 粮尽兵竭"}[state];
+      caption.textContent = {siege:"伊州 · 城外招降",hold:"袁光庭 · 拒降固守",exhausted:"伊州 · 粮尽兵竭",ending:"袁光庭死于伊州"}[state];
     };
     return position;
   }
@@ -259,16 +263,17 @@
       svg(bulb, "rect", { x: -8, y: -6, width: 16, height: 12, rx: 2, class: "tour-scene-symbol" });
       svg(bulb, "path", { d: "M-7,-4 L0,0 L7,-4", class: "tour-scene-envelope" });
     }
+    const leader = site.name ? svg(mark,"line",{class:"tour-point-leader",visibility:"hidden"}) : null;
     const label = site.name ? svg(mark, "text", { "text-anchor": "start" }) : null;
     if (label) label.textContent = site.name;
     const finalOpacity = state === "off" ? .16 : state === "dim" ? .34 : 1;
     animate(state === "on" ? mark : bulb, state === "on" ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: finalOpacity }], {
       duration: state === "on" ? 370 : 600, delay: (action.delay || 0) + (action.stagger || 0) * index, fill: "backwards",
     }, signal);
-    return { mark, label, site };
+    return { mark, label, leader, site };
   }
 
-  function labelPosition(label, x, y, width, height, occupied) {
+  function labelPosition(label, leader, x, y, width, height, occupied) {
     const length = label.getComputedTextLength() + 4;
     const offsets = [[11, -9], [11, 16], [-11 - length, -9], [-11 - length, 16], [-length / 2, -14], [-length / 2, 23]];
     for (const [dx, dy] of offsets) {
@@ -280,9 +285,15 @@
       label.setAttribute("y", dy);
       occupied.push([left - 2, top - 2, left + length + 2, top + 15]);
       label.removeAttribute("visibility");
+      const edge = Math.min(left+length,Math.max(left,x));
+      leader.setAttribute("x1",edge < x ? -7 : 7);
+      leader.setAttribute("x2",edge-x);
+      leader.setAttribute("y2",dy-4);
+      leader.setAttribute("visibility",Math.hypot(edge-x,dy-4)>17 ? "visible" : "hidden");
       return;
     }
     label.setAttribute("visibility", "hidden");
+    leader.setAttribute("visibility", "hidden");
   }
 
   function actor(parent, action, site, signal) {
@@ -323,6 +334,41 @@
     };
   }
 
+  function sceneFocus(parent, scene, signal) {
+    const mark = svg(parent,"g",{class:"tour-scene-focus"});
+    svg(mark,"circle",{class:"tour-scene-focus-area",r:31});
+    svg(mark,"circle",{class:"tour-scene-focus-pin",r:15});
+    const icon = svg(mark,"path",{class:"tour-scene-focus-icon"});
+    const tether = svg(mark,"line",{class:"tour-scene-focus-tether",x1:0,y1:-16});
+    const card = svg(mark,"g",{class:"tour-scene-focus-card"});
+    const paper = svg(card,"rect",{class:"tour-scene-focus-paper",rx:5,height:58});
+    const title = svg(card,"text",{class:"tour-scene-focus-title",x:13,y:23});
+    const detail = svg(card,"text",{class:"tour-scene-focus-detail",x:13,y:43});
+    let site;
+    const position = (project,width,height,occupied) => {
+      const [x,y] = project(site.coords);
+      mark.setAttribute("transform",`translate(${x} ${y})`);
+      const span = Math.min(width-24,Math.ceil(Math.max(title.getComputedTextLength(),detail.getComputedTextLength()))+26);
+      const left = Math.max(12,Math.min(width-span-12,x-span/2));
+      const top = Math.max(42,Math.min(y-92,height-150));
+      card.setAttribute("transform",`translate(${left-x} ${top-y})`);
+      paper.setAttribute("width",span);
+      tether.setAttribute("x2",Math.max(left+6,Math.min(left+span-6,x))-x);
+      tether.setAttribute("y2",top+58-y);
+      occupied.push([left-4,top-4,left+span+4,top+62],[x-17,y-17,x+17,y+17]);
+    };
+    position.set = action => {
+      site = scene.places[action.place];
+      mark.dataset.beat = action.beat;
+      mark.dataset.tone = action.tone || "ink";
+      icon.setAttribute("d",symbols[action.symbol]);
+      title.textContent = action.title;
+      detail.textContent = action.detail;
+      animate(card,[{opacity:.45,translate:"0 4px"},{opacity:1,translate:"0 0"}],{duration:300},signal);
+    };
+    return position;
+  }
+
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null) {
     ink.append(svgDefs);
     for (const id of ["tour-scene-arrow","tour-march-arrow"]) {
@@ -335,12 +381,14 @@
     const land = svg(ink,"g"), lines = svg(ink,"g"), points = svg(ink,"g");
     const updates = [], sites = [], captions = [];
     const strongholds = new Map();
+    let focus;
     if (shot.caption) {
       note.textContent = shot.caption;
       note.hidden = false;
     }
     const actions = shot.actions.flatMap(action => action.type !== "stronghold" ? [action] : [action,
-      ...["siege","hold","exhausted"].map(state => ({...action[state],type:"stronghold-state",place:action.place,state})),
+      ...["siege","hold","exhausted","ending"].filter(state=>action[state])
+        .map(state=>({...action[state],type:"stronghold-state",place:action.place,state})),
     ]);
     const pending = actions.map(action => ({action, time:schedule(action)})).sort((a,b) => a.time-b.time);
     const retirements = [];
@@ -354,8 +402,11 @@
         const layer = action.until ? svg(points,"g") : points;
         if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
         captions.push(evidence(layer, action, scene.places[action.place], signal));
+      } else if (action.type === "focus") {
+        focus ??= sceneFocus(points,scene,signal);
+        focus.set(action);
       } else if (action.type === "stronghold") {
-        const city = stronghold(points,scene.places[action.place],signal);
+        const city = stronghold(points,scene.places[action.place],action,signal);
         strongholds.set(action.place,city);
         updates.push(city);
       } else if (action.type === "stronghold-state") {
@@ -415,13 +466,17 @@
       for (const update of updates) update(project,width,height);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
       const occupied = locations.map(({ xy: [x, y] }) => [x - 5, y - 5, x + 5, y + 5]);
+      focus?.(project,width,height,occupied);
       for (const caption of captions) caption(project, width, height, occupied);
-      for (const { mark, label, xy: [x, y] } of locations) {
+      for (const { mark, label, leader, xy: [x, y] } of locations) {
         mark.setAttribute("transform", "translate(" + x + " " + y + ")");
         if (label) {
           const visible = x >= 0 && x <= width && y >= 0 && y <= height;
-          if (visible) labelPosition(label, x, y, width, height, occupied);
-          else label.setAttribute("visibility","hidden");
+          if (visible) labelPosition(label,leader,x,y,width,height,occupied);
+          else {
+            label.setAttribute("visibility","hidden");
+            leader.setAttribute("visibility","hidden");
+          }
         }
       }
     };

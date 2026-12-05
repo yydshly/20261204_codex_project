@@ -32,7 +32,7 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
     map:maps[0],next_map:group.id===yizhouId?null:maps[1],cutAfter:3500,
     physical_map:group.id===yizhouId,
     lensPlaces:group.id===yizhouId?["changan","longyou","hexi","dunhuang","yizhou"]:undefined,
-    caption:group.id===yizhouId?"唐代交通走向示意 · 伊州位于今哈密一带（约位）":"",
+    caption:group.id===yizhouId?"灰线 · 后来受阻的旧路走向示意":"",
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
     actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
     scene:{places:group.id==="emotion-fl-yuan-guangting"?{...scenePlaces,...anchors}:anchors},narration:text,
