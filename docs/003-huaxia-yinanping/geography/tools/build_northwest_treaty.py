@@ -22,7 +22,8 @@ QING = "Qing Dynasty"
 RUSSIA = "Russian Empire"
 KOKAND = "Khanate of Kokand"
 LABELS = {QING: "清", RUSSIA: "俄罗斯帝国", KOKAND: "浩罕汗国"}
-SLICES = {1820: (QING,), 1860: (QING, RUSSIA, KOKAND), 1881: (RUSSIA,), 1885: (QING, RUSSIA)}
+SLICES = {1820: (QING,), 1860: (QING, RUSSIA, KOKAND), 1871: (QING, RUSSIA, KOKAND),
+          1881: (RUSSIA,), 1885: (QING, RUSSIA)}
 
 
 def read_slices(archive):
@@ -66,16 +67,20 @@ def main(archive):
     occupation = shapes[1881, RUSSIA]
     maps = {
         1860: [convert([shapes[1860, name]], name, 1860, label=LABELS[name]) for name in SLICES[1860]],
+        1871: [convert([shapes[1871, name]], name, 1871, label=LABELS[name]) for name in SLICES[1871]],
         1881: [convert([shapes[1885, name]], name, 1885, label=LABELS[name]) for name in SLICES[1885]],
     }
     northwest = box(70, 39.8, 90, 53)
     upper_ili = box(78.5, 42.5, 84.8, 45.2)
     outward_loss = before_outer.intersection(after_russia).difference(after_qing).intersection(northwest)
     restored_ili = occupation.intersection(after_qing).difference(after_russia).intersection(upper_ili)
+    occupied_ili = (shapes[1871, RUSSIA].difference(shapes[1860, RUSSIA])
+                   .intersection(before_outer).intersection(upper_ili))
     evidence = {
         "oldEdge": clipped_line(before_outer, (72, 41, 85, 51)),
         "iliEdge": clipped_line(after_qing, (79.8, 43.8, 80.8, 44.85)),
         "lossRings": area_rings(outward_loss, 0.08),
+        "occupiedRings": area_rings(occupied_ili, 0.022),
         "returnRings": area_rings(restored_ili, 0.022),
     }
     if not all(evidence.values()):

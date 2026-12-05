@@ -141,6 +141,21 @@
     svg.addEventListener("focusout",e=>{if(!pinned && picked && !picked.contains(e.relatedTarget)) clearPick();});
     svg.addEventListener("keydown",e=>{
       if(e.key==="Escape") {clearPick();return;}
+      const focusedRange=e.target.closest?.(".territory-neighbor-outline");
+      if(focusedRange && ["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) {
+        const ranges=[...focusedRange.closest(".territory-stage").querySelectorAll(".territory-neighbor-outline.territory-inspect-target")]
+          .filter(range=>range.closest('[visibility="hidden"]')===null);
+        const index=ranges.indexOf(focusedRange);
+        const next=e.key==="Home"?0:e.key==="End"?ranges.length-1:
+          Math.min(ranges.length-1,Math.max(0,index+(e.key==="ArrowRight"?1:-1)));
+        e.preventDefault();
+        if(ranges[next]) {
+          focusedRange.setAttribute("tabindex","-1");
+          ranges[next].setAttribute("tabindex","0");
+          ranges[next].focus({preventScroll:true});
+        }
+        return;
+      }
       if((e.key==="Enter" || e.key===" ") && pickTarget(e)) {
         e.preventDefault();showPick(pickTarget(e),e,true);
       }
@@ -380,8 +395,67 @@
 
     const baseName=name=>(name || "").split(/[（(]/)[0].trim();
     const fullScale=()=>scene?.fullMap && !(viewport?.factor >= 2);
-    const visibleAtScale=item=>fullScale() ? !item.detailOnly : !item.fullOnly;
-    const labelAtScale=(item,label)=>fullScale() ? item.fullLabel ?? label : label;
+    const visibleAtScale=item=>fullScale() ? !item.detailOnly && !(item.mobileDetailOnly && svg.clientWidth<440) : !item.fullOnly;
+    const labelAtScale=(item,label)=>fullScale() ? (svg.clientWidth<440 ? item.compactLabel : undefined) ?? item.fullLabel ?? label : label;
+    const neighborPalette=["#889999","#a19a7c","#94a389","#9e92a1","#a99786","#8b9ca9"];
+
+    function neighborYear(map) {
+      if(map.year==="contemporary") return map.year;
+      return String(map.contextYear ?? map.year).match(/^-?\d+/)?.[0] ||
+        map.label?.match(/^(\d{4})年/)?.[1];
+    }
+
+    function neighborInfo(feature,year) {
+      const modern=year==="contemporary";
+      return {
+        title:feature.label || feature.id,
+        year:modern?"当代":year.startsWith("-")?"前"+year.slice(1)+"年图":year+"年图",
+        kind:modern?"周边实际行政范围":"同期控制范围",
+        note:feature.note || (modern ? "据 Natural Earth 实际行政制图单元概化。" :
+          "据 Cliopatria 同年资料绘制，范围经过概化。")
+      };
+    }
+
+    function neighboringContext(map,polities) {
+      if(scene?.showNeighbors===false) return {outlines:[],points:[]};
+      const points=(map.neighbors || scene?.neighbors || []).filter(visibleAtScale);
+      if(!scene?.showNeighbors || map.image) return {outlines:[],points};
+      const year=neighborYear(map);
+      const plotted=new Set(polities.map(polity=>polity.id));
+      if(plotted.has("Japan outside mainland and Taiwan")) plotted.add("Empire of Japan");
+      const atlas=window.TERRITORY_NEIGHBOR_ATLAS;
+      const samples=(atlas?.slices[year] || []).map(index=>atlas.features[index]).filter(feature=>!plotted.has(feature.id));
+      const background=polities.filter(polity=>polity.contextOnly).flatMap(polity=>polity.features.map(feature=>({
+        ...feature,label:polity.name,note:polity.note
+      })));
+      const outlines=[...samples,...background].map(feature=>({
+        ...feature,info:neighborInfo(feature,year || String(map.year))
+      }));
+      const named=new Set(points.map(point=>baseName(point.name)));
+      const namedRanges=new Set(points.flatMap(point=>point.rangeIds || []));
+      const additional=outlines.filter(feature=>feature.label && feature.anchor &&
+        !named.has(baseName(feature.label)) && !namedRanges.has(feature.id)).map(({label,anchor:[lon,lat],info})=>({
+        name:label,lon,lat,keepNearAnchor:true,reference:true,info
+      }));
+      return {outlines,points:[...points,...additional]};
+    }
+
+    function drawNeighborRange(parent,feature,basis) {
+      if(feature.bounds) {
+        const [west,south,east,north]=basis.extent;
+        const [left,bottom,right,top]=feature.bounds;
+        if(right<west || left>east || top<south || bottom>north) return;
+      }
+      const d=feature.rings.map(ring=>routePath(ring,basis,true)).join("");
+      if(!d) return;
+      const index=[...feature.id].reduce((sum,char)=>(sum*31+char.charCodeAt(0))%neighborPalette.length,0);
+      const node=add(parent,"path",{class:"territory-neighbor-outline","data-neighbor":feature.id,
+        d,fill:neighborPalette[index],"fill-rule":"evenodd"});
+      add(node,"title",{},feature.info.title);
+      inspectable(node,feature.info);
+      if(onInspect) node.setAttribute("tabindex","-1");
+      return node;
+    }
 
     function polityInfo(polity,map) {
       const names=[baseName(polity.name),baseName(polity.shortName)].filter(Boolean);
@@ -665,6 +739,7 @@
     }
 
     function changeKind(area) {
+      if(area.kind==="joint") return "joint";
       if(area.kind==="occupation") return "occupation";
       if(area.kind==="loss" || area.kind==="lost") return "loss";
       if(area.kind==="gain" || area.kind==="gained") return "gain";
@@ -676,7 +751,7 @@
       return item.kind==="pass" || item.kind==="passes" ? "passes" : "point";
     };
 
-    function decorationSymbols(maps,hasFormer) {
+    function decorationSymbols(maps,hasFormer,hasNeighbors) {
       const names=new Set((decoration?.areas || []).map(changeKind));
       (decoration?.lines || []).filter(visibleAtScale).forEach(item=>names.add(lineKinds[item.kind]?item.kind:"line"));
       if(decoration?.moves?.some(visibleAtScale)) names.add("move");
@@ -687,7 +762,7 @@
       if(scene?.guide?.route || scene?.guide?.move) names.add("guideRoute");
       if(scene?.guide?.lines.length) names.add("guideFrontier");
       if(maps.some(map=>map.zones?.length)) names.add("zones");
-      if(maps.some(map=>map.neighbors?.some(visibleAtScale))) names.add("neighbors");
+      if(hasNeighbors) names.add("neighbors");
       return [...names];
     }
     function drawLegend(polities,maps,symbols) {
@@ -740,9 +815,9 @@
           swatch.style.borderTopStyle=style.dash?"dashed":"solid";
         }
         const label=scene?.guide && kind==="former"?"前期轮廓":
-          style?.name || ({area:"变化范围",gain:"新增／扩张",loss:"退出／退缩",transfer:"管辖易手",occupation:"新增军事占领",zones:"早期邦国／分封辐射区（非严格实土国界）",neighbors:"周边势力（方位标注）",passes:"关隘",mountain:"山脉",locators:"变化区域定位",point:"变化地点"})[kind];
+          style?.name || ({area:"变化范围",gain:"新增／扩张",loss:"退出／退缩",transfer:"管辖易手",joint:"暂共管",occupation:"新增军事占领",zones:"早期邦国／分封辐射区（非严格实土国界）",neighbors:"淡色为同期周边范围",passes:"关隘",mountain:"山脉",locators:"变化区域定位",point:"变化地点"})[kind];
         key.append(swatch,document.createTextNode(label));
-        const essential=["area","gain","loss","transfer","occupation","zones"].includes(kind) ||
+        const essential=["area","gain","loss","transfer","joint","occupation","zones"].includes(kind) ||
           (scene?.guide && ["former","guideRoute","guideFrontier"].includes(kind));
         (essential ? legend : legendDetails || legend).append(key);
       }
@@ -940,7 +1015,7 @@
       const [x,y]=basis.xy(coordinates);
       const {width,height}=basis;
       if(x<4 || x>width-4 || y<16 || y>height-5) return;
-      const size=width<500?11:13;
+      const size=kind==="neighbor"?(width<500?10:12):(width<500?11:13);
       const w=textWidth(name,size);
       const core=kind==="zone" && item.name.includes("洛邑王畿核心");
       const offsets=kind==="zone" || kind==="control-zone" ? [[-w/2,0],[-w/2,-17],[-w/2,15],[8,-14],[-w-8,-14],[-w/2,-31],
@@ -970,16 +1045,18 @@
       const position=nearby.map(([lx,ly])=>({lx,ly,box:[lx-pad,ly-size-(kind==="guide"?pad:1),lx+w+pad,ly+pad+1]}))
         .find(({box})=>available(box,used,width,height));
       if(kind!=="neighbor" && !position) return;
-      const info=item.info || {title:item.name,year:item.year,kind:"周边势力",note:item.note};
+      const info=item.info || {title:item.name,year:item.year,kind:"周边格局",note:item.note};
       const tag=add(parent,"g",{class:"territory-"+kind+"-label"});
-      if(kind==="neighbor") {
+      if(kind==="neighbor" && item.reference) tag.classList.add("territory-neighbor-name");
+      if(kind==="neighbor" && !item.reference) {
         if(!position && !available([x-4,y-4,x+4,y+4],used,width,height)) {tag.remove();return;}
         add(tag,"circle",{class:"territory-neighbor-hit",cx:x,cy:y,r:7,fill:"transparent"});
         add(tag,"circle",{cx:x,cy:y,r:2.1,class:"territory-neighbor-pin"});
         inspectable(tag,info);
       }
+      if(kind==="neighbor" && item.reference && !position) {tag.remove();return;}
       if(position) {
-        if(kind==="guide" || Math.hypot(Math.max(position.lx-x,x-position.lx-w,0),position.ly-y)>22) {
+        if(kind==="guide" || (!item.reference && Math.hypot(Math.max(position.lx-x,x-position.lx-w,0),position.ly-y)>22)) {
           const endX=Math.max(position.lx,Math.min(position.lx+w,x));
           const length=Math.hypot(endX-x,position.ly-size/2-y);
           const t=kind==="guide" && length>11?11/length:0;
@@ -1033,7 +1110,7 @@
         add(tag,"rect",{x:box[0],y:box[1],width:box[2]-box[0],height:box[3]-box[1],rx:3});
         add(tag,"text",{x,y,"font-size":size},name);
         add(tag,"title",{},[title,neighbor.note].filter(Boolean).join(" · "));
-        inspectable(tag,{title,year:neighbor.year,kind:"周边势力方位",note:neighbor.note});
+        inspectable(tag,{title,year:neighbor.year,kind:"周边方位",note:neighbor.note});
         used.push(box);edges.add(edge);remaining--;
       }
     }
@@ -1245,12 +1322,13 @@
         if(!d) continue;
         const kind=changeKind(area);
         const loss=kind==="loss",gain=kind==="gain";
-        const color=area.color || (loss?"#98342e":gain?"#075b47":"#845220");
+        const joint=kind==="joint";
+        const color=area.color || (loss?"#98342e":gain?"#075b47":joint?"#28566d":"#845220");
         const patternKey=kind+color;
         if(!patterns.has(patternKey)) {
           const id="territory-hatch-"+suffix+"-"+patterns.size;
           const pattern=add(defs,"pattern",{id,width:10,height:10,patternUnits:"userSpaceOnUse"});
-          add(pattern,"rect",{width:10,height:10,fill:gain?"#e7e8ba":loss?"#fae2ce":"#f9e5aa","fill-opacity":.53});
+          add(pattern,"rect",{width:10,height:10,fill:gain?"#e7e8ba":loss?"#fae2ce":joint?"#d7e9eb":"#f9e5aa","fill-opacity":.53});
           add(pattern,"path",{d:loss?"M-2 -2L12 12M-2 8L2 12M8 -2L12 2M-2 12L12 -2M8 12L12 8M-2 2L2 -2":"M-2 12L12 -2M8 12L12 8M-2 2L2 -2",fill:"none",stroke:color,"stroke-width":loss?.9:1.45,"stroke-opacity":.85});
           patterns.set(patternKey,id);
         }
@@ -1258,7 +1336,7 @@
         const mark=add(geometries,"path",{class:"territory-change-area","data-kind":kind,d,fill:"url(#"+patterns.get(patternKey)+")",
           stroke:color,"stroke-width":2.2,"fill-rule":"evenodd"});
         if(scene?.pulse) add(geometries,"path",{class:"territory-change-pulse",d,fill:"none",stroke:"#fff2a3","stroke-width":5});
-        identify?.(mark,area,loss?"失去的范围":gain?"新增的范围":"变化范围");
+        identify?.(mark,area,loss?"失去的范围":gain?"新增的范围":joint?"共管范围":"变化范围");
       }
     }
 
@@ -1419,18 +1497,25 @@
           labelPanel=add(names,"g",{"clip-path":mask,"data-label-side":side});
           layer.clips.push({rect,panel,labelPanel});
         }
+        let firstRange=null;
+        for(const feature of stage.neighbors.outlines) {
+          const range=drawNeighborRange(panel,feature,basis);
+          if(!firstRange && range?.classList.contains("territory-inspect-target")) firstRange=range;
+        }
+        firstRange?.setAttribute("tabindex","0");
         const content=stageContents(panel,labelPanel,stage.map,stage.shown,basis,focusObstacles);
         layer.labels.push(content.labels);
         const polityNames=[...content.labels.querySelectorAll(".territory-polity-name")];
         const namedPolities=new Set(polityNames.map(label=>baseName(label.textContent)));
-        const neighbors=(stage.map.neighbors || scene?.neighbors || [])
-          .filter(neighbor=>visibleAtScale(neighbor) && !namedPolities.has(baseName(neighbor.name)))
+        const neighbors=stage.neighbors.points
+          .filter(neighbor=>!namedPolities.has(baseName(neighbor.name)))
           .map(neighbor=>({...neighbor,year:stage.map.label}));
-        for(const neighbor of neighbors.filter(item=>item.keepNearAnchor)) {
+        const anchored=neighbor=>neighbor.keepNearAnchor && !neighbor.reference;
+        for(const neighbor of neighbors.filter(anchored)) {
           drawMapAnnotation(content.labels,neighbor,basis,content.used,"neighbor");
         }
         occupied.push(...content.used);
-        neighborGroups.push({labels:content.labels,neighbors:neighbors.filter(item=>!item.keepNearAnchor),used:content.used,polityNames});
+        neighborGroups.push({labels:content.labels,neighbors:neighbors.filter(item=>!anchored(item)),used:content.used,polityNames});
         if(!cityMarks.length) {
           for(const p of (stage.map.places || []).filter(visibleAtScale)) {
             const [x,y]=basis.xy([p.lon,p.lat]);
@@ -1455,8 +1540,16 @@
           }
         }
         let labeled=0;
-        for(const neighbor of neighbors) if(drawMapAnnotation(labels,neighbor,basis,near,"neighbor")) labeled++;
-        drawOffscreenNeighbors(labels,neighbors,basis,near,2-labeled);
+        const contextual=neighbors.filter(neighbor=>!neighbor.reference);
+        for(const neighbor of contextual) if(drawMapAnnotation(labels,neighbor,basis,near,"neighbor")) labeled++;
+        drawOffscreenNeighbors(labels,contextual,basis,near,2-labeled);
+        // Keep automatically placed names subordinate to the story and authored references.
+        const budget=basis.width<500?6:16;
+        let namesPlaced=0;
+        for(const neighbor of neighbors.filter(neighbor=>neighbor.reference)) {
+          if(namesPlaced===budget) break;
+          if(drawMapAnnotation(labels,neighbor,basis,near,"neighbor")) namesPlaced++;
+        }
       }
       return layer;
     }
@@ -1590,10 +1683,15 @@
       // The legend takes up space in the same flex column as the map. Lay it
       // out first so its new height does not interrupt a flight one frame later.
       const maps=compare?[compare.firstMap,compare.secondMap]:[currentMap];
-      const stages=maps.map(map=>({map,shown:map.image?[]:resolvePolities(map).filter(p=>p.features.length)}));
+      const stages=maps.map(map=>{
+        const polities=map.image?[]:resolvePolities(map).filter(p=>p.features.length);
+        const shown=scene?.showNeighbors===undefined?polities:polities.filter(polity=>!polity.contextOnly);
+        return {map,shown,neighbors:neighboringContext(map,polities)};
+      });
       const legendPolities=[...new Map(stages.flatMap(s=>s.shown.filter(p=>!p.legendHidden)).map(p=>[p.key,p])).values()];
       const former=earlierRings(stages[0].shown);
-      const symbols=decorationSymbols(maps,former.length>0),symbolKey=symbols.join("|");
+      const hasNeighbors=stages.some(({neighbors})=>neighbors.points.length || neighbors.outlines.length);
+      const symbols=decorationSymbols(maps,former.length>0,hasNeighbors),symbolKey=symbols.join("|");
       if(!currentMap.image && (lastLegendKey!==legendKey || lastSymbolKey!==symbolKey || legendDetails!==lastLegendDetails)) {
         drawLegend(legendPolities,maps,symbols);lastLegendKey=legendKey;lastSymbolKey=symbolKey;
       }

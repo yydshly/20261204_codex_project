@@ -4,49 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#203f39">
-  <meta name="description" content="沿历史时间线对照疆域地图，读懂从商周到当代的分合、边疆治理与现代疆界。">
+  <meta name="description" content="沿同一张东亚地图，读懂从二里头、商周都邑到当代的疆域分合、边疆治理与陆海划界。">
   <title>中国疆域变迁 · 华夏纪事</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="territory.css?v=36">
-  <link rel="stylesheet" href="territory-map.css?v=17">
+  <link rel="stylesheet" href="territory.css?v=37">
+  <link rel="stylesheet" href="territory-map.css?v=20">
   <script defer src="basemap.js"></script>
   <script defer src="territory-shapes.js"></script>
+  <script defer src="territory-neighbor-shapes.js?v=3"></script>
   <script defer src="estuary-shapes.js"></script>
   <script defer src="territory-qin-shapes.js?v=2"></script>
   <script defer src="territory-era-northern-song-shapes.js"></script>
-  <script defer src="territory-era-northwest-shapes.js"></script>
+  <script defer src="territory-era-northwest-shapes.js?v=2"></script>
   <script defer src="territory-chapters.js?v=6"></script>
-  <script defer src="territory-modern.js?v=9"></script>
+  <script defer src="territory-amur-shapes.js"></script>
+  <script defer src="territory-modern.js?v=10"></script>
   <script defer src="chapters.js"></script>
-  <script defer src="territory-events.js?v=8"></script>
+  <script defer src="territory-events.js?v=9"></script>
   <script defer src="territory-climate.js"></script>
   <script defer src="territory-physical.js?v=5"></script>
   <script defer src="territory-changes.js"></script>
   <script defer src="territory-era-early-shapes.js"></script>
-  <script defer src="territory-era-early.js?v=8"></script>
+  <script defer src="territory-era-early.js?v=9"></script>
   <script defer src="territory-era-late-shapes.js?v=6"></script>
-  <script defer src="territory-era-late.js?v=2"></script>
-  <script defer src="territory-story.js?v=6"></script>
-  <script defer src="territory-context.js?v=9"></script>
-  <script defer src="territory-visuals.js?v=8"></script>
+  <script defer src="territory-era-late.js?v=3"></script>
+  <script defer src="territory-story.js?v=7"></script>
+  <script defer src="territory-context.js?v=11"></script>
+  <script defer src="territory-visuals.js?v=9"></script>
   <script defer src="territory-modern-reference.js"></script>
   <script defer src="territory-era-northern-song.js?v=8"></script>
-  <script defer src="territory-era-northwest.js?v=8"></script>
-  <script defer src="territory-map.js?v=36"></script>
+  <script defer src="territory-era-northwest.js?v=10"></script>
+  <script defer src="territory-map.js?v=39"></script>
   <script defer src="cities-timeline.js"></script>
   <script defer src="territory-city-panel.js?v=2"></script>
   <script defer src="territory-guide-transition-shapes.js?v=6"></script>
-  <script defer src="territory-guide-transition-maps.js?v=4"></script>
-  <script defer src="territory-milestones.js?v=9"></script>
-  <script defer src="territory-postwar.js?v=6"></script>
-  <script defer src="territory-guide-data.js?v=18"></script>
+  <script defer src="territory-guide-transition-maps.js?v=5"></script>
+  <script defer src="territory-milestones.js?v=10"></script>
+  <script defer src="territory-postwar.js?v=7"></script>
+  <script defer src="territory-guide-data.js?v=19"></script>
   <script defer src="territory-guide-context.js?v=6"></script>
   <script defer src="territory-guide-audio.js?v=16"></script>
   <script defer src="territory-guide-references.js?v=1"></script>
   <script defer src="territory-guide-focus.js?v=12"></script>
   <script defer src="territory-guide.js?v=14"></script>
-  <script defer src="territory.js?v=34"></script>
+  <script defer src="territory.js?v=36"></script>
 </head>
 <body>
   <a class="skip" href="#timeline">跳到疆域时间线</a>
@@ -105,6 +107,7 @@
               <summary>地图图层 <span id="layer-count"></span></summary>
               <div class="layer-panel">
                 <label><input id="layer-era" type="checkbox" checked aria-controls="map-era-rail"> 时代总览</label>
+                <label><input id="layer-neighbors" type="checkbox" checked aria-controls="territory-map"> 周边格局</label>
                 <label><input id="layer-changes" type="checkbox" checked> 高亮本阶段变化</label>
                 <label><input id="layer-modern" type="checkbox" checked> 现代中国边界参照线</label>
                 <label><input id="layer-rain" type="checkbox"> 400 毫米农牧分界（现代参照）</label>
@@ -151,7 +154,6 @@
             <p id="voice-guide-map-note" class="voice-guide-map-note" hidden></p>
             <button type="button" id="voice-guide-transcript" aria-expanded="false" aria-controls="voice-guide-caption">查看全文</button>
             <p id="voice-guide-caption"></p>
-            <p class="voice-guide-credit">语音由 MiniMax 根据导览文稿合成。</p>
           </div>
           <p id="voice-guide-status" class="voice-guide-status" role="status" hidden></p>
           <div class="voice-guide-player">
@@ -184,10 +186,11 @@
         <p>卡片标明事件年代，图上另标资料对应的年份。各章在同一幅东亚全图中对照。浅灰虚线是现代陆地参照，旧界残影、斜纹和定位圈标出本阶段变化。鼠标移到地图上可用滚轮缩放，左下角也有「＋」「−」和「复位」。讲解会继续播放。「聚焦局部」可直达本章重点，港澳章另有珠江口小窗。</p>
         <p>商周色块以遗址和都邑为依据，概示早期邦国的核心与联系范围。战国与秦的政权范围取自 Ian Remsen 公布的历史矢量图，后续历史政权轮廓主要取自 Cliopatria v0.2.1。陆地、河湖和地形底图取自 Natural Earth。</p>
         <p>导览图中的虚边实色块概示势力核心或争夺地带。带年份的浅色虚线色块是前情参照，地图标题注明年例。用这些范围先辨认各方格局，再看箭头、点位和变色区域。</p>
-        <p>底部的 ◇ 标示精读节点。「静音速览」从当前章节向后演进，「从头播」回到商周。想听正在看的章节，点顶部「语音导览」。</p>
+        <p>底部的 ◇ 标示精读节点。「静音速览」从当前章节向后演进，「从头播」回到二里头考古线索。想听正在看的章节，点顶部「语音导览」。</p>
         <div class="source-links"><a href="https://www.nature.com/articles/s41597-025-04516-9" target="_blank" rel="noopener">Cliopatria 研究论文</a><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">政权范围原始数据</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">历史图层 CC BY 4.0 许可</a><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/" target="_blank" rel="noopener">地形晕渲</a><a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/" target="_blank" rel="noopener">陆地与水系</a></div>
         <p><a href="territory-data.md">查看图层署名、版本与处理记录</a></p>
         <h3 id="map-layer-sources">地理图层与时代</h3>
+        <p>开启「周边格局」可看到当前画幅内资料可复原的同期全图。淡色块标出周边政权、殖民管辖与占领范围，点击可查看名称和年份。用 Tab 进入周边色块后，可用左右方向键逐个查看。史料仅能定位的地方用点标示，其余保留地形底图。当代淡色范围按实际行政制图单元概化。</p>
         <p>400 毫米线取 CHELSA 1981—2010 年均降水栅格作农牧过渡的现代参照。秦岭为山脊方向示意，淮河取现代河道，运河参考历代站点与遗存。历史界线所取的是各章可核对的河段和地理锚点。</p>
         <div class="source-links"><a href="https://www.chelsa-climate.org/datasets/chelsa_bioclim" target="_blank" rel="noopener">CHELSA 年降水资料</a><a href="https://whc.unesco.org/en/list/1443/maps/" target="_blank" rel="noopener">大运河遗产点位</a><a href="water.html">阅读水系专题</a></div>
       </section>

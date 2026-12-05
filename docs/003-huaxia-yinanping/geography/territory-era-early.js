@@ -96,6 +96,32 @@
   const lateShazhou = { ...dunhuang, owner: "归义军", note: "848年张议潮在沙州起兵，851年唐任其为归义军节度使。", color: green };
 
   window.TERRITORY_EARLY_ERAS = {
+    "erlitou-origins": {
+      chapter: {
+        id: "erlitou-origins", era: "夏代线索与早商", date: "约前1750年起", shortTitle: "二里头与早商城址",
+        title: "从伊洛流域的二里头，到中原与江汉的早商城址",
+        bounds: [104, 25, 122, 41], defaultYear: 0,
+        lead: "先在伊水、洛水之间找到二里头，再向东看郑州商城、向南看长江中游的盘龙城。用三处遗址理解早期都邑如何形成联系。",
+        maps: [
+          { ...window.TERRITORY_GUIDE_SITE_MAPS.erlitou.map, shortYear: "二里头" },
+          { ...window.TERRITORY_GUIDE_SITE_MAPS["early-shang"].map, shortYear: "早商" }
+        ],
+        cause: "伊洛河谷和中原平原提供农耕、交通和人口集聚条件。二里头的宫殿、道路与铸铜作坊，和后来郑州商城、盘龙城的城址与器物，为研究早期都邑网络提供了不同阶段的证据。",
+        effect: "都邑能够聚集工匠、调配资源，并与远处的城址发生联系。这些可定位的遗存，为理解晚商王都及其与各地的往来提供了起点。",
+        aside: { label: "遗址与疆界", text: "城址、墓葬和器物的分布可以说明活动与交流的位置。判定王朝归属和控制范围，需要结合考古分期、同时期文字和其他证据。" },
+        limits: "地图标注已发掘的遗址及其位置。二里头与夏的对应及夏的统治边界仍有研究分歧，早商遗址也只以点位标出。",
+        sources: [
+          source("中国社会科学院 · 二里头遗址发现六十年的回顾", "https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552678.shtml"),
+          source("中国社会科学院 · 二里头遗址与夏文化探索", "https://www.cssn.cn/skgz/202209/t20220916_5512907.shtml")
+        ],
+        related: deep("夏商与西周", "xia-shang-zhou")
+      },
+      story: {
+        act: 1, changeSummary: "从伊洛河间的二里头，向东看到郑州商城，向南看到盘龙城，中原与江汉出现可定位的早期都邑联系。",
+        causeTags: ["伊洛河谷", "青铜作坊", "江汉通道"], causeBrief: "河谷支撑农业和交通。城址与出土青铜器提供了考察聚落组织及区域往来的线索。",
+        chinaShift: "先认识都邑及其联系，才看得懂此后商周怎样以王都和地方据点组织更广的空间。"
+      }
+    },
     "pre-qin-foundations": {
       chapter: {
         id: "pre-qin-foundations", era: "商周与春秋", date: "约前1200—前550年", shortTitle: "商周都邑与诸侯",

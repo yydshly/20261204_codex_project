@@ -69,6 +69,8 @@
   const taipei = place("台北", 121.52, 25.04, "台湾 · 日本殖民管治", "台湾和澎湖在1895年割让给日本，1910年仍由日本管治。");
 
   window.TERRITORY_GUIDE_TRANSITION_MAPS = {
+    ...window.TERRITORY_AMUR_GUIDE_MAPS,
+    ...window.TERRITORY_NORTHWEST_GUIDE_MAPS,
     "jin-before": {
       map: beforeJin,
       hud: { centre: "晋 · 新田", trend: "诸侯国与卿族", extent: "同一晋国之内，公室与卿族各有政治重地。" }

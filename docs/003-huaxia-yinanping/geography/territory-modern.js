@@ -3,7 +3,41 @@
   const russia = {id:"Russian Empire",name:"俄国",color:"#a591b1"};
   const japan = {id:"Empire of Japan",name:"日本",color:"#bc8864"};
   const republic = {id:"Republic of China",name:"中华民国政府管辖区",shortName:"国民政府",color:"#7b9daf"};
-  const northeast = [{name:"瑷珲",lon:127.50,lat:49.98},{name:"乌苏里江口",lon:134.99,lat:48.45},{name:"兴凯湖",lon:132.40,lat:45.02},{name:"海参崴",lon:131.88,lat:43.12}];
+  const northeast = [
+    {name:"瑷珲",lon:127.50,lat:49.98,owner:"清 · 黑龙江右岸新瑷珲城",note:"1858年签约地是江右岸的新瑷珲城。对岸是旧城一带，江东六十四屯另有居住、管辖安排。"},
+    {name:"乌苏里江口",lon:134.99,lat:48.45,owner:null,note:"乌苏里江在此汇入黑龙江。1860年条约沿江划界，汇合处及江中岛屿的详细界线应读专门界图。",mobileDetailOnly:true},
+    {name:"兴凯湖",lon:132.40,lat:45.02,owner:null,note:"1860年条约以湖及相连水系作为分界依据之一，湖区分界宜结合条约及附图阅读。",mobileDetailOnly:true},
+    {name:"海参崴",lon:131.88,lat:43.12}
+  ];
+  const aigun = {title:"北京大学 · 《瑷珲条约》原文",url:"https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257900.html"};
+  const peking = {title:"故宫博物院 · 《中俄北京条约》",url:"https://www.dpm.org.cn/lemmas/241744.html"};
+  const aihui = {title:"黑河市政府 · 新旧瑷珲城沿革",url:"https://www.heihe.gov.cn/hhs/c102667/202207/c11_199594.shtml"};
+  const riverSources = {title:"Natural Earth · 黑龙江现代河道参照",url:"https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"};
+  const {north,east} = window.TERRITORY_AMUR_EVIDENCE || {};
+  const northTransfer = {kind:"loss",label:"黑龙江以北 · 1858年约定划归俄方",rings:north,
+    note:"色面用1855、1870年例的重叠差异与黑龙江现代河道概示。江东六十四屯另有居住与管辖安排。"};
+  const eastJoint = {kind:"joint",label:"乌苏里江以东 · 中俄暂共管",rings:east,
+    note:"按1858年《瑷珲条约》暂列中俄共管。范围由条约和前后年图概示。"};
+  const eastTransfer = {...eastJoint,kind:"loss",label:"乌苏里江以东 · 1860年划归俄方",
+    note:"《中俄北京条约》把原定共管的东部地带划归俄方。底图用1870年例表示两约后的管辖。"};
+  window.TERRITORY_AMUR_GUIDE_MAPS = {
+    "amur-1858": {
+      map: {year:"1858",label:"1858年 · 黑龙江以北划归俄方，东部暂共管",places:northeast,
+        polities:[qing,russia].map(polity=>({...polity,shapeYear:"1855"})),
+        coreIds:[qing.id,russia.id],description:"以1855年为底，红纹标出黑龙江以北划归俄方的区域，蓝纹标示乌苏里江以东暂共管。"},
+      decoration:{areas:[northTransfer,eastJoint]},
+      hud:{centre:"清 · 北京 / 俄国 · 圣彼得堡",trend:"第一次划界",tone:"treaty",extent:"黑龙江以北划归俄方 · 乌苏里江以东暂共管"},
+      sources:[aigun,aihui,riverSources]
+    },
+    "amur-1860": {
+      map: {year:"1860",label:"1860年 · 乌苏里江以东划归俄方",places:northeast,
+        polities:[qing,russia].map(polity=>({...polity,shapeYear:"1870"})),
+        coreIds:[qing.id,russia.id],description:"红纹仅标这一步划归俄方的东部地区。底图以1870年例呈现条约后的管辖。"},
+      decoration:{areas:[eastTransfer]},
+      hud:{centre:"清 · 北京 / 俄国 · 圣彼得堡",trend:"第二次划界",tone:"treaty",extent:"原共管区域转归俄方 · 乌苏里江成为界河"},
+      sources:[peking,aihui,riverSources]
+    }
+  };
   const strait = [{name:"台北",lon:121.52,lat:25.04},{name:"台南",lon:120.20,lat:22.99},{name:"澎湖（马公）",lon:119.57,lat:23.57}];
   const local = [{name:"香港岛",lon:114.17,lat:22.27},{name:"澳门半岛",lon:113.55,lat:22.20}];
   const gb = {id:"HKG",name:"香港 · 英国管治",color:"#987d9c"};
@@ -33,7 +67,7 @@
       effect:"原在清朝疆域内的河流成为界河，越江往来有了新的管辖问题。1858年的条约还对江东六十四屯居民的居住和管辖作了单独安排，这类例外在大比例范围对照中很难看出。",
       aside:{label:"河流与勘界",text:"条约用汇流处、湖泊和分水岭描述边界。兴凯湖以南有一部分沿山岭走，读条文时可以看到河道与山脊怎样共同构成一条界线。"},
       limits:"这里只放大东北。1855、1870年分别提供条约前后的观察点。边村、各江中岛屿及后来另行勘定的细部，需要专门的界图。",
-      sources:[{title:"故宫博物院 · 《中俄瑷珲条约》",url:"https://www.dpm.org.cn/lemmas/241746.html"},{title:"北京大学 · 《中俄北京条约》原文第一条",url:"https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257940.html"}],
+      sources:[aigun,peking,aihui,riverSources],
       related:{title:"海兰泡惨案与江东六十四屯居民逃难",href:"../index.html#story/late-amur-1900-expulsion"}
     },
     {
@@ -65,7 +99,7 @@
             {name:"北平／北京",lon:116.39,lat:39.91,owner:"1月31日人民解放军进驻，10月1日在北京成立中华人民共和国"},
             {name:"南京",lon:118.8,lat:32.05,owner:"4月23日人民解放军进入南京"},
             {name:"台北",lon:121.52,lat:25.04,owner:"中华民国政府中央机构于12月迁台",note:"台湾、澎湖已于1945年由国民政府接收。"}
-          ],description:"色块取 Cliopatria 的 1949 年内战推进年例，分别显示中华民国国民政府和中国共产党领导一方的实际控制区。城点标记当年不同日期的事件。年内战线与年底格局见同时期档案及后图。"},
+          ],description:"色块取1949年较早的控制区资料。城点标全年各自事件，秋冬的实际控制范围应另查晚期地图。"},
         {year:"1955",label:"1955年 · 海峡两岸分治",polities:[{id:"People's Republic of China",name:"中华人民共和国政府管辖区",shortName:"中华人民共和国",color:"#af765e"},republic],places:[{name:"北京",lon:116.39,lat:39.91},{name:"台北",lon:121.52,lat:25.04}],description:"中华人民共和国政府管辖大陆；迁台的中华民国政府实际管辖台湾、澎湖及金门、马祖等岛屿。小岛在此级别年图上难以辨识。"}
       ],
       cause:"1949年国民政府在大陆失去主要控制区。10月1日，中华人民共和国中央人民政府在北京成立。12月，中华民国政府将中央机构迁到台北。",

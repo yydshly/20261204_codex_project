@@ -5,7 +5,8 @@
   const beipingRecord = source("北京市档案馆 · 1945年10月10日平津区受降", "https://www.saac.gov.cn/zt/2014-09/01/content_64990.htm");
   const taipeiRecord = source("台湾战后初期接收档案 · 10月25日台北受降", "https://art.archives.gov.tw/tw/art/1752.html");
   const hongKongRecord = source("香港政府档案处 · 1945年9月16日投降书", "https://www.grs.gov.hk/ws/rhk/tc/1940s.html");
-  const order = source("盟军第一号命令 · 东北日军向苏军投降", "https://history.state.gov/historicaldocuments/frus1945v06/d801");
+  const order = source("盟军第一号命令 · 东北及朝鲜半岛分区受降", "https://history.state.gov/historicaldocuments/frus1945v06/d801");
+  const koreaGazette = source("韩国国立中央图书馆 · 日本殖民时期的朝鲜总督府官报", "https://nl.go.kr/EN/contents/EN35300000000.do");
   const ne1946 = source("中国地图出版集团 · 1946年内战爆发时双方态势", "https://zrzyt.xinjiang.gov.cn/xjgtzy/fypx/202109/4c52f4dcfcf04e92ac303381ea9d8e1d.shtml");
   const harbinRecord = source("哈尔滨文史档案 · 1946年4月28日接收", "https://hrbzx.gov.cn/uploads/site2/20211118/70b5e86b00fd22ffdc7b04.pdf#page=90");
   const civilRecord = source("中国共产党一百年大事记 · 辽沈、平津及渡江", "https://www.cac.gov.cn/2021-06/28/c_1626466231109545.htm");
@@ -27,11 +28,15 @@
   });
   const context = (centre, trend, tone, extent) => ({ centre, trend, tone, extent });
   const russia = { name:"苏联",lon:131.4,lat:52.2,note:"位于中国东北以北和以东，1945年苏军进入东北。" };
-  const korea = { name:"朝鲜半岛",lon:127.6,lat:37.3,note:"与辽东隔黄海相望，北部邻近鸭绿江。" };
+  const korea = { name:"朝鲜半岛（日治）",lon:127.6,lat:37.7,keepNearAnchor:true,
+    note:"1910年被日本吞并，殖民管治延续至1945年日本投降。"};
+  const postwarKorea = { ...korea,name:"朝鲜半岛（战后）",
+    note:"日本投降后，盟军以北纬38度为受降分区，北部由苏军，南部由美军接受日军投降。"};
   const japan = { name:"日本",lon:137.5,lat:35.9,note:"日本列岛位于朝鲜半岛以东。" };
   const vietnam = { name:"越南北部",lon:105.4,lat:19.6,note:"邻近北部湾，与中国华南相连。" };
   const philippines = { name:"菲律宾群岛",lon:122.5,lat:14.2,note:"位于南海东侧，吕宋岛与台湾隔海相望。" };
-  const neighbors = [russia,korea,japan];
+  const neighbors = [russia,postwarKorea,japan];
+  const wartimeNeighbors = [russia,korea,japan];
   const records = window.TERRITORY_CHAPTERS;
   const strait = records.find(chapter => chapter.id === "strait-government");
   const taiwan = records.find(chapter => chapter.id === "taiwan-penghu");
@@ -41,7 +46,7 @@
   const occupation = polity("Occupation in China","大陆及海南日占区","#af532f",
     "由源库日本条目分出大陆与海南部分，含日军军事占领和伪满洲国等日伪控制。");
   const outside = polity("Japan outside mainland and Taiwan","日本及其他控制区","#8e8a77",
-    "源库其余范围作为周边参照，包含日本本土和朝鲜半岛等。香港的战后接管由城点另示。",{ hideLabel:true });
+    "源库其余范围作为周边参照，包含日本本土和朝鲜半岛等。香港的战后接管由城点另示。",{ hideLabel:true,contextOnly:true });
   const japaneseTaiwan = polity("Taiwan-Penghu","日本殖民管治下的台澎","#8e5271",
     "1895年《马关条约》列明台湾、澎湖。岛屿底形用于定位。",
     { shortName:"日治台澎",shapeYear:"postwar-geography",hideLabel:true,colorId:"Empire of Japan" });
@@ -71,9 +76,9 @@
   const oldTaiwan = reference(japaneseTaiwan,"postwar-geography","日治台澎（接收前）","日治台澎");
   const warPolities = [roc, occupation, japaneseTaiwan, outside];
   const war1936 = map("1936","1936年 · 全面抗战前的控制格局",warPolities,[shenyang,changchun,{ ...nanjing,owner:"国民政府驻地",note:"南京于次年失守。" }],
-    "东北大片地区已在日本与伪满政权控制下。台澎殖民管治单列。",{ neighbors });
+    "东北大片地区已在日本与伪满政权控制下。台澎殖民管治单列。",{ neighbors:wartimeNeighbors });
   const war1944 = map("1944","1944年 · 日军占领的阶段性年例",warPolities,[beiping,nanjing,point("武汉",114.3,30.58,"1938年被日军占领"),shenyang],
-    "斜纹对照大陆、海南扩大的日军控制范围。日占据点、交通线和敌后区域交错。",{ neighbors });
+    "斜纹对照大陆、海南扩大的日军控制范围。日占据点、交通线和敌后区域交错。",{ neighbors:wartimeNeighbors });
   const surrenderPlaces = [sovietShenyang,sovietChangchun,surrenderNanjing,surrenderHongKong,surrenderBeiping,taipei];
   const eventMap = (year, label, polities, places, description, localNeighbors = neighbors) =>
     map(year,label,polities,places,description,{ eventPoints:true, incomplete:true, neighbors:localNeighbors });
@@ -197,7 +202,7 @@
     cause:causes,effect:shift,
     aside:{label:"分区受降的范围",text:"中国战区还负责越南北部的日军受降。地图城点记录受降和接管这类事件，实际行政与领土归属各有依据。",href:"https://www.saac.gov.cn/zt/2014-08/26/content_64044.htm",linkTitle:"北越区受降档案"},
     limits:"底色为Cliopatria的代表年图，1945年点标有据可查的地点，浅褐为1944年旧日占轮廓。1946年城点与年图有不同精度。",
-    sources:[surrenderRecord,beipingRecord,taipeiRecord,hongKongRecord,order,ne1946,harbinRecord,lushunRecord,cliopatria],
+    sources:[surrenderRecord,beipingRecord,taipeiRecord,hongKongRecord,order,koreaGazette,ne1946,harbinRecord,lushunRecord,cliopatria],
     related:{title:"对抗史 · 全面抗战与占领区",href:"../conflicts/index.html#event/sino-japanese-war-1937"}
   });
   window.TERRITORY_CONTEXT[chapterId] = {

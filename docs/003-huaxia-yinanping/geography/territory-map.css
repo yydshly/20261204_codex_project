@@ -59,12 +59,30 @@
 }
 .territory-polity-name.territory-muted { opacity: .47; }
 .territory-labels g.territory-muted { opacity: .47; }
+.territory-neighbor-outline {
+  fill-opacity: .42;
+  stroke: #55635f;
+  stroke-opacity: .60;
+  stroke-width: .9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.territory-neighbor-outline.territory-inspect-target { pointer-events: visiblePainted; }
+.territory-neighbor-outline:is(:hover,:focus-visible) {
+  fill-opacity: .64;
+  stroke-opacity: .90;
+}
 .territory-labels .territory-neighbor-label text {
   font-style: italic;
   font-weight: 550;
   fill: #405255;
   stroke: #fbf9ed;
-  stroke-width: 3.2;
+  stroke-width: 2.6;
+}
+.territory-labels .territory-neighbor-name text {
+  font-weight: 500;
+  fill: #485650;
+  stroke-width: 2;
 }
 .territory-neighbor-pin { fill: #627273; stroke: #fff8e6; stroke-width: .8; }
 .territory-neighbor-leader { fill: none; stroke: #6a7b76; stroke-width: .7; stroke-dasharray: 2 2; pointer-events: none; }
@@ -338,6 +356,11 @@ path.territory-inspect-target:focus-visible,
   height: 9px;
   background: repeating-linear-gradient(45deg,transparent 0 3px,#98342e 3px 4px), repeating-linear-gradient(125deg,#fae2ce 0 3px,#98342e 3px 4px);
 }
+.territory-layer-key[data-kind="joint"] i {
+  border: 1px solid #28566d;
+  height: 9px;
+  background: repeating-linear-gradient(125deg,#d7e9eb 0 3px,#28566d 3px 4px);
+}
 .territory-layer-key[data-kind="zones"] i {
   border: 1px dashed #895739;
   border-radius: 4px;
@@ -345,11 +368,11 @@ path.territory-inspect-target:focus-visible,
   background: #dabc9e;
 }
 .territory-layer-key[data-kind="neighbors"] i {
-  width: 8px;
-  height: 8px;
-  border: 0;
-  border-radius: 50%;
-  background: #627273;
+  width: 13px;
+  height: 9px;
+  border: 1px solid #657b72;
+  border-radius: 2px;
+  background: #a19a7c6b;
 }
 .territory-layer-key[data-kind="passes"] i {
   border: 0;

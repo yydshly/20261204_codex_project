@@ -152,7 +152,8 @@
       1, 1820, "Qing Dynasty", [106.45, 50.25], "清朝北缘 · 恰克图方向", "节取1820年清朝北缘概化轮廓，以恰克图一带定位。详细走向和界标应结合当时界约与地图。"
     ) },
     "amur-frontier": { ...allPolities(["Qing Dynasty", "Russian Empire"], ["Qing Dynasty", "Russian Empire"]), frontiers: riverSegments("amur-frontier", 1, 1).map((line, index) => ({
-      ...line, label: index === 0 ? "中俄界线 · 黑龙江段" : "中俄界线 · 乌苏里江段"
+      ...line, label: index === 0 ? "中俄界线 · 黑龙江段" : "中俄界线 · 乌苏里江段",
+      compactLabel: index === 0 ? "黑龙江界线" : "乌苏里江界线", mobileDetailOnly: index !== 0
     })) },
     "taiwan-penghu": { ...allPolities(["Qing Dynasty"], ["Empire of Japan"], ["Republic of China"]), frontiers: [
       ...contour(1, 1900, "Empire of Japan", [121.3, 23.5], "台澎割让 · 台湾岛轮廓", "从1900年图截取台湾岛的示意岸线。《马关条约》另外列明附属岛屿及澎湖列岛。"),

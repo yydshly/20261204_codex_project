@@ -1,6 +1,6 @@
 # 015 · 中国疆域变迁
 
-《中国疆域变迁》是[《华夏纪事》](../005-huaxia-chronicle/)的历史地理子项目。它沿六幕、30 个主线节点，追踪从商周都邑网络到当代陆海格局的变化。读者可以沿时间滚动、对照前后年图，查哪片地方易手、哪些界线改变、政治中心移往何处，以及这些变化对地方管辖的影响。
+《中国疆域变迁》是[《华夏纪事》](../005-huaxia-chronicle/)的历史地理子项目。它沿六幕、31 个主线节点，追踪从二里头和商周都邑到当代陆海格局的变化。读者可以沿时间滚动、对照前后年图，开启周边格局查看同期范围，并通过语音分镜核对地方易手、划界和接管的先后。
 
 [打开疆域时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) · [在线项目导读](https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/#approach) · [研究库索引](https://yydshly.github.io/20261204_codex_project/#project-015)
 
@@ -25,4 +25,4 @@
 
 GitHub Pages 从 `main` 分支的 `/docs` 发布。子项目导读位于 `docs/015-huaxia-geography/`，地图正文、数据、90 段 MP3 和水系专题共用既有 `docs/003-huaxia-yinanping/geography/`。原有章节和城市直链继续使用，例如 [宋金淮河分界](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#chapter/song-jin) 和 [1300 年的大都](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#city/beijing/1300)。
 
-地图署名和变更记录随正文发布。导览网页播放已生成的 MiniMax 中文语音文件，可查同一段的文字稿与地图依据。维护方法见[地图站点说明](../../docs/003-huaxia-yinanping/geography/README.md)。
+地图署名和变更记录随正文发布。导览网页播放预生成的中文语音文件，可查同一段的文字稿与地图依据。维护方法见[地图站点说明](../../docs/003-huaxia-yinanping/geography/README.md)。

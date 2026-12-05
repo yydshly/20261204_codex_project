@@ -19,7 +19,12 @@
   const korgas = place("霍尔果斯河", 80.42, 44.22, "1881年条约第七条以该河至伊犁河汇口等处定西界，清俄随后分段勘界并设立界牌。", "界河位置参照");
   const kashgar = place("喀什噶尔", 75.99, 39.47, "1881年条约第九条另议勘查喀什噶尔西界，图上的线为年图概化。", "清朝");
   const kazakhs = { name: "哈萨克诸部", lon: 76.8, lat: 46.0, note: "草原部众在巴尔喀什湖周边及更东地带往来。驻牧、迁徙与国籍安排在不同时段的条约中另有规定。" };
-  const { oldEdge, iliEdge, lossRings, returnRings } = window.TERRITORY_NORTHWEST_EVIDENCE;
+  const { oldEdge, iliEdge, lossRings, occupiedRings, returnRings } = window.TERRITORY_NORTHWEST_EVIDENCE;
+  const aqqubSource = source("国家民委 · 新疆各地的起事、阿古柏势力与俄军占领伊犁", "https://www.neac.gov.cn/seac/ztzl/xbz/lsyg.shtml");
+  const oldLoss = {kind:"loss",label:"巴尔喀什湖东南与斋桑湖一带 · 外缘内缩",rings:lossRings,
+    note:"对照1820年清朝旧外缘与1885年俄方轮廓，概示西北界约涉及的退缩方向。"};
+  const heldIli = {kind:"occupation",label:"1871年 · 俄军占领伊犁河谷",rings:occupiedRings,
+    note:"由1871年例较1860年例在伊犁河谷增加的俄方范围取样。斜纹概示军事占领范围。"};
 
   window.TERRITORY_PHASE5_NORTHWEST = {
     chapter: {
@@ -31,7 +36,7 @@
         { year: "1860", label: "1860年 · 塔城界约以前", polities: [qing, russia, kokand],
           places: [balkhash, zaysan, tacheng, ili, kashgar],
           description: "塔城界约签订前，西北边地有卡伦、牧地和多方势力。清代旧外缘伸向巴尔喀什湖东南，1860年的色块则显示清、俄、浩罕在当年重建的实际控制格局。" },
-        { year: "1881", label: "1885年例 · 1881年约定交还伊犁后的格局", polities: [qing, russia],
+        { year: "1881", contextYear: "1885", label: "1885年例 · 1881年约定交还伊犁后的格局", polities: [qing, russia],
           places: [balkhash, ...[zaysan, tacheng, ili, korgas, kashgar].map(location => ({ ...location, detailOnly: true }))],
           description: "《中俄改订条约》订定交还伊犁主要地区，清方于1882年接收。霍尔果斯河以西等地留归俄国，斋桑湖以东、喀什噶尔西侧等地还须分段会勘。此图采用1885年例显示接收和勘界后的总体格局。" }
       ],
@@ -76,8 +81,36 @@
       note: "旧外缘逐步内缩，伊犁河谷东部则在占领后复归清方。1881年议约之后，各地另行接收、会勘并设界牌。", sources: [tarbagatai, iliTreaty, fieldSurvey]
     }] },
     areas: { "0-1": [
-      { kind: "loss", label: "巴尔喀什湖东南与斋桑湖一带 · 外缘内缩", rings: lossRings, note: "1820年清朝旧外缘与1885年俄方轮廓叠合的概化范围，用来辨识西北外缘的退缩。" },
+      oldLoss,
       { kind: "gain", label: "伊犁河谷东部 · 占领后交还", rings: returnRings, note: "取1881年俄方占领轮廓与1885年清朝轮廓在伊犁河谷的叠合。交还在1881年订定，由清方于1882年接收。" }
     ] }
+  };
+
+  const [beforeIli] = window.TERRITORY_PHASE5_NORTHWEST.chapter.maps;
+  const occupationMap = {
+    year:"1871",label:"1871年 · 俄军占领伊犁河谷",polities:[qing,russia,kokand],coreIds:[qing.id,russia.id],
+    places:[balkhash,{...ili,owner:"俄军占领 · 1871年"}, {...kashgar,owner:"阿古柏势力",note:"喀什噶尔是阿古柏势力据点之一，整个势力范围须结合专门地图。"}],
+    description:"赭色斜纹据1871年例概示俄军在伊犁河谷的占领。喀什噶尔点位标出同期阿古柏势力。"
+  };
+  window.TERRITORY_NORTHWEST_GUIDE_MAPS = {
+    "northwest-1864": {
+      map:{...beforeIli,contextYear:"1864",label:"1864年 · 塔城界约与西北外缘",
+        description:"底图取1860年例，红纹用较早旧外缘与后期年图对照概示退缩方向。"},
+      decoration:{areas:[oldLoss]},
+      hud:{centre:"清 · 北京 / 俄国 · 圣彼得堡",trend:"塔城议界",tone:"treaty",extent:"向巴尔喀什湖东南对照旧外缘。"},
+      sources:[tarbagatai,cliopatria]
+    },
+    "northwest-1871": {
+      map:occupationMap,decoration:{areas:[heldIli]},
+      hud:{centre:"伊犁河谷 · 宁远城",trend:"俄军占领",tone:"retreat",extent:"伊犁河谷进入俄军占领，西北条约外缘另见前一帧。"},
+      sources:[aqqubSource,iliTreaty,cliopatria]
+    },
+    "northwest-1871-compare": {
+      map:{...occupationMap,label:"1871年对照 · 西北划界与伊犁占领",
+        description:"红纹概示西北外缘内缩，赭纹概示随后被俄军占领的伊犁河谷。"},
+      decoration:{areas:[oldLoss,heldIli]},
+      hud:{centre:"西北外缘 / 伊犁河谷",trend:"划界与占领",tone:"treaty",extent:"红纹看西北外缘，赭纹看伊犁河谷。"},
+      sources:[tarbagatai,aqqubSource,iliTreaty,cliopatria]
+    }
   };
 })();

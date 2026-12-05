@@ -9,7 +9,7 @@
   ];
 
   window.TERRITORY_ERAS = [
-    { chapter: "pre-qin-foundations", name: "夏商周", summary: "都邑、王畿与诸侯" },
+    { chapter: "erlitou-origins", name: "夏商周", summary: "都邑、王畿与诸侯" },
     { chapter: "qin-unification", name: "秦汉", summary: "郡县一统，拓河西" },
     { chapter: "three-kingdoms", name: "三国至隋", summary: "南北分合，隋再统一" },
     { chapter: "tang-founding", name: "唐与五代", summary: "经营西域，唐末收缩" },
@@ -134,6 +134,7 @@
   const eras = { ...window.TERRITORY_EARLY_ERAS, ...window.TERRITORY_LATE_ERAS };
   Object.assign(window.TERRITORY_CHANGE_AREAS, window.TERRITORY_EARLY_CHANGES, window.TERRITORY_LATE_CHANGES);
   const additions = [
+    ["erlitou-origins", "qin-unification"],
     ["pre-qin-foundations", "qin-unification"],
     ["yongjia-southern-northern", "sui-reunion"],
     ["late-tang-contraction", "five-dynasties-923"],

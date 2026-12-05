@@ -129,7 +129,7 @@
     }),
     "amur-frontier":change(null,{
       lines:[{coordinates:amur,label:"黑龙江至乌苏里江口（今河道参考）"},{coordinates:ussuri,label:"乌苏里江下游局部（今河道参考）"}],
-      points:[point([127.50,49.98],"瑷珲，1858年订约地"),point([132.40,45.02],"兴凯湖，1860年条约界标")],
+      points:[point([127.50,49.98],"瑷珲，1858年订约地"),{...point([132.40,45.02],"兴凯湖，1860年条约界标"),mobileDetailOnly:true}],
       note:"1858、1860年两约分别涉及黑龙江、乌苏里江及以东地区。高亮节选两江汇合前的现代河道，兴凯湖以南另循山岭等地标定界，江中岛屿须查专门界图。",
       sources:[source("故宫博物院 · 《中俄瑷珲条约》","https://www.dpm.org.cn/lemmas/241746.html"),source("北京大学 · 《中俄北京条约》第一条","https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257940.html"),rivers]
     }),

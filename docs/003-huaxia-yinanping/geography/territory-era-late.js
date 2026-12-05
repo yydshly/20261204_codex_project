@@ -32,8 +32,8 @@
 
   const qing = polity("Qing Dynasty", "清朝疆域", "#74977b", "内地州县、蒙古盟旗、边地军府和西藏地方制度同在一个王朝体系中。", "清");
   const tibetQing = polity("Tibet", "西藏地方（清朝体系）", "#9e9c76", "清廷已派驻藏大臣，达赖喇嘛及地方机构在藏地继续管理政教事务。", "西藏地方");
-  const joseon = polity("Joseon", "朝鲜王朝", "#a0a6ae", "与清廷有朝贡关系，自有王室和地方官制。", "朝鲜");
-  const edo = polity("Tokugawa Shogunate", "日本江户幕府", "#b5a397", "与清朝为相邻而各自治理的政权。", "江户幕府");
+  const joseon = { ...polity("Joseon", "朝鲜王朝", "#a0a6ae", "与清廷有朝贡关系，自有王室和地方官制。", "朝鲜"), contextOnly:true };
+  const edo = { ...polity("Tokugawa Shogunate", "日本（江户幕府）", "#b5a397", "与清朝为相邻而各自治理的政权。", "江户幕府"), contextOnly:true };
   const republic1912 = polity("Republic of China", "中华民国政府管辖范围", "#7a9bac", "清帝退位，中华民国成立；各地的实际管辖与《临时约法》中的领土表述有差别。", "中华民国");
   const mongolia1912 = polity("Great Mongol State", "外蒙古地方政权", "#ae9a71", "库伦方面于1911年自立，1912年获得俄国支持；民国政府当时没有承认其独立。", "外蒙古地方");
   const tibet1912 = polity("Tibet", "西藏地方政府", "#9e9c76", "清亡后西藏局势重组，中央与地方的关系及边界仍处于交涉中。", "西藏地方");

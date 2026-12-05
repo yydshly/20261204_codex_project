@@ -18,7 +18,7 @@
     const context = contexts[chapter.id] || {};
     return { ...chapter, context, maps: chapter.maps.map((map, index) => ({
       ...map,
-      neighbors: (context.neighbors || []).filter(item => inView(item, index)),
+      neighbors: (map.neighbors || context.neighbors || []).filter(item => inView(item, index)),
       zones: visuals[chapter.id]?.zones?.[index] || [],
       coreIds: visuals[chapter.id]?.corePolities?.[index] || map.coreIds
     })) };
@@ -105,6 +105,8 @@
   const eraToggle = byId("map-era-toggle");
   const eraLayer = byId("layer-era");
   const eraPreference = "territory-era-overview";
+  const neighborLayer = byId("layer-neighbors");
+  const neighborPreference = "territory-neighbor-context";
   const eraLinks = [];
   const cities = window.GEO_CITY_TIMELINES.map(city => ({ ...city, entries: city.entries.map(entry => {
     const chapterIndex = chapterIndices.get(entry.chapterId);
@@ -221,7 +223,7 @@
     byId("wipe-position").value = state.wipePosition;
     drawStage();
     if (chapterInView && (innerWidth !== state.width || innerHeight !== state.height)) {
-      beats[active].scrollIntoView({ block: "start", behavior: "instant" });
+      alignChapter(active);
     } else {
       window.scrollTo({ top: state.top, left: state.left, behavior: "instant" });
     }
@@ -410,6 +412,9 @@
 
   function makePlaybackFrames() {
     const extra = {
+      "erlitou-origins": [
+        { year: 0, shift: "从伊洛河谷的二里头遗址认识早期都邑，夏的疆界仍缺少可定位的证据。" }
+      ],
       "pre-qin-foundations": [
         { year: 0, shift: "商王都与区域方国沿黄河分布，聚落和都邑构成早期政治网络。" },
         { year: 1, shift: "周王室通过分封联结各地，诸侯都邑从黄河流域延伸至燕地和江汉。" }
@@ -541,7 +546,7 @@
     const data = window.TERRITORY_EVENTS?.[chapter.id] || {};
     const physical = window.TERRITORY_PHYSICAL || {};
     const enabled = playing || guideCue ? [] : layerNames.filter(name => byId("layer-" + name).checked);
-    const changesOn = byId("layer-changes").checked;
+    const changesOn = !wipe && byId("layer-changes").checked;
     const [first, last] = wipe ? [...pair].sort((a, b) => a - b) : [demonstrating ? 0 : Math.max(0, yearIndex - 1), yearIndex];
     const events = data.changes || [];
     const exact = events.find(event => event.from === first && event.to === last);
@@ -621,7 +626,7 @@
     const checked = playing || guideCue ? [] : layerNames.filter(name => byId("layer-" + name).checked);
     const changeVisible = byId("layer-changes").checked;
     const modernVisible = !siteMap && byId("layer-modern").checked;
-    byId("layer-count").textContent = checked.length + Number(changeVisible) + Number(modernVisible);
+    byId("layer-count").textContent = checked.length + Number(changeVisible) + Number(modernVisible) + Number(neighborLayer.checked);
     const note = byId("stage-note");
     const canalVisible = checked.includes("rivers") && Boolean(window.TERRITORY_CANALS?.[chapter.id]);
     const fullNote = guideMap?.map.description || visuals[chapter.id]?.notes?.[yearIndex] || decoration?.note || map.mainMap?.note ||
@@ -656,7 +661,7 @@
       animate: true, decoration, compare, onInspect: inspect, viewport: mapView, onGuidePosition: updateGuideDirection,
       hud, legendDetails: byId("legend-details"),
       scene: {
-        palette, fullMap: !focused, zoomControls: mapZoom, eraRail, eraToggle,
+        palette, fullMap: !focused, zoomControls: mapZoom, eraRail, eraToggle, showNeighbors: neighborLayer.checked,
         modern: modernVisible ? window.TERRITORY_MODERN_REFERENCE : [],
         coreIds: map.coreIds, previousMap, previousPolities: previousMap?.coreIds,
         pulse: demonstrating && yearIndex > 0, layerControl: byId("map-layers"), locators, inset, guide,
@@ -708,7 +713,7 @@
     byId("next").disabled = index === chapters.length - 1;
     viewModes.replaceChildren(...chapter.maps.map((map, i) => {
       const year = yearLabel(map);
-      const compactYear = chapter.id === "pre-qin-foundations" ? year.replace(/^约(前\d+)年$/, "$1") : year;
+      const compactYear = map.shortYear || (chapter.id === "pre-qin-foundations" ? year.replace(/^约(前\d+)年$/, "$1") : year);
       const control = button(compactYear, () => { pausePlayback(); stopDemo(); yearIndex = i; wipe = false; drawStage(); });
       if (compactYear !== year) control.setAttribute("aria-label", year);
       control.value = i;
@@ -772,7 +777,7 @@
   function syncScroll() {
     if (readingState || drawer.open || playing || resizeFrame || stageRestoreFrame || cityReturnState || guideReturnState) return;
     // Mobile tool focus can scroll the sticky stage without a reading gesture.
-    if (mobileLayout.matches && performance.now() > readingScrollUntil) return;
+    if (performance.now() > readingScrollUntil) return;
     if (restoredAt !== undefined && Math.abs(scrollY - restoredAt) < 2) return;
     restoredAt = undefined;
     const index = beats.findIndex((_, position) => chapterAtFocus(position));
@@ -812,12 +817,7 @@
     resizeFrame = requestAnimationFrame(() => {
       observeFlow();
       if (!readingState && !cityReturnState && !guideReturnState && chapterInView && active >= 0) {
-        const beat = beats[active];
-        const rect = beat.getBoundingClientRect();
-        if (rect.top > focusLine || rect.bottom <= focusLine) {
-          beat.scrollIntoView({ block: "start", behavior: "instant" });
-          restoredAt = scrollY;
-        }
+        if (!chapterAtFocus(active)) alignChapter(active);
       }
       resizeFrame = 0;
     });
@@ -828,7 +828,9 @@
       const map = chapter.maps[index];
       byId("year-" + slot).textContent = map.label;
       byId("reading-" + slot).textContent = map.description;
-      window.drawTerritoryMap(chapter, index, byId("comparison-map-" + slot), byId("comparison-legend-" + slot), { scene: { palette } });
+      window.drawTerritoryMap(chapter, index, byId("comparison-map-" + slot), byId("comparison-legend-" + slot), {
+        scene: { palette, showNeighbors: neighborLayer.checked }
+      });
     }
   }
 
@@ -1317,7 +1319,14 @@
   byId("wipe-mode").addEventListener("click", () => switchStage(() => {
     pausePlayback(); stopDemo(); wipe = !wipe; drawStage();
   }));
-  byId("wipe-position").addEventListener("input", updateWipePosition);
+  const wipePosition = byId("wipe-position");
+  wipePosition.addEventListener("input", updateWipePosition);
+  wipePosition.addEventListener("keydown", event => {
+    if (event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    wipePosition.value = event.key === "Home" ? wipePosition.min : wipePosition.max;
+    updateWipePosition();
+  });
   for (const [index, id] of ["wipe-first", "wipe-second"].entries()) {
     byId(id).addEventListener("change", event => {
       const value = Number(event.target.value);
@@ -1336,6 +1345,11 @@
   }
   byId("layer-changes").addEventListener("change", () => { pausePlayback(); drawStage(); });
   byId("layer-modern").addEventListener("change", drawStage);
+  try { neighborLayer.checked = localStorage.getItem(neighborPreference) !== "off"; } catch {}
+  neighborLayer.addEventListener("change", () => {
+    try { localStorage.setItem(neighborPreference, neighborLayer.checked ? "on" : "off"); } catch {}
+    drawStage();
+  });
   byId("map-layers").addEventListener("click", event => {
     if (event.target.closest("a")) byId("map-layers").open = false;
   });
@@ -1397,6 +1411,10 @@
       } else jump(active + offset);
     }
   });
+  const stopReadingSync = () => { readingScrollUntil = 0; };
+  stage.addEventListener("focusin", stopReadingSync);
+  stage.addEventListener("pointerdown", stopReadingSync, { capture: true });
+  document.querySelector(".site-head").addEventListener("pointerdown", stopReadingSync, { capture: true });
   byId("compare").addEventListener("click", event => openReading(active, event.currentTarget, true));
   drawer.addEventListener("click", event => {
     if (event.target === drawer && (event.clientX < drawer.getBoundingClientRect().left || event.clientY < drawer.getBoundingClientRect().top)) drawer.close();
@@ -1451,6 +1469,11 @@
   history.scrollRestoration = "manual";
   route();
   observeFlow();
+  const openingChapter = active;
+  document.fonts.ready.then(() => {
+    if (openingChapter === active && chapterInView && readingScrollUntil === 0 &&
+        !readingState && !guideReturnState && !cityReturnState && !chapterAtFocus(active)) alignChapter(active);
+  });
   new ResizeObserver(observeFlow).observe(timeline);
   new ResizeObserver(fitTickLabels).observe(tickTrack);
   window.addEventListener("hashchange", route);
@@ -1472,7 +1495,8 @@
     }
   });
   document.documentElement.addEventListener("pointerdown", event => {
-    if (event.target === document.documentElement && event.clientX >= document.documentElement.clientWidth) allowReadingScroll();
+    if ((event.target === document.documentElement || event.target === document.body) &&
+        event.clientX >= document.documentElement.clientWidth) allowReadingScroll();
   });
   window.addEventListener("wheel", event => {
     if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey) {

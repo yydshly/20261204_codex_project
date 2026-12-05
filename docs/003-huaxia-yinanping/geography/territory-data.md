@@ -19,7 +19,7 @@
 ## 战国与秦的中文参考图
 
 - [约公元前 260 年战国七雄图](warring-states-260.jpg)由 Philg88 绘制，Iflwlou 修订。本地图志收录原始 JPEG，保留原图中文字、图例与比例尺。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:ZH-战国七雄地图.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- [公元前 210 年秦帝国图](qin-210.jpg)由 Yeu Ninje 绘制。本地图志收录原始 JPEG，地图上的郡名用于阅读统一后的行政布局。改编此图形成的衍生作品需以相同的 CC BY-SA 3.0 许可发布。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:Qin_empire_210_BCE_TC.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [公元前 210 年秦帝国图](qin-210.jpg)由 Yeu Ninje 绘制。本地图志收录原始 JPEG，地图上的郡名用于阅读统一后的行政布局。[图片来源及版本记录](https://commons.wikimedia.org/wiki/File:Qin_empire_210_BCE_TC.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
 这两张中文图供补充阅读，作者、比例尺和取景范围各异。约前 260 年的图比主地图的战国时点早约十年，还以灰白色单列洛阳一带的周地。
 
@@ -31,8 +31,13 @@
 
 ## 怎样读一幅时点图
 
+- 「周边格局」将当前画幅内有同期资料的政权、殖民管辖和军事占领范围以淡色显示。历史范围来自 Cliopatria v0.2.1 的同期政权分项，避免重复叠绘综合外包络。当代参考采用 Natural Earth 5.1.1 陆地实际行政制图单元。背景范围以 0.15° 容差简化，斜体标注定位主要势力。仅有活动方位记载的区域使用点标，缺少可绘范围的区域保留地形底图。[Cliopatria 的数据与许可](https://github.com/Seshat-Global-History-Databank/cliopatria/releases/tag/v0.2.1) · [Natural Earth 制图单元](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/) · [生成程序](tools/build_territory_neighbors.py)
+- 1936、1944 年的战时图可用周边图层对照日本本土与日治朝鲜，图中的大陆、海南日占区与日治台澎另有独立图例。战后半岛标注说明盟军受降分区。[朝鲜总督府官报](https://nl.go.kr/EN/contents/EN35300000000.do) · [盟军第一号命令](https://history.state.gov/historicaldocuments/frus1945v06/d801)
+
 - 一个政权在源库中可能有多行记录。每行有生效起止年；例如 1300 年的元取自独立的 Yuan Dynasty 记录，同年另外有察合台汗国的记录。
-- 每幅图只选与章节有关的政权。色块表示源库在该时点重建的政治范围。空白也可能表示同期政权未选入。管辖强弱、朝贡、军事据点和所主张的范围需要结合章节文字解读。
+- 主色突出与章节直接相关的控制范围，淡色显示同年资料可定位的周边范围。管辖强弱、朝贡、军事据点和所主张的范围需要结合章节文字解读。
+- **东北划界分镜**以 1855 年与 1870 年的控制面差异作参照。1858 年帧用 Natural Earth 5.0.0 黑龙江下游中心线辅助区分北侧划归与东侧暂共管的示意面。1860 年帧只高亮东侧转归俄方的区域，底色沿用 1870 年例。条约、河道和特殊管辖安排分别核对。[《瑷珲条约》](https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257900.html) · [《中俄北京条约》](https://www.dpm.org.cn/lemmas/241744.html) · [Natural Earth 河流](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) · [生成程序](tools/build_amur_treaty.py)
+- **伊犁占领分镜**对照 1860、1871 年的俄方轮廓，将新增范围与清代旧外缘及伊犁河谷取样区相交。赭色斜纹表示占领年例，红纹表示较早西北外缘的退缩。1870 年例若只能可靠定位阿古柏势力的据点，使用喀什噶尔点标。[国家民委历史资料](https://www.neac.gov.cn/seac/ztzl/xbz/lsyg.shtml) · [生成程序](tools/build_northwest_treaty.py)
 - 古代和近代轮廓采用大陆尺度概化。19 世纪海兰泡和黑河的距离、台湾海峡一些小岛的尺度，都比这套图的可靠分辨率更小。条约和行政变更的日期与原始文书请见各章引用。
 - 清代的一些年份，源库给清朝和西藏地方各自提供轮廓。这样的分层记录不包含清廷与西藏地方之间的完整制度关系。
 
