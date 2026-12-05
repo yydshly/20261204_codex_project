@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "从晚清到当代的失去与重逢",
   lead: "沿遗址、档案和家书进入近现代，读国事的变化怎样落到学校、家庭和行路的人身上。",
   sources: {
+    auditLiangBeijing: ["北京市规划和自然资源委员会 · 张杰《再谈北京历史文化名城保护与老城更新》", "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zxzt/mcbhdjt/yjnr/202107/t20210709_2433376.html"],
     auditAngelBoundary: ["美国国家公园管理局 · 天使岛移民站地标提名表与遗址范围", "https://npgallery.nps.gov/GetAsset/c15dff74-e19d-47b3-921b-9c1900fca937/#page=21"],
     auditYuTomb: ["国家文化记忆库 · 于右任墓及坐标", "https://tcmb.culture.tw/zh-tw/detail?id=20120424000001&indexCode=BOCH_CountryCulture_11"],
     auditHuLanTestimony: ["人民网党史学习教育《“怕死不当共产党”》· 山西省档案馆藏张全宝供词", "https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html"],
@@ -327,7 +328,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       sections: [
         {"title":"新机关要找地方，旧城已经住了很多人","text":"1949年后，北京面对首都机构集中、交通与住房的建设需求。1950年，梁思成与陈占祥提出关于中央行政中心位置的建议，希望用西郊建设安置一部分新功能。这是一份有位置、有理由的提案，而古城保护并不等于让原有居民的道路与住处分毫不变。图纸要落地，尚须各部门同意，解决交通与投资，地方居民有怎样的偏好仍难从技术文件里逐户看见。","sources":["v4LiangArchive"]},
         {"title":"实际的改造，比争论多出许多不同的工地","text":"北京城门、城墙有经过修缮的，也有为道路开豁口、其后拆去的。文物部门整理的档案显示，文教、建设和修缮人员曾为某些门楼来回讨论。梁思成在文稿里谈城墙存废，也希望把旧构造留作现代城市的公共空间。事情不在一次会上解决。每段墙是否存在，有时取决于又一道交通方案、一次修葺或一个新工程，累积起来便改变了居民每天看到的城。","sources":["v4LiangArchive","v4LiangWorks"]},
-        {"title":"图纸和少数城段还在，可以并着看","text":"清华大学艺术博物馆展出了行政中心的建议稿和城墙存废问题的手迹。它们留住曾经能够提出的选项。实地仍有部分旧城墙可访，不能据现存一段还原所有城门。有些地点只剩名字，居民在路名上还会读到曾有的城。如今把图纸与留下的墙并读，既看见保护者做过什么，也能继续追问不能带回的建筑为什么变成这座城市的日常。","sources":["v4LiangArchive","v4LiangWorks"]},
+        {"title":"图纸和少数城段还在，可以并着看","text":"清华大学艺术博物馆展出了行政中心的建议稿和城墙存废问题的手迹。它们留住曾经能够提出的选项。实地仍有部分旧城墙可访，不能据现存一段还原所有城门。有些地点只剩名字，居民在路名上还会读到曾有的城。如今把图纸与留下的墙并读，既看见保护者做过什么，也能继续追问不能带回的建筑为什么变成这座城市的日常。","sources":["v4LiangArchive","v4LiangWorks", "auditLiangBeijing"]},
       ],
       memory: {"label":"后来的见证","text":"档案保藏者和文物部门保留图纸并展示，城墙遗址供公众寻访。","sources":["v4LiangArchive","v4LiangWorks"]},
       emotion: {

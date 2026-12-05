@@ -5,7 +5,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   sources: {
     expYin: ["《史记》卷三 · 殷本纪", "https://zh.wikisource.org/zh-hans/史記/卷003"],
     expBoyi: ["《史记》卷六十一 · 伯夷列传", "https://zh.wikisource.org/zh-hans/史記/卷061"],
-    expLunyu: ["《论语·微子》", "https://ctext.org/analects/wei-zi/ens"],
+    expLunyu: ["《论语·微子》第十八", "https://zh.wikisource.org/zh-hans/論語/微子第十八"],
     expShang: ["《史记》卷六十八 · 商君列传", "https://zh.wikisource.org/zh-hans/史記/卷068"],
     expQin: ["《史记》卷五 · 秦本纪", "https://zh.wikisource.org/zh-hans/史記/卷005"],
     expLian: ["《史记》卷八十一 · 廉颇蔺相如列传", "https://zh.wikisource.org/zh-hans/史記/卷081"],

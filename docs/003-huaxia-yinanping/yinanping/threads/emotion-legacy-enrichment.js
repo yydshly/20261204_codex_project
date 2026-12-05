@@ -55,7 +55,7 @@
     "v33MidQiBook": ["安徽师范大学图书馆 · 《戚继光集》书目及谥号","https://lib1.ahnu.edu.cn/info/1010/2098.htm"],
     "v33MidGuoHonor": ["识典古籍 · 郭子仪配飨代宗庙敕命","https://www.shidianguji.com/mid-page/7662122764057640987"],
     "v33MidGuoStone": ["颜真卿《郭子仪家庙碑》·《文苑英华》传本","https://www.shidianguji.com/book/SK3180/chapter/1lbaajtepfg2b"],
-    "v33MidGuoBio": ["《旧唐书》卷一二〇 · 郭子仪传","https://www.shidianguji.com/book/LS0016/chapter/LS0016_465"],
+    "v33MidGuoBio": ["《旧唐书》卷一二〇 · 郭子仪传","https://zh.wikisource.org/zh-hans/舊唐書/卷120"],
     "v33MidBeitingDig": ["中国社会科学院考古研究所等 · 北庭故城遗址考古新进展","https://www.cssn.cn/kgxc/kgxc_xccz/202207/t20220728_5430359.shtml"],
     "v33MidBeitingWorld": ["中国丝绸博物馆 · 北庭故城世界遗产与城市沿革","https://iidos.cn/SilkRoadHeritage/info.aspx?itemid=8943&lcid=19"],
     "v33MidLiuEdition": ["刘禹锡《唐故柳州刺史柳君集纪》·《刘梦得文集》","https://www.shidianguji.com/zh/book/SBCK149/chapter/SBCK149_488"],

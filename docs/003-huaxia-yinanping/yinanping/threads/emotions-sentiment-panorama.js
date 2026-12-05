@@ -33,7 +33,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     sentTangFilm: ["央广网对话《长安三万里》导演及制片人", "https://news.cnr.cn/bwdj/20230810/t20230810_526373654.shtml"],
     sentYuanBaiHist: ["《旧唐书》卷一百六十六·元稹与白居易传", "https://zh.wikisource.org/zh-hans/舊唐書_(四庫全書本)/卷166"],
     sentBaiLetter: ["白居易《与元九书》·《白氏长庆集》卷四十五", "https://zh.wikisource.org/zh/白氏長慶集_(四庫全書本)/卷45"],
-    sentBaiDream: ["白居易《梦微之》·《全唐诗》卷四百五十八", "https://ctext.org/text.pl?if=gb&node=198237"],
+    sentBaiDream: ["白居易《梦微之》·《全唐诗》卷四五八", "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之"],
     sentYuanBaiEdition: ["元稹《白氏长庆集序》", "https://zh.wikisource.org/wiki/白氏長慶集序"],
     sentXuHist: ["《明史》卷二百五十一·徐光启传", "https://zh.wikisource.org/zh-hans/明史/卷251"],
     sentXuEdition: ["美国国会图书馆藏万历三十九年再校本《几何原本》·徐光启序跋与原件影像", "https://www.loc.gov/item/2014514121/"],

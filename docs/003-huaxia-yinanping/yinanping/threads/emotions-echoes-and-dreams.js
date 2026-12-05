@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "守土、递信、守艺与接力",
   lead: "从留下来的人和出发的人读起，沿着古书、信件、实物和工程档案，寻找后来谁继续做了什么。",
   sources: {
+    auditJiAnTong: ["《资治通鉴》卷一七 · 汲黯施粟与主爵都尉", "https://zh.wikisource.org/wiki/資治通鑑/卷017"],
     edFortYu: ["《晋书》卷八十八 · 庾衮传影印本，第1376页", "https://upload.wikimedia.org/wikipedia/commons/9/91/SSID-12983468_%E6%99%89%E6%9B%B8_%E5%8D%B782-130.pdf#page=97"],
     edFortZu: ["《晋书》卷六十二 · 祖逖传", "https://zh.wikisource.org/zh-hans/晉書/卷062"],
     edFortKao: ["吴士鉴《晋书斠注》卷八十八 · 庾衮传与《保聚图》著录","https://zh.wikisource.org/zh-hans/晉書斠注/卷088"],
@@ -32,7 +33,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     edJiadingMing: ["计六奇《明季南略》卷九 · 嘉定事与黄淳耀题壁文字", "https://zh.wikisource.org/wiki/明季南略/卷09"],
     edJiadingLocal: ["上海市民政局 · 汇龙潭公园侯黄两先生纪念碑", "https://mzj.sh.gov.cn/lnb-lyxx/20230612/fc775f6c0f6e4934bc5bbe5aef10a25a.html"],
     edJiadingNews: ["新民晚报 · 嘉定抗清死难者纪念碑及立碑史", "https://news.xinmin.cn/2024/09/04/32727802.html"],
-    edBiShen: ["沈括《梦溪笔谈》卷十八《技艺》 · 庆历泥活字", "https://www.shidianguji.com/book/NGJ892411999032499228573/chapter/1lvqhd96cpp9k"],
+    edBiShen: ["沈括《梦溪笔谈》卷十八《技艺》 · 识典古籍", "https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22"],
     edBiWang: ["中国国家博物馆藏 · 王祯《农书》及《造活字印书法》", "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254053.shtml"],
     edBiJingde: ["旌德县人民政府 · 《农书》自述及《旌德县志》木活字排印", "https://www.ahjd.gov.cn/About/show/649959.html"],
     edBiRuian: ["中国非物质文化遗产网 · 瑞安木活字的修谱行当", "https://www.ihchina.cn/printing_skill.html"],
@@ -259,7 +260,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       people: ["汲黯", "汉武帝", "河南郡受灾百姓"], places: ["河内郡", "河南郡", "长安", "东海郡", "淮阳"],
       viewpoints: ["水旱之中的农户", "带符节出巡的官员", "可以追究差遣越权的朝廷"],
       sections: [
-        { title: "看的是河内的火，最急的事出现在别处", text: "汉武帝听说河内失火，多处民居烧毁，派谒者汲黯前去查看。汲黯走过河南，看见那里的贫民接连遭受水旱灾害。按他回京后的奏报，受灾在万家以上，已有极惨的家庭。办完河内火灾这件差使，循原命交代结果，本来就可以回京。河南的饥民却等不起，他必须当场决定，要不要担上超出诏命的责任。", sources: ["edJiShi", "edJiHan"] },
+        { title: "看的是河内的火，最急的事出现在别处", text: "汉武帝听说河内失火，多处民居烧毁，派谒者汲黯前去查看。汲黯走过河南，看见那里的贫民接连遭受水旱灾害。按他回京后的奏报，受灾在万家以上，已有极惨的家庭。办完河内火灾这件差使，循原命交代结果，本来就可以回京。河南的饥民却等不起，他必须当场决定，要不要担上超出诏命的责任。", sources: ["edJiShi", "edJiHan", "auditJiAnTong"] },
         { title: "仓里的粮先给饥民，朝廷的责问留给自己", text: "汲黯在河南动用了出使的权力，令官仓拿出粮食救济贫民。到朝廷复命时，他先报告河内的火势与民宅受损，接着把河南灾情和动用仓粮的经过一并说出。他将符节缴还，请朝廷按擅用皇命追究。武帝没有治罪，认为他做得对，随后调他去当荥阳令。粮已从官仓发出，谁作的主也由汲黯当面说清。", sources: ["edJiShi", "edJiHan"] },
         { title: "后来到东海做郡守，他要用能做事的人", text: "汲黯短暂任荥阳令，因病辞归。朝廷再召用他，出任东海太守。他选择属官，把具体政务交给他们，自己抓住大的主意，治郡一年多受到朝廷称许。到了淮阳，他又在地方任职多年。河南那次放出来的粮只能应付眼前的灾年，饥民姓名没有留下；他们怎样先被看见、官员回京怎样担责，则随汲黯的一生传了下来。", sources: ["edJiShi", "edJiHan"] },
       ],
