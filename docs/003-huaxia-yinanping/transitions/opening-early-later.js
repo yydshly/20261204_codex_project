@@ -47,19 +47,17 @@ window.openingEarlyLater = {
     ]
   },
   "liu-song-qi-liang": {
-    title: "南齐认军籍，梁朝请旧臣重订律令",
-    date: "479—480年、502—503年",
+    title: "南齐怎样让刘宋的旧兵继续守边",
+    date: "479—480年",
     scene: "479年萧道成发现，一些在刘宋出过兵的人虽授官却还没领到俸禄，边地有人失去了籍册，无法核对。他下令查发俸禄，允许州郡出具证明，有些地方还能凭军簿奏授官职。新朝因此能兑现旧承诺，保住淮南等地的守军。",
-    institutions: "萧道成继续让刘宋旧臣褚渊任尚书令。二十多年后萧衍建梁，仍准尚书各曹照旧奏事，却命王莹等参定律令。503年蔡法度呈上梁朝的律、令、科，地方州官也被要求每月亲自核讯案件。官府接着办事，办事所依据的法令和复核办法可以改。",
-    legacy: "480年北魏进攻寿阳，南齐靠地方刺史和驻军挡住来袭。548—549年，侯景从北方归梁后起兵围攻建康，梁廷同样需要各州来援，却难使握有军粮和兵马的宗王共同进退。中央能修订律令，对地方兵权的约束仍取决于战时能否协调。",
+    institutions: "萧道成继续任用刘宋旧臣褚渊等人。对地方则用州郡发给军俸、查核军籍，尽量让换朝之前的授官和服役关系可以兑现。",
+    legacy: "480年北魏进攻寿阳，南齐靠地方刺史和驻军挡住来袭。二十多年后，手握州镇军力的萧衍进入建康，旧朝用来稳住边地的力量再次影响皇位。",
     links: [
       { label: "看北魏迁都如何改变南北边境", href: "#northern-wei-luoyang" },
-      { label: "接读侯景之乱、江陵失守与梁陈易代", href: "#liang-chen-yuxin" }
+      { label: "接读萧衍代齐与梁初政务", href: "#opening-southern-qi-to-liang" }
     ],
     sources: [
-      { label: "《南齐书》卷二·齐高帝处理旧军俸禄和寿阳军情", href: "https://zh.wikisource.org/wiki/南齊書/卷2" },
-      { label: "《梁书》卷二·梁武帝初年官署、律令和听讼", href: "https://zh.wikisource.org/wiki/梁書/卷02" },
-      { label: "《梁书》卷三·侯景之乱中的梁廷", href: "https://zh.wikisource.org/wiki/梁書/卷03" }
+      { label: "《南齐书》卷二·齐高帝处理旧军俸禄和寿阳军情", href: "https://zh.wikisource.org/zh-hant/南齊書/卷2" }
     ]
   },
   "northern-wei-divides": {
@@ -162,6 +160,115 @@ window.openingEarlyLater = {
       { label: "《资治通鉴》卷二〇八·唐中宗复位后的任官、户口和公主开府", href: "https://zh.wikisource.org/wiki/資治通鑑/卷208" },
       { label: "《资治通鉴》卷二〇九·宫廷政变与睿宗即位", href: "https://zh.wikisource.org/wiki/資治通鑑/卷209" },
       { label: "《资治通鉴》卷二一〇·玄宗亲政与姚崇入相", href: "https://zh.wikisource.org/wiki/資治通鑑/卷210" }
+    ]
+  },
+  "wu-to-yue": {
+    title: "吴地到手之后，越为什么还要谈土地",
+    date: "公元前473年",
+    scene: "勾践战后北渡淮河与诸侯交往，并处理吴亡后部分土地的安排。获胜让越能够谈判，维持江淮秩序仍须取得邻国合作。",
+    institutions: "接续的是旧有江淮通道与各国往来规则；越把吴的君主中心改置于自己的军事控制之下。",
+    legacy: "越一度在诸侯间取得更高地位，盟会承认与能在各地征收服役仍是不同层次的权力。",
+    links: [
+      {
+        label: "回到本段交接",
+        href: "#handover-wu-to-yue"
+      },
+      {
+        label: "接读下一段相关史事",
+        href: "#jin-three-families"
+      }
+    ],
+    sources: [
+      {
+        label: "《史记·越王句践世家》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷041"
+      },
+      {
+        label: "《左传·哀公》",
+        href: "https://zh.wikisource.org/zh-hant/春秋左氏傳/哀公"
+      }
+    ]
+  },
+  "han-zhao-to-later-zhao": {
+    title: "石勒怎样从能打仗转到能治案",
+    date: "319年",
+    scene: "立国之初命人巡行州郡、劝课农桑，并设置负责律学和诉讼的官员。军事集团开始把命令延伸到城中与田间。",
+    institutions: "延续既有州郡及军府指挥，把部分租赋与诉讼重新安排到赵王的官署。",
+    legacy: "开局能接收城镇和军队，军中已有实权的人仍可能左右下一任统治者。",
+    links: [
+      {
+        label: "回到本段交接",
+        href: "#handover-han-zhao-to-later-zhao"
+      },
+      {
+        label: "接读下一段相关史事",
+        href: "#ran-wei-later-zhao-collapse"
+      }
+    ],
+    sources: [
+      {
+        label: "《晋书·石勒载记上》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷104"
+      },
+      {
+        label: "《晋书·石勒载记下》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷105"
+      }
+    ]
+  },
+  "later-zhao-to-ran-wei": {
+    title: "冉魏开局为何只接到一部分旧部",
+    date: "349—352年，本段系于350年",
+    scene: "冉闵称帝后仍要同石祗及各地军事首领交战，手里的城与官位不能替代各地旧军的合作。",
+    institutions: "冉魏从后赵接得邺城和部分军队，却未能把分散军镇接进稳定的督统和供给。",
+    legacy: "352年前燕击败冉闵，邺附近的治理又须重组。对许多居民来说，实际变化是逃徙、重新登记和改从新的地方军队。",
+    links: [
+      {
+        label: "回到本段交接",
+        href: "#handover-later-zhao-to-ran-wei"
+      },
+      {
+        label: "接读下一段相关史事",
+        href: "#former-qin-takes-ye"
+      }
+    ],
+    sources: [
+      {
+        label: "《晋书·石季龙载记下》·冉闵",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷107"
+      },
+      {
+        label: "史念海《十六国时期各割据霸主的迁徙人口》",
+        href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887",
+        kind: "research"
+      }
+    ]
+  },
+  "southern-qi-to-liang": {
+    title: "梁初为什么让旧官员继续办案，又要重新颁发法令",
+    date: "502年起，天监时期",
+    scene: "梁初沿用尚书各曹奏事，组织官员修订法令，并要求州官复核案件。接收官署后，首要的是让日常事务有人办。",
+    institutions: "原有州级机关和人员大多还要使用，律、令、科则重新审议和颁行。",
+    legacy: "承担边防的地区也握有军队和钱粮。到了侯景围城，各地宗王能否合作成为梁的生存问题。",
+    links: [
+      {
+        label: "回到本段交接",
+        href: "#handover-southern-qi-to-liang"
+      },
+      {
+        label: "接读下一段相关史事",
+        href: "#liang-chen-yuxin"
+      }
+    ],
+    sources: [
+      {
+        label: "《梁书·武帝纪中》",
+        href: "https://zh.wikisource.org/zh-hant/梁書/卷02"
+      },
+      {
+        label: "《南齐书·高帝纪下》",
+        href: "https://zh.wikisource.org/zh-hant/南齊書/卷2"
+      }
     ]
   }
 };

@@ -2,6 +2,10 @@ window.transitionMiddle = [
   {
     id: 'zhu-wen-later-liang',
     year: 907,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "后梁以禅位接唐官号，军府实际支配条件先已具备" },
+    ],
     date: '907—923年',
     title: '唐廷交出帝位，汴州军镇成为后梁',
     people: ['朱温', '李柷', '李存勖'],
@@ -29,6 +33,10 @@ window.transitionMiddle = [
   {
     id: 'later-tang-wei-mutiny',
     year: 926,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "中枢重理赋收却不能及时发足军饷" },
+    ],
     date: '923—926年',
     title: '后唐接连得地，军饷却跟不上军队',
     people: ['李存勖', '李嗣源', '孔谦'],
@@ -47,6 +55,7 @@ window.transitionMiddle = [
       { label: '从后梁到后唐的军镇和官署', href: '../index.html#chapter/expansion-later-liang-tang' },
     ],
     sources: [
+      { label: "Peter Lorge 编《五代十国》", href: "https://cup.columbia.edu/book/five-dynasties-and-ten-kingdoms/9789629964184/", kind: "research" },
       { label: '《旧五代史》卷三十四《唐庄宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷34' },
       { label: '《资治通鉴》卷二七四所载魏州与洛阳兵变', href: 'https://zh.wikisource.org/wiki/資治通鑑/卷274' },
     ],
@@ -54,6 +63,10 @@ window.transitionMiddle = [
   {
     id: 'shi-jingtang-khitan',
     year: 936,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "石敬瑭争取契丹援助，以燕云和岁输为代价" },
+    ],
     date: '936—947年',
     title: '后唐内争把燕云划入契丹',
     people: ['石敬瑭', '耶律德光', '石重贵', '刘知远'],
@@ -81,6 +94,10 @@ window.transitionMiddle = [
   {
     id: 'guo-wei-later-zhou-northern-han',
     year: 951,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "后汉朝廷清洗将领，开封与河东各立兵政中心" },
+    ],
     date: '950—954年',
     title: '后汉宫廷清洗使开封与河东再次分开',
     people: ['郭威', '刘承祐', '刘崇', '柴荣'],
@@ -99,6 +116,7 @@ window.transitionMiddle = [
       { label: '后周怎样从开封重建统治', href: '../index.html#chapter/expansion-later-zhou-capital' },
     ],
     sources: [
+      { label: "Peter Lorge 编《五代十国》", href: "https://cup.columbia.edu/book/five-dynasties-and-ten-kingdoms/9789629964184/", kind: "research" },
       { label: '《资治通鉴》卷二九〇《后周纪》', href: 'https://zh.wikisource.org/wiki/資治通鑑/卷290' },
       { label: '《旧五代史》卷一百一十《周太祖纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷110' },
     ],
@@ -106,6 +124,10 @@ window.transitionMiddle = [
   {
     id: 'chai-rong-huai-river',
     year: 954,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "后周整军后取得江北州县与渡口" },
+    ],
     date: '954—959年',
     title: '后周从整军走向淮南',
     people: ['柴荣', '李璟'],
@@ -125,6 +147,7 @@ window.transitionMiddle = [
       { label: '后周怎样疏浚汴水与淮河', href: '../index.html#environment/environment-later-zhou-bian-huai' },
     ],
     sources: [
+      { label: "Peter Lorge《宋朝统一中国：经由战争达成和平》", href: "https://www.cambridge.org/core/books/reunification-of-china/FFDA1449E222E4F4BA60E394539FFE42", kind: "research" },
       { label: '《旧五代史》卷一百一十四《周世宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷114' },
       { label: '《旧五代史》卷一百一十八《周世宗纪》', href: 'https://zh.wikisource.org/wiki/舊五代史/卷118' },
     ],
@@ -132,6 +155,10 @@ window.transitionMiddle = [
   {
     id: 'five-dynasties-to-song',
     year: 960,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "宋把调兵和供饷权逐步集中到朝廷" },
+    ],
     date: '960—974年',
     title: '从五代十国到北宋',
     people: ['赵匡胤'],
@@ -140,8 +167,8 @@ window.transitionMiddle = [
     sceneTitle: '赵匡胤率军从陈桥驿折返开封',
     scene: '据《宋史》，赵匡胤奉后周之命领兵出征，部队在开封东北的陈桥驿停驻。天明时，军士拥立他为帝。他随即率军回到开封，后周恭帝退位。史书借黄袍描写这一幕，随后列出的封赏与任命，也留下新朝怎样把后周将领纳入宋廷的记录。',
     choice: '宋初若立即争夺燕云，要面对仍能持续调兵的辽。赵匡胤先接续后周在江淮的积累，再向南方扩展。已有的官吏、税粮与驻防每接收一处，都能为下一步增加一些可用资源。',
-    rise: '赵匡胤接过后周的军队、官署和淮南州县，先向南方逐步推进。军队进入部分州县后，新朝任用部分原有官吏，再把地方的征调纳入宋的指挥。',
-    turn: '宋取后蜀、平南汉后，东南政权相互支援的余地逐步缩小。江南各地仍有自己的官僚、财赋和军队，要把这些力量接到同一个朝廷之下，还要处理拒绝交割、备战和谈判。',
+    rise: "赵匡胤接过后周的军队、官署和淮南州县，先向南方逐步推进。军队进入部分州县后，新朝任用部分原有官吏，再把地方的征调纳入宋的指挥。赵氏取得五代积攒的禁军、都城财赋和枢密机构，可以先让原有官吏继续运转。各个尚未归附的区域有军队和税源；接收它们既需用兵，又需要让愿意归附的官将知道仍可领取俸禄与处理公务。将士也需要吃饷。",
+    turn: "宋取后蜀、平南汉后，东南政权相互支援的余地逐步缩小。江南各地仍有自己的官僚、财赋和军队，要把这些力量接到同一个朝廷之下，还要处理拒绝交割、备战和谈判。Lorge用战争与接收过程解释北宋统一，把胜利后的任命、驻军和资源迁移列为统一的一部分。边将的独立能力减少以后，中枢协调变得更重要。宋要面对辽时，仍要计算远征、守备与财政之间的约束。",
     handoff: '后蜀和南汉陆续退出后，长江下游仍有南唐和吴越。两个政权都曾向宋进贡，却在同一压力下走向不同的结局。',
     neighbors: [
       { name: '四川的后蜀', date: '934—965年', text: '后蜀以成都为都，控制成都平原及进出川峡的通道。宋攻取成都后接收这一政治中心，下一阶段更能沿长江调动上游与下游的力量。' },
@@ -151,6 +178,7 @@ window.transitionMiddle = [
       { label: '五代十国的并立与交接', href: '../index.html#chapter/research-five-dynasties-ten-kingdoms' },
     ],
     sources: [
+      { label: "Peter Lorge《宋朝统一中国：经由战争达成和平》", href: "https://www.cambridge.org/core/books/reunification-of-china/FFDA1449E222E4F4BA60E394539FFE42", kind: "research" },
       { label: '《宋史》卷一《太祖本纪》所载陈桥兵变与新朝任命', href: 'https://zh.wikisource.org/wiki/宋史/卷001' },
       { label: '中国国家博物馆藏赵匡胤像轴及说明', href: 'https://www.chnmuseum.cn/zp/zpml/201812/t20181218_26908.shtml' },
       { label: '故宫博物院院刊《考古学视野下的燕云十六州》', href: 'https://www.dpm.org.cn/journal/260173.html' },
@@ -160,6 +188,10 @@ window.transitionMiddle = [
   {
     id: 'li-yu-jinling-wuyue',
     year: 975,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "以两种方式接入旧州县和册籍" },
+    ],
     date: '958—979年',
     title: '南唐失去金陵，吴越以交割州县回应北宋扩张',
     people: ['李煜', '赵匡胤', '钱俶', '赵光义'],
@@ -187,6 +219,10 @@ window.transitionMiddle = [
   {
     id: 'song-liao-xia',
     year: 1004,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "岁币、边界与往来规则减少宋辽长期出兵" },
+    ],
     date: '1004—1042年',
     title: '宋辽议和，边界进入条约秩序',
     people: ['赵恒', '萧绰', '曹利用', '耶律隆绪'],
@@ -206,6 +242,7 @@ window.transitionMiddle = [
       { label: '辽、宋、夏、金等政权的并行年代', href: '../index.html#parallel/song-and-neighbors' },
     ],
     sources: [
+      { label: "《和平的脆弱性：十一世纪中叶宋朝西北边疆与澶渊格局》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F", kind: "research" },
       { label: '《续资治通鉴长编》卷五十八所载盟书', href: 'https://zh.wikisource.org/wiki/續資治通鑑長編/卷058' },
       { label: '哥伦比亚大学《宋代中国》周边诸国导读', href: 'https://afe.easia.columbia.edu/songdynasty-module/outside-rivals.html' },
     ],
@@ -213,6 +250,10 @@ window.transitionMiddle = [
   {
     id: 'li-yuanhao-xixia',
     year: 1038,
+    phase: "founding",
+    factors: [
+      { type: "frontier", direction: "rise", note: "西夏借河西交通和党项兵源建立朝廷" },
+    ],
     date: '1038—1044年',
     title: '西夏在宋辽之间建立自己的朝廷',
     people: ['李元昊', '赵祯'],
@@ -221,8 +262,8 @@ window.transitionMiddle = [
     sceneTitle: '李元昊称帝，派使者把国书送往宋朝',
     scene: '李元昊称帝以后，使者向宋廷递送国书，要求宋承认新的名位。宋廷调整对元昊的封授与边境管控，双方随后开战。西夏这时已经在使用自己的文字，朝廷命令和对外交涉有了可以书写、传递和保存的形式。',
     choice: '李元昊已有州城和长期可用的兵源，从宋取得的封号已不能满足自己的朝廷所需。他选择另定名位、文字和政令，也要承受宋关闭部分边境往来并调兵而来的代价。',
-    rise: '党项几代首领积累夏州、灵州一带的兵员和供给，势力向河西推进。元昊继承这些资源，在兴庆府经营朝廷，并借农牧生产、绿洲城镇与往来货物供养军队。',
-    turn: '李元昊与宋仁宗赵祯分别掌管的两方交战多年，于1044年议和。双方对名号各有陈述，同时议定物资交付和边境往来。西夏仍作为独立力量同宋、辽交涉，宋朝的西北防务也逐渐成为长期支出。',
+    rise: "党项几代首领积累夏州、灵州一带的兵员和供给，势力向河西推进。元昊继承这些资源，在兴庆府经营朝廷，并借农牧生产、绿洲城镇与往来货物供养军队。元昊的部众、河西和贺兰山周边州地提供了军队与赋税基础。新国号若要运转，还需掌握读写和办案的人、路上的供给与对外贸易；大小部族接到官号之后如何担负其役，也决定号令的范围。",
+    turn: "李元昊与宋仁宗赵祯分别掌管的两方交战多年，于1044年议和。双方对名号各有陈述，同时议定物资交付和边境往来。西夏仍作为独立力量同宋、辽交涉，宋朝的西北防务也逐渐成为长期支出。从党项文书研究所见，西夏有自己的契约、赋役和市场。对宋辽作战或议和都要依靠这些日常资源，战争给农牧民、商人和运粮者带来不一样的成本。理解其立国可把边疆的互赖和对抗放在一起。",
     handoff: '宋与西夏交战时，北方的辽看见新的谈判机会。1042年富弼出使面对的难题，是怎样在另一条战线上守住关南。',
     neighbors: [
       { name: '河西绿洲和商路', date: '11世纪前半叶', text: '西夏控制甘州、凉州等交通节点后，连接草原、黄河灌溉区与河西走廊。边市开闭会影响牲畜与日用品的交换，也是西夏与宋谈判的一部分。' },
@@ -232,6 +273,7 @@ window.transitionMiddle = [
       { label: '看宋、辽、西夏的并行时间轴', href: '../index.html#parallel/song-and-neighbors' },
     ],
     sources: [
+      { label: "《西夏经济：十一至十三世纪党项文书研究》", href: "https://www.jstor.org/stable/10.1163/j.ctv1v7zc2v", kind: "research" },
       { label: '《宋史》卷四百八十五《夏国传》', href: 'https://zh.wikisource.org/wiki/宋史/卷485' },
       { label: '联合国教科文组织《西夏陵》', href: 'https://whc.unesco.org/en/list/1736/' },
     ],
@@ -239,6 +281,10 @@ window.transitionMiddle = [
   {
     id: 'fu-bi-liao-increase-payment',
     year: 1042,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "宋为避免两线交战向辽增加岁币" },
+    ],
     date: '1042—1044年',
     title: '辽借西北战事重开宋辽谈判',
     people: ['富弼', '刘六符', '耶律宗真', '赵祯'],
@@ -257,13 +303,86 @@ window.transitionMiddle = [
       { label: '北宋、辽与西夏怎样维持边界', href: '../index.html#chapter/research-northern-song-liao-xixia' },
     ],
     sources: [
+      { label: "《和平的脆弱性：十一世纪中叶宋朝西北边疆与澶渊格局》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/fragility-of-peace-song-chinas-northwestern-frontier-and-erosion-of-the-chanyuan-paradigm-in-the-mideleventh-century/AF2F19A32A23ED0F304C3DE814851A3F", kind: "research" },
       { label: '《宋史》卷三百一十三《富弼传》', href: 'https://zh.wikisource.org/wiki/宋史/卷313' },
       { label: '《辽史》卷十九《兴宗纪》', href: 'https://zh.wikisource.org/wiki/遼史/卷19' },
     ],
   },
   {
+    id: "song-qingli-reforms",
+    year: 1043,
+    phase: "crisis",
+    factors: [
+      {
+        type: "reform",
+        direction: "mixed",
+        note: "人事改革试图改考核，既有渠道影响执行"
+      },
+      {
+        type: "frontier",
+        direction: "decline",
+        note: "西夏战事加重边防与钱粮压力"
+      }
+    ],
+    date: "1043—1045年",
+    title: "庆历新政怎样碰到用人制度的阻力",
+    people: [
+      "宋仁宗",
+      "范仲淹",
+      "富弼"
+    ],
+    question: "与西夏交战的同时，北宋为什么先尝试改变任官办法？",
+    sceneDate: "1043—1045年",
+    sceneTitle: "范仲淹在天章阁退下后，为什么把考核官员摆在第一条",
+    scene: "宋仁宗向辅臣索取办法，范仲淹在《答手诏条陈十事》中把明确升黜、限制侥幸进身、选好地方官与减徭役、备边并列。",
+    rise: "北宋已经有科举、监司与财赋体系，也有富弼和范仲淹等从边务进入朝廷的官员。随着军费压力上升，地方官能否让军需、农事和徭役同时运转成为问题。",
+    choice: "范仲淹提出让升迁看治效，并限制恩荫等便利。方案要靠本来就在任官、考核环节中的人执行，现有官员和家族的机会也会受影响。",
+    turn: "范仲淹等离开中枢后，新政多未继续。它把如何选官和减轻民间负担带上议程，熙宁新法转而更多通过具体财货制度和新设机构来实施。",
+    handoff: "先沿宋夏关系看议和，再比较青苗法是怎样争论财货与官员的。",
+    neighbors: [
+      {
+        name: "西夏",
+        date: "庆历初年",
+        text: "宋夏连年交战，把陕西防务和钱粮推到朝议。庆历四年双方达成和议，边费压力仍未消失。"
+      }
+    ],
+    read: [
+      {
+        label: "辽借西北战事重开宋辽谈判",
+        href: "#fu-bi-liao-increase-payment"
+      },
+      {
+        label: "北宋的新法走进州县",
+        href: "#wang-anshi-green-sprouts"
+      }
+    ],
+    sources: [
+      {
+        label: "范仲淹《答手诏条陈十事》",
+        href: "https://zh.wikisource.org/zh-hans/答手詔條陳十事"
+      },
+      {
+        label: "《宋史·范仲淹传》",
+        href: "https://zh.wikisource.org/zh-hant/宋史/卷314"
+      },
+      {
+        label: "《范仲淹变革思想论——兼论与王安石变革之异同》",
+        href: "https://ccj.pku.edu.cn/Article/DownLoad?id=271011923&type=ArticleFile#page=1",
+        kind: "research"
+      }
+    ]
+  },
+  {
     id: 'wang-anshi-green-sprouts',
     year: 1069,
+    phase: "crisis",
+    factors: [
+      { type: "reform", direction: "mixed", note: "青苗贷可缓急，地方摊派也带来负担" },
+    ],
+    debate: [
+      { by: "Paul Jakov Smith", view: "追踪常平仓如何转作信贷本金，以及改革派与反对者怎样判断胥吏强制和旧制度失效的问题。", source: { label: "《宋代国家与社会秩序》所收新法研究", href: "https://publishing.cdlib.org/ucpressebooks/public/book/ordering-the-world-approaches-to-state-and-society-in-sung-dynasty-china.html" } },
+      { by: "Linda Walton", view: "把新法放在西夏战争与十一世纪两轮改革中观察，着重说明国家干预的扩大及其政治后果。", source: { label: "《中国中古后期·多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946" } },
+    ],
     date: '1069—1086年',
     title: '北宋的新法走进州县',
     people: ['王安石', '赵顼', '韩琦'],
@@ -279,10 +398,12 @@ window.transitionMiddle = [
       { name: '宋在西北继续用兵', date: '1070—1080年代', text: '从熙河开边到后来对西夏的战事，北宋试图扩大西部控制，军队和边地民众长期依赖粮运。西北战争有自己的边地动因，也检验了熙宁、元丰年间的征调能力。' },
     ],
     read: [
+      { label: "熙宁年间 · 越州用地方仓储赈济", href: "../../001-disaster-governance-timeline/index.html#event/song-yuezhou-relief-1075" },
       { label: '青苗与免役怎样走到县里', href: '../index.html#moment/wang-anshi-reforms' },
       { label: '五代到宋的税粮与差役', href: '../index.html#reading/guided-five-song-tax-service' },
     ],
     sources: [
+      { label: "Paul Jakov Smith《宋代国家与社会秩序》所收新法研究", href: "https://publishing.cdlib.org/ucpressebooks/public/book/ordering-the-world-approaches-to-state-and-society-in-sung-dynasty-china.html", kind: "research" },
       { label: '《宋史》卷一百七十六《食货志》青苗法', href: 'https://zh.wikisource.org/wiki/宋史/卷176' },
       { label: '《宋史全文》卷十一所载新法争论', href: 'https://zh.wikisource.org/wiki/宋史全文_(四庫全書本)/卷11' },
     ],
@@ -290,6 +411,10 @@ window.transitionMiddle = [
   {
     id: 'yuanyou-service-law-reversal',
     year: 1086,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "改回差役重新分配服役时间与钱款" },
+    ],
     date: '1085—1094年',
     title: '官府雇役改回差役，地方又要重排人户',
     people: ['司马光', '苏轼', '高太皇太后', '赵煦'],
@@ -316,6 +441,10 @@ window.transitionMiddle = [
   {
     id: 'aguda-jin-and-jingkang',
     year: 1115,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "女真动员部众，取辽州镇以接纳降附者" },
+    ],
     date: '1115—1120年',
     title: '女真建金，辽的东北控制开始松动',
     people: ['完颜阿骨打'],
@@ -324,8 +453,8 @@ window.transitionMiddle = [
     sceneTitle: '完颜阿骨打称帝，国号为金',
     scene: '阿骨打以完颜部为基础联合诸部，先向辽的边境据点用兵。《金史》把他的即位记在1115年，并记下定国号和年号。辽原先可以通过封号和征取物产管理东北，新的金廷开始以自己的法度、军政与辽交涉。',
     choice: '完颜阿骨打可以继续以受辽封号的地方首领同辽交涉，他选择联合女真诸部并建立自己的朝廷。对辽守将和原归附部众而言，辽无法保护东北据点时，原有的臣属关系也就可以重新选择。',
-    rise: '阿骨打联合各部击退辽军，并逐步接收辽在东北的据点。原本出自辽的城镇管理和居民登记经验，现在也成为金政权要接续的地方事务。',
-    turn: '金的扩张使辽不得不多处驻兵，也让北宋看见取得燕云的机会。几方的利益开始交错，由谁先到燕京、战后怎样分配，会对外交文书形成新的压力。',
+    rise: "阿骨打联合各部击退辽军，并逐步接收辽在东北的据点。原本出自辽的城镇管理和居民登记经验，现在也成为金政权要接续的地方事务。阿骨打原先可以发动部分女真部众，却要在攻城之后接住更多会征粮、用文书的人员。辽边部的压力和金军的成功吸引了一批旧官、降将与不同部众；取得新地的速度使是否重用旧有行政尤其重要。供粮同样如此。",
+    turn: "金的扩张使辽不得不多处驻兵，也让北宋看见取得燕云的机会。几方的利益开始交错，由谁先到燕京、战后怎样分配，会对外交文书形成新的压力。Hansen把辽与金放进同一片跨族群的政治空间，显示女真扩张如何改变从属与联盟。金靠新军和受降组织起地方，统属也需面对多种人群的既有惯例；宋金合作结束后，这个新政权转而成了北宋难以应对的军政力量。",
     handoff: '金能把兵力推进辽地后，宋廷开始从海路派使者赴金。它希望争回燕云，金却同样可以凭实际战果调整要价。',
     neighbors: [
       { name: '辽东的东京与渤海旧地', date: '1116年前后', text: '辽东京一带经历地方起事与金军进入。这里的城镇与人口原由辽廷调度，随后又成为金必须接收的资源。东北政权更替由此先体现在地方官署和征粮上。' },
@@ -335,6 +464,8 @@ window.transitionMiddle = [
       { label: '辽、宋、夏、金并立的年代', href: '../index.html#parallel/song-and-neighbors' },
     ],
     sources: [
+      { label: "Hans Bielenstein《589—1276年中国世界的外交与贸易》", href: "https://www.degruyterbrill.com/de/document/isbn/9789047407614/html", kind: "research" },
+      { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13", kind: "research" },
       { label: '《金史》卷二《太祖纪》', href: 'https://zh.wikisource.org/wiki/金史/卷2' },
       { label: '《金史》卷三《太宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷3' },
     ],
@@ -342,6 +473,10 @@ window.transitionMiddle = [
   {
     id: 'song-jin-maritime-alliance',
     year: 1120,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "灭辽合作后缺少能兑现的分地与安全安排" },
+    ],
     date: '1118—1127年',
     title: '以金攻辽的协定，无法规定战后一切',
     people: ['赵佶', '赵良嗣', '完颜阿骨打', '完颜晟'],
@@ -360,6 +495,7 @@ window.transitionMiddle = [
       { label: '金兴起与北宋结束', href: '../index.html#moment/jin-jingkang-and-southern-song' },
     ],
     sources: [
+      { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13", kind: "research" },
       { label: '《三朝北盟会编》卷四所载宋金国书与约款', href: 'https://zh.wikisource.org/wiki/三朝北盟會編/卷004' },
       { label: '《金史》卷三《太宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷3' },
     ],
@@ -367,6 +503,15 @@ window.transitionMiddle = [
   {
     id: 'southern-song-and-jin',
     year: 1127,
+    phase: "handover",
+    factors: [
+      { type: "transport", direction: "rise", note: "依江淮和东南漕运重组朝廷" },
+      { type: "military", direction: "decline", note: "北宋失去京师与可以机动的部队" },
+    ],
+    debate: [
+      { by: "Valerie Hansen", view: "从联金灭辽失败后的交战解释靖康，重视宋军面对金军骑兵时的组织与战力差距。", source: { label: "《契丹辽与女真金》", href: "https://history.yale.edu/sites/default/files/files/V%20Hansen%2C%20Kitan-Liao%20and%20Jurchen-Jin%20%202019.pdf#page=13" } },
+      { by: "Linda Walton", view: "把危机置于宋、辽、金之间的力量重组，说明辽的覆亡如何让宋失去过去的北方政治格局。", source: { label: "《中国中古后期·多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946" } },
+    ],
     date: '1127—1138年',
     title: '南宋在迁徙中重建朝廷',
     people: ['赵构', '李清照', '韩世忠'],
@@ -388,6 +533,7 @@ window.transitionMiddle = [
       { label: '看泉州的港口、窑址与船货', href: '../index.html#moment/song-yuan-quanzhou-port' },
     ],
     sources: [
+      { label: "Linda Walton《多极格局中的宋》", href: "https://www.cambridge.org/core/books/abs/middle-imperial-china-9001350/song-in-a-multipolar-world/734109916CAD14A419B6FD1C4F720946", kind: "research" },
       { label: '《宋史》卷二十四《高宗本纪》所载应天府即位与诏令', href: 'https://zh.wikisource.org/wiki/宋史/卷024' },
       { label: '李清照《金石录后序》', href: 'https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)' },
       { label: '联合国教科文组织《泉州：宋元中国的世界海洋商贸中心》', href: 'https://whc.unesco.org/en/list/1561/' },
@@ -396,6 +542,11 @@ window.transitionMiddle = [
   {
     id: 'yue-fei-shaoxing-pact',
     year: 1140,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "和议划定边界并转入支付岁币" },
+      { type: "military", direction: "mixed", note: "朝廷收军权同时压缩诸将抗金空间" },
+    ],
     date: '1140—1153年',
     title: '宋金划界，南北各自维持新秩序',
     people: ['岳飞', '赵构', '秦桧', '完颜宗弼'],
@@ -411,10 +562,13 @@ window.transitionMiddle = [
       { name: '金在燕京建设中都', date: '1153年起', text: '完颜亮迁都燕京，将其改称中都。金廷要向新都供粮并营建官署，同时用华北各地的制度和人口维护长期统治。宋金对峙的另一侧也在重组都城和财政。' },
     ],
     read: [
+      { label: "岳飞奉诏班师与送粮居民", href: "../yinanping/index.html#emotion-story-return-yue-fei-withdrawal" },
+      { label: "岳飞案中的公文和决策者", href: "../yinanping/index.html#emotion-story-emotion-treachery-qin-hui" },
       { label: '岳飞、宋金战事与议和', href: '../index.html#moment/yue-fei-southern-song' },
       { label: '金中都怎样运作', href: '../index.html#chapter/expansion-jin-zhongdu' },
     ],
     sources: [
+      { label: "Hans Bielenstein《589—1276年中国世界的外交与贸易》", href: "https://www.degruyterbrill.com/de/document/isbn/9789047407614/html", kind: "research" },
       { label: '《宋史》卷三百六十五《岳飞传》', href: 'https://zh.wikisource.org/wiki/宋史/卷365' },
       { label: '《宋史》卷四百七十三《秦桧传》', href: 'https://zh.wikisource.org/wiki/宋史/卷473' },
     ],
@@ -422,6 +576,10 @@ window.transitionMiddle = [
   {
     id: 'longxing-campaign-fu-li',
     year: 1163,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "北伐补给与诸将协同不足，兵败后再议和" },
+    ],
     date: '1161—1165年',
     title: '南宋试图改变和议，符离失利后重订边界关系',
     people: ['赵昚', '张浚', '李显忠', '完颜雍'],
@@ -440,6 +598,7 @@ window.transitionMiddle = [
       { label: '南宋、金和战与边界的变化', href: '../index.html#chapter/research-southern-song-jin' },
     ],
     sources: [
+      { label: "《隆兴北伐时期的物价波动研究》", href: "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002189620", kind: "research" },
       { label: '《宋史》卷三十三《孝宗本纪》', href: 'https://zh.wikisource.org/wiki/宋史/卷033' },
       { label: '《金史》卷六《世宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷6' },
     ],
@@ -447,6 +606,14 @@ window.transitionMiddle = [
   {
     id: 'southern-song-huizi-inflation',
     year: 1205,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "增加会子应付军费，持券人受折兑影响" },
+    ],
+    debate: [
+      { by: "管汉晖、钱盛", view: "以回赎制度解释纸币何以初期稳定，并以军费需求解释何时发生超发与通胀。", source: { label: "《宋代纸币的运行机制：本位、回赎、战争与通胀》", href: "https://ccj.pku.edu.cn/Article/info?aid=184493744" } },
+      { by: "Richard von Glahn", view: "从纸币、银与铜钱的分工解释货币结构的改变，指出银逐渐承担储值与纸币准备的功能。", source: { label: "《十二至十三世纪多重货币流通区与纸币本位的形成》", href: "https://www.humanosphere.cseas.kyoto-u.ac.jp/en/article.php/20080624.html" } },
+    ],
     date: '1205—1209年及其后',
     title: '开禧备战与会子失价，军费开始消耗纸币信用',
     people: ['赵扩', '韩侂胄', '陈自强', '贾似道'],
@@ -462,10 +629,12 @@ window.transitionMiddle = [
       { name: '金朝边防与草原变化', date: '1205—1208年', text: '金在1205年就宋军增加边戍等事提出交涉，开战后又抵挡和反击。与此同时，蒙古诸部正走向统一。宋金议和只缓和两国之间的战事，金在北边另有新的压力。' },
     ],
     read: [
+      { label: "交换、记账与跨地流通", href: "../../002-craft-timeline/craft/society.html#trail-trade" },
       { label: '南宋、金和战与边界的变化', href: '../index.html#chapter/research-southern-song-jin' },
       { label: '从蔡州之战看宋、金、蒙古的关系', href: '#cai-zhou-duanping-strains' },
     ],
     sources: [
+      { label: "管汉晖、钱盛《宋代纸币的运行机制》", href: "https://ccj.pku.edu.cn/Article/info?aid=184493744", kind: "research" },
       { label: '《宋史》卷三十八《宁宗纪》所载国用司和开禧备战', href: 'https://zh.wikisource.org/wiki/宋史/卷038#開禧元年' },
       { label: '《宋史》卷一百七十三《食货志》所载公田、军粮与会子之议', href: 'https://zh.wikisource.org/zh/宋史/卷173' },
       { label: '《宋史》卷一百八十一《食货志·会子》所载嘉定收兑和景定增印', href: 'https://zh.wikisource.org/wiki/宋史/卷181#會子' },
@@ -474,6 +643,10 @@ window.transitionMiddle = [
   {
     id: 'temujin-steppe-union',
     year: 1206,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "重新安排诸部兵力，建立持续远征的组织" },
+    ],
     date: '1206—1229年',
     title: '蒙古统一诸部，西夏受到持续进攻',
     people: ['铁木真', '窝阔台'],
@@ -482,8 +655,8 @@ window.transitionMiddle = [
     sceneTitle: '铁木真在斡难河一带被推举为大汗',
     scene: '《元史》将铁木真的即位写在斡难河源的集会。经过多年结盟、分裂与征战，草原诸部在这一时期被重新编组。新的千户体系将不同来源的人群纳入同一指挥和征发安排，原有亲缘、地缘与首领关系也继续影响实际运作。',
     choice: '铁木真要让原来各随首领行动的部众接受共同调度，不能只延用旧部边界。以新分组统军能把兵力集中到一方，也需要继续维护宗亲、将领及被整合各部对他的支持。',
-    rise: '铁木真，即成吉思汗，随后向金朝用兵，并进行西征。蒙古军进入农区后，一些地方仍由归附官员或降将管理，草原的征发体系也需要处理接收的户口、田亩与税粮。',
-    turn: '1227年西夏覆亡。窝阔台继位后，蒙古在原先已占有的区域继续组织征调，把兵力转向金朝控制的河南。淮河另一边的宋朝，此时也须重新决定怎样对待逐步失地的金。',
+    rise: "铁木真，即成吉思汗，随后向金朝用兵，并进行西征。蒙古军进入农区后，一些地方仍由归附官员或降将管理，草原的征发体系也需要处理接收的户口、田亩与税粮。铁木真掌握了可随季节移动的诸部军队，却还须让新归附者得到可接受的地位，使不同出身的人持续作战。编组、分配领地和明确指挥提高了动员的确定性，同时把长期离开家牧与向军队供给的代价交给所属人户。",
+    turn: "1227年西夏覆亡。窝阔台继位后，蒙古在原先已占有的区域继续组织征调，把兵力转向金朝控制的河南。淮河另一边的宋朝，此时也须重新决定怎样对待逐步失地的金。成吉思汗与统一帝国的研究强调，在草原联盟之外须继续处理如何任命守将、留军和获得粮饷。西夏面对的不是偶尔劫掠的一个部落，而是可连续组织进攻的对手；蒙古的战时编制在接收农耕地区时也要调整。",
     handoff: '蒙古灭西夏后继续进攻金。等金廷退到蔡州，南宋要在保存旧防线与和蒙古一同攻城之间作选择。',
     neighbors: [
       { name: '西夏的绿洲与成吉思汗末次征战', date: '1226—1227年', text: '西夏曾在黄河沿线、河西及鄂尔多斯一带经营农业、城镇和商路。最后的蒙古进攻使其政权覆亡，西北城镇与人口的归属由此重组。西夏历史仍可通过文字、碑刻和遗址追读。' },
@@ -493,6 +666,7 @@ window.transitionMiddle = [
       { label: '多国并立如何走向元朝', href: '../geography/index.html#chapter/yuan-unification' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·成吉思汗崛起与统一帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/rise-of-chinggis-khan-and-the-united-empire-12061260/40F64848E13817221B45FB39EA4EC88E", kind: "research" },
       { label: '《元史》卷一《太祖纪》', href: 'https://zh.wikisource.org/wiki/元史/卷001' },
       { label: '《元史》卷二《太宗纪》', href: 'https://zh.wikisource.org/wiki/元史/卷002' },
       { label: '联合国教科文组织《西夏陵》', href: 'https://whc.unesco.org/en/list/1736/' },
@@ -501,6 +675,10 @@ window.transitionMiddle = [
   {
     id: 'cai-zhou-duanping-strains',
     year: 1234,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "宋蒙因灭金合兵，战后争夺河南州军" },
+    ],
     date: '1233—1235年',
     title: '宋蒙合围蔡州，失去共同对手后旋即争地',
     people: ['赵昀', '孟珙', '赵葵', '完颜守绪'],
@@ -520,6 +698,7 @@ window.transitionMiddle = [
       { label: '蒙古扩张如何改变多国格局', href: '../index.html#chapter/research-mongol-expansion' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·成吉思汗崛起与统一帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/rise-of-chinggis-khan-and-the-united-empire-12061260/40F64848E13817221B45FB39EA4EC88E", kind: "research" },
       { label: '《金史》卷十八《哀宗纪》', href: 'https://zh.wikisource.org/wiki/金史/卷18' },
       { label: '《宋史》卷四十一《理宗本纪》', href: 'https://zh.wikisource.org/wiki/宋史/卷041' },
     ],
@@ -527,6 +706,10 @@ window.transitionMiddle = [
   {
     id: 'kublai-dali-and-succession',
     year: 1253,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "接收大理后利用旧首领维持州县" },
+    ],
     date: '1253—1264年',
     title: '大理易主，蒙古内部的汗位也发生争夺',
     people: ['忽必烈', '段兴智', '蒙哥', '阿里不哥'],
@@ -552,8 +735,78 @@ window.transitionMiddle = [
     ],
   },
   {
+    id: "kublai-ariq-boke-succession",
+    year: 1260,
+    phase: "handover",
+    factors: [
+      {
+        type: "succession",
+        direction: "decline",
+        note: "相继拥立暴露汗位需多方承认"
+      },
+      {
+        type: "transport",
+        direction: "rise",
+        note: "华北供给支撑忽必烈的军府"
+      }
+    ],
+    date: "1260—1264年",
+    title: "两次拥立让蒙古帝国的汗位分裂",
+    people: [
+      "蒙哥",
+      "忽必烈",
+      "阿里不哥"
+    ],
+    question: "忽必烈手里的南方粮源，怎样转化为争取汗位的优势？",
+    sceneDate: "1260—1264年",
+    sceneTitle: "开平和哈剌和林都有人推举大汗",
+    scene: "蒙哥1259年去世，忽必烈次年在开平即位，阿里不哥也获得哈剌和林一带诸王拥立。两个中心都以成吉思汗家族的承统解释自己的行动。",
+    rise: "忽必烈掌握华北征收与军粮，有条件从开平联系农耕区；阿里不哥据旧都和草原腹地，补给更依赖从外地运入。两方都须维持其他宗王的合作。",
+    choice: "忽必烈改元中统，同时维持蒙古贵族与华北军政官署的合作。Rossabi从供给条件解释战局，强调哈剌和林的供粮脆弱性。",
+    turn: "阿里不哥1264年归降；蒙古诸汗国的利益继续分化，忽必烈能够落实政令的区域也有边界。元国号到1271年才确立。",
+    handoff: "接到元廷接收南宋州县，比较争得汗位与让地方州县按统一程序办事的差别。",
+    neighbors: [
+      {
+        name: "蒙古旧都与宗王",
+        date: "1260—1264年",
+        text: "其他宗王各有军队、属地和补给。汗位竞争跨越不同地区，控制旧都并不等于能控制所有宗王。"
+      }
+    ],
+    read: [
+      {
+        label: "大理易主，蒙古内部的汗位也发生争夺",
+        href: "#kublai-dali-and-succession"
+      },
+      {
+        label: "忽必烈建立元朝，南宋从临安退到海上",
+        href: "#kublai-southern-song-ends"
+      }
+    ],
+    sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
+      {
+        label: "《元史·世祖纪一》",
+        href: "https://zh.wikisource.org/zh-hant/元史/卷004"
+      },
+      {
+        label: "Acta Mongolica：哈剌和林与汗位之争",
+        href: "https://journal.num.edu.mn/actamongolica/article/download/5876/4711#page=5",
+        kind: "research"
+      },
+      {
+        label: "Morris Rossabi，《忽必烈汗》",
+        href: "https://www.ucpress.edu/books/khubilai-khan-2/pdf",
+        kind: "research"
+      }
+    ]
+  },
+  {
     id: 'xiangyang-han-river-cutoff',
     year: 1273,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "襄樊粮路受阻，长江上游防地失去屏障" },
+    ],
     date: '1268—1273年',
     title: '襄樊失守让南宋不得不另守长江',
     people: ['吕文焕', '阿术', '刘整', '忽必烈'],
@@ -572,6 +825,7 @@ window.transitionMiddle = [
       { label: '从蒙古扩张到元统一的地图', href: '../geography/index.html#chapter/yuan-unification' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
       { label: '《元史》卷八《世祖纪》至元十年', href: 'https://zh.wikisource.org/wiki/元史/卷008' },
       { label: '《元史》卷一百二十八《阿术传》', href: 'https://zh.wikisource.org/wiki/元史/卷128' },
       { label: '《宋史》卷四百五十《忠义传》张顺等事', href: 'https://zh.wikisource.org/wiki/宋史/卷450' },
@@ -580,6 +834,11 @@ window.transitionMiddle = [
   {
     id: 'kublai-southern-song-ends',
     year: 1279,
+    phase: "handover",
+    factors: [
+      { type: "military", direction: "decline", note: "南宋退海后缺少长期维持官署的供给" },
+      { type: "legitimacy", direction: "rise", note: "忽必烈定元国号并逐步接收州县" },
+    ],
     date: '1276—1279年',
     title: '忽必烈建立元朝，南宋从临安退到海上',
     people: ['忽必烈', '伯颜', '陆秀夫', '赵昺'],
@@ -607,6 +866,10 @@ window.transitionMiddle = [
   {
     id: 'mongol-yuan',
     year: 1293,
+    phase: "consolidation",
+    factors: [
+      { type: "transport", direction: "rise", note: "海运和通惠河将东南财赋接到大都" },
+    ],
     date: '1293年—14世纪前期',
     title: '元朝依靠海运、运河与行省维持大都',
     people: ['忽必烈', '郭守敬'],
@@ -622,10 +885,13 @@ window.transitionMiddle = [
       { name: '高丽迁都与议和', date: '1231—1270年', text: '蒙古军多次入侵，高丽朝廷于1232年移到江华岛继续抵抗，1259年议和，1270年迁回开京。高丽王室继续管理本国，其王位与外事随后更深卷入元廷政治。' },
     ],
     read: [
+      { label: "同代对读 · 元廷常平仓与义仓", href: "../../001-disaster-governance-timeline/index.html#event/yuan-granary-price-stabilization-1269" },
+      { label: "河桥、码头与货物转运", href: "../../002-craft-timeline/craft/technique-ledger.html#log-port" },
       { label: '从多国并立到元的疆域图', href: '../geography/index.html#chapter/yuan-unification' },
       { label: '元代户计、税粮和差役', href: '../index.html#reading/guided-yuan-household-tax-service' },
     ],
     sources: [
+      { label: "《剑桥蒙古帝国史·大汗治下的帝国》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/empire-of-the-great-khan/41EEE744E9D3545E7111DC25B77C33F2", kind: "research" },
       { label: '《元史》卷一百六十四《郭守敬传》所载通惠河', href: 'https://zh.wikisource.org/wiki/元史/卷164' },
       { label: '史密森尼国立亚洲艺术博物馆《元代》', href: 'https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/yuan-dynasty/' },
       { label: '韩国国史编纂委员会《蒙古入侵高丽》', href: 'https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i200800' },
@@ -634,6 +900,10 @@ window.transitionMiddle = [
   {
     id: 'yuan-imperial-exams',
     year: 1315,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "科举增加取士渠道，不同群体的名额和入仕办法有别" },
+    ],
     date: '1313—1315年',
     title: '科举加入元朝选官，官署仍有多套用人办法',
     people: ['元仁宗', '程钜夫', '护都答儿', '张起岩'],
@@ -652,6 +922,7 @@ window.transitionMiddle = [
       { label: '元朝行省与两都如何运转', href: '../index.html#chapter/research-yuan-governance' },
     ],
     sources: [
+      { label: "Benjamin Elman《中国晚期帝制科举文化史》", href: "https://history.princeton.edu/about/publications/cultural-history-civil-examinations-late-imperial-china", kind: "research" },
       { label: '《元史》卷二十五《仁宗纪》延祐二年廷试', href: 'https://zh.wikisource.org/wiki/元史/卷025' },
       { label: '《元史》卷八十一《选举志》', href: 'https://zh.wikisource.org/wiki/元史/卷081' },
     ],
@@ -659,6 +930,10 @@ window.transitionMiddle = [
   {
     id: 'yuan-two-capitals-war',
     year: 1328,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "两都分别动员宗王和军队争夺继承" },
+    ],
     date: '1328—1329年',
     title: '两都原为轮驻而设，继承争议让它们各出一道命令',
     people: ['燕帖木儿', '倒剌沙', '图帖睦尔', '和世㻋'],
@@ -677,6 +952,7 @@ window.transitionMiddle = [
       { label: '从上都、大都看元廷怎样联系各地', href: '../index.html#chapter/research-yuan-governance' },
     ],
     sources: [
+      { label: "《十四世纪中叶成吉思汗后裔的危机》", href: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1392D53BD53FF8C2C669D7EE26916E1E/S1356186324000294a.pdf/chinggisid_crisis_of_the_midfourteenth_century_reasons_and_consequences.pdf#page=18", kind: "research" },
       { label: '《元史》卷三十一《明宗纪》', href: 'https://zh.wikisource.org/wiki/元史/卷031' },
       { label: '《元史》卷三十二《文宗纪》', href: 'https://zh.wikisource.org/wiki/元史/卷032' },
     ],
@@ -684,6 +960,15 @@ window.transitionMiddle = [
   {
     id: 'jia-lu-river-red-turbans',
     year: 1351,
+    phase: "collapse",
+    factors: [
+      { type: "climate", direction: "decline", note: "黄河决口破坏田地和漕路" },
+      { type: "fiscal", direction: "decline", note: "河工和军费加重地方人役与物力支出" },
+    ],
+    debate: [
+      { by: "John Dardess", view: "把元末覆亡放回顺帝朝的政治过程，追踪危机如何经由朝廷与地方军事化逐渐扩大。", source: { label: "《剑桥中国史·顺帝与元朝的终结》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/shunti-and-the-end-of-yuan-rule-in-china/9103B8F5F75E8F19C5D17D9221CFCB10" } },
+      { by: "管汉晖等", view: "从新整理的数据出发，发现在维持银本位和转向信用发行后，战争压力对发行的影响有所不同。", source: { label: "《元代纸币的兴衰》", href: "https://doi.org/10.1111/ehr.13305" } },
+    ],
     date: '1351—1368年',
     title: '元末治河遇上动员危机，多路武装争夺州县',
     people: ['贾鲁', '脱脱', '刘福通', '朱元璋'],
@@ -692,18 +977,20 @@ window.transitionMiddle = [
     sceneTitle: '贾鲁奉命治黄河，颍州一带同时发生起事',
     scene: '黄河决口威胁多处州县和漕路，元廷命贾鲁组织大批军民修河。《元史》河渠志记下工程分段和用工。也是这一年，刘福通等人在颍州一带起事。水灾、徭役与军费把本有差异的地方矛盾带到同一时点。',
     choice: '黄河长时间改道后，脱脱可以让受灾地区各自应付，也可调集多地人力恢复河渠。支持贾鲁主持工程，才可能在上下游一同安排，却把差役集中落到已经疲敝的地方。治河完成后，社会冲突仍需另行处理。',
-    rise: '治河工程得到宰相脱脱支持，旧河部分复通，工程完成后州县仍需应付钱钞贬值和军费。红巾军各支逐步扩展，地方势力可以借保乡、自卫或起兵重新组织军队。',
-    turn: '朱元璋从参加濠州起事力量起步，随后取得集庆，在长江流域先后战胜陈友谅、张士诚等竞争者。1368年朱元璋称帝，明军攻入大都，元廷北撤并继续在草原活动。',
+    rise: "治河工程得到宰相脱脱支持，旧河部分复通，工程完成后州县仍需应付钱钞贬值和军费。红巾军各支逐步扩展，地方势力可以借保乡、自卫或起兵重新组织军队。元廷有官署、沿河工程经验与征工的名义，地方却要同时承担治河、运输、钱粮与守备。在灾后生计差的地方调集大批役夫，离乡的人难以妥善安顿；曾依靠水路的官仓也因河患和战事遭到更大阻碍。",
+    turn: "朱元璋从参加濠州起事力量起步，随后取得集庆，在长江流域先后战胜陈友谅、张士诚等竞争者。1368年朱元璋称帝，明军攻入大都，元廷北撤并继续在草原活动。Dardess从政治过程追踪各地动员，管汉晖等研究不同币制下战争怎样推动发行。两者让治河、军费与地方起兵之间的关系可分开核查；能号召动员的组织日益增多，中央从同一批人取得粮与兵的机会反而减少。",
     handoff: '北伐得城之后，新朝要恢复日常征收。朱元璋派州县核对各户田宅、役籍和人口，留下了明初的黄册制度。',
     neighbors: [
       { name: '北迁的元廷保留草原力量', date: '1368年后', text: '元廷退出大都后先退往上都，继而继续北移。明朝接收原元的许多州县，原元宫廷与部众仍在草原存在。明朝的北线战争因此延续。' },
     ],
     read: [
+      { label: "1344年白茅堤决口", href: "../../001-disaster-governance-timeline/index.html#event/yuan-baima-levee-breach-1344" },
       { label: '红巾起事与元明易代', href: '../index.html#moment/yuan-to-ming-transition' },
-      { label: '对读《天灾与治理》 · 贾鲁怎样疏河、复航与合龙', href: 'https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/yuan-jialu-yellow-river-1351' },
+      { label: '对读《天灾与治理》 · 贾鲁怎样疏河、复航与合龙', href: '../../001-disaster-governance-timeline/index.html#event/yuan-jialu-yellow-river-1351' },
       { label: '朱元璋如何并起', href: '../yinanping/entries/ming-founding.html' },
     ],
     sources: [
+      { label: "《剑桥中国史·顺帝与元朝的终结》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/shunti-and-the-end-of-yuan-rule-in-china/9103B8F5F75E8F19C5D17D9221CFCB10", kind: "research" },
       { label: '《元史》卷六十六《河渠志》治河记载', href: 'https://zh.wikisource.org/wiki/元史/卷066' },
       { label: '《国初群雄事略》卷一所录元末起事材料', href: 'https://zh.wikisource.org/wiki/國初群雄事略/卷01' },
       { label: '故宫博物院《洪武皇帝》年表', href: 'https://www.dpm.org.cn/court/lineage/226244.html' },
@@ -712,6 +999,10 @@ window.transitionMiddle = [
   {
     id: 'ming-consolidation',
     year: 1368,
+    phase: "founding",
+    factors: [
+      { type: "land", direction: "rise", note: "黄册和里甲让明廷重新掌握家产与赋役" },
+    ],
     date: '1368—1398年',
     title: '明初接收州县，再把田宅与差役编入册籍',
     people: ['朱元璋'],
@@ -720,24 +1011,90 @@ window.transitionMiddle = [
     sceneTitle: '明廷把一户人的田宅记入黄册',
     scene: '洪武十四年，明廷命地方按里甲编赋役册。册中以户为单位写下姓名、人口、田宅等，县、府、省与户部各留一份，送到户部的册子装上黄色封面。官府由此有了分派差役和核对户口的依据。一家人的田地与劳力，也成了上报给朝廷的记录。',
     choice: '战后沿旧册征税省事，但原住户、迁户和田宅归属已经改变。朱元璋选择逐次核录家业与役籍，以册籍接回州县。新朝也需要军镇与宗室协助防边，两套授权日后会出现冲突。',
-    rise: '朱元璋在应天建明后，以府州县与卫所接收各地。原住户、战后归乡者和迁入者要重新落实户籍。分清何人占田、应纳多少、轮到谁服役，是恢复征收的重要一步。',
-    turn: '册籍之外，明廷将部分皇子封往边地，利用王府和军镇巩固防线。一旦中央换了皇帝，有兵力和地方根基的亲王也可能挑战朝廷。洪武末年，继承问题逐步触及这一安排。',
+    rise: "朱元璋在应天建明后，以府州县与卫所接收各地。原住户、战后归乡者和迁入者要重新落实户籍。分清何人占田、应纳多少、轮到谁服役，是恢复征收的重要一步。朱元璋掌握下游财赋与一批幕府人员，北进后还须重建归附地区的行政。既有县廷可用于找回耕地、查户与差役；明又通过册籍和地方组织，尝试把征收的责任细化到人户。未在册的地与流民仍待安排。",
+    turn: "册籍之外，明廷将部分皇子封往边地，利用王府和军镇巩固防线。一旦中央换了皇帝，有兵力和地方根基的亲王也可能挑战朝廷。洪武末年，继承问题逐步触及这一安排。从洪武朝研究看，复建县政使新统一地区可以常年征收。对农户而言，被编入册籍意味着可寻到处理水土和争议的机构，也有明确的役负；随着迁徙、土地转让和官府核查能力改变，开国的册籍需要以后各朝持续维护。",
     handoff: '建文帝即位后着手削减藩王权力。镇守北平的燕王朱棣起兵，最后从北方打进南京。',
     neighbors: [
       { name: '云南接收与地方土司', date: '1381年起', text: '明军攻取云南后，设置卫所和地方官署，同时保留、调整许多既有地方权力。中央册籍、军事移驻与土司管理在同一地区并存，不同人口接入新秩序的方式各异。' },
     ],
     read: [
+      { label: "洪武年间 · 河南河决后的救济", href: "../../001-disaster-governance-timeline/index.html#event/ming-henan-breach-relief-1381" },
       { label: '朱元璋如何建立明朝', href: '../yinanping/entries/ming-founding.html' },
       { label: '明初怎样重建军政与赋役', href: '../index.html#chapter/research-ming-state-and-registers' },
     ],
     sources: [
+      { label: "《剑桥中国史·洪武朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/hungwu-reign-13681398/6FB4E072E7B602E85339C8DFE2D3336E", kind: "research" },
       { label: '故宫博物院《黄册制度》', href: 'https://www.dpm.org.cn/lemmas/241424.html' },
       { label: '故宫博物院《洪武皇帝》及年表', href: 'https://www.dpm.org.cn/court/lineage/226244.html' },
     ],
   },
   {
+    id: "ming-abolishes-chancellery",
+    year: 1380,
+    phase: "consolidation",
+    factors: [
+      {
+        type: "bureaucracy",
+        direction: "mixed",
+        note: "六部分工加清，跨部协调集中御前"
+      },
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "皇帝掌握奏事，继任者仍依靠辅臣和近侍"
+      }
+    ],
+    date: "1380年",
+    title: "明太祖废丞相与六部直达御前",
+    people: [
+      "朱元璋",
+      "胡惟庸"
+    ],
+    question: "皇帝废去统领六部的宰相之后，谁负责协调全国政务？",
+    sceneDate: "1380年",
+    sceneTitle: "胡惟庸案后，六部改变了奏事的去向",
+    scene: "洪武十三年，胡惟庸被诛，朱元璋废中书省和丞相，使六部直接对皇帝负责。故宫博物院列出案中牵连的疑点，案情中的指控与可以确认的制度调整应分别看。",
+    rise: "明初沿用元中书省与丞相，六部已有分工，监察和军政另有组织。皇帝能够直接调动这些机构，也要承担过去集中在中书省的协调。",
+    choice: "朱元璋把各部和监察机构放在自己直接管理之下，对中间机构积聚独立用人权的顾虑由此缓解。各部之间遇到相斥的要求，裁决更集中在御前。",
+    turn: "后来皇帝通过大学士与宫中近侍分担审阅和传达。内阁与司礼监在不同时期的权力各异，这条线索能解释何以废相后仍有人可以左右命令。",
+    handoff: "接到迁都与仁宣时期，观察朱氏继承人怎样使用不同的中枢辅政方式。",
+    neighbors: [
+      {
+        name: "北元与明初边防",
+        date: "洪武前期",
+        text: "元廷退出大都后，北方仍有军事力量。改中央奏事流程也必须让边务命令能在军政机构间传达。"
+      }
+    ],
+    read: [
+      {
+        label: "明初接收州县，再把田宅与差役编入册籍",
+        href: "#ming-consolidation"
+      },
+      {
+        label: "嘉靖以大礼议重排中枢，地方赋役逐步折银",
+        href: "#ming-cabinet-eunuch-silver"
+      }
+    ],
+    sources: [
+      { label: "《剑桥中国史·洪武朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/hungwu-reign-13681398/6FB4E072E7B602E85339C8DFE2D3336E", kind: "research" },
+      {
+        label: "《明史·太祖纪》",
+        href: "https://zh.wikisource.org/zh-hant/明史/卷2"
+      },
+      {
+        label: "故宫博物院·胡惟庸案",
+        href: "https://www.dpm.org.cn/court/event/159188.html"
+      }
+    ]
+  },
+  {
     id: 'zhu-di-jingnan-and-capital',
     year: 1399,
+    phase: "handover",
+    factors: [
+      { type: "succession", direction: "decline", note: "宗藩掌护卫与地方军力，削藩引发夺位" },
+      { type: "transport", direction: "mixed", note: "北京便于经营北边，对漕粮更依赖" },
+    ],
     date: '1399—1421年',
     title: '藩王夺位，明廷的政治中心移向北京',
     people: ['朱允炆', '朱棣'],
@@ -757,6 +1114,7 @@ window.transitionMiddle = [
       { label: '营建紫禁城与首都北移', href: '../index.html#moment/ming-forbidden-city' },
     ],
     sources: [
+      { label: "《永乐年间的复兴：1402—1421年的社会与经济》", href: "https://uw.manifoldapp.org/read/perpetual-happiness/section/8e1b5942-87e8-4906-840b-499d09b7e243", kind: "research" },
       { label: '故宫博物院《靖难起家——朱棣》', href: 'https://www.dpm.org.cn/explode/others/208160.html' },
       { label: '故宫博物院院刊《论朱棣营建北京宫殿、迁都的主要动机及后果》', href: 'https://img.dpm.org.cn/Uploads/pdf/1578/T00031_00.pdf' },
     ],
@@ -764,6 +1122,10 @@ window.transitionMiddle = [
   {
     id: 'zheng-he-indian-ocean',
     year: 1405,
+    phase: "peak",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "出使借助长期经营的港口和海上关系" },
+    ],
     date: '1405—1433年',
     title: '明廷沿海路开展外交，原有港市继续运作',
     people: ['郑和', '王景弘', '朱棣'],
@@ -772,25 +1134,94 @@ window.transitionMiddle = [
     sceneTitle: '郑和与王景弘从太仓出海',
     scene: '明廷命郑和、王景弘等率船出航，首队经东南亚前往印度古里。船上有船工、使节、译者和军人，任务包括联络沿途港口、传递礼物并办理朝廷交涉。斯里兰卡所存布施碑兼具中文、泰米尔文与波斯文，保留了船队进入不同语言和宗教环境的痕迹。',
     choice: '明廷可以让海外使节自行往返，也可派官船到港口交涉。朱棣用船队集中传递官方文书并拓展外交接触。这种办法依赖国家长期调船材、工匠和粮物，因此航线仍在，官船却会因政治与财力选择而停止。',
-    rise: '明初国家已有征调船材、工匠和官兵的能力，朱棣则用这些资源组织船队出使。长程航行仍须在沿途取水和补给，朝廷因此要与海峡、海岛和南亚港口分别交涉，利用各地早已通行的航路。',
-    turn: '船队多次出航，到1433年结束最后一次远航。此后官办的大规模船队停止，满剌加等港口仍继续发展，私人贸易和外交往来也沿原有海路展开。',
+    rise: "明初国家已有征调船材、工匠和官兵的能力，朱棣则用这些资源组织船队出使。长程航行仍须在沿途取水和补给，朝廷因此要与海峡、海岛和南亚港口分别交涉，利用各地早已通行的航路。船厂、港口、船员和官府拨给的粮帛提供远航所需的资源，航行还仰赖季节风、熟悉航道的人与当地补给。朝廷可以借航行显示地位、接来使节，也要给船队出发、驻停和返航持续配置经费。",
+    turn: "船队多次出航，到1433年结束最后一次远航。此后官办的大规模船队停止，满剌加等港口仍继续发展，私人贸易和外交往来也沿原有海路展开。Wade研究舰队航程中的政治与军事行动，可与港口的民间交易材料互相参看。官船能参与并重组海上关系，但是否继续由财政派出大舰队是另一选择。停止远航后，地方商人与海外各国的往来走出了不同路径。",
     handoff: '明廷海上派船的几年和此后的北边经营相互交错。到了1449年，北京遇到紧急防务，朝廷必须从各地重新调兵与调粮。',
     neighbors: [
       { name: '满剌加在海峡兴起', date: '15世纪初', text: '满剌加接通南海与印度洋，自行经营跨区港口与贸易，也与明廷互派使节。这个海峡节点给船队提供补给和交涉条件，受益于各方长期在此停船和交换货物。' },
     ],
     read: [
+      { label: "窑场怎样连到海船与市舶机构", href: "../../002-craft-timeline/craft/society.html#quanzhou" },
       { label: '郑和、王景弘和船队分工', href: '../index.html#moment/ming-zheng-he' },
       { label: '官船远航如何接到民间港市', href: '../index.html#chapter/research-ming-maritime-trade' },
     ],
     sources: [
+      { label: "《朝贡之外：明帝国的对外政策工具》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/much-more-than-tribute-the-foreign-policy-instruments-of-the-ming-empire/6CBCE3B8D008A12B07EED9098E55AAAD/share/a3c4dd304b261b47e9a434a3945a04a15e493dc8", kind: "research" },
+      { label: "Geoff Wade《重新考察郑和下西洋》", href: "https://ari.nus.edu.sg/wp-content/uploads/2018/10/wps04_031.pdf#page=1", kind: "research" },
       { label: '中国航海博物馆《郑和航海与文物》', href: 'https://sst.wti.ac.cn/wti/zhls/7351.jhtml' },
       { label: '中国国家博物馆所载锡兰布施碑三种文字', href: 'https://www.chnmuseum.cn/zx/gbxw/201908/t20190816_143099.shtml' },
       { label: '联合国教科文组织《马来纪年》入选档案', href: 'https://www.unesco.org/en/memory-world/sejarah-melayu-malay-annals' },
     ],
   },
   {
+    id: "ming-ren-xuan-governance",
+    year: 1425,
+    phase: "peak",
+    factors: [
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "压下藩王起兵，但继承仍影响军政"
+      },
+      {
+        type: "fiscal",
+        direction: "rise",
+        note: "调整徭役与用兵节奏缓和部分负担"
+      }
+    ],
+    date: "1424—1435年",
+    title: "仁宣时期调整军政负担",
+    people: [
+      "朱高炽",
+      "朱瞻基",
+      "朱高煦",
+      "杨士奇"
+    ],
+    question: "从永乐的扩张走向守成，明廷怎样同时处理边务、民力和藩王？",
+    sceneDate: "1424—1435年",
+    sceneTitle: "汉王举兵后，朱瞻基为什么要亲自出征",
+    scene: "仁宗在位不足一年，宣宗继位。宣德元年，汉王朱高煦起兵，《明史》相关纪传及故宫所述保留了宣宗亲征、收束藩王权力的经过。",
+    rise: "永乐留下北京官署、运河供给和北方防务，也留下长期用兵的开支。仁宗、宣宗可用熟悉中枢政务的老臣处理继承和地方治理。北方守备、运河和在北京处理章奏都有现成机构。仁宗、宣宗能依靠永乐时期积累的人事维持行政，却要考虑从哪些地方抽军、征工及减轻何种役负。各地承受的变化会因在粮运、边防中的位置而异。两代君主的优先安排也略有不同。",
+    choice: "宣宗接受辅臣参与决策，并亲赴安乐州控制藩王危机。这使中央能维持对军令的掌握，也说明宗室军政安排须随继承具体重调。",
+    turn: "朝廷得以分阶段调整政务和役使，北方防务、粮运与继承的压力没有消失。1449年的危机又要检验中枢是否能在皇帝离开时临机调兵。《剑桥中国史》将仁宣放在建文、永乐之后的变化中，适合比较政策延续与调整的幅度。「仁宣之治」是对相对稳定时期的评价，接班、藩王与北边军费仍有长期约束，也可以从再一代皇帝的选择看到其影响。",
+    handoff: "接到土木之变与北京保卫，比较两次危机下号令从哪里发出。",
+    neighbors: [
+      {
+        name: "北方蒙古诸部",
+        date: "明宣德时期",
+        text: "明廷沿边继续设防，北方诸部力量不断变化；安内与边防不能分开估算军费。"
+      }
+    ],
+    read: [
+      {
+        label: "明廷沿海路开展外交，原有港市继续运作",
+        href: "#zheng-he-indian-ocean"
+      },
+      {
+        label: "皇帝被俘，北京重新组织守备和朝廷",
+        href: "#yu-qian-beijing-defense"
+      }
+    ],
+    sources: [
+      { label: "《明代漕船制造与维修的军民经费配额》", href: "https://schina-publication.hkust.edu.hk/en/node/2602", kind: "research" },
+      { label: "《剑桥中国史·建文、永乐、洪熙、宣德朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/chienwen-yunglo-hunghsi-and-hsuante-reigns-13991435/6FC498D410BCB315B73DFD4CC6B96A6A", kind: "research" },
+      {
+        label: "《明史·仁宗纪》",
+        href: "https://zh.wikisource.org/zh-hant/明史/卷8"
+      },
+      {
+        label: "故宫博物院·宣德皇帝",
+        href: "https://www.dpm.org.cn/court/lineage/226252.html?hl=%E9%BE%99%E7%8E%8B"
+      }
+    ]
+  },
+  {
     id: 'yu-qian-beijing-defense',
     year: 1449,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "rise", note: "调军保京师，重新组织防务与后援" },
+    ],
     date: '1449—1450年',
     title: '皇帝被俘，北京重新组织守备和朝廷',
     people: ['于谦', '朱祁镇', '朱祁钰', '也先'],
@@ -806,6 +1237,7 @@ window.transitionMiddle = [
       { name: '瓦剌势力壮大', date: '15世纪中叶', text: '也先把瓦剌力量推进到多个草原区域，并通过与明朝互市和贡使往来取得物资。明廷与瓦剌的冲突和谈判联系着双方的威望、贸易安排和边境动员。' },
     ],
     read: [
+      { label: "北京守城时军民怎样稳住局面", href: "../yinanping/index.html#emotion-story-guard-middle-yu-qian-beijing" },
       { label: '从北迁后的北京看军政中心', href: '../index.html#moment/ming-forbidden-city' },
     ],
     sources: [
@@ -817,6 +1249,10 @@ window.transitionMiddle = [
   {
     id: 'tianshun-restoration',
     year: 1457,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇位复辟使此前守城时的合作转为清洗" },
+    ],
     date: '1450—1457年',
     title: '北京守住以后，两个皇帝带来继承难题',
     people: ['朱祁镇', '朱祁钰', '石亨', '于谦'],
@@ -832,6 +1268,7 @@ window.transitionMiddle = [
       { name: '瓦剌送还明英宗', date: '1450年', text: '也先在北京战事和交涉后送还朱祁镇。被俘的皇帝不再是瓦剌手中的谈判资源，却令明廷同时安置现任和回归的旧君，危机因而从境外又转回宫廷。' },
     ],
     read: [
+      { label: "于谦被问罪与抄家", href: "../yinanping/index.html#emotion-story-emotion-treachery-duomen" },
       { label: '明初军政与州县制度', href: '../index.html#chapter/research-ming-state-and-registers' },
     ],
     sources: [
@@ -843,6 +1280,10 @@ window.transitionMiddle = [
   {
     id: 'ye-qi-salt-frontier-grain',
     year: 1492,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "折银便于集中开支，实粮转由市场采购" },
+    ],
     date: '15世纪末—16世纪初',
     title: '盐引改收银两，朝廷要重新安排边粮',
     people: ['叶淇'],
@@ -869,6 +1310,10 @@ window.transitionMiddle = [
   {
     id: 'ming-cabinet-eunuch-silver',
     year: 1524,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "中枢批答和票拟调整，地方折银提高对白银供给的依赖" },
+    ],
     date: '1521年—16世纪中叶',
     title: '嘉靖以大礼议重排中枢，地方赋役逐步折银',
     people: ['朱厚熜', '杨廷和', '杨慎', '张璁'],
@@ -884,6 +1329,8 @@ window.transitionMiddle = [
       { name: '日本银矿与东南沿海海商', date: '1530—1550年代', text: '日本银矿增产，明朝沿海的商人从海上贸易取得白银。地方赋役折银在此之前已有积累，海上流入扩大了银的来源，沿海交易也仍受禁令和地方实际条件约束。' },
     ],
     read: [
+      { label: "海瑞上《治安疏》及身后", href: "../yinanping/index.html#emotion-story-emotion-exp-hai-rui" },
+      { label: "白银跨洲流动的开采与铸币环节", href: "../../002-craft-timeline/craft/society.html#potosi" },
       { label: '明代的户籍、清丈与赋役折银', href: '../index.html#reading/guided-ming-registers-whip-tax' },
       { label: '从万历初年看内阁拟答与司礼监批红', href: 'rulers.html#power-wanli-zhang-feng' },
     ],
@@ -897,6 +1344,10 @@ window.transitionMiddle = [
   {
     id: 'qi-jiguang-coastal-defense',
     year: 1559,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "招募营兵和调整守备，使地方可长期练兵" },
+    ],
     date: '1559—1567年',
     title: '东南处理海上冲突，边防与贸易同时调整',
     people: ['戚继光'],
@@ -913,16 +1364,22 @@ window.transitionMiddle = [
     ],
     read: [
       { label: '戚继光如何组织乡勇', href: '../index.html#moment/ming-qi-jiguang' },
+      { label: '《华夏意难平》· 戚继光怎样让乡勇互相接应', href: '../yinanping/index.html#emotion-story-guard-mq-taizhou' },
       { label: '嘉靖海防到隆庆开海', href: '../index.html#chapter/research-ming-maritime-trade' },
     ],
     sources: [
       { label: '故宫博物院《戚继光》', href: 'https://www.dpm.org.cn/court/figure/104028.html' },
-      { label: '厦门大学民间历史文献研究中心《明清时期的漳州月港》', href: 'https://crlhd.xmu.edu.cn/info/1037/76582.htm' },
+      { label: '厦门大学民间历史文献研究中心《明清时期的漳州月港》', href: 'https://crlhd.xmu.edu.cn/info/1037/76582.htm', kind: 'research' },
+      { label: '《剑桥战争史·明朝与周边政权的军事冲突》', href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-war/ming-conflicts-with-its-neighbors-13681644/C7B9AB4CD2901ED7791AAD358590C0EA", kind: 'research' },
     ],
   },
   {
     id: 'longqing-mongol-treaty',
     year: 1571,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "定出封贡和互市办法以减少北边动员" },
+    ],
     date: '1550—1571年',
     title: '北边从反复用兵转向封贡互市',
     people: ['俺答汗', '王崇古', '高拱', '把汉那吉'],
@@ -941,6 +1398,8 @@ window.transitionMiddle = [
       { label: '明代边费、税收与财政压力', href: '../index.html#chapter/research-late-ming-crisis' },
     ],
     sources: [
+      { label: "《〈俺答汗传〉所见十六世纪右翼蒙古物资流通》", href: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002875007", kind: "research" },
+      { label: "《朝贡之外：明帝国的对外政策工具》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/much-more-than-tribute-the-foreign-policy-instruments-of-the-ming-empire/6CBCE3B8D008A12B07EED9098E55AAAD/share/a3c4dd304b261b47e9a434a3945a04a15e493dc8", kind: "research" },
       { label: '《明史》卷二百二十二《王崇古传》', href: 'https://zh.wikisource.org/wiki/明史/卷222' },
       { label: '《明史》卷三百二十七《鞑靼传》', href: 'https://zh.wikisource.org/wiki/明史/卷327' },
     ],
@@ -948,6 +1407,10 @@ window.transitionMiddle = [
   {
     id: 'zhang-juzheng-fiscal-registers',
     year: 1572,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "清丈田地与核对旧册改善征收" },
+    ],
     date: '1572—1582年',
     title: '万历初年查清田亩，用银两核算更多赋役',
     people: ['张居正', '朱翊钧'],
@@ -963,6 +1426,9 @@ window.transitionMiddle = [
       { name: '月港的海外贸易与白银流入', date: '16世纪后半叶', text: '福建商船往来东南亚，明代沿海市场接入更广的白银和货物流通。内地折银纳税后，能否取得银两、用什么价格把粮布换成银两，影响实际赋税负担。' },
     ],
     read: [
+      { label: "张居正身后追夺与籍家", href: "../yinanping/index.html#emotion-story-emotion-horizon-zhang-juzheng" },
+      { label: "程大位与商人珠算对账", href: "../../002-craft-timeline/craft/society.html#cheng-dawei" },
+      { label: "织造和染整如何跨地交接", href: "../../002-craft-timeline/craft/technique-ledger.html#textile-cotton" },
       { label: '张居正怎样重查田亩', href: '../index.html#moment/ming-zhang-juzheng' },
       { label: '从黄册到一条鞭法', href: '../index.html#reading/guided-ming-registers-whip-tax' },
     ],
@@ -975,6 +1441,10 @@ window.transitionMiddle = [
   {
     id: 'late-ming-crisis',
     year: 1592,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "援朝制约日本扩张，也增加地方钱粮负担" },
+    ],
     date: '1592—1598年',
     title: '明廷援朝，跨境战争长期依赖州县调度',
     people: ['李如松', '柳成龙', '李元翼', '丰臣秀吉'],
@@ -990,10 +1460,14 @@ window.transitionMiddle = [
       { name: '日本与朝鲜的壬辰战争', date: '1592—1598年', text: '丰臣秀吉结束日本战国割据后出兵朝鲜。朝鲜水军、地方义兵与明朝援军共同抵抗，日本军队于1598年退出。朝鲜遭遇战争破坏，明廷也承受多年跨境调兵和运粮的支出。' },
     ],
     read: [
+      { label: "旱蝗和流民", href: "../../001-disaster-governance-timeline/index.html#event/late-ming-drought-locusts-1637" },
+      { label: "开封水灾及后续重建", href: "../../001-disaster-governance-timeline/index.html#event/kaifeng-walled-city-rebuild-1642" },
       { label: '明末财政、边防与起义', href: '../index.html#chapter/research-late-ming-crisis' },
       { label: '清军入关前后的疆域图', href: '../geography/index.html#chapter/ming-qing' },
     ],
     sources: [
+      { label: "Kenneth Swope《龙头蛇尾：明朝与第一次东亚大战》", href: "https://www.oupress.com/9780806185040/a-dragons-head-and-a-serpents-tail/", kind: "research" },
+      { label: "Kenneth Swope《万历皇帝与明朝援朝战争》", href: "https://www.cambridge.org/core/journals/international-journal-of-asian-studies/article/abs/wanli-emperor-and-ming-chinas-defence-of-korea-against-japan/4FF66FAA777554179BF8B5CEFE96E65F", kind: "research" },
       { label: '《朝鲜王朝实录·宣祖实录》所载收复平壤奏本', href: 'https://sillok.history.go.kr/popup/print.do?gubun=chn&id=kna_12602010_006' },
       { label: '韩国国史编纂委员会馆藏文献选编《国朝史》', href: 'https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_p111r_0010_0150_0180' },
     ],
@@ -1001,6 +1475,14 @@ window.transitionMiddle = [
   {
     id: 'late-ming-mine-tax-and-factions',
     year: 1599,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "宫中征税绕开常额，商民负担与官场冲突加重" },
+    ],
+    debate: [
+      { by: "黄仁宇", view: "从既定财政簿册、定额和跨区调拨解释官僚财政运转的掣肘，为理解另开征收渠道提供制度背景。", source: { label: "《十六世纪明代的税收与政府财政》", href: "https://www.cambridge.org/core/books/taxation-and-governmental-finance-in-sixteenth-century-ming-china/DA19199DB9C4A141C4185C67647D69D8" } },
+      { by: "赵连稳", view: "用山东矿税监个案讨论征收如何干扰地方，并对仅用战费和宫殿工程解释派遣税使提出异议。", source: { label: "《明万历年间矿税监乱鲁述略》", href: "https://qlxk.cbpt.cnki.net/portal/journal/portal/client/paper/d747f165bc8c9223dfc5d6966365374d" } },
+    ],
     date: '1599—1604年',
     title: '万历让内官征收矿税，江南税争激化',
     people: ['朱翊钧', '孙隆', '曹时聘', '葛贤', '顾宪成'],
@@ -1025,6 +1507,10 @@ window.transitionMiddle = [
   {
     id: 'nurhaci-hong-taiji-rise',
     year: 1616,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "用旗制整合领兵、征粮与接纳降附者" },
+    ],
     date: '1616—1618年',
     title: '后金建国，部众与城镇进入新的征调体系',
     people: ['努尔哈赤', '皇太极', '代善'],
@@ -1033,8 +1519,8 @@ window.transitionMiddle = [
     sceneTitle: '努尔哈赤在赫图阿拉建立后金',
     scene: '努尔哈赤以赫图阿拉为都建立后金，将逐步统合的人口编入各旗，安排军役和归属。代善、皇太极等进入其军政体系。后金成了明廷之外可以主动组织兵力、发出使节并与周围政权交涉的一方。',
     choice: '努尔哈赤在明军管辖范围之外已能组织兵员与军役，可以继续接受明的边疆授职，也可以自建朝廷。经营城镇与承接新来人口，使后金有机会把一时军事优势延续为持续征调。',
-    rise: '后金通过归附及作战取得新的部众和城镇。原有城镇的居民和新归附的将领陆续纳入后金的治理，军队在夺城后也要筹粮和管理人口。',
-    turn: '1618年后金进攻抚顺，把原先断续的边界冲突扩大为与明朝的战争。得城后要安顿居民并筹措军粮，明廷也需要为防线调入新的军队。原先在边外成长的力量，现在开始改变辽东的州县归属。',
+    rise: "后金通过归附及作战取得新的部众和城镇。原有城镇的居民和新归附的将领陆续纳入后金的治理，军队在夺城后也要筹粮和管理人口。后金能靠八旗编组调人、调马与计功，攻取城市后还需要稳定粮源及能管理定居人口的官员。原有的军政关系给予出身各异的部众在新权力中的位置，扩张也要求重新划分原来辽东居民的土地与所属。这也会加深当地人口的流动。",
+    turn: "1618年后金进攻抚顺，把原先断续的边界冲突扩大为与明朝的战争。得城后要安顿居民并筹措军粮，明廷也需要为防线调入新的军队。原先在边外成长的力量，现在开始改变辽东的州县归属。Elliott强调八旗既是组织也是身份形成的途径。置于后金开国，军队整合能供给快速动员，同时要求后继者处理不同旗分、宗室和降附者在任命、征收上的分配。这样的安排后来也构成清入关的组织基础。",
     handoff: '抚顺失守后，明廷派杨镐统筹多路兵马。萨尔浒战事将使州县粮饷和朝鲜的派兵一并受到考验。',
     neighbors: [
       { name: '科尔沁蒙古与后金联姻', date: '1612—1616年前后', text: '努尔哈赤、皇太极先后与科尔沁领袖家族联姻。科尔沁诸部也要应对与其他蒙古部众的竞争，联姻使后金和草原邻近势力有了持续接触的渠道。' },
@@ -1044,6 +1530,7 @@ window.transitionMiddle = [
       { label: '清军入关前后的疆域图', href: '../geography/index.html#chapter/ming-qing' },
     ],
     sources: [
+      { label: "Mark C. Elliott《满洲之道：八旗与族群认同》", href: "https://www.degruyterbrill.com/document/doi/10.1515/9781503618114/html", kind: "research" },
       { label: '故宫博物院《努尔哈赤》', href: 'https://www.dpm.org.cn/court/lineage/226250.html' },
       { label: '北京师范大学史学理论与史学史研究中心所收满蒙联姻研究', href: 'https://bnuhh.bnu.edu.cn/lsyj/85214a81a72141d9ab01f3a1f6e738fa.html' },
       { label: '故宫博物院《清廷迁都北京》', href: 'https://www.dpm.org.cn/court/event/159873.html' },
@@ -1053,6 +1540,11 @@ window.transitionMiddle = [
   {
     id: 'sarhu-military-tax',
     year: 1619,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "多路会合失利令明失去辽东防守主动" },
+      { type: "fiscal", direction: "decline", note: "常年加派由更多民户承担" },
+    ],
     date: '1618—1622年',
     title: '萨尔浒失利以后，辽东防务转成长年加派',
     people: ['杨镐', '努尔哈赤', '李汝华', '姜弘立'],
@@ -1079,6 +1571,10 @@ window.transitionMiddle = [
   {
     id: 'namhansanseong-royal-choice',
     year: 1637,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "朝鲜换用与清朝的外交名分以保本国官署" },
+    ],
     date: '1627—1637年',
     title: '朝鲜在清、明之间重新安排朝贡与边防',
     people: ['李倧', '崔鸣吉', '金尚宪', '皇太极'],
@@ -1105,6 +1601,10 @@ window.transitionMiddle = [
   {
     id: 'songjin-siege',
     year: 1642,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "围城后远方粮饷和援兵无法及时到达" },
+    ],
     date: '1640—1642年',
     title: '锦州失援，明廷难以同时维持内外战线',
     people: ['洪承畴', '祖大寿', '皇太极', '朱由检'],
@@ -1120,6 +1620,7 @@ window.transitionMiddle = [
       { name: '中原的李自成部扩大', date: '1640—1642年', text: '李自成在河南持续扩张，多次进攻开封。辽东需要钱粮时，中原同样需要驻防及救济。两处压力落到同一个中央和州县体系，使临时调军难以成为长期办法。' },
     ],
     read: [
+      { label: "宁远与觉华岛 · 比较辽东防线的处境", href: "../yinanping/index.html#emotion-story-guard-mq-ningyuan" },
       { label: '明末关外战事与内地起事', href: '../index.html#chapter/research-late-ming-crisis' },
     ],
     sources: [
@@ -1131,6 +1632,16 @@ window.transitionMiddle = [
   {
     id: 'li-zicheng-dashun',
     year: 1643,
+    phase: "collapse",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期军费和赈济压力削弱明廷可支配财赋" },
+      { type: "military", direction: "decline", note: "京师失守后地方不再遵同一道号令" },
+      { type: "climate", direction: "decline", note: "旱灾放大缺粮和流亡" },
+    ],
+    debate: [
+      { by: "Chen 等", view: "根据树轮重建，把持续严重干旱视为加重粮食危机和军事压力的条件之一。", source: { label: "《环太平洋严重干旱与1644年北京失守》", href: "https://pubmed.ncbi.nlm.nih.gov/38811339/" } },
+      { by: "Richard von Glahn", view: "质疑把白银流入减少视为明亡的充分解释，强调重新检验货币证据与具体地区的财政条件。", source: { label: "《十七世纪中国货币危机的神话与现实》", href: "https://www.cambridge.org/core/journals/journal-of-economic-history/article/myth-and-reality-of-chinas-seventeenthcentury-monetary-crisis/051515B7767AB41D91ED213342A6E348" } },
+    ],
     date: '1643—1644年',
     title: '起事军接管城池，明失其都，大顺也未能守住',
     people: ['李自成', '孙传庭', '朱由检', '张献忠'],
@@ -1139,17 +1650,20 @@ window.transitionMiddle = [
     sceneTitle: '李自成在襄阳称新顺王',
     scene: '李自成进入襄阳后称新顺王，任命文武官员。队伍的职责开始从转战各地扩大到驻守城镇、筹取粮食和办理地方政务。后来在西安建立大顺时，铸有永昌通宝，留下了这个新政权自己使用的年号。',
     choice: '李自成取得襄阳后，可继续以流动军队争取补给，也可留下官员、粮库和驻军管理占领区。他开始建立政权，以便扩大稳定资源。进北京能迅速取得名号和中央官署，能否同时控制山海关与地方是另一道难题。',
-    rise: '明末部分地区旱灾、歉收和粮价变动，与边费加派和连年征兵重叠。李自成扩展兵力，击败孙传庭所部，攻取西安并于1644年建立大顺。北进途中，各州县对明廷调兵命令的响应逐步瓦解。',
-    turn: '1644年大顺军进入北京，崇祯帝朱由检自尽。李自成拥有首都，却仍要接管财政与守军，并处置山海关方向的威胁。不久清军与吴三桂联合击败大顺军，北京再次易主，各地归属仍在争夺中。',
+    rise: "明末部分地区旱灾、歉收和粮价变动，与边费加派和连年征兵重叠。李自成扩展兵力，击败孙传庭所部，攻取西安并于1644年建立大顺。北进途中，各州县对明廷调兵命令的响应逐步瓦解。起事军有能经长路行军的核心部队，但从沿途筹粮换成管理一座大城，需要守城军饷、军纪、跟得上变化的地方官和较稳定的收入。明朝的公仓和官署可接收，财政告急、征粮失信和边军动向也同时留下。",
+    turn: "1644年大顺军进入北京，崇祯帝朱由检自尽。李自成拥有首都，却仍要接管财政与守军，并处置山海关方向的威胁。不久清军与吴三桂联合击败大顺军，北京再次易主，各地归属仍在争夺中。Chen等用树轮研究旱情，von Glahn重新检验白银流入的解释。把两者和当时地方的守城、迁徙及粮价合看，才能判断早晚不同地区受影响的程度。大顺进入北京之后，新政权时间很短，制度接收难以跟上军队调动。",
     handoff: '占领北京还不能结束易代。顺治入京后，清要接续州县征收、争取地方官员，同时面对南明等力量。',
     neighbors: [
       { name: '张献忠转入四川建立大西', date: '1644年', text: '与李自成同时，张献忠进入四川，在成都建立大西。明廷失去北京以后，长江上游、江南和关内分别出现新的军政归属。新政权必须分别处理，与一次简单的都城交接不同。' },
     ],
     read: [
+      { label: "1643年北京疫病", href: "../../001-disaster-governance-timeline/index.html#event/late-ming-beijing-epidemic-1643" },
+      { label: "援军未到时崇祯的选择", href: "../yinanping/index.html#emotion-story-emotion-sent-chongzhen" },
       { label: '财政、边防与明末起事', href: '../index.html#chapter/research-late-ming-crisis' },
       { label: '明清更替时不同地方的归属', href: '../geography/index.html#chapter/ming-qing' },
     ],
     sources: [
+      { label: "《环太平洋严重干旱与1644年北京失守》", href: "https://pubmed.ncbi.nlm.nih.gov/38811339/", kind: "research" },
       { label: '《明史》卷三百零九李自成、张献忠传', href: 'https://zh.wikisource.org/wiki/明史/卷309' },
       { label: '故宫博物院《李自成》', href: 'https://www.dpm.org.cn/lemmas/243081.html' },
       { label: '中国国家博物馆藏《大顺通宝、永昌通宝》', href: 'https://www.chnmuseum.cn/zp/zpml/hb/202106/t20210608_250192.shtml' },

@@ -20,6 +20,12 @@
   <script defer src="opening-late.js"></script>
   <script defer src="era-challenges.js"></script>
   <script defer src="era-decisions.js"></script>
+  <script defer src="era-analysis.js"></script>
+  <script defer src="dynasties.js"></script>
+  <script defer src="overview-frequencies.js"></script>
+  <script defer src="overview-territory.js"></script>
+  <script defer src="overview-evidence.js"></script>
+  <script defer src="overview.js"></script>
   <script defer src="timeline.js"></script>
 </head>
 <body>
@@ -39,11 +45,12 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="shell hero-inner">
-        <p class="hero-period">约公元前1900年 — 1949年</p>
+        <p class="hero-period">约公元前1900年起 · 收录止于1949年</p>
         <h1 id="title">华夏兴衰更替</h1>
         <p class="hero-description">沿年代读关键人物的选择。从旧政权失去钱粮、军队和号令，读到新政权怎样接手、站稳和改制，再看哪些难题在后来重新出现。</p>
         <div class="hero-actions">
           <a class="start" href="#origins">从早期国家读起 <span aria-hidden="true">↓</span></a>
+          <a class="hero-people" href="#rise-decline-overview">兴衰总览</a>
           <a class="hero-people" href="#challenge-index">各时代的难题</a>
           <a class="hero-people" href="#handover-index">查政权交接</a>
           <a class="hero-people" href="rulers.html">查历代君主</a>
@@ -97,11 +104,65 @@
           <p id="search-status" role="status"></p>
           <button class="clear-filters" type="button" id="clear-filters" hidden>清除筛选</button>
         </div>
+        <section class="rise-decline-overview" id="rise-decline-overview" aria-labelledby="rise-decline-title">
+          <h2 id="rise-decline-title">兴衰总览</h2>
+          <details open>
+            <summary>王朝与主要并立政权</summary>
+            <p>鼎盛取相对稳定或扩张的一段，留空表示未划定。存续按首尾年份之差计算，跨公元前后扣去不存在的公元零年。若一朝中断、续统或迁都，按表中所述口径计算。</p>
+            <label for="dynasty-sort">排序</label>
+            <select id="dynasty-sort">
+              <option value="from">建立时间</option>
+              <option value="duration">存续年数（长到短）</option>
+              <option value="peak">鼎盛开始时间</option>
+              <option value="endType">终结方式</option>
+            </select>
+            <div class="overview-scroll" tabindex="0" role="region" aria-label="王朝对照表">
+              <table class="overview-table">
+                <caption>统一王朝与主要并立政权对照</caption>
+                <thead><tr><th scope="col">政权</th><th scope="col">时段与年数</th><th scope="col">开国</th><th scope="col">鼎盛</th><th scope="col">主要危机</th><th scope="col">终结</th><th scope="col">史事与出处</th></tr></thead>
+                <tbody id="dynasty-table"></tbody>
+              </table>
+            </div>
+            <h3>衰落因素在站内出现的次数</h3>
+            <p>统计史事中方向为「加重衰落」的标注。一段可计入多类，同一原因也可在多个节点出现。各时期的条目密度不同。</p>
+            <ul class="decline-tally" id="decline-tally"></ul>
+          </details>
+          <details>
+            <summary>疆域、户口、灾害和战事</summary>
+            <div class="overview-controls">
+              <label for="area-polity">疆域样本 <select id="area-polity"></select></label>
+              <label for="census-unit">户口单位 <select id="census-unit"><option value="households">登记户数</option><option value="people">登记口数</option></select></label>
+              <label for="overview-year">查看某年 <input id="overview-year" type="number" min="-1900" max="1949" value="754"></label>
+            </div>
+            <figure class="overview-figure">
+              <div class="overview-scroll" id="overview-chart"></div>
+              <figcaption>四类资料共用时间轴。纵向位置按各自所选序列的最大值换算为百分比，原单位与读数见下方。点线之间缺少统计记录。</figcaption>
+            </figure>
+            <ul class="overview-legend">
+              <li><strong class="series-area">疆域（平方公里，近似）</strong> James S. Bennett 等的 Cliopatria v0.2.1，按原始多边形近似换算。只在源图提供覆盖的年份画线，版图口径会影响面积。<a href="https://github.com/Seshat-Global-History-Databank/cliopatria/releases/tag/v0.2.1">原版</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="../geography/index.html">疆域图志</a></li>
+              <li><strong class="series-census">官方登记户口</strong> 统计范围与单位见各点出处，漏报、口径变化和并立政权会改动登记总数。只能比较所列记录。</li>
+              <li><strong class="series-disasters">灾害（每50年收录事件）</strong> 001 时间线的全球案例，按事件主年份计。早期记录和该站选题密度均不相同。<a href="../../001-disaster-governance-timeline/index.html">天灾与治理</a></li>
+              <li><strong class="series-conflicts">战事（每50年收录事件）</strong> 对抗史的主条目，按开始年计，挂在主条目下的战役不重复计入。<a href="../conflicts/index.html">对抗史</a></li>
+            </ul>
+            <p id="overview-reading" aria-live="polite"></p>
+            <div class="overview-scroll" tabindex="0" role="region" aria-label="户口记录与出处">
+              <table class="overview-table">
+                <caption>入图户口记录及各点出处</caption>
+                <thead><tr><th scope="col">年份</th><th scope="col">记录</th><th scope="col">户</th><th scope="col">口</th><th scope="col">口径与出处</th></tr></thead>
+                <tbody id="census-data"></tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>怎样解释兴衰</summary>
+            <div class="overview-frameworks" id="overview-frameworks"></div>
+          </details>
+        </section>
         <details class="challenge-index" id="challenge-index">
           <summary>各时代的难题</summary>
           <p>每个时期选一个贯穿主要转折的治理难题，沿年代看各方试过什么办法、解决了多少，又留下什么。并立政权从各自的处境读起。</p>
           <figure class="era-overview" id="era-overview">
-            <figcaption>兴衰总览 <span>时期等宽。底色概括格局，圆点按交接在正文中的顺序排列。</span></figcaption>
+            <figcaption>各时期的格局与交接 <span>时期等宽。底色概括格局，圆点按交接在正文中的顺序排列。</span></figcaption>
             <div class="era-overview-scroll" id="era-overview-strip"></div>
             <ul id="era-overview-legend" role="list"></ul>
           </figure>

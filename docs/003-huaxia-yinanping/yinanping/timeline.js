@@ -13,6 +13,24 @@
   const reviewAnchor = record => "#source-review-" + record.id;
   const reviewPeriodAnchor = era => "#source-period-" + era.id;
   const emotionAnchor = record => "#emotion-story-" + record.id;
+  const transitionJudgmentLinks = {
+    "emotion-treachery-zhao-gao": ["兴衰史评 · 李斯与赵高 · 沙丘传诏", "../transitions/rulers.html#judgment-li-si-zhao-gao"],
+    "guard-ancient-wuzhangyuan": ["兴衰史评 · 诸葛亮屯田与五丈原的将士", "../transitions/rulers.html#judgment-zhuge-liang"],
+    "return-yue-fei-withdrawal": ["兴衰史评 · 岳飞班师 · 送粮的人往哪里去", "../transitions/rulers.html#judgment-yue-fei-qin-hui"],
+    "emotion-treachery-qin-hui": ["兴衰史评 · 秦桧与岳飞案的文书", "../transitions/rulers.html#judgment-yue-fei-qin-hui"],
+    "guard-middle-yu-qian-beijing": ["兴衰史评 · 于谦与守城的北京军民", "../transitions/rulers.html#judgment-yu-qian"],
+    "emotion-treachery-duomen": ["兴衰史评 · 于谦出事后，为什么要查他的家", "../transitions/rulers.html#judgment-yu-qian"],
+    "emotion-exp-hai-rui": ["兴衰史评 · 海瑞怎样上疏，身后怎样被纪念", "../transitions/rulers.html#judgment-yan-song-hai-rui"],
+    "emotion-horizon-zhang-juzheng": ["兴衰史评 · 张居正身后何以追夺和查抄", "../transitions/rulers.html#judgment-zhang-juzheng"],
+    "guard-mq-ningyuan": ["兴衰史评 · 袁崇焕在宁远守城时谁管粮", "../transitions/rulers.html#judgment-yuan-chonghuan-mao-wenlong"],
+    "emotion-folk-she-guardian": ["兴衰史评 · 后人如何守护袁崇焕墓", "../transitions/rulers.html#judgment-yuan-chonghuan-mao-wenlong"],
+    "late-sino-japanese-war": ["兴衰史评 · 李鸿章赴马关谈判的原条目", "../transitions/rulers.html#judgment-li-hongzhang"],
+  };
+  function transitionJudgment(record) {
+    const judgment = transitionJudgmentLinks[record.id];
+    return judgment ? '<p class="related-links"><a href="' + escape(judgment[1]) + '">' +
+      escape(judgment[0]) + '</a></p>' : "";
+  }
   const emotionPeriodAnchor = era => "#emotion-period-" + era.id;
   const guardPeriodAnchor = era => "#guard-period-" + era.id;
   const stageAnchor = (era, position) => "#stage-" + era.id + "-" + (position + 1);
@@ -588,7 +606,7 @@
       renderEmotionLegacy(entry?.legacy) +
       (entry ? '<section class="story-reflection"><h3>' + escape(entry.question) + '</h3><p>' +
         escape(entry.value) + '</p></section>' : '') +
-      renderEmotionActions(entry, false) + emotionNavigation(record, true) +
+      transitionJudgment(record) + renderEmotionActions(entry, false) + emotionNavigation(record, true) +
       '<details class="story-sources-drawer"><summary>展开史料出处、史学争议与延伸对读</summary>' +
       (citations ? '<ul class="story-section-sources">' + citations + '</ul>' : '') +
       sourceLinks([...new Set([...(record.keys || []), ...(entry?.sources || []), ...(entry?.legacy?.sources || [])])]) +
@@ -814,7 +832,7 @@
         sourceLinks(section.keys) + "</section>",
       ).join("") + sourceLinks(record.keys) + renderEmotionReading(record) + renderSourceComparison(record) +
       renderRecordValues(record.values) + renderMemory(record.memory) +
-      renderScreenComparison(record) +
+      renderScreenComparison(record) + transitionJudgment(record) +
       (related ? '<section class="record-related"><h4>相关史事</h4>' + related + "</section>" : "") +
       emotionNavigation(record) + civilianNavigation(record) + guardNavigation(record) + threadNavigation(record) +
       '<p class="related-links"><a href="' + periodAnchor(record.era) + '">返回本期提要</a>' +

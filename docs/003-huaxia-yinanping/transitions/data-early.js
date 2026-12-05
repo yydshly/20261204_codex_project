@@ -2,6 +2,10 @@ window.transitionEarly = [
   {
     id: "early-states",
     year: -1900,
+    phase: "consolidation",
+    factors: [
+      { type: "economy", direction: "rise", note: "作坊集中工匠和原料" },
+    ],
     date: "约公元前1900—前16世纪",
     title: "从早期都邑到早商城网",
     people: [],
@@ -17,6 +21,7 @@ window.transitionEarly = [
       { name: "长江中游的盘龙城", date: "约公元前16—前14世纪", text: "盘龙城出现夯土建筑、墓地和一批青铜礼器。部分器形与郑州商城相近，两地之间可能有器物流通、工艺传播或人员往来。当地遗存还可帮助辨认这种联系如何进入长江中游。" },
     ],
     read: [
+      { label: "对读更早的良渚水工与聚落协作", href: "../../001-disaster-governance-timeline/index.html#event/liangzhu-waterworks-3100-bce" },
       { label: "夏代文献与二里头都邑", href: "../index.html#chapter/xia-erlitou-evidence" },
       { label: "商代早期的城址与作坊", href: "../index.html#chapter/early-shang-network" },
     ],
@@ -29,6 +34,10 @@ window.transitionEarly = [
   {
     id: "zhengzhou-bronze-workshops",
     year: -1600,
+    phase: "consolidation",
+    factors: [
+      { type: "economy", direction: "rise", note: "城垣外形成规模更大的铸铜工场" },
+    ],
     date: "约公元前1600—前1400年",
     title: "早商扩大都邑和冶铸生产",
     people: [],
@@ -45,7 +54,7 @@ window.transitionEarly = [
     ],
     read: [
       { label: "郑州、偃师及区域城网", href: "../index.html#chapter/early-shang-network" },
-      { label: "对读《技艺研究室》 · 殷墟作坊怎样用分块陶范铸铜", href: "https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/society.html#bronze-piece-mold" },
+      { label: "对读《技艺研究室》 · 殷墟作坊怎样用分块陶范铸铜", href: "../../002-craft-timeline/craft/society.html#bronze-piece-mold" },
     ],
     sources: [
       { label: "河南省文物考古研究院郑州商城作坊布局资料", href: "https://www.hnswwkgyjy.cn/NewsView.php?News_ID=2746" },
@@ -56,6 +65,10 @@ window.transitionEarly = [
   {
     id: "shang-fuhao",
     year: -1250,
+    phase: "peak",
+    factors: [
+      { type: "military", direction: "rise", note: "王室可以调集妇好等将领和军队" },
+    ],
     date: "约公元前13—前12世纪初",
     title: "武丁朝的王室、祭祀与征伐",
     people: ["妇好", "武丁"],
@@ -63,9 +76,9 @@ window.transitionEarly = [
     sceneDate: "商王武丁时期",
     sceneTitle: "妇好的名字同时出现在甲骨和青铜礼器上",
     scene: "殷墟妇好墓中，两件青铜鸮尊刻有妇好的名字，与同墓的青铜钺一道保存下来。甲骨刻辞又记录武丁时期妇好参与祭祀和征伐。两类材料彼此参照，墓主的身份与活动才逐渐清楚。青铜钺说明她拥有显著的地位，具体战事仍要逐条看刻辞。",
-    rise: "晚商在殷经营宫殿宗庙、铸铜作坊和墓地，王室通过祭祀、婚姻和征发组织资源，也常向邻近方国用兵。卜辞保存的是王室关心的问题，其他地方人群的处境要用墓地、聚落等材料补看。",
+    rise: "晚商在殷经营宫殿宗庙、铸铜作坊和墓地，王室通过祭祀、婚姻和征发组织资源，也常向邻近方国用兵。卜辞保存的是王室关心的问题，其他地方人群的处境要用墓地、聚落等材料补看。王室把占卜、亲族关系和集结人手联系在一起。妇好墓里的器物来自不同工艺传统，甲骨中也能看到她参与军事活动，两类证据合看，能分辨王室可调动哪些人，无法核出每次战事的人数和供给规模。",
     choice: "卜辞显示武丁可以把祭祀和出征交给妇好主持。考古材料也表明她在宫廷地位突出。通过王室亲属组织军政有利于集中人手，这是可由记录推知的作用。妇好自己如何看待这些安排，留下的材料很少。",
-    turn: "武丁之后，商王室继续经营殷都。晚商王室仍常组织远离都城的行动，青铜铭文与甲骨纪事能在个别征伐上互相补充。",
+    turn: "武丁之后，商王室继续经营殷都。晚商王室仍常组织远离都城的行动，青铜铭文与甲骨纪事能在个别征伐上互相补充。武丁能命人征伐，也要让参战的族群和近亲愿意继续配合；赏赐与祭礼是保持关系的手段。卜辞主要从王室视角记下动员，较少呈现地方承担的实际负担。读这些材料时，可同时比较妇好的个人行动与王室作为组织的能力。",
     handoff: "武丁时期的卜辞已经记下商王如何征调人力。商末的青铜铭文又记到向东方出征和赏赐臣属，可以沿同一种动员办法继续读下去。",
     neighbors: [
       { name: "商的南方通道", date: "武丁时期及其后", text: "国博展出的材料把息族同武丁时期对荆楚的征伐联系起来。大别山一带的关口处在南北往来途中，值得同殷都留下的征人、方国记录一起看。" },
@@ -75,6 +88,7 @@ window.transitionEarly = [
       { label: "用卜辞读晚商王室", href: "../index.html#chapter/late-shang-oracles" },
     ],
     sources: [
+      { label: "《从甲骨卜辞看商代国家》", href: "https://www.cambridge.org/core/journals/early-china/article/shang-state-as-seen-in-the-oraclebone-inscriptions/7B73FF06B573501706E330EFFD12430C", kind: "research" },
       { label: "中国国家博物馆藏妇好鸮尊", href: "https://www.chnmuseum.cn/zp/zpml/kgfjp/202107/t20210728_250872.shtml" },
       { label: "中国国家博物馆殷墟文物展与妇好钺", href: "https://www.chnmuseum.cn/zl/zlhg/201812/t20181220_32319.shtml" },
       { label: "中国国家博物馆河南历史文化展所录息族材料", href: "https://www.chnmuseum.cn/portals/0/web/zt/20151230henan/" },
@@ -83,6 +97,11 @@ window.transitionEarly = [
   {
     id: "shang-eastern-campaigns",
     year: -1080,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "东征反复牵动商末的兵员与供给" },
+      { type: "frontier", direction: "mixed", note: "周人在渭水流域集结力量" },
+    ],
     date: "公元前11世纪晚商末期",
     title: "商末出征东方，渭水流域的周同时壮大",
     people: ["小臣艅"],
@@ -110,6 +129,11 @@ window.transitionEarly = [
   {
     id: "western-zhou",
     year: -1046,
+    phase: "founding",
+    factors: [
+      { type: "reform", direction: "rise", note: "克商后以封国管理旧地" },
+      { type: "legitimacy", direction: "rise", note: "周王借承继仪式与册命建立号令" },
+    ],
     date: "约公元前1046—前841年",
     title: "周人克商，以封国联结地方",
     people: ["周武王", "周公旦", "周成王"],
@@ -117,26 +141,217 @@ window.transitionEarly = [
     sceneDate: "约公元前1046年",
     sceneTitle: "武王征商，一位受赏者铸下利簋",
     scene: "青铜簋内底的铭文先记武王在甲子日清晨征商，又记作器者利受到赏赐。利把这件经历铸在礼器上。商周更替由此留下了一份接近事件发生时的记录。征商通常系于公元前1046年，铭文提供了干支纪日，换算到绝对年代还要与其他材料参证。",
-    rise: "周武王克商后，周成王与周公旦面对东方叛乱。清华简与传世文献都记到周人在平乱后经营洛邑，并继续封授宗亲。燕地的克罍留下王命如何到达北方的另一件见证。",
+    rise: "周武王克商后，周成王与周公旦面对东方叛乱。清华简与传世文献都记到周人在平乱后经营洛邑，并继续封授宗亲。燕地的克罍留下王命如何到达北方的另一件见证。周初手里有西方据点与盟军，缺的是在旧商中心以东直接办事的人。封亲族、功臣并配置旧民，可以利用地方既有生产和礼仪传统，同时让受封者在新关系中取得可兑现的地位。",
     choice: "周成王与周公旦在东方有叛乱、都邑离关中较远的条件下继续经营洛邑。把宗亲封到要地，能让当地有人调动土地和人手。王室的号令由此传得更远，也更依赖各封国愿意持续出力。",
-    turn: "封国拥有自己的城邑、土地和人力，王室遇到危机时需要它们出力。王命仍是联结远方的资源，但君王要继续获得粮食、兵员和贵族支持，必须维持与地方和宗族的关系。",
+    turn: "封国拥有自己的城邑、土地和人力，王室遇到危机时需要它们出力。王命仍是联结远方的资源，但君王要继续获得粮食、兵员和贵族支持，必须维持与地方和宗族的关系。王室下令和封国执行之间需要借土地、人口与军事责任维持。地方自己承担治理成本，也能积累不须事事请示王畿的实力。李峰把王畿与区域基地放在一起考察，有助于解释同一套做法怎样支撑周初，并在后来限制王室。",
     handoff: "封国体系支持征发，也要求王室和贵族持续合作。到周厉王出奔时，王位未换，政务已经转由摄政者主持。",
     neighbors: [
       { name: "燕国在燕山南麓建城", date: "西周早期", text: "今北京房山琉璃河出现城垣和贵族墓地。出土克罍铭文记周王命克到燕地任侯，也写及接管当地土地和管理机构。北方封国由此成为周王室经略远地的一个据点。" },
     ],
     read: [
+      { label: "商周交替中的比干与伯夷、叔齐", href: "../yinanping/index.html#emotion-story-emotion-exp-bigan-boyi" },
       { label: "西周的封授、都邑与王权", href: "../index.html#chapter/western-zhou-grants-and-rituals" },
       { label: "利簋上的武王克商", href: "../index.html#moment/muye-li-gui" },
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       { label: "中国国家博物馆馆藏利簋", href: "https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250931.shtml" },
       { label: "首都博物馆馆藏克罍及铭文", href: "https://capitalmuseum.org.cn/collection/30a9844041e24d919ad497143c9db47b" },
       { label: "清华大学《清华简与西周史研究》", href: "https://www.tsinghua.edu.cn/info/1662/83766.htm" },
     ],
   },
   {
+    id: "zhou-cheng-kang-enfeoffment",
+    year: -1020,
+    phase: "peak",
+    factors: [
+      {
+        type: "legitimacy",
+        direction: "rise",
+        note: "册命和礼器确认王室与受封者的关系"
+      },
+      {
+        type: "bureaucracy",
+        direction: "rise",
+        note: "把人力和职责授给地方据点"
+      }
+    ],
+    date: "约公元前1020年；本段取西周早期",
+    title: "成康时期的封国体系",
+    people: [
+      "周成王",
+      "周康王",
+      "盂"
+    ],
+    question: "东方封国为什么会从受封者的据点变成周王可以调动的力量？",
+    sceneDate: "约公元前1020年；本段取西周早期",
+    sceneTitle: "何尊和大盂鼎，两次册命怎样把人交到地方",
+    scene: "何尊记成王在成周训诰宗族子弟并授贝。另一件早期青铜器大盂鼎记王对盂训诫及赐命，其中有随命交给受册者的人群。大盂鼎通常定为康王时器，学界另有断代意见，约前1020是章节定位。",
+    rise: "周王室经营成周，可就近同东方的旧聚落与新封国往来。册命把身份、职责与维持这些职责所需的人力和物资一并交给受封者。册命时交付的不只有一项名头，铭文可见承担职责所需的物资、人员和礼器。对王室而言，让受命人能在当地立即办事，才能把战后临时占领变为反复动员。对地方民众而言，则意味着义务被重新归入新的政治关系。",
+    choice: "在距离王畿较远的地方，周王选择通过封国和地方首领落实政令。受册者掌有地方资源，需要定期回应朝觐、军役与贡纳要求，具体义务因时代和封国而异。",
+    turn: "王室要在不同区域动员，不能只靠西方王畿。封国和据点降低了驻守的成本，也使地方力量能积累自己的组织。昭王时期，向更远南方集结力量的困难浮现。青铜铭文能近距离观察礼仪和命令，却偏向保存成功的授命和受命者的叙述。大盂鼎具体年代仍有不同意见，能较稳妥判断的是西周早期授命如何分配资源，王室在另一方向动员不足则须结合昭王南征的材料来读。",
+    handoff: "接到昭王南行，观察王室走出这一网络的稳定范围之后付出了什么。",
+    neighbors: [
+      {
+        name: "东方成周",
+        date: "西周早期",
+        text: "成周成为王与东部诸侯沟通的据点，何尊保留了当时训诰的文字。"
+      }
+    ],
+    read: [
+      {
+        label: "周人克商，以封国联结地方",
+        href: "#western-zhou"
+      },
+      {
+        label: "周昭王出征后，王师为什么没能回到王畿",
+        href: "#zhou-zhao-southern-campaign"
+      }
+    ],
+    sources: [
+      { label: "燕国青铜器、葬俗和西周早期地方政治", href: "https://www.cambridge.org/core/journals/antiquity/article/abs/bronzes-mortuary-practice-and-political-strategies-of-the-yan-during-the-early-western-zhou-period/B1ABCD9C79CE6771A4DFF53001E584F7", kind: "research" },
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
+      {
+        label: "《史记·周本纪》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷004"
+      },
+      {
+        label: "济宁博物馆·何尊铭文",
+        href: "https://www.jiningmuseum.com/list/article_details.do?articleId=6911"
+      },
+      {
+        label: "大盂鼎年代问题研究",
+        href: "https://www.zywhyj.cn/Uploads/PdfFile/2025-10-23/68f9a31b61d5a.pdf#page=1",
+        kind: "research"
+      }
+    ]
+  },
+  {
+    id: "zhou-zhao-southern-campaign",
+    year: -977,
+    phase: "crisis",
+    factors: [
+      {
+        type: "military",
+        direction: "decline",
+        note: "远征损失暴露王师投送范围的限制"
+      },
+      {
+        type: "frontier",
+        direction: "mixed",
+        note: "沿途据点帮助动员，南方仍有独立力量"
+      }
+    ],
+    date: "约公元前977年；南征年代有异说",
+    title: "昭王南行与经略的边界",
+    people: [
+      "周昭王"
+    ],
+    question: "已经能在东方号令诸侯的周王，为什么在南方失去主动？",
+    sceneDate: "约公元前977年；南征年代有异说",
+    sceneTitle: "周昭王出征后，王师为什么没能回到王畿",
+    scene: "《史记》把昭王之死系于南巡，并承认自己的记述有缺。南征相关铜器铭文和传世纪年显示王室曾动员军队进入南方。具体死亡为何发生、地点何在以及哪一年，现有证据各有局限。",
+    rise: "成周和沿途封国使王师能分段集结。南方金属产地和运输线路可能影响经略选择，早期楚国所在区域与诸国的关系仍有争议。",
+    choice: "王室选择由王亲自参与远征。即使沿途有地方据点，军队仍需跨越河流并从远处补充粮食；铜器能留下征行动员的迹象，不能据此量出军队耗用。",
+    turn: "王未归使继任者接手一套仍可运行的人与礼制，也接手了在王畿之外征调的难题。昭王一役的影响不能直接等同于西周此时开始线性衰亡。",
+    handoff: "接到穆王时期，看后继者怎样讨论再次向外用兵的条件。",
+    neighbors: [
+      {
+        name: "楚与南方族群",
+        date: "西周早中期",
+        text: "周王室与楚等南方力量既接触也冲突；楚的早期中心所在地仍需结合考古与铭文辨认。"
+      }
+    ],
+    read: [
+      {
+        label: "何尊和大盂鼎，两次册命怎样把人交到地方",
+        href: "#zhou-cheng-kang-enfeoffment"
+      },
+      {
+        label: "祭公谋父为什么劝穆王慎征犬戎",
+        href: "#zhou-mu-mid-western-zhou"
+      }
+    ],
+    sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
+      {
+        label: "《史记·周本纪》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷004"
+      },
+      {
+        label: "笪浩波《探索楚国早期都城的新思路》",
+        href: "https://www.nopss.gov.cn/n1/2020/0428/c230112-31691776.html",
+        kind: "research"
+      }
+    ]
+  },
+  {
+    id: "zhou-mu-mid-western-zhou",
+    year: -950,
+    phase: "consolidation",
+    factors: [
+      {
+        type: "frontier",
+        direction: "mixed",
+        note: "远近服属义务不同，边外难持久用兵"
+      },
+      {
+        type: "diplomacy",
+        direction: "mixed",
+        note: "朝聘与用兵各有条件"
+      }
+    ],
+    date: "约公元前950年；约当穆王时期",
+    title: "穆王时期怎样调动王畿之外的力量",
+    people: [
+      "周穆王",
+      "祭公谋父"
+    ],
+    question: "王室应该靠远征确立号令，还是让外围首领承担有限义务？",
+    sceneDate: "约公元前950年；约当穆王时期",
+    sceneTitle: "祭公谋父为什么劝穆王慎征犬戎",
+    scene: "《国语·周语上》保存祭公谋父劝阻穆王出征犬戎的故事。他把各地应承担的责任分出远近等级，并强调不要轻易把兵威变成日常手段。它反映后人保存的政治论说，不能当成当场逐字记录。",
+    rise: "穆王继承了封国和王畿组织，能够借旧贵族和王师维持跨区域秩序。争论针对的是把边远力量纳入秩序要征到什么程度。",
+    choice: "据《国语》，穆王仍出兵。祭公设想的处置有层次，想把酬劳、礼仪、使者往来和用兵配合起来，避免每一次不服从都以远征处理。",
+    turn: "说服外围首领和动员王师所需的资源不同。穆王故事保留了制度边界的争论；它与后来厉王危机之间仍隔了数代。",
+    handoff: "接到厉王与共和，追问王室内部的资源分配怎样成为危机。",
+    neighbors: [
+      {
+        name: "周王畿外的犬戎",
+        date: "西周中期",
+        text: "《国语》把犬戎放在王畿之外的义务网络中，恰能说明文献作者区分了内外治理手段。"
+      }
+    ],
+    read: [
+      {
+        label: "周昭王出征后，王师为什么没能回到王畿",
+        href: "#zhou-zhao-southern-campaign"
+      },
+      {
+        label: "西周王权遇阻，共和维持王室运转",
+        href: "#zhou-li-gonghe"
+      }
+    ],
+    sources: [
+      { label: "李峰《早期中国的地理与权力·西北边疆》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/enemies-at-the-gate-the-war-against-the-xianyun-and-the-northwestern-frontier/A340B63FA2225A33AC279697605DC088", kind: "research" },
+      {
+        label: "《国语·周语上》·祭公谏征犬戎",
+        href: "https://zh.wikisource.org/zh-hant/國語/卷01"
+      },
+      {
+        label: "《史记·周本纪》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷004"
+      }
+    ]
+  },
+  {
     id: "zhou-li-gonghe",
     year: -841,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "王出奔后只能由朝臣维持王室" },
+      { type: "economy", direction: "decline", note: "限制山林川泽收益引起冲突" },
+    ],
     date: "公元前841—前828年前后",
     title: "西周王权遇阻，共和维持王室运转",
     people: ["周厉王", "周宣王"],
@@ -156,6 +371,7 @@ window.transitionEarly = [
       { label: "西周的封授、都邑与王权", href: "../index.html#chapter/western-zhou-grants-and-rituals" },
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       { label: "《史记》卷四《周本纪》", href: "https://zh.wikisource.org/wiki/史記/卷004" },
       { label: "《国语·周语上》所记芮良夫论厉王专利", href: "https://zh.wikisource.org/wiki/國語/卷01" },
       { label: "《诗经·江汉》", href: "https://zh.wikisource.org/wiki/詩經/江漢" },
@@ -165,6 +381,10 @@ window.transitionEarly = [
   {
     id: "zhou-eastward-story",
     year: -770,
+    phase: "handover",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "借诸侯护送东迁并重新布置防务" },
+    ],
     date: "公元前771—前770年前后",
     title: "周室转向洛邑，诸侯成为支柱",
     people: ["周平王", "周幽王", "晋文侯", "秦襄公"],
@@ -183,6 +403,7 @@ window.transitionEarly = [
       { label: "周平王东迁的记载和分歧", href: "../index.html#moment/zhou-eastward" },
     ],
     sources: [
+      { label: "李峰《早期中国的地理与权力》", href: "https://www.cambridge.org/core/books/abs/landscape-and-power-in-early-china/introduction/61B8976A22A843303889659E3292F01C", kind: "research" },
       { label: "清华大学所刊《系年》释读及东迁研究", href: "https://www.ctwx.tsinghua.edu.cn/__local/F/D0/00/EB79706B6AA558838BBA762F309_450D8DBD_C9867.pdf?e=.pdf#page=4" },
       { label: "《史记·秦本纪》", href: "https://zh.wikisource.org/wiki/史記/卷005" },
     ],
@@ -190,6 +411,10 @@ window.transitionEarly = [
   {
     id: "qi-kuiqiu-alliance",
     year: -651,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "会盟让诸侯能分担边境和继承争端" },
+    ],
     date: "公元前651—前643年及其后",
     title: "春秋会盟与诸侯竞争",
     people: ["齐桓公", "管仲"],
@@ -209,6 +434,7 @@ window.transitionEarly = [
       { label: "韩赵魏获承认为诸侯", href: "../index.html#moment/three-jin-states" },
     ],
     sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
       { label: "《左传·僖公》记葵丘、召陵与城濮", href: "https://zh.wikisource.org/wiki/春秋左氏傳/僖公" },
       { label: "《史记·赵世家》所记三家分晋", href: "https://zh.wikisource.org/wiki/史記/卷043" },
     ],
@@ -216,6 +442,11 @@ window.transitionEarly = [
   {
     id: "jin-chengpu-balance",
     year: -632,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "晋楚以结盟争取中间地带" },
+      { type: "military", direction: "mixed", note: "会战胜负改变诸侯选边" },
+    ],
     date: "公元前633—前632年及其后",
     title: "晋援宋取得盟主地位，晋楚进入长期竞争",
     people: ["晋文公", "楚成王", "子玉"],
@@ -235,13 +466,79 @@ window.transitionEarly = [
       { label: "春秋会盟怎样积累并转移权力", href: "../index.html#chapter/spring-autumn-leagues" },
     ],
     sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
       { label: "《左传·僖公二十八年》", href: "https://ctext.org/chun-qiu-zuo-zhuan/xi-gong-er-shi-ba-nian/zhs" },
       { label: "《史记》卷三十九《晋世家》", href: "https://zh.wikisource.org/wiki/史記/卷039" },
     ],
   },
   {
+    id: "chu-zhuang-bi",
+    year: -597,
+    phase: "peak",
+    factors: [
+      {
+        type: "military",
+        direction: "rise",
+        note: "楚军北上并在竞争中保持统一指挥"
+      },
+      {
+        type: "diplomacy",
+        direction: "mixed",
+        note: "郑的归附随军事形势变化"
+      }
+    ],
+    date: "公元前597年",
+    title: "楚庄王与晋楚争霸",
+    people: [
+      "楚庄王",
+      "荀林父",
+      "先縠"
+    ],
+    question: "楚国怎样把对郑的围攻变成影响诸侯结盟的胜利？",
+    sceneDate: "公元前597年",
+    sceneTitle: "郑国请降后，楚庄王为何还要面对晋军",
+    scene: "《左传》记楚师围郑，郑伯出降；率军救郑的晋国主帅荀林父一度考虑撤兵，部下先縠先行渡河。楚军随后于邲击败晋军。",
+    rise: "楚能围攻郑，显示其已经有调军北上的能力；郑扼守诸侯往来之地，归附会改变楚军在中原的落脚条件。晋楚都可以动员自己的贵族势力，却需要其他国家开放通道、提供盟友。春秋政治的这一条件，使郑在邲之战以前的求和与战场选择联系起来。作为楚军的统帅，楚王还要照顾参战者能否在结盟收益中获得地位。这项选择能否执行，也取决于将领接受号令。",
+    choice: "楚庄王接受郑的归附，面对晋军时保持了号令。晋国内部围绕救郑和撤军无法形成一致行动，郑则在交战双方之间争取存续。",
+    turn: "楚胜一度压过晋，郑仍须随形势在两强之间周旋。诸侯间的胜负和盟约都需要反复兑现，晋楚竞争没有在邲战后结束。楚庄王的胜利帮助楚在诸侯间争取声望，也使郑国必须重新估量向谁请求保护。晋人败后仍握有自己的地盘和联盟资源。用春秋政治组织的视角看，军事优势会随复仇、盟约和新任将领改变，不能用一次胜败推定长期统治。",
+    handoff: "向南方继续读吴越，比较地方强国如何利用北方竞争取得自己的位置。",
+    neighbors: [
+      {
+        name: "中原的郑国",
+        date: "公元前6世纪",
+        text: "郑国夹在晋楚势力之间，城邑和盟约同时是它保全自身的手段。"
+      }
+    ],
+    read: [
+      {
+        label: "晋援宋取得盟主地位，晋楚进入长期竞争",
+        href: "#jin-chengpu-balance"
+      },
+      {
+        label: "吴北上争盟，越利用吴军远出夺回主动",
+        href: "#wu-yue-jiangnan-rise"
+      }
+    ],
+    sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
+      {
+        label: "《左传·宣公十二年》",
+        href: "https://zh.wikisource.org/zh-hant/春秋左氏傳/宣公"
+      },
+      {
+        label: "《史通》引邲之战经文",
+        href: "https://www.shidianguji.com/mid-page/7430934549837758515"
+      }
+    ]
+  },
+  {
     id: "wu-yue-jiangnan-rise",
     year: -482,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "吴军北上使本土守卫薄弱" },
+      { type: "transport", direction: "mixed", note: "江河交通既支撑北上也限制回援" },
+    ],
     date: "公元前494—前473年",
     title: "吴北上争盟，越利用吴军远出夺回主动",
     people: ["夫差", "勾践", "晋定公", "伍子胥"],
@@ -257,6 +554,7 @@ window.transitionEarly = [
       { name: "齐、鲁与江淮水路", date: "公元前486—前482年", text: "吴凿沟通江淮，能从长江下游向淮北运兵运粮。艾陵战后，吴有争取鲁等国支持的筹码，齐和晋也有调动兵力、重新结盟的理由。" },
     ],
     read: [
+      { label: "伍员劝谏与夫差的选择", href: "../yinanping/index.html#emotion-story-emotion-hero-wu-zixu" },
       { label: "春秋会盟怎样扩大或转移权力", href: "../index.html#chapter/spring-autumn-leagues" },
       { label: "接读晋国卿族怎样接过城邑与军队", href: "#jin-three-families" },
     ],
@@ -267,8 +565,75 @@ window.transitionEarly = [
     ],
   },
   {
+    id: "yue-annexes-wu",
+    year: -473,
+    phase: "handover",
+    factors: [
+      {
+        type: "military",
+        direction: "mixed",
+        note: "越借长期动员消灭吴国，吴北上与后方防务失衡"
+      },
+      {
+        type: "diplomacy",
+        direction: "mixed",
+        note: "越需以会诸侯和处理边地巩固胜局"
+      }
+    ],
+    date: "公元前473年",
+    title: "越灭吴与江淮秩序",
+    people: [
+      "勾践",
+      "夫差",
+      "范蠡",
+      "文种"
+    ],
+    question: "越国打下吴都后，靠什么维持吴地，又为什么未能长期号令北方？",
+    sceneDate: "公元前473年",
+    sceneTitle: "夫差使人求和，勾践为何没有让吴王复国",
+    scene: "《史记·越王句践世家》记吴势穷后遣人求成，夫差最终自杀。勾践随后北上与诸侯交往，并处理吴亡后相关土地的归属。",
+    rise: "越早年败于吴，求和保住本土；到吴北上争盟、江南防务承压时，越已有再次动员的能力。数年交战后，吴王难以重新集中军力。",
+    choice: "勾践选择吞并，而非接受吴保留旧主的求和。对吴地的接收和北方的结盟必须分别处理，胜利不直接让所有诸侯接受越王号令。",
+    turn: "越可以借吴亡进入江淮竞争，但北方诸侯仍掌握各自的军队和赋役。关于越如何逐地接收吴国户籍与官署，传世记载并不详细。",
+    handoff: "接到三家分晋，看战国之初其他地方的军权与封邑怎样改变旧的诸侯结构。",
+    neighbors: [
+      {
+        name: "晋、齐与江淮诸国",
+        date: "春秋末年",
+        text: "吴曾北上争盟，越后来借江淮地位与北方诸侯交往，而各诸侯仍维持本国军政。"
+      }
+    ],
+    read: [
+      { label: "从吴国方面看越国崛起", href: "../yinanping/index.html#emotion-story-emotion-hero-wu-zixu" },
+      {
+        label: "吴北上争盟，越利用吴军远出夺回主动",
+        href: "#wu-yue-jiangnan-rise"
+      },
+      {
+        label: "晋国的军政权力分移，韩赵魏获得诸侯名分",
+        href: "#jin-three-families"
+      }
+    ],
+    sources: [
+      { label: "李峰《早期中国·春秋的社会转型》", href: "https://www.cambridge.org/core/books/abs/early-china/hegemons-and-warriors-social-transformation-of-the-spring-and-autumn-period-770481-bc/0FD906C79B5615327C480AB1312BC5FE", kind: "research" },
+      {
+        label: "《史记·越王句践世家》",
+        href: "https://zh.wikisource.org/zh-hant/史記/卷041"
+      },
+      {
+        label: "《左传·哀公》",
+        href: "https://zh.wikisource.org/zh-hant/春秋左氏傳/哀公"
+      }
+    ]
+  },
+  {
     id: "jin-three-families",
     year: -403,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "卿族各有城地和部伍" },
+      { type: "legitimacy", direction: "mixed", note: "王室认可已经分割的权力" },
+    ],
     date: "公元前453—前376年",
     title: "晋国的军政权力分移，韩赵魏获得诸侯名分",
     people: ["周威烈王", "赵襄子", "韩康子", "魏桓子"],
@@ -288,6 +653,7 @@ window.transitionEarly = [
       { label: "战国各国怎样经营县与财赋", href: "../index.html#chapter/warring-states-administration" },
     ],
     sources: [
+      { label: "李峰《早期中国·战国政治与制度》", href: "https://www.cambridge.org/core/books/abs/early-china/age-of-territorial-states-warring-states-politics-and-institutions-480221-bc/BE5E15C1F0B8AB9650D6AA6708925A62", kind: "research" },
       { label: "《资治通鉴》卷一《周纪一》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷001" },
       { label: "《史记》卷三十九《晋世家》", href: "https://zh.wikisource.org/wiki/史記/卷039" },
       { label: "《史记》卷四十六《田敬仲完世家》", href: "https://zh.wikisource.org/wiki/史記/卷046" },
@@ -296,6 +662,11 @@ window.transitionEarly = [
   {
     id: "early-warring-reforms",
     year: -400,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "魏以收储和出粜缓和粮价" },
+      { type: "bureaucracy", direction: "mixed", note: "楚改官爵受到旧贵族反对" },
+    ],
     date: "公元前5世纪末至前4世纪初",
     title: "魏管粮价，楚整顿官爵，战国诸侯开始改旧制",
     people: ["魏文侯", "李悝", "吴起", "楚悼王"],
@@ -323,6 +694,10 @@ window.transitionEarly = [
   {
     id: "shang-yang-measure",
     year: -344,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "秦用县、计量和军功标准组织人力" },
+    ],
     date: "约公元前356—前338年",
     title: "秦用县、户籍和量器扩充国力",
     people: ["商鞅", "秦孝公"],
@@ -338,10 +713,12 @@ window.transitionEarly = [
       { name: "魏国控制黄河西岸", date: "公元前4世纪中叶", text: "魏国此前取得河西一带，与秦长期争夺。秦在改革中向河西用兵，既要面对魏等国的军事压力，也在战争中检验新军功和动员办法。" },
     ],
     read: [
+      { label: "度量衡如何支持交易和交接", href: "../../002-craft-timeline/craft/technique-ledger.html#log-weights" },
       { label: "商鞅在秦国改制", href: "../index.html#moment/shang-yang-reforms" },
       { label: "战国各国怎样经营县与财赋", href: "../index.html#chapter/warring-states-administration" },
     ],
     sources: [
+      { label: "李峰《早期中国·战国政治与制度》", href: "https://www.cambridge.org/core/books/abs/early-china/age-of-territorial-states-warring-states-politics-and-institutions-480221-bc/BE5E15C1F0B8AB9650D6AA6708925A62", kind: "research" },
       { label: "上海博物馆藏商鞅方升及两组铭文", href: "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000346" },
       { label: "《史记·商君列传》", href: "https://zh.wikisource.org/wiki/史記/卷068" },
     ],
@@ -349,6 +726,10 @@ window.transitionEarly = [
   {
     id: "warring-states",
     year: -316,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "rise", note: "取巴蜀增加粮地和向楚进兵的支点" },
+    ],
     date: "公元前316—前230年",
     title: "秦向关中之外扩张",
     people: ["秦惠文王", "司马错", "张仪", "李冰"],
@@ -356,18 +737,20 @@ window.transitionEarly = [
     sceneDate: "公元前316年",
     sceneTitle: "秦军取蜀，扩张转向长江上游",
     scene: "秦惠文王命司马错率军攻蜀。《战国策》把出兵写成一场廷议，张仪主张进攻韩国，司马错则把土地和国力作为取蜀的理由。记述经过后人编纂，游说辞无法视为现场记录，但出兵的方向很清楚。秦军从关中向西南推进，把秦国势力伸到长江上游。",
-    rise: "秦已经能在关中直接组织更多赋役和兵员，但向东争夺韩国等地会牵动多个强国。取蜀让秦先在西南取得土地、人口和一条通向长江上游的路。",
+    rise: "秦已经能在关中直接组织更多赋役和兵员，但向东争夺韩国等地会牵动多个强国。取蜀让秦先在西南取得土地、人口和一条通向长江上游的路。秦可利用关中已有的农业、户籍与军功制度，进一步取得却还须经营新地区。巴蜀的县邑、耕地和运输线路进入秦的征调体系后，能够提供持续资源；迁入者与原来的地方居民也要适应新官府的服役、征收及诉讼办法。",
     choice: "按《战国策》的叙事，张仪主张先向韩用兵，司马错则看重取蜀带来的土地与财用。秦惠文王选择西南，等于先取得可经营的后方，再处理中原竞争。策士的原话仍无法从现场材料核实。",
-    turn: "新占地区还要长期治理。成都平原的治水与耕作见证秦在西南的经营。与此同时，秦继续争夺中原要地，前260年长平重创赵国，后来又逐步从夺取城邑改为消灭对手的政权。",
+    turn: "新占地区还要长期治理。成都平原的治水与耕作见证秦在西南的经营。与此同时，秦继续争夺中原要地，前260年长平重创赵国，后来又逐步从夺取城邑改为消灭对手的政权。长期收益有赖地方能继续耕种、供粮并接到关中的命令。县官、仓储和道路让攻取的城池变成下一轮战争的支点，守新地与迁人也带来成本。研究战国领土国家的办法，能帮助读者理解这一变化如何超出单一将领的战功。",
     handoff: "经营巴蜀扩大了秦调度土地和粮食的余地。到了长平，秦赵相持日久，谁还能从战场之外补来兵员和粮食，成了胜负的一部分。",
     neighbors: [
       { name: "巴蜀与成都平原", date: "公元前316年及前3世纪中叶", text: "巴、蜀原有各自政权。秦兼并后在当地设置官府，稍后李冰主持都江堰分水，改善成都平原一部分田地的灌溉。粮食收益随着渠道建设和历代维护逐步扩大。" },
     ],
     read: [
+      { label: "都江堰的分水和营建技术", href: "../../002-craft-timeline/craft/society.html#dujiangyan" },
       { label: "战国兼并与秦的制度调整", href: "../index.html#chapter/warring-states-consolidation" },
       { label: "都江堰怎样改变成都平原", href: "../yinanping/entries/dujiangyan.html" },
     ],
     sources: [
+      { label: "李峰《早期中国·战国政治与制度》", href: "https://www.cambridge.org/core/books/abs/early-china/age-of-territorial-states-warring-states-politics-and-institutions-480221-bc/BE5E15C1F0B8AB9650D6AA6708925A62", kind: "research" },
       { label: "《史记·秦本纪》", href: "https://zh.wikisource.org/wiki/史記/卷005" },
       { label: "《战国策·秦策一》所载司马错论伐蜀", href: "https://zh.wikisource.org/wiki/戰國策_(鮑彪注,_四庫全書本)/卷03" },
       { label: "联合国教科文组织《青城山与都江堰水利工程》", href: "https://whc.unesco.org/en/list/1001/" },
@@ -376,6 +759,10 @@ window.transitionEarly = [
   {
     id: "changping-and-qin-conquest",
     year: -260,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "mixed", note: "长期相持消耗粮道与兵员，赵军最终断粮" },
+    ],
     date: "公元前262—前257年及其后",
     title: "长平争的是粮道和兵员，胜后的秦军也受制于列国",
     people: ["秦昭襄王", "赵孝成王", "白起", "廉颇", "赵括", "范雎"],
@@ -403,6 +790,10 @@ window.transitionEarly = [
   {
     id: "qin-unification-edict",
     year: -221,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "郡县官署和统一度量支撑征收" },
+    ],
     date: "公元前230—前221年",
     title: "秦灭六国，建立统一的郡县帝国",
     people: ["嬴政", "李斯", "王翦"],
@@ -410,9 +801,9 @@ window.transitionEarly = [
     sceneDate: "公元前221年",
     sceneTitle: "秦始皇把统一度量衡的诏书刻上量器",
     scene: "国博收藏的一块秦代铜诏版刻有始皇二十六年的诏文。这道命令在秦灭齐、嬴政称皇帝之后颁发，要求整理各地度量标准。同一块诏版后来还刻上秦二世的诏书。量器与政令一道流转，官府与交易者才有了可以核查的共同尺度。",
-    rise: "秦从前230年灭韩起相继吞并六国。王翦等将领带兵占据旧国城邑，朝中也讨论新得土地是否要分封。李斯主张由郡县官治理，始皇采纳，地方官由中央任免。",
+    rise: "秦从前230年灭韩起相继吞并六国。王翦等将领带兵占据旧国城邑，朝中也讨论新得土地是否要分封。李斯主张由郡县官治理，始皇采纳，地方官由中央任免。秦在统一前已经积攒了按县征粮、调兵和考核官吏的办法。灭国之后，跨地区统一制度可以省去原来各国政令间的协调，却需把懂规则的人派到新接收的县廷，还要让当地人相信新的判罚、田税和服役能够照章办理。",
     choice: "嬴政可以让部分地方仍沿旧国标准办事，或推行秦官府已有的一套度量和文书格式。后一种安排更便于跨郡县征调，也要求县吏和工匠重新校准器具、登记与交接。",
-    turn: "各地原先文字习惯、计量与钱币不一，统一标准须由官吏、作坊和交通网逐步落实。法令从中央到县后，还需要有人登记、派送、追查和保存，旧国的社会关系仍在地方起作用。",
+    turn: "各地原先文字习惯、计量与钱币不一，统一标准须由官吏、作坊和交通网逐步落实。法令从中央到县后，还需要有人登记、派送、追查和保存，旧国的社会关系仍在地方起作用。一端是地方官从簿册取得赋役与劳力，另一端是地方上报的错漏和执行成本。Tong研究秦如何落实国家权力，提供了比较的尺度：法令能够传达，并不自动说明供给、地方协作和风险处置都能同等有力。",
     handoff: "诏版留下中央怎样发令。湘西迁陵县井里的木简把视线移到另一端，看一纸公文实际经过了几道手。",
     neighbors: [
       { name: "齐地归入秦的行政网络", date: "公元前221年", text: "齐是六国中最后归秦的政权。《史记》将秦军自燕地南下与齐王出降相连。秦在旧齐地推行郡县，与此前逐段扩张相比，行政覆盖到了东部海岸。" },
@@ -422,6 +813,7 @@ window.transitionEarly = [
       { label: "秦廷怎样接管六国", href: "../index.html#chapter/research-qin-empire" },
     ],
     sources: [
+      { label: "《早期帝国中国的国家权力与治理》", href: "https://www.jstor.org/stable/jj.18530822", kind: "research" },
       { label: "中国国家博物馆藏秦始皇、秦二世双诏版", href: "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200826_247416.shtml" },
       { label: "《史记·秦始皇本纪》", href: "https://zh.wikisource.org/wiki/史記/卷006" },
     ],
@@ -429,6 +821,10 @@ window.transitionEarly = [
   {
     id: "qin-transition",
     year: -214,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "持续征发与地方办事能力失衡" },
+    ],
     date: "公元前221—前210年",
     title: "秦的郡县日常与帝国崩解",
     people: ["县丞殷", "嬴政", "赵佗"],
@@ -448,6 +844,7 @@ window.transitionEarly = [
       { label: "秦的户籍、粮仓与征发", href: "../index.html#reading/guided-qin-register-grain" },
     ],
     sources: [
+      { label: "Maxim Korolkov《从刑徒帝国到劳力市场》", href: "https://www1.ihp.sinica.edu.tw/storage/publish5L/03_Asia_v37%2C_pt1_Korolkov.pdf#page=1", kind: "research" },
       { label: "国家档案局《里耶秦简》申报书", href: "https://www.saac.gov.cn/mowcn/cn/6sbs/202512/2ff404ba00dc424ba385e7e754fa890d.shtml" },
       { label: "张显成、唐强《里耶秦简“义陵用度简”的复原》", href: "https://wxs.swu.edu.cn/info/1025/1455.htm" },
       { label: "《史记·南越列传》", href: "https://zh.wikisource.org/wiki/史記/卷113" },
@@ -456,6 +853,15 @@ window.transitionEarly = [
   {
     id: "qin-daze-commands-break",
     year: -209,
+    phase: "collapse",
+    factors: [
+      { type: "succession", direction: "decline", note: "始皇死后的继位更改损伤中枢" },
+      { type: "military", direction: "decline", note: "戍卒起事后基层无法维持号令" },
+    ],
+    debate: [
+      { by: "Chun Fung Tong", view: "从统一后国家权力如何落实到地方追问秦亡，把速亡放进治理能力与扩张之间的张力来理解。", source: { label: "《早期帝国中国的国家权力与治理》", href: "https://www.jstor.org/stable/jj.18530822" } },
+      { by: "Maxim Korolkov", view: "从刑徒劳役的管理成本与劳动力调配方式理解秦汉制度变迁，说明动员能力强也会带来持续的运行成本。", source: { label: "《从刑徒帝国到劳力市场》", href: "https://www1.ihp.sinica.edu.tw/storage/publish5L/03_Asia_v37%2C_pt1_Korolkov.pdf#page=1" } },
+    ],
     date: "公元前210—前207年",
     title: "继承风波叠加大泽乡起事，秦廷失去多个地方的号令",
     people: ["秦二世", "赵高", "陈胜", "吴广"],
@@ -463,17 +869,19 @@ window.transitionEarly = [
     sceneDate: "公元前209年",
     sceneTitle: "陈胜、吴广在大泽乡起事，至陈建立张楚",
     scene: "《史记》记一批赴渔阳戍守的人在大泽乡遇雨受阻，陈胜和吴广起事，队伍到陈后以张楚为号。睡虎地秦简的徭律对迟到与雨阻有不同规定。戍役的具体条款无法直接等同于已出土的徭律，司马迁写到的严刑理由仍需对读。",
-    rise: "秦始皇死后，秦二世继位，赵高等逐步掌握宫中人事。边地驻兵与工程仍须动员，秦廷继续从新并入的地区招募、征发。送达基层的官文可以正常运转，却无法保证长期征发仍有足够支持。",
+    rise: "秦始皇死后，秦二世继位，赵高等逐步掌握宫中人事。边地驻兵与工程仍须动员，秦廷继续从新并入的地区招募、征发。送达基层的官文可以正常运转，却无法保证长期征发仍有足够支持。秦仍有郡县官署、旧军与交通节点，新的问题首先是这些工具被谁指挥、地方是否继续响应。在继承处置与徭役压力之下，仓促补兵可以延长一地的控制，也会消耗另一地用于征粮和守备的人手。",
     choice: "《史记》把起事与陈胜、吴广预期的惩罚联系起来。对他们而言，继续赴戍、逃散和组织同伴都有代价。打出楚的名号能使运用旧地关系成为可能，也使起事者必须同其他恢复旧国的力量争取部众。",
-    turn: "陈胜一支不久失败，楚地与其他地区的反秦队伍仍不断出现。秦调章邯组织守军，既须保卫关中，又要在关外追战。前207年子婴投降，能够接收仓库和县署的几股力量接着争夺土地。",
+    turn: "陈胜一支不久失败，楚地与其他地区的反秦队伍仍不断出现。秦调章邯组织守军，既须保卫关中，又要在关外追战。前207年子婴投降，能够接收仓库和县署的几股力量接着争夺土地。Tong把地方治理能力放进秦亡的解释，Korolkov则注意刑徒劳役的长期调度成本。从两个角度看，征发令既显示国家能动员，也留下路途、管理和劳力的负担；各城有了其他效忠选项时，中枢失去调度的速度随之加快。",
     handoff: "灭秦只是各路反秦军一时共有的目标。进关以后，封王、粮道与谁能指挥旧秦地的军队，成了项羽和刘邦冲突的起点。",
     neighbors: [
       { name: "旧赵与河北驻军", date: "公元前209—前207年", text: "秦故地以外，有势力借赵国旧名组织军队。秦军北上围巨鹿时，楚援军与其他诸侯军也到达河北。关中朝廷同时面对多处恢复旧国名号、各自掌兵的对手。" },
     ],
     read: [
+      { label: "沙丘诏书与秦廷内部处境", href: "../yinanping/index.html#emotion-story-emotion-treachery-zhao-gao" },
       { label: "大泽乡起事与秦法的不同材料", href: "../index.html#moment/dazexiang-uprising" },
     ],
     sources: [
+      { label: "《早期帝国中国的国家权力与治理》", href: "https://www.jstor.org/stable/jj.18530822", kind: "research" },
       { label: "《史记》卷四十八《陈涉世家》", href: "https://zh.wikisource.org/wiki/史記/卷048" },
       { label: "《史记》卷六《秦始皇本纪》", href: "https://zh.wikisource.org/wiki/史記/卷006" },
       { label: "王恩田《睡虎地秦律的年代、渊源与社会属性》", href: "https://www.fdgwz.org.cn/Web/Show/2938" },
@@ -482,6 +890,11 @@ window.transitionEarly = [
   {
     id: "chu-han-gaixia",
     year: -202,
+    phase: "founding",
+    factors: [
+      { type: "military", direction: "rise", note: "刘邦使盟友兵力形成合围" },
+      { type: "transport", direction: "rise", note: "关中粮道维持长期用兵" },
+    ],
     date: "公元前206—前202年",
     title: "楚汉争霸与西汉建立",
     people: ["刘邦", "项羽", "韩信", "萧何"],
@@ -489,9 +902,9 @@ window.transitionEarly = [
     sceneDate: "公元前202年前后",
     sceneTitle: "垓下相会，韩信等部合围楚军",
     scene: "《史记》写垓下一战时，刘邦军与韩信等部会合，楚军兵少粮尽。书中又记项羽夜闻楚歌突围。这一细节来自后来的叙述，诸军何时到达与粮源何以断绝更能说明局势。原来分别作战的几股力量在这一刻合到一起。",
-    rise: "项羽在灭秦后的分封中掌握大片土地，把刘邦封在巴、蜀、汉中。刘邦由西南进取关中，萧何等在后方组织人力物资，韩信则逐步控制北方多地。",
+    rise: "项羽在灭秦后的分封中掌握大片土地，把刘邦封在巴、蜀、汉中。刘邦由西南进取关中，萧何等在后方组织人力物资，韩信则逐步控制北方多地。刘邦占有可向前线供应的关中，也必须让掌兵的将领各自愿意加入。前秦的郡县和军粮征集可以迅速使用；把地位与收益许给能开辟战区的人，则帮助他在本军之外凑齐打下各地所需的力量。这也改变了周边的选择。",
     choice: "《史记》记刘邦在固陵受挫后，听从张良建议，明确许给韩信和彭越的地盘，终于召来援兵。他急需的是尽快集中几支各有地盘的军队。这笔交换有助于击败项羽，也让新朝须面对掌兵的诸侯。",
-    turn: "汉初仍由刘邦封授诸侯王，同时沿用不少秦县和律令。战争同盟给新朝带来军力，掌兵的封国也形成新朝日后必须应对的一股力量。",
+    turn: "汉初仍由刘邦封授诸侯王，同时沿用不少秦县和律令。战争同盟给新朝带来军力，掌兵的封国也形成新朝日后必须应对的一股力量。把战时盟友变成新朝封国提供了立即可行的接收办法，也容许封王在本地积攒官吏和武装。西汉后来须分批消化异姓王，再面对同姓王的兵权。研究秦汉之际时，把组织连续性与战争联盟分开，较能解释统一前后的两种难题。",
     handoff: "建汉留下直辖郡县与诸侯封国并存的格局。数十年后，诸侯的军队再度会合，这次却要同汉廷作战。",
     neighbors: [
       { name: "汉中与关中", date: "公元前206年起", text: "项羽给刘邦的封地隔着秦岭。刘邦从汉中反攻关中，并把关中经营成军粮和兵员来源，连接巴蜀与渭河平原的道路改变了争霸的方向。" },
@@ -501,6 +914,7 @@ window.transitionEarly = [
       { label: "西汉怎样重组中央与封国", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《史记·项羽本纪》", href: "https://zh.wikisource.org/wiki/史記/卷007" },
       { label: "《史记·高祖本纪》", href: "https://zh.wikisource.org/wiki/史記/卷008" },
     ],
@@ -508,6 +922,11 @@ window.transitionEarly = [
   {
     id: "han-transition",
     year: -154,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "减轻徭役使户口和财政恢复" },
+      { type: "military", direction: "mixed", note: "地方分封后又收回王国实权" },
+    ],
     date: "公元前180—前141年",
     title: "文景恢复与七国之乱",
     people: ["周亚夫", "刘濞", "汉景帝", "汉文帝"],
@@ -526,6 +945,7 @@ window.transitionEarly = [
       { label: "西汉的郡国、边地与财赋", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《史记·绛侯周勃世家》周亚夫平七国之乱", href: "https://zh.wikisource.org/wiki/史記/卷057" },
       { label: "《史记·吴王濞列传》与东南封国资源", href: "https://zh.wikisource.org/wiki/史記/卷106" },
     ],
@@ -533,6 +953,11 @@ window.transitionEarly = [
   {
     id: "han-wudi-tui-en-and-mobei",
     year: -127,
+    phase: "peak",
+    factors: [
+      { type: "succession", direction: "rise", note: "推恩用封邑分配逐代分散大国" },
+      { type: "frontier", direction: "mixed", note: "经营河套和漠北增加守备开支" },
+    ],
     date: "公元前127—前119年",
     title: "推恩分邑，北边出兵，汉武帝把朝廷权力推向两处",
     people: ["汉武帝", "主父偃", "卫青", "霍去病"],
@@ -540,18 +965,20 @@ window.transitionEarly = [
     sceneDate: "公元前127年（汉武帝元朔二年）",
     sceneTitle: "武帝批准诸侯分邑，同年在黄河沿岸置郡",
     scene: "《汉书·武帝纪》记正月，梁王、城阳王请求分邑给弟弟，汉武帝准许，又要求后续申请交自己审定。同一年，卫青等从云中出兵击匈奴，汉取得黄河河套南部的河南地，置朔方、五原郡。宗室封邑与北境设郡是两项不同政策，同年并行显示朝廷正用不同办法改变对地方资源的掌控。",
-    rise: "七国之乱后，景帝已收紧封国的行政、任官权。文景时期的减徭和战后恢复给武帝留下较强的动员条件，北边早先仍靠和亲、边市和守备应付匈奴。继续依靠原有安排可以少出远征之费，主动出击则有机会改变河套的攻守位置。",
+    rise: "七国之乱后，景帝已收紧封国的行政、任官权。文景时期的减徭和战后恢复给武帝留下较强的动员条件，北边早先仍靠和亲、边市和守备应付匈奴。继续依靠原有安排可以少出远征之费，主动出击则有机会改变河套的攻守位置。中央手里已有郡县的赋役以及文景以来积累的资财。推恩与对匈奴用兵可分别减少封国形成共同兵力的机会、扩大边地安全纵深，长期经营却需要县廷登记、管理马匹并沿远路供粮。",
     choice: "《史记》记主父偃以晁错直接削地引发抵抗为戒，主张让王国子弟从分邑中得利，再由朝廷核定封授。汉武帝同年经营朔方，则需迁民、修城和转粮来守住新地。公孙弘曾以远地耗费过多为由反对多路开拓，朝议后来接受收缩部分方向、保全朔方的取舍。",
-    turn: "分邑使王国土地逐步析分，地方军政仍由朝廷与州郡官府安排，并未直接变成某次战役的财源。到前119年，卫青、霍去病分道出塞，远征的人马和转输已经超过初守朔方的规模。经营边地能增加安全纵深，也把军费和迁徙变成长期开支。",
+    turn: "分邑使王国土地逐步析分，地方军政仍由朝廷与州郡官府安排，并未直接变成某次战役的财源。到前119年，卫青、霍去病分道出塞，远征的人马和转输已经超过初守朔方的规模。经营边地能增加安全纵深，也把军费和迁徙变成长期开支。对诸侯王子而言，封邑分割提供能获封的机会；对地方农户而言，持续的军需会进入赋税和徭役。史家比较武帝前后期时可以同时考察边疆成就与财政紧张，把出征之年与后来如何供养守军的时段分开。",
     handoff: "河套的军队与移民需要供给，沿边还要找出通向西方的路线。约在同一时期，张骞从中亚归来，带回怎样绕过匈奴势力往来各地的消息。",
     neighbors: [
       { name: "匈奴与河套走廊", date: "公元前127—前119年", text: "秦以来所谓河南地在河套黄河大弯以南，和后来常说的中原河南有别。汉在此置郡并组织移民后，匈奴仍从其他方向入边。守河套、争河西与深入漠北各需要不同的供给。" },
     ],
     read: [
+      { label: "同朝对读 · 关东水灾、开仓和迁置", href: "../../001-disaster-governance-timeline/index.html#event/han-guandong-displaced-relief-119bce" },
       { label: "从七国之乱并读推恩", href: "#decision-early-empires" },
       { label: "西汉的郡国、边地与财赋", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《汉书·武帝纪》·元朔二年分邑诏与朔方置郡", href: "https://zh.wikisource.org/wiki/漢書/卷006" },
       { label: "《史记·平津侯主父列传》·推恩与朔方朝议", href: "https://zh.wikisource.org/wiki/史記/卷112" },
       { label: "《史记·卫将军骠骑列传》·河套至漠北用兵", href: "https://zh.wikisource.org/wiki/史記/卷111" },
@@ -560,6 +987,10 @@ window.transitionEarly = [
   {
     id: "zhang-qian-hexicorridor",
     year: -126,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "rise", note: "河西设郡连接西域往来和边防" },
+    ],
     date: "公元前2世纪后半叶—前1世纪",
     title: "汉经营河西与中亚往来",
     people: ["张骞", "汉武帝", "霍去病"],
@@ -567,18 +998,20 @@ window.transitionEarly = [
     sceneDate: "公元前126年",
     sceneTitle: "张骞从大月氏带回沿途消息",
     scene: "张骞受命寻找可以夹击匈奴的盟友，出使途中被匈奴扣留。他脱身后经大宛抵达已西迁的大月氏。对方已在新居地立足，没有同意东返交战。《史记》仍记下张骞从沿途见闻中带回的山川、物产和诸国位置。",
-    rise: "匈奴强盛时控制草原通道，也迫使月氏等人群转移。文景时期朝廷以和亲和边市等办法应对。汉武帝转向扩张，能动员更多军费、马匹和兵员。",
+    rise: "匈奴强盛时控制草原通道，也迫使月氏等人群转移。文景时期朝廷以和亲和边市等办法应对。汉武帝转向扩张，能动员更多军费、马匹和兵员。使者能否把消息带回长安，取决于随行人、沿途食宿和越过别国控制区的机会。汉军后来进入河西，才有更多地点可以设防、移民和接来使。多种资源共同决定，哪条往来路线可以保持而不只靠一次冒险。",
     choice: "汉武帝派张骞联系月氏，是想寻找能牵制匈奴的伙伴。月氏已经在中亚另立足，不愿重回过去的战场。外交目标落空以后，朝廷从行程中得到的路线和各国交往知识仍有用途。",
-    turn: "霍去病率军取河西后，汉廷在当地逐步设郡、布置关塞和驿站。往来西域的使者因此可以得到接待和补给。边军与长途运粮同时增加了财政和徭役负担。",
+    turn: "霍去病率军取河西后，汉廷在当地逐步设郡、布置关塞和驿站。往来西域的使者因此可以得到接待和补给。边军与长途运粮同时增加了财政和徭役负担。汉廷能够沿河西派遣使者和驻军，也需要从候官、驿置和地方官府持续拨给。西域各国的利益和所处位置不同，接受援助并不等于接受同样的管辖。边塞文书和研究中可分别比对汉廷号令与使者奔走的范围。",
     handoff: "河西有了军镇和邮驿，每年都需要钱粮。武帝死后，昭帝朝召集郡国举荐的人讨论，哪些收入可以放弃，边备又该靠什么维持。",
     neighbors: [
       { name: "大月氏在中亚立足", date: "公元前2世纪", text: "月氏从河西一带辗转迁往中亚，在大夏以北建立新的控制中心。对张骞而言，它已经是会依自身利益作选择的邻国，这也解释了汉的军事设想为什么落空。" },
     ],
     read: [
+      { label: "与张骞同行的甘父怎样找食物", href: "../yinanping/index.html#emotion-story-civilian-han-ganfu" },
       { label: "张骞两次出使西域", href: "../index.html#moment/zhang-qian-west" },
       { label: "西汉怎样组织边地、驿路和财赋", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《史记·大宛列传》", href: "https://zh.wikisource.org/wiki/史記/卷123" },
       { label: "张德芳所作悬泉汉简驿路研究", href: "https://www.nopss.gov.cn/n1/2019/0213/c373410-30641642.html" },
       { label: "敦煌国际文博会刊布的归程年代与路程研究", href: "https://www.gswbj.gov.cn/a/2023/01/29/16281.html" },
@@ -587,6 +1020,10 @@ window.transitionEarly = [
   {
     id: "han-salt-iron-debate",
     year: -81,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "mixed", note: "盐铁官营支边，同时增加民间经营限制" },
+    ],
     date: "公元前87—前77年",
     title: "武帝之后改议财政，边费仍牵制减负",
     people: ["汉昭帝", "桑弘羊", "霍光"],
@@ -605,6 +1042,7 @@ window.transitionEarly = [
       { label: "西汉的远征与财政怎样相连", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《汉书》卷七《昭帝纪》", href: "https://zh.wikisource.org/wiki/漢書/卷007" },
       { label: "桓宽《盐铁论》卷一《本议》", href: "https://zh.wikisource.org/wiki/鹽鐵論/卷一" },
       { label: "北京大学机构库《盐铁论》（节选）译注", href: "https://ir.pku.edu.cn/handle/20.500.11897/290402" },
@@ -614,6 +1052,10 @@ window.transitionEarly = [
   {
     id: "han-wang-family-power",
     year: -33,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "王氏借太后和大将军职位控制任官" },
+    ],
     date: "公元前33—前7年",
     title: "成帝即位，王氏把宫中信任变成官位与军政资源",
     people: ["汉成帝", "王政君", "王凤", "王莽"],
@@ -632,6 +1074,7 @@ window.transitionEarly = [
       { label: "西汉从武帝经营到王莽掌权", href: "../index.html#chapter/research-western-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·西汉》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/former-han-dynasty/7DB495A75D4B46B427C9B52C96FBA9AB", kind: "research" },
       { label: "《汉书》卷九十八《元后传》", href: "https://zh.wikisource.org/wiki/漢書/卷098" },
       { label: "《汉书》卷九十四下《匈奴传》", href: "https://zh.wikisource.org/wiki/漢書/卷094下" },
     ],
@@ -639,6 +1082,15 @@ window.transitionEarly = [
   {
     id: "wang-mang-coinage",
     year: 14,
+    phase: "collapse",
+    factors: [
+      { type: "reform", direction: "decline", note: "频改货币与田制加重州县的执行负担" },
+      { type: "climate", direction: "decline", note: "灾荒与流亡使助赈和征收更困难" },
+    ],
+    debate: [
+      { by: "Michael Loewe", view: "在新莽的政治史中考察掌权、改制与汉室复兴，把币制改革放回土地、行政和地方反抗的背景。", source: { label: "《剑桥中国史·王莽与汉室复兴》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/wang-mang-the-restoration-of-the-han-dynasty-and-later-han/48EC19985183F5A65A477CB7133E8D80" } },
+      { by: "冯渝杰", view: "从天命观与汉帝国的神圣秩序切入，观察复古语言如何为汉、新之间的政权交替提供解释。", source: { label: "《神器有命：汉帝国的神圣性格及其崩解》", href: "https://history.sdu.edu.cn/info/1032/4946.htm" } },
+    ],
     date: "公元9—23年",
     title: "王莽改制与新朝瓦解",
     people: ["王莽", "刘玄"],
@@ -646,9 +1098,9 @@ window.transitionEarly = [
     sceneDate: "公元14年",
     sceneTitle: "货布和货泉换下旧钱",
     scene: "国博藏有王莽改制时铸的货布和货泉。公元14年，长身方足的货布和圆形方孔的货泉成为新一轮改革的用钱。此前十年间，朝廷已经多次改钱名和比价，收支账册与交易不得不随之变动。器物能确认朝廷铸了什么，市场具体用得怎样还得对读史书。",
-    rise: "王莽从摄政到称帝，借古制解释新的权力，也试图改变土地和私属的安排。地方豪强、官吏和普通交易者都要在这些新门槛下作选择。",
+    rise: "王莽从摄政到称帝，借古制解释新的权力，也试图改变土地和私属的安排。地方豪强、官吏和普通交易者都要在这些新门槛下作选择。旧汉官署与州郡还可传达改制，新朝却要同时使地方接受新的田制、交易规则和皇帝名分。更换币制需要在征收、结算与市场上多头操作，已有铜钱与民间交易习惯不能立刻换成同一套标准。储存铜钱的人还要面对兑换的不确定性。",
     choice: "王莽用复古解释改币，又要使朝廷能规定纳税和交易用什么钱。《汉书》和存世钱币显示币种及折算规则多次调整。每次变更都要求官府和交易者接受新的价值，地方执行和货币信誉成为实际约束。",
-    turn: "政策反复碰上灾荒与动员负担，绿林、赤眉等武装壮大。反莽力量拥立刘玄，23年起事者进入长安，王莽被杀。各路军队随后还要争夺对汉朝名号和地方的控制。",
+    turn: "政策反复碰上灾荒与动员负担，绿林、赤眉等武装壮大。反莽力量拥立刘玄，23年起事者进入长安，王莽被杀。各路军队随后还要争夺对汉朝名号和地方的控制。Loewe关注新朝政治处境与多项改制的执行，冯渝杰从神圣秩序讨论汉、新之间的合法性。市面上的结算困难会传给卖物、纳税和办征收的人；把名号和实际征纳放在一起，方能理解为何县廷可能重新接受汉的旗号。",
     handoff: "长安失去王莽后，局势并未收束。得到河北兵力的刘秀另立朝廷，接下来要夺取可以长期经营的都城。",
     neighbors: [
       { name: "草原单于的名号与边境", date: "新朝初年", text: "王莽派使者去换匈奴单于的印，降改印文引起不满。《汉书》将争执与后续边患相连，显示改制又把人员和钱粮拉向边地。" },
@@ -657,6 +1109,7 @@ window.transitionEarly = [
       { label: "新朝怎样改制，又为何崩解", href: "../index.html#chapter/research-xin-interregnum" },
     ],
     sources: [
+      { label: "《剑桥中国史·王莽与汉室复兴》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/wang-mang-the-restoration-of-the-han-dynasty-and-later-han/48EC19985183F5A65A477CB7133E8D80", kind: "research" },
       { label: "中国国家博物馆藏王莽钱币", href: "https://www.chnmuseum.cn/zp/zpml/hb/202008/t20200824_247119.shtml" },
       { label: "《汉书·王莽传》下", href: "https://zh.wikisource.org/wiki/漢書/卷099下" },
       { label: "《汉书·匈奴传》下", href: "https://zh.wikisource.org/wiki/漢書/卷094下" },
@@ -665,6 +1118,11 @@ window.transitionEarly = [
   {
     id: "guangwu-luoyang",
     year: 25,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "刘秀恢复郡县文书并因地安排行政" },
+      { type: "military", direction: "rise", note: "分化各方武装后逐步归并地方" },
+    ],
     date: "公元25—57年",
     title: "刘秀重建汉廷与东汉立国",
     people: ["刘秀", "邓禹", "公孙述"],
@@ -672,9 +1130,9 @@ window.transitionEarly = [
     sceneDate: "公元25年",
     sceneTitle: "刘秀在鄗即位，随后把朝廷设在洛阳",
     scene: "《后汉书》记刘秀在河北鄗地即位，改元建武。当时关中仍有更始军和赤眉军，洛阳也未归附。洛阳守将后来投降，刘秀才入城并定都。帝号、军队、城市和地方官府是在不同时间接到一起的。",
-    rise: "刘秀原在反莽势力中起兵。到河北后，地方豪族与归附兵员让他有了可调的力量。邓禹等将领分路进军，洛阳成为向关中、河内及东方用兵和通报政令的据点。",
+    rise: "刘秀原在反莽势力中起兵。到河北后，地方豪族与归附兵员让他有了可调的力量。邓禹等将领分路进军，洛阳成为向关中、河内及东方用兵和通报政令的据点。刘秀能用刘氏名分会合一部分旧臣，却仍要让各地有兵、有粮的首领愿意归附。他以洛阳沟通关东和关中，取得可依靠的赋役来源以后，再向尚未听令的地区伸展。恢复任官与征粮的程序是统一战争的一部分。",
     choice: "刘秀若继续奉更始政权的命令，就难以自主调度已经归附河北的军队。他另立汉廷，借汉的名号吸纳地方力量。定都洛阳以后仍借用熟悉当地户籍和土地的豪族，重建行政获得人手，也保留了他们的影响。",
-    turn: "刘秀相继平定赤眉等势力，36年灭公孙述。战事收束之后，朝廷精简部分郡县和官吏，处理战乱流亡、户籍和土地问题。地方强宗在重建中积累的资源后来仍然重要。",
+    turn: "刘秀相继平定赤眉等势力，36年灭公孙述。战事收束之后，朝廷精简部分郡县和官吏，处理战乱流亡、户籍和土地问题。地方强宗在重建中积累的资源后来仍然重要。先稳住地方协力、再调整登记和军政，既能节约开局成本，也会给有权势的家族留下空间。研究东汉官僚和豪族时，可从地方能否如实反映户口、赋税向谁负责来检验，汉号恢复的速度与中枢深入地方的速度有所差别。",
     handoff: "重建州县后，东汉也重新积累了向边疆派兵和派使的能力。下一段到塔里木盆地，看班超怎样把洛阳的命令接到各个绿洲。",
     neighbors: [
       { name: "蜀地的公孙述政权", date: "公元25—36年", text: "公孙述同年在成都称帝，依托巴蜀的富庶与河山设防。东汉最后沿长江与陆路进兵，使西南同洛阳的行政联系重新建立。" },
@@ -683,13 +1141,82 @@ window.transitionEarly = [
       { label: "东汉重建与州郡崛起", href: "../index.html#chapter/research-eastern-han" },
     ],
     sources: [
+      { label: "《剑桥中国史·王莽与汉室复兴》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/wang-mang-the-restoration-of-the-han-dynasty-and-later-han/48EC19985183F5A65A477CB7133E8D80", kind: "research" },
       { label: "《后汉书·光武帝纪上》", href: "https://zh.wikisource.org/wiki/後漢書/卷1上" },
       { label: "《后汉书·隗嚣公孙述列传》", href: "https://zh.wikisource.org/wiki/後漢書/卷13" },
     ],
   },
   {
+    id: "eastern-han-ming-zhang",
+    year: 75,
+    phase: "peak",
+    factors: [
+      {
+        type: "bureaucracy",
+        direction: "rise",
+        note: "州郡执行赈恤、劝农和复核刑案"
+      },
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "外亲封爵与继承秩序互相牵动"
+      }
+    ],
+    date: "约公元75年，明、章二帝在位",
+    title: "明章时期的治理与代价",
+    people: [
+      "汉明帝",
+      "汉章帝",
+      "马太后"
+    ],
+    question: "东汉皇帝怎样用光武朝留下的制度恢复治理，又怎样约束近亲的权力？",
+    sceneDate: "约公元75年，明、章二帝在位",
+    sceneTitle: "明帝死后，马太后为何一度不肯给舅家封侯",
+    scene: "《后汉书·皇后纪》记章帝继位后想给马氏诸舅封侯，马太后起初反对，并援引西汉外戚的先例。明、章二帝本纪则保存了朝廷处理水旱、刑狱和农事的诏令。",
+    rise: "洛阳朝廷承接光武时期的州郡和吏员体系，可以向地方下令赈恤、复核案件。对近亲的授官、封侯虽能安定宫廷，也关系到由谁影响任命。明章两朝手里有恢复运作的县官、财政与边地守军，能发布赈贷、慎刑和劝耕命令。文字下达后仍需地方报告灾情，代替民户提出减免需求，诏书体现的是治理要求，不能据此认定东汉各地百姓都得到了同样结果。",
+    choice: "马太后一度阻止封爵，章帝则希望以旧例回报母族；后来马氏获封，个别人的克制无法替代稳定的继承安排。",
+    turn: "明章时期的行政秩序与合称为治世的史家评价并存，楚王英案等大狱和边境征发也留下代价。幼主再度继位时，皇帝家中的亲缘支持便可能成为实际指挥权。比较本纪、皇后纪与现代东汉官制研究，可以把马太后阻封和地方正常任官放进各自的制度场景。亲属的支持能缓和继承时的角力，谁可获军权和爵位仍会形成争执。幼主到来后，这个问题尤其难靠个别人的克制解决。",
+    handoff: "接到和帝、安帝之际，比较窦氏、邓氏及宫中近侍怎样取得影响力。",
+    neighbors: [
+      {
+        name: "匈奴南北并立",
+        date: "公元1世纪后半叶",
+        text: "东汉面对依附的南匈奴与北匈奴等不同力量，军费与边地安置各有压力。"
+      }
+    ],
+    read: [
+      {
+        label: "刘秀重建汉廷与东汉立国",
+        href: "#guangwu-luoyang"
+      },
+      {
+        label: "邓太后抱着幼帝临朝，朝廷靠谁继续发命令",
+        href: "#eastern-han-deng-regency"
+      }
+    ],
+    sources: [
+      { label: "Hans Bielenstein《两汉官僚制度》结论", href: "https://www.cambridge.org/core/books/abs/bureaucracy-of-han-times/conclusion/A4E49FAD526A8335DF29EAB9F1A5BC3F", kind: "research" },
+      {
+        label: "《后汉书·显宗孝明帝纪》",
+        href: "https://zh.wikisource.org/zh-hant/後漢書/卷2"
+      },
+      {
+        label: "《后汉书·肃宗孝章帝纪》",
+        href: "https://zh.wikisource.org/zh-hant/後漢書/卷3"
+      },
+      {
+        label: "《后汉书·皇后纪上》·和熹邓皇后",
+        href: "https://zh.wikisource.org/zh-hant/後漢書/卷10上"
+      }
+    ]
+  },
+  {
     id: "ban-chao-western-regions",
     year: 91,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "重建西域关系同时承担长期驻守的成本" },
+    ],
     date: "73—107年",
     title: "东汉重建西域联系，扩展也带来驻守负担",
     people: ["班超", "徐幹", "甘英"],
@@ -697,22 +1224,89 @@ window.transitionEarly = [
     sceneDate: "91年",
     sceneTitle: "班超担任西域都护，把治所设在龟兹",
     scene: "《后汉书》记载，东汉任班超为西域都护，班超驻在龟兹它乾城，长史徐幹则驻在疏勒。两个据点分布在塔里木盆地的不同位置。这个安排让使者、驻军与各地统治者有了持续联络的地方，也要求汉廷长期给边地人员提供支援。",
-    rise: "东汉初年忙于国内重建。明帝时，班超随军出塞，继而与鄯善、于阗、疏勒等国往来。绿洲政权各自结盟、征税和维持交通，几处据点的归附也要经过多轮交涉和战争。",
+    rise: "东汉初年忙于国内重建。明帝时，班超随军出塞，继而与鄯善、于阗、疏勒等国往来。绿洲政权各自结盟、征税和维持交通，几处据点的归附也要经过多轮交涉和战争。东汉可从河西借到官吏、使者与一部分军援，距离长安、洛阳遥远的各国另有自身兵粮。班超必须在时机合适时利用当地协作，往返报告、劝说、取援的手段，和向本朝县令下诏不同。",
     choice: "班超可用的人手和内地供给有限，《后汉书》留有他借西域诸国兵力行事的记载。将据点分设在龟兹和疏勒，能在当地持续联络盟友。这种经营能省去长驻大量内地军队的成本，也依赖地方政权的合作。",
-    turn: "班超后来派甘英继续西行。班超回朝数年后，西域部分政权起事，107年朝廷取消当时的都护安排。洛阳往西延伸影响的距离，取决于盟友、可派的人员和长期补给。",
+    turn: "班超后来派甘英继续西行。班超回朝数年后，西域部分政权起事，107年朝廷取消当时的都护安排。洛阳往西延伸影响的距离，取决于盟友、可派的人员和长期补给。朝廷从重新建立的交往得到外部消息与安全余地，也要靠一批官吏在远路持续经办事端。读班超的经历须区分某国提供军队、接受使节与听从日常治理，三种关系所需的资源和交替时的风险不同。",
     handoff: "西域驻守的进退已有很大代价。后来洛阳能派谁领军、谁能执行诏令，也取决于宫中权力。桓帝要除大将军梁冀时，先得找到能秘密办事的人。",
     neighbors: [
       { name: "安息和通往更西方的商路", date: "97年前后", text: "《后汉书》记甘英向西抵达安息西境，因当地人叙述渡海的困难而止步。这次行程显示安息是东汉使者接触更远地区时的一处中转。书中的地理与航程叙述仍有不同解释。" },
     ],
     read: [{ label: "东汉重建与边地交通怎样相连", href: "../index.html#chapter/research-eastern-han" }],
     sources: [
+      { label: "Hans Bielenstein《两汉官僚制度》结论", href: "https://www.cambridge.org/core/books/abs/bureaucracy-of-han-times/conclusion/A4E49FAD526A8335DF29EAB9F1A5BC3F", kind: "research" },
       { label: "《后汉书》卷四十七《班超传》", href: "https://zh.wikisource.org/wiki/後漢書/卷47" },
       { label: "《后汉书》卷八十八《西域传》", href: "https://zh.wikisource.org/wiki/後漢書/卷88" },
     ],
   },
   {
+    id: "eastern-han-deng-regency",
+    year: 105,
+    phase: "crisis",
+    factors: [
+      {
+        type: "succession",
+        direction: "mixed",
+        note: "临朝维持幼主政令，也使还政与清算连在一起"
+      },
+      {
+        type: "frontier",
+        direction: "decline",
+        note: "西北军费考验摄政动员"
+      }
+    ],
+    date: "约公元105—121年",
+    title: "从和帝到安帝，外戚与宫中近侍",
+    people: [
+      "汉和帝",
+      "郑众",
+      "邓绥",
+      "汉安帝",
+      "邓骘"
+    ],
+    question: "皇帝年幼时，太后如何维持决策，代行权力又怎样交回？",
+    sceneDate: "约公元105—121年",
+    sceneTitle: "邓太后抱着幼帝临朝，朝廷靠谁继续发命令",
+    scene: "和帝死后，邓太后临朝，立尚在襁褓的殇帝。殇帝早夭后，刘祜继位为安帝，邓太后仍主持朝政。此前和帝曾依靠宫中近侍郑众对付窦氏。",
+    rise: "东汉仍有官僚与郡县，危机主要在最高命令由谁决定。太后可以用礼制名位召集朝臣，邓骘等外亲也通过朝廷任命掌握军政。",
+    choice: "邓太后命朝官和外亲共同参与治理，应对水旱及边疆战事。安帝接手后，邓氏遭到清算，继承前后政治支持随之换班。",
+    turn: "太后临朝能在幼主时维持政令，可用的亲属与宫中近侍也可能被用来清除上一批权力人马。相似的继承问题在梁冀与桓帝之间再次出现。",
+    handoff: "先读汉廷在西域的动员，再看桓帝借宦官夺回对禁中的控制。",
+    neighbors: [
+      {
+        name: "西羌与西北军费",
+        date: "安帝初年",
+        text: "《后汉书》记邓骘等应对羌事。西北调兵、粮饷和迁徙，与朝内更替同步发生。"
+      }
+    ],
+    read: [
+      {
+        label: "明帝死后，马太后为何一度不肯给舅家封侯",
+        href: "#eastern-han-ming-zhang"
+      },
+      {
+        label: "汉桓帝借宦官清除梁冀",
+        href: "#eastern-han-consorts-eunuchs"
+      }
+    ],
+    sources: [
+      { label: "《东汉邓太后临朝称制的性质》", href: "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002655171", kind: "research" },
+      {
+        label: "《后汉书·孝和孝殇帝纪》",
+        href: "https://zh.wikisource.org/zh-hant/後漢書/卷4"
+      },
+      {
+        label: "《后汉书·皇后纪上》·和熹邓皇后",
+        href: "https://zh.wikisource.org/zh-hant/後漢書/卷10上"
+      }
+    ]
+  },
+  {
     id: "eastern-han-consorts-eunuchs",
     year: 159,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "mixed", note: "皇帝借近侍罢梁冀，封赏又使内廷得势" },
+    ],
     date: "146—159年及其后",
     title: "桓帝借宦官除梁冀，宫中传令和任用权重新分配",
     people: ["汉桓帝", "梁冀", "梁皇后", "单超", "具瑗"],
@@ -732,6 +1326,7 @@ window.transitionEarly = [
       { label: "接读李膺与东汉党锢", href: "#eastern-han-partisan-prohibitions" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《后汉书·孝桓帝纪》·延熹二年收印与封赏", href: "https://zh.wikisource.org/wiki/後漢書/卷7" },
       { label: "《后汉书·宦者列传》·单超等诛梁冀", href: "https://zh.wikisource.org/wiki/後漢書/卷78" },
     ],
@@ -739,6 +1334,10 @@ window.transitionEarly = [
   {
     id: "eastern-han-partisan-prohibitions",
     year: 166,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "decline", note: "党锢限制士人任官并缩窄朝省合作" },
+    ],
     date: "166—184年",
     title: "两次党锢缩窄朝廷与州郡士人的合作",
     people: ["汉桓帝", "汉灵帝", "李膺", "段颎"],
@@ -757,6 +1356,7 @@ window.transitionEarly = [
       { label: "东汉朝廷、名士和地方兵权怎样重组", href: "../index.html#chapter/research-eastern-han" },
     ],
     sources: [
+      { label: "李峰《早期中国·两汉官僚制度与社会》", href: "https://www.cambridge.org/core/books/abs/early-china/state-and-society-bureaucracy-and-social-orders-under-the-han-empire/6BF443CABC9FD0151F46F221A4FED99E", kind: "research" },
       { label: "《后汉书》卷六十七《党锢列传》", href: "https://zh.wikisource.org/wiki/後漢書/卷67" },
       { label: "《后汉书》卷六十五《段颎传》", href: "https://zh.wikisource.org/wiki/後漢書/卷65" },
       { label: "李磊《范晔〈后汉书〉对党锢成因的认识与书写》", href: "https://xbzs.ecnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=10528" },
@@ -765,6 +1365,16 @@ window.transitionEarly = [
   {
     id: "yellow-turban-mobilization",
     year: 184,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "平乱放大州郡自行募兵的权力" },
+      { type: "legitimacy", direction: "decline", note: "基层组织难以继续接受统一号令" },
+    ],
+    debate: [
+      { by: "冯渝杰", view: "区分起事前后，认为黄巾早期以宗教救劫和太平理想动员，行动目标随着政治环境变化而改变。", source: { label: "《“致太平”思潮与黄巾初起动机考》", href: "https://www.xsyk021.com/fileXSYK/journal/article/xsyk/2018/5/PDF/20180513.pdf#page=1" } },
+      { by: "林富士", view: "将疾疫与民众求医、宗教活动的变化相联系，指出还要结合其他政治与社会条件，才能解释宗教团体如何发展。", source: { label: "《东汉晚期的疾疫与宗教》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98d64879b018d7c79601b0884" } },
+      { by: "冯渝杰", view: "从郑玄及地方士人观察汉末秩序如何在官府之外重建，解释地方社会在政治危机中的选择。", source: { label: "《从黄巾拜郑玄看汉末隐逸与地方秩序的重建》", href: "https://www.lhp.sdu.edu.cn/info/1043/1928.htm" } },
+    ],
     date: "公元184—207年",
     title: "黄巾起事与州郡掌兵",
     people: ["张角", "汉灵帝", "董卓", "曹操"],
@@ -772,18 +1382,21 @@ window.transitionEarly = [
     sceneDate: "公元184年",
     sceneTitle: "张角组织的黄巾在多州起事",
     scene: "《后汉书》记黄巾起事时，各地响应者用黄巾辨认同伴。东汉朝廷派卢植、皇甫嵩等出征，也让地方力量参战。主要起事队伍当年即遭打击，但那些在近处募兵、筹粮并连续指挥的官员和豪强，已拥有比从前更多的军事实力。",
-    rise: "汉灵帝时期，灾害、经济困顿和宫廷内外争斗同时出现，张角以传播太平道组织追随者。起事跨越郡县的行政边界，朝廷只能同时在多个方向安排军队与补给。",
+    rise: "汉灵帝时期，灾害、经济困顿和宫廷内外争斗同时出现，张角以传播太平道组织追随者。起事跨越郡县的行政边界，朝廷只能同时在多个方向安排军队与补给。汉廷尚可派正规将领讨伐，却缺少立刻覆盖各地的可调兵力。各地豪强、地方官和自保组织参与动员后，武力和粮食更多在州郡就地筹集。对居民而言，救急与纳粮服役来自不同渠道，原先共同服从的秩序开始松动。",
     choice: "汉灵帝朝要在短时间内多处平乱，州郡官员熟悉地方招兵和供应，也已有可以调用的人员。让地方先应急能扩大兵力，却使中央后来很难按一纸命令把这些武装收回。",
-    turn: "地方仍需应对后续冲突，部分州牧和将领扩大了军队。董卓入洛阳后，中央继承危机演成武装争夺。曹操依靠北方军粮、屯田与汉帝名义逐渐扩大控制。",
+    turn: "地方仍需应对后续冲突，部分州牧和将领扩大了军队。董卓入洛阳后，中央继承危机演成武装争夺。曹操依靠北方军粮、屯田与汉帝名义逐渐扩大控制。冯渝杰分别研究黄巾早期的太平理想和地方士人的社会权威。政治行动不能只用起事者最初的主张解释。平乱后的兵权归属与地方秩序重建有关，朝廷名义尚存时，指挥官、地方精英和乡里已在寻求不同的安全办法。",
     handoff: "曹操取得北方优势后沿长江推进，却遇上熟悉水战的孙权部与刘备部。江上的联盟能否抵挡北军，到了赤壁见分晓。",
     neighbors: [
       { name: "凉州的军政压力", date: "公元184年后", text: "凉州几乎同时发生武装冲突，边地军队持续动员。董卓正是由这一西北军事体系进入中原，边区将领和首都权力因而直接碰到一起。" },
     ],
     read: [
+      { label: "汉代灾疫对照 · 西汉末青州旱疫", href: "../../001-disaster-governance-timeline/index.html#event/han-qingzhou-drought-epidemic-2" },
+      { label: "东汉末的疾疫、官府巡行医药与地方结社", href: "../../001-disaster-governance-timeline/index.html#event/eastern-han-epidemics-179-185" },
       { label: "黄巾起事与东汉末局", href: "../index.html#moment/yellow-turban-movement" },
       { label: "东汉地方军政怎样重组", href: "../index.html#chapter/research-eastern-han" },
     ],
     sources: [
+      { label: "《“致太平”思潮与黄巾初起动机考》", href: "https://www.xsyk021.com/fileXSYK/journal/article/xsyk/2018/5/PDF/20180513.pdf#page=1", kind: "research" },
       { label: "《后汉书·孝灵帝纪》", href: "https://zh.wikisource.org/wiki/後漢書/卷8" },
       { label: "《三国志·魏书·武帝纪》", href: "https://zh.wikisource.org/wiki/三國志/卷01" },
     ],
@@ -791,6 +1404,10 @@ window.transitionEarly = [
   {
     id: "red-cliffs-coalition",
     year: 208,
+    phase: "division",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "孙刘合作挡住曹军并延续地方自主" },
+    ],
     date: "公元208—219年",
     title: "赤壁之后，三方分据江河",
     people: ["曹操", "孙权", "刘备", "周瑜"],
@@ -810,6 +1427,7 @@ window.transitionEarly = [
       { label: "魏蜀吴怎样长期并立", href: "../index.html#chapter/research-three-kingdoms" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志·吴书·周瑜传》", href: "https://zh.wikisource.org/wiki/三國志/卷54" },
       { label: "《三国志·蜀书·先主传》", href: "https://zh.wikisource.org/wiki/三國志/卷32" },
     ],
@@ -817,6 +1435,10 @@ window.transitionEarly = [
   {
     id: "three-states-foundations",
     year: 220,
+    phase: "division",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "汉魏禅让与吴蜀立国各自重定名分" },
+    ],
     date: "220—229年",
     title: "曹魏代汉，三方由割据走向立国",
     question: "同一套汉朝名号，为什么再也不能把各地纳入一个朝廷？",
@@ -836,6 +1458,7 @@ window.transitionEarly = [
       { label: "魏、蜀汉与吴各自怎样维持统治", href: "../index.html#chapter/research-three-kingdoms" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷二《文帝纪》", href: "https://zh.wikisource.org/wiki/三國志/卷02" },
       { label: "《三国志》卷三十二《先主传》", href: "https://zh.wikisource.org/wiki/三國志/卷32" },
       { label: "《三国志》卷四十七《吴主传》", href: "https://zh.wikisource.org/wiki/三國志/卷47" },
@@ -845,6 +1468,10 @@ window.transitionEarly = [
   {
     id: "zhuge-wuzhang-grain",
     year: 234,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "蜀地运粮距离限制长期远征" },
+    ],
     date: "223—234年",
     title: "蜀汉如何维持对魏的长期用兵",
     question: "粮食运得越远，蜀汉越难把出兵变成可以长期维持的局面。诸葛亮怎样应对？",
@@ -860,10 +1487,12 @@ window.transitionEarly = [
       { name: "长江中下游的孙吴", date: "228—234年", text: "吴军在石亭击败魏军，随后孙权称帝。234年吴也出兵淮南、襄阳等方向。魏须同时调度西线和东线防务，吴则始终没有夺取合肥这一北进要点。" },
     ],
     read: [
+      { label: "五丈原附近的军士与居民", href: "../yinanping/index.html#emotion-story-guard-ancient-wuzhangyuan" },
       { label: "诸葛亮从隆中走进蜀汉丞相府", href: "../index.html#moment/zhuge-liang-shu-han" },
       { label: "诸葛亮去世后蜀汉如何运转", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷三十五《诸葛亮传》", href: "https://zh.wikisource.org/wiki/三國志/卷35" },
       { label: "《三国志》卷四十七《吴主传》", href: "https://zh.wikisource.org/wiki/三國志/卷47" },
     ],
@@ -871,6 +1500,11 @@ window.transitionEarly = [
   {
     id: "sima-gate-wei",
     year: 249,
+    phase: "handover",
+    factors: [
+      { type: "military", direction: "decline", note: "掌禁兵者能左右废立" },
+      { type: "succession", direction: "decline", note: "皇族逐渐失去接班主动权" },
+    ],
     date: "249—266年",
     title: "司马氏从掌兵到接过魏廷",
     question: "洛阳的一次夺权，如何进一步改变三国的力量对比？",
@@ -890,6 +1524,7 @@ window.transitionEarly = [
       { label: "西晋怎样接过魏的官府和军队", href: "../index.html#chapter/research-western-jin" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷九《曹爽传》", href: "https://zh.wikisource.org/wiki/三國志/卷09" },
       { label: "《晋书》卷一《宣帝纪》", href: "https://zh.wikisource.org/wiki/晉書/卷001" },
     ],
@@ -897,6 +1532,10 @@ window.transitionEarly = [
   {
     id: "shu-han-qiao-zhou-debate",
     year: 257,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "攻守同时耗费蜀地粮饷与人力" },
+    ],
     date: "250年代至263年",
     title: "蜀汉在继续北伐与保全民力之间争论",
     people: ["姜维", "谯周", "陈祗", "刘禅"],
@@ -912,9 +1551,11 @@ window.transitionEarly = [
       { name: "淮南的魏吴战线", date: "257—258年", text: "魏将诸葛诞在寿春起事，吴派军接应。魏须把兵力用于淮南，姜维据此再从西面出兵。两个战场的动向影响彼此，但寿春失守后蜀并未得到持久的外部支援。" },
     ],
     read: [
+      { label: "诸葛亮身后，蜀汉怎样守住巴蜀", href: "../yinanping/index.html#emotion-story-expansion-shu-han-successors" },
       { label: "诸葛亮去世后蜀汉怎样治理和守边", href: "../index.html#chapter/expansion-shu-han-successors" },
     ],
     sources: [
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《三国志》卷四十二《谯周传》与《仇国论》", href: "https://zh.wikisource.org/wiki/三國志/卷42" },
       { label: "《三国志》卷四十四《姜维传》", href: "https://zh.wikisource.org/wiki/三國志/卷44" },
     ],
@@ -922,6 +1563,10 @@ window.transitionEarly = [
   {
     id: "north-south",
     year: 280,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "分封宗王和授军职维系地方，继承不稳时也能调兵争中央" },
+    ],
     date: "280—290年",
     title: "西晋统一后把地方兵力交给宗室",
     people: ["司马炎", "王濬", "孙皓"],
@@ -949,6 +1594,11 @@ window.transitionEarly = [
   {
     id: "western-jin-eight-princes",
     year: 291,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "宫廷权力争夺使各地宗室先后进军" },
+      { type: "military", direction: "decline", note: "军队转而依附诸王" },
+    ],
     date: "291—316年",
     title: "西晋宗室攻守京师，中央军令逐步失效",
     people: ["晋惠帝", "贾南风", "司马玮", "刘渊"],
@@ -968,6 +1618,8 @@ window.transitionEarly = [
       { label: "渡江之后建康怎样成为都城", href: "../index.html#moment/eastern-jin-migration" },
     ],
     sources: [
+      { label: "吕春盛《东晋时期“晚渡北人”的形成及其不遇的原因》", href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4", kind: "research" },
+      { label: "Rafe de Crespigny《三国与西晋：三世纪中国史》", href: "https://researchportalplus.anu.edu.au/en/publications/the-three-kingdoms-and-western-jin-a-history-of-china-in-the-thir/", kind: "research" },
       { label: "《晋书》卷五十九《八王列传》", href: "https://zh.wikisource.org/wiki/晉書/卷059" },
       { label: "《晋书》卷一百一《刘元海载记》", href: "https://zh.wikisource.org/wiki/晉書/卷101" },
     ],
@@ -975,6 +1627,15 @@ window.transitionEarly = [
   {
     id: "yongjia-and-southward-migration",
     year: 311,
+    phase: "collapse",
+    factors: [
+      { type: "land", direction: "decline", note: "洛阳失守与迁徙使旧官府失去人口" },
+      { type: "military", direction: "decline", note: "各地军镇难以奉行共同号令" },
+    ],
+    debate: [
+      { by: "吕春盛", view: "把南迁分成数次浪潮，指出抵达时间关系到侨姓门第能否跻身东晋政治中心。", source: { label: "《东晋时期“晚渡北人”的形成及其不遇的原因》", href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4" } },
+      { by: "史念海", view: "从北方并立政权之间的战争和迁徙着眼，补足单从南渡观察永嘉乱局容易忽略的北方人口流动。", source: { label: "《十六国时期各割据霸主的迁徙人口（上篇）》", href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887" } },
+    ],
     date: "311—330年前后",
     title: "永嘉陷洛后，南迁与留在北方的人各寻新的官府和军队",
     people: ["晋怀帝", "刘聪", "司马睿", "王导", "石勒", "张宾"],
@@ -982,26 +1643,220 @@ window.transitionEarly = [
     sceneDate: "311年（西晋永嘉五年）",
     sceneTitle: "汉军攻入洛阳，晋怀帝被俘",
     scene: "《晋书》记洛阳已饥，皇帝一度想离开却未能成行。刘聪所遣军队攻入京师，晋怀帝被俘。316年晋愍帝在长安出降后，关中也不能维持晋朝中枢。城破、官署失散与各地早已发生的逃荒和避兵相叠，北方人口从多条路线迁移。",
-    rise: "永嘉之前，司马睿已经出镇江左，王导在当地争取顾荣等江南大族支持。南下者中既有能携带部曲、家人的士族，也有要找粮食和土地的普通民户。部分百姓仍留在北方，在坞壁中求自保，或者归入当时可以供应和保护他们的军政集团。",
+    rise: "永嘉之前，司马睿已经出镇江左，王导在当地争取顾荣等江南大族支持。南下者中既有能携带部曲、家人的士族，也有要找粮食和土地的普通民户。部分百姓仍留在北方，在坞壁中求自保，或者归入当时可以供应和保护他们的军政集团。西晋两京原来调得动州郡粮役，宗王战争把兵力、承运与补充的通路拆散。南下人群带着部曲、官吏经验和家族联系，留在北方的人则要寻找新的保护关系。向新的政权迁入，也须面对土地和户口重新安排。",
     choice: "司马睿在南方沿用晋号，又以侨置等办法组织部分流寓人口，并让北来士人和当地大族共同在官署任事。石勒在北方用张宾等士人办政，也以门臣祭酒等专官处理所部胡人的事务。《晋书》所记官职显示后赵曾让部分事务由不同渠道办理，地方实际合作仍随人户、城寨和军事关系变化。",
-    turn: "南方的晋廷在建康延续，侨籍给移民保留联系，实际居住地与名义辖区往后须重整。北方则在汉、前赵、后赵等政权的分合间重编部众与田户。石勒取得北方大片地区后，仍得以州郡官和旧地方关系稳定征收。",
+    turn: "南方的晋廷在建康延续，侨籍给移民保留联系，实际居住地与名义辖区往后须重整。北方则在汉、前赵、后赵等政权的分合间重编部众与田户。石勒取得北方大片地区后，仍得以州郡官和旧地方关系稳定征收。吕春盛以渡江时间说明侨姓进入江南权力中心的条件，史念海关注北方割据者对人口的迁徙。合读可见，永嘉不是一条只有北人向南的行程，谁能就地征租、给军人安家以及保护居民，决定新的地方秩序能否延续。",
     handoff: "北方多次出现依托州郡和部族军队扩大的政权。到370年，王猛与前秦要接过邺城的兵粮和官署，重做一次跨区域整合。",
     neighbors: [
       { name: "荆襄、长江下游与北方坞壁", date: "4世纪前期", text: "南渡各家能经过不同河道进入荆襄、淮南与长江下游。未南迁者也有自筑坞堡、投靠新政权和转往辽西等选择，各地史料能追踪的人群和路线不同。迁徙为两边都留下重编户籍与调度粮食的任务。" },
     ],
     read: [
+      { label: "永嘉陷洛前后的饥荒", href: "../../001-disaster-governance-timeline/index.html#event/yongjia-luoyang-famine-311" },
       { label: "读永嘉之后的移民、侨置与土断", href: "../index.html#chapter/research-medieval-migration-registers" },
       { label: "读建康开局怎样借北来与本地士人立足", href: "#opening-western-to-eastern-jin" },
     ],
     sources: [
+      { label: "吕春盛《东晋时期“晚渡北人”的形成及其不遇的原因》", href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4", kind: "research" },
       { label: "《晋书·孝怀帝纪、孝愍帝纪》·洛阳与长安失守", href: "https://zh.wikisource.org/wiki/晉書/卷005" },
       { label: "《晋书·王导传》·江左的人事与迁徙", href: "https://zh.wikisource.org/wiki/晉書/卷065" },
       { label: "《晋书·石勒载记》下·后赵的官制与地方统治", href: "https://zh.wikisource.org/wiki/晉書/卷105" },
     ],
   },
   {
+    id: "eastern-jin-wang-sima",
+    year: 317,
+    phase: "handover",
+    factors: [
+      {
+        type: "legitimacy",
+        direction: "rise",
+        note: "司马氏保留晋号以聚集官僚"
+      },
+      {
+        type: "military",
+        direction: "mixed",
+        note: "依赖王氏等家族掌握的军队守住长江"
+      }
+    ],
+    date: "317—318年",
+    title: "司马睿与王导怎样让东晋立足",
+    people: [
+      "司马睿",
+      "王导",
+      "王敦"
+    ],
+    question: "失去洛阳、长安之后，司马氏凭什么继续保住晋的名号？",
+    sceneDate: "317—318年",
+    sceneTitle: "司马睿称帝时，为什么请王导同坐",
+    scene: "《晋书》记司马睿在建康于317年称晋王，318年称帝。登位仪礼中，他邀王导同坐，王导辞谢。这个行动把双方在创业初期的相互需要呈现在百官面前。",
+    rise: "司马睿的宗室名分能会合南下旧臣；王导参与联系北来侨姓与江南本地士族，王敦等则掌实际兵力。作为新中枢的建康需要这些人通力合作。",
+    choice: "保留晋的官号与礼制，使来自各地的人有可承认的朝廷。朝廷也把政务和军事委托给能立即动员的人，并安置成批南来人口。",
+    turn: "任命可以先维持行政，兵权与人事在多家手中也带来掣肘。后来王敦举兵，说明立国时解决迫切生存的安排会在下一阶段变成君臣权力争执。",
+    handoff: "北方石勒也在重组州郡和部众；沿南北两线看旧有制度分别被谁接手。",
+    neighbors: [
+      {
+        name: "汉赵与北方诸镇",
+        date: "317—319年",
+        text: "西晋失国后，北方多个军事中心争地。南方延续晋号，不能直接重新任命这些地方的军政首领。"
+      }
+    ],
+    read: [
+      { label: "西晋旧制中的徐扬水灾巡行赈贷", href: "../../001-disaster-governance-timeline/index.html#event/jin-xuyang-flood-relief-295" },
+      {
+        label: "永嘉陷洛后，南迁与留在北方的人各寻新的官府和军队",
+        href: "#yongjia-and-southward-migration"
+      },
+      {
+        label: "赵王元年的第一批任命怎样分配军政",
+        href: "#later-zhao-shi-le-founding"
+      }
+    ],
+    sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
+      {
+        label: "《晋书·元帝纪》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷006"
+      },
+      {
+        label: "《晋书·王导传》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷065"
+      },
+      {
+        label: "吕春盛《东晋时期“晚渡北人”的形成及其不遇的原因》",
+        href: "https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=19&paper_id=66&periodicalsPage=3#page=4",
+        kind: "research"
+      }
+    ]
+  },
+  {
+    id: "later-zhao-shi-le-founding",
+    year: 319,
+    phase: "founding",
+    factors: [
+      {
+        type: "military",
+        direction: "rise",
+        note: "原有军队让石勒有独立立国的力量"
+      },
+      {
+        type: "bureaucracy",
+        direction: "rise",
+        note: "张宾及各类职官承担征租与治案"
+      }
+    ],
+    date: "319年",
+    title: "石勒称赵王与后赵的治理",
+    people: [
+      "石勒",
+      "张宾",
+      "石虎"
+    ],
+    question: "脱离汉赵的石勒，怎样把军事集团变成可以征租和治案的政权？",
+    sceneDate: "319年",
+    sceneTitle: "赵王元年的第一批任命怎样分配军政",
+    scene: "《晋书》记石勒称赵王后立社稷，任张宾主朝政，并设置经学、律学与诉讼有关的职官。史书称该政权为后赵，以区别刘氏赵。",
+    rise: "石勒已有部众与河北城镇的控制权，可从旧官僚与本军中分别任人。立国初期他下令减租并奖励耕作，把军队保护与生产恢复联系起来。张宾主持政务的同时，石勒还把禁军、诉讼和经学等事务交给不同的人。分派这些职任让各部旧成员及新归附的地方文吏都能参与，下一步须用州县农事和赋税结果检验，命令是否只在都城里有效。其中也包括钱粮。",
+    choice: "石勒既保留军府中的私人信任，又让地方治理具有可辨识的官署与规则。处理不同人群的诉讼分设职官，举措的执行效果难据传世纪传全面衡量。",
+    turn: "邺、襄国等北方中心互争，王权可凭军事胜利扩张。石虎的兵权和后来接班争斗说明，已有官署也难独立约束军中竞争。北方政权搬移人口来补城镇和军需，也给原来的乡里带来劳力流失。史念海追踪各并立政权的人口更动；把这一视角和石勒的任官记录对照，可读出一套能动员兵马的机关与地方生计之间如何互相牵制。城外的驻军未必同时更换了效忠对象。",
+    handoff: "往后读石虎死后的争位，再看冉闵政权为何不到数年便失去邺城。",
+    neighbors: [
+      {
+        name: "刘曜的赵",
+        date: "319年后",
+        text: "石勒与刘曜各据一方，继承的是汉赵瓦解后不同的军队与属地。"
+      }
+    ],
+    read: [
+      {
+        label: "司马睿称帝时，为什么请王导同坐",
+        href: "#eastern-jin-wang-sima"
+      },
+      {
+        label: "邺城里的诏令，为什么不能让分裂的旧军重新听命",
+        href: "#ran-wei-later-zhao-collapse"
+      }
+    ],
+    sources: [
+      { label: "史念海《十六国时期各割据霸主的迁徙人口》", href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887", kind: "research" },
+      {
+        label: "《晋书·石勒载记上》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷104"
+      },
+      {
+        label: "《晋书·石勒载记下》",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷105"
+      }
+    ]
+  },
+  {
+    id: "ran-wei-later-zhao-collapse",
+    year: 350,
+    phase: "collapse",
+    factors: [
+      {
+        type: "succession",
+        direction: "decline",
+        note: "石虎死后多方争位，中央命令失去共同承认"
+      },
+      {
+        type: "military",
+        direction: "decline",
+        note: "邺城与各地驻军互不统属"
+      }
+    ],
+    date: "349—352年，本段系于350年",
+    title: "冉闵与后赵瓦解",
+    people: [
+      "冉闵",
+      "石虎",
+      "石祗",
+      "慕容恪"
+    ],
+    question: "石虎死后能夺到邺城的人，为什么不能接住后赵的地方军政？",
+    sceneDate: "349—352年，本段系于350年",
+    sceneTitle: "邺城里的诏令，为什么不能让分裂的旧军重新听命",
+    scene: "石虎死后，后赵宫廷更立主君。冉闵控制邺城中的权力，发布针对特定人群的杀戮命令，随后在350年称帝改建魏。相关伤亡数字取自后出的纪传，难以独立核实。",
+    rise: "冉闵可以依靠邺城部分部队与官署，后赵各地驻军仍分属不同首领，石祗等另据要地。效忠关系随旧朝继承冲突快速断裂。后赵旧制还有仓储、州县和能够继续作战的人，接手者却无力同时调动诸镇。邺城内部的争权使人群身份变成生死边界；被赶离、失去保护或转入其他军镇的居民也不能照原来办法纳租与生产。原有官吏的任命也随争位而不断重来。",
+    choice: "冉闵试图以武力集中邺城和周边军权。针对族群的暴力加剧恐惧与离散，不能给各地军镇提供可继续共事的规则。",
+    turn: "冉魏很快被前燕击败，华北重新出现多个争夺者。沿人口迁徙看，官署缺人、田地失去劳力和旧军事联盟破裂共同影响地方秩序。《晋书》的成书年代和叙述立场限制了对伤亡的精确复原。史念海从北方人口的长期重组来分析并立政权。对照两种材料可以追问，军政接手若只解决都城归属，稳定附近州郡所需的役粮与服从为什么仍无法持续。",
+    handoff: "接到淝水前后的重组，比较前燕、前秦和东晋动员的不同条件。",
+    neighbors: [
+      {
+        name: "辽西的前燕",
+        date: "350—352年",
+        text: "慕容氏军队进入河北，352年击败冉闵。邺城及其周边的统属再次转移。"
+      }
+    ],
+    read: [
+      {
+        label: "赵王元年的第一批任命怎样分配军政",
+        href: "#later-zhao-shi-le-founding"
+      },
+      {
+        label: "淝水之战维持南北并立",
+        href: "#fei-river-south-survives"
+      }
+    ],
+    sources: [
+      { label: "《晋书·石勒载记下》", href: "https://zh.wikisource.org/zh-hant/晉書/卷105" },
+      {
+        label: "《晋书·石季龙载记下》·冉闵",
+        href: "https://zh.wikisource.org/zh-hant/晉書/卷107"
+      },
+      {
+        label: "史念海《十六国时期各割据霸主的迁徙人口》",
+        href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887",
+        kind: "research"
+      }
+    ]
+  },
+  {
     id: "former-qin-takes-ye",
     year: 370,
+    phase: "peak",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "王猛接收前燕州郡并选用关东官吏" },
+    ],
     date: "369—376年",
     title: "前秦接收前燕，从关中政权变成北方强国",
     people: ["苻坚", "王猛", "慕容垂", "桓温"],
@@ -1009,9 +1864,9 @@ window.transitionEarly = [
     sceneDate: "370年",
     sceneTitle: "王猛军进入邺，前燕州郡转入前秦",
     scene: "前燕向东晋和前秦两边应付时，前秦名臣王猛率军东进，进而攻入邺城。《资治通鉴》把这一行动接在前燕向前秦求援、拒绝兑现割地以及前燕将领慕容垂奔秦之后。秦接过的不只是一座都城，还包括原属燕的州县和军队。",
-    rise: "桓温自东晋率军北上进攻前燕，一度逼近邺的腹地。燕向秦求援并许割虎牢以西之地。东晋退军后，燕方拒绝交地，秦与燕维持的短期合作随即中止。",
+    rise: "桓温自东晋率军北上进攻前燕，一度逼近邺的腹地。燕向秦求援并许割虎牢以西之地。东晋退军后，燕方拒绝交地，秦与燕维持的短期合作随即中止。苻坚、王猛原有的关中官府和军队能从西侧推进，但接收河北需要当地旧官与降兵继续办事。把人迁入都城周边能够补户、守备，也让原先依靠迁民生产的地区承受损失。统治的各道命令不能仅由一个军府处理。",
     choice: "《资治通鉴》记王猛劝苻坚援燕，理由是晋若占据河北，秦在关中将面临更强的对手。救援可以阻止对手先得州郡，燕退敌后不履约，又让秦有了转向东进的理由。",
-    turn: "吞并前燕使前秦取得关东人口和税粮。后来前秦又把前凉、代等政权纳入势力范围，旧军队和地方领袖仍保有原来的关系与地盘。朝廷向南出兵时，必须让新旧各支部队共同服从指挥。",
+    turn: "吞并前燕使前秦取得关东人口和税粮。后来前秦又把前凉、代等政权纳入势力范围，旧军队和地方领袖仍保有原来的关系与地盘。朝廷向南出兵时，必须让新旧各支部队共同服从指挥。扩张的速度高于把旧政权部众变成能从一处发令的军队所需的时间。史念海把十六国迁徙作为共同现象研究；在前秦案例中，可把任用降官和迁徙人口看成维持统治的办法，也要追问各支军队有没有长久合作的理由。",
     handoff: "前秦扩大后有能力召集多地军队南下。淝水一败，原来归附的地方力量还能不能留在同一个朝廷之下，才真正受到考验。",
     neighbors: [
       { name: "建康和桓温的北伐", date: "369年", text: "东晋将领桓温试图扩大在黄河以南的控制，战事把建康、邺和关中拉到一起。撤退后，东晋没能接管前燕土地，原来多方并立的局势反而转向前秦做大。" },
@@ -1020,6 +1875,7 @@ window.transitionEarly = [
       { label: "东晋和十六国怎样接收州县与人口", href: "../index.html#chapter/research-eastern-jin-and-sixteen" },
     ],
     sources: [
+      { label: "史念海《十六国时期各割据霸主的迁徙人口》", href: "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/6366b5fe785983148d2bccbfa008b887", kind: "research" },
       { label: "《资治通鉴》卷一〇二《晋纪》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷102" },
       { label: "《晋书》卷一一三《苻坚载记》", href: "https://zh.wikisource.org/wiki/晉書/卷113" },
     ],
@@ -1027,6 +1883,10 @@ window.transitionEarly = [
   {
     id: "fei-river-south-survives",
     year: 383,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "mixed", note: "前秦远征受挫，江南依托自己的驻军继续立足" },
+    ],
     date: "公元317—420年",
     title: "淝水之战维持南北并立",
     people: ["苻坚", "谢玄"],
@@ -1054,6 +1914,11 @@ window.transitionEarly = [
   {
     id: "liu-yu-southern-song",
     year: 420,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "rise", note: "依托平乱与北伐积累的声望接管建康" },
+      { type: "fiscal", direction: "rise", note: "免除旧欠以安定接收地区" },
+    ],
     date: "404—420年",
     title: "东晋的武将重组江南，刘宋开启南朝",
     question: "一位奉命恢复晋室的武将，为什么最终能够取代它？",
@@ -1081,6 +1946,11 @@ window.transitionEarly = [
   {
     id: "northern-wei-unifies-north",
     year: 439,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "镇戍与归附部落供兵，各地服役待遇有别" },
+      { type: "land", direction: "mixed", note: "宗主督护有利于先动员但不便核户" },
+    ],
     date: "429—465年及其后",
     title: "北魏接管河西，刘宋北伐受挫，南北各自整合",
     people: ["拓跋焘", "沮渠牧犍", "崔浩", "李顺", "刘义隆", "王玄谟", "刘骏", "戴法兴", "巢尚之"],
@@ -1113,8 +1983,74 @@ window.transitionEarly = [
     ],
   },
   {
+    id: "southern-qi-replaces-song",
+    year: 479,
+    phase: "handover",
+    factors: [
+      {
+        type: "legitimacy",
+        direction: "rise",
+        note: "利用禅让仪节维持官号与命令的衔接"
+      },
+      {
+        type: "military",
+        direction: "mixed",
+        note: "旧边将稳定防线，军镇仍控制各自部曲"
+      }
+    ],
+    date: "479年",
+    title: "南齐代刘宋",
+    people: [
+      "萧道成",
+      "刘准",
+      "褚渊"
+    ],
+    question: "夺取建康宫城与接住南朝州郡，是怎样连续发生的两件事？",
+    sceneDate: "479年",
+    sceneTitle: "萧道成在南郊即位，刘宋的边将和县吏听谁指挥",
+    scene: "《南齐书》记萧道成于479年在南郊即位。宋顺帝刘准退位之后，许多州县和边镇仍要照常征粮、发饷、迎拒北方军队。",
+    rise: "萧道成已有多年统军和处置朝政的经验，也获得褚渊等旧臣合作。掌握宫城为禅位提供条件，沿用旧官署才使命令能走出都门。",
+    choice: "新朝继续任用部分宋臣，并在面临淮泗、寿阳一线战事时调动原有州镇，按史书记载也对战乱后人口作赈济与减免。",
+    turn: "禅让提供一套官员可沿用的名义程序，军权与宗室间的继承难题继续存在。南齐晚期又有藩镇领兵进入建康。",
+    handoff: "到502年看出自同一宗族网络的萧衍怎样取代南齐。",
+    neighbors: [
+      {
+        name: "北魏的淮泗攻势",
+        date: "479—480年",
+        text: "南齐立国之初，北魏从淮泗方向施压；齐廷调州镇前线兵力，并安抚边民。"
+      }
+    ],
+    read: [
+      { label: "南齐建都后 · 建康水灾与市场", href: "../../001-disaster-governance-timeline/index.html#event/southern-qi-capital-flood-market-487" },
+      { label: "南齐吴兴与义兴赈粮", href: "../../001-disaster-governance-timeline/index.html#event/southern-qi-wuxing-grain-relief-488" },
+      {
+        label: "东晋的武将重组江南，刘宋开启南朝",
+        href: "#liu-yu-southern-song"
+      },
+      {
+        label: "同是萧氏，萧衍为何从襄阳起兵又另立国号",
+        href: "#liang-wu-early-reign"
+      }
+    ],
+    sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
+      {
+        label: "《南齐书·高帝纪下》",
+        href: "https://zh.wikisource.org/zh-hant/南齊書/卷2"
+      },
+      {
+        label: "《梁书·武帝纪中》",
+        href: "https://zh.wikisource.org/zh-hant/梁書/卷02"
+      }
+    ]
+  },
+  {
     id: "northern-wei-luoyang",
     year: 493,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "mixed", note: "迁洛和田户改制加强中原治理，也拉开朝廷与部分旧军镇的距离" },
+    ],
     date: "公元439—535年",
     title: "北魏从平城走向洛阳，又分为两魏",
     people: ["北魏孝文帝", "元羽", "拓跋珪"],
@@ -1134,13 +2070,78 @@ window.transitionEarly = [
       { label: "北魏分裂到北周统一", href: "../index.html#chapter/research-northern-split-courts" },
     ],
     sources: [
+      { label: "Scott Pearce《北魏：东亚的新型帝国》", href: "https://academic.oup.com/book/46157", kind: "research" },
       { label: "《魏书·高祖纪》下", href: "https://zh.wikisource.org/wiki/魏書/卷7下" },
       { label: "中国国家博物馆藏元羽墓志", href: "https://www.chnmuseum.cn/zp/zpml/csp/202008/t20200825_247268.shtml" },
     ],
   },
   {
+    id: "liang-wu-early-reign",
+    year: 502,
+    phase: "founding",
+    factors: [
+      {
+        type: "bureaucracy",
+        direction: "rise",
+        note: "重用旧官署与官僚使日常事务继续"
+      },
+      {
+        type: "military",
+        direction: "mixed",
+        note: "依靠边镇军事力量开国，地方统兵仍需协调"
+      }
+    ],
+    date: "502年起，天监时期",
+    title: "萧衍立梁与早年的整顿",
+    people: [
+      "萧衍",
+      "萧宝融"
+    ],
+    question: "新朝怎样把守边军将的胜利转成州县日常治理？",
+    sceneDate: "502年起，天监时期",
+    sceneTitle: "同是萧氏，萧衍为何从襄阳起兵又另立国号",
+    scene: "《梁书·武帝纪》载萧衍在南郊告天，取代齐和帝萧宝融。他此前凭雍州军和盟友进入建康，以天监为年号设置新朝任命。",
+    rise: "梁接收了南齐的州郡、士族官僚与长江沿线守军。建元和诏令使官吏知道向谁请命、领俸与核案，战争后的人口和税收恢复还要逐地处理。建康需要把兵饷、审案和地方章奏继续办下去，朝廷先有可以调用的官署、人员与州镇粮道，才可能逐项处理新秩序。初年重审和颁布律令，能向各州说明案件如何送审，也要看地方能否按要求落实。这也是开国的成本。",
+    choice: "萧衍通过赦免、任官与礼制建设确认新秩序，并继续经营淮汉边防。频繁动员和既有门第会限制政令触及的人群。",
+    turn: "梁长期维持江南政权，立国时依赖宗室与军镇的安排也需要不断协调。日后收纳侯景，会直接考验中央能否控制归附的外来军队。刘宋、南齐与梁的更替显示，掌兵者进入建康的速度，与地方民户就承认新政令所需的时间不同。综合南朝研究可比较同一区域的军镇和官署怎样支撑数次开局；供给关系迟迟未统一，极端危机时会重新考验宗王间协作。",
+    handoff: "向侯景之乱读梁的晚期，检验曾帮助开国的区域军政关系如何变化。",
+    neighbors: [
+      {
+        name: "北魏",
+        date: "六世纪初",
+        text: "梁与北魏在淮汉争夺要地，南朝更替后边镇不能等朝内稳定才布置防卫。"
+      }
+    ],
+    read: [
+      {
+        label: "萧道成在南郊即位，刘宋的边将和县吏听谁指挥",
+        href: "#southern-qi-replaces-song"
+      },
+      {
+        label: "侯景之乱折断梁廷，陈霸先在江南崛起",
+        href: "#liang-chen-yuxin"
+      }
+    ],
+    sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
+      {
+        label: "《梁书·武帝纪中》",
+        href: "https://zh.wikisource.org/zh-hant/梁書/卷02"
+      },
+      {
+        label: "《南齐书·高帝纪下》",
+        href: "https://zh.wikisource.org/zh-hant/南齊書/卷2"
+      }
+    ]
+  },
+  {
     id: "northern-wei-six-garrisons",
     year: 524,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "边镇缺粮与待遇失衡使旧驻军失序" },
+      { type: "land", direction: "decline", note: "降户与流民改投各军政集团" },
+    ],
     date: "523—534年",
     title: "六镇起事与流民重组把北魏拖入两套军政秩序",
     people: ["破六韩拔陵", "阿那瓌", "魏兰根", "高欢", "宇文泰"],
@@ -1148,9 +2149,9 @@ window.transitionEarly = [
     sceneDate: "约523—524年（沃野起事）",
     sceneTitle: "破六韩拔陵在沃野聚众，北魏朝廷不得不借兵",
     scene: "北魏边镇连续出现冲突。沃野镇人破六韩拔陵聚众，其他地方也有人响应。朝廷多次遣军，后来柔然可汗阿那瓌协助击败起事者。把朝廷、镇民和草原盟友放在一起看，才能解释边防上的动乱为何又需要原先的防守对象来处理。",
-    rise: "北部军镇曾是平城的防线。迁都后，洛阳更靠近中原州县，北边仍要驻军。《北齐书》记魏兰根在北魏末指出，早期守镇有人受重用，后来一部分镇民被列为府户，服役沉重，婚姻与仕进地位也有变化。他建议把军镇改为州县，让府户转为普通编户，朝廷当时没有采纳。粮食不足、军役负担与柔然南下又同时施压。",
+    rise: "北部军镇曾是平城的防线。迁都后，洛阳更靠近中原州县，北边仍要驻军。《北齐书》记魏兰根在北魏末指出，早期守镇有人受重用，后来一部分镇民被列为府户，服役沉重，婚姻与仕进地位也有变化。他建议把军镇改为州县，让府户转为普通编户，朝廷当时没有采纳。粮食不足、军役负担与柔然南下又同时施压。北魏初以边镇防御草原，守边人群的军役和待遇曾是统治资源。中枢转到洛阳以后，原有供养与地位问题更难随着朝廷迁移一并解决。",
     choice: "北魏朝廷可以继续派兵，也可调整镇民去处并借柔然力量。单靠官军未能迅速平息动乱，阿那瓌介入减轻了当下压力。安置降户和流民时，能给饭吃、能组织兵伍的人，又会取得新的支持。",
-    turn: "朝廷把部分镇民迁往河北就食，新的起事仍出现。迁移中的兵民成为多个军政集团可争取的人力。高欢后来控制东部，宇文泰经营关中，534年前后北魏分裂，早先的边防难题变成了两套朝廷的竞争。",
+    turn: "朝廷把部分镇民迁往河北就食，新的起事仍出现。迁移中的兵民成为多个军政集团可争取的人力。高欢后来控制东部，宇文泰经营关中，534年前后北魏分裂，早先的边防难题变成了两套朝廷的竞争。Pearce把北魏视为内亚军事传统与定居行政结合的政权。兵员来自边、都城向南移动，两者不能脱节。镇民改投其他部队后，选择效忠对象的能力进入地方重组，旧官署难靠换一个君主把失去的军队和户口集中回来。",
     handoff: "边镇失序改变了北方的人口与军队分布。东、西两方形成新的国家后，南朝梁的内乱又让他们有机会争夺长江沿线。",
     neighbors: [
       { name: "漠北柔然", date: "523—525年", text: "柔然在草原供给紧张时一度南下，随后又应北魏要求出兵。阿那瓌有自己的部众供养和边境利益。北魏可在一次战役中得到帮助，长期守边仍须自己承担。" },
@@ -1161,6 +2162,7 @@ window.transitionEarly = [
       { label: "北齐、北周如何承接两套军政组织", href: "../index.html#chapter/research-northern-split-courts" },
     ],
     sources: [
+      { label: "Scott Pearce《北魏：东亚的新型帝国》", href: "https://academic.oup.com/book/46157", kind: "research" },
       { label: "《资治通鉴》卷一百四十九《梁纪五》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷149" },
       { label: "《资治通鉴》卷一百五十《梁纪六》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷150" },
       { label: "《北齐书·魏兰根传》·改镇立州、府户转为编户的建议", href: "https://zh.wikisource.org/wiki/北齊書/卷23" },
@@ -1169,6 +2171,10 @@ window.transitionEarly = [
   {
     id: "liang-chen-yuxin",
     year: 554,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "侯景及诸王争兵使建康和江陵先后失守" },
+    ],
     date: "548—557年",
     title: "侯景之乱折断梁廷，陈霸先在江南崛起",
     question: "都城失守之后，地方将领与邻近政权怎样竞争旧朝留下的人口、据点和名分？",
@@ -1176,9 +2182,9 @@ window.transitionEarly = [
     sceneTitle: "庾信奉命使西魏，江陵失守后留在北方",
     people: ["庾信", "侯景", "萧绎", "陈霸先"],
     scene: "梁元帝萧绎派文学侍臣庾信出使西魏。使行期间，西魏攻破梁廷所在的江陵，庾信此后长期留在北方，后来写下《哀江南赋》。他经历的出使、滞留和改仕，让人看见政权之亡怎样改变一个人的行止，以及知识和文书怎样随着人跨过边界。",
-    rise: "萧衍建立梁后经营江南数十年。548年，原从北方来降的侯景起兵，次年攻陷建康台城。梁宗室和地方武装各自掌握兵力，合力消灭侯景以后，仍在争夺江陵和长江下游的控制权。",
+    rise: "萧衍建立梁后经营江南数十年。548年，原从北方来降的侯景起兵，次年攻陷建康台城。梁宗室和地方武装各自掌握兵力，合力消灭侯景以后，仍在争夺江陵和长江下游的控制权。梁室尚有江陵等地区的军队和官员，建康失守却暴露了分地统治下的协调问题。宗王各须保住当地兵和粮，在救援中能投入多少亦各有限。对新掌兵者来说，接住建康不等于接住长江上游的资源。",
     choice: "梁廷收纳侯景时，可借他的部众扩大在淮北的影响。后来东魏愿再通好，还可能归还被俘的梁宗室。侯景担心自己被交回北方，反对议和。萧衍希望恢复边境安定，两个判断却把他们推向对立。",
-    turn: "江陵被西魏攻取时，陈霸先等控制着建康一带。陈霸先随后击败政敌并抵御北齐越江，557年取代萧梁立陈。江南又有朝廷可以调度州县，但荆襄、巴蜀等地的形势已发生变化。",
+    turn: "江陵被西魏攻取时，陈霸先等控制着建康一带。陈霸先随后击败政敌并抵御北齐越江，557年取代萧梁立陈。江南又有朝廷可以调度州县，但荆襄、巴蜀等地的形势已发生变化。南朝政治的长时段研究可把侯景围城、西魏进入江陵和陈霸先掌握下游分开。几场战事先后改变了地方的输纳对象；梁的官号尚有人继承时，朝廷取用粮仓、任命守将和控制水路的范围已经向不同方面分割。",
     handoff: "陈在建康立国，江北的北齐、西魏也正重订联盟与边界。接下来，是继承西魏的北周先把北方两部分合起来。",
     neighbors: [
       { name: "关中的西魏与江陵", date: "553—557年", text: "西魏先取益州，又遣军攻陷江陵，并扶植梁宗室萧詧经营当地。随着西魏被北周取代，原属梁的上游据点已经进入关中政权的体系。" },
@@ -1188,6 +2194,7 @@ window.transitionEarly = [
       { label: "东西魏分立与北周的扩展", href: "../index.html#chapter/research-northern-split-courts" },
     ],
     sources: [
+      { label: "《剑桥中国史·南朝》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-dynasties/73046E25FE5260872C600D4E325DF02B", kind: "research" },
       { label: "《梁书》卷五十六《侯景传》", href: "https://zh.wikisource.org/wiki/梁書/卷56" },
       { label: "《资治通鉴》卷一六一所载梁与东魏议和", href: "https://zh.wikisource.org/wiki/資治通鑑_(四庫全書本)/卷161" },
       { label: "中国社会科学网《南北分野的文学地理学与审美的文化记忆》", href: "https://www.cssn.cn/wx/wx_tpxw/202503/t20250310_5856694.shtml" },
@@ -1196,6 +2203,10 @@ window.transitionEarly = [
   {
     id: "northern-zhou-defeats-qi",
     year: 577,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "关中军府支持北周接手北齐州县" },
+    ],
     date: "557—581年",
     title: "北周灭北齐，隋从扩大的北方政权起家",
     question: "北朝怎样从东西对峙走向统一，隋又继承了哪些兵力和地盘？",
@@ -1215,6 +2226,7 @@ window.transitionEarly = [
       { label: "看隋越长江灭陈前后的疆域图", href: "../geography/index.html#chapter/sui-reunion" },
     ],
     sources: [
+      { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82", kind: "research" },
       { label: "《周书》卷六《武帝纪下》", href: "https://zh.wikisource.org/wiki/周書/卷06" },
       { label: "《北齐书》卷十二《文宣四王传》", href: "https://www.shidianguji.com/book/CADAL01027542/chapter/1l47vyawivbwr" },
     ],
@@ -1222,6 +2234,10 @@ window.transitionEarly = [
   {
     id: "sui-conquers-chen",
     year: 589,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "整合南北官署、田户与赋役办法" },
+    ],
     date: "公元581—604年",
     title: "隋建立，南北再度合并",
     people: ["杨坚", "韩擒虎", "杨广", "陈叔宝"],
@@ -1229,9 +2245,9 @@ window.transitionEarly = [
     sceneDate: "公元589年",
     sceneTitle: "韩擒虎渡江进入建康",
     scene: "《隋书》记隋军分路渡江，韩擒虎从采石方向逼近建康，陈的防守瓦解。陈叔宝被擒后，国都和朝廷转手。长江曾使南北两边可以长期并立，隋军能够同时迫近多个江口时，它也成为几路兵力相互接应的水道。",
-    rise: "两魏分立后，西魏的军政组织由北周接承。北周于577年灭北齐，杨坚在北周掌权后于581年立隋，整合北方财政和兵员，再以杨广等统率多路军队。",
+    rise: "两魏分立后，西魏的军政组织由北周接承。北周于577年灭北齐，杨坚在北周掌权后于581年立隋，整合北方财政和兵员，再以杨广等统率多路军队。隋有北朝积攒的官吏、军队和关中中枢，要进入江南则要让分路军队能会合并接续运输。胜利后使用南朝既有的地方人员及钱粮渠道，是接收大片新地的现实选择。也要让当地赋粮负担仍能继续。",
     choice: "杨坚接过北方各地的户口和军队后，才有条件同时从不同方向渡江。多路出兵让陈军难把江防集中在一处，隋也得为各路安排运输和粮食。能同时供给几支军队，是隋决定灭陈的现实条件。",
-    turn: "灭陈之后，人口、户籍、赋役和官署须重新编入同一朝廷。南北连接更紧，跨区调粮和建都也需要更能承受大宗物资的交通。",
+    turn: "灭陈之后，人口、户籍、赋役和官署须重新编入同一朝廷。南北连接更紧，跨区调粮和建都也需要更能承受大宗物资的交通。Wright认为隋重新统一后奠定唐沿用的制度。可以从江南官府在战后继续办事与新朝跨区调役两面看见这一点。合并以后仍需协调各地户籍、兵役、交通和征纳；新的统一范围越广大，调度失当时承担代价的地区也越多。",
     handoff: "渡江结束了陈朝，日常治理却要让两岸钱粮持续往返。下一段看隋怎样把旧河道接成更长的运粮线。",
     neighbors: [
       { name: "东突厥与隋北界", date: "公元580年代", text: "隋初既要防突厥南下，也要准备南征。周旋于草原各部之间、加强北方防御，是能集中军力渡江的条件之一。" },
@@ -1240,6 +2256,7 @@ window.transitionEarly = [
       { label: "杨坚建隋并结束南北长期对峙", href: "../index.html#chapter/research-sui-reunification" },
     ],
     sources: [
+      { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82", kind: "research" },
       { label: "《隋书·高祖纪》下", href: "https://zh.wikisource.org/wiki/隋書/卷02" },
       { label: "《隋书·韩擒虎传》", href: "https://zh.wikisource.org/wiki/隋書/卷52" },
       { label: "中国国家博物馆隋唐五代展厅", href: "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail6.html" },
@@ -1248,6 +2265,10 @@ window.transitionEarly = [
   {
     id: "sui-early-tang",
     year: 605,
+    phase: "peak",
+    factors: [
+      { type: "transport", direction: "mixed", note: "开河扩大转运能力，也使土木和远征征发集中" },
+    ],
     date: "公元605—613年",
     title: "运河扩张与隋末征发压力",
     people: ["杨广", "李渊"],
@@ -1255,18 +2276,21 @@ window.transitionEarly = [
     sceneDate: "公元605年",
     sceneTitle: "通济渠把洛阳、黄河和淮河接起来",
     scene: "隋炀帝杨广下令营建东京洛阳，同年调发河南诸郡人力开通济渠。《隋书》记下两段水路，一段让谷水、洛水接上黄河，一段从板渚引黄河水通向淮河。新渠同已有河道接续后，船队和物资可以跨越更多地区，沿途州县也要担起征夫、施工和维持航行的差役。",
-    rise: "隋灭陈后逐步把南北户口与税粮纳入同一个朝廷。新渠使粮食能调往洛阳及北方，造船、开河、维护要跨州县持续征发。",
+    rise: "隋灭陈后逐步把南北户口与税粮纳入同一个朝廷。新渠使粮食能调往洛阳及北方，造船、开河、维护要跨州县持续征发。连接不同河段的工役能把既有水路接到朝廷要使用的主线，但需要征工、维护沿线闸堰及仓站。役夫离开本地会减少农业和家庭可用的劳力；工程跨地完成后，收益又可以被另一个政权接手。工程同时改变了各段河道的公私营运。",
     choice: "杨广先扩大可以把江淮物资运到洛阳的水路，再调动同一套地方征发资源用于远征。水路长久有利于转运，开渠、维护和连续征兵却在短期争用同一批劳力和粮食。",
-    turn: "工程、营建都城和征高句丽接连动员。运河既把各地人力、钱粮集中起来，也使黎阳等节点承担了越来越多的供给任务。",
+    turn: "工程、营建都城和征高句丽接连动员。运河既把各地人力、钱粮集中起来，也使黎阳等节点承担了越来越多的供给任务。研究隋统一与唐朝制度时，Wright强调新朝对旧基业的继承。从这个角度看，工程投运和王朝维持是两个时间尺度。运河帮助长途运输，朝廷仍要处理征用的时机、回报与供给，人力无法因有了新通道就无限增加。",
     handoff: "水运使隋廷能在辽东连续集结兵粮，补给也依赖少数河港和粮仓。到613年，黎阳的一场起事就让皇帝在前线改了计划。",
     neighbors: [
       { name: "高句丽抵挡隋军", date: "公元612—614年", text: "高句丽依托辽东和朝鲜半岛北部城防同隋军周旋。隋几次向东北用兵，庞大的征调与战争损失让国内已经吃紧的州县更难维持。" },
     ],
     read: [
+      { label: "大运河之前 · 隋文帝分道巡察水利", href: "../../001-disaster-governance-timeline/index.html#event/sui-watercourse-survey-598" },
+      { label: "水工怎样维持长期运行", href: "../../002-craft-timeline/craft/society.html#trail-water" },
       { label: "隋怎样重新统一南北", href: "../index.html#chapter/research-sui-reunification" },
       { label: "唐初到盛唐怎样组织两京和地方", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82", kind: "research" },
       { label: "《隋书》卷三《炀帝纪上》", href: "https://zh.wikisource.org/wiki/隋書/卷03" },
       { label: "《隋书》卷八十一《东夷传》", href: "https://zh.wikisource.org/wiki/隋書/卷81" },
       { label: "《旧唐书》卷一九九上《东夷传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷199上" },
@@ -1275,6 +2299,15 @@ window.transitionEarly = [
   {
     id: "sui-liyang-rupture",
     year: 613,
+    phase: "collapse",
+    factors: [
+      { type: "transport", direction: "decline", note: "近畿军粮节点失守迫使远征撤回" },
+      { type: "military", direction: "decline", note: "外线与腹地争用同一批兵粮" },
+    ],
+    debate: [
+      { by: "Arthur F. Wright", view: "强调隋的统一重建为唐留下制度基础，可以将国号的速亡与行政制度的延续分开理解。", source: { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82" } },
+      { by: "Shao-yun Yang", view: "从东亚国际关系与高句丽战事切入，把连续征战的人力代价和国内反抗相联系，并追踪东突厥在隋唐之际的作用。", source: { label: "《初唐中国与世界》", href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5" } },
+    ],
     date: "612—617年",
     title: "前线与腹地争用兵粮，隋朝的动员秩序破裂",
     people: ["杨广", "杨玄感", "李密"],
@@ -1282,18 +2315,20 @@ window.transitionEarly = [
     sceneDate: "613年",
     sceneTitle: "杨玄感在黎阳举兵，隋军从辽东撤回",
     scene: "杨广再次出兵高句丽时，让杨玄感督运黎阳的军粮。杨玄感从这个粮运节点举兵，和李密等人商议去向，继而攻向洛阳。《隋书》在同一段纪事中写到辽东撤军与调兵平乱。朝廷原先用于远征的指挥和运输力量，很快要回头应付腹地。",
-    rise: "612年的远征遭到挫折，高句丽仍控制辽东与半岛北部的主要防守据点。隋继续征发兵员和运输劳力，下一次远征能否维持取决于中原仓储能否按时供给。",
+    rise: "612年的远征遭到挫折，高句丽仍控制辽东与半岛北部的主要防守据点。隋继续征发兵员和运输劳力，下一次远征能否维持取决于中原仓储能否按时供给。北方运粮通道、公仓和征发体系原为增强统一军政所建。连续征战同时需要粮、马和远征劳力，后方可以备用的人越来越少。黎阳之所以成为争夺点，在于谁握住仓与路就有机会收拢已脱离官府的人马。",
     choice: "《隋书》记李密提出过切断辽东归路、先取关中等方案。杨玄感选择近取洛阳，可从距离、仓储与都城名义理解这项取舍。杨广撤军则要先应对洛阳失守的风险。",
-    turn: "杨玄感很快战败，朝廷一时仍能派兵平乱。此后各地起事和地方武装继续壮大，州县供给越来越难统一调度。617年李渊入长安时，皇帝已在江都，原有官署开始接受不同政治中心的命令。",
+    turn: "杨玄感很快战败，朝廷一时仍能派兵平乱。此后各地起事和地方武装继续壮大，州县供给越来越难统一调度。617年李渊入长安时，皇帝已在江都，原有官署开始接受不同政治中心的命令。Yang把高句丽战事的人员代价和国内反抗相联系，Wright关注统一留下的制度。后者有助解释隋政权失效后，唐还能从官仓、关隘和旧官吏起步；保存下来的制度要由能够重新组织服役的人才可运行。",
     handoff: "隋的名号仍在，长安、洛阳和江都却有不同的人发令。下一段从李渊在太极殿即位，读唐朝怎样接收其中一部分旧秩序。",
     neighbors: [
       { name: "辽东和高句丽", date: "612—614年", text: "高句丽凭借城防和长期作战承受隋的连续进攻，守住主要领地。隋廷一边调粮赴辽东，一边应对洛阳危局，原来隔开的边境和腹地被同一批兵员、物资牵在一起。" },
     ],
     read: [
+      { label: "粮食收发点怎样交接并记账", href: "../../002-craft-timeline/craft/technique-ledger.html#log-grain" },
       { label: "隋代运河与南北征发", href: "../index.html#moment/sui-grand-canal" },
       { label: "隋朝统一后的户口和军政", href: "../index.html#chapter/research-sui-reunification" },
     ],
     sources: [
+      { label: "《剑桥中国史·隋代》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sui-dynasty-581617/5A2EC762FFB0E26FDB1462DF7CB5BA82", kind: "research" },
       { label: "《隋书》卷四《炀帝纪下》", href: "https://zh.wikisource.org/wiki/隋書/卷04" },
       { label: "《隋书》卷七〇《杨玄感传》", href: "https://zh.wikisource.org/wiki/隋書/卷70" },
       { label: "《资治通鉴》卷一八二《隋纪》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷182" },
@@ -1302,6 +2337,11 @@ window.transitionEarly = [
   {
     id: "li-yuan-founds-tang",
     year: 618,
+    phase: "founding",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "利用关中旧官署安定州县" },
+      { type: "military", direction: "rise", note: "重组军队并吸纳地方归附" },
+    ],
     date: "617—626年",
     title: "李渊从接管关中走向唐朝立国",
     people: ["李渊", "杨侑", "李世民", "窦建德"],
@@ -1309,15 +2349,16 @@ window.transitionEarly = [
     sceneDate: "618年",
     sceneTitle: "李渊在太极殿即位，命州县改换官名",
     scene: "隋恭帝杨侑交出玺绶后，李渊在长安太极殿即位。《旧唐书》记下同日的几项命令，包括改元武德、大赦以及罢郡为州、太守改称刺史。洛阳的留守官此时又拥立了一位隋宗室。长安已经换了朝廷，长安之外还有不同的人在发号施令。",
-    rise: "李渊以太原为起点，617年进入长安，拥立杨侑并控制朝政。江都兵变后，隋帝杨广遇害。李渊正式改国号，并让新官员接过长安原有的中枢事务。",
+    rise: "李渊以太原为起点，617年进入长安，拥立杨侑并控制朝政。江都兵变后，隋帝杨广遇害。李渊正式改国号，并让新官员接过长安原有的中枢事务。李渊先利用隋的城防、官仓和关中行政人员维持军事供给。出兵时还要同东突厥交涉，避免同时承担北边与关中多线敌情。进入长安后保留旧号一段时间，能让愿意合作的人先继续办理地方事务。",
     choice: "李渊先拥立杨侑，借隋朝官名接收长安政务。江都兵变后，他直接建唐，调整官署却仍任用一部分旧臣。这样能让手头的军令和州县事务继续运转，也为扩大统治建立了新的名义。",
-    turn: "唐廷接下来数年逐一处理关陇、河北和江汉的政权。621年，李世民击败前来支援洛阳的窦建德，洛阳随即降唐。归并之后，谁掌握禁军和地方部队的争执又回到了李氏宫廷。",
+    turn: "唐廷接下来数年逐一处理关陇、河北和江汉的政权。621年，李世民击败前来支援洛阳的窦建德，洛阳随即降唐。归并之后，谁掌握禁军和地方部队的争执又回到了李氏宫廷。初唐与周边关系的研究说明，取得长安与能在边外争取承认是先后不同的任务。旧官署节约开局成本，其他据点和军府仍须在新的分配秩序中占有位置。到唐的下一阶段，财政和兵力才扩展到太宗经略的范围。",
     handoff: "州县陆续归唐后，宫廷内的继承纷争并未结束。接下来从李世民即位数日后的渭水交涉，读新君怎样立足。",
     neighbors: [
       { name: "江汉的萧铣政权", date: "617—621年", text: "萧铣从岳州起兵，后来以江陵为都，试图借梁宗室的身份统一江汉。621年唐军接收江陵，长江中游的交通和州县由此进入长安朝廷的调度。" },
     ],
     read: [{ label: "唐初如何从平定各地走到贞观治理", href: "../index.html#chapter/research-early-high-tang" }],
     sources: [
+      { label: "《初唐中国与世界》", href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5", kind: "research" },
       { label: "《旧唐书》卷一《高祖纪》", href: "https://zh.wikisource.org/wiki/舊唐書/卷1" },
       { label: "《资治通鉴》卷一八九《唐纪》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷189" },
       { label: "《旧唐书》卷五十六《萧铣传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷56" },
@@ -1326,6 +2367,10 @@ window.transitionEarly = [
   {
     id: "tang-zhenguan-weishui",
     year: 626,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "渭水订盟换得重组内地与边军的时间" },
+    ],
     date: "公元626—649年",
     title: "贞观立足，唐廷重新经营北方",
     people: ["李世民", "颉利可汗", "魏徵", "李靖"],
@@ -1345,6 +2390,7 @@ window.transitionEarly = [
       { label: "初唐怎样经营内外", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "《初唐中国与世界》", href: "https://assets.cambridge.org/97810092/14643/excerpt/9781009214643_excerpt.pdf#page=5", kind: "research" },
       { label: "《资治通鉴》卷一九一，玄武门之变与渭水议和", href: "https://zh.wikisource.org/wiki/資治通鑑/卷191" },
       { label: "《旧唐书·太宗纪》", href: "https://zh.wikisource.org/wiki/舊唐書/卷2" },
     ],
@@ -1352,6 +2398,10 @@ window.transitionEarly = [
   {
     id: "tang-gaozong-korean-frontier",
     year: 668,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "旧盟友转为争夺半岛州县的对手" },
+    ],
     date: "660—676年",
     title: "唐与新罗先合攻，战后争夺半岛州县",
     people: ["唐高宗", "李勣", "新罗文武王"],
@@ -1359,9 +2409,9 @@ window.transitionEarly = [
     sceneDate: "668年",
     sceneTitle: "李勣所部攻入平壤，唐置安东都护府",
     scene: "668年，唐军攻占平壤，高句丽朝廷崩解。唐廷在平壤设安东都护府，并尝试把原有城邑划入新设官署。《资治通鉴》还记到新罗军参加进攻。两边能够共同对高句丽用兵，接手旧城时却各有主张。",
-    rise: "高句丽控制辽东和半岛北部，百济、新罗分别经营半岛上的城邑。新罗在本地战争中需要外援，唐高宗则要克服远征距离和补给问题。660年唐与新罗联合灭百济，为其后攻打高句丽打开新的交通与协作条件。",
+    rise: "高句丽控制辽东和半岛北部，百济、新罗分别经营半岛上的城邑。新罗在本地战争中需要外援，唐高宗则要克服远征距离和补给问题。660年唐与新罗联合灭百济，为其后攻打高句丽打开新的交通与协作条件。唐朝手里有国内州县的征发能力和跨海、陆路的行动经验，新罗则有熟悉半岛战场的军队、补给和地缘条件。可以合兵时，双方能把资源花在除去共同对手；战后的守城、征粮和任命需要新的安排。",
     choice: "唐高宗选择设置都护府，希望让征战成果变成长期管辖。新罗文武王选择扩大对半岛的控制，并吸收高句丽旧部。共同出兵时各方目标暂时一致，等驻军、城镇和赋税要分配时，两边便难以用同一套安排获益。",
-    turn: "新罗与唐进入直接交战。到670年代后期，唐把安东都护府由平壤迁往辽东，改变驻军和治理范围。唐仍能调动远方兵力，但其在多条边线上同时驻守的能力需要不断重新分配。",
+    turn: "新罗与唐进入直接交战。到670年代后期，唐把安东都护府由平壤迁往辽东，改变驻军和治理范围。唐仍能调动远方兵力，但其在多条边线上同时驻守的能力需要不断重新分配。Graff从军役、常备军与民间负担考察唐的动员；放到半岛，便要把打下城池和让各地继续服从分开算。唐在别处也须用兵，新罗希望统一得地，并取代唐在当地部分守备机构，原有合作不再给双方同样的收益。",
     handoff: "唐高宗朝的远征扩大了边疆事务，权限和军费都回到宫廷讨论。高宗晚年，参与主持这些政务的人也发生改变。",
     neighbors: [
       { name: "新罗与半岛上的旧政权", date: "660—676年", text: "新罗同唐先合攻百济和高句丽，随后同唐争夺部分旧地，并先后接纳一部分高句丽旧部。半岛局势因此受本地政权的选择影响，唐的边防也随两方关系调整。" },
@@ -1370,6 +2420,7 @@ window.transitionEarly = [
       { label: "唐在初盛时期怎样从长安安排地方与边疆", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "David Graff《唐代军事组织及其影响》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/reach-of-the-military-tang/ECFE9C64AE6E73EC4319B165A606F88C", kind: "research" },
       { label: "《资治通鉴》卷二百一《唐纪十七》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷201" },
       { label: "《资治通鉴》卷二百二《唐纪十八》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷202" },
       { label: "《旧唐书》卷五《高宗纪下》", href: "https://zh.wikisource.org/wiki/舊唐書/卷5" },
@@ -1378,6 +2429,11 @@ window.transitionEarly = [
   {
     id: "wu-zhou-gold-slip",
     year: 700,
+    phase: "handover",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "武周与唐复辟都借礼仪和官号建立承认" },
+      { type: "succession", direction: "mixed", note: "继承的选择受宗族和近臣牵制" },
+    ],
     date: "公元690—705年",
     title: "武则天改唐为周，李唐随后复号",
     people: ["武则天", "李显", "张柬之", "胡超"],
@@ -1396,6 +2452,7 @@ window.transitionEarly = [
       { label: "武则天称帝并改国号为周", href: "../index.html#moment/wu-zetian-zhou" },
     ],
     sources: [
+      { label: "《剑桥中国史·武后、中宗与睿宗》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/reigns-of-the-empress-wu-chungtsung-and-juitsung-684712/122BFFF9C7143F0AE8F9F8825B094837", kind: "research" },
       { label: "河南博物院藏武则天金简", href: "https://www.chnmus.net/ch/collection/treasure/details.html?id=508161850642982087" },
       { label: "《旧唐书·则天皇后纪》", href: "https://zh.wikisource.org/wiki/舊唐書/卷6" },
       { label: "《旧唐书·北狄·渤海靺鞨》", href: "https://zh.wikisource.org/wiki/舊唐書/卷199下" },
@@ -1404,6 +2461,11 @@ window.transitionEarly = [
   {
     id: "kaiyuan-and-frontier",
     year: 713,
+    phase: "peak",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "常态化的考核和任用支撑治理" },
+      { type: "military", direction: "mixed", note: "边镇集兵提高响应能力" },
+    ],
     date: "公元713—755年",
     title: "开元治理与天宝重镇",
     people: ["李隆基", "姚崇", "安禄山"],
@@ -1411,17 +2473,19 @@ window.transitionEarly = [
     sceneDate: "公元713年",
     sceneTitle: "唐玄宗在渭川召见并任用姚崇",
     scene: "《资治通鉴》记玄宗在渭川行猎时，派人召姚崇到行在，随后任命他为兵部尚书、同中书门下三品。姚崇入相，要处理从选官、赋役到边防的实务。玄宗一开始就得把日常政务交给能够同时了解州县和军镇的人。",
-    rise: "宫廷争斗暂止后，唐玄宗李隆基整顿官员、恢复秩序，从江淮等地调运粮食。长安、洛阳也聚集商人和使节。军镇承担长期驻守，边地征兵、转运及屯戍因此需要更稳定的指挥。",
+    rise: "宫廷争斗暂止后，唐玄宗李隆基整顿官员、恢复秩序，从江淮等地调运粮食。长安、洛阳也聚集商人和使节。军镇承担长期驻守，边地征兵、转运及屯戍因此需要更稳定的指挥。开元官府可征收租调、役使，并任命边地长官。常年戍防要求大量兵粮且需要熟悉当地的统帅；采用募兵和集中指挥后，朝廷能维持远方防区，也将军队服从与饷粮分配更多交给军镇。",
     choice: "唐玄宗要让远离长安的守军很快应对多地战事，把军队、驻地和补给交给常驻将领，能减少临时调动。连续兼领数镇以后，东北边军的命令和日常供应更集中到安禄山手里。",
-    turn: "节度使长期管理边军、运输和驻地事务，许多边地因此能稳定防守。到天宝年间，安禄山兼任东北数镇，类似的用人办法也让军权在个别将领手中日益集中。",
+    turn: "节度使长期管理边军、运输和驻地事务，许多边地因此能稳定防守。到天宝年间，安禄山兼任东北数镇，类似的用人办法也让军权在个别将领手中日益集中。Graff追踪唐军事组织变化，并把对普通居民的征发放进政权能力一并讨论。开元治理和边地常备军的建立可以同时成立，危险出现在中枢难以在不同都督和节度使之间重新分配兵力与财源的时候。",
     handoff: "盛世朝廷依靠边镇经营多处前线。怛罗斯的一次远征，先让人看见常驻军队在何处有力、又在哪些地方依赖不稳定的盟友。",
     neighbors: [
       { name: "东北边地的契丹、奚", date: "公元8世纪前半叶", text: "唐在东北同契丹、奚各部反复交战和议和。前线长期需要兵力和马匹，这也是平卢、范阳等边镇权重上升的地缘条件。" },
     ],
     read: [
+      { label: "开元河北水灾与调粮", href: "../../001-disaster-governance-timeline/index.html#event/tang-hebei-flood-relief-727" },
       { label: "初唐两京与盛唐边镇", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "David Graff《唐代军事组织及其影响》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/reach-of-the-military-tang/ECFE9C64AE6E73EC4319B165A606F88C", kind: "research" },
       { label: "《资治通鉴》卷二一〇所记姚崇入相", href: "https://zh.wikisource.org/wiki/資治通鑑/卷210" },
       { label: "《旧唐书·安禄山传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷200上" },
     ],
@@ -1429,6 +2493,10 @@ window.transitionEarly = [
   {
     id: "talas-and-frontier-overstretch",
     year: 751,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "吐蕃、西域和东北的防务争用人财" },
+    ],
     date: "750—755年",
     title: "盛唐边镇多线用兵，远地联盟开始显露限度",
     people: ["高仙芝", "李嗣业", "安禄山"],
@@ -1447,6 +2515,7 @@ window.transitionEarly = [
       { label: "唐朝怎样维持多条边线而使军镇坐大", href: "../index.html#chapter/research-early-high-tang" },
     ],
     sources: [
+      { label: "David Graff《唐代军事组织及其影响》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/reach-of-the-military-tang/ECFE9C64AE6E73EC4319B165A606F88C", kind: "research" },
       { label: "《资治通鉴》卷二百一十六《唐纪三十二》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷216" },
       { label: "《旧唐书》卷一百四《高仙芝传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷104" },
     ],
@@ -1454,6 +2523,15 @@ window.transitionEarly = [
   {
     id: "late-tang",
     year: 757,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "安史战后需以原将留守换取停战" },
+      { type: "fiscal", direction: "mixed", note: "东南转运支撑朝廷，征收和上供权发生变化" },
+    ],
+    debate: [
+      { by: "Edwin G. Pulleyblank", view: "从边军的规模、边将的升迁与朝廷政治关系解释安禄山何以获得足够力量起兵。", source: { label: "《伊朗百科全书·安禄山》", href: "https://www.iranicaonline.org/articles/an-lu-shan-frontier-general/" } },
+      { by: "Denis Twitchett", view: "把乱后财政看成中央与地方之间的妥协，指出不同地区的自治程度有差别。", source: { label: "《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1" } },
+    ],
     date: "公元755—763年及战后",
     title: "安史之乱后，唐廷重组军费与税赋",
     people: ["安禄山", "郭子仪", "李俶"],
@@ -1475,6 +2553,7 @@ window.transitionEarly = [
       { label: "南诏围绕洱海的结盟与战争", href: "../index.html#chapter/expansion-nanzhao-dali-valley" },
     ],
     sources: [
+      { label: "Denis Twitchett《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1", kind: "research" },
       { label: "《资治通鉴》卷二百二十《唐纪三十六》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷220" },
       { label: "《旧唐书·吐蕃传》上卷", href: "https://zh.wikisource.org/wiki/舊唐書/卷196上" },
       { label: "《南诏德化碑》释文与注释译本", href: "https://www.yunnanexplorer.com/static/download/nanzhao/dehuabei.pdf" },
@@ -1483,6 +2562,10 @@ window.transitionEarly = [
   {
     id: "tang-tibetan-hexi-loss",
     year: 763,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "西北守军东调后，河西和陇右相继失守" },
+    ],
     date: "763年—8世纪80年代",
     title: "吐蕃进入长安，唐的西北守备退近关中",
     people: ["李俶", "郭子仪", "程元振", "高晖"],
@@ -1510,6 +2593,10 @@ window.transitionEarly = [
   {
     id: "tang-two-tax-adjustment",
     year: 780,
+    phase: "crisis",
+    factors: [
+      { type: "reform", direction: "mixed", note: "依现居贫富计征利于重建簿籍，地方留使额仍需约束" },
+    ],
     date: "780—784年",
     title: "德宗改两税筹钱，地方军政仍有独立的资源",
     people: ["唐德宗", "杨炎"],
@@ -1528,6 +2615,7 @@ window.transitionEarly = [
       { label: "安史之乱后税赋与藩镇如何调整", href: "../index.html#chapter/research-middle-late-tang" },
     ],
     sources: [
+      { label: "Denis Twitchett《晚唐的地方自主与中央财政》", href: "https://www11.ihp.sinica.edu.tw/storage/w2_file/1713tnEeaGm.pdf#page=1", kind: "research" },
       { label: "《资治通鉴》卷二百二十六《唐纪四十二》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷226" },
       { label: "《旧唐书》卷四十八《食货志上》", href: "https://zh.wikisource.org/wiki/舊唐書/卷48" },
     ],
@@ -1535,6 +2623,10 @@ window.transitionEarly = [
   {
     id: "yuanhe-huaixi-recovery",
     year: 817,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "rise", note: "朝廷先后调动诸镇围攻并收回淮西任命" },
+    ],
     date: "814—822年",
     title: "唐廷一度压住强镇，地方军权随后回涨",
     people: ["唐宪宗", "李愬", "裴度", "吴元济"],
@@ -1551,6 +2643,7 @@ window.transitionEarly = [
     ],
     read: [{ label: "安史之后的藩镇与晚唐政局", href: "../index.html#chapter/research-middle-late-tang" }],
     sources: [
+      { label: "《剑桥中国史·晚唐宫廷政治》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/court-politics-in-late-tang-times/5E02519B15F4EA535A91E12E8CD7E477", kind: "research" },
       { label: "《资治通鉴》卷二四〇《唐纪》元和十二年", href: "https://zh.wikisource.org/wiki/資治通鑑/卷240" },
       { label: "《旧唐书》卷一三三《李愬传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷133" },
       { label: "《资治通鉴》卷二四二《唐纪》长庆年间", href: "https://zh.wikisource.org/wiki/資治通鑑/卷242" },
@@ -1559,6 +2652,10 @@ window.transitionEarly = [
   {
     id: "tang-ganlu-and-factionalism",
     year: 835,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇帝无法独立保障宫门、诏令和禁军" },
+    ],
     date: "834—840年",
     title: "甘露之变中，唐文宗未能收回禁军与宫门",
     people: ["唐文宗", "李训", "郑注", "仇士良", "鱼弘志", "李德裕", "李宗闵"],
@@ -1578,6 +2675,7 @@ window.transitionEarly = [
       { label: "读安史之后的藩镇与晚唐政局", href: "../index.html#chapter/research-middle-late-tang" },
     ],
     sources: [
+      { label: "黄永年《唐代政治经济史综论：甘露之变研究及其他》", href: "https://www.cp.com.cn/book/af0f43ec-3.html", kind: "research" },
       { label: "《资治通鉴》卷二四五·甘露之变的两种部署及后果", href: "https://zh.wikisource.org/wiki/資治通鑑/卷245" },
       { label: "《资治通鉴》卷二四六·唐文宗病重与继承", href: "https://zh.wikisource.org/wiki/資治通鑑/卷246" },
     ],
@@ -1585,6 +2683,10 @@ window.transitionEarly = [
   {
     id: "tang-huangchao-salt-smugglers",
     year: 875,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "decline", note: "饥荒与起事造成江淮漕运反复受扰" },
+    ],
     date: "874—880年",
     title: "曹濮起兵威胁漕运，唐廷为保江淮粮线反复调兵",
     people: ["王仙芝", "黄巢", "唐僖宗", "郑畋", "高骈"],
@@ -1613,6 +2715,15 @@ window.transitionEarly = [
   {
     id: "huang-chao-and-tang-end",
     year: 881,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "朝廷失都后须靠军镇收复，各镇势力扩大" },
+      { type: "bureaucracy", direction: "decline", note: "士人任官网络受到战乱破坏" },
+    ],
+    debate: [
+      { by: "Nicolas Tackett", view: "用墓志与家族地理追查精英网络在晚唐暴力中受损的过程，解释王朝终结为何也是社会结构的转折。", source: { label: "《中古中国精英的转型》", href: "https://history.berkeley.edu/sites/default/files/tackett_dissertation.pdf" } },
+      { by: "Michael T. Dalby", view: "从中央朝廷的权力关系观察晚唐危机，追问宰相、皇帝和宫廷势力能否维持共同决策。", source: { label: "《剑桥中国史·晚唐宫廷政治》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/court-politics-in-late-tang-times/5E02519B15F4EA535A91E12E8CD7E477" } },
+    ],
     date: "公元875—880年代",
     title: "黄巢入长安，军镇接管唐末秩序",
     people: ["黄巢", "唐僖宗", "朱温", "李克用"],
@@ -1620,9 +2731,9 @@ window.transitionEarly = [
     sceneDate: "唐广明元年十二月（公元881年初）",
     sceneTitle: "黄巢入长安，唐僖宗转往蜀地",
     scene: "黄巢军越过潼关进入长安，唐僖宗随近卫出城，经兴元到成都。黄巢在长安另立国号，原有朝廷却能靠西川州镇和各地官军继续发令。都城易手，谁能用哪一路的钱粮和兵力，变得比占住宫殿更紧迫。",
-    rise: "唐末地方矛盾和军镇割据继续发展，王仙芝、黄巢等起事者沿多条道路转战。朝廷调兵应对时，各军响应速度与目标并不相同。",
+    rise: "唐末地方矛盾和军镇割据继续发展，王仙芝、黄巢等起事者沿多条道路转战。朝廷调兵应对时，各军响应速度与目标并不相同。乱军能穿过多处州郡并进入都城，映出供粮、治安和要地守军的能力彼此脱节。中央仍有官号和一部分兵力，却需要倚靠地方将帅向关中输送武装。居民承受迁徙、征发和作战损失。持久的粮运紧张也限制了守军与地方的行动。",
     choice: "僖宗离开长安后，可以借蜀地保存朝廷，但调回京师的兵要向不同军镇求。李克用等出兵后获得名号与辖地。收复长安的眼前需要，让朝廷把更多地方军权交给仍有能力继续作战的人。",
-    turn: "唐借李克用等部夺回长安，黄巢军失败。曾在黄巢军中的朱温归唐后扩大地盘。恢复都城需要的州镇兵力此后仍由各方控制，朝廷未能随收复首都恢复对禁军的独立支配。",
+    turn: "唐借李克用等部夺回长安，黄巢军失败。曾在黄巢军中的朱温归唐后扩大地盘。恢复都城需要的州镇兵力此后仍由各方控制，朝廷未能随收复首都恢复对禁军的独立支配。Tackett讨论精英网络在暴力中的瓦解，Dalby追踪唐末宫廷政治。两种切入都能说明黄巢退兵之后为何也难恢复旧格局：官员和宗族的网络变化了，朝廷发出任命与军镇实际支配人马的距离还在增大。",
     handoff: "黄巢失败后，州镇反而更有机会左右宫廷。昭宗后来在河东、凤翔、汴州等强镇之间争取援助，朱温最后把朝廷带离了长安。",
     neighbors: [
       { name: "成都怎样维持唐廷", date: "公元881—885年", text: "僖宗以西川节度使府为行宫。成都的官署、物资和蜀道支撑流亡朝廷继续运作，又让唐军能在关中与蜀地之间报信和调兵。" },
@@ -1632,6 +2743,7 @@ window.transitionEarly = [
       { label: "朱温代唐，中原进入五代", href: "../index.html#moment/tang-to-later-liang" },
     ],
     sources: [
+      { label: "《中古中国精英的转型》", href: "https://history.berkeley.edu/sites/default/files/tackett_dissertation.pdf", kind: "research" },
       { label: "《资治通鉴》卷二五三、二五四之交", href: "https://zh.wikisource.org/wiki/資治通鑑/卷253" },
       { label: "《旧唐书·黄巢传》", href: "https://zh.wikisource.org/wiki/舊唐書/卷200下" },
       { label: "汉中市地方志研究《蜀道与唐代皇帝的出奔》", href: "https://hzdqw.hanzhong.gov.cn/hzdfz/zjsy/202407/ad9b03f79daa470dbba4f636bda6906c.shtml" },
@@ -1640,6 +2752,10 @@ window.transitionEarly = [
   {
     id: "tang-court-moved-luoyang",
     year: 904,
+    phase: "collapse",
+    factors: [
+      { type: "military", direction: "decline", note: "朱温取得中枢军事与宫廷保护权" },
+    ],
     date: "901—907年",
     title: "朝廷被迁出关中，诏命与禁军落到朱温手里",
     people: ["唐昭宗", "朱温", "李茂贞", "李柷"],
@@ -1647,9 +2763,9 @@ window.transitionEarly = [
     sceneDate: "904年",
     sceneTitle: "朱温迫使唐昭宗迁洛阳，宫中与禁卫随之更换",
     scene: "朱温迫使唐昭宗离开长安。途中，昭宗还曾秘密向其他军镇求援。《资治通鉴》记到洛阳宫室修好后，朱温催促昭宗启程，在新都更换部分侍从、掌事者和禁卫。与早先收复长安相比，皇帝此时已难支配保护自己的军队。",
-    rise: "此前宦官和大臣围绕禁军争斗。昭宗被带到李茂贞控制的凤翔，随后朱温围城并迎帝回长安，大量宦官被杀。唐廷一度脱离凤翔的挟制，却更依赖能够供给近卫的朱温。",
+    rise: "此前宦官和大臣围绕禁军争斗。昭宗被带到李茂贞控制的凤翔，随后朱温围城并迎帝回长安，大量宦官被杀。唐廷一度脱离凤翔的挟制，却更依赖能够供给近卫的朱温。朱温能用手中军队控制皇帝出行、都城建置及其所需的人力。关中仍有官署和权贵，但保护皇帝、提供供给的网络已难与军府分离；被迫随迁者也要失去长期经营的住所和人事关系。",
     choice: "昭宗拖延东行并向别镇发密诏，希望以外援牵制朱温。各镇有自己的兵粮与战线，未能及时组织救援。朱温把宫廷迁往更接近其治地的洛阳，也重置近卫，让皇帝再难另找执行命令的人。",
-    turn: "昭宗同年遇害，唐哀帝即位。名义上的唐廷仍在，朝令、官职和近卫实际已受朱温支配。到907年改朝换代时，另一些军镇仍能拒绝承认新帝。",
+    turn: "昭宗同年遇害，唐哀帝即位。名义上的唐廷仍在，朝令、官职和近卫实际已受朱温支配。到907年改朝换代时，另一些军镇仍能拒绝承认新帝。宫廷政治研究使迁都可以被放到军镇渐进控制禁军、传旨和拥立的过程中去理解。皇帝印信仍能给予地方任命，谁能决定接触皇帝的人和发旨的地点，谁就能影响名义上的中枢权力由何处落到现实。",
     handoff: "唐哀帝交出的是已经失去独立军队的朝廷。下一段看朱温怎样用册宝立国，又为什么未能让河东与南方诸镇服从。",
     neighbors: [
       { name: "凤翔、河东与淮南的各镇", date: "901—907年", text: "李茂贞在凤翔保有自身兵力，李克用、杨行密也分别经营河东和淮南。唐帝虽可传诏，诸镇出兵仍先受各自战线与利益限制。朱温控制宫廷，并未同时得到这些地区的军队。" },
@@ -1658,6 +2774,7 @@ window.transitionEarly = [
       { label: "唐末到后梁的权力交接", href: "../index.html#moment/tang-to-later-liang" },
     ],
     sources: [
+      { label: "《剑桥中国史·晚唐宫廷政治》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/court-politics-in-late-tang-times/5E02519B15F4EA535A91E12E8CD7E477", kind: "research" },
       { label: "《资治通鉴》卷二百六十三《唐纪七十九》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷263" },
       { label: "《资治通鉴》卷二百六十四《唐纪八十》", href: "https://zh.wikisource.org/wiki/資治通鑑/卷264" },
       { label: "陕西师范大学《凤翔之战与唐末政治嬗变》", href: "https://lishiwenhua.snnu.edu.cn/__local/E/E9/2A/AD669C20E1B859EB8F36801A11E_45DB78AF_3BFE5.pdf?e=.pdf" },

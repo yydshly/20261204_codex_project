@@ -295,6 +295,12 @@
       target.scrollIntoView();
       return;
     }
+    if (hash.startsWith('judgment-') && lookup(hash)) {
+      const target = lookup(hash);
+      target.querySelector('h3').focus({ preventScroll: true });
+      target.scrollIntoView();
+      return;
+    }
     const yearRoute = /^(year|map)-(-?\d+)$/.exec(hash);
     if (yearRoute) {
       const [, part, value] = yearRoute;
@@ -365,10 +371,20 @@
     });
   }
   window.addEventListener('hashchange', route);
-  lookup('judgment-cases').innerHTML = `<div class="judgment-cards">${window.rulerJudgments.map((record) => `<article>
-    <h3>${encode(record.title)}</h3><p class="judgment-date">${encode(record.date)}</p>
-    <p>${encode(record.text)}</p>${linkList(record.links)}
-  </article>`).join('')}</div>`;
+  const judgmentFields = [
+    ['situation', '国情'], ['constraints', '权力制约'], ['policy', '施政'], ['result', '成就与后果'],
+  ];
+  function renderJudgments(records) {
+    return `<div class="judgment-cards">${records.map((record) => `<article id="judgment-${encode(record.id)}">
+      <h3 tabindex="-1">${encode(record.title)}</h3><p class="judgment-date">${encode(record.date)}</p>
+      ${record.text ? `<p>${encode(record.text)}</p>` : `<dl class="judgment-fields">
+        ${judgmentFields.map(([field, label]) => `<div><dt>${label}</dt><dd>${encode(record[field])}</dd></div>`).join('')}
+      </dl>`}
+      ${linkList(record.links)}
+    </article>`).join('')}</div>`;
+  }
+  lookup('ruler-judgment-cases').innerHTML = renderJudgments(window.rulerJudgments.filter(({ situation }) => situation));
+  lookup('judgment-cases').innerHTML = renderJudgments(window.rulerJudgments.filter(({ text }) => text));
   renderPowerIndex();
   render();
   route();

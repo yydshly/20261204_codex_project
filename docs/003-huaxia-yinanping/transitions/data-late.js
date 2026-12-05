@@ -2,6 +2,15 @@ window.transitionLate = [
   {
     id: "qing-consolidation",
     year: 1644,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "接用旧官署、官吏和文书以维持日常治理" },
+      { type: "military", direction: "mixed", note: "降将掌兵利于扩展也形成藩镇实力" },
+    ],
+    debate: [
+      { by: "Frederic Wakeman", view: "用多方政治和社会材料研究清的接管，着眼于军队、降附者和地方精英怎样重组统治。", source: { label: "《洪业：清朝开国史》", href: "https://www.ucpress.edu/books/the-great-enterprise-volume-1/hardcover" } },
+      { by: "Timothy Brook", view: "从元明的气候低谷比较长期环境压力，为解释接管时继承的人口和供给危机提供另一层背景。", source: { label: "《九个低谷：元明气候史》", href: "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/nine-sloughs-profiling-the-climate-history-of-the-yuan-and-ming-dynasties-12601644/DA1645CAA478E868C91AB3BBEB8BC58F" } },
+    ],
     date: "1644年",
     title: "清廷入关，在北京重建中央",
     question: "进入一座都城之后，怎样继续接管各地？",
@@ -21,6 +30,7 @@ window.transitionLate = [
       { label: "明清易代中的北京与扬州", href: "../index.html#moment/qing-transition" },
     ],
     sources: [
+      { label: "Frederic Wakeman《洪业》", href: "https://www.ucpress.edu/books/the-great-enterprise-volume-1/hardcover", kind: "research" },
       { label: "故宫博物院《清廷迁都北京》", href: "https://www.dpm.org.cn/court/event/159873.html" },
       { label: "故宫博物院顺治朝大事年表", href: "https://www.dpm.org.cn/court/lineage/226262.html" },
     ],
@@ -28,6 +38,11 @@ window.transitionLate = [
   {
     id: "southern-ming-yangzhou",
     year: 1645,
+    phase: "division",
+    factors: [
+      { type: "succession", direction: "decline", note: "南明中枢缺乏一致的接班与交接安排" },
+      { type: "military", direction: "decline", note: "地方队伍各自掌饷，难以长期协作" },
+    ],
     date: "1645—1662年",
     title: "弘光覆亡后，南明在闽浙与西南延续",
     question: "南明几支力量能各守一地，为何难以维持共同朝廷？",
@@ -44,6 +59,7 @@ window.transitionLate = [
     ],
     read: [{ label: "南明诸政权的竞争与联合", href: "../index.html#chapter/research-qing-conquest-and-southern-ming" }],
     sources: [
+      { label: "Lynn Struve《剑桥中国史·南明》", href: "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/southern-ming-16441662/97FA570559404A627906FBF78D0C3A09", kind: "research" },
       { label: "故宫博物院《南明弘光政权及其覆灭》", href: "https://www.dpm.org.cn/court/event/159031.html" },
       { label: "故宫博物院《南明政权的兴亡》", href: "https://www.dpm.org.cn/court/event/159928.html" },
     ],
@@ -51,6 +67,10 @@ window.transitionLate = [
   {
     id: "zheng-chenggong-taiwan",
     year: 1661,
+    phase: "founding",
+    factors: [
+      { type: "transport", direction: "rise", note: "把海上运输和人户迁移接到台湾据地" },
+    ],
     date: "1661—1662年",
     title: "郑氏从闽海转向台湾",
     question: "失去在大陆扩展的机会后，郑氏怎样维持军队和贸易？",
@@ -58,15 +78,16 @@ window.transitionLate = [
     sceneDate: "1662年2月",
     sceneTitle: "热兰遮城签降，郑成功接管台南据点",
     scene: "1661年，郑成功的船队从金门出发，经澎湖到台湾西南。荷兰东印度公司军队退守热兰遮城。围城数月后，长官揆一签署降约，荷方撤离。郑氏设承天府，组织军队屯垦。攻城取得的是一个港口据点，此后要依靠航运、土地和人口维持政权。",
-    rise: "郑氏父辈已经营闽海贸易与船队。郑成功保留南明旗号，先以厦门、金门等地为据点。进攻南京失利、清廷禁海与大陆战局变化已经压缩出路，稍后实施的迁界继续影响台湾和大陆间的补给。",
+    rise: "郑氏父辈已经营闽海贸易与船队。郑成功保留南明旗号，先以厦门、金门等地为据点。进攻南京失利、清廷禁海与大陆战局变化已经压缩出路，稍后实施的迁界继续影响台湾和大陆间的补给。郑氏水师曾掌握闽海的人员与商路，转到台湾仍需取得港口、防御设施与粮食。围攻据点期间，补给的远近和对外贸易维系着各方，而岛内居民、原住民族群和原来的耕地承受重新分配的压力。",
     choice: "郑成功在大陆进展受阻，舰队却仍能跨海。台湾西南既有港口又有可开发的粮源，取得据点能把补给留在自己手里。荷方长官揆一退守要塞，依赖外援延长守城，援助未能改变局面后才签降。",
-    turn: "郑成功接管台南后不久去世，郑经继续经营台湾和大陆沿海的据点。地方垦殖、税收和外贸重组，也改变了岛上原住民族所处的土地与贸易环境。",
+    turn: "郑成功接管台南后不久去世，郑经继续经营台湾和大陆沿海的据点。地方垦殖、税收和外贸重组，也改变了岛上原住民族所处的土地与贸易环境。Andrade比较荷郑双方的军备、战场准备和大员城攻防。城堡交接之后，郑氏使用已开发的港口和田地，也须在驻兵造成的粮需与岛上不同居民的使用权之间重新安排；日后的清郑对峙仍在消耗海上供给。",
     handoff: "郑氏在海峡两岸保持联系时，清廷在大陆南方仍借重降将所领藩镇。撤藩命令改变了清廷与这些将领的关系。",
     neighbors: [
       { name: "荷兰东印度公司", date: "1624—1662年", text: "荷兰东印度公司经营大员，将台湾西南的港口接入巴达维亚和日本等地的商路。失去热兰遮城之后，原来由公司管理的贸易、征收与聚落关系开始换由郑氏调整。" },
     ],
     read: [{ label: "郑成功逐荷与清廷在台湾设府", href: "../index.html#moment/qing-zheng-taiwan" }],
     sources: [
+      { label: "Tonio Andrade《失落的殖民地》", href: "https://press.princeton.edu/books/ebook/9781400839537/lost-colony-0", kind: "research" },
       { label: "台江史料中的郑氏登陆、围城与签降", href: "https://www.tjnp.gov.tw/ch/sglarticle/zheng-dynasty" },
       { label: "台南明郑古墓出土珍贵文物", href: "https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3976" },
     ],
@@ -74,6 +95,10 @@ window.transitionLate = [
   {
     id: "kangxi-three-feudatories",
     year: 1673,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "藩王独立调兵筹饷，撤藩决议引发战争" },
+    ],
     date: "1673—1681年",
     title: "旧盟友掌兵自重，清廷与三藩决裂",
     question: "借地方武力建立政权之后，怎样收回兵权与财权？",
@@ -90,6 +115,7 @@ window.transitionLate = [
     ],
     read: [{ label: "清初征战与治理", href: "../index.html#chapter/research-qing-conquest-and-southern-ming" }],
     sources: [
+      { label: "《施琅“台湾归还荷兰”密议》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f989efbe640189f36892b401a5", kind: "research" },
       { label: "故宫博物院藏《平定三逆方略》", href: "https://www.dpm.org.cn/ancient/mingqing/163983.html" },
       { label: "故宫博物院《平定三藩》", href: "https://www.dpm.org.cn/court/event/160317.html" },
       { label: "金门地方志所载郑经与耿精忠", href: "https://cabkc.kinmen.gov.tw/uploads/files/202304/ddcac480-e969-4887-89bb-91898049b65e.pdf#page=3" },
@@ -98,6 +124,10 @@ window.transitionLate = [
   {
     id: "shi-lang-penghu",
     year: 1683,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "接用旧港口与府城，再设县治理" },
+    ],
     date: "1683—1684年",
     title: "郑氏归降，清廷在台湾设置府县",
     question: "一场海战胜利如何转换为岛上的行政安排？",
@@ -114,6 +144,8 @@ window.transitionLate = [
     ],
     read: [{ label: "郑氏与清廷在台湾的交接", href: "../index.html#moment/qing-zheng-taiwan" }],
     sources: [
+      { label: "《1683年台湾弃留议的政治过程及其历史叙事的流变》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f98c8f49c7018ca445686006cb", kind: "research" },
+      { label: "《兵屯与更番：1680年代台湾驻军的讨论》", href: "https://toaj.stpi.niar.org.tw/index/journal/volume/article/4b1141f99e0b3204019e3dc790d605b3", kind: "research" },
       { label: "澎湖地方志的施琅、刘国轩与郑氏归降纪事", href: "https://www.penghu.gov.tw/ch/home.jsp?id=10160" },
       { label: "台湾文献馆史蹟陈列的清代设府沿革", href: "https://www.th.gov.tw/CP/104/176/" },
     ],
@@ -121,6 +153,10 @@ window.transitionLate = [
   {
     id: "kangxi-nerchinsk",
     year: 1689,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "以议界和交涉减少东北长期交战" },
+    ],
     date: "1685—1689年",
     title: "清俄把东北部分边界写进条约",
     question: "围绕据点的竞争，怎样变成约定边界与通商的外交议程？",
@@ -137,6 +173,7 @@ window.transitionLate = [
     ],
     read: [{ label: "在尼布楚谈定边界", href: "../index.html#moment/qing-nerchinsk" }],
     sources: [
+      { label: "《尼布楚条约的翻译与十七世纪清俄外交》", href: "https://journals.univie.ac.at/index.php/jeacs/article/view/10065", kind: "research" },
       { label: "《尼布楚议界条约》文本", href: "https://worldjpn.net/documents/texts/pw/16890827.T1C.html" },
       { label: "故宫博物院《中俄尼布楚条约》", href: "https://www.dpm.org.cn/lemmas/241561.html" },
     ],
@@ -144,6 +181,10 @@ window.transitionLate = [
   {
     id: "yongzheng-land-tax",
     year: 1723,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "丁银逐步并入地赋，减少对单独核丁的依赖" },
+    ],
     date: "1723—1735年",
     title: "丁银渐入地赋，地方财政重新核算",
     question: "把旧人丁税摊到田上，会改变谁向官府缴税？",
@@ -160,6 +201,7 @@ window.transitionLate = [
     ],
     read: [{ label: "沿税票和粮运读清代地丁税", href: "../index.html#reading/guided-qing-land-poll-tax" }],
     sources: [
+      { label: "曾小萍《州县官的银两》", href: "https://publishing.cdlib.org/ucpressebooks/public/book/the-magistrate-s-tael-rationalizing-fiscal-reform-in-eighteenth-century-ch-ing-china.html", kind: "research" },
       { label: "《清世宗实录》卷十一所载直隶摊丁奏准", href: "https://www.shidianguji.com/zh/book/LS0027/chapter/1kens54i0uux5" },
       { label: "中国人民大学学报《清代定额化赋税制度的建立》", href: "https://xuebao.ruc.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=10468" },
     ],
@@ -167,6 +209,10 @@ window.transitionLate = [
   {
     id: "qing-grand-council-and-population",
     year: 1732,
+    phase: "consolidation",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "军机处和奏折缩短传报，基层承办人手依旧有限" },
+    ],
     date: "1729—1790年",
     title: "军机处缩短中枢办事路径，州县面对人口扩张",
     question: "皇帝更快收到报告并发出指令以后，州县有多少人手与经费把事情办下去？",
@@ -182,6 +228,7 @@ window.transitionLate = [
       { name: "准噶尔与清廷的西北战事", date: "1729—1730年代", text: "准噶尔仍控制重要草原、绿洲和商路。清军从多处筹运物资、递送军报，西北一线的战事促使中枢改用更便于密议的办事方式。" },
     ],
     read: [
+      { label: "京畿热灾与官署应对", href: "../../001-disaster-governance-timeline/index.html#event/qing-northern-heat-1743" },
       { label: "清代怎样调度边地与财政", href: "../index.html#chapter/research-qing-governing-frontiers" },
       { label: "继续读伊犁驻防", href: "#qianlong-yili" },
     ],
@@ -196,6 +243,10 @@ window.transitionLate = [
   {
     id: "qianlong-yili",
     year: 1755,
+    phase: "peak",
+    factors: [
+      { type: "frontier", direction: "mixed", note: "驻军、屯田与转运建立西北治理，也产生常年军费" },
+    ],
     date: "1755—1762年",
     title: "清廷卷入内亚争位，继而在伊犁驻军",
     question: "一次借兵夺位，为什么演变为整个地区的军政重组？",
@@ -203,9 +254,9 @@ window.transitionLate = [
     sceneDate: "1755年",
     sceneTitle: "阿睦尔撒纳借清军进伊犁，随后与清廷决裂",
     scene: "准噶尔争夺汗位时，阿睦尔撒纳转投清廷，随清军进入伊犁，达瓦齐势力败退。清廷拟将厄鲁特各部分封，阿睦尔撒纳随后起兵对抗清军。宫廷留下了纪功战图和官修方略，材料中的捷报要和当地战争、人口损失与迁徙放在一起看。",
-    rise: "准噶尔汗国长期经营草原、绿洲和商路。内部争位使邻近势力有机会介入。阿睦尔撒纳归附后，乾隆帝任命班第等领兵出征。",
+    rise: "准噶尔汗国长期经营草原、绿洲和商路。内部争位使邻近势力有机会介入。阿睦尔撒纳归附后，乾隆帝任命班第等领兵出征。清廷能从各地调兵并建立分段的粮路，准噶尔内部争位给它取得盟友的机会。伊犁一旦纳进清军的长期防御，需要马、粮、人口和行政人员持续投入，军队获得新的驻防点，迁徙者在不同地段重新安家或被迫离开。新驻军须靠这套补给。",
     choice: "阿睦尔撒纳借清军对付达瓦齐，随后发现分封方案不能让他继承整个汗国的权力。乾隆试图用多部分封将势力分开，却须防止某一领袖再度集合各部。两方原先合兵的目标有限，战后的权力安排很快使联盟决裂。",
-    turn: "清廷在持续战争中摧毁准噶尔汗国，其居民经历大规模杀戮、疫病与流亡。清军继而控制天山南路重要绿洲，1762年清廷设置伊犁将军，持续为当地驻防、移民和行政调配资源。",
+    turn: "清廷在持续战争中摧毁准噶尔汗国，其居民经历大规模杀戮、疫病与流亡。清军继而控制天山南路重要绿洲，1762年清廷设置伊犁将军，持续为当地驻防、移民和行政调配资源。Perdue把清的扩张放在几个长时段竞争的中亚力量之间考察。获胜也涉及剧烈暴力、疫病与人口损失，不能仅用版图扩大衡量。治理接手后，军府能否长期维持屯田、贸易和人口配置又是新问题。",
     handoff: "西线军事扩张需要长期筹粮，东南贸易也在改变。乾隆同时在海岸推行一项集中管理西洋商船的决定。",
     neighbors: [
       { name: "中亚草原与俄国边境", date: "1755—1757年", text: "准噶尔汗国内争波及中亚草原。阿睦尔撒纳兵败后经哈萨克境内转入俄国，清俄围绕逃亡者与边境交涉。伊犁局势由此直接牵动草原和外交网络。" },
@@ -215,6 +266,7 @@ window.transitionLate = [
       { label: "清代边疆与财政", href: "../index.html#chapter/research-qing-governing-frontiers" },
     ],
     sources: [
+      { label: "Peter C. Perdue《西进：中国中亚征服史》", href: "https://www.battle-of-qurman.com.cn/literature/Perdue-2005.pdf#page=4", kind: "research" },
       { label: "故宫博物院藏《平定准噶尔方略》", href: "https://www.dpm.org.cn/ancient/hall/163984.html" },
       { label: "故宫博物院藏《平定西域战图》", href: "https://www.dpm.org.cn/collection/paint/257897.html" },
       { label: "故宫博物院阿睦尔撒纳条目", href: "https://www.dpm.org.cn/lemmas/239976.html" },
@@ -223,6 +275,10 @@ window.transitionLate = [
   {
     id: "qianlong-canton-rules",
     year: 1757,
+    phase: "peak",
+    factors: [
+      { type: "economy", direction: "mixed", note: "将西洋商船的往来集中到广州，并依靠指定行商" },
+    ],
     date: "1755—1760年",
     title: "广州贸易扩张，清廷把西洋商船集中在一处管理",
     question: "外贸越兴盛，乾隆为什么反而收窄西洋船的停靠范围？",
@@ -230,9 +286,9 @@ window.transitionLate = [
     sceneDate: "1757年",
     sceneTitle: "乾隆颁令，西洋商船赴粤办理贸易",
     scene: "英国东印度公司译员洪任辉等人曾驾船到浙江求购。乾隆帝在1757年限定西洋商船主要到广州通商。两年后洪任辉北上递呈，指控广州收费与商欠。两广总督李侍尧奉旨召集外商重申粤口限制，这道规矩由此有了可查的执行档案。",
-    rise: "开海以后，沿海数处海关都办理贸易。广州已有熟悉外商、能周转货款的行商与长期运转的商馆，从内地集运的茶叶和瓷器也在这里出海。英国商人向宁波试寻另一处采购途径。",
+    rise: "开海以后，沿海数处海关都办理贸易。广州已有熟悉外商、能周转货款的行商与长期运转的商馆，从内地集运的茶叶和瓷器也在这里出海。英国商人向宁波试寻另一处采购途径。粤海关和行商已经积累处理船只、结算与查验的经验。把西洋船集中到广州可减轻多个地方对外答复的协调，也使外商、经纪人和担任保商的人更集中承担交涉、交税和偿债风险。",
     choice: "清廷面对的是外商转赴浙江所带来的海防与管束问题。乾隆选择依托已有的粤海关和行商，把报关、查验和纠纷一道集中处理。洪任辉则希望另有采购地点、减少对广州少数经办人的依赖，两个方向很难同时满足。",
-    turn: "粤海关税收和广州商馆业务增长，行商也更集中地承担担保、转呈和欠债压力。江、浙、闽各海关仍参与其他贸易。以广州为欧美商船的主要入口，成为英方后来反复要求更改的安排。",
+    turn: "粤海关税收和广州商馆业务增长，行商也更集中地承担担保、转呈和欠债压力。江、浙、闽各海关仍参与其他贸易。以广州为欧美商船的主要入口，成为英方后来反复要求更改的安排。Van Dyke用企业和港口活动研究广州贸易，有助于把朝廷的港口规则与商人逐船、逐笔的交易分开。管理集中曾帮助关税与交涉运行；当外来贸易力量和外交要求改变时，地方官和特许商人能代为协调的范围也随之收窄。",
     handoff: "广州的商馆和行商一直在办理生意。英国再想打开口岸和直接交涉的渠道时，改用国王派使的办法，把请求带到了承德。",
     neighbors: [
       { name: "英国东印度公司", date: "1750年代", text: "伦敦和公司在亚洲的船队需要持续采购中国茶叶和丝货。到浙江寻货可以比较成本，也可减弱广州行商对交易条件的控制。清廷集中管理口岸后，公司须重新考虑怎样争取便利。" },
@@ -241,6 +297,8 @@ window.transitionLate = [
       { label: "十三行怎样把茶瓷卖到海岸另一端", href: "../index.html#moment/qing-canton-trade" },
     ],
     sources: [
+      { label: "《十八世纪中国怎样管理对外商的债务》", href: "https://www.cambridge.org/core/journals/journal-of-global-history/article/empire-of-impartiality-managing-indebtedness-to-foreigners-in-eighteenthcentury-china/E1535F250E1D87BF527EC8F7F37E4F59", kind: "research" },
+      { label: "Paul A. Van Dyke《广州贸易：华南海岸的生活与商业》", href: "https://press.uchicago.edu/ucp/books/book/distributed/C/bo37848884.html", kind: "research" },
       { label: "广州大学广州十三行研究中心《清宫十三行档案目录》乾隆朝", href: "https://hongmerchant.gzhu.edu.cn/info/1131/1355.htm" },
       { label: "广东省博物馆广州贸易展陈所据藏品与档案", href: "https://www.gdmuseum.org.cn/cn/col48/15364" },
       { label: "中国人民大学清史研究所所载王宏斌关于其余海关沿革的考证", href: "https://iqh.ruc.edu.cn/old/qdzwgxyj/zwgx_yjqy/my/a722ba632c27438083302e3b65084d8b.htm" },
@@ -249,6 +307,10 @@ window.transitionLate = [
   {
     id: "macartney-trade-petitions",
     year: 1793,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "双方没有议定新口岸与常驻交涉办法" },
+    ],
     date: "1792—1793年",
     title: "交易仍在增长，英清却未议成新的往来方式",
     question: "一次有礼物、有接见的外交使命，为什么没能改变贸易规则？",
@@ -276,6 +338,10 @@ window.transitionLate = [
   {
     id: "qing-fiscal-pressure",
     year: 1798,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期用兵推动捐输和捐纳，常额不能覆盖支出" },
+    ],
     date: "1796—1804年",
     title: "川楚陕战事使清廷另开筹饷渠道",
     question: "跨省战争拖长时，朝廷怎样找到额外的钱粮？",
@@ -290,7 +356,10 @@ window.transitionLate = [
     neighbors: [
       { name: "廓尔喀与西藏", date: "1788—1792年", text: "廓尔喀军队两次进入西藏，清廷派军入藏，1792年战争结束。边地远征在前，川楚陕跨省战事在后，朝廷须连续支付不同方向的运输和作战开支。" },
     ],
-    read: [{ label: "清廷怎样调度边地财赋", href: "../index.html#chapter/research-qing-governing-frontiers" }],
+    read: [
+      { label: "清廷怎样调度边地财赋", href: "../index.html#chapter/research-qing-governing-frontiers" },
+      { label: "川楚陕战事如何影响居民生计与地方筹粮", href: "../../001-disaster-governance-timeline/index.html#event/white-lotus-war-livelihood-1798" },
+    ],
     sources: [
       { label: "中研院史语所藏《川楚事例文武官生名次全录》", href: "https://museum.sinica.edu.tw/exhibition/132/item/1155/" },
       { label: "镇坪县志所载清代川楚陕战事", href: "https://www.zhp.gov.cn/UploadFiles/akjyhfj63/file/20250430/20250430120345_5203.pdf#page=22" },
@@ -300,6 +369,10 @@ window.transitionLate = [
   {
     id: "jiaqing-palace-1813",
     year: 1813,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "decline", note: "宫门守卫与地方预警失灵" },
+    ],
     date: "1813—1814年",
     title: "宫门遇袭暴露日常防务与地方管治的漏洞",
     question: "川楚陕平乱后，为什么连北京附近仍能出现新的跨地区动员？",
@@ -326,6 +399,10 @@ window.transitionLate = [
   {
     id: "qing-treaty-ports",
     year: 1839,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "清廷有限海防难以挡住沿海沿江的战争" },
+    ],
     date: "1839—1842年",
     title: "禁烟交涉从广州扩大成沿海与沿江战争",
     question: "一场禁烟交涉为什么变成国与国之间的战争？",
@@ -342,8 +419,10 @@ window.transitionLate = [
     ],
     read: [
       { label: "从虎门销烟读到五口通商", href: "../index.html#moment/late-first-opium-war" },
+      { label: "《华夏意难平》· 林则徐的译稿怎样交到魏源手里", href: "../yinanping/index.html#emotion-story-emotion-ed-wei-yuan" },
     ],
     sources: [
+      { label: "Stephen Platt《帝国黄昏：鸦片战争的起源》", href: "https://penguinrandomhouselibrary.com/book/?isbn=9780345803023", kind: "research" },
       { label: "中国国家博物馆藏《虎门销烟完竣折》", href: "https://www.chnmuseum.cn/portals/0/web/zt/fuxing/picture_atc_19.html" },
       { label: "英国国家档案馆中英贸易档案及《南京条约》", href: "https://www.nationalarchives.gov.uk/education/teaching-resources/hong-kong-and-the-opium-wars/" },
     ],
@@ -351,6 +430,10 @@ window.transitionLate = [
   {
     id: "nanking-treaty-1842",
     year: 1842,
+    phase: "handover",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "战败条约限制贸易与关税安排" },
+    ],
     date: "1842—1844年",
     title: "战败后开放五口，口岸规则逐渐由条约约定",
     question: "《南京条约》改变了哪几道官府原来能掌握的手续？",
@@ -369,6 +452,7 @@ window.transitionLate = [
       { label: "沿港口和条文读开港与内战", href: "../index.html#chapter/research-late-qing-treaty-ports" },
     ],
     sources: [
+      { label: "Stephen Platt《帝国黄昏：鸦片战争的起源》", href: "https://penguinrandomhouselibrary.com/book/?isbn=9780345803023", kind: "research" },
       { label: "香港政府档案处所载《南京条约》影印本", href: "https://www.grs.gov.hk/ws/english/resource/interesting_historical_documents/Interesting_historical_documents/Interesting_historical_documents_2.html" },
       { label: "东京大学东洋文化研究所数据库《南京条约》英文文本", href: "https://worldjpn.net/documents/texts/pw/18420829.T1E.html" },
       { label: "故宫博物院《签订〈南京条约〉》", href: "https://www.dpm.org.cn/court/event/157696.html" },
@@ -377,6 +461,10 @@ window.transitionLate = [
   {
     id: "taiping-tianjing",
     year: 1853,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "mixed", note: "清廷借地方军恢复统治，也将军费组织交给督抚" },
+    ],
     date: "1851—1864年",
     title: "太平天国与清廷争夺长江流域",
     question: "清廷为什么要让地方大员募集自己的军队？",
@@ -404,6 +492,10 @@ window.transitionLate = [
   {
     id: "beijing-treaty-1860",
     year: 1860,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "京师受兵迫使留守官员接受新增条约条件" },
+    ],
     date: "1856—1860年",
     title: "再战抵及北京，恭亲王留京与英法议约",
     question: "清廷为何一边迁离北京，一边接受把新权利写进续约？",
@@ -430,6 +522,10 @@ window.transitionLate = [
   {
     id: "xinyou-tongzhi-reorganization",
     year: 1861,
+    phase: "handover",
+    factors: [
+      { type: "succession", direction: "mixed", note: "两宫更换顾命班底，联合亲王与地方督抚" },
+    ],
     date: "1861—1864年",
     title: "朝廷重组辅政，把办外交和办洋务连接起来",
     question: "宫廷收回顾命大臣的权力之后，为何仍要依靠督抚？",
@@ -457,6 +553,10 @@ window.transitionLate = [
   {
     id: "fuzhou-shipyard",
     year: 1866,
+    phase: "consolidation",
+    factors: [
+      { type: "reform", direction: "rise", note: "造船、学堂和翻译人员形成长期机构" },
+    ],
     date: "1866—1869年",
     title: "洋务督抚把造船与育才办成长期机构",
     question: "从买到一艘船到自己造船，官府需要重新组织哪些人和事？",
@@ -473,6 +573,7 @@ window.transitionLate = [
     ],
     read: [{ label: "从造船办厂到甲午战败", href: "../index.html#chapter/research-late-qing-industry-and-defense" }],
     sources: [
+      { label: "Benjamin Elman《海战与自强改革》", href: "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/naval-warfare-and-the-refraction-of-chinas-selfstrengthening-reforms-into-scientific-and-technological-failure-18651895/2DA618E4320055E8EA2488B97A4A2DDD", kind: "research" },
       { label: "福州市政府整理的船政奏折与创办经过", href: "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm" },
       { label: "中国国家博物馆藏左宗棠相关文书", href: "https://www.chnmuseum.cn/zp/zpml/201812/t20181218_24828.shtml" },
       { label: "福州文史所载日意格与马尾、横须贺造船厂", href: "https://zx.fuzhou.gov.cn/zz/gzwh/wszlhxxxcwyh/fzws/202101/P020210113404430748536.pdf#page=45" },
@@ -481,6 +582,10 @@ window.transitionLate = [
   {
     id: "ili-treaty-renegotiation",
     year: 1881,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "以使臣改约取回部分被占地区并付出赔款" },
+    ],
     date: "1871—1884年",
     title: "海防与塞防并举，伊犁由改约而非直接交战解决",
     question: "清廷为什么否决原约，又肯出更多偿款换取新界？",
@@ -496,6 +601,7 @@ window.transitionLate = [
       { name: "俄属中亚与伊犁居民", date: "1871—1884年", text: "俄国在中亚扩张时占领伊犁，随后将割留地和迁居选择写入新约。部分居民移往俄境，边界调整的不只是两国地图，还改变了居民住地和往来条件。" },
     ],
     read: [
+      { label: "同一时期的财政压力 · 华北丁戊奇荒", href: "../../001-disaster-governance-timeline/index.html#event/north-china-famine" },
       { label: "看清代西北地图的管辖变化", href: "../geography/index.html#chapter/qing-northwest" },
       { label: "洋务海防与经费从哪里来", href: "../index.html#chapter/research-late-qing-industry-and-defense" },
     ],
@@ -508,6 +614,10 @@ window.transitionLate = [
   {
     id: "sino-french-war-fuzhou-vietnam",
     year: 1884,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "陆海战场的成果难以转化为同样的外交条件" },
+    ],
     date: "1884—1885年",
     title: "越南争端打到马尾，清廷在陆海胜负不一时议和",
     question: "陆军在一处获胜后，清廷为什么依然退出越南？",
@@ -534,6 +644,15 @@ window.transitionLate = [
   {
     id: "sino-japanese-war-shimonoseki",
     year: 1894,
+    phase: "crisis",
+    factors: [
+      { type: "military", direction: "decline", note: "新式军备难以弥补陆海指挥和补给脱节" },
+      { type: "diplomacy", direction: "decline", note: "割地赔款改变对外关系与财政压力" },
+    ],
+    debate: [
+      { by: "Benjamin A. Elman", view: "反对把甲午败绩直接等同于自强项目没有技术产出，区分技术建设与制度协调、战时运用。", source: { label: "《海战与中国自强改革的成败》", href: "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/naval-warfare-and-the-refraction-of-chinas-selfstrengthening-reforms-into-scientific-and-technological-failure-18651895/2DA618E4320055E8EA2488B97A4A2DDD" } },
+      { by: "S. C. M. Paine", view: "从朝鲜与列强的关系以及议和格局观察清、日两国战略选择和战后力量变化。", source: { label: "《甲午战争·战后东亚外交的新阶段》", href: "https://www.cambridge.org/core/books/abs/sinojapanese-war-of-18941895/settlement-the-modern-era-in-far-eastern-diplomacy/3EEE202A07650FC19FB3DEDFA80027A7" } },
+    ],
     date: "1894—1895年",
     title: "甲午战败改变清朝在东亚的处境",
     question: "朝鲜的政局为何会把清朝和日本推向战争？",
@@ -550,6 +669,7 @@ window.transitionLate = [
     ],
     read: [{ label: "甲午战败与《马关条约》", href: "../index.html#moment/late-sino-japanese-war" }],
     sources: [
+      { label: "S. C. M. Paine《甲午战争·战后东亚外交》", href: "https://www.cambridge.org/core/books/abs/sinojapanese-war-of-18941895/settlement-the-modern-era-in-far-eastern-diplomacy/3EEE202A07650FC19FB3DEDFA80027A7", kind: "research" },
       { label: "日本国立公文书馆所藏《马关条约》", href: "https://www.archives.go.jp/learning/archive_collection_9/collection_3/" },
       { label: "日本亚洲历史资料中心所藏朝鲜出兵记录", href: "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/about/p002.html" },
       { label: "威海地方资料所载丁汝昌与北洋舰队", href: "https://www.weihai.gov.cn/art/2021/1/22/art_58901_3536345.html" },
@@ -558,6 +678,10 @@ window.transitionLate = [
   {
     id: "guangxu-hundred-days",
     year: 1898,
+    phase: "crisis",
+    factors: [
+      { type: "succession", direction: "decline", note: "皇帝缺少落实人事和动员军队的权力" },
+    ],
     date: "1895—1898年",
     title: "光绪推行新政，宫廷权力冲突使变法中止",
     question: "改革写成诏令之后，谁掌握实施这些命令的权力？",
@@ -574,13 +698,82 @@ window.transitionLate = [
     ],
     read: [{ label: "百日维新留下了一所大学堂", href: "../index.html#moment/late-hundred-days" }],
     sources: [
+      { label: "Rebecca Karl、Peter Zarrow 编《重思1898年改革时期》", href: "https://www.jstor.org/stable/j.ctt1tfjcx6", kind: "research" },
       { label: "故宫博物院藏《杰士上书汇录》", href: "https://www.dpm.org.cn/ancient/mingqing/148423.html" },
       { label: "故宫博物院光绪朝大事年表", href: "https://www.dpm.org.cn/court/lineage/226254.html" },
     ],
   },
   {
+    id: "boxer-crisis-and-capital",
+    year: 1900,
+    phase: "crisis",
+    factors: [
+      {
+        type: "diplomacy",
+        direction: "decline",
+        note: "京津危机与对外决策失序"
+      },
+      {
+        type: "military",
+        direction: "decline",
+        note: "中央未能协调京师兵力与外省防务"
+      }
+    ],
+    date: "1900年",
+    title: "庚子年北京的决策断裂",
+    people: [
+      "慈禧太后",
+      "光绪帝",
+      "许景澄",
+      "荣禄"
+    ],
+    question: "朝廷为什么无法同时约束义和团、各省督抚和进入京津的外国军队？",
+    sceneDate: "1900年",
+    sceneTitle: "总理衙门与公使交谈后，使馆危机进一步扩大",
+    scene: "1900年6月17日的美国使馆纪要保存了使臣与清朝官员在危机中的交谈。清廷内部处置办法不一；京津地区的冲突扩大，使馆遭围、德使遇害。联军8月进入北京，慈禧与光绪离京。",
+    rise: "清廷仍有各地官署、武卫军和总理衙门，但朝内对是否动用义和团和是否开战没有共同计划。督抚能控制本省的兵费与交涉，中央的命令难以全部执行。",
+    choice: "朝内有人主张控制团民、保护使馆，有人希望借团御外；地方督抚也按各自风险与领事协商。驻外人员和中国教民遭受暴力，联军进攻及占领又给当地居民带来伤亡和财产损失。",
+    turn: "北京失守后，清廷须重新取得列强与各地对其发令的承认。议约使赔款、驻兵与后续改革直接联系起来，地方军政在危机中积累的自主性也延续。",
+    handoff: "读1901年议定书和新政预算，查看赔款与练兵、教育开支怎样同时落到各省。",
+    neighbors: [
+      {
+        name: "俄国、日本等参战国",
+        date: "1900年",
+        text: "列强同在联军中行动，各自对驻兵、撤军和东北利益有其考虑。外交档案只代表记录者一方。"
+      }
+    ],
+    read: [
+      {
+        label: "光绪推行新政，宫廷权力冲突使变法中止",
+        href: "#guangxu-hundred-days"
+      },
+      {
+        label: "占领与赔款之后，清廷在长期财政承诺下推行新政",
+        href: "#boxer-protocol-reform-budget"
+      }
+    ],
+    sources: [
+      {
+        label: "《清史稿·德宗纪二》",
+        href: "https://zh.wikisource.org/zh-hant/清史稿/卷24"
+      },
+      {
+        label: "故宫博物院·光绪皇帝纪年",
+        href: "https://www.dpm.org.cn/court/lineage/226254.html?hl=%E9%A6%99"
+      },
+      {
+        label: "美国外交文书·1900年6月17日交谈纪要",
+        href: "https://history.state.gov/historicaldocuments/frus1900/d130"
+      }
+    ]
+  },
+  {
     id: "boxer-protocol-reform-budget",
     year: 1901,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "长期赔款占用新政所需经常财源" },
+    ],
     date: "1900—1902年",
     title: "占领与赔款之后，清廷在长期财政承诺下推行新政",
     question: "清廷为何同时接受长期偿款，又给地方布置新的改制开支？",
@@ -607,6 +800,10 @@ window.transitionLate = [
   {
     id: "qing-to-republic",
     year: 1905,
+    phase: "crisis",
+    factors: [
+      { type: "bureaucracy", direction: "mixed", note: "废科举转向新学堂，旧有入仕路径重定" },
+    ],
     date: "1902—1906年",
     title: "新政停止旧考试，学堂成为新的选官方式",
     question: "从科举转到学校之后，哪一层政府要负担改制成本？",
@@ -631,6 +828,10 @@ window.transitionLate = [
   {
     id: "qing-constitutional-timetable",
     year: 1908,
+    phase: "crisis",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "开国会迟早及内阁问责引发地方质疑" },
+    ],
     date: "1906—1911年",
     title: "预备立宪留下地方议政空间，也使时间表成为争执",
     question: "清廷为何同时提出开国会，又保留如此广泛的皇权？",
@@ -649,6 +850,7 @@ window.transitionLate = [
       { label: "预备立宪、铁路与辛亥", href: "../index.html#chapter/research-late-qing-constitutional-change" },
     ],
     sources: [
+      { label: "Joseph Esherick《改革与革命：中国1911年湖南和湖北》", href: "https://press.umich.edu/Books/R/Reform-and-Revolution-in-China", kind: "research" },
       { label: "1908年《政治官报》所刊《钦定宪法大纲》", href: "https://zh.wikisource.org/zh-hans/大清國欽定憲法大綱" },
       { label: "故宫博物院藏大纲用印及光绪朝制度条目", href: "https://www.dpm.org.cn/collection/seal/233584.html" },
       { label: "《申报》1908年8月28日所载立宪折", href: "https://zh.wikisource.org/zh-hans/申报/1908/08/28" },
@@ -657,6 +859,15 @@ window.transitionLate = [
   {
     id: "wuchang-uprising-abdication",
     year: 1911,
+    phase: "collapse",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "各省脱离后朝廷难再维持统一名义" },
+      { type: "military", direction: "decline", note: "朝廷不能独立调动有力的军队" },
+    ],
+    debate: [
+      { by: "Joseph Esherick", view: "以两湖地方研究追踪新政与革命动员如何相互作用，说明省内政治条件影响起义后的响应方式。", source: { label: "《改革与革命：中国1911年湖南和湖北》", href: "https://press.umich.edu/Books/R/Reform-and-Revolution-in-China" } },
+      { by: "Mary Backus Rankin", view: "从国家与社会的关系切入，认为革命打断了清廷原先把官僚权、文化象征与强制力量联系起来的方式，改变了地方组织行动的空间。", source: { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA" } },
+    ],
     date: "1911—1912年初",
     title: "各省脱离清廷，南北谈判决定帝号去留",
     question: "一场新军起事如何在数月内改变全国政体？",
@@ -664,15 +875,16 @@ window.transitionLate = [
     sceneDate: "1911年10月10日",
     sceneTitle: "武昌新军起事，湖北军政府次日成立",
     scene: "武昌新军中熊秉坤等参加起事，起义军占领楚望台军械库，其他部队相继响应。次日湖北军政府成立，推黎元洪任都督。清廷随后调北洋军应战，也要面对各省陆续宣布脱离的局面。武昌一城的起事，至此变成了多个地方政府的选择。",
-    rise: "铁路国有政策和以铁路为条件的外债引发保路风潮，四川局势紧张。湖北新军已有革命组织，清廷从湖北调兵入川后，武昌仍有可动员的士兵与军械。",
+    rise: "铁路国有政策和以铁路为条件的外债引发保路风潮，四川局势紧张。湖北新军已有革命组织，清廷从湖北调兵入川后，武昌仍有可动员的士兵与军械。清廷仍有京师官署和北洋军，各省却可通过本地军队与议政机构自行决定立场。革命力量也缺乏能跨省调动所有资源的中枢。南北谈判因此同时触及皇室去留、军队统属与共和国首脑的选择。",
     choice: "湖北军政府推黎元洪出任都督，可以借用新军原有的职名和组织。袁世凯掌握北洋兵力，在继续作战和参与南北谈判之间都有筹码。各省相继脱离以后，保留帝号对清廷已更困难，如何安排军队与新政府仍需谈定。",
-    turn: "各省代表推举孙中山任临时大总统，南京临时政府于1912年元旦成立。握有北洋军的袁世凯参与南北交涉，2月12日清帝退位。帝号退出之后，国会、中央财政和各地军政关系仍须重建。",
+    turn: "各省代表推举孙中山任临时大总统，南京临时政府于1912年元旦成立。握有北洋军的袁世凯参与南北交涉，2月12日清帝退位。帝号退出之后，国会、中央财政和各地军政关系仍须重建。Esherick从两湖地方政治看新政与革命，Rankin观察旧政权把官僚象征和强制力连在一起的办法怎样失效。各省退出后仍需继续办税、管军，退位与约法提供新的名义，能否重立统一的财权与军令须到民国开局以后检验。",
     handoff: "清帝退位之后，南京临时政府公布约法。新政府尝试用成文规则划分各机构的权限，并说明谁拥有国家主权。",
     neighbors: [
       { name: "跨国铁路贷款与四川路权", date: "1911年", text: "清廷同英、法、德、美银行团订立湖广铁路借款。四川地方股东及缴纳路款的居民围绕国有化和偿付组织抗议。外债、铁路建设与地方产权叠在一起，成为清廷难以平息的危机。" },
     ],
     read: [{ label: "武昌起义之后各省重新站队", href: "../index.html#moment/late-wuchang" }],
     sources: [
+      { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA", kind: "research" },
       { label: "湖北档案信息网辛亥革命档案目录", href: "https://www.hbda.gov.cn/searchitem/205_6?page=88" },
       { label: "清帝退位次日《京师公报》号外", href: "https://www.chnmuseum.cn/zp/zpml/gmww/202208/t20220805_256891.shtml" },
       { label: "美国外交档案所录湖广铁路借款交涉", href: "https://history.state.gov/historicaldocuments/frus1912/ch12subch1" },
@@ -681,6 +893,10 @@ window.transitionLate = [
   {
     id: "republic-wars-and-1949",
     year: 1912,
+    phase: "founding",
+    factors: [
+      { type: "legitimacy", direction: "mixed", note: "临时约法为新政府定规则，现实军政关系尚未整合" },
+    ],
     date: "1912—1913年",
     title: "共和约法写下权力边界，机关与地方开始磨合",
     question: "新政府写下的权力边界，靠什么才能生效？",
@@ -688,15 +904,16 @@ window.transitionLate = [
     sceneDate: "1912年3月11日",
     sceneTitle: "南京的《临时政府公报》刊出临时约法",
     scene: "翻开南京《临时政府公报》第三十五号，能读到临时参议院议决、孙中山公布的《中华民国临时约法》。它规定主权属于全体国民，列出参议院、临时大总统、国务员和法院各自的职责，也写明了人民的权利。纸面上的安排能落实多少，要看握有军队和财源的各方怎样行动。",
-    rise: "袁世凯接任临时大总统后，政党开始组织国会选举。宋教仁等希望由掌握国会多数的政党组成内阁。新政府同时面对各地军政资源分散、中央收入不足的问题。",
+    rise: "袁世凯接任临时大总统后，政党开始组织国会选举。宋教仁等希望由掌握国会多数的政党组成内阁。新政府同时面对各地军政资源分散、中央收入不足的问题。南北双方在省内各有人事和部队。临时约法提供了组建新政府的条文，旧官署仍须发工资、借款与执行地方事务。新政府依靠各地合作才能把主权要求转为日常手续，各省则在中央与本地之间争取财权。",
     choice: "孙中山与临时参议院先用约法确立议事和行政的规则，给从帝制转出的政权一套可以援引的程序。袁世凯接任后掌握更多实际兵力，但新政府收入分散，初设机构既缺资源，也要等待选举和省级机关配合。",
-    turn: "议员选举陆续展开，南北临时机关安排也在交接。总统任命、内阁如何负责、中央能以什么权限举债都等着实际检验，选举取得的议席和军队控制的资源并未进入同一套安排。",
+    turn: "议员选举陆续展开，南北临时机关安排也在交接。总统任命、内阁如何负责、中央能以什么权限举债都等着实际检验，选举取得的议席和军队控制的资源并未进入同一套安排。Rankin把这一时期的政治变化和国家、社会关系一道研究。法律可以为人事任命和争议设立预期，实际执行取决于军费是否集中、地方愿意承担多少。后来国会、总统与各省之间的争论因此不仅是宪法条文的解释。",
     handoff: "议会产生后，党派希望借议席影响内阁。接下来宋教仁遇刺，政府又急着办理善后借款，两件事把新规则的效力推上会场。",
     neighbors: [
       { name: "外债与新政府收入", date: "1912年", text: "新政府承接清末部分债务，省份汇款与税课收取一时难以归拢。国际金融机构已同北京交涉贷款，但谁能同意与监督举债，仍取决于国内尚在建立的程序。" },
     ],
     read: [{ label: "共和国成立后试行约法", href: "../index.html#moment/republic-attempt" }],
     sources: [
+      { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA", kind: "research" },
       { label: "1912年3月11日《临时政府公报》影印本", href: "https://commons.wikimedia.org/wiki/File:ROC1912-03-11臨時政府公報35.pdf" },
       { label: "中国国家博物馆孙中山相关文物与共和历程", href: "https://www.chnmuseum.cn/Portals/0/web/zt/20161108sun-yat-sen/index.html" },
       { label: "美国外交档案有关1913年善后借款的文件", href: "https://history.state.gov/historicaldocuments/frus1913/d201" },
@@ -705,6 +922,10 @@ window.transitionLate = [
   {
     id: "republic-parliament-and-loan",
     year: 1913,
+    phase: "crisis",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "大借款绕过国会，削弱议会约束行政的能力" },
+    ],
     date: "1913—1914年",
     title: "枪案、外债和解散国会，让纸面共和失去制衡",
     question: "同在共和规则之下，为什么争议最终由军队和行政命令决定？",
@@ -723,6 +944,7 @@ window.transitionLate = [
       { label: "共和试验与中央地方矛盾", href: "../index.html#chapter/research-republic-constitution-and-mobilization" },
     ],
     sources: [
+      { label: "《民国初年政治中的国家与社会》", href: "https://www.cambridge.org/core/journals/china-quarterly/article/abs/state-and-society-in-early-republican-politics-191218/1A6E3370CAFEAE50EB3FA466A37FEDDA", kind: "research" },
       { label: "美国外交档案所载1913年4月27日签约与国会争议电报", href: "https://history.state.gov/historicaldocuments/frus1913/d196" },
       { label: "美国驻华使馆有关首届国会的报告", href: "https://history.state.gov/historicaldocuments/frus1914/d55" },
       { label: "中研院近史所研究《民国初年的国会》", href: "https://www.mh.sinica.edu.tw/MHDocument/PublicationDetail/PublicationDetail_997.pdf#page=58" },
@@ -731,6 +953,10 @@ window.transitionLate = [
   {
     id: "cai-e-national-protection",
     year: 1915,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "称帝与护国战争引发各地重新分兵" },
+    ],
     date: "1915—1916年",
     title: "称帝与护国战争使中央再度分裂",
     question: "袁世凯控制中央机关，为何仍不能在各地恢复帝制？",
@@ -747,6 +973,7 @@ window.transitionLate = [
     ],
     read: [{ label: "共和试验、公共舆论与北伐", href: "../index.html#chapter/research-republic-constitution-and-mobilization" }],
     sources: [
+      { label: "Clemens Büttner《护国战争与军阀政治的思想基础》", href: "https://journals.sagepub.com/doi/10.1177/00977004231153331", kind: "research" },
       { label: "中国国家博物馆藏蔡锷的指挥刀", href: "https://www.chnmuseum.cn/zp/zpml/gmww/202112/t20211214_253189.shtml" },
       { label: "美国外交档案所收1915年中日交涉文本", href: "https://history.state.gov/historicaldocuments/frus1915/d154" },
     ],
@@ -754,6 +981,10 @@ window.transitionLate = [
   {
     id: "may-fourth-paris",
     year: 1919,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "decline", note: "列强安排山东权益使巴黎交涉受挫" },
+    ],
     date: "1919—1921年",
     title: "山东交涉引起跨城市动员与结社",
     question: "巴黎的外交争议，怎样变成国内不同人群的共同议题？",
@@ -781,6 +1012,10 @@ window.transitionLate = [
   {
     id: "northern-expedition-nanjing",
     year: 1926,
+    phase: "consolidation",
+    factors: [
+      { type: "military", direction: "mixed", note: "北伐扩展中央号令，各军仍能以原部协商条件" },
+    ],
     date: "1924—1927年初",
     title: "广州联盟沿长江北进，动员扩展到军队以外",
     question: "一支从广州北上的军队，怎样改变多个地方政权的归属？",
@@ -805,6 +1040,10 @@ window.transitionLate = [
   {
     id: "nationalist-communist-split-1927",
     year: 1927,
+    phase: "division",
+    factors: [
+      { type: "legitimacy", direction: "decline", note: "联盟破裂后各方改用不同的政治与军事组织" },
+    ],
     date: "1927—1928年",
     title: "北伐中的联盟断裂，军事统一与政治分裂同时推进",
     question: "共同推进北伐的军队、工人组织和政党，为什么很快开始相互争夺？",
@@ -831,6 +1070,10 @@ window.transitionLate = [
   {
     id: "mukden-northeast-occupation",
     year: 1931,
+    phase: "crisis",
+    factors: [
+      { type: "frontier", direction: "decline", note: "日本占领东北并重新安排当地行政" },
+    ],
     date: "1931—1936年",
     title: "关东军侵占东北，地区危机逼近全国",
     question: "南京名义统一以后，为何仍难守住东北？",
@@ -855,6 +1098,10 @@ window.transitionLate = [
   {
     id: "republic-warlords-and-fabi",
     year: 1935,
+    phase: "consolidation",
+    factors: [
+      { type: "fiscal", direction: "rise", note: "法币有利于集中经费支付和银行结算" },
+    ],
     date: "1934—1936年",
     title: "南京以法币集中金融，地方政军关系仍须协商",
     question: "中央能改变纳税与交易用的货币，能否同时把各省财源和军队纳入共同安排？",
@@ -883,6 +1130,10 @@ window.transitionLate = [
   {
     id: "xian-negotiations",
     year: 1936,
+    phase: "crisis",
+    factors: [
+      { type: "diplomacy", direction: "rise", note: "政治交涉改动战争优先次序，留下共同抗日余地" },
+    ],
     date: "1934—1937年",
     title: "西安事变把停止内战摆上谈判桌",
     question: "日本的扩张怎样让原本相互交战的军政力量开始接触？",
@@ -908,6 +1159,10 @@ window.transitionLate = [
   {
     id: "marco-polo-bridge-and-wartime",
     year: 1937,
+    phase: "crisis",
+    factors: [
+      { type: "transport", direction: "mixed", note: "战时内迁维持后方工厂与运输，也让民众负担转移" },
+    ],
     date: "1937—1945年",
     title: "全面抗战使各地进入长期动员",
     question: "冲突扩大以后，军队、学校和居民如何维持运转？",
@@ -923,6 +1178,8 @@ window.transitionLate = [
       { name: "东南亚与太平洋战事", date: "1941—1945年", text: "日本扩大东南亚侵略并对英美开战后，中国战场与同盟国的太平洋、缅甸等战事更加紧密地相连。外部运输通道受战事影响，人员、援助与物资供应需要多地协调。" },
     ],
     read: [
+      { label: "军需与民粮 · 河南饥荒", href: "../../001-disaster-governance-timeline/index.html#event/henan-famine-1942" },
+      { label: "花园口决堤与民众迁移", href: "../../001-disaster-governance-timeline/index.html#event/huayuankou-flood" },
       { label: "从东北抵抗到全面抗战", href: "../index.html#chapter/research-republic-invasion-and-society" },
       { label: "南京安全区留下的救助记录", href: "../index.html#moment/republic-nanjing-safety-zone" },
     ],
@@ -935,6 +1192,10 @@ window.transitionLate = [
   {
     id: "cairo-and-postwar-settlement",
     year: 1943,
+    phase: "consolidation",
+    factors: [
+      { type: "diplomacy", direction: "mixed", note: "联合作战打开外交空间，具体接收仍需交涉" },
+    ],
     date: "1942—1945年",
     title: "抗战进入盟军战区，战后接收开始成为外交议题",
     question: "中国还在作战，蒋介石为什么已经把战后领土与接收摆上会议桌？",
@@ -962,6 +1223,10 @@ window.transitionLate = [
   {
     id: "chongqing-talks-civil-war",
     year: 1945,
+    phase: "division",
+    factors: [
+      { type: "military", direction: "decline", note: "军队整编与驻地不同意，谈判无法制止交战" },
+    ],
     date: "1945—1949年初",
     title: "重庆协商遇阻，军政竞争转入全面内战",
     question: "文件写下和平原则之后，为何双方仍无法安排军队和地方权力？",
@@ -986,6 +1251,10 @@ window.transitionLate = [
   {
     id: "civil-war-land-reform-mobilization",
     year: 1947,
+    phase: "crisis",
+    factors: [
+      { type: "land", direction: "mixed", note: "重分土地改变乡村合作，征粮、运输和征募也形成负担" },
+    ],
     date: "1947—1949年初",
     title: "解放区重分土地，乡村承担供给和兵员补充",
     question: "战后农村怎样承担供粮、支前和征募，两方推行的制度又怎样改变农户的处境？",
@@ -1020,6 +1289,10 @@ window.transitionLate = [
   {
     id: "gold-yuan-war-finance",
     year: 1948,
+    phase: "collapse",
+    factors: [
+      { type: "fiscal", direction: "decline", note: "战费挤压财政，增发与限价使新币失信" },
+    ],
     date: "1948—1949年",
     title: "币制改革未稳住物价，内战压力传到储户和商户",
     question: "政府换发新币并规定限价，商民为什么仍难用新币购买和储蓄？",
@@ -1027,9 +1300,9 @@ window.transitionLate = [
     sceneDate: "1948年8月19日",
     sceneTitle: "国民政府发布紧急处分令，法币开始换成金圆券",
     scene: "1948年8月，国民政府宣布用金圆券收兑法币，并要求居民交售金银和外币，同时限制物价。财政部长王云五的公开谈话提出，预算和国际收支也须随之调整。几个月后，上海的外交电报已在记录市场缺货、新币贬值和政府放宽限价。",
-    rise: "抗战和内战延续使政府支出增加，发行纸币填补部分缺口。法币购买力下跌后，居民更多地用实物、金银或外币保存收入。即使纸面换了币名，政府仍要解决财政缺口和货物短缺。",
+    rise: "抗战和内战延续使政府支出增加，发行纸币填补部分缺口。法币购买力下跌后，居民更多地用实物、金银或外币保存收入。即使纸面换了币名，政府仍要解决财政缺口和货物短缺。财政亟须支付军费与公务工资，征收和借款难使收入赶上支出。把旧币、黄金和外汇按规定换成新币能一时筹集资源；限价、强制兑换等措施则把信用压力传给居民存款及商人库存。",
     choice: "翁文灏内阁与王云五希望以换币、收兑金银外汇及限价恢复信任，蒋介石批准以紧急命令施行。当时缩减军费和扩大正税都难以立刻做到。换币给当局暂时重设价格和储备的机会，也把持有旧币或交出储蓄的风险转给居民。",
-    turn: "物价管制推行后，上海等地出现惜售和物资供应困难。军费缺口持续，新币增发并迅速失去购买力，政府陆续放宽部分限制。居民面对的生活危机，和辽沈、淮海等战事同期改变了政权所能维持的社会秩序。",
+    turn: "物价管制推行后，上海等地出现惜售和物资供应困难。军费缺口持续，新币增发并迅速失去购买力，政府陆续放宽部分限制。居民面对的生活危机，和辽沈、淮海等战事同期改变了政权所能维持的社会秩序。Eastman把1948年置于国民政府政治与军事力量消耗中加以考察。换币的社会效果与前线供给失衡会互相放大：购买力下落后，国家再向市场购买物资所需的款项反而更多，城市居民也更难保持日常生活。",
     handoff: "1949年，财政和城市接管成了与军事交接同样紧迫的问题。新的中央政府需要接续运输、交易和地方机构，再把它们纳入全国性的政务安排。",
     neighbors: [
       { name: "华东城乡贸易和美国经济援助", date: "1948—1949年", text: "限价和货币信用变化使上海与周边产粮区的交易受阻。美国经济援助亦涉及粮食、棉花和进口物资，能够补足部分供应，却不能替代地方商路的运转或弥补持续的战争赤字。" },
@@ -1038,6 +1311,7 @@ window.transitionLate = [
       { label: "战后接收、城市生活和内战", href: "../index.html#chapter/research-republic-postwar-transition" },
     ],
     sources: [
+      { label: "Lloyd E. Eastman《国民党中国的崩溃·1948年》", href: "https://www.cambridge.org/core/books/abs/collapse-of-nationalist-china/1948/37BD56243D9D73D42344983342D3CB5C", kind: "research" },
       { label: "财政部长王云五谈币制改革原文", href: "https://zh.wikisource.org/zh-hans/財政部長王雲五發表談話關於幣制改革之意義" },
       { label: "美国驻上海总领事1948年11月关于新币与物价的报告", href: "https://history.state.gov/historicaldocuments/frus1948v08/d376" },
       { label: "美国经济合作署驻华人员1949年关于物资援助与限价的备忘录", href: "https://history.state.gov/historicaldocuments/frus1949v09/d646" },
@@ -1046,6 +1320,10 @@ window.transitionLate = [
   {
     id: "prc-founding-1949",
     year: 1949,
+    phase: "handover",
+    factors: [
+      { type: "bureaucracy", direction: "rise", note: "以接收机关、人员和票据恢复城市治理" },
+    ],
     date: "1949年",
     title: "中华人民共和国成立，两岸进入长期分治",
     question: "战后更替如何从军事接管转为建立全国性的政府机构？",

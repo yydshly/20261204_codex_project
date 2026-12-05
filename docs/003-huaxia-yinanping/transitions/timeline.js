@@ -74,7 +74,9 @@
   })[character]);
 
   function linkList(links) {
-    return `<ul>${links.map(({ label, href }) => `<li><a href="${escape(href)}">${escape(label)}</a></li>`).join('')}</ul>`;
+    return `<ul>${links.map(({ label, href, related, kind }) => `<li><a href="${escape(href)}">${escape(label)}</a>${
+      related ? ` · <a href="${escape(related.href)}">${escape(related.label)}</a>` : ''
+    }${kind === 'research' ? ' <small>研究</small>' : ''}</li>`).join('')}</ul>`;
   }
 
   function storyLinks(ids) {
@@ -259,6 +261,15 @@
           </aside>
         </div>
         <details>
+          <summary>兴衰阶段 · ${escape(window.transitionAnalysis.phases[entry.phase])}</summary>
+          <ul>
+            ${entry.factors.map(({ type, direction, note }) => `<li><strong>${escape(window.transitionAnalysis.factors[type])} · ${escape(window.transitionAnalysis.directions[direction])}</strong>　${escape(note)}</li>`).join('')}
+          </ul>
+          ${entry.debate?.length ? `<h5>史学解释</h5><ul>
+            ${entry.debate.map(({ by, view, source }) => `<li><strong>${escape(by)}</strong>　${escape(view)} ${linkList([source])}</li>`).join('')}
+          </ul>` : ''}
+        </details>
+        <details>
           <summary>史料与延伸阅读</summary>
           <div class="references">
             <div><p>站内专题</p>${linkList(entry.read)}</div>
@@ -359,6 +370,9 @@
       navigation: article.querySelector('.adjacent'),
       opening: article.querySelector('.opening'),
       text: [entry.date, entry.sceneDate, entry.sceneTitle, entry.scene, entry.title, entry.question, entry.rise, entry.choice, entry.turn,
+        window.transitionAnalysis.phases[entry.phase],
+        ...entry.factors.flatMap(({ type, note }) => [window.transitionAnalysis.factors[type], note]),
+        ...(entry.debate ?? []).flatMap(({ by, view }) => [by, view]),
         ...names, ...entry.neighbors.flatMap(Object.values), ...entry.read.map(({ label }) => label),
         ...(handover ? [handover.date, handover.title, handover.loss, handover.takeover, handover.inheritance, ...Object.values(handover.context)] : [])
       ].join(' ').toLocaleLowerCase(),

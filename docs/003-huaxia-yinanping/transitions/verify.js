@@ -53,7 +53,8 @@ const anchors = new Map();
 function verifyLink(href, from, owner) {
   if (/^[a-z][a-z\d+.-]*:/i.test(href) || href.startsWith('//')) return;
   const [rawFile, rawHash] = href.split('#');
-  const file = rawFile ? path.resolve(path.dirname(from), decodeURIComponent(rawFile.split('?')[0])) : from;
+  let file = rawFile ? path.resolve(path.dirname(from), decodeURIComponent(rawFile.split('?')[0])) : from;
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) {
     errors.push(`${owner}: missing file ${href}`);
     return;
@@ -101,12 +102,27 @@ function chronologyAnchors() {
   return output;
 }
 
+function yinanpingAnchors(file) {
+  const markup = read(file);
+  const context = { window: {} };
+  for (const [, src, inline] of markup.matchAll(/<script(?:\s+[^>]*?\bsrc="([^"]+)")?[^>]*>([\s\S]*?)<\/script>/g)) {
+    if (src === 'timeline.js' || src === 'connections.js') continue;
+    if (src) run(path.join(path.dirname(file), src), context);
+    else vm.runInNewContext(inline, context, { timeout: 5000 });
+  }
+  return new Set([
+    ...htmlIds(markup),
+    ...[...context.window.HUAXIA_CHRONOLOGY.recordsByEra.values()].flat().map(({ id }) => `record-${id}`),
+    ...context.window.HUAXIA_EMOTION_STORIES.map(({ record }) => `emotion-story-${record}`),
+  ]);
+}
+
 function verify() {
   const context = { window: {} };
   for (const name of fs.readdirSync(here).filter((name) => name.endsWith('.js'))) {
     const file = path.join(here, name);
     new vm.Script(read(file), { filename: file });
-    if (/^(?:data|handover|opening|era|map|power|rulers)-/.test(name)) run(file, context);
+    if (/^(?:data|handover|opening|era|map|power|rulers|overview)-/.test(name) || name === 'dynasties.js') run(file, context);
   }
   const data = context.window;
   const entries = combine(data, 'transition');
@@ -115,19 +131,85 @@ function verify() {
   const periods = literal('timeline.js', 'periods', '[', ']');
   const guides = literal('timeline.js', 'turningGuides', '{', '}');
   const entryIds = unique(ids(entries), 'stories');
+  unique(ids(data.transitionDynasties), 'dynasties');
+  for (const row of data.transitionDynasties) {
+    check(row.from <= row.to && row.to <= 1949, `${row.id}: invalid dynasty interval`);
+    check(row.peak === null || (row.peak.length === 2 && row.from <= row.peak[0] &&
+      row.peak[0] <= row.peak[1] && row.peak[1] <= row.to), `${row.id}: invalid peak interval`);
+    check(row.nodes.length > 0 && row.nodes.every((id) => entryIds.has(id)), `${row.id}: invalid dynasty story reference`);
+  }
+  for (const { name, nodes } of data.transitionFrameworks) {
+    check(nodes.length >= 2 && nodes.length <= 3 && nodes.every((id) => entryIds.has(id)),
+      `${name}: invalid framework story reference`);
+  }
   const handoverIds = [...unique(ids(handovers), 'handovers')];
   const periodIds = [...unique(ids(periods), 'periods')];
+
+  const analysis = data.transitionAnalysis;
+  const requiredDebates = new Set([
+    'qin-daze-commands-break',
+    'wang-mang-coinage',
+    'yellow-turban-mobilization',
+    'yongjia-and-southward-migration',
+    'sui-liyang-rupture',
+    'late-tang',
+    'huang-chao-and-tang-end',
+    'wang-anshi-green-sprouts',
+    'southern-song-and-jin',
+    'southern-song-huizi-inflation',
+    'jia-lu-river-red-turbans',
+    'late-ming-mine-tax-and-factions',
+    'li-zicheng-dashun',
+    'qing-consolidation',
+    'sino-japanese-war-shimonoseki',
+    'wuchang-uprising-abdication',
+  ]);
+  for (const id of requiredDebates) check(entryIds.has(id), `required debate: missing story ${id}`);
+  const nonempty = (value) => typeof value === 'string' && !!value.trim();
 
   const storyFields = ['date', 'title', 'question', 'sceneDate', 'sceneTitle', 'scene', 'rise', 'choice', 'turn', 'handoff'];
   for (const part of pairs) {
     const rows = data['transition' + part];
     rows.forEach((row, index) => {
-      check(Number.isInteger(row.year) && (!index || rows[index - 1].year <= row.year), `${row.id}: bad year order`);
+      check(Number.isInteger(row.year) && row.year !== 0 && row.year <= 1949 &&
+        (!index || rows[index - 1].year <= row.year), `${row.id}: invalid story year or chronology`);
       for (const field of storyFields) check(typeof row[field] === 'string' && row[field].trim(), `${row.id}: missing ${field}`);
       for (const field of ['people', 'neighbors', 'read', 'sources']) check(Array.isArray(row[field]), `${row.id}: missing ${field}`);
       unique(row.people, `${row.id} people`);
+      check(row.sources.length >= 3, `${row.id}: fewer than three sources`);
+      unique(row.sources.map(({ href }) => href), `${row.id} source URLs`);
+      for (const source of row.sources) {
+        check(nonempty(source?.label) && nonempty(source?.href), `${row.id}: incomplete source`);
+      }
+      if (['founding', 'peak', 'collapse'].includes(row.phase)) {
+        for (const field of ['rise', 'turn']) {
+          check(row[field].length >= 150 && row[field].length <= 250, `${row.id}: ${field} must be 150–250 characters`);
+        }
+        check(row.sources.some(({ kind }) => kind === 'research'), `${row.id}: missing research citation`);
+      }
+      check(Object.hasOwn(analysis.phases, row.phase), `${row.id}: invalid phase`);
+      const hasFactors = Array.isArray(row.factors) && row.factors.length >= 1 && row.factors.length <= 3;
+      check(hasFactors, `${row.id}: expected one to three factors`);
+      if (hasFactors) {
+        unique(row.factors.map(({ type }) => type), `${row.id} factor types`);
+        for (const { type, direction, note } of row.factors) {
+          check(Object.hasOwn(analysis.factors, type), `${row.id}: invalid factor type ${type}`);
+          check(Object.hasOwn(analysis.directions, direction), `${row.id}: invalid factor direction ${direction}`);
+          check(nonempty(note), `${row.id}: missing factor note`);
+        }
+      }
+      if (requiredDebates.has(row.id)) {
+        check(Array.isArray(row.debate) && row.debate.length >= 2, `${row.id}: needs at least two interpretations`);
+      }
+      for (const { by, view, source } of row.debate ?? []) {
+        check(nonempty(by) && nonempty(view) && nonempty(source?.label) && /^https:\/\//.test(source?.href ?? ''),
+          `${row.id}: incomplete research interpretation`);
+      }
     });
   }
+  const storySources = entries.flatMap(({ sources }) => sources);
+  const researchCount = storySources.filter(({ kind }) => kind === 'research').length;
+  check(researchCount / storySources.length >= .2, 'less than 20% of story sources classified as research');
   unique(handovers.map(({ entry }) => entry), 'handover story assignments');
   for (const { id, entry, before, after } of handovers) {
     for (const ref of [entry, ...before, ...after]) check(entryIds.has(ref), `${id}: missing story ${ref}`);
@@ -174,6 +256,7 @@ function verify() {
         `reign-${id}-${first < 0 ? 'b' : ''}${Math.abs(first)}-${rank}-${name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/-$/, '')}`)
     ]),
     ...ids(powerCases).map((id) => `power-${id}`),
+    ...ids(data.rulerJudgments).map((id) => `judgment-${id}`),
     ...mapYears.map((year) => `map-${year}`)
   ];
   anchors.set(pagePaths.rulers, unique(rulerIds, 'ruler anchors'));
@@ -185,6 +268,23 @@ function verify() {
   }
 
   anchors.set(pagePaths.chronicle, chronologyAnchors());
+  const conflictDirectory = path.join(site, 'conflicts');
+  const conflictPage = path.join(conflictDirectory, 'index.html');
+  const conflictContext = { window: { ConflictAtlas: {} } };
+  run(path.join(conflictDirectory, 'guide-themes.js'), conflictContext);
+  anchors.set(conflictPage, new Set([
+    ...htmlIds(read(conflictPage)),
+    ...conflictContext.window.ConflictAtlas.themes.map(({ id }) => `theme/${id}`),
+  ]));
+  const yinanpingPage = path.join(site, 'yinanping', 'index.html');
+  anchors.set(yinanpingPage, yinanpingAnchors(yinanpingPage));
+  const disasterDirectory = path.join(path.dirname(site), '001-disaster-governance-timeline');
+  const disasterContext = { window: {} };
+  run(path.join(disasterDirectory, 'timeline-data.js'), disasterContext);
+  anchors.set(path.join(disasterDirectory, 'index.html'), new Set([
+    ...htmlIds(read(path.join(disasterDirectory, 'index.html'))),
+    ...disasterContext.window.disasterTimeline.events.map(({ id }) => `event/${id}`),
+  ]));
   const atlasMarkup = html('geography/index.html');
   const shapeScripts = Array.from(atlasMarkup.matchAll(/<script[^>]+src="([^"?]*shapes\.js)(?:\?[^"]*)?"/g), ([, src]) => src);
   for (const src of [...shapeScripts, 'territory-chapters.js', 'territory-modern.js']) {
@@ -219,13 +319,52 @@ function verify() {
     const fromRulers = /^(?:ruler|power|governanceMap)/.test(key);
     const origin = fromRulers ? pagePaths.rulers : pagePaths.timeline;
     visitLinks(value, (href, label) => {
-      const owner = fromRulers && /^#(?!year-|regime-|reign-|power-)/.test(href) ? pagePaths.timeline : origin;
+      if (href.includes('../001-disaster-governance-timeline/') && href.includes('#')) {
+        check(/^\.\.\/\.\.\/001-disaster-governance-timeline\/index\.html#event\/[a-z0-9-]+$/.test(href),
+          `${label}: expected 001 event anchor ${href}`);
+      }
+      if (href.includes('../002-craft-timeline/')) {
+        check(/^\.\.\/\.\.\/002-craft-timeline\/craft\/[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/.test(href),
+          `${label}: expected 002 topic link ${href}`);
+      }
+      if (href.includes('../yinanping/index.html#')) {
+        check(/^\.\.\/yinanping\/index\.html#(?:emotion-story|record)-[a-z0-9-]+$/.test(href),
+          `${label}: expected a 003 story anchor ${href}`);
+      }
+      const owner = fromRulers && /^#(?!year-|regime-|reign-|power-|judgment-)/.test(href) ? pagePaths.timeline : origin;
       verifyLink(href, owner, label);
     }, key);
   }
-  for (const file of [pagePaths.timeline, pagePaths.rulers]) {
+  const reverseJudgments = literal('../yinanping/timeline.js', 'transitionJudgmentLinks', '{', '}');
+  for (const record of data.rulerJudgments) {
+    for (const { href } of record.links.filter(({ href }) => href.startsWith('../yinanping/index.html#'))) {
+      const story = href.replace(/^.*#(?:emotion-story|record)-/, '');
+      check(reverseJudgments[story]?.[1] === `../transitions/rulers.html#judgment-${record.id}`,
+        `${record.id}: missing corresponding return link from ${story}`);
+    }
+  }
+  for (const [story, [, href]] of Object.entries(reverseJudgments)) {
+    const expected = `../yinanping/index.html#`;
+    check(data.rulerJudgments.some((record) => href.endsWith(`#judgment-${record.id}`) &&
+      record.links.some((link) => [`${expected}emotion-story-${story}`, `${expected}record-${story}`].includes(link.href))),
+    `${story}: missing matching judgment link`);
+    verifyLink(href, yinanpingPage, story);
+  }
+  const outbound = entries.flatMap(({ read }) => read);
+  check(outbound.filter(({ href }) => href.includes('../001-disaster-governance-timeline/')).length >= 15,
+    'fewer than 15 story links to 001');
+  check(outbound.filter(({ href }) => href.startsWith('../yinanping/')).length >= 20,
+    'fewer than 20 story links to 003');
+  const docs = path.dirname(site);
+  const guide = path.join(docs, '004-huaxia-transitions', 'index.html');
+  const projectIndex = path.join(docs, 'index.html');
+  const indexCard = read(projectIndex).match(/<article[^>]+id="project-004"[\s\S]*?<\/article>/)?.[0] ?? '';
+  check(indexCard.includes('./004-huaxia-transitions/'), '004 entry missing in the project index');
+  anchors.set(projectIndex, new Set(htmlIds(read(projectIndex))));
+  for (const file of [pagePaths.timeline, pagePaths.rulers, guide]) {
     for (const [, href] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) verifyLink(href, file, path.basename(file));
   }
+  for (const [, href] of indexCard.matchAll(/\bhref="([^"]+)"/g)) verifyLink(href, projectIndex, 'project 004');
   for (const [year, , , href] of comparisons) verifyLink(href, pagePaths.timeline, `${year} overview`);
   for (const [year, [id]] of relatedMaps) verifyLink(`../geography/index.html#chapter/${id}`, pagePaths.rulers, `${year} territory`);
   for (const [, track] of literal('rulers.js', 'powerTracks', '[', ']')) {
