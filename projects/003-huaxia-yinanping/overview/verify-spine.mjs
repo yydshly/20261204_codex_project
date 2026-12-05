@@ -88,6 +88,20 @@ assert.equal(yizhou.length,7);
 assert(yizhou.every(shot=>shot.heading&&shot.orientation));
 assert.deepEqual(yizhou[1].lensPlaces,yizhou[2].lensPlaces);
 assert.equal(yizhou[2].next_map,"tang-retreat");
+const episodeAudio=voiceTiming(json("overview/episode-voice/manifest.json"),"episode-voice");
+const disruption=episodeAudio.shots.get(voiceKey(hexi.story,2));
+const [departure,loss,breakup]=[
+  yizhou[2].actions.find(action=>action.traveler==="garrison"),
+  {cue:yizhou[2].cutCue,cueOffset:yizhou[2].cutOffset},
+  yizhou[2].actions.find(action=>action.type==="break"),
+].map(action=>cueStart(action,disruption.cues));
+assert(departure>disruption.cues[0].start&&departure<loss&&loss<breakup&&breakup<disruption.length);
+assert.deepEqual(yizhou[2].controlChange,{from:"Tang Dynasty",to:"Tibetan Empire"});
+const city=yizhou[4].actions.find(action=>action.type==="stronghold");
+assert.equal(city.place,"yizhou");
+const siegeAudio=episodeAudio.shots.get(voiceKey(hexi.story,4));
+const siegeBeats=[city.siege,city.hold,city.exhausted].map(action=>cueStart(action,siegeAudio.cues));
+assert(siegeBeats.every((beat,i)=>beat<siegeAudio.length&&(!i||beat>siegeBeats[i-1])));
 assert(yizhou[5].spoken.some(cue=>cue.kind==="quote"&&cue.text===catalog[hexi.story].quote.text));
 assert(yizhou.at(-1).memory.includes("姓名"));
 const [wide]=hexi.entry.frames;

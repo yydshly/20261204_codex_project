@@ -159,7 +159,9 @@
 .tour-scene-route[data-tone="supply"] { stroke: #185c52; stroke-width: 3.2px; }
 .tour-scene-route[data-tone="cut"] { stroke: #68665d; stroke-width: 2.9px; stroke-dasharray: 2 9; }
 .tour-scene-route[data-tone="dispatch"] { stroke: #343b6b; stroke-width: 3px; stroke-dasharray: 6 5; }
+.tour-scene-route[data-tone="march"] { stroke: #243c67; stroke-width: 3px; stroke-dasharray: 7 4; }
 .tour-scene-arrowhead { fill: #8e3f27; }
+#tour-march-arrow .tour-scene-arrowhead { fill: #243c67; }
 .tour-route-traveler { color: #874027; opacity: 0; pointer-events: none; }
 .tour-route-traveler path, .tour-actor path {
   fill: none; stroke: currentColor; stroke-width: 2px;
@@ -169,6 +171,22 @@
 .tour-actor[data-symbol="resident"] { color: #396657; }
 .tour-actor[data-symbol="house"] { color: #776046; }
 .tour-route-traveler:is([data-travel="letter"],[data-travel="cargo"]) path { fill: #fbf1d5; }
+.tour-route-traveler[data-travel="garrison"] { color: #21365e; }
+.tour-route-traveler[data-travel="garrison"] path { stroke-width: 2.6; }
+.tour-stronghold-ring { fill: none; stroke: #865035; stroke-width: 1.6; stroke-dasharray: .045 .026; }
+.tour-stronghold[data-state="garrison"] .tour-stronghold-ring { opacity: 0; }
+.tour-stronghold-ground { fill: #fcf0d6; stroke: #8b6749; stroke-width: 1.2px; }
+.tour-stronghold-wall { fill: #a2744e; stroke: #624429; stroke-width: 1.4px; }
+.tour-stronghold-gate path { fill: #714e34; stroke: #eabf86; stroke-width: 1px; transition: transform .5s ease; }
+.tour-stronghold:is([data-state="garrison"],[data-state="siege"]) .tour-stronghold-gate path:first-child { transform: translateX(-11px); }
+.tour-stronghold:is([data-state="garrison"],[data-state="siege"]) .tour-stronghold-gate path:last-child { transform: translateX(11px); }
+.tour-stronghold-guard, .tour-stronghold-grain { fill: none; stroke: #79402a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tour-stronghold-grain { stroke: #7a612b; transition: opacity .6s ease; }
+.tour-stronghold[data-state="exhausted"] .tour-stronghold-grain { opacity: .14; }
+.tour-stronghold-caption { fill: #512d21; stroke: #fff4da; stroke-width: 4; paint-order: stroke fill; font: 700 14px var(--sans); }
+@media (prefers-reduced-motion: reduce) {
+  .tour-stronghold-gate path, .tour-stronghold-grain { transition: none; }
+}
 .tour-evidence-chip rect { fill: #fffbef; stroke: #947252; }
 .tour-evidence-chip text { fill: #593b29; font: 700 12px var(--sans); }
 .tour-evidence-chip path, .tour-evidence-tether {
@@ -190,6 +208,8 @@
 .tour-scene-envelope { fill: none; stroke: #fff4d4; stroke-width: 1.2; }
 .tour-scene-dot { fill: #8e3f27; stroke: #fff4d4; stroke-width: 2.1; }
 .tour-scene-halo { fill: #fff4d470; stroke: #a64c28; stroke-width: 1.2; }
+.tour-frontier-post { fill: #fff4da; stroke: #994529; stroke-width: 2; }
+.tour-frontier-post-wall { fill: none; stroke: #994529; stroke-width: 2; stroke-linejoin: round; }
 .tour-scene-point text {
   fill: #522d20; stroke: #fff6dd; stroke-width: 3.4px; paint-order: stroke fill;
   font: 700 12px var(--sans);

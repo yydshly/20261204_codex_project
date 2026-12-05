@@ -72,13 +72,53 @@
     }
   }
 
+  function captureControl(atlas, polity) {
+    const inverse = atlas.querySelector(".territory-camera").getCTM().inverse();
+    const shape = [...atlas.querySelectorAll(".territory-shape")].find(node => node.dataset.polity === polity);
+    return [...(shape?.querySelectorAll("path") || [])].map(path => ({
+      d:path.getAttribute("d"), matrix:inverse.multiply(path.getCTM()),
+    }));
+  }
+
+  function controlChange(parent, before, after, signal) {
+    const result = svg(parent, "g", {class:"tour-control-change"});
+    const ids = [before, after].map(shapes => {
+      const id = "tour-control-clip-" + ++pathId;
+      const clip = svg(svgDefs,"clipPath",{id});
+      const paths = shapes.map(({d,matrix}) => ({path:svg(clip,"path",{d,"clip-rule":"evenodd"}),matrix}));
+      return {id,paths};
+    });
+    // Highlight the intersection of the two year maps. Both outlines come from 015.
+    const former = svg(result,"g",{"clip-path":"url(#"+ids[0].id+")"});
+    const current = svg(former,"g",{"clip-path":"url(#"+ids[1].id+")"});
+    const id = "tour-control-hatch-" + ++pathId;
+    const pattern = svg(svgDefs,"pattern",{id,width:7,height:7,patternUnits:"userSpaceOnUse"});
+    svg(pattern,"rect",{width:7,height:7,fill:"#e4ddef","fill-opacity":.54});
+    svg(pattern,"path",{d:"M-1 1l2-2 M-1 8l9-9 M6 8l2-2",stroke:"#4d3967","stroke-width":1.35});
+    const surface = svg(current,"rect",{width:"100%",height:"100%",fill:"url(#"+id+")"});
+    animate(result,[{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)"}],
+      {duration:1550,easing:"steps(7,end)",fill:"backwards"},signal);
+    return (project,width,height) => {
+      const [x,y] = project([0,0]);
+      const world = new DOMMatrix([project([1,0])[0]-x,0,0,project([0,-1])[1]-y,x,y]);
+      for (const {paths} of ids) {
+        for (const {path,matrix} of paths) {
+          const {a,b,c,d,e,f} = world.multiply(matrix);
+          path.setAttribute("transform",`matrix(${a} ${b} ${c} ${d} ${e} ${f})`);
+        }
+      }
+      surface.setAttribute("width",width);
+      surface.setAttribute("height",height);
+    };
+  }
+
   function line(group, points, action, signal, remaining = false, clock = () => null) {
     const dashed = action.approximate || remaining;
     const line = svg(group, "path", {
       class: "tour-scene-route" + (dashed ? " is-approximate" : "") + (action.water ? " is-water" : ""),
       "data-tone": action.tone || "default",
     });
-    if (action.arrow) line.setAttribute("marker-end", "url(#tour-scene-arrow)");
+    if (action.arrow) line.setAttribute("marker-end", action.tone === "march" ? "url(#tour-march-arrow)" : "url(#tour-scene-arrow)");
     let maskLine;
     if (action.type === "route" && !action.steady && !motion.matches) {
       const id = "tour-route-reveal-" + ++pathId;
@@ -97,7 +137,7 @@
         { opacity: action.fragment ? .43 : 0, strokeDasharray: "2 14" },
       ], { duration: 1050, delay:action.delay || 0, easing:"ease-out", fill:"backwards" }, signal);
     }
-    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action.traveler, signal, clock);
+    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action, signal, clock);
     return project => {
       const coords = points.map(project);
       const [[x, y], [endX, endY]] = coords;
@@ -132,8 +172,9 @@
     direction: "M-5,-4L1,0L-5,4 M0,-4L6,0L0,4",
   };
 
-  function travelers(group, route, kind, signal, clock) {
-    const shapes = {party:["resident","person"],column:["soldier","resident"],cargo:["chest"]}[kind] || [kind];
+  function travelers(group, route, action, signal, clock) {
+    const kind = action.traveler;
+    const shapes = {party:["resident","person"],column:["soldier","resident"],garrison:["soldier","soldier","soldier"],cargo:["chest"]}[kind] || [kind];
     const count = kind === "boat" ? 3 : shapes.length;
     const figures = Array.from({ length: count }, (_, index) => {
       const item = svg(group, "g", { class: "tour-route-traveler", "data-travel": kind });
@@ -145,11 +186,12 @@
     function follow(now) {
       if (signal.aborted) return;
       const elapsed = Math.max(0, clock() ?? now - start);
-      const progress = Math.min(1, elapsed / (kind === "letter" ? 2050 : 3200));
+      const progress = Math.min(1, elapsed / (action.travelMs || (kind === "letter" ? 2050 : 3200)));
       if (route.hasAttribute("d")) {
         const length = route.getTotalLength();
         figures.forEach((item, i) => {
-          const run = Math.max(0, Math.min(1, (progress - i * .08) / (1 - i * .08)));
+          const gap = kind === "garrison" ? .13 : .08;
+          const run = Math.max(0, Math.min(1, (progress - i * gap) / (1 - i * gap)));
           const { x, y } = route.getPointAtLength(run * length);
           const bob = kind === "direction" ? 0 : Math.sin(elapsed / (kind === "boat" ? 190 : 95) - i) * (kind === "boat" ? 1 : 1.8);
           item.setAttribute("transform", "translate(" + x + " " + (y + bob - 3) + ")");
@@ -161,6 +203,35 @@
     }
     handle = requestAnimationFrame(follow);
     signal.addEventListener("abort", () => cancelAnimationFrame(handle), { once: true });
+  }
+
+  function stronghold(parent, site, signal) {
+    const group = svg(parent,"g",{class:"tour-stronghold","data-state":"garrison"});
+    svg(group,"ellipse",{class:"tour-stronghold-ring",rx:83,ry:54,pathLength:1});
+    const city = svg(group,"g",{class:"tour-stronghold-city"});
+    svg(city,"path",{class:"tour-stronghold-ground",d:"M-68 21 -56 -27 -32 -41 43 -39 62 -23 68 20 45 40 -51 38 Z"});
+    svg(city,"path",{class:"tour-stronghold-wall",d:"M-49 -23 -40 -31 41 -31 49 -23 49 23 42 30 13 30 13 22 40 22 40 -22 -41 -22 -41 22 -13 22 -13 30 -42 30 -49 23 Z"});
+    const gate = svg(city,"g",{class:"tour-stronghold-gate"});
+    svg(gate,"path",{d:"M-13 22H0V30H-13Z"});
+    svg(gate,"path",{d:"M0 22H13V30H0Z"});
+    for (const x of [-24,0,24]) {
+      svg(city,"path",{class:"tour-stronghold-guard",d:symbols.soldier,transform:`translate(${x} -9) scale(.82)`});
+    }
+    svg(city,"path",{class:"tour-stronghold-grain",d:symbols.grain,transform:"translate(0 11) scale(.8)"});
+    const caption = svg(group,"text",{class:"tour-stronghold-caption",x:0,y:75,"text-anchor":"middle"});
+    caption.textContent = "伊州 · 唐军驻守";
+    const position = (project,width) => {
+      const [x,y] = project(site.coords);
+      const scale = width >= 600 ? 1.36 : 1;
+      group.setAttribute("transform",`translate(${x} ${y}) scale(${scale})`);
+    };
+    position.state = state => {
+      group.dataset.state = state;
+      if (state === "siege") animate(group.firstChild,[{strokeDashoffset:1,opacity:0},{strokeDashoffset:0,opacity:1}],
+        {duration:870,fill:"backwards"},signal);
+      caption.textContent = {siege:"伊州 · 被围",hold:"伊州 · 拒降固守",exhausted:"伊州 · 粮尽兵竭"}[state];
+    };
+    return position;
   }
 
   function encircle(group, coords, action, signal) {
@@ -193,7 +264,10 @@
     const state = action.state || "on";
     const mark = svg(group, "g", { class: "tour-scene-point", "data-light": state });
     const bulb = svg(mark, "g", { class: "tour-scene-bulb" });
-    if (action.symbol === "region") {
+    if (action.outline === "Tang Dynasty") {
+      svg(bulb,"circle",{class:"tour-frontier-post",r:9});
+      svg(bulb,"path",{class:"tour-frontier-post-wall",d:symbols.fort,transform:"scale(.57)"});
+    } else if (action.symbol === "region") {
       svg(bulb, "ellipse", { rx: 25, ry: 14, class: "tour-scene-region" });
     } else {
       svg(bulb, "circle", { r: site.name ? 8 : 4.4, class: "tour-scene-halo" });
@@ -272,18 +346,24 @@
 
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null) {
     ink.append(svgDefs);
-    const arrow = svg(svgDefs, "marker", {
-      id: "tour-scene-arrow", viewBox: "0 0 10 10", refX: 13, refY: 5,
-      markerWidth: 4, markerHeight: 4, orient: "auto",
-    });
-    svg(arrow, "path", { d: "M0,0 L10,5 L0,10 Z", class: "tour-scene-arrowhead" });
-    const lines = svg(ink, "g"), points = svg(ink, "g");
+    for (const id of ["tour-scene-arrow","tour-march-arrow"]) {
+      const arrow = svg(svgDefs, "marker", {
+        id, viewBox: "0 0 10 10", refX: 13, refY: 5,
+        markerWidth: 4, markerHeight: 4, orient: "auto",
+      });
+      svg(arrow, "path", {d:"M0,0 L10,5 L0,10 Z",class:"tour-scene-arrowhead"});
+    }
+    const land = svg(ink,"g"), lines = svg(ink,"g"), points = svg(ink,"g");
     const updates = [], sites = [], captions = [];
+    const strongholds = new Map();
     if (shot.caption) {
       note.textContent = shot.caption;
       note.hidden = false;
     }
-    const pending = shot.actions.map(action => ({action, time:schedule(action)})).sort((a,b) => a.time-b.time);
+    const actions = shot.actions.flatMap(action => action.type !== "stronghold" ? [action] : [action,
+      ...["siege","hold","exhausted"].map(state => ({...action[state],type:"stronghold-state",place:action.place,state})),
+    ]);
+    const pending = actions.map(action => ({action, time:schedule(action)})).sort((a,b) => a.time-b.time);
     const retirements = [];
     let next = 0;
     function apply({action,time}) {
@@ -293,6 +373,12 @@
       };
       if (action.type === "evidence") {
         captions.push(evidence(points, action, scene.places[action.place], signal));
+      } else if (action.type === "stronghold") {
+        const city = stronghold(points,scene.places[action.place],signal);
+        strongholds.set(action.place,city);
+        updates.push(city);
+      } else if (action.type === "stronghold-state") {
+        strongholds.get(action.place)?.state(action.state);
       } else if (action.type === "actor") {
         updates.push(actor(points, action, scene.places[action.place], signal));
       } else if (action.type === "light") {
@@ -345,7 +431,7 @@
       }
     }
     const position = (project, width, height) => {
-      for (const update of updates) update(project);
+      for (const update of updates) update(project,width,height);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
       const occupied = locations.map(({ xy: [x, y] }) => [x - 5, y - 5, x + 5, y + 5]);
       for (const caption of captions) caption(project, width, height, occupied);
@@ -371,9 +457,12 @@
       return before !== next;
     };
     position.pending = () => next < pending.length || retirements.some(item=>!item.done);
+    position.showControlChange = (before,after) => {
+      if (after.length) updates.push(controlChange(land,before,after,signal));
+    };
     position.advance(0);
     return position;
   }
 
-  window.HUAXIA_TOUR_SCENES = { clear, render };
+  window.HUAXIA_TOUR_SCENES = { clear, render, captureControl };
 })();

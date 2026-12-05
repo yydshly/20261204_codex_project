@@ -470,10 +470,16 @@
       /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
     let changed = false;
     async function changeMap() {
+      const control = shot.controlChange;
+      const previous = control && scenes.captureControl(atlas, control.from);
       await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
       if (signal.aborted) return;
       deconflictLabels(shot, scene);
-      if (shot.afterCaption) {
+      if (previous?.length) {
+        positionScene?.showControlChange(previous, scenes.captureControl(atlas, control.to));
+        requestPosition();
+      }
+      if (shot.afterCaption && (!control || !reducedMotion.matches)) {
         get("tour-map-note").textContent = shot.afterCaption;
         get("tour-map-note").hidden = false;
       }
@@ -483,7 +489,7 @@
       const played = speech?.elapsed(step);
       const elapsed = played ?? (reducedMotion.matches ? Infinity : now - start);
       if (positionScene?.advance(elapsed)) requestPosition();
-      const cutAt = played != null && change ? change.start : shot.cutAfter ?? 1100;
+      const cutAt = played != null && change ? Math.min(change.end, change.start + (shot.cutOffset || 0)) : shot.cutAfter ?? 1100;
       if (!changed && hasCut && elapsed >= cutAt) {
         changed = true;
         changeMap().catch(error => { if (!signal.aborted) console.error(error); });

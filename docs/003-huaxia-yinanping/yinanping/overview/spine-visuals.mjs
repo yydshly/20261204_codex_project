@@ -103,5 +103,5 @@ export function directVisual({shot, story, scene, group, kind, order}) {
 export function cueStart(action, cues) {
   const spoken = action.cueKind ? cues?.find(item => item.kind === action.cueKind) :
     action.cue && cues?.find(item => item.text.includes(action.cue));
-  return spoken ? spoken.start : (action.fallback || 0);
+  return spoken ? Math.min(spoken.end ?? Infinity, spoken.start + (action.cueOffset || 0)) : (action.fallback || 0);
 }
