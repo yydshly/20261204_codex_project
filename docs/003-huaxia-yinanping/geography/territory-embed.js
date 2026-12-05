@@ -44,10 +44,11 @@
   }
 
   function displayMap(cue, chapter) {
-    const transition = window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
-      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[cue.segments?.[0]?.transition || cue.transition];
+    const transition = cue.embedYear === undefined && (window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
+      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[cue.segments?.[0]?.transition || cue.transition]);
+    const year = cue.embedYear ?? cue.year;
     const selected = transition?.map || chapter.maps.find(map =>
-      cue.labelPrefix ? map.label.startsWith(cue.labelPrefix) : String(map.year) === String(cue.year));
+      cue.embedYear === undefined && cue.labelPrefix ? map.label.startsWith(cue.labelPrefix) : String(map.year) === String(year));
     if (!selected) throw new Error("015 缺少分镜底图：" + cue.id);
     const panorama = transition ? selected : { ...selected, ...selected.panorama };
     const map = panorama.mainMap ? { ...panorama, ...panorama.mainMap, image: null } : panorama;

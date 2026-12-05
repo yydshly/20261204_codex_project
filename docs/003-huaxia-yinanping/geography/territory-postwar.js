@@ -6,6 +6,8 @@
   const taipeiRecord = source("台湾战后初期接收档案 · 10月25日台北受降", "https://art.archives.gov.tw/tw/art/1752.html");
   const hongKongRecord = source("香港政府档案处 · 1945年9月16日投降书", "https://www.grs.gov.hk/ws/rhk/tc/1940s.html");
   const order = source("盟军第一号命令 · 东北及朝鲜半岛分区受降", "https://history.state.gov/historicaldocuments/frus1945v06/d801");
+  const sovietAgreement = source("联合国条约汇编 · 1945年中苏关于东北军政关系与撤军的协定及换文", "https://treaties.un.org/doc/Publication/UNTS/Volume%2010/v10.pdf#page=376");
+  const sovietWithdrawal = source("美国外交档案 · 1945年12月关于苏军撤离与延期的交涉", "https://history.state.gov/historicaldocuments/frus1945v02/d253");
   const koreaGazette = source("韩国国立中央图书馆 · 日本殖民时期的朝鲜总督府官报", "https://nl.go.kr/EN/contents/EN35300000000.do");
   const ne1946 = source("中国地图出版集团 · 1946年内战爆发时双方态势", "https://zrzyt.xinjiang.gov.cn/xjgtzy/fypx/202109/4c52f4dcfcf04e92ac303381ea9d8e1d.shtml");
   const harbinRecord = source("哈尔滨文史档案 · 1946年4月28日接收", "https://hrbzx.gov.cn/uploads/site2/20211118/70b5e86b00fd22ffdc7b04.pdf#page=90");
@@ -139,7 +141,7 @@
   Object.assign(window.TERRITORY_GUIDE_TRANSITION_MAPS,{
     "occupation-1944":guideStage(war1944,"东北、华北和长江沿线","日占扩展","expansion","斜纹标出与1936年例相比的占领扩展。",{ decoration:{ areas:occupationAreas } }),
     "surrender-northeast":guideStage(surrenderMap("1945-northeast","1945年8月 · 东北受降",2),
-      "沈阳、长春 · 苏军受降","日占瓦解","retreat","从东北旧日占区辨认沈阳与长春。",{ sources:[order,cliopatria] }),
+      "沈阳、长春 · 苏军受降","日占瓦解","retreat","从东北旧日占区辨认沈阳与长春。",{ sources:[order,sovietAgreement,cliopatria] }),
     "surrender-nanjing":guideStage(surrenderMap("1945-nanjing","1945年9月9日 · 南京受降",3),
       "南京 · 何应钦","分区受降","split","南京位于长江下游，各地之后分区办理受降。",{ sources:[surrenderRecord,cliopatria] }),
     "surrender-hong-kong":guideStage(surrenderMap("1945-hong-kong","1945年9月16日 · 香港受降",4),
@@ -153,7 +155,7 @@
     "postwar-1946":guideStage(postwar1946,"沈阳、哈尔滨、旅顺","分期接管","split","沈阳与哈尔滨分别易手，旅顺仍有驻军。",{
       previousMap:{ ...war1944,coreIds:[occupation.id] },
       inset:{ bounds:[118,37.1,132,48],anchor:[124,42],label:"东北三城",polityIds:[roc.id,cpc.id] },
-      sources:[ne1946,harbinRecord,lushunRecord,cliopatria]
+      sources:[sovietAgreement,sovietWithdrawal,ne1946,harbinRecord,lushunRecord,cliopatria]
     }),
     "postwar-sea-1946":guideStage(eventMap("1946-islands","1946年 · 西沙与南沙",
       [reference(roc,"1946","中华民国政府陆上范围（1946年例）","1946年例")],[westParacel,taipin],
@@ -202,7 +204,7 @@
     cause:causes,effect:shift,
     aside:{label:"分区受降的范围",text:"中国战区还负责越南北部的日军受降。地图城点记录受降和接管这类事件，实际行政与领土归属各有依据。",href:"https://www.saac.gov.cn/zt/2014-08/26/content_64044.htm",linkTitle:"北越区受降档案"},
     limits:"底色为Cliopatria的代表年图，1945年点标有据可查的地点，浅褐为1944年旧日占轮廓。1946年城点与年图有不同精度。",
-    sources:[surrenderRecord,beipingRecord,taipeiRecord,hongKongRecord,order,koreaGazette,ne1946,harbinRecord,lushunRecord,cliopatria],
+    sources:[surrenderRecord,beipingRecord,taipeiRecord,hongKongRecord,order,sovietAgreement,sovietWithdrawal,koreaGazette,ne1946,harbinRecord,lushunRecord,cliopatria],
     related:{title:"对抗史 · 全面抗战与占领区",href:"../conflicts/index.html#event/sino-japanese-war-1937"}
   });
   window.TERRITORY_CONTEXT[chapterId] = {

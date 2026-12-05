@@ -63,12 +63,23 @@ for (const cue of cueList) {
   assert(chapterIds.has(cue.chapter), `${label}引用了不存在的章节：${cue.chapter}`);
   assert(typeof cue.period === "string" && cue.period.trim(), `${label}缺少 period`);
   verifyCoordinates(cue.at, label);
+  if (cue.embedYear !== undefined) {
+    const chapter = chapters.find(chapter => chapter.id === cue.chapter);
+    assert(chapter.maps.some(map => String(map.year) === cue.embedYear), `${label}引用了不存在的嵌入年图`);
+  }
   for (const [index, segment] of (cue.segments || []).entries()) {
     if (segment.at !== undefined) verifyCoordinates(segment.at, `${label}第 ${index + 1} 个地图位置`);
   }
-  const file = audio[cue.id]?.file;
+  const { file, ms, frameMs } = audio[cue.id] ?? {};
   assert(typeof file === "string" && /^[^/\\]+\.mp3$/i.test(file), `${label}缺少音频文件名`);
   assert(audioFiles.has(file), `${label}的音频文件不存在：${file}`);
+  assert(Number.isFinite(ms) && ms > 0, `${label}的音频时长无效`);
+  if (cue.segments) {
+    assert(Array.isArray(frameMs) && frameMs.length === cue.segments.length && frameMs[0] === 0,
+      `${label}的音频时间点与地图镜头数不符`);
+    assert(frameMs.every((time, index) => Number.isFinite(time) && time < ms && (index === 0 || time > frameMs[index - 1])),
+      `${label}的音频时间点超出时长或顺序有误`);
+  }
   referencedFiles.add(file);
 }
 

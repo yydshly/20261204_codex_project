@@ -392,26 +392,30 @@ window.TERRITORY_GUIDE_AUDIO = {
     "segmentFingerprint": "0308e1399a78"
   },
   "yuan-established": {
-    "file": "yuan-established-fb8d7a547733.mp3",
-    "ms": 20920,
+    "file": "yuan-established-096441e00c5d.mp3",
+    "ms": 31432,
     "frameMs": [
       0,
-      3709,
-      14835
+      10909,
+      22179
     ]
   },
   "yuan-crossing": {
-    "file": "yuan-crossing-1fbc87241664.mp3",
-    "ms": 13824,
+    "file": "yuan-crossing-09b7de45a5c8.mp3",
+    "ms": 16959,
     "frameMs": [
       0,
-      6912
-    ],
-    "segmentFingerprint": "bc053f69cabb"
+      10045
+    ]
   },
   "yuan-linan": {
-    "file": "yuan-linan-2c7f3020ebd3.mp3",
-    "ms": 16596
+    "file": "yuan-linan-50cbcdc0f000.mp3",
+    "ms": 31504,
+    "frameMs": [
+      0,
+      7129,
+      18435
+    ]
   },
   "dadu": {
     "file": "dadu-dda28bdb7f96.mp3",
@@ -471,11 +475,12 @@ window.TERRITORY_GUIDE_AUDIO = {
     ]
   },
   "nerchinsk": {
-    "file": "nerchinsk-102dc0146956.mp3",
-    "ms": 29739,
+    "file": "nerchinsk-f5782e640f61.mp3",
+    "ms": 35608,
     "frameMs": [
       0,
-      13789
+      12529,
+      22611
     ]
   },
   "dzungar": {
@@ -597,13 +602,13 @@ window.TERRITORY_GUIDE_AUDIO = {
     ]
   },
   "postwar-surrender": {
-    "file": "postwar-surrender-35e0f6c9e2dc.mp3",
-    "ms": 45546,
+    "file": "postwar-surrender-d03262729bf0.mp3",
+    "ms": 48390,
     "frameMs": [
       0,
-      11989,
-      23655,
-      35140
+      16597,
+      28659,
+      38164
     ]
   },
   "taiwan-1946": {
@@ -615,11 +620,11 @@ window.TERRITORY_GUIDE_AUDIO = {
     ]
   },
   "postwar-northeast": {
-    "file": "postwar-northeast-0ad78d0b61c8.mp3",
-    "ms": 23547,
+    "file": "postwar-northeast-39efb6f2796f.mp3",
+    "ms": 27075,
     "frameMs": [
       0,
-      12457
+      13861
     ]
   },
   "postwar-sea-islands": {
@@ -649,12 +654,12 @@ window.TERRITORY_GUIDE_AUDIO = {
     ]
   },
   "postwar-islands-ports": {
-    "file": "postwar-islands-ports-bcc24f8108ce.mp3",
-    "ms": 33556,
+    "file": "postwar-islands-ports-7465b207becd.mp3",
+    "ms": 37840,
     "frameMs": [
       0,
-      8569,
-      18183
+      9109,
+      21531
     ]
   },
   "estuary-before": {
@@ -680,12 +685,13 @@ window.TERRITORY_GUIDE_AUDIO = {
     "segmentFingerprint": "eec418d706ca"
   },
   "today": {
-    "file": "today-693f5df62efb.mp3",
-    "ms": 26644,
+    "file": "today-561111418a2f.mp3",
+    "ms": 43098,
     "frameMs": [
       0,
-      6121,
-      10443
+      17533,
+      21531,
+      26536
     ]
   }
 };

@@ -2,7 +2,6 @@
   const focus = (seconds, label, at, hint, options) => ({ seconds, label, at, hint, ...options });
   const via = (cue, seconds, label, through, hint) =>
     focus(seconds, label, (cue.route || cue.move)[through], hint, { through });
-  const yuanBeforeSouth = "yuan-before-south";
   const anchor = (year, id) => window.TERRITORY_SHAPES[year].find(shape => shape.id === id).anchor;
   const hexi = [[94.66,40.14], [103.84,36.06]];
   const lingnan = [[106,22], [114.4,25]];
@@ -52,12 +51,6 @@
       via(cue, 0, "敦煌", 0, "从河西走廊西端出发。"),
       via(cue, 3.5, "西州", 1, "找到吐鲁番盆地的绿洲节点。"),
       via(cue, 5.33, "龟兹", 2, "看绿洲与驻军如何继续向西连接。")
-    ],
-    "yuan-linan": cue => [
-      { ...via(cue, 0, "襄阳 · 元宋对峙前情", 0, "1272年橙色是南宋，西北紫灰虚边是蒙古诸政权合绘。先认出南宋，再找襄阳。"), transition: yuanBeforeSouth },
-      { ...via(cue, 3.75, "从汉水进入长江", 1, "顺着汉水和长江，找出沿江进入江南的通道。"), transition: yuanBeforeSouth },
-      { ...via(cue, 7.17, "临安易手 · 江南归元", 3, "以1300年例对照南宋结束后的统一范围。"),
-        territory: ["元朝色块已延伸到原南宋的江南和东南沿海。", "临安先易手，余部抵抗延续到1279年；画面以1300年例展示最终结果。"] }
     ],
     ili: cue => [
       focus(0, "伊犁河谷", cue.at, "先找到进入天山北侧的伊犁河谷。"),
