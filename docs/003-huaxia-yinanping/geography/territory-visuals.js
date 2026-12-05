@@ -105,6 +105,11 @@
     [[119.783333, 39.966667], [119.76, 40.01]], "明长城防线 · 山海关",
     "用老龙头和山海关城定位明长城入海区段。短线连接两处地标以示防御方向。", [shanhai], 0
   );
+  const nerchinskTreaty = source("故宫博物院 · 中俄尼布楚条约", "https://www.dpm.org.cn/lemmas/241561.html");
+  const argunRiver = window.GEO_BASE.rivers.find(river => river.name === "Argun’").path;
+  const nerchinskArgun = { ...frontier(argunRiver, "1689年 · 额尔古纳界段",
+    "以额尔古纳河今河道定位《尼布楚条约》涉及的一段界河。完整条约界线和东段待议范围须读条约原文。", [nerchinskTreaty], 1),
+    year: "1689年", compactLabel: "额尔古纳河", labelSide: "east" };
   const suiRiver = riverSegments("sui-reunion", 2, 3)[0];
   const modernSea = window.TERRITORY_LATE_ERAS["modern-sovereign-china"].event.changes.find(event => event.from === 1 && event.to === 2);
 
@@ -144,7 +149,9 @@
     "yuan-ming": { ...allPolities(["Yuan Dynasty"], ["Ming Dynasty", "Northern Yuan"]), frontiers: contour(
       1, 1420, "Ming Dynasty", [112.4, 41.6], "明北缘 · 明初年图", "节取1420年明朝北缘概化轮廓，显示朝廷与草原之间的地理关系。明代长城分期建设。"
     ) },
-    "ming-qing": { ...allPolities(["Ming Dynasty", "Later Jin Dynasty"], ["Qing Dynasty"]), frontiers: [shanhaiWall], sources: [shanhai] },
+    "ming-qing": { ...allPolities(["Ming Dynasty", "Later Jin Dynasty"], ["Qing Dynasty"]),
+      frontiers: [shanhaiWall, nerchinskArgun], sources: [shanhai, nerchinskTreaty],
+      notes: [null, "准噶尔仍据伊犁，1689年清俄议定额尔古纳河等界段。"] },
     "qing-northwest": { ...allPolities(["Qing Dynasty", "Dzungar Khanate"], ["Qing Dynasty"]), frontiers: contour(
       1, 1790, "Qing Dynasty", [79.5, 43.5], "清 · 天山以北年图边缘", "从1790年局部西缘轮廓看伊犁北侧的大势。附近各地的实际驻防和往来需结合章内史料。"
     ) },

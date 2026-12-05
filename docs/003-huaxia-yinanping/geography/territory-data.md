@@ -15,6 +15,7 @@
 - 殷墟小窗依据遗址资料表现洹河南岸的宫殿宗庙区与北岸的王陵区。河线用于读图定位，经过概化。关中标记表示秦岭北侧、渭河沿线的平原方位。渭河、汾河和额尔古纳河采用站内 Natural Earth 的现代河线。[联合国教科文组织 · 殷墟记录](https://whc.unesco.org/en/list/1114) · [殷墟报告](https://whc.unesco.org/document/217627#page=3) · [西安自然地理](https://www.xa.gov.cn/sq/csgk/zrdl/1.html)
 - 智氏是晋国卿族，智伯亦作知伯。晋阳围攻、韩魏转与赵氏结盟以及三家分地，在导览中配合旧晋轮廓说明。[《史记》赵世家](https://www.shidianguji.com/mid-page/7496617050690551818)
 - 燕云交割用 923、960 年例定位幽州、云州两个支点。北京在大顺、清之间易手，以及南京从弘光政权转入清，使用带归属的城点，底色保留前情。尼布楚议界以 1700 年例和额尔古纳河定位，图上未重绘完整历史界线。[《旧五代史》晋书高祖纪](https://www.shidianguji.com/book/SK0726/chapter/1m1esqvoyhmwi) · [《尼布楚条约》汉文界碑](https://zh.wikisource.org/zh-hans/尼布楚條約_(漢文界碑))
+- 1700 年主图中准噶尔汗国采用既有 Cliopatria 范围和图签，以伊犁河谷定位。俄国图签放在贝加尔湖以北的同年周边色块内。主图上的额尔古纳界段取 Natural Earth 同名河道，作为 1689 年约定界河的定位参照。年图颜色表达概化的控制范围，乌第河与外兴安岭之间的待议地段须结合条约阅读。[故宫博物院 · 康熙朝与喀尔喀](https://www.dpm.org.cn/court/lineage/226256.html) · [故宫博物院 · 中俄尼布楚条约](https://www.dpm.org.cn/lemmas/241561.html)
 
 ## 战国与秦的中文参考图
 
