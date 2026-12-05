@@ -16,7 +16,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷三 · 殷本纪（expYin）。殷墟仅作晚商王都参照，受刑地点未详 015 殷墟分镜 late-shang 的都城区域",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -39,7 +39,7 @@
       ],
       "precision": "region",
       "basis": "《史记·伯夷列传》（v4Boyi）。今山西永济为传统地望之一",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -62,7 +62,7 @@
       ],
       "precision": "region",
       "basis": "《左传·僖公四年》（v4Zuo）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -76,16 +76,16 @@
     "year": -850,
     "date": "西周晚期文献线索 · 《诗经·大东》写星名；人间故事较晚形成",
     "approximate": true,
-    "intro": "约前850年，昆明池：牛郎织女传说在当地留下石像",
+    "intro": "约前850年，周地：《诗经·大东》写牵牛和织女两星",
     "event_place": {
-      "name": "昆明池",
+      "name": "周地",
       "coords": [
-        108.74,
-        34.201
+        108.73,
+        34.23
       ],
       "precision": "region",
-      "basis": "陕西师范大学学报 · 七夕文化源流考论（v4NiuStars）。依文中传统指认地，年代为诗歌线索锚点",
-      "overseas": false
+      "basis": "《诗经·小雅·大东》（v4NiuShi）。诗的写作地点未详。以 015 西周丰镐点示周地；本条标记早期星象文献。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -109,7 +109,7 @@
       ],
       "precision": "region",
       "basis": "中国国家博物馆藏“禹”青铜鼎（v4YuMuse）。据鼎铭所述冲突的大区示意，交战地点未能定位",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -132,7 +132,7 @@
       ],
       "precision": "region",
       "basis": "《史记·周本纪》（v4Zhou）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -155,7 +155,7 @@
       ],
       "precision": "region",
       "basis": "《春秋左氏传》僖公三十三年（ancLivesXianZuo）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -169,16 +169,16 @@
     "year": -583,
     "date": "春秋晋国赵氏事件前后（排序约前583年）；《史记》成于西汉，纪君祥杂剧为元代",
     "approximate": true,
-    "intro": "约前583年，盂县藏山：《史记》载程婴救下赵武",
+    "intro": "约前583年，晋国：《史记》载程婴等救下赵武",
     "event_place": {
-      "name": "盂县藏山",
+      "name": "晋国",
       "coords": [
-        113.413,
-        38.204
+        111.33,
+        35.61
       ],
       "precision": "region",
-      "basis": "中国非物质文化遗产网 · 盂县赵氏孤儿传说（v4ZhaoFolk）。盂县为地方传说指认地，史书未定位",
-      "overseas": false
+      "basis": "《史记·赵世家》（v4ZhaoShi）。《史记》未记明确救孤地点，以 015 所标晋都新田（今侯马）作晋国区域参照。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -193,16 +193,16 @@
     "year": -550,
     "date": "前550年 · 《左传》记杞梁妻，兼读后出的孟姜女传说",
     "approximate": false,
-    "intro": "前550年，莒地：《左传》记杞梁妻辞谢郊吊",
+    "intro": "前550年，齐都临淄郊：《左传》记杞梁妻辞谢郊吊",
     "event_place": {
-      "name": "莒地",
+      "name": "齐都临淄郊",
       "coords": [
-        118.837,
-        35.579
+        118.34,
+        36.89
       ],
       "precision": "region",
-      "basis": "《春秋左氏传》襄公二十三年 · 杞梁妻辞郊吊（reviewMengZuo）。取攻莒和回程对应区域，郊吊原址未详",
-      "overseas": false
+      "basis": "《春秋左氏传》襄公二十三年 · 杞梁妻辞郊吊（reviewMengZuo）。原文写齐侯归途中遇其妻于郊，确切郊址未详。以齐都临淄故城一带约位。《淄博市志》 https://shandong-chorography.org/database/b3/section/4/article/920/",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -217,16 +217,16 @@
     "year": -497,
     "date": "约前497—前484年 · 离鲁、周游与返鲁",
     "approximate": true,
-    "intro": "约前497年，陈蔡之间：孔子一行周游途中绝粮",
+    "intro": "约前497年，鲁国：孔子离鲁，开始周游列国",
     "event_place": {
-      "name": "陈蔡之间",
+      "name": "鲁国",
       "coords": [
-        114.6,
-        33.4
+        116.986,
+        35.589
       ],
       "precision": "region",
-      "basis": "《史记》卷四七 · 孔子世家（flConfuciusShiji）。据《论语》《史记》，仅示陈蔡之间",
-      "overseas": false
+      "basis": "《孔子故里库》· 周游列国，山东省情资料库（flConfuciusChronology）。据正文第一节离鲁周游的起点，以鲁都曲阜作区域定位。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -249,7 +249,7 @@
       ],
       "precision": "city",
       "basis": "《史记》卷六十六 · 伍子胥列传（emHeroWu）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -273,7 +273,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷八十六 · 刺客列传所载豫让（branchYu）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -296,7 +296,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷六十八 · 商君列传（expShang）。传文只记关下，点示秦咸阳附近的区域参照",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -320,7 +320,7 @@
       ],
       "precision": "region",
       "basis": "《山海经·北山经》发鸠山条（v4JingHist）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -344,7 +344,7 @@
       ],
       "precision": "region",
       "basis": "湖南省交通运输厅 · 沅陵夸父山传说（v4KuaVisit）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -368,7 +368,7 @@
       ],
       "precision": "city",
       "basis": "《史记》卷八十一 · 廉颇蔺相如列传（expLian）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -391,7 +391,7 @@
       ],
       "precision": "region",
       "basis": "《史记·屈原贾生列传》（shijiQuyuan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -414,7 +414,7 @@
       ],
       "precision": "region",
       "basis": "《史记·白起王翦列传》（v4Bai）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -437,7 +437,7 @@
       ],
       "precision": "site",
       "basis": "国际古迹遗址理事会｜都江堰世界遗产评估报告（psAssessment）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -460,7 +460,7 @@
       ],
       "precision": "region",
       "basis": "《史记·廉颇蔺相如列传》附李牧（v4LiMu）。赵邯郸故城仅作赵国腹地参照，军中确址未详",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -484,7 +484,7 @@
       ],
       "precision": "region",
       "basis": "《史记·刺客列传》（shijiJingke）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -507,7 +507,7 @@
       ],
       "precision": "city",
       "basis": "云梦县博物馆文物介绍 · 睡虎地秦军家书的释文及断代（earlyCivilQinLetter）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -531,7 +531,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷六 · 秦始皇本纪（emPowerQin）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -554,7 +554,7 @@
       ],
       "precision": "region",
       "basis": "司马迁《史记》｜电子原文（midShiji）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -577,7 +577,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷九十四 · 田儋列传末田横和岛中客（folkTianShi）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -600,7 +600,7 @@
       ],
       "precision": "region",
       "basis": "山东师范大学陈元锋论李清照《乌江》（v4XiangPoem）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -623,7 +623,7 @@
       ],
       "precision": "region",
       "basis": "《史记·淮阴侯列传》（v4HanXin）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -646,7 +646,7 @@
       ],
       "precision": "city",
       "basis": "《史记》卷八十四 · 屈原贾生列传（expJia）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -669,7 +669,7 @@
       ],
       "precision": "city",
       "basis": "《史记》卷一〇五 · 扁鹊仓公列传、缇萦上书（emEarlyTiyingShiji）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -692,7 +692,7 @@
       ],
       "precision": "city",
       "basis": "《史记》卷五十七 · 绛侯周勃世家（expZhou）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -715,7 +715,7 @@
       ],
       "precision": "city",
       "basis": "《汉书》卷四十九 · 晁错传（emHorChao）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -738,7 +738,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷一百二十三《大宛列传》 · 堂邑父给食和使团还汉（earlyCivilGanShiji）。起点取陇西郡区域，终点取正文大月氏活动区域",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -749,15 +749,15 @@
           104.63,
           35.01
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "大月氏活动区域",
         "coords": [
-          67.0,
+          67,
           37.2
         ],
-        "overseas": true
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -780,7 +780,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷一百二十 · 汲郑列传（edJiShi）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -803,7 +803,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷一百一十一 · 卫将军骠骑列传（ancientHanCampaign）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -826,7 +826,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷一百一十一 · 卫将军骠骑列传（ancientHanCampaign）。近似通道，具体行军轨迹未定",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -837,7 +837,7 @@
           104.63,
           35.01
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "河西走廊",
@@ -845,7 +845,7 @@
           99.2,
           39.08
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -868,7 +868,7 @@
       ],
       "precision": "region",
       "basis": "《史记》卷一〇九 · 李将军列传（emHeroLi）。只示漠北范围，幕府地点未详",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -891,7 +891,7 @@
       ],
       "precision": "region",
       "basis": "《汉书》卷五十四 · 李广苏建传（returnHanLiSu）。古代活动区域示意，扣留与归路地点各异",
-      "overseas": true
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "cutoff",
@@ -915,7 +915,7 @@
       ],
       "precision": "city",
       "basis": "司马迁《史记》｜电子原文（midShiji）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -938,7 +938,7 @@
       ],
       "precision": "region",
       "basis": "中研院史语所历史文物陈列馆·居延汉简馆藏及廪名籍（sentJuyanMuseum）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -961,7 +961,7 @@
       ],
       "precision": "city",
       "basis": "《汉书》卷七十 · 陈汤传（emHeroChen）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -984,7 +984,7 @@
       ],
       "precision": "city",
       "basis": "《汉书》卷九四下 · 匈奴传下（flZhaojunHan）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1007,7 +1007,7 @@
       ],
       "precision": "region",
       "basis": "《后汉书》卷八一 · 独行列传·李善（emEarlyLiHan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1030,7 +1030,7 @@
       ],
       "precision": "region",
       "basis": "《后汉书》卷二十四 · 马援列传（expMa）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1053,7 +1053,7 @@
       ],
       "precision": "city",
       "basis": "《后汉书》卷八三 · 逸民列传·梁鸿（emEarlyMengHan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1076,7 +1076,7 @@
       ],
       "precision": "region",
       "basis": "北京市文物局 · 新疆文物考古研究所石城子遗址调查结论（expGengSite）。依正文所引石城子遗址考古判断 新疆自治区人民政府 · 石城子遗址保护范围 https://www.xinjiang.gov.cn/xinjiang/gfxwj/201204/8c6399fa120043448ca561d96eac2245.shtml",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "siege",
@@ -1100,7 +1100,7 @@
       ],
       "precision": "region",
       "basis": "新疆文旅厅 · 奇台石城子遗址发掘及年代（flFanSite）。疏勒城取石城子遗址，玉门关为归途中通道参照 新疆自治区人民政府 · 石城子遗址保护范围 https://www.xinjiang.gov.cn/xinjiang/gfxwj/201204/8c6399fa120043448ca561d96eac2245.shtml",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -1111,7 +1111,7 @@
           89.763,
           43.616
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "玉门关通道",
@@ -1119,7 +1119,7 @@
           93.863,
           40.351
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -1142,7 +1142,7 @@
       ],
       "precision": "region",
       "basis": "《后汉书》卷四十七 · 班超、班勇与梁慬（garrisonHanBan）。西域以龟兹附近示意，始末参考正文",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -1153,7 +1153,7 @@
           83.25,
           41.78
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "洛阳",
@@ -1161,7 +1161,7 @@
           112.57,
           34.72
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -1184,7 +1184,7 @@
       ],
       "precision": "region",
       "basis": "《三国志》卷十八·魏志·庞淯传裴松之注引《魏略》鲍出事（emEarlyBaoWei）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1207,7 +1207,7 @@
       ],
       "precision": "region",
       "basis": "《三国志》卷十四 · 郭嘉传（expGuoJia）。柳城仅作北征范围参照，传记未判定病逝坐标",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1225,12 +1225,12 @@
     "event_place": {
       "name": "汉末中原",
       "coords": [
-        114.0,
+        114,
         34.2
       ],
       "precision": "region",
       "basis": "《后汉书》卷八十四 · 蔡琰传、《悲愤诗》（emHorCai）。只取正文所称中原范围",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1253,7 +1253,7 @@
       ],
       "precision": "region",
       "basis": "《三国志》卷五十四 · 吕蒙传（guardEarlyLuMeng）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "retreat",
@@ -1276,7 +1276,7 @@
       ],
       "precision": "region",
       "basis": "曹植《赠白马王彪》（v4Biaoshi）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1299,7 +1299,7 @@
       ],
       "precision": "site",
       "basis": "《三国志》卷三十五 · 诸葛亮传与五丈原屯田（ancientZhuge）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1322,7 +1322,7 @@
       ],
       "precision": "city",
       "basis": "《三国志》卷四·高贵乡公纪及裴松之注（sentCaoAnnals）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1345,7 +1345,7 @@
       ],
       "precision": "region",
       "basis": "《晋书·嵇康、向秀传》（v4Ji）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -1369,7 +1369,7 @@
       ],
       "precision": "city",
       "basis": "《三国志》卷四十四｜蒋琬、费祎、姜维传（xmShu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1392,7 +1392,7 @@
       ],
       "precision": "city",
       "basis": "《资治通鉴》卷七十八 · 魏克蜀与成都乱事（v4JiangTong）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1415,7 +1415,7 @@
       ],
       "precision": "region",
       "basis": "《晋书》卷八十八 · 庾衮传影印本，第1376页（edFortYu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1438,7 +1438,7 @@
       ],
       "precision": "region",
       "basis": "《晋书》卷六十二 · 刘琨传与《重赠卢谌》（emHeroLiu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -1462,7 +1462,7 @@
       ],
       "precision": "region",
       "basis": "《晋书》卷六十二 · 祖逖传（guardEarlyJinshu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -1486,7 +1486,7 @@
       ],
       "precision": "region",
       "basis": "《晋书》卷七十九 · 谢安、谢玄与淝水之战（ancientFeishui）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1509,7 +1509,7 @@
       ],
       "precision": "city",
       "basis": "陶渊明《归去来辞并序》·辞官自述（sentTaoReturn）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1532,7 +1532,7 @@
       ],
       "precision": "region",
       "basis": "中国社会科学网 · 汉长安城的沿用、变迁与考古（earlyCivilJinSite）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1555,7 +1555,7 @@
       ],
       "precision": "city",
       "basis": "《宋书·檀道济传》（v4TanSong）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1574,11 +1574,11 @@
       "name": "北朝北方",
       "coords": [
         112.7,
-        40.0
+        40
       ],
       "precision": "region",
       "basis": "郭茂倩《乐府诗集》卷二十五 · 《木兰诗》及韦元甫拟作（folkMulanPoem）。以北朝北方为文学语境，诗中没有可定位的战场",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1602,7 +1602,7 @@
       ],
       "precision": "site",
       "basis": "《北齐书》卷十七 · 斛律光传（emHeroHulu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1625,7 +1625,7 @@
       ],
       "precision": "region",
       "basis": "《北齐书》卷十一 · 兰陵武王传（expLanling）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1648,7 +1648,7 @@
       ],
       "precision": "city",
       "basis": "慧立、彦悰《大唐大慈恩寺三藏法师传》卷一（expXuanzang）。取正文的离唐与留学目的地，线路仅示两端",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -1659,7 +1659,7 @@
           108.89,
           34.31
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "那烂陀",
@@ -1667,7 +1667,7 @@
           85.443,
           25.136
         ],
-        "overseas": true
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -1690,7 +1690,7 @@
       ],
       "precision": "site",
       "basis": "《新唐书》卷二百一·王勃传（sentWangBoAnnals）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1713,7 +1713,7 @@
       ],
       "precision": "city",
       "basis": "《旧唐书》卷一〇六 · 李林甫、杨国忠（emPowerTang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1736,7 +1736,7 @@
       ],
       "precision": "city",
       "basis": "淡海三船《唐大和上东征传》· CBETA《大正藏》T2089（flJianzhenBiography）。取正文启程地与在日活动地",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -1747,7 +1747,7 @@
           119.42,
           32.4
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "奈良",
@@ -1755,7 +1755,7 @@
           135.783,
           34.676
         ],
-        "overseas": true
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -1778,7 +1778,7 @@
       ],
       "precision": "region",
       "basis": "《李太白集注》卷三十五·引杜甫《遣怀》等（sentTangDu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1792,7 +1792,7 @@
     "year": 755,
     "date": "755—758年",
     "approximate": false,
-    "intro": "755年，常山：常山陷落后颜泉明寻访亲族",
+    "intro": "755年，常山：安禄山起兵时颜杲卿任常山太守",
     "event_place": {
       "name": "常山",
       "coords": [
@@ -1800,8 +1800,8 @@
         38.144
       ],
       "precision": "region",
-      "basis": "《旧唐书》卷一八七下 · 颜杲卿、颜泉明（cityTangChangshan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "basis": "《旧唐书》卷一八七下 · 颜杲卿、颜泉明（cityTangChangshan）。安禄山起兵与颜杲卿摄常山太守均见天宝十四载。《旧唐书》另叙旧历岁末起兵经过、次年正月城陷。此处取 755 年可对照的任职背景。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -1815,16 +1815,16 @@
     "year": 755,
     "date": "755—770年 · 安史之乱、成都草堂与湖湘晚年",
     "approximate": false,
-    "intro": "755年，成都浣花溪：杜甫写茅屋破损与众人居处",
+    "intro": "755年，长安：杜甫从长安赴奉先探望家人",
     "event_place": {
-      "name": "成都浣花溪",
+      "name": "长安",
       "coords": [
-        104.03,
-        30.661
+        108.94,
+        34.26
       ],
-      "precision": "region",
-      "basis": "杜甫《茅屋为秋风所破歌》（expDuPoem）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "precision": "city",
+      "basis": "《旧唐书》卷一百九十下 · 杜甫传（expDuTang）。755 年取杜甫《自京赴奉先县咏怀五百字》所记出发地。香港教育局《杜甫诗与品德情意》 https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/secondary-edu/lang/CDI020221719_ppt1.pdf#page=1",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1847,7 +1847,7 @@
       ],
       "precision": "region",
       "basis": "《旧唐书·高仙芝、封常清列传》（v4TangFeng）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1870,7 +1870,7 @@
       ],
       "precision": "region",
       "basis": "《资治通鉴》卷二一八（v4Mawei）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1893,7 +1893,7 @@
       ],
       "precision": "region",
       "basis": "《旧唐书》卷一八七下 · 张巡、许远（cityTangSuiyang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "siege",
@@ -1917,7 +1917,7 @@
       ],
       "precision": "region",
       "basis": "韩愈《张中丞传后叙》（cityHanSuiyang）。正文写求援，城市坐标只示临淮故地一带",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1940,7 +1940,7 @@
       ],
       "precision": "city",
       "basis": "《资治通鉴》卷二二〇 · 两京收复与回纥援军（medievalTongjian220）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -1963,7 +1963,7 @@
       ],
       "precision": "city",
       "basis": "《资治通鉴》卷二二七 · 建中二年安西、北庭遣使入朝（garrisonTangMessages）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "cutoff",
@@ -1987,7 +1987,7 @@
       ],
       "precision": "site",
       "basis": "《资治通鉴》卷二二七 · 建中二年安西、北庭遣使入朝（garrisonTangMessages）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "cutoff",
@@ -2010,7 +2010,7 @@
       ],
       "precision": "city",
       "basis": "《旧唐书》卷一百六十六·元稹与白居易传（sentYuanBaiHist）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2033,7 +2033,7 @@
       ],
       "precision": "city",
       "basis": "韩愈《柳子厚墓志铭》（emEarlyLiuEpitaph）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2056,7 +2056,7 @@
       ],
       "precision": "city",
       "basis": "敦煌研究院 · 莫高窟第156窟及归义军（hexiCave156）。只示送图籍两端，不画确切路径",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "route",
@@ -2068,7 +2068,7 @@
           94.66,
           40.14
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "长安",
@@ -2076,7 +2076,7 @@
           108.94,
           34.26
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -2099,7 +2099,7 @@
       ],
       "precision": "region",
       "basis": "《新唐书》卷二一六下 · 沙州受围与岁时衣冠（flHehuangTibet）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2122,7 +2122,7 @@
       ],
       "precision": "city",
       "basis": "北宋张齐贤《洛阳缙绅旧闻记》卷二 · 屯户、耕织与祠祀（emMidLuoyangLocal）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2145,7 +2145,7 @@
       ],
       "precision": "city",
       "basis": "荣新江《敦煌城与莫高窟的历史概观》（flCaoHistory）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2168,7 +2168,7 @@
       ],
       "precision": "city",
       "basis": "故宫博物院院刊 · 敦煌画工题记、供养人与分工（folkDunhuangPaint）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2191,7 +2191,7 @@
       ],
       "precision": "city",
       "basis": "《资治通鉴》卷二八四 · 建州围战与福州政局（fiveSouthT284）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -2214,7 +2214,7 @@
       ],
       "precision": "city",
       "basis": "大英图书馆 · 敦煌《女人社再立条件》S.527原件（dunhuangCivilCharter）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2237,7 +2237,7 @@
       ],
       "precision": "region",
       "basis": "《旧五代史》卷一一九 · 显德六年，四库本（emHorChaiYear）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2260,7 +2260,7 @@
       ],
       "precision": "city",
       "basis": "陆游《南唐书》卷三·后主本纪（sentLiYuAnnals）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "retreat",
@@ -2284,7 +2284,7 @@
       ],
       "precision": "city",
       "basis": "《新五代史·南唐世家》（v4LiYu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -2307,7 +2307,7 @@
       ],
       "precision": "region",
       "basis": "《宋史》卷二七二 · 杨业传（medievalYangYe）。战场在雁门以北，点作区域示意",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "retreat",
@@ -2330,7 +2330,7 @@
       ],
       "precision": "city",
       "basis": "《宋史》卷二八一 · 寇准传，澶州北城及和议（medievalKouZhun）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2344,16 +2344,16 @@
     "year": 1041,
     "date": "1041—1048年间 · 北宋庆历",
     "approximate": true,
-    "intro": "约1041年，旌德一带：沈括记毕昇以泥字制活板",
+    "intro": "约1041年，北宋：毕昇用胶泥制成活字",
     "event_place": {
-      "name": "旌德一带",
+      "name": "北宋",
       "coords": [
-        118.54,
-        30.287
+        114.35,
+        34.8
       ],
       "precision": "region",
-      "basis": "旌德县人民政府 · 《农书》自述及《旌德县志》木活字排印（edBiJingde）。制作地点未详，采用篇目所述人物地望之一",
-      "overseas": false
+      "basis": "沈括《梦溪笔谈》卷十八《技艺》 · 识典古籍（edBiShen）。《梦溪笔谈》记庆历年间制字，地点未详。以汴京作北宋背景的区域参照。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2376,7 +2376,7 @@
       ],
       "precision": "city",
       "basis": "苏州市方志馆 · 范氏义庄及苏州义庄遗存（emMidFanLocal）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2399,7 +2399,7 @@
       ],
       "precision": "site",
       "basis": "《宋史》卷二百九十 · 狄青传（expDi）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2422,7 +2422,7 @@
       ],
       "precision": "city",
       "basis": "郑侠《西塘集》卷一 · 论新法进流民图疏及事后所行事目（emMidZhengPetition）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2445,7 +2445,7 @@
       ],
       "precision": "city",
       "basis": "苏轼《江城子·乙卯正月二十日夜记梦》（v4SuCi）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2468,7 +2468,7 @@
       ],
       "precision": "city",
       "basis": "台北故宫博物院｜苏轼《书黄州寒食诗》手迹及释文（midSuShiColdFood）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2491,7 +2491,7 @@
       ],
       "precision": "region",
       "basis": "《宋史》卷三百六十八 · 王彦传（edBaziWang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2514,7 +2514,7 @@
       ],
       "precision": "city",
       "basis": "《金石录》卷三十｜李清照《金石录后序》（midLiQingzhao）。只示离开青州南下的两处节点",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -2525,7 +2525,7 @@
           118.478,
           36.685
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "建康",
@@ -2533,7 +2533,7 @@
           118.79,
           32.04
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -2556,7 +2556,7 @@
       ],
       "precision": "city",
       "basis": "《宋史》卷三六〇 · 宗泽传（emHeroZong）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -2580,7 +2580,7 @@
       ],
       "precision": "city",
       "basis": "《宋史》卷三百六十五 · 岳飞传（returnSongYue）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "retreat",
@@ -2604,7 +2604,7 @@
       ],
       "precision": "city",
       "basis": "《宋史》卷四七三 · 秦桧传（emPowerQinHui）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2627,7 +2627,7 @@
       ],
       "precision": "region",
       "basis": "《宋史》卷四〇一 · 辛弃疾传（emHeroXin）。区域示意，正文无渡江坐标",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2650,7 +2650,7 @@
       ],
       "precision": "region",
       "basis": "宁波海曙区文旅局 · 梁祝文化园（v4LiangPark）。以四明记载及当地传说区作标记",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2674,7 +2674,7 @@
       ],
       "precision": "site",
       "basis": "《人文绍兴》· 陆游沈园诗的编年及文献异说（v4Shen）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2697,7 +2697,7 @@
       ],
       "precision": "city",
       "basis": "邹志方《〈宋史·陆游传〉若干问题之探讨》· 引于北山年谱和《山阴陆氏族谱》（expLuChronology）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2720,7 +2720,7 @@
       ],
       "precision": "city",
       "basis": "《宋史》卷四一六 · 余玠传（flYuSong）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2743,7 +2743,7 @@
       ],
       "precision": "site",
       "basis": "重庆市合川区政府 · 《跟我一起读合川》钓鱼城保卫战（expDiaoyuLocal）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "siege",
@@ -2767,7 +2767,7 @@
       ],
       "precision": "city",
       "basis": "《元史》卷一二七 · 伯颜传，渡江、临安受降与处置诸军（yuanGuardBayan）。以章节所写渡江和临安归降为节点",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -2776,9 +2776,9 @@
         "name": "丁家洲沿江一带",
         "coords": [
           117.88,
-          31.0
+          31
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "临安",
@@ -2786,7 +2786,7 @@
           120.16,
           30.25
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -2809,7 +2809,7 @@
       ],
       "precision": "region",
       "basis": "《宋史》卷四十七 · 二王本纪，崖山战事（medievalYashan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "retreat",
@@ -2833,7 +2833,7 @@
       ],
       "precision": "region",
       "basis": "北京市文物局 · 文天祥祠（v4WenHall）。文天祥祠附近仅示柴市一带",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2856,7 +2856,7 @@
       ],
       "precision": "region",
       "basis": "陈宗之《承天寺藏书并碑阴记》（v4XinMing）。1283年为阅读锚点，启函记载在1638年",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2879,7 +2879,7 @@
       ],
       "precision": "site",
       "basis": "北京市文物局《北京史地》· 悯忠寺相关记载（v4XieTemple）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2902,7 +2902,7 @@
       ],
       "precision": "region",
       "basis": "中国非物质文化遗产数字博物馆 · 乌泥泾手工棉纺织技艺（cylIntangible）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2925,7 +2925,7 @@
       ],
       "precision": "region",
       "basis": "台北故宫 · 元赵孟頫《鹊华秋色》卷及作者题识（auditZhaoPainting）。依正文地点，取赠画相关的吴兴附近区域；未定落笔原址。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2948,7 +2948,7 @@
       ],
       "precision": "region",
       "basis": "淮安政协 · 《窦娥冤》版本、场景与古地名（v4DouVersions）。楚州为剧中地望，年份用于作品排序",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2963,16 +2963,16 @@
     "year": 1319,
     "date": "约1319—1322年 · 邓文原任江东道期间的家书",
     "approximate": true,
-    "intro": "约1319年，宣州：邓文原在任时托人送家书",
+    "intro": "约1319年，铅山一带：邓文原家书写到行程与归期",
     "event_place": {
-      "name": "宣州",
+      "name": "铅山一带",
       "coords": [
-        118.758,
-        30.946
+        117.71,
+        28.31
       ],
-      "precision": "city",
-      "basis": "故宫博物院 · 邓文原致妻《家书帖》原件、释文与断代（emMidDengToWife）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "precision": "region",
+      "basis": "故宫博物院 · 邓文原致庆长夫妇《家书帖》原件及释文（emMidDengToSon）。故宫释文所列行经地包括铅山、信州。以铅山一带标示信中行程，落笔的确切地点未详。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -2995,7 +2995,7 @@
       ],
       "precision": "city",
       "basis": "安庆博物馆 · 余阙墓与大观亭遗址的地方沿革（yuAnqingMuseum）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3018,7 +3018,7 @@
       ],
       "precision": "region",
       "basis": "党宝海 · 隆化鸽子洞出土文书，王清甫典地契录文与考释（folkYuanWangReading）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3041,7 +3041,7 @@
       ],
       "precision": "city",
       "basis": "《明史》· 方孝孺传（emLateFang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3064,7 +3064,7 @@
       ],
       "precision": "city",
       "basis": "首都博物馆 · 北京西裱褙胡同于谦祠及其祭祀记载（middleBeijingMemorial）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3087,7 +3087,7 @@
       ],
       "precision": "city",
       "basis": "首都博物馆 · 北京西裱褙胡同于谦祠及其祭祀记载（middleBeijingMemorial）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -3111,7 +3111,7 @@
       ],
       "precision": "city",
       "basis": "《明史》卷一九五 · 王守仁传（flYangmingMing）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3129,12 +3129,12 @@
     "event_place": {
       "name": "昆山",
       "coords": [
-        121.0,
+        121,
         31.39
       ],
       "precision": "city",
       "basis": "昆山市人民政府 · 归有光纪念馆和项脊轩场景（v4GuiSite）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3157,7 +3157,7 @@
       ],
       "precision": "city",
       "basis": "《明史·杨继盛传》（v4Yang）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3180,7 +3180,7 @@
       ],
       "precision": "region",
       "basis": "浙江省地方志 · 《台州市志》戚继光在台州与义乌募兵（mqTaizhouGazette）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3194,16 +3194,16 @@
     "year": 1565,
     "date": "1565—1592年 · 四次受命治河及其记录",
     "approximate": false,
-    "intro": "1565年，淮安清口：潘季驯主持治河并留下记录",
+    "intro": "1565年，徐沛一带：潘季驯与朱衡治理新河",
     "event_place": {
-      "name": "淮安清口",
+      "name": "徐沛一带",
       "coords": [
-        118.965,
-        33.629
+        117.16,
+        34.56
       ],
       "precision": "region",
-      "basis": "《明史》卷二二三 · 潘季驯传（flPanMing）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "basis": "《明史》卷二二三 · 潘季驯传（flPanMing）。正文记 1565 年初理河道时徐州、沛县一带漕路受阻。坐标取徐沛间的区域参照。",
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3226,7 +3226,7 @@
       ],
       "precision": "city",
       "basis": "《明史》卷二二六·海瑞传（lateExpHaiMing）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3249,7 +3249,7 @@
       ],
       "precision": "city",
       "basis": "《明史》卷二一三 · 张居正传（emHorZhang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3272,7 +3272,7 @@
       ],
       "precision": "city",
       "basis": "《明神宗实录》卷三百六十一｜孙隆、曹时聘奏苏州事件（jiangnanMingWeavers）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3295,7 +3295,7 @@
       ],
       "precision": "city",
       "basis": "美国国会图书馆藏万历三十九年再校本《几何原本》·徐光启序跋与原件影像（sentXuEdition）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3318,7 +3318,7 @@
       ],
       "precision": "city",
       "basis": "《明史》卷二五九 · 杨镐、袁应泰、袁崇焕等传（mqYuan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "retreat",
@@ -3341,7 +3341,7 @@
       ],
       "precision": "region",
       "basis": "《明史》· 秦良玉传（emHorQin）。河段约位，不定位阵亡地点",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3364,7 +3364,7 @@
       ],
       "precision": "city",
       "basis": "清光绪《苏州府志》卷一四二·五人之墓碑条目（emPowerFiveGazetteer）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3387,7 +3387,7 @@
       ],
       "precision": "city",
       "basis": "《明史·熊廷弼传》（v4XiongMing）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3410,7 +3410,7 @@
       ],
       "precision": "region",
       "basis": "《明史·左光斗传》（v4ZuoMing）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3433,7 +3433,7 @@
       ],
       "precision": "city",
       "basis": "苏州市地方志办公室 · 五人墓、周顺昌与车渡浜地方记忆（folkFiveSuzhou）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -3457,7 +3457,7 @@
       ],
       "precision": "site",
       "basis": "《明史》卷二五九 · 杨镐、袁应泰、袁崇焕等传（mqYuan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3480,7 +3480,7 @@
       ],
       "precision": "site",
       "basis": "北京市文物局 · 袁崇焕墓和祠、道光墓碑及保护信息（folkSheSite）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -3504,7 +3504,7 @@
       ],
       "precision": "site",
       "basis": "《徐霞客游记》卷十二影本 · 入鸡足山及移寓悉檀寺（lateEmotionXuYunnan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3527,7 +3527,7 @@
       ],
       "precision": "city",
       "basis": "宋应星《天工开物·自序》（sentSongPreface）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3550,7 +3550,7 @@
       ],
       "precision": "region",
       "basis": "《明史》· 卢象升传（emLateLu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3573,7 +3573,7 @@
       ],
       "precision": "region",
       "basis": "吴有性《温疫论》自序 · 崇祯辛巳疫况及壬午署年（saWuPreface）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3596,7 +3596,7 @@
       ],
       "precision": "site",
       "basis": "《明史》卷二十四·庄烈帝纪（sentMingAnnals）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3619,7 +3619,7 @@
       ],
       "precision": "city",
       "basis": "王秀楚《扬州十日记》传本（cityYangzhouAccount）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3642,7 +3642,7 @@
       ],
       "precision": "city",
       "basis": "朱子素《嘉定乙酉纪事》 · 守城和城破实录（edJiadingWitness）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3665,7 +3665,7 @@
       ],
       "precision": "city",
       "basis": "《江阴县志》卷二十 · 阎应元、陈明遇守城、给粮与伤亡（mqJiangyinGazette）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "siege",
@@ -3689,7 +3689,7 @@
       ],
       "precision": "city",
       "basis": "华东师范大学古籍研究所 · 《顾炎武全书》编纂及昆山故居（flGuCollected）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3712,7 +3712,7 @@
       ],
       "precision": "city",
       "basis": "夏完淳《别云间》传世文本（emLateXiaPoem）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3735,7 +3735,7 @@
       ],
       "precision": "city",
       "basis": "《清史稿》卷二二四 · 李定国传（emLateLiPrimary）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3758,7 +3758,7 @@
       ],
       "precision": "site",
       "basis": "国家文化记忆库 · 热兰遮堡遗构（mqZhengFort）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -3781,7 +3781,7 @@
       ],
       "precision": "city",
       "basis": "《清史稿·黄宗羲传》（v4HuangBio）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3804,7 +3804,7 @@
       ],
       "precision": "city",
       "basis": "常熟市政府 · 钱谦益、柳如是墓（v4LiuTomb）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3827,7 +3827,7 @@
       ],
       "precision": "city",
       "basis": "江苏省纪委监委转载杭州纪念史 · 张苍水墓（v4ZhangTomb）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3850,7 +3850,7 @@
       ],
       "precision": "city",
       "basis": "徐乾学等《纳兰家族墓碑铭文》（v4NalanIns）。取家庭生活城市，词作具体地点未详",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3873,7 +3873,7 @@
       ],
       "precision": "city",
       "basis": "《清史稿·戴名世传》（v4Dai）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -3897,7 +3897,7 @@
       ],
       "precision": "region",
       "basis": "北京园林绿化局 · 敦诚文献与曹雪芹西山故地（v4CaoSite）。卒年有异说，西郊取正文所述晚年生活范围",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3920,7 +3920,7 @@
       ],
       "precision": "city",
       "basis": "苏州图书馆 · 《浮生六记》1878年初刊本及馆藏版本展（qingLifeYunEdition）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3943,7 +3943,7 @@
       ],
       "precision": "city",
       "basis": "澳门文化局《文化杂志》 · 《海录》异本、谢清高生平与不同序文（lateEmotionXieMacao）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3966,7 +3966,7 @@
       ],
       "precision": "site",
       "basis": "《清史稿》卷三六九·林则徐、邓廷桢传（lateExpLinQing）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -3989,8 +3989,7 @@
       ],
       "precision": "site",
       "basis": "淮安市淮安区 · 关忠节公祠与虎门立祠记载（emLateGuanShrine）。以篇目对应地点的现有坐标定位。",
-      "overseas": false,
-      "coastal": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4013,7 +4012,7 @@
       ],
       "precision": "city",
       "basis": "法芝瑞《京口偾城录》 · 亲历镇江、丹徒一带避难的记录（civLateFa）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4036,7 +4035,7 @@
       ],
       "precision": "city",
       "basis": "魏源《海国图志》五十卷本原叙（edWeiPreface）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4059,7 +4058,7 @@
       ],
       "precision": "region",
       "basis": "《清史稿》卷四九九 · 武训传（folkWuDraft）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4082,7 +4081,7 @@
       ],
       "precision": "site",
       "basis": "圆明园管理处研究资料 · 1860年劫掠与焚毁（v4YuanFire）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4105,7 +4104,7 @@
       ],
       "precision": "region",
       "basis": "四川大学学报《太平军在四川的战斗》引清代禀稿、方志和纪实碑（v4ShiRecords）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "cutoff",
@@ -4128,7 +4127,7 @@
       ],
       "precision": "city",
       "basis": "中国人民大学清史研究所 · 王晓秋《郭嵩焘对西方的认识与思考》引日记（edGuoDiary）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": true
+      "off_map": true
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4151,7 +4150,7 @@
       ],
       "precision": "region",
       "basis": "甘肃省档案馆 · 档案中的左公柳（flWillowArchive）。兰州仅作甘肃驿道区域参照",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4174,7 +4173,7 @@
       ],
       "precision": "city",
       "basis": "《清史稿》卷四一二 · 左宗棠与新疆军务（mqZuo）。取筹运节点与西征叙述中的哈密",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -4185,7 +4184,7 @@
           98.494,
           39.732
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "哈密",
@@ -4193,7 +4192,7 @@
           93.515,
           42.822
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -4216,7 +4215,7 @@
       ],
       "precision": "region",
       "basis": "1878年《河南奇荒铁泪图》理雅各伦敦译刊本及原版画影件（lateEmotionFamineBook）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4239,7 +4238,7 @@
       ],
       "precision": "city",
       "basis": "美国国家档案馆 · 1882年排华法案原件及全文（v4Exclusion）。以篇目对应地点的现有坐标定位。",
-      "overseas": true
+      "off_map": true
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4262,9 +4261,7 @@
       ],
       "precision": "region",
       "basis": "《清史稿》卷四五九 · 冯子材、苏元春及镇南关（mqFeng）。点示现友谊关的边境区域。015 轮廓有概化，与关口现场位置有少量偏差。",
-      "overseas": false,
-      "coastal": false,
-      "border": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4287,7 +4284,7 @@
       ],
       "precision": "city",
       "basis": "《清史稿》卷四六〇·左宝贵传（lateExpZuoQing）。以篇目对应地点的现有坐标定位。",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4310,8 +4307,7 @@
       ],
       "precision": "region",
       "basis": "《清史稿》· 邓世昌传（emLateDengBook）。沿用战区海面示意，未定位沉没点",
-      "overseas": false,
-      "coastal": true
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -4335,7 +4331,7 @@
       ],
       "precision": "site",
       "basis": "客家文化资产数位网 · 新苗军会合及苗栗乡勇带来水粮（edTaiwanMiaoli）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4358,7 +4354,7 @@
       ],
       "precision": "site",
       "basis": "江苏省档案馆·大生纱厂创办初期档案（sentZhangArchive）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4381,8 +4377,7 @@
       ],
       "precision": "region",
       "basis": "刘公岛 · 中国甲午战争博物院馆址与北洋水师学堂（mqLiugongMuseum）。依据威海市人民政府所述岛址。取全岛区域点，015 简化轮廓未绘岛屿。 https://www.weihai.gov.cn/art/2019/6/4/art_58900_1733906.html",
-      "overseas": false,
-      "coastal": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -4405,7 +4400,7 @@
       ],
       "precision": "city",
       "basis": "梁启超《谭嗣同传》全文 · 见《戊戌政变记》卷六（emHorTan）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4428,7 +4423,7 @@
       ],
       "precision": "site",
       "basis": "故宫博物院·光绪皇帝生平（sentQingPalace）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4451,7 +4446,7 @@
       ],
       "precision": "region",
       "basis": "北京市文物局《北京文博文丛》 · 京张铁路工程草案与旧线保护（edZhanPlan）。取正文起讫地，青龙桥为导览定位",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -4462,7 +4457,7 @@
           116.29,
           39.86
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "张家口",
@@ -4470,7 +4465,7 @@
           114.89,
           40.81
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -4493,7 +4488,7 @@
       ],
       "precision": "region",
       "basis": "上海博物馆 · 馆藏《中国女报》第一、二期（emHorQiuPaper）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4516,7 +4511,7 @@
       ],
       "precision": "region",
       "basis": "广东省档案馆藏 G2013-侨批-0191·谢微生1908年寄母侨批影像（sentQiaoThailand）。寄出城市以泰国区域示意，正文另记一封古巴侨批",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -4527,7 +4522,7 @@
           100.5,
           13.75
         ],
-        "overseas": true
+        "off_map": false
       },
       "end": {
         "name": "泉州",
@@ -4535,7 +4530,7 @@
           118.59,
           24.91
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -4558,7 +4553,7 @@
       ],
       "precision": "region",
       "basis": "国家档案局 · 黑龙江省档案馆藏清末民初黑龙江鼠疫防治档案（branchWuArchive）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4581,7 +4576,7 @@
       ],
       "precision": "city",
       "basis": "福建省退役军人事务厅、福州博物馆 · 《与妻书》影像与书信沿革（emLateLinHand）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -4605,7 +4600,7 @@
       ],
       "precision": "site",
       "basis": "美国国家公园管理局 · 天使岛移民站地标提名表与遗址范围（auditAngelBoundary）。以篇目对应地点的现有坐标定位。",
-      "overseas": true
+      "off_map": true
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4628,7 +4623,7 @@
       ],
       "precision": "region",
       "basis": "湖南省档案局 · 宋教仁事迹（v4SongArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4651,7 +4646,7 @@
       ],
       "precision": "city",
       "basis": "南通海门张謇研究会 · 引张謇日记、书序和《传习所记事序》（lateEmotionShenDiary）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4674,7 +4669,7 @@
       ],
       "precision": "site",
       "basis": "清华大学 · 王国维故居与纪念碑（v4WangStele）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4697,7 +4692,7 @@
       ],
       "precision": "site",
       "basis": "故宫博物院 · 故宫文物南迁研究所与档案整理（emHorPalaceInstitute）。取第一阶段运输节点",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -4708,7 +4703,7 @@
           116.397,
           39.918
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "上海",
@@ -4716,7 +4711,7 @@
           121.47,
           31.23
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -4739,7 +4734,7 @@
       ],
       "precision": "city",
       "basis": "中国人民大学家书博物馆·吉鸿昌给胡红霞的短札与营救经过（lateExpJiMuseum）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4762,7 +4757,7 @@
       ],
       "precision": "city",
       "basis": "方志敏《清贫》·1935年5月26日，长沙理工大学所载释文（lateExpFangText）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4785,7 +4780,7 @@
       ],
       "precision": "region",
       "basis": "赵一曼审讯档案及遗书日译本的发现经过（emLateZhaoFile）。取珠河相关地区，不把哈尔滨纪念馆当作遇害点",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -4809,7 +4804,7 @@
       ],
       "precision": "region",
       "basis": "云南省档案馆展陈 · 筑路照片、民工代电和工程移交表（edBurmaYunnan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4832,7 +4827,7 @@
       ],
       "precision": "city",
       "basis": "新华社 · 建川博物馆的川军抗战展及王者成送旗记载（emHorSichuan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4855,7 +4850,7 @@
       ],
       "precision": "site",
       "basis": "北京市大兴区 · 团河、南苑守卫战（v4Nanyuan）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4878,7 +4873,7 @@
       ],
       "precision": "site",
       "basis": "上海市政府 · 四行仓库抗战纪念馆、遗址与纪念广场（mSihangMemory）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "siege",
@@ -4902,7 +4897,7 @@
       ],
       "precision": "city",
       "basis": "国家档案局 · 中国第二历史档案馆藏南京大屠杀相册（screenRepublicAlbum）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4925,7 +4920,7 @@
       ],
       "precision": "city",
       "basis": "广东政协《文史纵横》·滕县作战经过与接回遗体的记述（lateExpWangMemoir）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -4948,7 +4943,7 @@
       ],
       "precision": "region",
       "basis": "周保中1938年11月4日日记 · 河海大学乌斯浑河专题引文（flWomenDiary）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4971,7 +4966,7 @@
       ],
       "precision": "city",
       "basis": "武汉市政协文史资料 · 所录1938年中央社四二九空战消息（emLateChenNews）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -4994,7 +4989,7 @@
       ],
       "precision": "city",
       "basis": "宜昌市档案馆·鄂西码头工人协作和宜昌大抢运展（sentLuYichang）。终点用正文叙述的四川航线目的地",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -5005,7 +5000,7 @@
           111.286,
           30.692
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "重庆",
@@ -5013,7 +5008,7 @@
           106.57,
           29.56
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -5036,7 +5031,7 @@
       ],
       "precision": "city",
       "basis": "清华大学校史馆 · 长沙临时大学史料与当时《大公报》图片（branchUniversityReport）。取游学发足和到达的两端",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "route",
@@ -5048,7 +5043,7 @@
           112.98,
           28.2
         ],
-        "overseas": false
+        "off_map": false
       },
       "end": {
         "name": "昆明",
@@ -5056,7 +5051,7 @@
           102.71,
           25.05
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -5079,7 +5074,7 @@
       ],
       "precision": "site",
       "basis": "国家档案局 · 台儿庄战报与战区电文影件（mTaierzhuangArchive）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -5102,7 +5097,7 @@
       ],
       "precision": "city",
       "basis": "福建日报 · 1939年南侨总会第六号通告引文（edNanqiaoAppeal）。取正文列出的募集与接收节点",
-      "overseas": true
+      "off_map": true
     },
     "stop": false,
     "dynamic_type": "route",
@@ -5113,7 +5108,7 @@
           103.85,
           1.29
         ],
-        "overseas": true
+        "off_map": true
       },
       "end": {
         "name": "昆明",
@@ -5121,7 +5116,7 @@
           102.71,
           25.05
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据本篇正文列出的行程节点，供以后展示。"
     },
@@ -5144,7 +5139,7 @@
       ],
       "precision": "region",
       "basis": "吉林地方志 · 濛江县为纪念杨靖宇更名（v33YangPlace）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5167,7 +5162,7 @@
       ],
       "precision": "site",
       "basis": "《人民日报》2025年6月18日第20版 · 张自忠致部属亲笔信引文（v4ZhangLetter）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5190,7 +5185,7 @@
       ],
       "precision": "site",
       "basis": "中央党史和文献研究院所载《“狼牙山五壮士”的英雄事迹史载有据》（auditWolfHistory）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5213,7 +5208,7 @@
       ],
       "precision": "region",
       "basis": "威斯康星大学密尔沃基分校图书馆 · 福尔曼约1943年拍摄的河南灾民底片（screenRepublicHenanPhoto）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5236,7 +5231,7 @@
       ],
       "precision": "region",
       "basis": "退役军人事务部·左权在十字岭组织突围与殉难（lateExpQuanBattle）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5259,7 +5254,7 @@
       ],
       "precision": "site",
       "basis": "河北省文物局 · 冉庄地道战遗址的年代和国保记录（flTunnelsHeritage）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5282,8 +5277,7 @@
       ],
       "precision": "region",
       "basis": "国家海洋局《我国部分海域海岛标准名称》· 青浜岛（auditQingbangLocation）。以篇目对应地点的现有坐标定位。",
-      "overseas": false,
-      "coastal": true
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -5307,7 +5301,7 @@
       ],
       "precision": "city",
       "basis": "国家档案局 · 中国第二历史档案馆所藏远征军电报与转进记录（expeditionBurmaArchive）。以篇目对应地点的现有坐标定位。",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5330,7 +5324,7 @@
       ],
       "precision": "site",
       "basis": "敦煌研究院 · 数字化团队与莫高窟第130窟（hexiConservation）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5353,7 +5347,7 @@
       ],
       "precision": "site",
       "basis": "云南大学 · 至公堂讲演采访与《学生报》刊行记录（v4WenSpeak）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5376,7 +5370,7 @@
       ],
       "precision": "site",
       "basis": "《吕梁市人民政府公报》· 刘胡兰就义处保护范围（v4HuLanSite）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5399,7 +5393,7 @@
       ],
       "precision": "region",
       "basis": "中国国家博物馆藏 · 董力生推过的独轮车（folkCartMuseum）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5422,7 +5416,7 @@
       ],
       "precision": "site",
       "basis": "重庆市档案馆 · 江竹筠学籍及革命经历（v4JiangArchive）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5445,7 +5439,7 @@
       ],
       "precision": "city",
       "basis": "中国艺术研究院艺术与文献馆藏 · 阿炳六首钢丝原录音及转录（edAbingWire）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5468,7 +5462,7 @@
       ],
       "precision": "region",
       "basis": "上海交通大学钱学森图书馆·钱学森生平和赴美、返国经过（lateExpQianLife）。取正文中的洛杉矶地区，其信辗转跨国",
-      "overseas": true
+      "off_map": true
     },
     "stop": false,
     "dynamic_type": "cutoff",
@@ -5491,7 +5485,7 @@
       ],
       "precision": "region",
       "basis": "退役军人事务部转载央视 · 黄富财三代守护与张忠认亲访问（folkTombHuang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5514,7 +5508,7 @@
       ],
       "precision": "region",
       "basis": "中国军网 · 杨根思战友及老班长家人回忆（emDevYang）。以长津湖战区表示小高岭附近，另一事在391高地",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5537,7 +5531,7 @@
       ],
       "precision": "city",
       "basis": "清华大学艺术博物馆 · 梁陈方案与北京城墙手稿（v4LiangArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5560,7 +5554,7 @@
       ],
       "precision": "region",
       "basis": "国防部 · 上甘岭战役、卫生员王清珍与坑道后勤（mShangganlingMedical）。以篇目对应地点的现有坐标定位。",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "siege",
@@ -5583,7 +5577,7 @@
       ],
       "precision": "city",
       "basis": "台湾文化记忆库 · 大陈居民抵台与安置影像馆藏（civDachenFootage）。以出发和抵达口岸示迁居",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
@@ -5594,8 +5588,7 @@
           121.89,
           28.45
         ],
-        "overseas": false,
-        "coastal": true
+        "off_map": false
       },
       "end": {
         "name": "基隆",
@@ -5603,7 +5596,7 @@
           121.744,
           25.138
         ],
-        "overseas": false
+        "off_map": false
       },
       "basis": "据正文列出的迁居节点。出发地以椒江区大陈岛省级森林公园总体规划所列岛域参照。 https://www.jj.gov.cn/module/download/downfile.jsp?classid=0&filename=5a0a304cd22e4ba29b1a4f341bfa3288.pdf#page=39"
     },
@@ -5626,7 +5619,7 @@
       ],
       "precision": "city",
       "basis": "中国科学院院士文库 · 汤飞凡档案与《沙眼病原研究》著录（branchTangResearch）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5649,7 +5642,7 @@
       ],
       "precision": "city",
       "basis": "杨振宁《没有任何外国人参加——追忆两弹元勋邓稼先》（emDevDengFriend）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -5673,7 +5666,7 @@
       ],
       "precision": "region",
       "basis": "新华每日电讯 · 都贵玛、扎拉木吉、孙保卫等人的回忆（screenDuInterview）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5696,7 +5689,7 @@
       ],
       "precision": "region",
       "basis": "杨贵《红旗渠建设的回顾》 · 应林县编志所写的亲历记（edCanalYang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5719,7 +5712,7 @@
       ],
       "precision": "city",
       "basis": "于敏自述《艰辛的岁月，时代的使命》（emDevYu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5742,7 +5735,7 @@
       ],
       "precision": "city",
       "basis": "兰考焦裕禄纪念馆所藏藤椅·时任县新闻干事刘俊生见闻（lateExpJiaoChair）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5765,7 +5758,7 @@
       ],
       "precision": "city",
       "basis": "监察院《中华民国精彩100：监察档案展特辑》· 于右任《望大陆》（v4YuPoem）。取在台北一带的生活范围，未据文献定位写作房址",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -5789,7 +5782,7 @@
       ],
       "precision": "city",
       "basis": "中国工程院 · 1976年杂交水稻成功推广，袁隆平口述（edYuanRecall）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5812,7 +5805,7 @@
       ],
       "precision": "city",
       "basis": "中国科技馆·攀枝花中国三线建设博物馆馆藏与实物（sentThirdMuse）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5835,7 +5828,7 @@
       ],
       "precision": "region",
       "basis": "中国科学院力学研究所 · 同行所作《永远的怀念》（emDevGuo）。北京近郊区域约位，未定位飞机坠落点",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5858,7 +5851,7 @@
       ],
       "precision": "city",
       "basis": "国家档案局 · 唐山抗震救灾和恢复重建档案申报书（v4TangArchive）。事件定位以正文所述地点为准，坐标取该地点今地参照。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5881,7 +5874,7 @@
       ],
       "precision": "city",
       "basis": "刘海峰 ·《1977年，我考上了大学》（emotionGaokaoLiu）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5904,7 +5897,7 @@
       ],
       "precision": "site",
       "basis": "北京大学王选计算机研究所 · 样书、样张与手稿入藏中国国家博物馆（emotionPrintObjects）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5927,7 +5920,7 @@
       ],
       "precision": "region",
       "basis": "教育部·支月英2016年全国乡村教师队伍建设推进会发言（sentTeacherVoice）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5950,7 +5943,7 @@
       ],
       "precision": "region",
       "basis": "中国邮政转载采访 · 歌词本、王银海与木里邮路续接（folkPostNotebook）。只示邮路覆盖县域，站点位置未核定",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5973,8 +5966,7 @@
       ],
       "precision": "site",
       "basis": "2018年采访 · 王志国对开山岛和姐姐王苏的回忆（screenModernIslandFamily）。以《我国部分海域海岛标准名称》公布的开山岛位置标点 国家公布《我国部分海域海岛标准名称》· 开山岛 https://www.gov.cn/xinwen/2018-06/08/5297114/files/c598d7ab3259486b846cb4f0777ce44c.pdf#page=36",
-      "overseas": false,
-      "coastal": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -5997,7 +5989,7 @@
       ],
       "precision": "region",
       "basis": "两岸亲情跨海来——两岸开放初期常州市对台工作回忆（v4HomeChang）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -6020,7 +6012,7 @@
       ],
       "precision": "city",
       "basis": "黄旭华《此生属于祖国 因而无怨无悔》· 自述原刊《学习时报》（emDevHuangWords）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -6044,7 +6036,7 @@
       ],
       "precision": "site",
       "basis": "国家天文台 · 钱磊、岳友岭《The ITRF coordinates of the spherical center of FAST》（auditFASTCoordinates）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -6067,7 +6059,7 @@
       ],
       "precision": "region",
       "basis": "外交部2001年4月3日 · 南海撞机中方通报（emDevWangNews）。外交部通报所述海域，点位是离岸方向示意",
-      "overseas": true
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -6090,7 +6082,7 @@
       ],
       "precision": "city",
       "basis": "人民网2003年6月9日报道 · 广州法院一审认定和判决（emotionSunTrial）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -6113,7 +6105,7 @@
       ],
       "precision": "city",
       "basis": "《中国教育报》· 华坪女高毕业生周云丽返校任教（folkSchoolAlumni）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": true,
     "dynamic_type": "point",
@@ -6137,7 +6129,7 @@
       ],
       "precision": "region",
       "basis": "财新记者现场报道 · 马元江在映秀获救（emotionWenchuanMa）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",
@@ -6160,7 +6152,7 @@
       ],
       "precision": "site",
       "basis": "吉林大学·2017年1月8日黄大年去世及长春告别仪式（lateExpHuangObit）。以篇目对应地点的现有坐标定位。",
-      "overseas": false
+      "off_map": false
     },
     "stop": false,
     "dynamic_type": "point",

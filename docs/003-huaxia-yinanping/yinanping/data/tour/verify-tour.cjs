@@ -7,25 +7,19 @@ const geography = path.resolve(__dirname, "../../../geography");
 const readJson = name => JSON.parse(fs.readFileSync(path.join(__dirname, name), "utf8"));
 const tour = readJson("tour-chapters.json");
 const stops = readJson("tour-stops.json");
-const chinaShapes = { window: {} };
 const guide = { window: {} };
 const mapPath = path.resolve(__dirname, tour.map_source);
 assert.equal(mapPath, path.join(geography, "territory-guide-data.js"));
 vm.runInNewContext(fs.readFileSync(mapPath, "utf8"), guide, { filename: mapPath });
-vm.runInNewContext(fs.readFileSync(path.join(geography, "territory-modern-reference.js"), "utf8"), chinaShapes);
+const territoryPath = path.join(geography, "territory.js");
+vm.runInNewContext(fs.readFileSync(territoryPath, "utf8"), guide, { filename: territoryPath });
+const bounds = guide.window.TERRITORY_FULL_BOUNDS;
+assert(Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite), "未加载 015 全图范围");
+assert(bounds[0] < bounds[2] && bounds[1] < bounds[3], "015 全图范围无效");
 const maps = new Map(guide.window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues.map(cue => [cue.id, cue])));
-const outlines = chinaShapes.window.TERRITORY_MODERN_REFERENCE.filter(shape => shape.closed).map(shape => shape.coordinates);
 const kinds = new Set(["point", "route", "siege", "retreat", "cutoff"]);
 const precisions = new Set(["site", "city", "region"]);
 const mythology = new Set(["emotion-v4-jingwei", "emotion-v4-kuafu", "emotion-v4-niulang-zhinu"]);
-const offshore = new Map([
-  ["emotion-hero-guan-chen", [113.60, 22.76, 113.68, 22.83]],
-  ["emotion-hero-deng-shichang", [123.8, 39.5, 124.3, 40.0]],
-  ["emotion-folk-lisbon-maru", [122.62, 30.12, 122.83, 30.27]],
-  ["civilian-modern-kaishan-island", [119.84, 34.50, 119.90, 34.57]],
-  ["guard-mq-liugongdao", [122.15, 37.47, 122.22, 37.53]],
-  ["civilian-modern-dachen 起点", [121.84, 28.38, 121.93, 28.52]],
-]);
 
 function frameYear(cue) {
   const periodYear = cue.period?.match(/(前|-)?(\d{2,4})/u);
@@ -45,17 +39,6 @@ function mapFor(chapter, year) {
   return selected;
 }
 
-function containsPoint(point, ring) {
-  const [lon, lat] = point;
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [x1, y1] = ring[i];
-    const [x2, y2] = ring[j];
-    if ((y1 > lat) !== (y2 > lat) && lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1) inside = !inside;
-  }
-  return inside;
-}
-
 function inRange([lon, lat], [west, south, east, north]) {
   return west <= lon && lon <= east && south <= lat && lat <= north;
 }
@@ -64,17 +47,24 @@ function verifyLocation(location, id) {
   assert(location && typeof location.name === "string" && location.name.trim(), id + " 缺地点");
   assert(Array.isArray(location.coords) && location.coords.length === 2 && location.coords.every(Number.isFinite), id + " 坐标格式错误");
   assert(inRange(location.coords, [-180, -90, 180, 90]), id + " 超出经纬度范围");
-  assert.equal(typeof location.overseas, "boolean", id + " 海外字段错误");
-  if (location.overseas) return;
-  // 015 的陆域参照有概化。少数海岛、战区和边关使用有出处的局部经纬度框。
-  const localBounds = location.border === true && id === "guard-mq-zhennan"
-    ? [106.69, 21.96, 106.71, 21.98]
-    : location.coastal === true && offshore.get(id);
-  const inside = outlines.some(ring => containsPoint(location.coords, ring));
-  assert(inside || (localBounds && inRange(location.coords, localBounds)), id + " 事件点不在 015 中国地理参照范围：" + location.name);
+  assert(!Object.hasOwn(location, "overseas"), id + " 仍使用 overseas 字段");
+  assert.equal(location.off_map, !inRange(location.coords, bounds), id + " off_map 与 015 全图范围不一致");
+}
+
+function verifyFieldNames(value, parent) {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => verifyFieldNames(item, parent + "[" + index + "]"));
+  } else if (value && typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) {
+      assert(!/\p{Script=Han}/u.test(key), parent + " 的字段名包含中文：" + key);
+      verifyFieldNames(child, parent + "." + key);
+    }
+  }
 }
 
 async function verify() {
+  verifyFieldNames(tour, "tour-chapters.json");
+  verifyFieldNames(stops, "tour-stops.json");
   const { stories, citedByStory } = await import("../../audit/audit-data.mjs");
   const byId = new Map(stories.map(story => [story.id, story]));
   assert.equal(byId.size, 252);
@@ -153,10 +143,10 @@ async function verify() {
     assert.equal(counts.get(chapter.id), chapter.story_count, chapter.id + " 故事数量不符");
   }
   const routes = stops.filter(stop => stop.dynamic_type === "route").length;
-  const overseas = stops.filter(stop => stop.event_place.overseas).length;
+  const offMap = stops.filter(stop => stop.event_place.off_map).length;
   const withoutQuote = stops.filter(stop => stop.stop && !stop.has_original_voice).length;
   console.log("通过校验：252 篇，9 段，" + prescribedStops.size + " 个停靠（" + withoutQuote +
-    " 处正文库未配置原声），" + routes + " 条路线，" + overseas + " 个海外或离岸事件点。");
+    " 处仅播简介），" + routes + " 条路线，" + offMap + " 个 015 全图范围外事件点。");
 }
 
 verify().catch(error => {
