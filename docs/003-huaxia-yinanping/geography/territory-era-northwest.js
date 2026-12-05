@@ -18,7 +18,7 @@
   const ili = place("宁远城（伊宁）", 81.33, 43.92, "伊犁河谷的军政和屯垦重镇。俄军1871年占领伊犁，清方在新约议定后的1882年接收。", "清朝");
   const korgas = place("霍尔果斯河", 80.42, 44.22, "1881年条约第七条以该河至伊犁河汇口等处定西界，清俄随后分段勘界并设立界牌。", "界河位置参照");
   const kashgar = place("喀什噶尔", 75.99, 39.47, "1881年条约第九条另议勘查喀什噶尔西界，图上的线为年图概化。", "清朝");
-  const kazakhs = { name: "哈萨克诸部", lon: 76.8, lat: 46.0, note: "草原部众在巴尔喀什湖周边及更东地带往来。驻牧、迁徙与国籍安排在不同时段的条约中另有规定。" };
+  const kazakhs = { name: "哈萨克诸部 · 牧地", lon: 76.8, lat: 46.0, site: true, note: "草原部众在巴尔喀什湖周边及更东地带往来。驻牧、迁徙与国籍安排在不同时段的条约中另有规定。" };
   const { oldEdge, iliEdge, lossRings, occupiedRings, returnRings } = window.TERRITORY_NORTHWEST_EVIDENCE;
   const aqqubSource = source("国家民委 · 新疆各地的起事、阿古柏势力与俄军占领伊犁", "https://www.neac.gov.cn/seac/ztzl/xbz/lsyg.shtml");
   const oldLoss = {kind:"loss",label:"巴尔喀什湖东南与斋桑湖一带 · 外缘内缩",rings:lossRings,
@@ -54,7 +54,7 @@
         { ...kazakhs, to: 0 },
         { ...kazakhs, from: 1, detailOnly: true },
         { name: "浩罕汗国", lon: 71.1, lat: 40.58, to: 0, note: "十九世纪中叶控制费尔干纳和中亚部分地区，在天山以西与俄国争夺据点。" },
-        { name: "俄属费尔干纳", lon: 71.54, lat: 40.47, from: 1, note: "俄国吞并浩罕后设立费尔干纳省。1881年条约要求另勘该省与喀什噶尔西侧的交界。" },
+        { name: "俄属费尔干纳", lon: 71.54, lat: 40.47, from: 1, rangeIds: ["Russian Empire"], note: "俄国吞并浩罕后设立费尔干纳省。1881年条约要求另勘该省与喀什噶尔西侧的交界。" },
         { name: "阿富汗", lon: 70.2, lat: 35.93, note: "葱岭以南的阿富汗及其周边山地也处于十九世纪中亚列强竞争之中。瓦罕一带后续另有勘界经过。" }
       ],
       tags: ["俄罗斯帝国", "浩罕汗国", "哈萨克诸部"],

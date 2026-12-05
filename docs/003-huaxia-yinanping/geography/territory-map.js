@@ -434,8 +434,8 @@
       const named=new Set(points.map(point=>baseName(point.name)));
       const namedRanges=new Set(points.flatMap(point=>point.rangeIds || []));
       const additional=outlines.filter(feature=>feature.label && feature.anchor &&
-        !named.has(baseName(feature.label)) && !namedRanges.has(feature.id)).map(({label,anchor:[lon,lat],info})=>({
-        name:label,lon,lat,keepNearAnchor:true,reference:true,info
+        !named.has(baseName(feature.label)) && !namedRanges.has(feature.id)).map(({id,label,anchor:[lon,lat],info})=>({
+        name:label,lon,lat,rangeIds:[id],keepNearAnchor:true,reference:true,info
       }));
       return {outlines,points:[...points,...additional]};
     }
@@ -455,6 +455,26 @@
       inspectable(node,feature.info);
       if(onInspect) node.setAttribute("tabindex","-1");
       return node;
+    }
+
+    function constrainNeighborLabels(neighbors, ranges, primary) {
+      const contains=(paths,point)=>paths.some(path=>path.isPointInFill(point));
+      return neighbors.map(neighbor=>{
+        if(neighbor.site) return neighbor;
+        const ids=new Set(neighbor.rangeIds || []);
+        for(const {feature} of ranges) {
+          if(baseName(feature.label)===baseName(neighbor.name)) ids.add(feature.id);
+        }
+        const own=ranges.filter(({feature,path})=>path && ids.has(feature.id)).map(({path})=>path);
+        own.push(...primary.filter(path=>ids.has(path.parentElement.dataset.polity)));
+        const other=primary.filter(path=>!ids.has(path.parentElement.dataset.polity));
+        return { ...neighbor,
+          labelFits: (x,y) => {
+            const point=new DOMPoint(x,y);
+            return (!own.length || contains(own,point)) && !contains(other,point);
+          }
+        };
+      });
     }
 
     function polityInfo(polity,map) {
@@ -652,7 +672,7 @@
       const font=width<600?14:17;
       for(const {polity,rings} of shapes) {
         if(polity.hideLabel || (polity.hideFullLabel && (fullScale() || scene?.cities))) continue;
-        const name=polity.shortName || polity.name,w=textWidth(name,font);
+        const name=labelAtScale(polity,polity.shortName || polity.name),w=textWidth(name,font);
         const info=polityInfo(polity,map);
         const taiwan=fullScale() && name==="台湾、澎湖" &&
           ((currentChapter.id==="hong-kong-macao" && polity.shapeYear==="2000") ||
@@ -1016,7 +1036,15 @@
       const {width,height}=basis;
       if(x<4 || x>width-4 || y<16 || y>height-5) return;
       const size=kind==="neighbor"?(width<500?10:12):(width<500?11:13);
-      const w=textWidth(name,size);
+      const tag=add(parent,"g",{class:"territory-"+kind+"-label"});
+      if(kind==="neighbor" && item.reference) {
+        tag.classList.add("territory-neighbor-name");
+        tag.dataset.range=item.rangeIds[0];
+      }
+      const text=add(tag,"text",{"font-size":size},name);
+      const metrics=item.labelFits?text.getBBox():{x:0,y:-size,width:textWidth(name,size),height:size};
+      text.remove();
+      const w=metrics.width;
       const core=kind==="zone" && item.name.includes("洛邑王畿核心");
       const offsets=kind==="zone" || kind==="control-zone" ? [[-w/2,0],[-w/2,-17],[-w/2,15],[8,-14],[-w-8,-14],[-w/2,-31],
         [21,-29],[-w-21,-29],[-w/2,-46],[32,-43],[-w-32,-43],[27,30],[-w-27,30],[-w/2,43]]
@@ -1043,20 +1071,21 @@
       }
       const pad=kind==="guide"?6:2;
       const position=nearby.map(([lx,ly])=>({lx,ly,box:[lx-pad,ly-size-(kind==="guide"?pad:1),lx+w+pad,ly+pad+1]}))
-        .find(({box})=>available(box,used,width,height));
-      if(kind!=="neighbor" && !position) return;
+        .find(({lx,ly,box})=>available(box,used,width,height) &&
+          (!item.labelFits || item.labelFits(lx+metrics.x+w/2,ly+metrics.y+metrics.height/2)));
+      if(kind!=="neighbor" && !position) {tag.remove();return;}
       const info=item.info || {title:item.name,year:item.year,kind:"周边格局",note:item.note};
-      const tag=add(parent,"g",{class:"territory-"+kind+"-label"});
-      if(kind==="neighbor" && item.reference) tag.classList.add("territory-neighbor-name");
-      if(kind==="neighbor" && !item.reference) {
+      const neighborPin=kind==="neighbor" && !item.reference && (!item.labelFits || item.labelFits(x,y));
+      if(kind==="neighbor" && !item.reference && !neighborPin && !position) {tag.remove();return;}
+      if(neighborPin) {
         if(!position && !available([x-4,y-4,x+4,y+4],used,width,height)) {tag.remove();return;}
         add(tag,"circle",{class:"territory-neighbor-hit",cx:x,cy:y,r:7,fill:"transparent"});
         add(tag,"circle",{cx:x,cy:y,r:2.1,class:"territory-neighbor-pin"});
-        inspectable(tag,info);
       }
+      if(kind==="neighbor" && !item.reference) inspectable(tag,info);
       if(kind==="neighbor" && item.reference && !position) {tag.remove();return;}
       if(position) {
-        if(kind==="guide" || (!item.reference && Math.hypot(Math.max(position.lx-x,x-position.lx-w,0),position.ly-y)>22)) {
+        if(kind==="guide" || ((kind==="neighbor"?neighborPin:!item.reference) && Math.hypot(Math.max(position.lx-x,x-position.lx-w,0),position.ly-y)>22)) {
           const endX=Math.max(position.lx,Math.min(position.lx+w,x));
           const length=Math.hypot(endX-x,position.ly-size/2-y);
           const t=kind==="guide" && length>11?11/length:0;
@@ -1067,7 +1096,17 @@
           const [left,top,right,bottom]=position.box;
           add(tag,"rect",{x:left,y:top,width:right-left,height:bottom-top,rx:5});
         }
-        const text=add(tag,"text",{x:position.lx,y:position.ly,"font-size":size},name);
+        if(item.site) {
+          const [left,top,right,bottom]=position.box;
+          add(tag,"rect",{x:left,y:top,width:right-left,height:bottom-top,rx:3,fill:"#fbfaf4","fill-opacity":.91});
+        }
+        if(item.site) {
+          const [left,top,right,bottom]=position.box;
+          add(tag,"rect",{x:left,y:top,width:right-left,height:bottom-top,rx:3,fill:"#fbfaf4","fill-opacity":.91});
+        }
+        text.setAttribute("x",position.lx);
+        text.setAttribute("y",position.ly);
+        tag.append(text);
         if(item.keepNearAnchor) {
           const {x,y,width,height}=text.getBBox();
           used.push([x-4,y-4,x+width+4,y+height+4]);
@@ -1497,19 +1536,20 @@
           labelPanel=add(names,"g",{"clip-path":mask,"data-label-side":side});
           layer.clips.push({rect,panel,labelPanel});
         }
-        let firstRange=null;
-        for(const feature of stage.neighbors.outlines) {
-          const range=drawNeighborRange(panel,feature,basis);
-          if(!firstRange && range?.classList.contains("territory-inspect-target")) firstRange=range;
-        }
+        const ranges=stage.neighbors.outlines.map(feature=>({feature,path:drawNeighborRange(panel,feature,basis)}));
+        const firstRange=ranges.find(({path})=>path?.classList.contains("territory-inspect-target"))?.path;
         firstRange?.setAttribute("tabindex","0");
         const content=stageContents(panel,labelPanel,stage.map,stage.shown,basis,focusObstacles);
         layer.labels.push(content.labels);
         const polityNames=[...content.labels.querySelectorAll(".territory-polity-name")];
-        const namedPolities=new Set(polityNames.map(label=>baseName(label.textContent)));
-        const neighbors=stage.neighbors.points
+        const namedIds=new Set(polityNames.map(label=>label.closest("[data-polity]")?.dataset.polity));
+        const namedPolities=new Set(stage.shown.filter(polity=>namedIds.has(polity.id))
+          .flatMap(polity=>[polity.name,polity.shortName,polity.compactLabel]).filter(Boolean).map(baseName));
+        const candidates=stage.neighbors.points
           .filter(neighbor=>!namedPolities.has(baseName(neighbor.name)))
           .map(neighbor=>({...neighbor,year:stage.map.label}));
+        const primary=[...panel.querySelectorAll(".territory-shape:not(.territory-guide-reference-shape) > path")];
+        const neighbors=constrainNeighborLabels(candidates,ranges,primary);
         const anchored=neighbor=>neighbor.keepNearAnchor && !neighbor.reference;
         for(const neighbor of neighbors.filter(anchored)) {
           drawMapAnnotation(content.labels,neighbor,basis,content.used,"neighbor");

@@ -27,6 +27,10 @@
   find("three-kingdoms").shortTitle = "三国鼎立";
   find("three-kingdoms").maps[1].label = "250年 · 三国鼎立（魏、蜀、吴）";
   find("strait-government").shortTitle = "新中国成立与两岸分治";
+  for (const snapshot of find("five-dynasties-923").maps) {
+    snapshot.polities.find(polity => polity.id === "Liao Dynasty").name = "契丹（辽）";
+  }
+  find("qing-northwest").maps[0].polities.find(polity => polity.id === "Dzungar Khanate").compactLabel = "准噶尔";
 
   function add(before, record) {
     const { people, change, causes, shift, tags, hud, ...chapter } = record;
@@ -152,7 +156,8 @@
     ],
     people: [{ name: "铁木真", role: "统一蒙古诸部，建立大蒙古国" }, { name: "忽必烈", role: "定国号大元" }],
     neighbors: [
-      { name: "高丽", lon: 127.4, lat: 37.85, note: "高丽位于朝鲜半岛，蒙古南下也改变了双方的政治关系。", keepNearAnchor: true },
+      { name: "高丽", lon: 126.56, lat: 37.97, note: "高丽以开京为都。蒙古南下改变了双方的政治关系。", keepNearAnchor: true, to: 0 },
+      { ...window.TERRITORY_CONTEXT["yuan-unification"].neighbors.find(nearby => nearby.name === "高丽王廷 · 开京"), from: 1, to: 1 },
       { name: "日本（镰仓幕府）", lon: 139.55, lat: 35.32, note: "日本列岛由镰仓幕府主导武家政务，在元与高丽以东。" },
       { name: "大越（陈朝）", lon: 105.83, lat: 21.03, from: 1, note: "陈朝以升龙为中心，在岭南和云南以南。" }
     ],
