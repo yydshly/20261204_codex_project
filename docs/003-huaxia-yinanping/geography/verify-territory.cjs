@@ -23,6 +23,7 @@ const {
   TERRITORY_GUIDE_SECTIONS: sections,
   TERRITORY_GUIDE_AUDIO: audio,
   TERRITORY_FULL_BOUNDS: bounds,
+  getTerritoryGuideFrames: guideFrames,
 } = context.window;
 assert(Array.isArray(chapters), "未加载主线章节");
 assert(Array.isArray(sections), "未加载导览分镜");
@@ -75,11 +76,13 @@ for (const cue of cueList) {
   assert(audioFiles.has(file), `${label}的音频文件不存在：${file}`);
   assert(Number.isFinite(ms) && ms > 0, `${label}的音频时长无效`);
   if (cue.segments) {
-    assert(Array.isArray(frameMs) && frameMs.length === cue.segments.length && frameMs[0] === 0,
+    assert(Array.isArray(frameMs) && frameMs.length === cue.segments.length && frameMs[0] === 0 && frameMs.every(Number.isFinite),
       `${label}的音频时间点与地图镜头数不符`);
-    assert(frameMs.every((time, index) => Number.isFinite(time) && time < ms && (index === 0 || time > frameMs[index - 1])),
-      `${label}的音频时间点超出时长或顺序有误`);
   }
+  const frames = guideFrames(cue);
+  assert(frames[0]?.seconds === 0 && frames.every(({ seconds }, index) =>
+    Number.isFinite(seconds) && seconds * 1000 < ms && (index === 0 || seconds > frames[index - 1].seconds)),
+    `${label}的地图时间点超出音频时长或顺序有误`);
   referencedFiles.add(file);
 }
 
