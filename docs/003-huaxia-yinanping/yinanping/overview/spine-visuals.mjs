@@ -70,7 +70,8 @@ export function directVisual({shot, story, scene, group, kind, order}) {
     if (route && kind === "guide") {
       const places = ["changan","longyou","hexi","dunhuang","yizhou"];
       if (places.every(id => scene.places[id])) {
-        cues.unshift({type:"route", paths:[places], approximate:true, ...cue("过敦煌", 450)});
+        cues.unshift({type:"route",paths:[places],tone:"supply",approximate:true,...cue("先看唐都长安",450)});
+        cues.find(action=>action.places?.includes("yizhou")).outline="Tang Dynasty";
       }
     }
     const ending = kind === "handoff" && outcomes[group.id];

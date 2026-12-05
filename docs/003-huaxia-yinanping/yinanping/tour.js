@@ -124,16 +124,17 @@
       controls.append(button("跳到本时代主题", () => contents(chapter)));
     } else if (kind === "guide" || kind === "handoff") {
       const guiding = kind === "guide";
+      const next = order + 1 < unit.frames.length;
       sheet.append(node("p", "tour-step-meta", group.number + " / " + spine.groups.length + " · " +
         group.title + (guiding ? "" : " · 后来")),
-        node("h2", "", group.narrative.question), contextLabels(orientation),
+        node("h2", "", shot.heading || group.narrative.question), contextLabels(orientation),
         node("p","tour-line",shot.narration));
       if (guiding) {
         controls.append(button("看代表故事 →", () => navigate(step, 1, true)));
       } else {
         if (shot.memory) sheet.append(node("p","tour-memory",shot.memory));
-        sheet.append(node("p","tour-scene-closing",group.link));
-        controls.append(button("继续下一站 →", () => navigate(step, 1, true)));
+        if (!shot.heading) sheet.append(node("p","tour-scene-closing",group.link));
+        controls.append(button(next ? "接着看 →" : "继续下一站 →", () => navigate(step, 1, true)));
       }
       controls.append(button("本主题 · " + group.stories.length + " 篇", () => contents(chapter, group)));
     } else if (kind === "scene") {
@@ -144,7 +145,7 @@
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
         (shot.heading ? story.shortName : onBranch ? phase : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
         node("h2", "", shot.heading || story.shortName), contextLabels(orientation));
-      if (!onBranch) sheet.append(node("p","tour-episode-question",group.narrative.question));
+      if (!onBranch && !shot.heading) sheet.append(node("p","tour-episode-question",group.narrative.question));
       if (onBranch && story.evidence !== "history") {
         sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
       }
@@ -160,7 +161,10 @@
         const next = unit.frames[order + 1].shot.phase;
         controls.append(button(next === "aftermath" ? "看结局与后续 →" : "下一镜 →", () => navigate(step, 1, true)));
       }
-      if (!onBranch && final) controls.append(button("看这件事的后续 →", () => navigate(step, 1, true)));
+      if (!onBranch && final) controls.append(button(shot.heading ? "沿河西去看沙州 →" : "看这件事的后续 →", () => navigate(step, 1, true)));
+      if (onBranch && final && group.handoff.frames.length > 1) {
+        controls.append(button("沿河西去看沙州 →", () => jump(steps.find(item => item.voiceKey === group.handoff.key))));
+      }
       if (onBranch) controls.append(link("阅读全文 →", readLink(story)));
     } else if (kind === "closing") {
       sheet.dataset.ready = "false";
@@ -176,7 +180,19 @@
         controls.append(button("从先秦开始 →", () => jump(chapterSteps.get("pre-qin"))));
       } else controls.append(button("按主题回看", revisit));
     }
+    if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
     if (controls.childElementCount) sheet.append(controls);
+    if (shot.sources?.length) {
+      const sources = node("details","tour-reading-sources");
+      sources.append(node("summary","","史料与地望"));
+      for (const [label,url] of shot.sources) {
+        const source = link(label,url);
+        source.target = "_blank";
+        source.rel = "noopener";
+        sources.append(source);
+      }
+      sheet.append(sources);
+    }
     parent.append(sheet);
     return step;
   }
@@ -403,7 +419,7 @@
 
   function deconflictLabels(shot, scene) {
     const names = new Set((shot?.actions || []).filter(action => action.type === "light")
-      .flatMap(action => action.places.map(id => scene?.places[id]?.name).filter(Boolean)));
+      .flatMap(action => action.places.map(id => scene?.places[id]?.name?.split(/[（(]/u,1)[0]).filter(Boolean)));
     for (const name of atlas.querySelectorAll(".territory-place-name")) {
       const text = name.textContent.trim();
       name.classList.toggle("tour-repeated-place", [...names].some(place => text.startsWith(place)));
@@ -444,7 +460,8 @@
     if (signal.aborted) return;
     deconflictLabels(overview ? null : shot, scene);
     if (chapter.eras) {
-      const entries = overview ? chapter.entries : (step.group?.stories || chapter.entries);
+      const directedHandoff = kind === "handoff" && shot.heading;
+      const entries = overview ? chapter.entries : directedHandoff ? [] : (step.group?.stories || chapter.entries);
       entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (story) markCurrent(story);
@@ -471,12 +488,11 @@
     let changed = false;
     async function changeMap() {
       const control = shot.controlChange;
-      const previous = control && scenes.captureControl(atlas, control.from);
       await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
       if (signal.aborted) return;
       deconflictLabels(shot, scene);
-      if (previous?.length) {
-        positionScene?.showControlChange(previous, scenes.captureControl(atlas, control.to));
+      if (control) {
+        positionScene?.showControlChange(control);
         requestPosition();
       }
       if (shot.afterCaption && (!control || !reducedMotion.matches)) {

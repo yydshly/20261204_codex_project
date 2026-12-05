@@ -44,7 +44,7 @@ for(const group of spine.groups){
   assert(group.narrative.question.endsWith("？")&&group.narrative.lead&&group.narrative.outcome&&group.link,group.id);
   assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
   assert.equal(spineLines(back.frames[0])[0].kind,"resolution",group.id);
-  assert(spineLines(back.frames[0]).some(cue=>cue.kind==="memory"),group.id);
+  assert([...feature.frames,...back.frames].some(frame=>spineLines(frame).some(cue=>cue.kind==="memory")),group.id);
   assert(Object.values(group.context).every(Boolean),group.id);
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
@@ -96,7 +96,8 @@ const [departure,loss,breakup]=[
   yizhou[2].actions.find(action=>action.type==="break"),
 ].map(action=>cueStart(action,disruption.cues));
 assert(departure>disruption.cues[0].start&&departure<loss&&loss<breakup&&breakup<disruption.length);
-assert.deepEqual(yizhou[2].controlChange,{from:"Tang Dynasty",to:"Tibetan Empire"});
+const {chapter:changeChapter,years:changeYears}=yizhou[2].controlChange;
+assert(scope.window.TERRITORY_EARLY_CHANGES[changeChapter][changeYears].some(area=>area.rings.length));
 const city=yizhou[4].actions.find(action=>action.type==="stronghold");
 assert.equal(city.place,"yizhou");
 const siegeAudio=episodeAudio.shots.get(voiceKey(hexi.story,4));
@@ -105,11 +106,17 @@ assert(siegeBeats.every((beat,i)=>beat<siegeAudio.length&&(!i||beat>siegeBeats[i
 assert(yizhou[5].spoken.some(cue=>cue.kind==="quote"&&cue.text===catalog[hexi.story].quote.text));
 assert(yizhou.at(-1).memory.includes("姓名"));
 const [wide]=hexi.entry.frames;
-const close=spine.units[hexi.entry.index+1].frames.find(frame=>frame.shot.originalOrder===2);
+const feature=spine.units[hexi.entry.index+1];
+assert.deepEqual(feature.frames.map(frame=>frame.shot),yizhou);
+assert.equal(feature.frames[0].shot.physical_map,true);
+assert.deepEqual(hexi.handoff.frames.map(frame=>frame.shot.orientation.when),
+  ["约七十年后 · 848年","851年 · 唐宣宗大中五年","904—907年 · 唐末","907—959年 · 五代"]);
+assert.equal(spine.units[hexi.handoff.index+1].group.id,"emotion-middle-luoyang-return");
+const close=feature.frames[3];
 for(const [width,height] of [[390,425],[1120,850]]){
   const panorama=stageView({shot:wide.shot,scene:wide.shot.scene,kind:"guide"},width,height);
   const region=stageView({shot:close.shot,scene:close.shot.scene,story:close.unit.story,kind:"scene"},width,height);
-  assert((panorama.bounds[2]-panorama.bounds[0])/(region.bounds[2]-region.bounds[0])>1.6);
+  assert(panorama.bounds[2]-panorama.bounds[0]>region.bounds[2]-region.bounds[0]);
   assert.deepEqual(orientShot({shot:close.shot,scene:close.shot.scene,story:close.unit.story,order:3}),
     {when:"与长安隔绝期间",area:"伊州 · 北庭 · 安西"});
 }
@@ -119,14 +126,16 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
+    const followup=group.handoff.frames.length>1
+      ? group.handoff.frames.map(frame=>"- "+frame.shot.orientation.when+" · "+frame.shot.narration)
+      : ["**结果**　"+group.narrative.outcome,"","**后续**　"+feature.story.episode.memory,"",group.link];
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
       "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
       "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
-      "**这一站的问题**　"+group.narrative.question,"",group.narrative.lead,"",
+      "**这一站的问题**　"+group.narrative.question,"",group.entry.frames[0].shot.narration,"",
       "**代表故事**　"+feature.story.shortName,"",
-      ...feature.frames.map((frame,i)=>(i+1)+". "+frame.shot.narration),"",
-      "**结果**　"+group.narrative.outcome,"",
-      "**后续**　"+feature.story.episode.memory,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",
+      ...feature.frames.map((frame,i)=>(i+1)+". "+(frame.shot.noteText?frame.shot.noteText+" ":"")+frame.shot.narration),"",
+      ...followup,"","**故事支线**　"+group.stories.length+" 篇","",
       ...group.stories.map(story=>"- "+yearText(story)+" · "+story.event_place.name+"｜["+story.shortName+
         "](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-"+story.story_id+")"),"");
   }

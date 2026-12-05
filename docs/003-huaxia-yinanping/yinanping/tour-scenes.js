@@ -72,43 +72,22 @@
     }
   }
 
-  function captureControl(atlas, polity) {
-    const inverse = atlas.querySelector(".territory-camera").getCTM().inverse();
-    const shape = [...atlas.querySelectorAll(".territory-shape")].find(node => node.dataset.polity === polity);
-    return [...(shape?.querySelectorAll("path") || [])].map(path => ({
-      d:path.getAttribute("d"), matrix:inverse.multiply(path.getCTM()),
-    }));
-  }
-
-  function controlChange(parent, before, after, signal) {
+  function controlChange(parent, areas, signal) {
     const result = svg(parent, "g", {class:"tour-control-change"});
-    const ids = [before, after].map(shapes => {
-      const id = "tour-control-clip-" + ++pathId;
-      const clip = svg(svgDefs,"clipPath",{id});
-      const paths = shapes.map(({d,matrix}) => ({path:svg(clip,"path",{d,"clip-rule":"evenodd"}),matrix}));
-      return {id,paths};
-    });
-    // Highlight the intersection of the two year maps. Both outlines come from 015.
-    const former = svg(result,"g",{"clip-path":"url(#"+ids[0].id+")"});
-    const current = svg(former,"g",{"clip-path":"url(#"+ids[1].id+")"});
     const id = "tour-control-hatch-" + ++pathId;
     const pattern = svg(svgDefs,"pattern",{id,width:7,height:7,patternUnits:"userSpaceOnUse"});
     svg(pattern,"rect",{width:7,height:7,fill:"#e4ddef","fill-opacity":.54});
     svg(pattern,"path",{d:"M-1 1l2-2 M-1 8l9-9 M6 8l2-2",stroke:"#4d3967","stroke-width":1.35});
-    const surface = svg(current,"rect",{width:"100%",height:"100%",fill:"url(#"+id+")"});
+    const marks = areas.map(({rings}) => ({rings,path:svg(result,"path",{
+      fill:"url(#"+id+")","fill-rule":"evenodd",stroke:"#4d3967","stroke-width":1.15,
+    })}));
     animate(result,[{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)"}],
       {duration:1550,easing:"steps(7,end)",fill:"backwards"},signal);
-    return (project,width,height) => {
-      const [x,y] = project([0,0]);
-      const world = new DOMMatrix([project([1,0])[0]-x,0,0,project([0,-1])[1]-y,x,y]);
-      for (const {paths} of ids) {
-        for (const {path,matrix} of paths) {
-          const {a,b,c,d,e,f} = world.multiply(matrix);
-          path.setAttribute("transform",`matrix(${a} ${b} ${c} ${d} ${e} ${f})`);
-        }
+    return project => {
+      for (const {path,rings} of marks) {
+        const d = rings.map(ring => ring.map((point,i) => (i ? "L" : "M") + project(point).join(",")).join("") + "Z").join("");
+        path.setAttribute("d",d);
       }
-      surface.setAttribute("width",width);
-      surface.setAttribute("height",height);
     };
   }
 
@@ -372,7 +351,9 @@
         return elapsed == null ? null : elapsed - time;
       };
       if (action.type === "evidence") {
-        captions.push(evidence(points, action, scene.places[action.place], signal));
+        const layer = action.until ? svg(points,"g") : points;
+        if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
+        captions.push(evidence(layer, action, scene.places[action.place], signal));
       } else if (action.type === "stronghold") {
         const city = stronghold(points,scene.places[action.place],signal);
         strongholds.set(action.place,city);
@@ -457,12 +438,13 @@
       return before !== next;
     };
     position.pending = () => next < pending.length || retirements.some(item=>!item.done);
-    position.showControlChange = (before,after) => {
-      if (after.length) updates.push(controlChange(land,before,after,signal));
+    position.showControlChange = ({chapter,years}) => {
+      const areas = window.TERRITORY_EARLY_CHANGES?.[chapter]?.[years];
+      if (areas?.length) updates.push(controlChange(land,areas,signal));
     };
     position.advance(0);
     return position;
   }
 
-  window.HUAXIA_TOUR_SCENES = { clear, render, captureControl };
+  window.HUAXIA_TOUR_SCENES = { clear, render };
 })();

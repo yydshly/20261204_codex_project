@@ -2,6 +2,7 @@ import {clamp} from "./timeline.mjs";
 import {moments,openings} from "./spine-script.mjs";
 import {contexts} from "./spine-context.mjs";
 import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytelling.mjs";
+import {hexiHandoff,yizhouId} from "./yizhou-episode.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
 const dot=story=>({story,place:story.event_place});
@@ -28,9 +29,10 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
   });
   const range=Math.max(...limits.map(([a,b])=>b-a));
   return {
-    map:maps[0],next_map:group.id==="emotion-fl-yuan-guangting"?null:maps[1],cutAfter:3500,
-    caption:group.id==="emotion-fl-yuan-guangting"?"长安通往西域的旧路（走向示意）":"",
-    afterCaption:group.id==="emotion-fl-yuan-guangting"?"底色参照 800 年格局 · 标点为此前唐军镇":"",
+    map:maps[0],next_map:group.id===yizhouId?null:maps[1],cutAfter:3500,
+    physical_map:group.id===yizhouId,
+    lensPlaces:group.id===yizhouId?["changan","longyou","hexi","dunhuang","yizhou"]:undefined,
+    caption:group.id===yizhouId?"唐代交通走向示意 · 伊州位于今哈密一带（约位）":"",
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
     actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
     scene:{places:group.id==="emotion-fl-yuan-guangting"?{...scenePlaces,...anchors}:anchors},narration:text,
@@ -89,18 +91,21 @@ export function buildSpine(library) {
       if(!feature||forStory.get(feature.key)!==group)throw new Error("代表故事须在本主题内："+group.id);
       const pins=group.stories.map(dot);
       const nextDots=[...seen,...pins];
-      const overview=overviewShot(group.maps,group,feature,group.narrative.lead,feature.featureShots[0].scene?.places);
+      const hexi=group.id===yizhouId;
+      const overview=overviewShot(group.maps,group,feature,hexi?"先看唐都长安。":group.narrative.lead,
+        (hexi?feature.frames[0].shot:feature.featureShots[0]).scene?.places);
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
       const selected=group.shots.length?group.shots:[1];
       const chosen=selected.map(number=>feature.featureShots[number-1]);
       if(chosen.some(shot=>!shot))throw new Error("代表故事缺少分镜："+group.id);
-      add({...feature,kind:"feature",group,dots:nextDots},chosen.map((shot,i)=>({
+      add({...feature,kind:"feature",group,dots:nextDots},hexi?feature.frames.map(frame=>frame.shot):chosen.map((shot,i)=>({
         ...shot,time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
       })));
       const memory=feature.story.episode.memory;
-      add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},
-        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.narrative.outcome,memory,
-          time:READ(group.narrative.outcome+memory+group.link,8500,17500)}]);
+      const handoff={...overview,map:group.maps.at(-1),next_map:null,caption:"",narration:group.narrative.outcome,memory,
+        time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
+      group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},hexi?
+        hexiHandoff({...handoff,memory:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       seen.push(...pins);
     }
     const originalEnd=library.units.find(unit=>unit.key===chapter.id+"-end");

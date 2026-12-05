@@ -55,6 +55,7 @@
 .tour-marker[aria-hidden="true"] { opacity: .27; pointer-events: none; }
 .tour-stage[data-mode="scene"]:not([data-overview="true"]) .tour-marker { opacity: .13; }
 .tour-stage[data-mode="scene"]:not([data-overview="true"]) :is(.territory-place-dot, .territory-place-name) { visibility: hidden; }
+.tour-stage[data-physical-map="true"]:not([data-overview="true"]) :is(.territory-place-dot, .territory-place-name) { visibility: hidden; }
 .tour-basemap .tour-repeated-place { visibility: hidden; }
 .tour-stage[data-mode="prologue"] .tour-marker { opacity: .28; }
 .tour-stage[data-mode="prologue"] .tour-marker text { visibility: hidden; }
@@ -127,6 +128,10 @@
   border: 1px solid #bcc7b9; border-radius: 4px; font-size: .82rem;
 }
 .tour-scene-controls { flex-wrap: wrap; }
+.tour-reading-note { margin: 7px 0 12px; color: #4c5e52; font-size: .9rem; line-height: 1.5; }
+.tour-reading-sources { margin-top: 8px; color: #536358; font-size: .82rem; }
+.tour-reading-sources summary { cursor: pointer; }
+.tour-reading-sources a { display: block; width: fit-content; margin-top: 6px; }
 .tour-step[data-role="handoff"] .tour-scene-closing { padding-left: 10px; border-left: 2px solid #af7954; }
 .tour-stage:is([data-city-scale="true"],[data-physical-map="true"])
   .tour-basemap :is(.territory-shape,.territory-polity-name,.territory-change-area,.territory-change-halo,.territory-change-pulse) { visibility: hidden; }
@@ -159,7 +164,7 @@
 .tour-scene-route[data-tone="supply"] { stroke: #185c52; stroke-width: 3.2px; }
 .tour-scene-route[data-tone="cut"] { stroke: #68665d; stroke-width: 2.9px; stroke-dasharray: 2 9; }
 .tour-scene-route[data-tone="dispatch"] { stroke: #343b6b; stroke-width: 3px; stroke-dasharray: 6 5; }
-.tour-scene-route[data-tone="march"] { stroke: #243c67; stroke-width: 3px; stroke-dasharray: 7 4; }
+.tour-scene-route[data-tone="march"] { stroke: #183461; stroke-width: 5px; stroke-dasharray: 9 5; }
 .tour-scene-arrowhead { fill: #8e3f27; }
 #tour-march-arrow .tour-scene-arrowhead { fill: #243c67; }
 .tour-route-traveler { color: #874027; opacity: 0; pointer-events: none; }
