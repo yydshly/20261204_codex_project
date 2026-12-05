@@ -14,6 +14,8 @@
 
 ## 维护与校验
 
+在仓库根目录运行 `node docs/003-huaxia-yinanping/geography/verify-territory.cjs`。也可在本目录运行 `node verify-territory.cjs`。校验器按网页顺序在 Node 中加载脚本，检查章节与分镜的 ID、年代、经纬度、章节引用，以及音频清单和文件是否一一对应。
+
 `territory-events.js` 与各时期数据文件登记史事及地图说明。经纬度依 WGS84 顺序写经度、纬度，标明年例与事件所在日期。更新图层应对照 [地图资料说明](territory-data.md) 中相应的数据与转换脚本。
 
 音频清单 `territory-guide-audio.js` 对接 `guide-audio/` 下发布用 MP3。更新导览稿件时，应同步声音、时长和分镜对应关系。当前 90 段音频均有本地文件，旧的 Piper 临时文件已由发布用音频替换。可使用本地静态服务或线上页面测试分段播放和进度拖动。

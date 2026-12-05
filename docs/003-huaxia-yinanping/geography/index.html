@@ -8,7 +8,7 @@
   <title>中国疆域变迁 · 华夏纪事</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="territory.css?v=37">
+  <link rel="stylesheet" href="territory.css?v=38">
   <link rel="stylesheet" href="territory-map.css?v=20">
   <script defer src="basemap.js"></script>
   <script defer src="territory-shapes.js"></script>
@@ -30,12 +30,12 @@
   <script defer src="territory-era-late-shapes.js?v=6"></script>
   <script defer src="territory-era-late.js?v=4"></script>
   <script defer src="territory-story.js?v=7"></script>
-  <script defer src="territory-context.js?v=14"></script>
+  <script defer src="territory-context.js?v=15"></script>
   <script defer src="territory-visuals.js?v=12"></script>
   <script defer src="territory-modern-reference.js"></script>
   <script defer src="territory-era-northern-song.js?v=8"></script>
   <script defer src="territory-era-northwest.js?v=11"></script>
-  <script defer src="territory-map.js?v=41"></script>
+  <script defer src="territory-map.js?v=42"></script>
   <script defer src="cities-timeline.js"></script>
   <script defer src="territory-city-panel.js?v=2"></script>
   <script defer src="territory-guide-transition-shapes.js?v=6"></script>
@@ -48,7 +48,7 @@
   <script defer src="territory-guide-references.js?v=1"></script>
   <script defer src="territory-guide-focus.js?v=13"></script>
   <script defer src="territory-guide.js?v=14"></script>
-  <script defer src="territory.js?v=38"></script>
+  <script defer src="territory.js?v=39"></script>
 </head>
 <body>
   <a class="skip" href="#timeline">跳到疆域时间线</a>
@@ -123,7 +123,10 @@
             </div>
           </div>
           <figcaption class="stage-caption">
-            <div id="territory-legend" aria-label="地图图例"></div>
+            <details id="stage-legend" class="stage-legend">
+              <summary>地图图例</summary>
+              <div id="territory-legend" aria-label="地图图例"></div>
+            </details>
             <div id="voice-guide-map-focus" class="voice-guide-map-focus" role="group" aria-label="地图讲解提示" hidden>
               <div class="voice-guide-map-head">
                 <div><span class="voice-guide-focus-kicker">现在看</span><strong id="voice-guide-focus-name"></strong><span id="voice-guide-focus-hint"></span></div>

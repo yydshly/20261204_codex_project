@@ -12,6 +12,10 @@
 
 ## 语音导览的位置参照
 
+### 分镜 ID 的兼容约定
+
+`territory-guide-data.js` 中已发布的分镜 `id` 是对外接口。003 的地图导览按 `linan`、`huai`、`yuan-linan` 等 ID 调用图层。可新增分镜，已有 ID 须保留。确需变更名称时，保留旧 ID 作为别名，确保旧调用仍解析到对应的分镜、语音与地图。
+
 - 殷墟小窗依据遗址资料表现洹河南岸的宫殿宗庙区与北岸的王陵区。河线用于读图定位，经过概化。关中标记表示秦岭北侧、渭河沿线的平原方位。渭河、汾河和额尔古纳河采用站内 Natural Earth 的现代河线。[联合国教科文组织 · 殷墟记录](https://whc.unesco.org/en/list/1114) · [殷墟报告](https://whc.unesco.org/document/217627#page=3) · [西安自然地理](https://www.xa.gov.cn/sq/csgk/zrdl/1.html)
 - 智氏是晋国卿族，智伯亦作知伯。晋阳围攻、韩魏转与赵氏结盟以及三家分地，在导览中配合旧晋轮廓说明。[《史记》赵世家](https://www.shidianguji.com/mid-page/7496617050690551818)
 - 燕云交割用 923、960 年例定位幽州、云州两个支点。北京在大顺、清之间易手，以及南京从弘光政权转入清，使用带归属的城点，底色保留前情。尼布楚议界以 1700 年例和额尔古纳河定位，图上未重绘完整历史界线。[《旧五代史》晋书高祖纪](https://www.shidianguji.com/book/SK0726/chapter/1m1esqvoyhmwi) · [《尼布楚条约》汉文界碑](https://zh.wikisource.org/zh-hans/尼布楚條約_(漢文界碑))

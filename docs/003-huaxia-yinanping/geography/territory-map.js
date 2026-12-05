@@ -32,6 +32,7 @@
     let cityMarks=[], citySelectionKey;
     const information=new WeakMap();
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrowScreen=window.matchMedia("(max-width: 820px)");
     const instanceId=++nextId;
     svg.classList.add("territory-map");
     legend.classList.add("territory-legend");
@@ -395,6 +396,8 @@
 
     const baseName=name=>(name || "").split(/[（(]/)[0].trim();
     const fullScale=()=>scene?.fullMap && !(viewport?.factor >= 2);
+    const compactOverview=()=>scene?.fullMap && !scene.guide && !scene.cities &&
+      narrowScreen.matches && (viewport?.factor ?? 1)<1.5;
     const visibleAtScale=item=>fullScale() ? !item.detailOnly && !(item.mobileDetailOnly && svg.clientWidth<440) : !item.fullOnly;
     const labelAtScale=(item,label)=>fullScale() ? (svg.clientWidth<440 ? item.compactLabel : undefined) ?? item.fullLabel ?? label : label;
     const neighborPalette=["#889999","#a19a7c","#94a389","#9e92a1","#a99786","#8b9ca9"];
@@ -418,8 +421,8 @@
 
     function neighboringContext(map,polities) {
       if(scene?.showNeighbors===false) return {outlines:[],points:[]};
-      const points=(map.neighbors || scene?.neighbors || []).filter(visibleAtScale);
-      if(!scene?.showNeighbors || map.image) return {outlines:[],points};
+      const authored=(map.neighbors || scene?.neighbors || []).filter(visibleAtScale);
+      if(!scene?.showNeighbors || map.image) return {outlines:[],points:compactOverview()?[]:authored};
       const year=neighborYear(map);
       const plotted=new Set(polities.map(polity=>polity.id));
       if(plotted.has("Japan outside mainland and Taiwan")) plotted.add("Empire of Japan");
@@ -431,6 +434,9 @@
       const outlines=[...samples,...background].map(feature=>({
         ...feature,info:neighborInfo(feature,year || String(map.year))
       }));
+      const points=compactOverview()?authored.filter(neighbor=>neighbor.capital ||
+        (!neighbor.site && outlines.some(feature=>neighbor.rangeIds?.includes(feature.id) ||
+          baseName(feature.label)===baseName(neighbor.name)))):authored;
       const named=new Set(points.map(point=>baseName(point.name)));
       const namedRanges=new Set(points.flatMap(point=>point.rangeIds || []));
       const additional=outlines.filter(feature=>feature.label && feature.anchor &&
@@ -636,6 +642,7 @@
           if(score<smallest) {best={x:lx,y:ly,box};smallest=score;}
           if(!score) break;
         }
+        if(compactOverview() && smallest>0) continue;
         const textEdge=spread?Math.max(best.x,Math.min(best.x+w,x)):best.x;
         if((linan || spread) && Math.hypot(textEdge-x,best.y-y)>13) {
           add(group,"path",{class:"territory-label-leader",d:`M${x} ${y}L${textEdge} ${best.y-font*.45}`});
@@ -875,6 +882,16 @@
       }
     }
 
+    function visiblePlaces(map) {
+      const places=(map.places || []).filter(visibleAtScale);
+      if(!compactOverview()) return places;
+      return places.filter(place=>{
+        const name=baseName(place.name).split("·").at(-1);
+        return place.capital || /都城|国都|王都|首都|[秦楚燕赵魏齐韩宋辽金吴晋隋唐元明清]都$/.test(place.owner || "") ||
+          (name.length>1 && map.politicalCentres?.includes(name));
+      });
+    }
+
     function stageContents(parent,labelParent,map,shown,basis,focusObstacles) {
       const {width,height}=basis;
       const zones=drawZones(parent,map,basis).filter(visibleAtScale);
@@ -883,12 +900,13 @@
       const labels=add(labelParent,"g",{class:"territory-labels"});
       const localInset=insetBox && currentChapter.id==="hong-kong-macao";
       drawControlZones(parent,labels,map,basis,used);
-      if(!cityMarks.length) drawPlaces(labels,map,shown,basis,used,width,height,Boolean(localInset || scene?.guide?.siteMap));
+      if(!cityMarks.length) drawPlaces(labels,map,shown,basis,used,width,height,Boolean(localInset || scene?.guide?.siteMap),visiblePlaces(map));
       const primaryZone=zones.find(zone=>zone.name.includes("洛邑王畿核心"));
       if(primaryZone) drawMapAnnotation(labels,primaryZone,basis,used,"zone");
       polityLabels(labels,localInset?shapes.filter(shape=>shape.polity.id!=="HKG" && shape.polity.id!=="MAC"):shapes,basis,used,width,height,map);
+      const coreZonesOnly=compactOverview() || scene?.cities;
       for(const zone of zones) {
-        if(zone!==primaryZone && (!scene?.cities || !shapes.length && zone.kind==="core")) {
+        if(zone!==primaryZone && (!coreZonesOnly || !shapes.length && zone.kind==="core")) {
           drawMapAnnotation(labels,zone,basis,used,"zone");
         }
       }
@@ -1430,7 +1448,7 @@
       }
       const moves=scene?.guide?[]:decoration.moves || [];
       for(const item of moves.filter(visibleAtScale)) line(item,[item.from,item.to],true);
-      const points=(scene?.guide || scene?.cities)?[]:decoration.points || [];
+      const points=(scene?.guide || scene?.cities || compactOverview())?[]:decoration.points || [];
       for(const item of points) {
         if(!visibleAtScale(item) || !validPoint(item.coordinates)) continue;
         const [x,y]=basis.xy(item.coordinates);
@@ -1454,6 +1472,7 @@
       }
       // Keep the full, dated annotation in the inspector. Put a few short
       // names directly on the map, prioritising the current historical change.
+      if(compactOverview()) return;
       const counts=new Map();
       const labelGroup=add(markers,"g",{class:"territory-detail-labels"});
       let labelCount=0;
@@ -1557,7 +1576,7 @@
         occupied.push(...content.used);
         neighborGroups.push({labels:content.labels,neighbors:neighbors.filter(item=>!anchored(item)),used:content.used,polityNames});
         if(!cityMarks.length) {
-          for(const p of (stage.map.places || []).filter(visibleAtScale)) {
+          for(const p of visiblePlaces(stage.map)) {
             const [x,y]=basis.xy([p.lon,p.lat]);
             namedPlaces.push({x,y,...p,name:p.name.split(/[（(]/)[0]});
           }

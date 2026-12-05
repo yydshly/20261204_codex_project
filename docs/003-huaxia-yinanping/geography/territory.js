@@ -13,11 +13,16 @@
     window.TERRITORY_EVENTS[id] = event;
     if (areas) window.TERRITORY_CHANGE_AREAS[id] = areas;
   }
+  const fullBounds = [63, 2, 150, 63];
+  window.TERRITORY_FULL_BOUNDS = fullBounds;
+  if (typeof document === "undefined") return;
+
   const inView = (item, index) => (item.from ?? 0) <= index && index <= (item.to ?? Infinity);
   const chapters = records.map(chapter => {
     const context = contexts[chapter.id] || {};
     return { ...chapter, context, maps: chapter.maps.map((map, index) => ({
       ...map,
+      politicalCentres: context.views?.[index]?.centre ?? context.hud?.centre ?? "",
       neighbors: (map.neighbors || context.neighbors || []).filter(item => inView(item, index)),
       zones: visuals[chapter.id]?.zones?.[index] || [],
       coreIds: visuals[chapter.id]?.corePolities?.[index] || map.coreIds
@@ -25,7 +30,6 @@
   });
   const acts = window.TERRITORY_ACTS;
   const legacyWaterChapters = ["liangzhu", "dujiangyan", "sui-canal", "yuan-canal", "yellow-river", "water-transfer"];
-  const fullBounds = [63, 2, 150, 63];
   const fullMapView = { factor: 1, x: 0, y: 0 };
   const frameDuration = 2300;
   const changeLocations = {
@@ -978,7 +982,7 @@
     }
     chapters.forEach((chapter, index) => {
       const tick = button("", event => {
-        if (!suppressTickClick || event.detail === 0) visitTick(index);
+        if (!suppressTickClick || event.detail === 0) visitTick(index, { focus: true });
       }, "time-tick");
       tick.append(element("span", window.TERRITORY_TICK_LABELS[chapter.id] || ""));
       tick.classList.toggle("is-close-reading", Boolean(chapter.closeReading));
@@ -990,9 +994,9 @@
     });
   }
 
-  function visitTick(index) {
+  function visitTick(index, options) {
     if (guideReturnState) voiceGuide.goToChapters([chapters[index].id]);
-    else jump(index);
+    else jump(index, options);
   }
 
   function fitTickLabels() {
@@ -1019,8 +1023,8 @@
         if (guideReturnState) {
           setMapErasExpanded(false);
           voiceGuide.goToChapters([chapter]);
-        } else jump(eraStarts[i]);
-        if (wasExpanded && eraToggle.getClientRects().length) eraToggle.focus({ preventScroll: true });
+          if (wasExpanded && eraToggle.getClientRects().length) eraToggle.focus({ preventScroll: true });
+        } else jump(eraStarts[i], { focus: true });
       };
       const item = element("li", "");
       const control = button("", selectEra, "map-era-link");
@@ -1300,8 +1304,13 @@
   buildMapEras();
   buildChapterIndex();
   bindMapZoom();
-  hud.open = !mobileLayout.matches;
-  mobileLayout.addEventListener("change", event => { hud.open = !event.matches; });
+  const stageLegend = byId("stage-legend");
+  function syncStageDisclosures() {
+    hud.open = !mobileLayout.matches;
+    stageLegend.open = !mobileLayout.matches;
+  }
+  syncStageDisclosures();
+  mobileLayout.addEventListener("change", syncStageDisclosures);
   hud.addEventListener("toggle", () => { if (active >= 0) drawStage(); });
   demo.addEventListener("click", () => { if (demonstrating) stopDemo(); else startDemo(); });
   function togglePlayback() {
@@ -1320,8 +1329,8 @@
     if (cityPlaying) { pauseCityPlayback(); updateCityPanel(); }
     if (pausePlayback()) drawStage();
   });
-  byId("prev").addEventListener("click", () => jump(active - 1));
-  byId("next").addEventListener("click", () => jump(active + 1));
+  byId("prev").addEventListener("click", () => jump(active - 1, { focus: true }));
+  byId("next").addEventListener("click", () => jump(active + 1, { focus: true }));
   cityToggle.addEventListener("click", () => { if (cityReturnState) exitCityLens(); else enterCityLens(); });
   guideToggle.addEventListener("click", () => {
     if (guideReturnState) exitGuide();
@@ -1394,6 +1403,11 @@
         layers.querySelector("summary").focus({ preventScroll: true });
         return;
       }
+      if (mobileLayout.matches && stageLegend.open) {
+        stageLegend.open = false;
+        stageLegend.querySelector("summary").focus({ preventScroll: true });
+        return;
+      }
       if (canvas.classList.contains("is-era-open") && eraToggle.getClientRects().length) {
         setMapErasExpanded(false);
         eraToggle.focus({ preventScroll: true });
@@ -1426,7 +1440,7 @@
         pauseCityPlayback();
         showCityEntry(Math.max(0, Math.min(cityEntryIndex + offset, selectedCity.entries.length - 1)));
         cityPanel.revealEntry();
-      } else jump(active + offset);
+      } else jump(active + offset, { focus: true });
     }
   });
   const stopReadingSync = () => { readingScrollUntil = 0; };
@@ -1476,7 +1490,7 @@
       if (active < 0) activate(city.entries[entryIndex]?.chapterIndex ?? 0);
       enterCityLens({ city, entryIndex, fromRoute: true });
     } else if (index >= 0 || !hash) {
-      jump(Math.max(0, index), { push: false, focus: index >= 0 && active >= 0 });
+      jump(Math.max(0, index), { push: false });
     } else if (active < 0) {
       activate(0);
     } else if (takeControl()) {
@@ -1492,7 +1506,9 @@
     if (openingChapter === active && chapterInView && readingScrollUntil === 0 &&
         !readingState && !guideReturnState && !cityReturnState && !chapterAtFocus(active)) alignChapter(active);
   });
-  new ResizeObserver(observeFlow).observe(timeline);
+  const flowSize = new ResizeObserver(observeFlow);
+  flowSize.observe(timeline);
+  flowSize.observe(stage);
   new ResizeObserver(fitTickLabels).observe(tickTrack);
   window.addEventListener("hashchange", route);
   window.addEventListener("resize", resizeFlow);
