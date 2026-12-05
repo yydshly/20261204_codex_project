@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#213e36">
+  <meta name="theme-color" content="#1C2629">
   <meta name="description" content="沿华夏历史时间线，在地图上浅读 252 个意难平故事。">
   <title>地图导览 · 华夏意难平</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=4">
+  <link rel="stylesheet" href="tour.css?v=5">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,50 +43,39 @@
   <script defer src="../geography/territory-guide-data.js?v=20"></script>
   <script defer src="../geography/territory-guide-context.js?v=7"></script>
   <script defer src="../geography/territory-embed.js?v=5"></script>
-  <script defer src="tour-scenes.js?v=3"></script>
-  <script defer src="tour.js?v=4"></script>
+
+  <script defer src="tour.js?v=5"></script>
+  <script type="module" src="tour/main.mjs"></script>
 </head>
-<body class="tour-page">
-  <a href="#tour-reading" class="skip">跳到讲解</a>
-  <header class="tour-header">
-    <a href="index.html">← 华夏意难平</a>
-    <h1>地图导览</h1>
-    <a href="../geography/">中国疆域变迁 ↗</a>
-  </header>
-  <main class="tour-layout">
-    <figure class="tour-stage" aria-label="地图导览">
-      <figcaption class="tour-map-heading">
-        <span id="tour-map-period">序章</span>
-        <span id="tour-map-cue"></span>
-        <button id="tour-all-stories" type="button" aria-pressed="false" hidden>本段全部故事</button>
-      </figcaption>
-      <div class="tour-canvas stage-canvas">
-        <div id="tour-basemap" class="tour-basemap"></div>
-        <div id="tour-compare" class="tour-compare" hidden aria-hidden="true"></div>
-        <div id="tour-shade" class="tour-shade" hidden aria-hidden="true"></div>
-        <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
-        <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
-        <p id="tour-map-note" class="tour-map-note" hidden></p>
-        <blockquote id="tour-float" class="tour-float" hidden></blockquote>
-        <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
-          <div class="tour-popover-head">
-            <strong id="tour-place"></strong>
-            <button id="tour-close" type="button" aria-label="关闭故事卡">×</button>
-          </div>
-          <div id="tour-inset" class="tour-inset stage-canvas" hidden></div>
-          <p id="tour-preview"></p>
-          <a id="tour-full-story" href="index.html">阅读全文 →</a>
-        </aside>
-      </div>
-    </figure>
-    <div id="tour-reading" class="tour-reading">
-      <p id="tour-status" role="status">正在加载地图导览…</p>
-      <noscript><p>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
+<body class="tour-page" data-mode="browse">
+  <main class="tour-view" aria-label="华夏意难平地图导览">
+    <div class="tour-stage">
+      <canvas id="tour-map" aria-label="地图和故事地点"></canvas>
+      <div id="tour-silhouette" class="tour-silhouette" aria-hidden="true" hidden></div>
+      <div id="tour-ink" class="tour-ink" aria-hidden="true" hidden></div>
     </div>
+    <header id="tour-hud" class="tour-hud">
+      <span id="tour-era">序章</span>
+      <button id="tour-info" class="tour-info-button" type="button" aria-label="本图依据" title="本图依据">i</button>
+      <button id="tour-progress" type="button" aria-label="展开时代时间轴" title="展开时代时间轴"><span></span></button>
+    </header>
+    <div id="tour-play-controls" class="tour-play-controls">
+      <button type="button" id="tour-pause">暂停</button>
+      <button type="button" id="tour-jump">跳段</button>
+    </div>
+    <div class="tour-scrim"></div>
+    <div id="tour-reading" class="tour-reading"></div>
+    <div id="tour-module" class="tour-module" hidden></div>
+    <p id="tour-subtitles" class="tour-subtitles" hidden></p>
+    <p id="tour-status" class="tour-status" role="status">正在加载地图导览…</p>
+    <noscript><p class="tour-status">此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
+    <dialog id="tour-dialog" class="tour-dialog" aria-labelledby="tour-dialog-title">
+      <header><h2 id="tour-dialog-title"></h2><button type="button" id="tour-dialog-close" aria-label="关闭">×</button></header>
+      <div id="tour-dialog-content"></div>
+    </dialog>
+    <label id="tour-play-scrub" class="tour-play-scrub" hidden>播放进度
+      <input type="range" min="0" max="1000" step="50" value="0" id="tour-play-range">
+    </label>
   </main>
-  <nav class="tour-timeline" aria-label="导览时间线">
-    <div id="tour-current" class="tour-current"></div>
-    <ol id="tour-ticks"></ol>
-  </nav>
 </body>
 </html>

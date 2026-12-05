@@ -1,0 +1,631 @@
+{
+  "provider": "MiniMax",
+  "model": "speech-2.8-hd",
+  "voice": "Chinese (Mandarin)_Radio_Host",
+  "stories": {
+    "guard-medieval-yashan": {
+      "background": {
+        "file": "guard-medieval-yashan-background-941bc4047464.mp3",
+        "duration": 20482,
+        "sentences": [
+          {
+            "text": "北宋没能收回燕云；",
+            "start": 0,
+            "end": 1649,
+            "voice": false
+          },
+          {
+            "text": "1127年后金占中原，",
+            "start": 1764,
+            "end": 4329,
+            "voice": false
+          },
+          {
+            "text": "南宋以淮河为界偏安江南",
+            "start": 4444,
+            "end": 7370,
+            "voice": false
+          },
+          {
+            "text": "重文轻武，",
+            "start": 7485,
+            "end": 8948,
+            "voice": false
+          },
+          {
+            "text": "城市、商业、印刷空前繁荣",
+            "start": 9063,
+            "end": 12407,
+            "voice": false
+          },
+          {
+            "text": "北伐屡屡中止，",
+            "start": 12522,
+            "end": 13938,
+            "voice": false
+          },
+          {
+            "text": "宋金议和；",
+            "start": 14053,
+            "end": 15377,
+            "voice": false
+          },
+          {
+            "text": "蒙古先灭金，",
+            "start": 15492,
+            "end": 17140,
+            "voice": false
+          },
+          {
+            "text": "再南下，",
+            "start": 17255,
+            "end": 18126,
+            "voice": false
+          },
+          {
+            "text": "1279年崖山宋亡",
+            "start": 18241,
+            "end": 20482,
+            "voice": false
+          }
+        ]
+      },
+      "1": {
+        "file": "guard-medieval-yashan-1-197afe44874f.mp3",
+        "duration": 5756,
+        "sentences": [
+          {
+            "text": "1276 年，",
+            "start": 0,
+            "end": 1962,
+            "voice": false
+          },
+          {
+            "text": "临安降元。",
+            "start": 2077,
+            "end": 3447,
+            "voice": false
+          },
+          {
+            "text": "南宋还剩下东南一片土地。",
+            "start": 3562,
+            "end": 5756,
+            "voice": false
+          }
+        ]
+      },
+      "2": {
+        "file": "guard-medieval-yashan-2-b32d616792e9.mp3",
+        "duration": 4875,
+        "sentences": [
+          {
+            "text": "朝廷没有了固定的都城，",
+            "start": 0,
+            "end": 2009,
+            "voice": false
+          },
+          {
+            "text": "臣僚奉着年幼的宗室继续南行。",
+            "start": 2124,
+            "end": 4875,
+            "voice": false
+          }
+        ]
+      },
+      "3": {
+        "file": "guard-medieval-yashan-3-3d1549920408.mp3",
+        "duration": 6057,
+        "sentences": [
+          {
+            "text": "端宗赵昰死去，",
+            "start": 0,
+            "end": 1649,
+            "voice": false
+          },
+          {
+            "text": "赵昺继位，",
+            "start": 1764,
+            "end": 2948,
+            "voice": false
+          },
+          {
+            "text": "陆秀夫任丞相，",
+            "start": 3063,
+            "end": 4526,
+            "voice": false
+          },
+          {
+            "text": "宋廷迁到崖山。",
+            "start": 4641,
+            "end": 6057,
+            "voice": false
+          }
+        ]
+      },
+      "4": {
+        "file": "guard-medieval-yashan-4-d6229bbe5ec1.mp3",
+        "duration": 8205,
+        "sentences": [
+          {
+            "text": "张世杰把战船连在一起，",
+            "start": 0,
+            "end": 1916,
+            "voice": false
+          },
+          {
+            "text": "把赵昺放在中间。",
+            "start": 2031,
+            "end": 4179,
+            "voice": false
+          },
+          {
+            "text": "取水的路被切断，",
+            "start": 4294,
+            "end": 5849,
+            "voice": false
+          },
+          {
+            "text": "船上只能靠干粮和咸水。",
+            "start": 5964,
+            "end": 8205,
+            "voice": false
+          }
+        ]
+      },
+      "5": {
+        "file": "guard-medieval-yashan-5-143f0265896a.mp3",
+        "duration": 7706,
+        "sentences": [
+          {
+            "text": "1279 年，",
+            "start": 0,
+            "end": 1834,
+            "voice": false
+          },
+          {
+            "text": "宋军崩溃。",
+            "start": 1949,
+            "end": 3134,
+            "voice": false
+          },
+          {
+            "text": "陆秀夫背着幼帝投海，",
+            "start": 3249,
+            "end": 5396,
+            "voice": false
+          },
+          {
+            "text": "许多随船的人没有留下名字。",
+            "start": 5512,
+            "end": 7706,
+            "voice": false
+          }
+        ]
+      }
+    },
+    "emotion-hero-lin-juemin": {
+      "background": {
+        "file": "emotion-hero-lin-juemin-background-cfa9a0ea3377.mp3",
+        "duration": 23744,
+        "sentences": [
+          {
+            "text": "清入关后统一全国，",
+            "start": 0,
+            "end": 2380,
+            "voice": false
+          },
+          {
+            "text": "盛清疆域辽阔；",
+            "start": 2495,
+            "end": 4504,
+            "voice": false
+          },
+          {
+            "text": "19世纪中叶起边疆大片土地被割让",
+            "start": 4619,
+            "end": 8241,
+            "voice": false
+          },
+          {
+            "text": "前期以文字狱钳制言论；",
+            "start": 8356,
+            "end": 10597,
+            "voice": false
+          },
+          {
+            "text": "后期国门被迫打开，",
+            "start": 10712,
+            "end": 12500,
+            "voice": false
+          },
+          {
+            "text": "西学、工厂、新式学堂进入",
+            "start": 12615,
+            "end": 16005,
+            "voice": false
+          },
+          {
+            "text": "1840年后列强入侵，",
+            "start": 16120,
+            "end": 18639,
+            "voice": false
+          },
+          {
+            "text": "割地赔款；",
+            "start": 18754,
+            "end": 19800,
+            "voice": false
+          },
+          {
+            "text": "甲午战败，",
+            "start": 19915,
+            "end": 21145,
+            "voice": false
+          },
+          {
+            "text": "变法失败，",
+            "start": 21260,
+            "end": 22306,
+            "voice": false
+          },
+          {
+            "text": "最终辛亥革命",
+            "start": 22421,
+            "end": 23744,
+            "voice": false
+          }
+        ]
+      },
+      "1": {
+        "file": "emotion-hero-lin-juemin-1-68d9b77f6e75.mp3",
+        "duration": 7730,
+        "sentences": [
+          {
+            "text": "林觉民在福州旧宅娶了陈意映。",
+            "start": 0,
+            "end": 2879,
+            "voice": false
+          },
+          {
+            "text": "新婚那年冬天，",
+            "start": 2994,
+            "end": 4364,
+            "voice": false
+          },
+          {
+            "text": "两人在窗前看梅影映着月光。",
+            "start": 4479,
+            "end": 7730,
+            "voice": false
+          }
+        ]
+      },
+      "2": {
+        "file": "emotion-hero-lin-juemin-2-ef08ec347e8a.mp3",
+        "duration": 6407,
+        "sentences": [
+          {
+            "text": "1911 年春，",
+            "start": 0,
+            "end": 1788,
+            "voice": false
+          },
+          {
+            "text": "广州起义将近。",
+            "start": 1903,
+            "end": 3366,
+            "voice": false
+          },
+          {
+            "text": "他在香港给父亲和妻子各写了一封信。",
+            "start": 3481,
+            "end": 6407,
+            "voice": false
+          }
+        ]
+      },
+      "3": {
+        "file": "emotion-hero-lin-juemin-3-7acf6b958616.mp3",
+        "duration": 9164,
+        "sentences": [
+          {
+            "text": "信里，",
+            "start": 0,
+            "end": 1045,
+            "voice": false
+          },
+          {
+            "text": "他把孩子们往后的日子托给了妻子。",
+            "start": 1160,
+            "end": 3541,
+            "voice": false
+          },
+          {
+            "text": "吾充吾爱汝之心，",
+            "start": 4141,
+            "end": 6323,
+            "voice": true
+          },
+          {
+            "text": "助天下人爱其所爱。",
+            "start": 6438,
+            "end": 8564,
+            "voice": true
+          }
+        ]
+      },
+      "4": {
+        "file": "emotion-hero-lin-juemin-4-4d2d55d225e9.mp3",
+        "duration": 5361,
+        "sentences": [
+          {
+            "text": "4 月 27 日，",
+            "start": 0,
+            "end": 1370,
+            "voice": false
+          },
+          {
+            "text": "他参加广州起义，",
+            "start": 1485,
+            "end": 2809,
+            "voice": false
+          },
+          {
+            "text": "负伤被俘，",
+            "start": 2924,
+            "end": 4201,
+            "voice": false
+          },
+          {
+            "text": "随后遇害。",
+            "start": 4316,
+            "end": 5361,
+            "voice": false
+          }
+        ]
+      },
+      "5": {
+        "file": "emotion-hero-lin-juemin-5-a4f90c06a06b.mp3",
+        "duration": 2623,
+        "sentences": [
+          {
+            "text": "五个多月后，",
+            "start": 0,
+            "end": 1091,
+            "voice": false
+          },
+          {
+            "text": "武昌起义爆发。",
+            "start": 1206,
+            "end": 2623,
+            "voice": false
+          }
+        ]
+      },
+      "6": {
+        "file": "emotion-hero-lin-juemin-6-3b58d63465bf.mp3",
+        "duration": 7637,
+        "sentences": [
+          {
+            "text": "信辗转回到福州。",
+            "start": 0,
+            "end": 1556,
+            "voice": false
+          },
+          {
+            "text": "陈意映后来生下小儿子林仲新，",
+            "start": 1671,
+            "end": 4643,
+            "voice": false
+          },
+          {
+            "text": "这个孩子长大后把信捐了出去。",
+            "start": 4758,
+            "end": 7637,
+            "voice": false
+          }
+        ]
+      }
+    },
+    "emotion-folk-she-guardian": {
+      "background": {
+        "file": "emotion-folk-she-guardian-background-d14d8c96165b.mp3",
+        "duration": 22431,
+        "sentences": [
+          {
+            "text": "明驱逐元廷，",
+            "start": 0,
+            "end": 1556,
+            "voice": false
+          },
+          {
+            "text": "迁都北京，",
+            "start": 1671,
+            "end": 2948,
+            "voice": false
+          },
+          {
+            "text": "以长城与蒙古对峙；",
+            "start": 3063,
+            "end": 4897,
+            "voice": false
+          },
+          {
+            "text": "晚明辽东兴起后金",
+            "start": 5012,
+            "end": 7299,
+            "voice": false
+          },
+          {
+            "text": "皇权高度集中，",
+            "start": 7414,
+            "end": 9156,
+            "voice": false
+          },
+          {
+            "text": "宦官、厂卫干政；",
+            "start": 9271,
+            "end": 11152,
+            "voice": false
+          },
+          {
+            "text": "江南工商繁荣，",
+            "start": 11267,
+            "end": 13229,
+            "voice": false
+          },
+          {
+            "text": "市民有了自己的声音",
+            "start": 13344,
+            "end": 14853,
+            "voice": false
+          },
+          {
+            "text": "土木堡之变、东南倭患、党争与厂狱；",
+            "start": 14968,
+            "end": 18950,
+            "voice": false
+          },
+          {
+            "text": "辽东接连失守，",
+            "start": 19065,
+            "end": 20575,
+            "voice": false
+          },
+          {
+            "text": "1644年北京城破",
+            "start": 20690,
+            "end": 22431,
+            "voice": false
+          }
+        ]
+      },
+      "1": {
+        "file": "emotion-folk-she-guardian-1-0dc2db68cba8.mp3",
+        "duration": 3865,
+        "sentences": [
+          {
+            "text": "1630年，",
+            "start": 0,
+            "end": 1091,
+            "voice": false
+          },
+          {
+            "text": "守辽东的袁崇焕在北京被处死。",
+            "start": 1206,
+            "end": 3865,
+            "voice": false
+          }
+        ]
+      },
+      "2": {
+        "file": "emotion-folk-she-guardian-2-bf6aa877c44f.mp3",
+        "duration": 6407,
+        "sentences": [
+          {
+            "text": "佘家后代相传，",
+            "start": 0,
+            "end": 1695,
+            "voice": false
+          },
+          {
+            "text": "一位佘义士收葬了他，",
+            "start": 1810,
+            "end": 4237,
+            "voice": false
+          },
+          {
+            "text": "此后一家人世代守墓。",
+            "start": 4352,
+            "end": 6407,
+            "voice": false
+          }
+        ]
+      },
+      "3": {
+        "file": "emotion-folk-she-guardian-3-c8d994784a08.mp3",
+        "duration": 9463,
+        "sentences": [
+          {
+            "text": "朝代换了，",
+            "start": 0,
+            "end": 1045,
+            "voice": false
+          },
+          {
+            "text": "城变了，",
+            "start": 1160,
+            "end": 2159,
+            "voice": false
+          },
+          {
+            "text": "墓一直在院子里。",
+            "start": 2274,
+            "end": 3598,
+            "voice": false
+          },
+          {
+            "text": "道光年间，",
+            "start": 3712,
+            "end": 4758,
+            "voice": false
+          },
+          {
+            "text": "墓前立了碑。",
+            "start": 4873,
+            "end": 6289,
+            "voice": false
+          },
+          {
+            "text": "有明袁大将军之墓",
+            "start": 6889,
+            "end": 8863,
+            "voice": true
+          }
+        ]
+      },
+      "4": {
+        "file": "emotion-folk-she-guardian-4-1b251565b79a.mp3",
+        "duration": 6325,
+        "sentences": [
+          {
+            "text": "墓和祠几经损坏，",
+            "start": 0,
+            "end": 1834,
+            "voice": false
+          },
+          {
+            "text": "佘幼芝走访广东宗亲和有关部门，",
+            "start": 1949,
+            "end": 4608,
+            "voice": false
+          },
+          {
+            "text": "为修复墓地奔走。",
+            "start": 4723,
+            "end": 6325,
+            "voice": false
+          }
+        ]
+      },
+      "5": {
+        "file": "emotion-folk-she-guardian-5-0f30f30fa2d4.mp3",
+        "duration": 5607,
+        "sentences": [
+          {
+            "text": "2020年佘幼芝去世，",
+            "start": 0,
+            "end": 2241,
+            "voice": false
+          },
+          {
+            "text": "女儿把母亲做过的事继续讲给后来的人。",
+            "start": 2356,
+            "end": 5607,
+            "voice": false
+          }
+        ]
+      }
+    }
+  }
+}

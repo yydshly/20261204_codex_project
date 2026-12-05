@@ -1,0 +1,157 @@
+{
+  "images": [
+    {
+      "id": "yashan-far",
+      "story": "guard-medieval-yashan",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n崖山一幕的环境层，海口相隔的两山与淡月夜空，墨蓝灰，主景横跨中心偏下，山以外四周透明，画面中没有船或人物。",
+      "transparent": true,
+      "file": "yashan-far.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影远景"
+    },
+    {
+      "id": "yashan-mid",
+      "story": "guard-medieval-yashan",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nCreate a 2D game sprite cutout, the single isolated subject is a group of low ancient wooden vessels in dark ink silhouettes, touching or overlapping in a low band. Transparent alpha background occupying at least 60% of the canvas. No mountains, no water, no sky, NO paper field behind the objects. No flags. Monochrome near-black blue-gray. Chinese ink outlines. PNG asset for compositing.",
+      "transparent": true,
+      "file": "yashan-mid.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影中景"
+    },
+    {
+      "id": "yashan-near",
+      "story": "guard-medieval-yashan",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nCreate a game sprite cutout: only one tip of an old wooden boat with a tiny rear-view human silhouette on deck, ink blue-black. Empty pixels everywhere outside the subject with true alpha transparency. No background painted at all, no paper rectangle, no mountains, no sea, no landscape. Simple isolated cutout, no faces or flags.",
+      "transparent": true,
+      "file": "yashan-near.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影近景"
+    },
+    {
+      "id": "lin-far",
+      "story": "emotion-hero-lin-juemin",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n福州家书记忆的月夜气氛层，淡圆月和极轻夜云，画面中央三分之一保持干净，底边和四周外透明。无房屋、无人物。",
+      "transparent": true,
+      "file": "lin-far.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影远景"
+    },
+    {
+      "id": "lin-mid",
+      "story": "emotion-hero-lin-juemin",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n孤立的旧宅木窗窗格，细长的木格子和压暗的窗框在画面中央围出很大的空白。窗孔、外缘均透明，可叠加月夜。单色黛蓝。无人物、无灯。",
+      "transparent": true,
+      "file": "lin-mid.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影中景"
+    },
+    {
+      "id": "lin-near",
+      "story": "emotion-hero-lin-juemin",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nOne single isolated winding plum branch silhouette in charcoal with a scattering of tiny offwhite blossoms. A game foreground sprite with true transparent alpha background outside the branch; absolutely no backdrop, no mist, no distant scenery, no parchment or canvas. Simple two-color cutout only.",
+      "transparent": true,
+      "file": "lin-near.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影近景"
+    },
+    {
+      "id": "she-far",
+      "story": "emotion-folk-she-guardian",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n城市楼群在远处的薄雾和天际低低成一线，静静的、并不现代广告化，横跨画面下半部。只有一层黛蓝灰剪影，透明背景，注意上方留空。",
+      "transparent": true,
+      "file": "she-far.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影远景"
+    },
+    {
+      "id": "she-mid",
+      "story": "emotion-folk-she-guardian",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nOne single isolated low tiled Chinese courtyard wall in charcoal blue-gray. Game sprite clean cutout with TRUE transparent pixels outside the unadorned wall, no sky/background, no other objects, no trees, no people, no paper. Flat monochrome silhouette.",
+      "transparent": true,
+      "file": "she-mid.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影中景"
+    },
+    {
+      "id": "she-near",
+      "story": "emotion-folk-she-guardian",
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nIsolated single small mound and plain blank upright stele, Chinese ink charcoal and slate, 2D game cutout. True alpha transparency fully surrounding the subject, occupying at least 60% of the canvas. No scenery, no illustration in background, no textures outside the subject, no people and no lettering, plain stone.",
+      "transparent": true,
+      "file": "she-near.webp",
+      "date": "2026-12-05",
+      "purpose": "剪影近景"
+    },
+    {
+      "id": "xuan-paper",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nThis is a MATERIAL SWATCH ONLY: generate a seamless flat close-up scan of plain pale warm cream Xuan fiber paper, no object, no artwork of any kind (no landscape, mountains, ink, or lines), edge-to-edge extremely low-contrast uniform tiny irregular fiber-speckles. Only paper material.",
+      "transparent": false,
+      "file": "xuan-paper.webp",
+      "date": "2026-12-05",
+      "purpose": "陆地纹理"
+    },
+    {
+      "id": "ink-sea",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n均匀的低对比黛色水墨海面底纹，平铺使用，细细的墨渍与水纹，正面无边，不画陆地或船。",
+      "transparent": false,
+      "file": "ink-sea.webp",
+      "date": "2026-12-05",
+      "purpose": "海面纹理"
+    },
+    {
+      "id": "letter-paper",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n100% 空白的温润米色旧信纸肌理，横幅，极细纤维，中心留白，无格线，无字。材质示意而非真品。",
+      "transparent": false,
+      "file": "letter-paper.webp",
+      "date": "2026-12-05",
+      "purpose": "书信物证底纹"
+    },
+    {
+      "id": "chronicle-paper",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\nThis is a MATERIAL SWATCH ONLY: edge to edge flat uniform matte aged parchment page with a subtle warm ivory microtexture. Corners gently aged. No ink painting, no landscape, no objects or brush figures. Entire sheet completely blank. Only paper material.",
+      "transparent": false,
+      "file": "chronicle-paper.webp",
+      "date": "2026-12-05",
+      "purpose": "史册物证底纹"
+    },
+    {
+      "id": "stone-rubbing",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n只画空白青灰石面细纹，平整中心，大面积低对比，自然小纹理。无镌刻、无图案，不做真实拓片。材质示意。",
+      "transparent": false,
+      "file": "stone-rubbing.webp",
+      "date": "2026-12-05",
+      "purpose": "碑刻物证底纹"
+    },
+    {
+      "id": "ink-wipe-a",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n黑白遮罩，纯白底上从左下起的一片无内容墨晕，墨黑到灰水的边缘占一半；抽象水墨扩散，干净白区和深墨区都保留。",
+      "transparent": false,
+      "file": "ink-wipe-a.webp",
+      "date": "2026-12-05",
+      "purpose": "转场遮罩"
+    },
+    {
+      "id": "ink-wipe-b",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n黑白遮罩，纸白底一团散开的浓墨横贯画面中央，如擦开的墨痕，留白和墨面积相当，边缘毛笔干湿对比，彻底抽象。",
+      "transparent": false,
+      "file": "ink-wipe-b.webp",
+      "date": "2026-12-05",
+      "purpose": "转场遮罩"
+    },
+    {
+      "id": "ink-wipe-c",
+      "story": null,
+      "prompt": "中国传统水墨淡设色，宋元山水手卷气质，纸本质感，留白多。低饱和：黛蓝、灰绿、宣纸米色为主，只允许一处小面积朱红。远景或中景，人物只用剪影或背影，看不清面孔。画面中没有任何文字、印章、落款、书法、旗帜图案。不要照片质感、3D、电影海报感、强烈光效。\n黑白遮罩，纸白底上从四周向中间散开的水墨扩散痕，边缘润湿，中心空白。抽象，没有可辨物体、符号。",
+      "transparent": false,
+      "file": "ink-wipe-c.webp",
+      "date": "2026-12-05",
+      "purpose": "转场遮罩"
+    }
+  ]
+}

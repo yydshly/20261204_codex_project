@@ -1010,6 +1010,8 @@
     {
       "story_id": "guard-medieval-yashan",
       "title": "崖山：一个朝廷退到海上",
+      "opening": {"images":["yashan-far.webp","yashan-mid.webp","yashan-near.webp"],"transition":"ink-wipe-a.webp"},
+      "expressions": {"5":{"type":"dots","points":["jian1","jian2","jian3","jian4","yashan"]}},
       "closing": "船上还有哪些人，史书大多没有回答。",
       "places": {
         "linan": {"name":"临安","coords":[120.16,30.25]},
@@ -1214,6 +1216,11 @@
     {
       "story_id": "emotion-folk-she-guardian",
       "title": "佘家守墓",
+      "opening": {"images":["she-far.webp","she-mid.webp","she-near.webp"],"transition":"ink-wipe-c.webp"},
+      "expressions": {
+        "3":{"type":"evidence","template":"stele"},
+        "5":{"type":"time","span":"390 年","ticks":[{"label":"1630","event":"袁崇焕遇害","position":0},{"label":"1831","event":"道光十一年 · 立碑","position":51.54},{"label":"2020","event":"佘幼芝去世","position":100}]}
+      },
       "places": {
         "east": {"name":"北京东花市","coords":[116.442,39.892]},
         "liaodong": {"name":"辽东（示意）","coords":[122.1,40.6]},
@@ -1466,6 +1473,11 @@
     {
       "story_id": "emotion-hero-lin-juemin",
       "title": "林觉民：一封信和来不及的半年",
+      "opening": {"images":["lin-far.webp","lin-mid.webp","lin-near.webp"],"transition":"ink-wipe-b.webp"},
+      "expressions": {
+        "3":{"type":"evidence","template":"letter"},
+        "5":{"type":"time","span":"五个多月","ticks":[{"label":"1911年4月27日","event":"广州起义","position":0},{"label":"1911年10月","event":"武昌起义","position":100}]}
+      },
       "closing": "他没有等到那一天。",
       "places": {
         "fuzhou": {"name":"福州","coords":[119.3,26.08]},

@@ -1,0 +1,362 @@
+{
+  "stories": {
+    "guard-medieval-yashan": {
+      "duration": 65881,
+      "events": [
+        {
+          "kind": "title",
+          "start": 0,
+          "end": 2000
+        },
+        {
+          "kind": "silhouette",
+          "start": 2000,
+          "end": 5000
+        },
+        {
+          "kind": "background",
+          "start": 5000,
+          "end": 26282,
+          "speech": 300
+        },
+        {
+          "kind": "shot",
+          "start": 26282,
+          "end": 32838,
+          "index": 0,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 32838,
+          "end": 38513,
+          "index": 1,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1500
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 38513,
+          "end": 45370,
+          "index": 2,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1500
+            },
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 45370,
+          "end": 54375,
+          "index": 3,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1500
+            },
+            {
+              "start": 0,
+              "end": 1000
+            },
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 0,
+              "end": 600
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 54375,
+          "end": 62881,
+          "index": 4,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "outro",
+          "start": 62881,
+          "end": 65881
+        }
+      ]
+    },
+    "emotion-hero-lin-juemin": {
+      "duration": 76666,
+      "events": [
+        {
+          "kind": "title",
+          "start": 0,
+          "end": 2000
+        },
+        {
+          "kind": "silhouette",
+          "start": 2000,
+          "end": 5000
+        },
+        {
+          "kind": "background",
+          "start": 5000,
+          "end": 29544,
+          "speech": 300
+        },
+        {
+          "kind": "shot",
+          "start": 29544,
+          "end": 38074,
+          "index": 0,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 38074,
+          "end": 45281,
+          "index": 1,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 0,
+              "end": 2000
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 45281,
+          "end": 55645,
+          "index": 2,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 3641,
+              "end": 4441
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 55645,
+          "end": 61806,
+          "index": 3,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 61806,
+          "end": 65229,
+          "index": 4,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 65229,
+          "end": 73666,
+          "index": 5,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "outro",
+          "start": 73666,
+          "end": 76666
+        }
+      ]
+    },
+    "emotion-folk-she-guardian": {
+      "duration": 67824,
+      "events": [
+        {
+          "kind": "title",
+          "start": 0,
+          "end": 2000
+        },
+        {
+          "kind": "silhouette",
+          "start": 2000,
+          "end": 5000
+        },
+        {
+          "kind": "background",
+          "start": 5000,
+          "end": 28231,
+          "speech": 300
+        },
+        {
+          "kind": "shot",
+          "start": 28231,
+          "end": 32896,
+          "index": 0,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 32896,
+          "end": 40103,
+          "index": 1,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 40103,
+          "end": 51292,
+          "index": 2,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            },
+            {
+              "start": 6389,
+              "end": 7189
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 51292,
+          "end": 58417,
+          "index": 3,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 2000
+            },
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "shot",
+          "start": 58417,
+          "end": 64824,
+          "index": 4,
+          "speech": 300,
+          "tracks": [
+            {
+              "start": 0,
+              "end": 1200
+            }
+          ]
+        },
+        {
+          "kind": "outro",
+          "start": 64824,
+          "end": 67824
+        }
+      ]
+    }
+  }
+}
