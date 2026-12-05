@@ -144,11 +144,13 @@
     ] },
     "five-dynasties-923": allPolities([], []),
     "song-jin": { ...allPolities(songBefore, songAfter), frontiers: riverSegments("song-jin", 1, 1).map(line => ({ ...line, label: "绍兴和议 · 淮河界线参考" })) },
+    "mongol-to-yuan": { notes: ["蒙古兴于草原，金、西夏、南宋与大理各据一方。", "紫灰虚边合绘蒙古诸政权，橙色为尚存的南宋。"] },
     "yuan-unification": { ...allPolities(songAfter.concat("Western Xia", "Kingdom of Dali"), ["Southern Song"], ["Yuan Dynasty"]),
-      notes: ["南宋、金、西夏与大理仍各据一方。", "橙色为南宋，紫灰虚线合绘蒙古诸政权。", "绿斜纹标出1272年仍属南宋、1300年已属元的区域。"] },
+      notes: ["南宋、金、西夏与大理仍各据一方。", "橙色为南宋，紫灰虚线合绘蒙古诸政权。",
+        "绿斜纹为南宋旧境；半岛紫色含从属关系，高丽王廷仍在。"] },
     "yuan-ming": { ...allPolities(["Yuan Dynasty"], ["Ming Dynasty", "Northern Yuan"]), frontiers: contour(
       1, 1420, "Ming Dynasty", [112.4, 41.6], "明北缘 · 明初年图", "节取1420年明朝北缘概化轮廓，显示朝廷与草原之间的地理关系。明代长城分期建设。"
-    ) },
+    ), notes: ["半岛紫色含从属关系，开京标出仍在的高丽王廷。"] },
     "ming-qing": { ...allPolities(["Ming Dynasty", "Later Jin Dynasty"], ["Qing Dynasty"]),
       frontiers: [shanhaiWall, nerchinskArgun], sources: [shanhai, nerchinskTreaty],
       notes: [null, "准噶尔仍据伊犁，1689年清俄议定额尔古纳河等界段。"] },

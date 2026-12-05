@@ -640,7 +640,8 @@
     const note = byId("stage-note");
     const canalVisible = checked.includes("rivers") && Boolean(window.TERRITORY_CANALS?.[chapter.id]);
     const yuanWithoutHatch = chapter.id === "yuan-unification" && map.year === "1300" && !decoration?.areas?.length;
-    const fullNote = guideMap?.map.description || (yuanWithoutHatch ? map.description : visuals[chapter.id]?.notes?.[yearIndex]) || decoration?.note || map.mainMap?.note ||
+    const mapNote = yuanWithoutHatch ? "半岛紫色含从属关系，高丽王廷仍在开京。" : visuals[chapter.id]?.notes?.[yearIndex];
+    const fullNote = guideMap?.map.description || mapNote || decoration?.note || map.mainMap?.note ||
       (canalVisible ? "虚线连运河遗址与城市，示意漕运走向。" : checked.map(name => window.TERRITORY_PHYSICAL?.[name]?.note).find(Boolean)) || "";
     const sentence = fullNote.match(/^[^。]+。/)?.[0] || fullNote;
     note.textContent = sentence.length > 38 ? sentence.replace(/[，；].*$/, "。") : sentence;
