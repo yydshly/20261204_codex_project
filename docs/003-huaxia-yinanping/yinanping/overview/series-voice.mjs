@@ -9,6 +9,7 @@ export function linesFor(frame) {
     }));
   }
   if(unit.kind==="story"){
+    if(shot.spoken)return shot.spoken;
     const captions=(text,kind)=>(text.match(/[^。！？；]+[。！？；]?/gu)||[]).map(text=>({kind,text}));
     if(!shot.phase&&unit.frames.length===1)return [{kind:"narration",text:story.intro+"。"}];
     if(shot.phase==="opening"){

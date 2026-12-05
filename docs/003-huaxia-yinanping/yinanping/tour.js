@@ -142,15 +142,16 @@
       if (onBranch && shot.phase) sheet.dataset.phase = shot.phase;
       if (!onBranch || shot.originalOrder !== undefined) sheet.dataset.shot = String(onBranch ? original : order + 1);
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
-        (onBranch ? phase : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
-        node("h2", "", story.shortName), contextLabels(orientation));
+        (shot.heading ? story.shortName : onBranch ? phase : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
+        node("h2", "", shot.heading || story.shortName), contextLabels(orientation));
       if (!onBranch) sheet.append(node("p","tour-episode-question",group.narrative.question));
       if (onBranch && story.evidence !== "history") {
         sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
       }
       sheet.append(node("p", "tour-line", shot.outcome || shot.narration));
       if (onBranch && shot.memory) {
-        sheet.append(node("h3","tour-memory-title","后来"), node("p","tour-memory",shot.memory));
+        if (!shot.heading) sheet.append(node("h3","tour-memory-title","后来"));
+        sheet.append(node("p","tour-memory",shot.memory));
       }
       if (onBranch) controls.append(button("返回地图主线", () => leaveStory()));
       else controls.append(button("展开完整故事", () => openStory(story.story_id)));
@@ -465,10 +466,11 @@
     if (overview || (!positionScene && !hasCut)) return;
     const start = performance.now();
     const cues = speech?.recording(step)?.cues || [];
-    const change = cues.find(item => /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
+    const change = cues.find(item => shot.cutCue ? item.text.includes(shot.cutCue) :
+      /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
     let changed = false;
     async function changeMap() {
-      await placeMap(shot.next_map, signal, {...lens, instant:reducedMotion.matches});
+      await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
       if (signal.aborted) return;
       deconflictLabels(shot, scene);
       if (shot.afterCaption) {

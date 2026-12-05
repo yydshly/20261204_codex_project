@@ -1,6 +1,7 @@
 import {clamp,unitAt} from "./timeline.mjs";
 import {themes} from "./series-themes.mjs";
 import {voiceKey} from "./series-voice.mjs";
+import {editYizhou,yizhouId} from "./yizhou-episode.mjs";
 
 const motifs={
   guard:["last-stand","home-and-country","treachery-collapse","loyalty-injustice"],
@@ -82,11 +83,12 @@ function episodeShots(story, featureShots, hasScreenplay) {
     ...shot,originalOrder,phase:"action",
     ...(hasScreenplay?{}:{narration:action,time:reading(action,3500,10500)}),
   }));
-  return [
+  const episode=[
     framing("opening",opening),
     ...body,
     {...framing("aftermath",outcome+memory),outcome,memory},
   ];
+  return story.story_id===yizhouId?editYizhou(episode,story):episode;
 }
 
 export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true}={}) {

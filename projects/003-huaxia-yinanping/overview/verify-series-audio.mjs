@@ -22,6 +22,8 @@ if(episodes){
   for(const key of available){
     const story=series.byStory.get(key);
     assert(story&&story.frames.every(frame=>timing.shots.has(voiceKey(key,frame.order))),key);
+    const storyCues=story.frames.flatMap(frame=>timing.shots.get(voiceKey(key,frame.order)).cues);
+    assert(storyCues.some(cue=>cue.kind==="resolution"),key);
   }
 }else{
   assert.equal(timing.chapters.size,11);
@@ -44,7 +46,7 @@ for(const track of timing.chapters.values()){
     const {cues,start,length}=timing.shots.get(id);
     assert(frame&&frame.unit.chapter.id===track.chapter,id);
     assert.deepEqual(cues.map(({kind,text})=>({kind,text})),linesFor(frame),id);
-    if(frame.shot.phase==="aftermath")assert(cues.some(cue=>cue.kind==="resolution")&&cues.some(cue=>cue.kind==="memory"),id);
+    if(frame.shot.phase==="aftermath")assert(cues.some(cue=>cue.kind==="memory"),id);
     for(const [i,cue] of cues.entries()){
       assert(cue.start>=(cues[i-1]?.end??0)&&cue.end>cue.start&&cue.end<=length,frame.unit.key);
       const a=Math.round((start+cue.start)*rate/1000)*2;

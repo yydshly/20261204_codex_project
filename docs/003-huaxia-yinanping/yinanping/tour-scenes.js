@@ -76,10 +76,11 @@
     const dashed = action.approximate || remaining;
     const line = svg(group, "path", {
       class: "tour-scene-route" + (dashed ? " is-approximate" : "") + (action.water ? " is-water" : ""),
+      "data-tone": action.tone || "default",
     });
     if (action.arrow) line.setAttribute("marker-end", "url(#tour-scene-arrow)");
     let maskLine;
-    if (action.type === "route" && !motion.matches) {
+    if (action.type === "route" && !action.steady && !motion.matches) {
       const id = "tour-route-reveal-" + ++pathId;
       const mask = svg(svgDefs, "mask", { id, maskUnits: "userSpaceOnUse", x: "-100%", y: "-100%", width: "300%", height: "300%" });
       maskLine = svg(mask, "path", {
@@ -89,11 +90,11 @@
       line.setAttribute("mask", "url(#" + id + ")");
       animate(maskLine, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 820, easing: "ease-out", fill: "backwards" }, signal);
     } else if (action.type === "break" && !remaining) {
-      line.style.opacity = 0;
+      line.style.opacity = action.fragment ? ".43" : "0";
       animate(line, [
         { opacity: .95, strokeDasharray: "3000 0" },
         { opacity: .85, strokeDasharray: "8 9", offset: .55 },
-        { opacity: 0, strokeDasharray: "2 14" },
+        { opacity: action.fragment ? .43 : 0, strokeDasharray: "2 14" },
       ], { duration: 1050, delay:action.delay || 0, easing:"ease-out", fill:"backwards" }, signal);
     }
     if (action.traveler && !motion.matches && !remaining) travelers(group, line, action.traveler, signal, clock);
@@ -101,7 +102,7 @@
       const coords = points.map(project);
       const [[x, y], [endX, endY]] = coords;
       const d = action.arc
-        ? "M" + x + "," + y + " Q" + (x + endX) / 2 + "," + (Math.min(y, endY) - Math.min(54, Math.abs(x - endX) / 5)) + " " + endX + "," + endY
+        ? "M" + x + "," + y + " Q" + (x + endX) / 2 + "," + (Math.min(y, endY) - (action.lift || Math.min(54, Math.abs(x - endX) / 5))) + " " + endX + "," + endY
         : coords.map(([px, py], i) => (i ? "L" : "M") + px + "," + py).join(" ");
       line.setAttribute("d", d);
       maskLine?.setAttribute("d", d);
@@ -283,6 +284,7 @@
       note.hidden = false;
     }
     const pending = shot.actions.map(action => ({action, time:schedule(action)})).sort((a,b) => a.time-b.time);
+    const retirements = [];
     let next = 0;
     function apply({action,time}) {
       const actionClock = () => {
@@ -296,17 +298,24 @@
       } else if (action.type === "light") {
         action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, signal)));
       } else if (action.type === "route" || action.type === "break") {
+        const routeLayer = action.until ? svg(lines,"g") : lines;
+        if (action.until) retirements.push({
+          node:routeLayer, at:schedule({cue:action.until,fallback:action.untilAt}),
+        });
         (action.paths || []).forEach((path, index) => {
           const geometry = path.map(id => scene.places[id].coords);
           if (action.type === "break") {
             for (let i = 1; i < geometry.length; i++) {
-              updates.push(line(lines, geometry.slice(i-1,i+1), {...action, delay:(i-1)*240}, signal));
+              updates.push(line(routeLayer, geometry.slice(i-1,i+1), {...action, delay:(i-1)*240}, signal));
             }
-          } else updates.push(line(lines, geometry, index && !action.allPaths ? {...action, traveler:null} : action,
+          } else updates.push(line(routeLayer, geometry, index && !action.allPaths ? {...action, traveler:null} : action,
             signal, false, actionClock));
         });
-        for (const path of action.remaining || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal, true));
+        for (const path of action.remaining || []) updates.push(line(routeLayer, path.map(id => scene.places[id].coords), action, signal, true));
         for (const id of action.rings || []) updates.push(encircle(lines, scene.places[id].coords, action, signal));
+      } else if (action.type === "note") {
+        note.textContent = action.text;
+        note.hidden = false;
       } else if (action.type === "shade") {
         shade.style.opacity = action.opacity;
         shade.hidden = false;
@@ -352,9 +361,16 @@
     position.advance = time => {
       const before = next;
       while (next < pending.length && pending[next].time <= time) apply(pending[next++]);
+      for (const item of retirements) {
+        if (!item.done && time >= item.at) {
+          item.done = true;
+          item.node.style.opacity = 0;
+          animate(item.node,[{opacity:1},{opacity:0}],{duration:350},signal);
+        }
+      }
       return before !== next;
     };
-    position.pending = () => next < pending.length;
+    position.pending = () => next < pending.length || retirements.some(item=>!item.done);
     position.advance(0);
     return position;
   }

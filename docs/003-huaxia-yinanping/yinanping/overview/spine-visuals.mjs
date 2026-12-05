@@ -60,7 +60,7 @@ const outcomes = {
 const cue = (text, fallback) => text ? {cue:text, fallback} : {fallback};
 
 export function directVisual({shot, story, scene, group, kind, order}) {
-  if (!scene) return shot;
+  if (!scene || shot.spoken) return shot;
   if (!story && group && (kind === "guide" || kind === "handoff")) {
     const labels = shot.actions.filter(action => action.type === "light").flatMap(action => action.places);
     const cues = kind === "guide" ? labels.map((place, index) => ({

@@ -9,6 +9,7 @@ function markedPlaces(shot, scene) {
 }
 
 export function orientShot({shot, scene, story, group, kind, order}) {
+  if (shot.orientation) return shot.orientation;
   const places = markedPlaces(shot, scene);
   const names = places.filter(place => place.name).map(place => place.name);
   const region = [...new Set(names)].slice(0, 3).join(" · ");
@@ -32,7 +33,7 @@ export function stageView({shot, scene, story, kind}, width, height) {
   if (!scene || !["guide","scene","handoff"].includes(kind) || !width || !height) return existing;
   if (story?.event_place.off_map || (existing.zoom || 0) > 12) return existing;
 
-  const sites = markedPlaces(shot, scene);
+  const sites = shot.lensPlaces ? shot.lensPlaces.map(id => scene.places[id]) : markedPlaces(shot, scene);
   if (!sites.length && story?.event_place) sites.push(story.event_place);
   if (!sites.length) return existing;
   const min = [0,1].map(i => Math.min(...sites.map(place => place.coords[i])));

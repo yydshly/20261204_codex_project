@@ -14,8 +14,9 @@ const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.u
 const load=(path)=>readFileSync(new URL(path,site),"utf8");
 const json=(path)=>JSON.parse(load(path));
 const stops=json("data/tour/tour-stops.json");
+const catalog=json("overview/catalog.json");
 const library=buildSeries(json("data/tour/tour-chapters.json"),stops,
-  json("data/tour/tour-scenes.json").scenes,json("overview/catalog.json"));
+  json("data/tour/tour-scenes.json").scenes,catalog);
 const spine=buildSpine(library);
 const manifest=json("overview/spine-voice/manifest.json");
 const audio=voiceTiming(manifest,"spine-voice");
@@ -82,6 +83,13 @@ for(const [i,frame] of spine.frames.entries()){
 }
 console.log("音画校验通过："+audio.shots.size+" 个讲述画面，"+manifest.tracks.length+" 条音轨，"+(manifest.duration/60000).toFixed(1)+" 分钟。");
 const hexi=spine.groups.find(group=>group.id==="emotion-fl-yuan-guangting");
+const yizhou=storyBranch(library,spine,hexi.story).frames.map(frame=>frame.shot);
+assert.equal(yizhou.length,7);
+assert(yizhou.every(shot=>shot.heading&&shot.orientation));
+assert.deepEqual(yizhou[1].lensPlaces,yizhou[2].lensPlaces);
+assert.equal(yizhou[2].next_map,"tang-retreat");
+assert(yizhou[5].spoken.some(cue=>cue.kind==="quote"&&cue.text===catalog[hexi.story].quote.text));
+assert(yizhou.at(-1).memory.includes("姓名"));
 const [wide]=hexi.entry.frames;
 const close=spine.units[hexi.entry.index+1].frames.find(frame=>frame.shot.originalOrder===2);
 for(const [width,height] of [[390,425],[1120,850]]){
