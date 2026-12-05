@@ -102,7 +102,7 @@ def pace(line):
     return .88 if line["kind"] == "quote" else .96
 
 
-def chapter_track(chapter, recordings, build_dir):
+def chapter_track(chapter, recordings, build_dir, output):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
@@ -117,7 +117,7 @@ def chapter_track(chapter, recordings, build_dir):
         if encoder.wait():
             raise RuntimeError("Could not encode " + chapter["chapter"])
     fingerprint = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
-    path = OUTPUT / (chapter["chapter"] + "-" + fingerprint + ".mp3")
+    path = output / (chapter["chapter"] + "-" + fingerprint + ".mp3")
     if not path.exists():
         shutil.copy2(target, path)
     duration = sum(frame["length"] for frame in frames)
@@ -128,14 +128,17 @@ def chapter_track(chapter, recordings, build_dir):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=("minimax", "windows"), default="minimax")
+    parser.add_argument("--spine", action="store_true", help="Record the map-led overview")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
     if args.provider == "minimax" and not args.cache:
         parser.error("--cache is required for MiniMax")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    plan = json.loads(subprocess.check_output(["node", str(HERE / "voice-plan.mjs")], encoding="utf-8"))
+    output = OUTPUT.with_name("spine-voice") if args.spine else OUTPUT
+    output.mkdir(parents=True, exist_ok=True)
+    plan_script = "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
+    plan = json.loads(subprocess.check_output(["node", str(HERE / plan_script)], encoding="utf-8"))
     order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"] for line in frame["lines"])
     print(f"Recording {len(order)} unique lines with {args.provider}", flush=True)
     with TemporaryDirectory(prefix="huaxia-series-voice-") as build_dir:
@@ -150,12 +153,12 @@ def main():
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
                 jobs = {line: pool.submit(voice_clip, *line, authorization, args.cache) for line in order}
                 recordings = {line: job.result() for line, job in jobs.items()}
-        tracks = [chapter_track(part, recordings, stage) for part in plan]
+        tracks = [chapter_track(part, recordings, stage, output) for part in plan]
     manifest = {"provider": provider, "model": model, "voice": voice,
                 "duration": sum(track["duration"] for track in tracks), "tracks": tracks}
-    pending = OUTPUT / "manifest.pending.json"
+    pending = output / "manifest.pending.json"
     pending.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    pending.replace(OUTPUT / "manifest.json")
+    pending.replace(output / "manifest.json")
     print(f"Complete: {len(tracks)} tracks, {manifest['duration'] / 1000:.2f}s", flush=True)
 
 

@@ -72,7 +72,7 @@
     }
   }
 
-  function line(group, points, action, signal, remaining = false) {
+  function line(group, points, action, signal, remaining = false, clock = () => null) {
     const dashed = action.approximate || remaining;
     const line = svg(group, "path", {
       class: "tour-scene-route" + (dashed ? " is-approximate" : "") + (action.water ? " is-water" : ""),
@@ -94,9 +94,9 @@
         { opacity: .95, strokeDasharray: "3000 0" },
         { opacity: .85, strokeDasharray: "8 9", offset: .55 },
         { opacity: 0, strokeDasharray: "2 14" },
-      ], { duration: 1050, easing: "ease-out" }, signal);
+      ], { duration: 1050, delay:action.delay || 0, easing:"ease-out", fill:"backwards" }, signal);
     }
-    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action.traveler, signal);
+    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action.traveler, signal, clock);
     return project => {
       const coords = points.map(project);
       const [[x, y], [endX, endY]] = coords;
@@ -108,30 +108,51 @@
     };
   }
 
-  function travelers(group, route, kind, signal) {
-    const boat = kind === "boat";
-    const figures = Array.from({ length: boat ? 3 : 2 }, () => {
+  const symbols = {
+    person: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0 M-1,0L-5,5 M-1,0L4,5 M0,-4L5,-1",
+    fort: "M-9,6V-3H-6V-7H-2V-3H2V-7H6V-3H9V6ZM-2,6V3A2,2 0 0 1 2,3V6",
+    pass: "M-10,5L-5,-5L-1,2L4,-8L10,5 M-1,2V8",
+    staff: "M-1,8L3,-8 M3,-8C-6,-9 -7,-4 -4,-2 M3,-6C-4,-7 -5,-3 -2,-1",
+    letter: "M-8,-5H8V5H-8ZM-8,-5L0,1L8,-5",
+    book: "M0,-4Q-5,-8 -10,-5V5Q-5,3 0,7Q5,3 10,5V-5Q5,-8 0,-4V7",
+    grain: "M-4,-6H4L2,-2Q7,0 7,5Q0,9 -7,5Q-7,0 -2,-2ZM-3,-1H3",
+    loom: "M-9,7V-7H9V7 M-9,3H9 M-5,-6V3 M0,-6V3 M5,-6V3 M-7,7H7",
+    house: "M-10,-2L0,-9L10,-2 M-7,-3V7H7V-3 M-2,7V2H2V7",
+    water: "M-10,-3Q-7,-6 -4,-3T2,-3T8,-3 M-10,3Q-7,0 -4,3T2,3T8,3",
+    bowl: "M-9,0H9Q6,9 0,8Q-6,9 -9,0 M-3,-3Q-5,-5 -3,-8 M3,-3Q1,-5 3,-8",
+    chest: "M-9,-6H9V6H-9ZM-9,-2H9 M-4,-6V6 M4,-6V6 M-2,-2H2V2H-2Z",
+    boat: "M-12,2Q-5,5 11,0L6,7H-7Z M0,1V-9 M0,-8L7,-1H0",
+    jug: "M-4,-7H4 M-3,-6V-3Q-8,2 -6,7H6Q8,2 3,-3V-6 M5,-1Q11,-1 8,5",
+    rail: "M-11,4H11 M-8,3V-3H-2V-8H5V3H9 M-5,4a2,2 0 1,0 .01,0 M5,4a2,2 0 1,0 .01,0",
+    music: "M-10,4Q0,8 10,4L8,-2H-8Z M-5,0H5 M-6,2H6 M-7,4H7",
+    soldier: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M0,-4L6,-2 M6,-10V6",
+    resident: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M-1,-4L-5,-2 M-8,-5H-4V1H-8Z",
+    rider: "M-11,4L-9,-2L1,-1L5,-7L9,-5L7,1L4,3L6,8 M-6,3L-7,8 M-3,-4L-2,-8L1,-9 M-2,-8L3,-4",
+    direction: "M-5,-4L1,0L-5,4 M0,-4L6,0L0,4",
+  };
+
+  function travelers(group, route, kind, signal, clock) {
+    const shapes = {party:["resident","person"],column:["soldier","resident"],cargo:["chest"]}[kind] || [kind];
+    const count = kind === "boat" ? 3 : shapes.length;
+    const figures = Array.from({ length: count }, (_, index) => {
       const item = svg(group, "g", { class: "tour-route-traveler", "data-travel": kind });
-      if (boat) svg(item, "path", { d: "M-8,1 H8 L4,5 H-4 Z M0,0 V-7 L5,-2 Z" });
-      else {
-        svg(item, "circle", { cx: 0, cy: -7, r: 2.1 });
-        svg(item, "path", { d: "M0,-5L-1,0M-1,0L-5,4M-1,0L4,3M0,-4L4,-1" });
-      }
+      svg(item, "path", { d:symbols[shapes[index % shapes.length]], "stroke-linecap":"round", "stroke-linejoin":"round" });
       return item;
     });
     const start = performance.now();
     let handle;
     function follow(now) {
       if (signal.aborted) return;
-      const progress = Math.min(1, (now - start) / 2050);
+      const elapsed = Math.max(0, clock() ?? now - start);
+      const progress = Math.min(1, elapsed / (kind === "letter" ? 2050 : 3200));
       if (route.hasAttribute("d")) {
         const length = route.getTotalLength();
         figures.forEach((item, i) => {
-          const run = Math.max(0, progress - i * .11);
+          const run = Math.max(0, Math.min(1, (progress - i * .08) / (1 - i * .08)));
           const { x, y } = route.getPointAtLength(run * length);
-          const bob = Math.sin(now / (boat ? 190 : 70) - i) * (boat ? 1 : 1.8);
+          const bob = kind === "direction" ? 0 : Math.sin(elapsed / (kind === "boat" ? 190 : 95) - i) * (kind === "boat" ? 1 : 1.8);
           item.setAttribute("transform", "translate(" + x + " " + (y + bob - 3) + ")");
-          item.style.opacity = Math.min(1, run * 10, (1 - progress) * 7);
+          item.style.opacity = Math.min(1, run * 15, (1 - progress) * 12);
         });
       }
       if (progress < 1) handle = requestAnimationFrame(follow);
@@ -210,7 +231,45 @@
     label.setAttribute("visibility", "hidden");
   }
 
-  function render(scene, shot, story, atlas, signal) {
+  function actor(parent, action, site, signal) {
+    const figure = svg(parent, "g", {class:"tour-actor", "data-symbol":action.symbol});
+    const icon = svg(figure, "path", {d:symbols[action.symbol], transform:"translate(0 -13)"});
+    animate(icon, [{opacity:0, translate:"0 5px"},{opacity:1, translate:"0 0"}],
+      {duration:480,fill:"backwards"}, signal);
+    return project => {
+      const [x,y] = project(site.coords);
+      figure.setAttribute("transform","translate("+x+" "+y+")");
+    };
+  }
+
+  function evidence(parent, action, site, signal) {
+    const marker = svg(parent, "g", {class:"tour-evidence", "data-symbol":action.symbol});
+    svg(marker, "line", {class:"tour-evidence-tether", x1:0, y1:0});
+    const chip = svg(marker, "g", {class:"tour-evidence-chip"});
+    const paper = svg(chip, "rect", {x:0, y:0, height:30, rx:3});
+    svg(chip, "path", {d:symbols[action.symbol], transform:"translate(15 15)"});
+    const label = svg(chip, "text", {x:30,y:19});
+    label.textContent = action.label;
+    animate(marker, [{opacity:0},{opacity:1}], {duration:440,fill:"backwards"}, signal);
+    return (project,width,height,occupied) => {
+      const [x,y] = project(site.coords);
+      const visible = x >= 0 && x <= width && y >= 0 && y <= height;
+      marker.style.display = visible ? "" : "none";
+      if (!visible) return;
+      const span = Math.ceil(label.getComputedTextLength()) + 41;
+      marker.setAttribute("transform","translate("+x+" "+y+")");
+      const left = Math.max(8, Math.min(width - span - 8, x + 15));
+      const top = Math.max(9, Math.min(height - 78, y - 49));
+      chip.setAttribute("transform","translate("+(left-x)+" "+(top-y)+")");
+      paper.setAttribute("width",span);
+      const tether = marker.firstChild;
+      tether.setAttribute("x2",Math.max(left+6,Math.min(left+span-6,x))-x);
+      tether.setAttribute("y2",top+30-y);
+      occupied.push([left-3,top-3,left+span+3,top+33]);
+    };
+  }
+
+  function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null) {
     ink.append(svgDefs);
     const arrow = svg(svgDefs, "marker", {
       id: "tour-scene-arrow", viewBox: "0 0 10 10", refX: 13, refY: 5,
@@ -218,16 +277,34 @@
     });
     svg(arrow, "path", { d: "M0,0 L10,5 L0,10 Z", class: "tour-scene-arrowhead" });
     const lines = svg(ink, "g"), points = svg(ink, "g");
-    const updates = [], sites = [];
+    const updates = [], sites = [], captions = [];
     if (shot.caption) {
       note.textContent = shot.caption;
       note.hidden = false;
     }
-    for (const action of shot.actions) {
-      if (action.type === "light") {
+    const pending = shot.actions.map(action => ({action, time:schedule(action)})).sort((a,b) => a.time-b.time);
+    let next = 0;
+    function apply({action,time}) {
+      const actionClock = () => {
+        const elapsed = clock();
+        return elapsed == null ? null : elapsed - time;
+      };
+      if (action.type === "evidence") {
+        captions.push(evidence(points, action, scene.places[action.place], signal));
+      } else if (action.type === "actor") {
+        updates.push(actor(points, action, scene.places[action.place], signal));
+      } else if (action.type === "light") {
         action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, signal)));
       } else if (action.type === "route" || action.type === "break") {
-        for (const path of action.paths || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal));
+        (action.paths || []).forEach((path, index) => {
+          const geometry = path.map(id => scene.places[id].coords);
+          if (action.type === "break") {
+            for (let i = 1; i < geometry.length; i++) {
+              updates.push(line(lines, geometry.slice(i-1,i+1), {...action, delay:(i-1)*240}, signal));
+            }
+          } else updates.push(line(lines, geometry, index && !action.allPaths ? {...action, traveler:null} : action,
+            signal, false, actionClock));
+        });
         for (const path of action.remaining || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal, true));
         for (const id of action.rings || []) updates.push(encircle(lines, scene.places[id].coords, action, signal));
       } else if (action.type === "shade") {
@@ -236,7 +313,7 @@
         animate(shade, [{ opacity: 0 }, { opacity: action.opacity }], { duration: 440 }, signal);
       } else if (action.type === "float") {
         const text = action.voice ? story?.quote?.text : action.text;
-        if (!text) continue;
+        if (!text) return;
         quote.textContent = action.voice ? "「" + text + "」" : text;
         if (action.voice && story.quote.by) {
           const cite = document.createElement("cite");
@@ -258,15 +335,28 @@
         territory(action, shot, atlas, signal);
       }
     }
-    return (project, width, height) => {
+    const position = (project, width, height) => {
       for (const update of updates) update(project);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
       const occupied = locations.map(({ xy: [x, y] }) => [x - 5, y - 5, x + 5, y + 5]);
+      for (const caption of captions) caption(project, width, height, occupied);
       for (const { mark, label, xy: [x, y] } of locations) {
         mark.setAttribute("transform", "translate(" + x + " " + y + ")");
-        if (label && x >= 0 && x <= width && y >= 0 && y <= height) labelPosition(label, x, y, width, height, occupied);
+        if (label) {
+          const visible = x >= 0 && x <= width && y >= 0 && y <= height;
+          if (visible) labelPosition(label, x, y, width, height, occupied);
+          else label.setAttribute("visibility","hidden");
+        }
       }
     };
+    position.advance = time => {
+      const before = next;
+      while (next < pending.length && pending[next].time <= time) apply(pending[next++]);
+      return before !== next;
+    };
+    position.pending = () => next < pending.length;
+    position.advance(0);
+    return position;
   }
 
   window.HUAXIA_TOUR_SCENES = { clear, render };

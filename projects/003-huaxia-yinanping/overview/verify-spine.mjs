@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
-import {readFileSync,writeFileSync} from "node:fs";
+import {readFileSync,readdirSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {runInNewContext} from "node:vm";
 import {buildSeries,yearText} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
 import {buildSpine,storyBranch} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine.mjs";
+import {spineLines} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-narration.mjs";
+import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-visuals.mjs";
+import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
 import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -12,6 +16,15 @@ const stops=json("data/tour/tour-stops.json");
 const library=buildSeries(json("data/tour/tour-chapters.json"),stops,
   json("data/tour/tour-scenes.json").scenes,json("overview/catalog.json"));
 const spine=buildSpine(library);
+const manifest=json("overview/spine-voice/manifest.json");
+const audio=voiceTiming(manifest,"spine-voice");
+const filenames=manifest.tracks.map(track=>track.file);
+assert.deepEqual(readdirSync(new URL("overview/spine-voice/",site)).filter(name=>name.endsWith(".mp3")).sort(),filenames.sort());
+assert.equal(audio.shots.size,spine.frames.length);
+for(const file of filenames){
+  const hash=createHash("sha256").update(readFileSync(new URL("overview/spine-voice/"+file,site))).digest("hex").slice(0,12);
+  assert(file.endsWith("-"+hash+".mp3"),file);
+}
 const scope={window:{}};
 for(const [,path] of load("tour.html").matchAll(/<script defer src="(\.\.\/geography\/[^"]+)"/gu)){
   if(["territory-map.js","territory-embed.js"].some(name=>path.split("?")[0].endsWith(name)))continue;
@@ -29,6 +42,8 @@ for(const group of spine.groups){
   assert(group.mapLine&&group.turn&&group.link,group.id);
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
+  assert(feature.frames.some(frame=>directVisual({shot:frame.shot, scene:frame.shot.scene,
+    story:feature.story, order:frame.shot.originalOrder+1}).actions.some(action=>action.type==="evidence")),group.id);
   assert(group.maps.every(id=>cues.has(id)),group.id);
   for(const entry of group.stories){
     const branch=storyBranch(library,spine,entry.story_id);
@@ -46,7 +61,21 @@ for(const [i,frame] of spine.frames.entries()){
   assert.equal(frame.start,spine.frames[i-1]?.end??0);
   assert(cues.has(frame.shot.map),frame.shot.map);
   if(frame.shot.next_map)assert(cues.has(frame.shot.next_map),frame.shot.next_map);
+  const row=audio.shots.get(voiceKey(frame.unit.key,frame.order));
+  assert.deepEqual(row.cues.map(({kind,text})=>({kind,text})),spineLines(frame));
+  const directed=directVisual({shot:frame.shot,scene:frame.shot.scene,story:frame.unit.story,
+    group:frame.unit.group,kind:frame.unit.kind,order:frame.shot.originalOrder+1});
+  for(const action of directed.actions){
+    const ids=[...(action.paths||[]).flat(),...(action.places||[]),...(action.place?[action.place]:[])];
+    assert(ids.every(id=>frame.shot.scene?.places[id]),frame.unit.key);
+    assert(cueStart(action,row.cues)<row.length,frame.unit.key);
+  }
+  for(const [i,item] of row.cues.entries()){
+    assert(item.end>item.start&&item.end<=row.length,frame.unit.key);
+    if(i)assert(item.start>=row.cues[i-1].end,frame.unit.key);
+  }
 }
+console.log("音画校验通过："+audio.shots.size+" 个讲述画面，"+manifest.tracks.length+" 条音轨，"+(manifest.duration/60000).toFixed(1)+" 分钟。");
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","","先看城、边界和道路怎么变，再看人在这些地方怎么守、怎么走、怎么把日子接下去。","","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
 for(const chapter of spine.chapters.filter(item=>item.eras)){
   const opener=openings[chapter.id];

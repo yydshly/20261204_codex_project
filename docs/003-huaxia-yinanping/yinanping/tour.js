@@ -44,6 +44,9 @@
   const expanded = new Set();
   let atlas, bounds, current, controller, currentMarker, previousMark, selectedStep, frame, positionScene, trackUntil = 0;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
+  let speech, visual, introLine;
+  const listen = get("tour-listen");
+  const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
   const activeSteps = () => branch?.steps || steps;
 
@@ -105,7 +108,8 @@
     sheet.dataset.chapter = chapter.id;
     if (group) sheet.dataset.theme = group.id;
     if (story) sheet.dataset.story = story.story_id;
-    const step = { chapter, kind, story, sheet, shot, scene: shot.scene, group, dots: unit.dots, onBranch };
+    const step = { chapter, kind, story, sheet, shot, scene: shot.scene, group, dots: unit.dots, onBranch,
+      voiceKey: unit.key, voiceShot: order };
     const controls = node("div", "tour-scene-controls");
     if (kind === "background") {
       introduction(chapter, sheet, opening);
@@ -137,7 +141,7 @@
       const intro = kind === "prologue";
       sheet.append(node("p", "tour-step-meta", intro ? "9 个时代 · 34 个主题 · 252 篇故事" : "尾声 · 当代全图"),
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
-        node("p", "tour-line", intro ? "先看城、边界和道路怎么变，再看人在这些地方怎么守、怎么走、怎么把日子接下去。" : chapter.line));
+        node("p", "tour-line", intro ? introLine : chapter.line));
       if (intro) {
         sheet.append(node("p", "tour-caption", "向下滚动，跟着地图走。每段先看格局、再看人物；故事支线读完可以返回原处。"));
         controls.append(button("从先秦开始 →", () => jump(chapterSteps.get("pre-qin"))));
@@ -179,6 +183,7 @@
   }
 
   async function preview(mark) {
+    if (speech?.active()) speech.pause();
     stopPreview();
     previousMark = mark.element;
     mark.element.classList.add("is-selected");
@@ -374,7 +379,10 @@
 
   async function play(step, signal) {
     const { chapter, kind, story, sheet } = step;
-    const { shot, scene } = sceneFor(step);
+    const sceneFrame = sceneFor(step);
+    const scene = sceneFrame.scene;
+    const order = sceneFrame.shot.originalOrder === undefined ? Number(sheet.dataset.shot) : sceneFrame.shot.originalOrder + 1;
+    const shot = visual.directVisual({ ...sceneFrame, story, group:step.group, kind, order });
     const overview = expanded.has(chapter.id);
     current?.sheet.removeAttribute("data-active");
     current = step;
@@ -402,7 +410,11 @@
       entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (story) markCurrent(story);
-      if (shot && scene && !overview) positionScene = scenes.render(scene, shot, story, atlas, signal);
+      if (scene && !overview) {
+        const cues = speech?.isCurrent(step) ? speech.recording(step)?.cues : null;
+        positionScene = scenes.render(scene, shot, story, atlas, signal,
+          action => visual.cueStart(action, cues), () => speech?.elapsed(step));
+      }
       requestPosition(true);
     } else {
       for (const entry of chapter.entries) {
@@ -412,17 +424,33 @@
       }
     }
     if (!signal.aborted) sheet.dataset.ready = "true";
-    if (shot?.next_map && !overview) {
-      await delay(shot.cutAfter ?? 1100, signal);
-      if (!signal.aborted) {
-        await placeMap(shot.next_map, signal, { focus, zoom: shot.camera?.zoom, instant: reducedMotion.matches });
-        if (!signal.aborted) deconflictLabels(shot, scene);
-        if (shot.afterCaption && !signal.aborted) {
-          get("tour-map-note").textContent = shot.afterCaption;
-          get("tour-map-note").hidden = false;
-        }
+    if (overview || (!positionScene && !shot.next_map)) return;
+    const start = performance.now();
+    const cues = speech?.recording(step)?.cues || [];
+    const day = cues.find(item => /吐蕃|收缩|降元/u.test(item.text)) || cues[1];
+    let changed = false;
+    async function changeMap() {
+      await placeMap(shot.next_map, signal, { focus, zoom: shot.camera?.zoom, instant: reducedMotion.matches });
+      if (signal.aborted) return;
+      deconflictLabels(shot, scene);
+      if (shot.afterCaption) {
+        get("tour-map-note").textContent = shot.afterCaption;
+        get("tour-map-note").hidden = false;
       }
     }
+    function advance(now) {
+      if (signal.aborted) return;
+      const played = speech?.elapsed(step);
+      const elapsed = played ?? (reducedMotion.matches ? Infinity : now - start);
+      if (positionScene?.advance(elapsed)) requestPosition();
+      const cutAt = played !== null && played !== undefined && day ? day.start : shot.cutAfter ?? 1100;
+      if (!changed && shot.next_map && elapsed >= cutAt) {
+        changed = true;
+        changeMap().catch(error => { if (!signal.aborted) console.error(error); });
+      }
+      if (positionScene?.pending() || (shot.next_map && !changed)) requestAnimationFrame(advance);
+    }
+    requestAnimationFrame(advance);
   }
 
   function updateTimeline({chapter, kind, group, onBranch}) {
@@ -442,6 +470,7 @@
 
   function selectStep() {
     selectedStep = 0;
+    if (speech?.active()) return;
     const view = innerWidth >= 850 ? Math.min(215, innerHeight * .35) : stage.getBoundingClientRect().bottom + 40;
     const list = activeSteps();
     const active = list.findLast(step => step.sheet.getBoundingClientRect().top <= view) || list[0];
@@ -470,7 +499,8 @@
     const next = list[list.indexOf(from) + direction];
     if (!next && direction > 0 && branch) leaveStory();
     if (!next) return;
-    reveal(next, focus);
+    if (speech?.active()) speech.start(list, next);
+    else reveal(next, focus);
   }
   function reveal(next, focus = false) {
     next.sheet.scrollIntoView({ block: "start", behavior: "instant" });
@@ -483,6 +513,7 @@
   }
 
   function dialog(title, ...children) {
+    if (speech?.active()) speech.pause();
     get("tour-dialog-title").textContent = title;
     get("tour-dialog-body").replaceChildren(...children);
     if (!modal.open) modal.showModal();
@@ -545,12 +576,14 @@
     if (!step) return;
     if (modal.open) modal.close();
     if (branch) leaveStory(step);
+    else if (speech?.active()) speech.start(steps, step);
     else reveal(step, true);
   }
 
   function openStory(id, shotNumber = 1) {
     const group = spine.forStory.get(id);
     if (!group) return;
+    if (speech?.active()) speech.pause();
     if (modal.open) modal.close();
     const fromSameTheme = group === current?.group;
     const back = branch && fromSameTheme ? branch.back : fromSameTheme && current ? current : themeSteps.get(group.id);
@@ -572,6 +605,7 @@
 
   function leaveStory(destination) {
     if (!branch) return;
+    if (speech?.active()) speech.pause();
     const { back, top } = branch;
     branch = null;
     branchReading.replaceChildren();
@@ -595,7 +629,9 @@
 
   let lastWheel, touch;
   document.addEventListener("wheel", event => {
-    if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !activeSceneAt(event.target)) return;
+    if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (!event.target.closest(".tour-timeline") && speech?.active()) speech.pause();
+    if (!activeSceneAt(event.target)) return;
     const now = performance.now();
     event.preventDefault();
     if (!lastWheel || now - lastWheel.time > 180 || Math.sign(event.deltaY) !== lastWheel.direction) {
@@ -617,13 +653,17 @@
     if (touch && touch.step === current && event.touches.length === 0) {
       const contact = event.changedTouches[0];
       const dy = touch.y - contact.clientY;
-      if (Math.abs(dy) > Math.max(26, Math.abs(contact.clientX - touch.x))) navigate(current, Math.sign(dy));
+      if (Math.abs(dy) > Math.max(26, Math.abs(contact.clientX - touch.x))) {
+        if (speech?.active()) speech.pause();
+        navigate(current, Math.sign(dy));
+      }
     }
     touch = null;
   }, { passive: true });
   document.addEventListener("touchcancel", () => { touch = null; }, { passive: true });
 
   allStories.addEventListener("click", () => {
+    if (speech?.active()) speech.pause();
     const id = current.chapter.id;
     if (expanded.has(id)) expanded.delete(id);
     else expanded.add(id);
@@ -662,12 +702,48 @@
   get("tour-contents").addEventListener("click", () => contents());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
 
+  listen.addEventListener("click", () => {
+    if (!current || !speech) return;
+    if (speech.active()) speech.pause();
+    else {
+      hint.hidden = true;
+      speech.start(activeSteps(), current, true);
+    }
+  });
+
+  function enableSpeech(create) {
+    Promise.all([request("overview/spine-voice/manifest.json","json"), request("overview/voice/manifest.json","json")])
+      .then(([main, branches]) => {
+        speech = create({main,branches}, {
+          onFrame: step => reveal(step),
+          onCue: cue => {
+            subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
+            subtitle.hidden = !cue;
+          },
+          onState: active => {
+            listen.textContent = active ? "暂停讲解" : "播放讲解";
+            listen.setAttribute("aria-pressed", String(active));
+          },
+          onError: error => {
+            hint.hidden = false;
+            hint.textContent = "讲解音频暂时无法播放。" + (error?.message || "");
+          },
+        });
+        listen.disabled = false;
+      }).catch(() => {
+        listen.textContent = "讲解音频未载入";
+      });
+  }
+
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
-    import("./overview/travel.mjs"),
-  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel]) => {
+    import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
+    import("./overview/guide-speech.mjs"), import("./overview/spine-narration.mjs"),
+  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, narration]) => {
+      visual = visuals;
+      introLine = narration.introLine;
       library = data.buildSeries(definition, stories, screenplay.scenes, catalog);
       spine = route.buildSpine(library);
       storyBranch = route.storyBranch;
@@ -679,6 +755,7 @@
       createReading(chapters);
       hint.hidden = true;
       get("tour-contents").disabled = false;
+      enableSpeech(audio.guideSpeech);
       addEventListener("scroll", queueSelection, { passive: true });
       addEventListener("resize", queueSelection);
       new ResizeObserver(() => requestPosition(true)).observe(overlay);

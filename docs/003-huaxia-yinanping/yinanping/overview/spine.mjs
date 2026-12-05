@@ -30,7 +30,7 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
     afterCaption:group.id==="emotion-fl-yuan-guangting"?"800 年例为格局参照｜三城坚守见故事":"",
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
     actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
-    scene:{places:anchors},narration:text,
+    scene:{places:group.id==="emotion-fl-yuan-guangting"?{...scenePlaces,...anchors}:anchors},narration:text,
     time:READ(text,7200,13100),
   };
 }

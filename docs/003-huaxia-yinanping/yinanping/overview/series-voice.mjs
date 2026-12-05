@@ -24,11 +24,11 @@ export function linesFor(frame) {
 
 export const voiceKey=(key,shot)=>key+"/"+shot;
 
-export function voiceTiming(manifest) {
+export function voiceTiming(manifest, directory) {
   const shots=new Map(),chapters=new Map();
   let clock=0;
   for(const item of manifest.tracks){
-    const track={...item,start:clock,end:clock+item.duration};
+    const track={...item,directory,start:clock,end:clock+item.duration};
     chapters.set(track.chapter,track);
     let elapsed=0;
     for(const shot of track.frames){

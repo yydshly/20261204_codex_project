@@ -8,7 +8,7 @@ export function voicePlayer(onEnd,onError) {
   function warm(track) {
     if(!track)return Promise.resolve();
     if(!files.has(track.file)){
-      const fetching=fetch(new URL("voice/"+track.file,import.meta.url)).then(async response=>{
+      const fetching=fetch(new URL((track.directory || "voice")+"/"+track.file,import.meta.url)).then(async response=>{
         if(!response.ok)throw new Error("语音未载入："+track.chapter);
         return URL.createObjectURL(await response.blob());
       }).catch(error=>{

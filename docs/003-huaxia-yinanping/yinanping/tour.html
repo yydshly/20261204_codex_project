@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=map-guide">
+  <link rel="stylesheet" href="tour.css?v=map-voice">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=map-guide"></script>
-  <script defer src="tour.js?v=map-guide"></script>
+  <script defer src="tour-scenes.js?v=map-voice"></script>
+  <script defer src="tour.js?v=map-voice"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -67,6 +67,7 @@
         <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
         <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
         <p id="tour-map-note" class="tour-map-note" hidden></p>
+        <p id="tour-subtitle" class="tour-subtitle" hidden></p>
         <blockquote id="tour-float" class="tour-float" hidden></blockquote>
         <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
           <div class="tour-popover-head">
@@ -88,7 +89,10 @@
   <nav class="tour-timeline" aria-label="导览时间线">
     <div class="tour-timeline-row">
       <div id="tour-current" class="tour-current"></div>
-      <button id="tour-contents" type="button" disabled>主题目录</button>
+      <div class="tour-playback-controls">
+        <button id="tour-listen" type="button" aria-pressed="false" disabled>播放讲解</button>
+        <button id="tour-contents" type="button" disabled>主题目录</button>
+      </div>
     </div>
     <ol id="tour-ticks"></ol>
   </nav>
