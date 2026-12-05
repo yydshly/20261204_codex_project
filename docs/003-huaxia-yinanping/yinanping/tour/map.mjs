@@ -1,5 +1,6 @@
 import { SHOT, clamp, ease, progress } from "./timeline.mjs";
 import { dotLevel } from "./components/dots.mjs";
+import { marks } from "../overview/series.mjs";
 
 const ink = "#1C2629";
 const paper = "#E8DFCB";
@@ -55,18 +56,18 @@ function guideMaps() {
   };
 }
 
-function camera(shot, w, h, local) {
+function camera(shot, w, h, local, paperStage) {
   const portrait = w < h;
-  const coverW = w * (portrait ? .94 : .85);
-  const coverH = h * (portrait ? .63 : .88);
+  const coverW = w * (paperStage ? .96 : portrait ? .94 : .85);
+  const coverH = h * (paperStage ? .92 : portrait ? .63 : .88);
   const center = shot.camera?.center || midpoint;
   const cos = Math.cos(center[1] * Math.PI / 180);
   const base = Math.min(coverW / ((bounds[2] - bounds[0]) * cos), coverH / (bounds[3] - bounds[1]));
   const scaleWidth = w < 500 ? 52 : 74;
   const pixelsPerDegree = Math.min(base * (shot.camera?.zoom || 1), scaleWidth * 111.195 / (local ? 1 : 50));
   return { x: center[0], y: center[1], k: pixelsPerDegree, cos,
-    ax: w * (portrait ? .5 : shot.camera?.center ? .69 : .63),
-    ay: h * (portrait ? .37 : .48), scaleWidth };
+    ax: w * (paperStage || portrait ? .5 : shot.camera?.center ? .69 : .63),
+    ay: h * (paperStage ? .48 : portrait ? .37 : .48), scaleWidth };
 }
 
 function moveCamera(from, to, t) {
@@ -81,6 +82,20 @@ function distances(points) {
   return sizes;
 }
 
+function along(points,fraction) {
+  const sizes=distances(points);
+  let left=sizes.reduce((a,b)=>a+b,0)*clamp(fraction);
+  for(let i=0;i<sizes.length;i++){
+    const [a,b]=points[i], [x,y]=points[i+1];
+    if(left<=sizes[i]||i===sizes.length-1){
+      const ratio=sizes[i]?clamp(left/sizes[i]):0;
+      return {end:[lerp(a,x,ratio),lerp(b,y,ratio)],heading:[x-a,y-b]};
+    }
+    left-=sizes[i];
+  }
+  return {end:points[0],heading:[0,0]};
+}
+
 function trace(ctx, points, fraction, color, dashed, width = 2.2, head = false) {
   if (points.length < 2 || fraction <= 0) return;
   const sizes = distances(points);
@@ -88,10 +103,12 @@ function trace(ctx, points, fraction, color, dashed, width = 2.2, head = false) 
   let end = points[0];
   ctx.beginPath();
   ctx.moveTo(...end);
+  let heading=[0,0];
   for (let i=0; i<sizes.length && left > 0; i++) {
     const [x,y] = points[i+1], [a,b] = points[i];
     const ratio = sizes[i] ? Math.min(1,left/sizes[i]) : 1;
     end = [lerp(a,x,ratio),lerp(b,y,ratio)];
+    heading=[x-a,y-b];
     ctx.lineTo(...end);
     left -= sizes[i];
   }
@@ -102,6 +119,7 @@ function trace(ctx, points, fraction, color, dashed, width = 2.2, head = false) 
   ctx.stroke();
   ctx.setLineDash([]);
   if (head) point(ctx, end, 2.7, gold, 0);
+  return {end,heading};
 }
 
 function point(ctx, [x,y], size, color, ring = 1, outline = color) {
@@ -118,7 +136,7 @@ function point(ctx, [x,y], size, color, ring = 1, outline = color) {
   }
 }
 
-export function createMap(canvas, coastData, textures, overview) {
+export function createMap(canvas, coastData, textures, overview=false) {
   const ctx = canvas.getContext("2d");
   const reference = guideMaps();
   const geo = window.GEO_BASE;
@@ -218,9 +236,20 @@ export function createMap(canvas, coastData, textures, overview) {
     const shot = model.shot, source = previous?.shot || shot;
     const phase = (name)=>animate ? ease(progress(ms,0,SHOT[name])) : 1;
     const local = model.story?.story_id === "guard-modern-sihang";
-    const target = camera(shot,w,h,local);
-    const from = camera(source,w,h,previous?.story?.story_id === "guard-modern-sihang");
+    const target = camera(shot,w,h,local,overview);
+    const from = camera(source,w,h,previous?.story?.story_id === "guard-modern-sihang",overview);
     const cam = moveCamera(from,target,phase("camera"));
+    if(overview&&animate&&model.travelPath?.length>1){
+      const routeIndex=shot.actions.findIndex(a=>a.type==="route"&&a.paths?.length&&!a.water&&!a.compact);
+      const track=tracks?.[routeIndex];
+      if(track){
+        const movement=ease(progress(ms,track.start,track.end));
+        const {end:[lon,lat]}=along(model.travelPath,movement);
+        const glide=Math.min(.17,Math.sin(Math.PI*movement)*.21);
+        cam.x=lerp(cam.x,lon,glide);
+        cam.y=lerp(cam.y,lat,glide);
+      }
+    }
     const project = ([x,y])=>[cam.ax+(x-cam.x)*cam.k*cam.cos, cam.ay-(y-cam.y)*cam.k];
     const scale = cam.scaleWidth*111.195/cam.k;
     const near = scale < 200 || shot.physical_map;
@@ -230,8 +259,15 @@ export function createMap(canvas, coastData, textures, overview) {
     const stages = now !== before && swap < 1
       ? [{chart:before,hero:previous?.hero,alpha:1-swap},{chart:now,hero:model.hero,alpha:swap}]
       : [{chart:now,hero:model.hero,alpha:1}];
-    ctx.fillStyle = ink;
+    ctx.fillStyle = overview ? "#c7d1c8" : ink;
     ctx.fillRect(0,0,w,h);
+    if(overview){
+      ctx.beginPath();
+      for(let y=7;y<h;y+=13)for(let x=(y%3)*11-9;x<w;x+=39){
+        ctx.moveTo(x,y);ctx.quadraticCurveTo(x+5,y-3,x+11,y);
+      }
+      ctx.strokeStyle="#647e7333";ctx.lineWidth=.65;ctx.stroke();
+    }
     if (textures.sea?.complete && textures.sea.naturalWidth) {
       ctx.save(); ctx.globalAlpha=.075; ctx.fillStyle=ctx.createPattern(textures.sea,"repeat"); ctx.fillRect(0,0,w,h); ctx.restore();
     }
@@ -257,7 +293,7 @@ export function createMap(canvas, coastData, textures, overview) {
     physical(cam,w,h,ratio,near,stages,near?0:1,retreat);
     const falloff=ctx.createRadialGradient(cam.ax,cam.ay,Math.min(w,h)*.11,cam.ax,cam.ay,Math.hypot(w,h)*.64);
     falloff.addColorStop(0,"#1C262900");
-    falloff.addColorStop(1,rgba(ink,.48+dark*.52));
+    falloff.addColorStop(1,rgba(ink,(overview ? .16 : .48)+dark*.52));
     ctx.fillStyle=falloff;
     ctx.fillRect(0,0,w,h);
 
@@ -266,19 +302,37 @@ export function createMap(canvas, coastData, textures, overview) {
     const mark=(story, place, alpha, marked=false)=>{
       let xy=project(place.coords);
       const off=place.off_map;
+      if(overview&&off&&model.story&&story!==model.story)return;
       if (off) {
         xy=[Math.max(16,Math.min(w-16,xy[0])),Math.max(100,Math.min(h*.55,xy[1]))];
-        ctx.fillStyle=rgba(gold,.75);
-        ctx.beginPath();ctx.moveTo(xy[0]-4,xy[1]+4);ctx.lineTo(...[xy[0]+4,xy[1]]);ctx.lineTo(xy[0]-4,xy[1]-4);ctx.fill();
+        ctx.fillStyle=overview?red:rgba(gold,.75);
+        const side=overview&&place.coords[0]<cam.x?-1:1;
+        ctx.beginPath();ctx.moveTo(xy[0]-side*4,xy[1]+4);ctx.lineTo(xy[0]+side*5,xy[1]);ctx.lineTo(xy[0]-side*4,xy[1]-4);ctx.fill();
+      } else if(overview && story?.mark) {
+        const [x,y]=xy, radius=marked?4.4:3.1;
+        const color=marks[story.mark].color;
+        ctx.beginPath();
+        if(story.evidence==="legend"){
+          ctx.arc(x,y,radius+1,0,Math.PI*2);
+          ctx.setLineDash([2,2]);ctx.strokeStyle=rgba(color,alpha);
+          ctx.stroke();ctx.setLineDash([]);
+        }else{
+          if(story.mark==="guard"){ctx.moveTo(x,y-radius);ctx.lineTo(x+radius,y);ctx.lineTo(x,y+radius);ctx.lineTo(x-radius,y);ctx.closePath();}
+          else if(story.mark==="travel"){ctx.moveTo(x,y-radius);ctx.lineTo(x+radius,y+radius);ctx.lineTo(x-radius,y+radius);ctx.closePath();}
+          else if(story.mark==="writing")ctx.rect(x-radius*.7,y-radius*.7,radius*1.4,radius*1.4);
+          else ctx.arc(x,y,radius,0,Math.PI*2);
+          ctx.fillStyle=rgba(color,alpha);ctx.fill();
+        }
       } else point(ctx,xy,marked?4:2.4,rgba(red,alpha),0);
       if (xy[0]>=0 && xy[0]<=w && xy[1]>=0 && xy[1]<=h) hits.push({xy,story,place});
     };
     model.dots?.forEach(({story,place},i)=>{
       const p=model.kind==="prologue" && animate ? clamp((ms - i*16)/500) : 1;
       if (model.kind==="prologue" && animate && ms < i*16) return;
-      const alpha=model.kind==="prologue" ? lerp(.91,.21,p) : model.all ? .52 : .26;
+      const alpha=model.kind==="prologue" ? lerp(.91,overview ? .53 : .21,p) : model.all ? .63 : overview ? .49 : .26;
       mark(story,place,alpha,story?.stop);
     });
+    if(overview&&model.story?.event_place.off_map)mark(model.story,model.story.event_place,1,true);
 
     if (model.kind==="shot") {
       for (const [i,action] of shot.actions.entries()) {
@@ -296,13 +350,23 @@ export function createMap(canvas, coastData, textures, overview) {
             if (action.type==="break") {
               coords.slice(1).forEach((end,j)=>trace(ctx,[coords[j],end],1,
                 rgba(red,1-clamp(p*(coords.length-1)-j)),false));
-            } else trace(ctx,coords,p,action.water?"#557879":red,action.approximate,action.water?1.3:2.3,p<1 || action.arrow);
+            } else {
+              trace(ctx,coords,p,action.water?"#557879":red,action.approximate,action.water?1.3:2.3,!overview&&(p<1 || action.arrow));
+              if(overview&&!action.water&&!action.compact&&coords.length>1){
+                model.party?.forEach((role,j)=>{
+                  const advance=p-j*.085;
+                  traveler(along(coords,advance),role,advance,ms,j);
+                });
+              }
+            }
           }
           for (const line of action.remaining || []) trace(ctx,line.map(key=>project(model.scene.places[key].coords)),1,red,true);
           for (const key of action.rings || []) {
             const xy=project(model.scene.places[key].coords);
-            ctx.beginPath();ctx.arc(...xy,22,0,Math.PI*2*p);
-            ctx.strokeStyle=red;ctx.lineWidth=1.4;ctx.stroke();
+            ctx.beginPath();ctx.arc(...xy,overview?lerp(36,16,p):22,0,Math.PI*2*(overview?1:p));
+            ctx.strokeStyle=red;ctx.lineWidth=1.4;
+            if(overview)ctx.setLineDash([3,3]);
+            ctx.stroke();ctx.setLineDash([]);
           }
         } else if (action.type==="light") {
           for (const [j,key] of action.places.entries()) {
@@ -311,7 +375,7 @@ export function createMap(canvas, coastData, textures, overview) {
             const dot=model.module?.type==="dots" ? dotLevel(model.module,key,p) : null;
             const strong=action.state!=="off" && action.state!=="dim";
             const a=dot === null ? (strong ? timing : 1-timing*.79) : .16+dot*.84;
-            const fill=strong || timing < .50 ? red : faint;
+            const fill=strong || timing < .50 ? (overview?marks[model.story?.mark]?.color||red:red) : faint;
             if (action.symbol!=="label") {
               if (action.symbol==="region") {
                 ctx.beginPath();ctx.ellipse(...xy,23,12,0,0,2*Math.PI);
@@ -326,8 +390,45 @@ export function createMap(canvas, coastData, textures, overview) {
         }
       }
     }
+    if(overview&&model.story&&!model.story.event_place.off_map){
+      const place=model.story.event_place;
+      const xy=project(place.coords);
+      if(shot.actions.some(action=>action.type==="light"&&action.places.includes("event"))){
+        ctx.beginPath();ctx.arc(...xy,7+Math.sin(phase("light")*Math.PI)*11,0,Math.PI*2);
+        ctx.strokeStyle=rgba(marks[model.story.mark].color,.60);ctx.lineWidth=.9;ctx.stroke();
+      }
+      if(xy[0]>0&&xy[0]<w&&xy[1]>0&&xy[1]<h)hits.push({xy,story:model.story,place});
+    }
     labels(annotation,w,h);
     return { chart:now.cue, scale, near, hits };
+  }
+
+  function traveler({end:[x,y],heading:[dx,dy]},type,p,ms,index) {
+    const party=textures[type];
+    if(p<.035 || p>.99 || Math.hypot(dx,dy)<2)return;
+    const elapsed=Math.min(ms,2400);
+    const wave=Math.sin(Math.floor(elapsed/85)*.76-index);
+    const scale=type==="letter"?.61:index? .77:1;
+    const height=(type==="ship"?38:49)*scale;
+    const heading=Math.hypot(dx,dy);
+    const formation=index===0?0:index===1?-13:15;
+    const ox=-dy/heading*formation,oy=dx/heading*formation;
+    ctx.save();
+    ctx.globalAlpha=Math.min(1,p*12,(1-p)*15);
+    ctx.translate(x+ox,y+oy+wave*(type==="ship"?1.3:2.6)+4);
+    ctx.scale(dx<0?-1:1,1);
+    ctx.rotate(wave*.045);
+    if(party?.naturalWidth){
+      const width=party.naturalWidth*height/party.naturalHeight;
+      ctx.drawImage(party,-width*.5,-height,width,height);
+    }else{
+      // Generic figure for modern routes. The map does not imply a uniform or likeness.
+      point(ctx,[0,-23],3.9,coastInk,0);
+      trace(ctx,[[0,-18],[0,-10],[3+wave*4,-2]],1,coastInk,false,2.9);
+      trace(ctx,[[0,-10],[-3-wave*4,-3]],1,coastInk,false,2.5);
+      trace(ctx,[[0,-17],[5+wave*2,-13]],1,coastInk,false,2);
+    }
+    ctx.restore();
   }
 
   return { draw, overview };

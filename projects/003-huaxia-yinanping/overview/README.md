@@ -1,0 +1,17 @@
+# 华夏意难平 · 全史地图导览
+
+全史入口为 `docs/003-huaxia-yinanping/yinanping/tour.html`。页面复用 003 原滚动导览的固定地图、讲解卡、底部年代条和 015 SVG 底图。主线从先秦走到当代，分九个时代、34 个主题。每一站先从图上读出变化，再演一个代表故事，最后回到地图说明人受到的影响和下一站要观察的变化。滚动切换地图和讲解，也可从目录跳到任一主题。
+
+每篇故事在主线都有唯一归属。主题目录和地图地点进入故事支线，读者可以查看原有分镜和全文，再回到刚才的地图主线。尾声保留纪念地与四条跨时代的主题回看路线。完整讲述稿见 [地图主线讲述稿](guide-script.md)。
+
+当前主线以文字和地图动画随滚动推进。上一版纸本播放器保留在 `tour-paper.html`，其中的自动主线全长约 22 分钟。原版逐篇有声导览可从主题目录打开，也可访问 `tour-paper.html?mode=stories`。它仍使用 11 条静态普通话音轨，暂停与跳转以音轨时钟为准。宋辽金元 MiniMax 配音样板保留在 `tour-song.html`。
+
+地图读取 015 疆域分镜。年份、锚点和概述取自 `data/tour/`，道路和人物队形是示意。远行使用逐段展开的路线和移动剪影，守城使用围圈，隔绝使用断线，退守沿用原有地图色块变化。民国和当代的部分路线使用通用剪影。
+
+## 资料及验收
+
+- `series-themes.mjs` 用篇目 ID 固定各时代线索的起点。移动线索时先核对该时代的篇目次序。
+- `spine-script.mjs` 是地图主线的讲述稿数据，含 015 底图、代表场面、地图回扣和段间过渡。运行 `node projects/003-huaxia-yinanping/overview/verify-spine.mjs --write-guide` 校验并生成读稿。
+- `overview/catalog.json` 来自故事库中的标题、人物、证据类别、原声和寻迹资料。正文或地图数据更新后，运行 `node projects/003-huaxia-yinanping/overview/prepare-series.mjs` 刷新索引。
+- 运行 `node projects/003-huaxia-yinanping/overview/verify-series.mjs` 核对 252 篇覆盖、时代线索、分镜底图和派生索引。
+- 运行 `node projects/003-huaxia-yinanping/overview/verify-series-audio.mjs` 核对音轨、实际录音时长、字幕与声音覆盖。音轨与配音清单在 `overview/voice/`。改稿后用 `python projects/003-huaxia-yinanping/overview/build_series_audio.py --provider windows` 重新生成。额度可用时，可通过同一制作脚本的 `--provider minimax --cache <缓存目录>` 选项调用原有 MiniMax 配置。旁白和可选原声从现有导览与故事资料派生。

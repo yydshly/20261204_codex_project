@@ -1,4 +1,6 @@
 import { clamp,ease,unitAt } from "./timeline.mjs";
+import {buildDirection,deliveryState,stageAt,symbolFor} from "./direction.mjs";
+import {buildTravel,travelAt} from "./travel.mjs";
 
 const PAPER="#EFE2C2",SEA="#C5D1C7",INK="#39352D",RED="#A44734",PALE="#846D52";
 const lerp=(a,b,x)=>a+(b-a)*x;
@@ -7,13 +9,7 @@ const rgba=(hex,a)=>hex+Math.round(clamp(a)*255).toString(16).padStart(2,"0");
 const VERTICAL_SCALE=1.48;
 const pairs={
   changan:[108.94,34.26],kaifeng:[114.35,34.80],yanyun:[116.40,39.90],
-  suzhou:[120.62,31.30],huangzhou:[114.87,30.45],yangzhou:[119.42,32.39],
-  linan:[120.16,30.25],xiangyang:[112.14,32.04],yashan:[113.13,22.28],
-};
-const silkRoutes={
-  "emotion-hero-zong-ze":[pairs.kaifeng,pairs.yangzhou],
-  "return-yue-fei-withdrawal":[[114.02,33.57],[113.7,33.0],pairs.xiangyang],
-  "guard-medieval-yashan":[pairs.linan,[119.29,26.08],[116.37,23.38],[110.09,20.91],pairs.yashan],
+  suzhou:[120.62,31.30],huangzhou:[114.87,30.45],
 };
 
 function shape(rings,closed=false) {
@@ -61,6 +57,10 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
   const segments=schedule.units;
   const words=reading?.captions||[];
   const wordMap=new Map(segments.map(u=>[u.key,words.filter(w=>w.key===u.key)]));
+  const directions=buildDirection(segments,words);
+  const journeys=buildTravel(segments,words);
+  const continuity=segments.map((_,index)=>deliveryState(segments,index));
+  const costumes=new Map();
   const homes=schedule.stories.map((story,i)=>({...story,position:i}));
   let W=540,H=960,S=1,ratio=2,key="",wide=false;
   let panel=null,hits=[];
@@ -101,10 +101,10 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
   }
   const camera=(coords,k,ax=.535,ay=.47)=>({lon:coords[0],lat:coords[1],k,ax,ay});
   const morph=(a,b,t)=>Object.fromEntries(Object.keys(a).map(k=>[k,lerp(a[k],b[k],t)]));
-  function cameraFor(unit) {
+  function cameraFor(unit,coordOverride) {
     const k=Math.min(W/48,H/56);
     if(unit.kind!=="story") return camera(unit.thread===3?[112,34]:[108,34],k);
-    const center=unit.stories[0].event_place.coords;
+    const center=coordOverride||unit.stories[0].event_place.coords;
     if(unit.level==="C") {
       const selected=unit.stories.map(s=>s.event_place.coords);
       const bounds=[0,1].map(i=>[Math.min(...selected.map(p=>p[i])),Math.max(...selected.map(p=>p[i]))]);
@@ -113,10 +113,27 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
     }
     return camera(center,k*(unit.level==="A"?2.8:2.5),wide?.49:.52,.47);
   }
-  function cameraForClock(index,u,elapsed) {
-    const finish=cameraFor(u);
+  function travelling(unit,clock) {
+    const route=journeys.get(unit.key);
+    return route?travelAt(route,clock):null;
+  }
+  function cameraForTravel(unit,trip) {
+    const follow=trip&&trip.mode!=="letter";
+    const finish=cameraFor(unit,follow?trip.position:null);
+    if(follow&&unit.level==="C") [finish.lon,finish.lat]=trip.position;
+    if(!trip)return finish;
+    const from=trip.points[0].coords;
+    const xy=trip.mode==="letter"?from.map((n,i)=>lerp(n,trip.points.at(-1).coords[i],.48)):
+      from.map((n,i)=>lerp(n,trip.location[i],trip.distance<6?.53:.9));
+    const width=clamp(trip.distance/11,.34,1);
+    const vista=camera(xy,Math.min(W/39,H/56)*(3.1-width),.50,.485);
+    return morph(finish,vista,trip.visibility);
+  }
+  function cameraForClock(index,u,elapsed,trip) {
+    const finish=cameraForTravel(u,trip);
     if(index===0||elapsed>=2050) return finish;
-    const start=cameraFor(segments[index-1]);
+    const prior=segments[index-1];
+    const start=cameraForTravel(prior,travelling(prior,prior.end));
     const far=Math.hypot(finish.lon-start.lon,finish.lat-start.lat)>9 && start.k/finish.k>.55;
     if(!far)return morph(start,finish,range(elapsed,0,2050));
     const bridge=morph(start,finish,.55);
@@ -182,16 +199,88 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
       (5+j*font)*S,font,style==="status"?RED:INK)));
     ctx.restore();
   }
-  function sprite(name,x,y,maxHeight,{width=Infinity,alpha=1,dark=false,fold=1,sway=0}={}) {
+  function sprite(name,x,y,maxHeight,{width=Infinity,alpha=1,dark=false,fold=1,sway=0,face=1}={}) {
     const im=art[name];if(!im||alpha<.01) return;
     const f=Math.min(maxHeight/im.height,width/im.width),w=im.width*f,h=im.height*f;
     ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(sway);
-    ctx.scale(1,Math.max(.045,fold));
+    ctx.scale(face,Math.max(.045,fold));
     if(fold<.93){
       ctx.fillStyle="#42332246";ctx.beginPath();ctx.ellipse(0,1,w*.47,h*.10*(1-fold),0,0,Math.PI*2);ctx.fill();
     }
     if(dark)ctx.filter="grayscale(1) brightness(.33) sepia(.16)";
     ctx.drawImage(im,-w*.5,-h,w,h);ctx.restore();
+  }
+  function costume(role) {
+    const key=role.role+":"+role.tone+":"+role.style;
+    if(costumes.has(key))return costumes.get(key);
+    const source=art["role-"+role.role];
+    const sheet=document.createElement("canvas");
+    sheet.width=source.width;sheet.height=source.height;
+    const render=sheet.getContext("2d");
+    render.filter=role.style==="opponent"?"grayscale(1) brightness(.37)":
+      `hue-rotate(${role.tone}deg) saturate(.86)`;
+    render.drawImage(source,0,0);
+    costumes.set(key,sheet);
+    return sheet;
+  }
+  function puppet(role,x,y,height,face,opacity) {
+    if(role.alpha*opacity<.018)return;
+    const im=costume(role);
+    const width=height*im.width/im.height;
+    ctx.save();ctx.translate(x,y);ctx.scale(face,Math.max(.07,role.fold));
+    ctx.globalAlpha=role.alpha*opacity*(role.style==="memory"?.57:1);
+    if(!role.wrist&&!role.ankles)ctx.drawImage(im,-width/2,-height,width,height);
+    else {
+      // Pivot small parts of the original cutout to suggest the puppet's rods.
+      const cuts=[];
+      if(role.wrist)cuts.push({rect:[width*.02,-height*.59,width*.48,height*.35],angle:role.wrist});
+      if(role.ankles)cuts.push({rect:[-width/2,-height*.24,width,height*.24],angle:role.ankles});
+      const body=new Path2D();body.rect(-width/2,-height,width,height);
+      for(const {rect} of cuts)body.rect(...rect);
+      ctx.save();ctx.clip(body,"evenodd");
+      ctx.drawImage(im,-width/2,-height,width,height);ctx.restore();
+      for(const {rect,angle} of cuts){
+        const [x,y,w]=rect,hinge=x+w*.45;
+        ctx.save();
+        ctx.translate(hinge,y);ctx.rotate(angle);ctx.translate(-hinge,-y);
+        ctx.beginPath();ctx.rect(...rect);ctx.clip();
+        ctx.drawImage(im,-width/2,-height,width,height);ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  function plaque(value,x,y,{tone=INK,size=15,alpha=1,lead=false}={}) {
+    if(alpha<.02)return;
+    ctx.save();ctx.globalAlpha=alpha;
+    ctx.font=`500 ${size*S}px Song,"Microsoft YaHei",serif`;
+    const width=ctx.measureText(value).width+15*S;
+    const h=22*S;
+    ctx.fillStyle=lead?"#F6E5C5":"#F1E6CF";
+    const left=x-width/2;
+    ctx.fillRect(left,y-h/2,width,h);
+    ctx.strokeStyle=lead?RED:"#8B745798";ctx.lineWidth=(lead?1:.6)*S;
+    ctx.strokeRect(left,y-h/2,width,h);
+    if(lead){ctx.fillStyle=RED;ctx.fillRect(left,y-h/2,2.1*S,h);}
+    text(value,x,y+.4*S,size,tone);
+    ctx.restore();
+  }
+  function marker(story,x,y,style="memory",alpha=1) {
+    const {color,kind,glyph}=symbolFor(story);
+    const full=style!=="memory";
+    const r=(full?10.3:4.1)*S;
+    ctx.save();ctx.globalAlpha=alpha*(full?1:.67);
+    ctx.beginPath();
+    if(kind==="guard"){
+      ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();
+    }else if(kind==="writing"){
+      ctx.rect(x-r*.79,y-r*.79,r*1.58,r*1.58);
+    }else if(kind==="travel"){
+      ctx.moveTo(x,y-r);ctx.lineTo(x+r*.92,y+r*.77);ctx.lineTo(x-r*.92,y+r*.77);ctx.closePath();
+    }else ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=full?"#F1E2C5":color;ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=(full?1.4:.75)*S;ctx.stroke();
+    if(full)text(glyph,x,y+(kind==="travel"?1.8:0)*S,10.6,color);
+    ctx.restore();
   }
   function coastCue(mapId,camera,u,p) {
     const dots=pins=>pins.forEach(([point,label],i)=>{
@@ -229,18 +318,16 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
     }
   }
   function memories(index,camera,u) {
-    const completed=new Set(segments.slice(0,index).flatMap(s=>s.stories?.map(story=>story.id)||[]));
+    const completed=new Set(continuity[index].previous.map(story=>story.id));
     for(const s of homes) {
       if(!completed.has(s.id)) continue;
       const [rawX,rawY]=project(camera,s.event_place.coords);
-      const off=2.6*S;const x=rawX+Math.cos(s.position*2.4)*off,y=rawY+Math.sin(s.position*2.4)*off;
+      const off=4.2*S;const x=rawX+Math.cos(s.position*2.4)*off,y=rawY+Math.sin(s.position*2.4)*off;
       if(x<11*S||x>W-11*S||y<20*S||y>H-82*S)continue;
       if(u.kind==="closing"&&s.level!=="C"){
         sprite("role-"+s.cast.role,x,y,21*S,{alpha:s.level==="A"?.75:.54});
         circle(rawX,rawY,1.75*S,RED);
-      }else if(s.level==="C") circle(x,y,2.5*S,"#9E67526D");
-      else if(s.level==="A")circle(x,y,4*S,"#AB68447C","#86574577");
-      else circle(x,y,3.1*S,"#AD61395E");
+      }else marker(s,x,y,"memory",u.thread===s.thread?.91:.5);
       hits.push({x,y,story:s});
     }
   }
@@ -259,104 +346,161 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
     const [x,y]=project(camera,story.event_place.coords);
     const r=(2+3.2*act)*S;
     circle(x,y,r*(2.9-act),rgba(RED,.10*(1-act)));
-    circle(x,y,r,rgba(RED,.86));
+    marker(story,x,y,"focus",act);
     const dx=count>1?(i%2?-1:1)*(22+i*4)*S:22*S;
     const lx=clamp(x+dx,43*S,W-43*S),ly=clamp(y-(25+12*i)*S,150*S,H-180*S);
     line([[x,y],[lx,ly+13*S]],"#83574062",.75);
-    const year=story.brief?.split("，",1)[0]||story.year+"年";
-    slip([year],lx,ly,"year",act,act);
+    const show=story.brief?.split("，",1)[0]||story.year+"年";
+    const label=story.name+" · "+show;
+    const pad=62*S;
+    plaque(label,clamp(lx,pad,W-pad),ly,{size:12,alpha:act,tone:symbolFor(story).color});
     hits.push({x,y,story});
   }
-  function staged(story,camera,u,t) {
+  function journey(story,camera,trip,t) {
+    const {mode,visibility,points,trail,travelers,location}=trip;
+    if(visibility<.02)return;
+    const color=symbolFor(story).color;
+    const projectPoint=point=>project(camera,point);
+    const from=projectPoint(points[0].coords);
+    const head=projectPoint(location);
+    const cycle=Math.floor(t/74)*.72;
+    const boat=mode==="sail";
+    line(points.map(point=>projectPoint(point.coords)),rgba(color,.42*visibility),1.55,[4,5]);
+    line(trail.map(projectPoint),rgba(color,.84*visibility),2,[5,3]);
+    for(const point of [points[0],points.at(-1)]){
+      const [x,y]=projectPoint(point.coords);
+      if(x<53*S||x>W-53*S||y<137*S||y>H-208*S)continue;
+      circle(x,y,3.3*S,rgba(color,visibility*.80));
+      if(Math.hypot(x-head[0],y-head[1])>61*S){
+        plaque(point.name,x,y-17*S,{tone:color,size:13,alpha:visibility});
+      }
+    }
+    travelers.forEach((traveler,index)=>{
+      const [x,y]=projectPoint(traveler.coords);
+      const [before,after]=traveler.direction.map(projectPoint);
+      const dx=after[0]-before[0],dy=after[1]-before[1];
+      const length=Math.hypot(dx,dy)||1;
+      const spread=(index===0?0:index===1?-25:29)*S;
+      const stepBack=mode==="walk"?index*10*S:0;
+      const tx=x-(dy*spread+dx*stepBack)/length;
+      const ty=y+(dx*spread-dy*stepBack)/length;
+      const alpha=visibility*traveler.fade;
+      if(mode==="letter"){
+        const arc=Math.min(38*S,Math.hypot(x-from[0],y-from[1])*.24)*Math.sin(trip.progress*Math.PI);
+        sprite("prop-memorial",x,y-arc-7*S,40*S,{alpha,sway:Math.sin(t/220)*.14});
+      }else if(boat){
+        const tide=Math.sin(t/680-index*.76);
+        line([[tx-dx/length*21*S,ty-dy/length*21*S],[tx-dx/length*5*S,ty-dy/length*5*S]],
+          rgba("#53716E",.45*alpha),1.3,[3,3]);
+        sprite("scenery-ferry",tx,ty+(tide*2+5)*S,(index===0?48:37)*S,
+          {width:(index===0?88:67)*S,alpha,sway:tide*.025,face:dx<0?-1:1});
+      }else if(traveler.figure){
+        const swing=Math.sin(cycle-index*1.25);
+        const role={...traveler.figure,alpha:1,fold:1,wrist:swing*.09,ankles:swing*.18};
+        puppet(role,tx,ty+(swing*2.5+7)*S,(index===0?68:53)*S,dx<0?-1:1,alpha);
+        if(story.id==="li-qingzhao-jinshi"&&traveler.figure.id==="zhao")
+          sprite("prop-chest",tx+(dx<0?11:-11)*S,ty-18*S,20*S,{alpha});
+      }
+    });
+    const pinY=clamp(head[1]+26*S,166*S,H-225*S);
+    const pinX=clamp(head[0],81*S,W-81*S);
+    plaque(trip.title,pinX,pinY,{tone:color,size:16,lead:true,alpha:visibility});
+    text(mode==="letter"?"文书往来示意":"路线示意",pinX,pinY+23*S,12,rgba(INK,visibility),"center",500);
+    hits.push({x:head[0],y:head[1],story});
+  }
+  function staged(story,camera,u,t,trip) {
     const stage=story.cast;
     const a=u.level==="A";
     const elapsed=t-u.start;
-    const motion=range(elapsed,260,1020);
     const ratio=clamp(elapsed/(u.end-u.start));
-    const resolved=range(ratio,.82,.95);
-    const [mapX,mapY]=project(camera,story.event_place.coords);
-    const x=clamp(mapX,W*.30,W*.72),y=clamp(mapY+21*S,H*.30,H*.68);
+    const beat=stageAt(directions.get(story.id),t);
+    const motion=range(elapsed,190,1020);
+    const readable=a&&ratio>.85;
+    const paperAlpha=(1-range(ratio,.86,.97)*.58)*(1-(trip?.visibility??0));
+    const [mapX,mapY]=project(camera,trip&&trip.mode!=="letter"?trip.position:story.event_place.coords);
+    const x=clamp(mapX,W*.49,W*.53),y=clamp(mapY+49*S,H*.47,H*.65);
+    const span=Math.min(W*.245,120*S);
+    const color=symbolFor(story).color;
     hits.push({x:mapX,y:mapY,story});
-    const route=silkRoutes[story.id];
-    if(route&&ratio<.85){
-      const p=route.map(point=>project(camera,point));
-      if(p.length>2||stage.action==="send-muster"){
-        const drawn=[p[0],...p.slice(1).map((end,i)=>p[i].map((v,j)=>lerp(v,end[j],range(ratio,.09+i*.08,.45+i*.08))))];
-        line(drawn,"#8F5D49A8",1.5,[4,4]);
-      }
-    }
-    const readable=a&&ratio>.83;
-    const dim=1-resolved*.65;
+    marker(story,mapX,mapY,"focus",range(elapsed,100,590)*paperAlpha);
     if(stage.effect==="night"||stage.action==="fleet"){
-      const night=stage.effect==="night"?range(elapsed,700,2200):range(ratio,.34,.49);
-      const lit=ctx.createRadialGradient(x,y-80*S,12*S,x,y-55*S,Math.max(W,H)*.61);
-      lit.addColorStop(0,"#3C354100");lit.addColorStop(1,rgba("#243143",night*.69));
+      const night=stage.effect==="night"?range(elapsed,700,2200):range(ratio,.34,.54);
+      const lit=ctx.createRadialGradient(x,y-54*S,15*S,x,y-52*S,Math.max(W,H)*.57);
+      lit.addColorStop(0,"#3C354100");lit.addColorStop(1,rgba("#243143",night*.54*paperAlpha));
       ctx.fillStyle=lit;ctx.fillRect(0,0,W,H);
     }
-    const traveling=["march","leave","sail","withdraw","fleet"].includes(stage.action);
-    const step=Math.floor(elapsed/85),phase=step/6;
-    const gait=traveling?Math.sin(phase)*2*S*range(elapsed,1000,2700):0;
-    const shift=traveling?Math.sin(Math.PI*range(ratio,.16,.84))*24*S:0;
-    const artAlpha=motion*dim*(readable?.62:1);
-    const bed=stage.action==="fleet"?y+12*S:y;
-    const pitch=stage.action==="fleet"?Math.sin(elapsed/830)*.014:0;
-    if(stage.action==="fleet"&&ratio>.58&&ratio<.79){
-      const ring=range(ratio,.67,.75);
-      ctx.globalAlpha=Math.sin(Math.PI*range(ratio,.58,.79));
-      ctx.strokeStyle="#67877B";ctx.lineWidth=1.4*S;
-      ctx.beginPath();ctx.ellipse(x+38*S,y+9*S,11*S+ring*15*S,3*S+ring*4*S,0,0,Math.PI*2);ctx.stroke();
-      ctx.globalAlpha=1;
-    }
-    const sail=stage.action==="fleet"||stage.action==="sail";
-    sprite(stage.scene,x,bed+(sail?gait:0),a?161*S:102*S,{width:a?276*S:178*S,fold:motion,alpha:artAlpha,sway:pitch});
-    if(a||["march","leave","weave","north","sail","send"].includes(stage.action)){
-      const enemy=["north","gate"].includes(stage.action);
-      const side=stage.action==="fleet"?"child":stage.action==="weave"?"woman":stage.action==="leave"?"scholar":"soldier";
-      sprite("role-"+side,x-36*S-shift*.35,y+10*S+(traveling?-gait:0),(a?66:53)*S,
-        {fold:range(elapsed,450,1230),alpha:artAlpha,dark:enemy,sway:traveling?Math.sin(phase+.5)*.035:0});
-    }
-    if(stage.action==="fleet")sprite("role-general",x-69*S,y+7*S,53*S,{fold:motion,alpha:artAlpha});
-    const personGone=stage.action==="fleet"?range(ratio,.58,.66):0;
-    sprite("role-"+stage.role,x+20*S+shift,y+16*S+gait,(a?88:72)*S,
-      {fold:motion,alpha:artAlpha*(1-personGone),sway:traveling?Math.sin(phase)*.036:0});
-    const prop=stage.action==="fleet"&&ratio<.38?"prop-lantern":stage.prop;
-    if(prop){
-      const sending=stage.action.includes("send")||stage.action==="withdraw";
-      const send=clamp((elapsed-2900)%(a?3000:2900)/1200);
-      const prog=sending?ease(Math.max(0,send)):0;
-      const dx=sending?44*S*prog:0,dy=sending?-30*S*prog:0;
-      sprite(prop,x+52*S+shift+dx,y+17*S+dy,(a?31:27)*S,{fold:motion,alpha:artAlpha,sway:prog*.09});
-    }
+    const sailing=stage.action==="fleet"||stage.action==="sail";
+    const tide=sailing?Math.sin(elapsed/850):0;
+    sprite(stage.scene,x,y-16*S+4*S*tide,(a?158:123)*S,{width:(a?373:314)*S,fold:motion,
+      alpha:motion*paperAlpha*.70,sway:tide*.014});
     if(stage.effect&&stage.effect!=="night"){
-      const ag=stage.effect==="rain"?.23:.37;
-      const approach=stage.action==="north"?range(ratio,.21,.75)*16*S:0;
-      const effect=stage.action==="fleet"&&ratio<.36?"sails":stage.effect;
+      const effect=stage.action==="fleet"&&ratio<.35?"sails":stage.effect;
       const backdrop=effect.startsWith("scenery-")?effect:"effect-"+effect;
-      sprite(backdrop,x-59*S+approach+Math.sin(elapsed/900)*3*S,
-        y+16*S+(effect==="waves"?gait*.63:0),87*S,{width:121*S,alpha:ag*artAlpha,dark:effect==="sails"});
+      sprite(backdrop,x-span*.91,y-4*S+(effect==="waves"?tide*2*S:0),86*S,
+        {width:127*S,alpha:paperAlpha*motion*.38,dark:effect==="sails"});
     }
-    if(stage.action==="leave"&&ratio>.51&&ratio<.83) {
-      sprite("prop-book",x-20*S-32*S*range(ratio,.51,.75),y+23*S,24*S,
-        {alpha:artAlpha*(1-range(ratio,.77,.83)),sway:-.12});
+    line([[x-span*1.41,y+5*S],[x+span*1.41,y+5*S]],rgba("#785B45",motion*.46*paperAlpha),.8);
+    const positions=new Map();
+    for(const actor of beat.actors) {
+      const ax=clamp(x+actor.slot*span,36*S,W-36*S);
+      const foot=y+(actor.depth+actor.bob+(actor.pose==="sail"?tide*2:0))*S;
+      const scale=(actor.lead?(a?149:139):(a?120:114))*S*actor.height;
+      const face=actor.heading||(actor.slot>.25?-1:1);
+      puppet(actor,ax,foot,Math.min(scale,actor.role==="rider"?98*S:Infinity),face,paperAlpha);
+      positions.set(actor.id,{ax,foot,face,scale,alpha:actor.alpha});
     }
-    if(stage.action==="weave") {
-      sprite("prop-quilt",x-49*S,y+25*S,26*S,{alpha:artAlpha*.87,fold:range(ratio,.37,.49)});
+    if(beat.prop){
+      const owner=positions.get(beat.prop.owner);
+      const receiver=positions.get(beat.prop.to);
+      if(owner){
+        const progress=receiver?beat.handoff:0;
+        const propX=lerp(owner.ax+owner.face*29*S,receiver?receiver.ax-receiver.face*29*S:owner.ax,progress);
+        const bend=receiver?Math.sin(progress*Math.PI)*23*S:0;
+        const propY=lerp(owner.foot-owner.scale*.33,receiver?receiver.foot-receiver.scale*.32:owner.foot,progress)-bend;
+        if(receiver&&progress>.03&&progress<.97)
+          line([[owner.ax,owner.foot-owner.scale*.32],[propX,propY]],rgba(color,.57*paperAlpha),1,[3,3]);
+        sprite(beat.prop.name,propX,propY,beat.prop.name==="prop-loom"?49*S:28*S,
+          {width:73*S,alpha:owner.alpha*paperAlpha,fold:motion});
+      }
     }
-    if(stage.action==="gate" && ratio>.65){
-      const open=range(ratio,.65,.77);
-      const gap=15*S*open;
-      ctx.fillStyle=rgba("#6D4C35",(1-open)*artAlpha);
-      ctx.fillRect(x-11*S-gap,y-37*S,11*S,29*S);ctx.fillRect(x+gap,y-37*S,11*S,29*S);
-      line([[x-16*S,y-9*S],[x+15*S,y-9*S]],rgba("#F3DFB8",open),2.8);
+    if(stage.action==="gate"&&beat.title==="开城安顿军民"){
+      const step=range(beat.elapsed,170,1120);
+      line([[x-25*S,y-13*S],[x+(18+step*12)*S,y-13*S]],rgba("#F6DFAF",step*paperAlpha),3);
     }
-    const nameY=Math.min(H-156*S,y-102*S);
-    slip([story.name],clamp(x+(a?-104:103)*S,42*S,W-40*S),nameY,"name",dim,range(elapsed,90,690));
-    if(a&&stage.sign&&ratio>.27&&!readable)slip([stage.sign],x+92*S,y-51*S,"status",dim,range(ratio,.27,.31));
+    if(stage.action==="fleet"&&beat.title==="崖山海上"){
+      const wash=range(beat.elapsed,650,1900);
+      if(wash>0){
+        ctx.save();ctx.strokeStyle=rgba("#496B6A",(1-wash)*.56*paperAlpha);ctx.lineWidth=1.15*S;
+        ctx.beginPath();ctx.ellipse(x+span*.57,y+(9+wash*5)*S,(19+wash*17)*S,(3+wash*3)*S,0,0,Math.PI*2);
+        ctx.stroke();ctx.restore();
+      }
+    }
+    if(stage.action==="leave"&&beat.title==="书画散失"){
+      const lost=range(beat.elapsed,380,1560);
+      sprite("prop-book",x-span*.17-lost*26*S,y+12*S,25*S,{alpha:paperAlpha*lost*(1-lost*.56),sway:-.1});
+    }
+    if(!readable){
+      const when=story.brief?.split("，",1)[0]||story.year+"年";
+      let where=story.event_place.name+" · "+when;
+      if(trip?.progress===0&&trip.mode==="sail")where="临安 · 1276年";
+      if(story.id==="return-yue-fei-withdrawal"&&trip.progress>0){
+        where=trip.returning?"临安 · 次年":"南返途中 · 1140年";
+      }
+      if(story.id==="li-qingzhao-jinshi"&&trip.progress>0)where="南迁途中 · "+when;
+      plaque(where,x,y-182*S,{tone:color,size:14,lead:true,alpha:motion*paperAlpha});
+      plaque(beat.title,x,y+55*S,{tone:color,size:16,alpha:Math.max(.18,beat.actors[0]?.fold??motion)*paperAlpha});
+      for(const actor of beat.actors){
+        const at=positions.get(actor.id);
+        if(!at)continue;
+        plaque(actor.name,at.ax,y+26*S,{lead:actor.lead,size:13.5,tone:actor.style==="opponent"?INK:color,
+          alpha:actor.alpha*paperAlpha});
+      }
+    }
     if(readable) {
       const sw=Math.min(W*.45,310*S),sh=sw*.72;
-      const px=clamp(x+(wide?115:30)*S,14*S,W-sw-17*S);
-      const py=clamp(y-sh-96*S,119*S,H-sh-156*S);
-      const p=range(ratio,.83,.9), img=art[stage.panel];
+      const px=clamp(x+(wide?95:24)*S,14*S,W-sw-17*S);
+      const py=clamp(y-sh-130*S,126*S,H-sh-156*S);
+      const p=range(ratio,.85,.915), img=art[stage.panel];
       ctx.save();ctx.globalAlpha=p;
       ctx.fillStyle="#F6E8C9";ctx.fillRect(px-5*S,py-5*S,sw+10*S,sh+39*S);
       ctx.strokeStyle="#7C6750";ctx.lineWidth=.9*S;ctx.strokeRect(px-5*S,py-5*S,sw+10*S,sh+39*S);
@@ -366,7 +510,38 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
       ctx.restore();
       if(p>.72)panel={x:px,y:py,w:sw,h:sh+35*S,story};
     }
+    return {title:beat.title,actors:beat.actors.map(({id,name,pose,lead})=>({id,name,pose,lead}))};
   }
+
+  function itinerary(index,unit,camera,elapsed,p,trip) {
+    const state=continuity[index];
+    if(unit.kind!=="story") return;
+    const story=state.current[0],color=symbolFor(story).color;
+    if(state.prior&&elapsed<2050&&(!trip||trip.visibility<.1)){
+      const a=project(camera,state.prior.event_place.coords);
+      const b=project(camera,trip&&trip.mode!=="letter"?trip.position:story.event_place.coords);
+      const run=range(elapsed,0,1410);
+      const opacity=(1-range(elapsed,1470,2050))*.67;
+      if(Math.hypot(a[0]-b[0],a[1]-b[1])>13*S){
+        const turn=Math.min(27*S,Math.abs(b[0]-a[0])*.18+6*S);
+        const trace=Array.from({length:13},(_,i)=>{
+          const k=i/12*run;
+          return [lerp(a[0],b[0],k),lerp(a[1],b[1],k)-Math.sin(k*Math.PI)*turn];
+        });
+        line(trace,rgba(color,opacity),1.7,[1,5]);
+        const head=trace.at(-1);
+        circle(...head,2.4*S,rgba(color,opacity));
+      }
+    }
+    const label=state.current.length===1?story.name:state.current.map(s=>s.name).join("、");
+    const start=52*S;
+    text(label,W*.60,start+43*S,state.current.length>2?17:23,color,"center",500);
+    const prev=state.prior?.name;
+    const next=state.upcoming?.name;
+    const link=p>.83&&next?"下接 "+next:elapsed<2200&&prev?prev+" → "+story.name:"";
+    if(link)text(link,W*.60,start+66*S,12,PALE,"center",500);
+  }
+
   function wrap(value,maxWidth,size) {
     ctx.font=`${size*S}px Song,"Microsoft YaHei",serif`;
     const lines=[];
@@ -401,7 +576,8 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
     const time=clamp(t,0,schedule.duration-1);
     const {index,unit:u}=unitAt(segments,time);
     const elapsed=time-u.start,p=elapsed/(u.end-u.start);
-    const camera=cameraForClock(index,u,elapsed);
+    const trip=travelling(u,time);
+    const camera=cameraForClock(index,u,elapsed,trip);
     const mapId=u.kind==="era"?chapter.maps[Math.min(chapter.maps.length-1,Math.floor(p*chapter.maps.length))]:
       u.kind==="thread"&&u.thread===3&&p>.52?"huai":u.map;
     hits=[];panel=null;
@@ -409,13 +585,20 @@ export function makePainter(canvas,geo,art,chapter,schedule,reading) {
     ctx.drawImage(flat,0,0,W,H);
     memories(index,camera,u);
     chapterTitle(u,p);
+    itinerary(index,u,camera,elapsed,p,trip);
     if(u.kind==="thread")coastCue(mapId,camera,u,p);
+    let performance=null;
     if(u.kind==="story") {
-      if(u.level==="C")u.stories.forEach((s,i)=>labelStory(s,camera,elapsed,i,u.stories.length));
-      else staged(u.stories[0],camera,u,time);
+      if(u.level==="C"){
+        if(!trip||trip.progress===1)u.stories.forEach((s,i)=>labelStory(s,camera,elapsed,i,u.stories.length));
+      }else performance=staged(u.stories[0],camera,u,time,trip);
+      if(trip)journey(u.stories[0],camera,trip,time);
     }
     const caption=subtitles(u,time,preview);
-    return {unit:u.key,index,mapId,caption,panel,hits,level:u.level,thread:u.thread};
+    const transit=trip&&{progress:trip.progress,location:trip.location,visibility:trip.visibility,
+      positions:trip.travelers.map(s=>s.coords),camera:[camera.lon,camera.lat]};
+    return {unit:u.key,index,mapId,caption,panel,hits,level:u.level,thread:u.thread,performance,transit,
+      previous:continuity[index].prior?.name??null,next:continuity[index].upcoming?.name??null};
   }
   return {render};
 }

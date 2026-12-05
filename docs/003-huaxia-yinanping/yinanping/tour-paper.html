@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1e7d3">
+  <meta name="description" content="沿中国疆域变迁地图，从先秦走到当代，浏览华夏意难平的 252 篇故事。">
+  <title>华夏意难平 · 全史地图导览</title>
+  <link rel="icon" href="../assets/seal.svg">
+  <link rel="stylesheet" href="overview/series.css">
+  <script defer src="../geography/basemap.js"></script>
+  <script defer src="../geography/territory-shapes.js"></script>
+  <script defer src="../geography/territory-neighbor-shapes.js"></script>
+  <script defer src="../geography/estuary-shapes.js"></script>
+  <script defer src="../geography/territory-qin-shapes.js"></script>
+  <script defer src="../geography/territory-era-northern-song-shapes.js"></script>
+  <script defer src="../geography/territory-era-northwest-shapes.js"></script>
+  <script defer src="../geography/territory-chapters.js"></script>
+  <script defer src="../geography/territory-amur-shapes.js"></script>
+  <script defer src="../geography/territory-modern.js"></script>
+  <script defer src="../geography/chapters.js"></script>
+  <script defer src="../geography/territory-events.js"></script>
+  <script defer src="../geography/territory-climate.js"></script>
+  <script defer src="../geography/territory-physical.js"></script>
+  <script defer src="../geography/territory-changes.js"></script>
+  <script defer src="../geography/territory-era-early-shapes.js"></script>
+  <script defer src="../geography/territory-era-early.js"></script>
+  <script defer src="../geography/territory-era-late-shapes.js"></script>
+  <script defer src="../geography/territory-era-late.js"></script>
+  <script defer src="../geography/territory-story.js"></script>
+  <script defer src="../geography/territory-context.js"></script>
+  <script defer src="../geography/territory-visuals.js"></script>
+  <script defer src="../geography/territory-modern-reference.js"></script>
+  <script defer src="../geography/territory-era-northern-song.js"></script>
+  <script defer src="../geography/territory-era-northwest.js"></script>
+  <script defer src="../geography/territory-map.js"></script>
+  <script defer src="../geography/territory-guide-transition-shapes.js"></script>
+  <script defer src="../geography/territory-guide-transition-maps.js"></script>
+  <script defer src="../geography/territory-milestones.js"></script>
+  <script defer src="../geography/territory-postwar.js"></script>
+  <script defer src="../geography/territory-guide-data.js"></script>
+  <script defer src="../geography/territory-guide-context.js"></script>
+  <script defer src="../geography/territory-embed.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="回华夏意难平首页"><span aria-hidden="true" class="seal">華</span>华夏意难平</a>
+    <span class="publication">全史地图导览</span>
+    <div class="masthead-tools">
+      <a class="pilot" id="mode-link" href="?mode=stories">逐篇有声版</a>
+      <button id="basis" type="button">本图依据</button>
+    </div>
+  </header>
+  <main class="atlas" aria-label="全史地图导览" aria-busy="true">
+    <div class="stage">
+      <canvas id="map" aria-label="舆图、故事地点与地图动作"></canvas>
+      <p id="loading" role="status">正在展开舆图…</p>
+      <div class="map-legend" id="legend" aria-label="地图标记"></div>
+      <div class="map-caption" id="atlas-caption"></div>
+      <button type="button" class="off-map" id="off-map" hidden></button>
+    </div>
+    <section class="reader" aria-labelledby="scene-title">
+      <div class="reader-meta"><span id="era"></span><span id="counter"></span></div>
+      <div class="reader-copy" id="copy"></div>
+      <div class="reader-footer">
+        <button id="return-guide" type="button" hidden>返回地图主线</button>
+        <button id="more-story" type="button" hidden>展开代表故事</button>
+        <a id="read-story" hidden>读全文 <span aria-hidden="true">↗</span></a>
+        <button id="catalog" type="button">浏览本段故事</button>
+      </div>
+    </section>
+  </main>
+  <footer class="transport">
+    <div class="control-row">
+      <button class="play" type="button" id="play" disabled><span aria-hidden="true">▶</span> <b>播放主线</b></button>
+      <button class="step" type="button" id="back" aria-label="上一步" disabled>‹</button>
+      <button class="step" type="button" id="next" aria-label="下一步" disabled>›</button>
+      <div class="scrubber">
+        <label class="visually-hidden" for="seek">全史时间轴</label>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="50" disabled>
+        <output id="progress" for="seek"></output>
+      </div>
+      <button id="eras" type="button" disabled>时代 <span aria-hidden="true">⌄</span></button>
+    </div>
+    <p class="voice-status" id="voice-status" role="status" hidden></p>
+    <nav class="era-rail" id="era-rail" aria-label="跳到时代"></nav>
+  </footer>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title"></h2><button type="button" id="dismiss" aria-label="关闭">×</button></header>
+    <div id="sheet-content"></div>
+  </dialog>
+  <noscript>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</noscript>
+  <script defer src="overview/series-entry.js"></script>
+</body>
+</html>

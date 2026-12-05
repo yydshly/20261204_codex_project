@@ -96,6 +96,7 @@
         { opacity: 0, strokeDasharray: "2 14" },
       ], { duration: 1050, easing: "ease-out" }, signal);
     }
+    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action.traveler, signal);
     return project => {
       const coords = points.map(project);
       const [[x, y], [endX, endY]] = coords;
@@ -105,6 +106,39 @@
       line.setAttribute("d", d);
       maskLine?.setAttribute("d", d);
     };
+  }
+
+  function travelers(group, route, kind, signal) {
+    const boat = kind === "boat";
+    const figures = Array.from({ length: boat ? 3 : 2 }, () => {
+      const item = svg(group, "g", { class: "tour-route-traveler", "data-travel": kind });
+      if (boat) svg(item, "path", { d: "M-8,1 H8 L4,5 H-4 Z M0,0 V-7 L5,-2 Z" });
+      else {
+        svg(item, "circle", { cx: 0, cy: -7, r: 2.1 });
+        svg(item, "path", { d: "M0,-5L-1,0M-1,0L-5,4M-1,0L4,3M0,-4L4,-1" });
+      }
+      return item;
+    });
+    const start = performance.now();
+    let handle;
+    function follow(now) {
+      if (signal.aborted) return;
+      const progress = Math.min(1, (now - start) / 2050);
+      if (route.hasAttribute("d")) {
+        const length = route.getTotalLength();
+        figures.forEach((item, i) => {
+          const run = Math.max(0, progress - i * .11);
+          const { x, y } = route.getPointAtLength(run * length);
+          const bob = Math.sin(now / (boat ? 190 : 70) - i) * (boat ? 1 : 1.8);
+          item.setAttribute("transform", "translate(" + x + " " + (y + bob - 3) + ")");
+          item.style.opacity = Math.min(1, run * 10, (1 - progress) * 7);
+        });
+      }
+      if (progress < 1) handle = requestAnimationFrame(follow);
+      else figures.forEach(item => item.remove());
+    }
+    handle = requestAnimationFrame(follow);
+    signal.addEventListener("abort", () => cancelAnimationFrame(handle), { once: true });
   }
 
   function encircle(group, coords, action, signal) {
@@ -201,7 +235,8 @@
         shade.hidden = false;
         animate(shade, [{ opacity: 0 }, { opacity: action.opacity }], { duration: 440 }, signal);
       } else if (action.type === "float") {
-        const text = action.voice ? story.quote.text : action.text;
+        const text = action.voice ? story?.quote?.text : action.text;
+        if (!text) continue;
         quote.textContent = action.voice ? "「" + text + "」" : text;
         if (action.voice && story.quote.by) {
           const cite = document.createElement("cite");

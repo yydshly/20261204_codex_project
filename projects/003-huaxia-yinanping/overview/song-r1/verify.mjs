@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { buildTimeline,unitAt } from "../../../../docs/003-huaxia-yinanping/yinanping/overview/timeline.mjs";
+import {buildDirection,deliveryState,stageAt,symbolFor,symbols} from "../../../../docs/003-huaxia-yinanping/yinanping/overview/direction.mjs";
+import {buildTravel,travelAt} from "../../../../docs/003-huaxia-yinanping/yinanping/overview/travel.mjs";
 
 const guide=new URL("../../../../docs/003-huaxia-yinanping/yinanping/overview/",import.meta.url);
 const read=(url)=>JSON.parse(fs.readFileSync(url,"utf8"));
@@ -62,6 +64,49 @@ for(let i=0;i<units.length;i++){
   if(unit.map)assert(atlas.maps[unit.map]?.groups.length,unit.map);
 }
 assert(chapter.maps.every(id=>atlas.maps[id]?.groups.length));
+const direction=buildDirection(units,voice.captions);
+assert.equal(direction.size,14);
+assert.equal(new Set(stories.map(story=>symbolFor(story).kind)).size,symbols.length);
+for(const [id,beats] of direction){
+  const unit=units.find(scene=>scene.key===id);
+  assert(beats.some(beat=>beat.actors.length>=2),id);
+  beats.forEach((beat,i)=>{
+    assert(beat.start>=unit.start&&beat.start<unit.end&&(!i||beat.start>beats[i-1].start),id);
+    const staged=stageAt(beats,beat.start+1);
+    assert.equal(staged.actors.length,new Set(staged.actors.map(actor=>actor.id)).size,id);
+    if(beat.prop) {
+      assert(staged.actors.some(actor=>actor.id===beat.prop.owner),id);
+      if(beat.prop.to)assert(staged.actors.some(actor=>actor.id===beat.prop.to),id);
+      assert(fs.existsSync(new URL("stage/"+beat.prop.name+".webp",guide)),id);
+    }
+  });
+}
+const caseIndex=units.findIndex(unit=>unit.key==="emotion-treachery-qin-hui");
+assert.equal(deliveryState(units,caseIndex).prior.id,"return-yue-fei-withdrawal");
+const yueBefore=stageAt(direction.get("return-yue-fei-withdrawal"),units[caseIndex-1].start+800).actors.find(actor=>actor.id==="yue");
+const yueAfter=stageAt(direction.get("emotion-treachery-qin-hui"),units[caseIndex].start+800).actors.find(actor=>actor.id==="yue");
+assert.deepEqual([yueBefore.id,yueBefore.role,yueBefore.tone],[yueAfter.id,yueAfter.role,yueAfter.tone]);
+assert.equal(deliveryState(units,units.length-1).previous.length,stories.length);
+const journeys=buildTravel(units,voice.captions);
+assert.equal(journeys.size,5);
+for(const [id,route] of journeys){
+  const unit=units.find(unit=>unit.key===id);
+  assert(route.start>=unit.start&&route.end>route.start&&route.end<unit.end,id);
+  const before=travelAt(route,route.start);
+  const during=travelAt(route,route.start+1300);
+  const after=travelAt(route,unit.end);
+  assert.deepEqual(before.location,route.points[0].coords,id);
+  assert.deepEqual(after.location,route.points.at(-1).coords,id);
+  assert(during.visibility>.5&&during.progress>0&&during.progress<1,id);
+  assert.notDeepEqual(during.location,before.location,id);
+}
+const withdrawal=journeys.get("return-yue-fei-withdrawal");
+const halt=travelAt(withdrawal,withdrawal.hold.from+1000);
+const follow=travelAt(withdrawal,withdrawal.hold.to+1100);
+assert.deepEqual(halt.location,travelAt(withdrawal,withdrawal.hold.to-1).location);
+assert.equal(halt.visibility,0);
+assert(follow.progress>halt.progress);
+assert(follow.travelers.some(row=>row.figure.id==="people"));
 const frames=new URL("frames/",import.meta.url);
 if(process.argv.includes("--frames")){
   const series=fs.readdirSync(frames);
@@ -70,3 +115,5 @@ if(process.argv.includes("--frames")){
   for(const file of ["ipad-thread-3.jpg","ipad-zong-ze.jpg","ipad-yashan.jpg"])assert(series.includes(file));
 }
 console.log("整段样板校验通过：30 篇、5 条线索、31 单元、333 秒，出处年份、音轨与字幕一致。");
+console.log("人物调度校验通过：14 篇出场与旁白对齐，30 篇地图标识齐全，跨篇角色和事件接续一致。");
+console.log("行进校验通过：5 段路线跟随旁白推进，岳飞班师途中停步，百姓随后加入。");

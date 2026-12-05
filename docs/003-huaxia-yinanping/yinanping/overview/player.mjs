@@ -7,10 +7,11 @@ const json=async href=>{
   if(!res.ok)throw Error(href+" "+res.status);
   return res.json();
 };
-const rendering=new URLSearchParams(location.search).has("render");
+const options=new URLSearchParams(location.search);
+const rendering=options.has("render");
 const page=el("map");
-const audio=new Audio(new URL("audio/reading.mp3",import.meta.url));
-audio.preload=rendering?"none":"auto";
+const audio=new Audio();
+let audioReady=null,starting=false;
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const dialog=el("dialog");
 let epoch=0,active=false,frame=0,glide=0,seconds=0;
@@ -48,16 +49,48 @@ function stop(){
   cancelAnimationFrame(frame);
   label();
 }
+function prepareAudio(){
+  if(audioReady)return audioReady;
+  audioReady=fetch(new URL("audio/reading.mp3",import.meta.url)).then(async response=>{
+    if(!response.ok)throw Error("录音："+response.status);
+    // An in-memory track permits accurate seeking on simple local file servers
+    // that return the whole recording instead of supporting byte ranges.
+    const url=URL.createObjectURL(await response.blob());
+    await new Promise((resolve,reject)=>{
+      const clear=()=>{
+        audio.removeEventListener("loadedmetadata",loaded);
+        audio.removeEventListener("error",failed);
+      };
+      const loaded=()=>{clear();resolve();};
+      const failed=()=>{clear();URL.revokeObjectURL(url);reject(Error("无法加载录音"));};
+      audio.addEventListener("loadedmetadata",loaded,{once:true});
+      audio.addEventListener("error",failed,{once:true});
+      audio.src=url;
+    });
+  }).catch(error=>{
+    audioReady=null;
+    throw error;
+  });
+  return audioReady;
+}
 async function playback() {
   if(active){stop();return}
+  if(starting)return;
   cancelAnimationFrame(glide);
   if(seconds>=schedule.duration-500)seconds=0;
-  audio.currentTime=seconds/1000;
-  try{await audio.play()}catch{
+  starting=true;
+  try{
+    await prepareAudio();
+    audio.currentTime=seconds/1000;
+    await audio.play();
+  }catch{
     el("message").hidden=false;
     el("message").textContent="录音暂时无法播放，仍可浏览故事。";
     return;
+  }finally{
+    starting=false;
   }
+  el("message").hidden=true;
   active=true;label();
   const tick=()=>{
     if(!active)return;
@@ -124,7 +157,13 @@ try {
     record.frame(0);
   } else {
     document.querySelector(".controls").hidden=false;
-    apply(150);
+    prepareAudio().catch(()=>{});
+    const direct=schedule.units.findIndex(unit=>unit.stories?.some(story=>story.id===options.get("story")));
+    if(direct<0)apply(150);
+    else {
+      const at=Number(options.get("at"));
+      jump(direct,options.has("at")&&Number.isFinite(at)?at*1000:0,false);
+    }
     window.addEventListener("resize",()=>apply(seconds));
   }
   el("root-play").onclick=playback;
@@ -139,6 +178,8 @@ try {
   audio.onended=()=>{stop();apply(schedule.duration-1);};
   el("source").onclick=()=>open("本图依据",[
     paragraph("海岸、河流、疆界和分镜沿用 015。路线方向、大致走向、人物与船只的数量、阵形均为舞台示意。"),
+    paragraph("菱形「守」标出守御和军政，三角「行」标出迁徙与往返，方形「文」标出文字记忆，圆形「生」标出生活和技艺。浅色标识是已讲故事，点开可读简介。"),
+    paragraph("短点线串接导览中的前后故事。长虚线串起史料或已有导览所记的地点，随人物、船队和奏书展开。沿途连线和小人的队形只表示大致走向。"),
     paragraph("古舆图的纸纹与布景独立呈现。布景和画格使用皮影或水墨画法，故事与年代取自意难平资料。"),
     paragraph("梁祝与窦娥按条目中的传说和剧本讲述。"),
   ]);

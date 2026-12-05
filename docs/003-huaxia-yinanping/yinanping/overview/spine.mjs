@@ -1,0 +1,115 @@
+import {clamp} from "./timeline.mjs";
+import {moments,openings} from "./spine-script.mjs";
+
+const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
+const dot=story=>({story,place:story.event_place});
+
+const namedPlaces={
+  "emotion-hero-wu-zixu":["wu","yue","qi"],
+  "civilian-qin-family-letter":["huaiyang","anlu"],
+  "emotion-fl-yuan-guangting":["changan","yizhou","beiting","anxi"],
+  "city-changshan":["suiyang","linhuai"],
+  "emotion-ed-bazi-army":["yancheng","hanshui"],
+  "emotion-fl-yu-jie":["linan","leizhou","yashan"],
+};
+
+function overviewShot(maps,group,feature,text,scenePlaces) {
+  const sample=[group.stories[0],feature.story,group.stories.at(-1)];
+  const named=(namedPlaces[group.id]||[]).flatMap(key=>scenePlaces?.[key]?[[key,scenePlaces[key]]]:[]);
+  const pins=[...new Set(sample)].filter(story=>!story.event_place.off_map)
+    .map(story=>[story.story_id,story.event_place]);
+  const anchors=Object.fromEntries(named.length?named:pins.filter(([,place],i)=>pins.findIndex(([,other])=>other.name===place.name)===i));
+  const coords=Object.values(anchors).map(place=>place.coords);
+  const limits=[0,1].map(axis=>{
+    const extent=coords.map(point=>point[axis]);
+    return [Math.min(...extent),Math.max(...extent)];
+  });
+  const range=Math.max(...limits.map(([a,b])=>b-a));
+  return {
+    map:maps[0],next_map:maps[1],cutAfter:3500,
+    afterCaption:group.id==="emotion-fl-yuan-guangting"?"800 年例为格局参照｜三城坚守见故事":"",
+    camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
+    actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
+    scene:{places:anchors},narration:text,
+    time:READ(text,7200,13100),
+  };
+}
+
+function split(library) {
+  const groups=[],forStory=new Map();
+  let group;
+  for(const unit of library.units){
+    if(unit.kind==="thread"){
+      const id=unit.key.slice(0,-"-thread".length);
+      const plan=moments[id];
+      if(!plan)throw new Error("主题缺少地图讲述："+id);
+      group={...plan,id,chapter:unit.chapter,theme:unit.theme,stories:[]};
+      groups.push(group);
+    }else if(unit.story){
+      group.stories.push(unit.story);
+      forStory.set(unit.key,group);
+    }
+  }
+  return {groups,forStory};
+}
+
+export function buildSpine(library) {
+  const {groups,forStory}=split(library);
+  const units=[],frames=[];
+  let duration=0;
+  function add(unit,shots) {
+    const info={...unit,index:units.length,start:duration};
+    info.frames=shots.map((shot,order)=>{
+      const frame={unit:info,order,index:frames.length,start:duration,end:duration+shot.time,shot};
+      frames.push(frame);
+      duration=frame.end;
+      return frame;
+    });
+    info.end=duration;
+    units.push(info);
+    return info;
+  }
+  const intro=library.units[0];
+  add(intro,[{...intro.frames[0].shot,time:9500}]);
+  let number=0;
+  for(const chapter of library.chapters.filter(chapter=>chapter.eras)){
+    const original=library.units.find(unit=>unit.key===chapter.id);
+    add({...original,opening:openings[chapter.id]},[{...original.frames[0].shot,time:11500}]);
+    const seen=[];
+    for(const group of groups.filter(row=>row.chapter.id===chapter.id)){
+      group.number=++number;
+      const feature=library.byStory.get(group.story);
+      if(!feature||forStory.get(feature.key)!==group)throw new Error("代表故事须在本主题内："+group.id);
+      const pins=group.stories.map(dot);
+      const nextDots=[...seen,...pins];
+      const overview=overviewShot(group.maps,group,feature,group.mapLine,feature.frames[0].shot.scene?.places);
+      group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
+      const chosen=group.shots.length?group.shots.map(number=>feature.frames[number-1]):feature.frames.slice(0,1);
+      if(chosen.some(frame=>!frame))throw new Error("代表故事缺少分镜："+group.id);
+      add({...feature,kind:"feature",group,dots:nextDots},chosen.map(frame=>({
+        ...frame.shot,time:Math.max(4700,frame.shot.time),originalOrder:frame.order,
+      })));
+      add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},
+        [{...overview,map:group.maps.at(-1),next_map:null,narration:group.turn,
+          time:READ(group.turn+group.link,8500,15000)}]);
+      seen.push(...pins);
+    }
+    const originalEnd=library.units.find(unit=>unit.key===chapter.id+"-end");
+    add({...originalEnd,opening:openings[chapter.id],dots:seen},
+      [{...originalEnd.frames[0].shot,time:9500}]);
+  }
+  const end=library.units.at(-1);
+  add(end,[{...end.frames[0].shot,time:11000}]);
+  return {units,frames,duration,chapters:library.chapters,ordered:library.ordered,
+    byStory:library.byStory,groups,forStory};
+}
+
+export function storyBranch(library,guide,id) {
+  const story=library.byStory.get(id);
+  const group=guide.forStory.get(id);
+  const unit={...story,group,dots:group.stories.map(dot),start:0,index:0};
+  unit.frames=story.frames.map((frame,index)=>({...frame,unit,index,
+    start:frame.start-story.start,end:frame.end-story.start}));
+  unit.end=story.end-story.start;
+  return {frames:unit.frames,duration:unit.end};
+}

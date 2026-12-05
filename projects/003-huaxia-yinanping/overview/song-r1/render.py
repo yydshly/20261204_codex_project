@@ -100,10 +100,9 @@ def encode_slice(url,frames,start,end,clip):
     print(f"{start:03d}–{end:03d}s",flush=True)
 
 
-def full_sample(url,output,max_workers):
+def full_sample(url,output,max_workers,proof):
     output.parent.mkdir(parents=True,exist_ok=True)
-    proof=HERE/"frames"
-    proof.mkdir(exist_ok=True)
+    proof.mkdir(parents=True,exist_ok=True)
     artwork(url,proof)
     with tempfile.TemporaryDirectory(prefix="huaxia-overview-video-") as temp:
         folder=Path(temp)
@@ -128,6 +127,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--video",type=Path)
     ap.add_argument("--proof",type=Path)
+    ap.add_argument("--frames-dir",type=Path,default=HERE/"frames")
     ap.add_argument("--workers",type=int,default=5)
     ap.add_argument("--probe",type=Path)
     args=ap.parse_args()
@@ -143,7 +143,7 @@ def main():
             args.probe.mkdir(parents=True,exist_ok=True)
             encode_slice(url,args.probe,0,2,args.probe/"probe.mp4")
         if args.video:
-            full_sample(url,args.video,args.workers)
+            full_sample(url,args.video,args.workers,args.frames_dir)
     finally:
         server.shutdown()
 

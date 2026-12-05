@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#213e36">
-  <meta name="description" content="沿华夏历史时间线，在地图上浅读 252 个意难平故事。">
+  <meta name="description" content="沿 015 中国疆域变迁的地图，从先秦走到当代，阅读 34 个主题和 252 条故事支线。">
   <title>地图导览 · 华夏意难平</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=3">
+  <link rel="stylesheet" href="tour.css?v=map-guide">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=2"></script>
-  <script defer src="tour.js?v=3"></script>
+  <script defer src="tour-scenes.js?v=map-guide"></script>
+  <script defer src="tour.js?v=map-guide"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -75,6 +75,7 @@
           </div>
           <div id="tour-inset" class="tour-inset stage-canvas" hidden></div>
           <p id="tour-preview"></p>
+          <button id="tour-open-story" type="button">打开故事支线</button>
           <a id="tour-full-story" href="index.html">阅读全文 →</a>
         </aside>
       </div>
@@ -85,8 +86,15 @@
     </div>
   </main>
   <nav class="tour-timeline" aria-label="导览时间线">
-    <div id="tour-current" class="tour-current"></div>
+    <div class="tour-timeline-row">
+      <div id="tour-current" class="tour-current"></div>
+      <button id="tour-contents" type="button" disabled>主题目录</button>
+    </div>
     <ol id="tour-ticks"></ol>
   </nav>
+  <dialog id="tour-dialog" class="tour-dialog" aria-labelledby="tour-dialog-title">
+    <header><h2 id="tour-dialog-title"></h2><button id="tour-dialog-close" type="button" aria-label="关闭">×</button></header>
+    <div id="tour-dialog-body"></div>
+  </dialog>
 </body>
 </html>
