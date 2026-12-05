@@ -6,6 +6,7 @@
   const shade = document.getElementById("tour-shade");
   const comparison = document.getElementById("tour-compare");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const svgDefs = document.createElementNS(ns, "defs");
   let pathId = 0;
 
   function svg(parent, tag, attributes = {}) {
@@ -31,6 +32,7 @@
 
   function clear() {
     ink.replaceChildren();
+    svgDefs.replaceChildren();
     quote.replaceChildren();
     hide(quote);
     hide(note);
@@ -72,11 +74,14 @@
 
   function line(group, points, action, signal, remaining = false) {
     const dashed = action.approximate || remaining;
-    const line = svg(group, "path", { class: "tour-scene-route" + (dashed ? " is-approximate" : "") });
+    const line = svg(group, "path", {
+      class: "tour-scene-route" + (dashed ? " is-approximate" : "") + (action.water ? " is-water" : ""),
+    });
+    if (action.arrow) line.setAttribute("marker-end", "url(#tour-scene-arrow)");
     let maskLine;
     if (action.type === "route" && !motion.matches) {
       const id = "tour-route-reveal-" + ++pathId;
-      const mask = svg(group, "mask", { id, maskUnits: "userSpaceOnUse", x: "-100%", y: "-100%", width: "300%", height: "300%" });
+      const mask = svg(svgDefs, "mask", { id, maskUnits: "userSpaceOnUse", x: "-100%", y: "-100%", width: "300%", height: "300%" });
       maskLine = svg(mask, "path", {
         pathLength: 1, fill: "none", stroke: "white", "stroke-width": action.compact ? 14 : 20,
         "stroke-dasharray": "1 1",
@@ -102,12 +107,49 @@
     };
   }
 
+  function encircle(group, coords, action, signal) {
+    const loop = svg(group, "circle", { class: "tour-scene-loop", r: 23, pathLength: 1 });
+    animate(loop, [
+      { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: .95 },
+    ], { duration: 620, fill: "backwards" }, signal);
+    if (action.pulse) {
+      // Alarm waves move across the map while the point stays anchored.
+      const wave = svg(group, "circle", { class: "tour-scene-loop is-wave", r: 23 });
+      animate(wave, [
+        { scale: ".55", opacity: .9 }, { scale: "1.9", opacity: 0 },
+      ], { duration: 1500, iterations: 3, fill: "forwards" }, signal);
+      return project => {
+        const [x, y] = project(coords);
+        for (const item of [loop, wave]) {
+          item.setAttribute("cx", x);
+          item.setAttribute("cy", y);
+        }
+      };
+    }
+    return project => {
+      const [x, y] = project(coords);
+      loop.setAttribute("cx", x);
+      loop.setAttribute("cy", y);
+    };
+  }
+
   function place(group, site, action, index, signal) {
     const state = action.state || "on";
     const mark = svg(group, "g", { class: "tour-scene-point", "data-light": state });
     const bulb = svg(mark, "g", { class: "tour-scene-bulb" });
-    svg(bulb, "circle", { r: site.name ? 8 : 4.4, class: "tour-scene-halo" });
-    svg(bulb, "circle", { r: site.name ? 3.6 : 2.5, class: "tour-scene-dot" });
+    if (action.symbol === "region") {
+      svg(bulb, "ellipse", { rx: 25, ry: 14, class: "tour-scene-region" });
+    } else {
+      svg(bulb, "circle", { r: site.name ? 8 : 4.4, class: "tour-scene-halo" });
+      svg(bulb, "circle", { r: site.name ? 3.6 : 2.5, class: "tour-scene-dot" });
+    }
+    if (action.symbol === "flag") svg(bulb, "path", {
+      d: "M0,-1 V-23 Q6,-27 16,-23 V-15 Q6,-19 0,-15 Z", class: "tour-scene-symbol",
+    });
+    if (action.symbol === "letter") {
+      svg(bulb, "rect", { x: -8, y: -6, width: 16, height: 12, rx: 2, class: "tour-scene-symbol" });
+      svg(bulb, "path", { d: "M-7,-4 L0,0 L7,-4", class: "tour-scene-envelope" });
+    }
     const label = site.name ? svg(mark, "text", { "text-anchor": "start" }) : null;
     if (label) label.textContent = site.name;
     const finalOpacity = state === "off" ? .16 : state === "dim" ? .34 : 1;
@@ -135,6 +177,12 @@
   }
 
   function render(scene, shot, story, atlas, signal) {
+    ink.append(svgDefs);
+    const arrow = svg(svgDefs, "marker", {
+      id: "tour-scene-arrow", viewBox: "0 0 10 10", refX: 13, refY: 5,
+      markerWidth: 4, markerHeight: 4, orient: "auto",
+    });
+    svg(arrow, "path", { d: "M0,0 L10,5 L0,10 Z", class: "tour-scene-arrowhead" });
     const lines = svg(ink, "g"), points = svg(ink, "g");
     const updates = [], sites = [];
     if (shot.caption) {
@@ -145,15 +193,16 @@
       if (action.type === "light") {
         action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, signal)));
       } else if (action.type === "route" || action.type === "break") {
-        for (const path of action.paths) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal));
+        for (const path of action.paths || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal));
         for (const path of action.remaining || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal, true));
+        for (const id of action.rings || []) updates.push(encircle(lines, scene.places[id].coords, action, signal));
       } else if (action.type === "shade") {
         shade.style.opacity = action.opacity;
         shade.hidden = false;
         animate(shade, [{ opacity: 0 }, { opacity: action.opacity }], { duration: 440 }, signal);
       } else if (action.type === "float") {
         const text = action.voice ? story.quote.text : action.text;
-        quote.textContent = "「" + text + "」";
+        quote.textContent = action.voice ? "「" + text + "」" : text;
         if (action.voice && story.quote.by) {
           const cite = document.createElement("cite");
           cite.textContent = story.quote.by;
@@ -167,6 +216,9 @@
         if (action.hold) animate(quote, [
           { boxShadow: "0 4px 22px #debf8340" }, { boxShadow: "0 4px 22px #1728235c" },
         ], { duration: action.hold, delay: 800 }, signal);
+        if (action.repeat) animate(quote, [
+          { opacity: .25 }, { opacity: 1, offset: .34 }, { opacity: .75 },
+        ], { duration: 680, delay: 800, iterations: action.repeat }, signal);
       } else if (action.type === "recede") {
         territory(action, shot, atlas, signal);
       }

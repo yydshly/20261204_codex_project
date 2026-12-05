@@ -31,6 +31,9 @@ function checkMap(frame, label) {
   assert([undefined, "baseline", "result"].includes(frame.edition), label + " 底图版本无效");
   if (frame.edition === "baseline") assert(cue.baseline, label + " 缺少 015 底图旧例");
   if (frame.edition === "result") assert(cue.year || cue.transition, label + " 缺少 015 底图结果");
+  if (frame.segment !== undefined) {
+    assert(!frame.edition && Number.isInteger(frame.segment) && cue.segments?.[frame.segment], label + " 找不到 015 分镜分步");
+  }
 }
 
 async function verify() {
@@ -38,7 +41,7 @@ async function verify() {
   const { stories } = await import("./audit/audit-data.mjs");
   const archive = new Map(stories.map(story => [story.id, story.emotion]));
   const seen = new Set();
-  let shots = 0, voices = 0;
+  let shots = 0, voices = 0, verbatim = 0;
   for (const scene of scenes) {
     const id = scene.story_id;
     const story = archive.get(id);
@@ -55,9 +58,12 @@ async function verify() {
       const label = id + " 第 " + (index + 1) + " 镜";
       shots++;
       checkMap(shot, label);
+      if (shot.next_map) checkMap({ map: shot.next_map }, label);
       assert(!Object.hasOwn(shot, "quote") && !Object.hasOwn(shot, "voice"), label + " 原声从故事库加载");
       assert(shot.narration?.trim() && shot.actions?.length, label + " 缺少旁白或动作");
-      assert([...shot.narration].length <= 40, label + " 旁白超过 40 字");
+      const count = [...shot.narration].length;
+      if (shot.verbatim === true && count > 40) verbatim++;
+      else assert(count <= 40, label + " 旁白超过 40 字");
       const { center, zoom } = shot.camera;
       assert(Number.isFinite(zoom) && zoom >= 1, label + " 缩放无效");
       if (center) inside(center, label);
@@ -69,9 +75,11 @@ async function verify() {
         if (type === "light") {
           assert(action.places?.length && action.places.every(key => places.has(key)), label + " 光点找不到坐标");
           assert([undefined, "on", "dim", "off"].includes(action.state), label + " 光点状态无效");
+          assert([undefined, "flag", "letter", "region"].includes(action.symbol), label + " 光点符号无效");
         } else if (type === "route" || type === "break") {
-          assert(action.paths?.length, label + " 缺少路线");
-          for (const line of [...action.paths, ...(action.remaining ?? [])]) {
+          assert(action.paths?.length || action.rings?.length, label + " 缺少路线或标记");
+          if (action.rings) assert(type === "route" && action.rings.every(key => places.has(key)), label + " 标记找不到坐标");
+          for (const line of [...(action.paths ?? []), ...(action.remaining ?? [])]) {
             assert(line.length >= 2 && line.every(key => places.has(key)), label + " 路线找不到坐标");
             if (action.arc) assert.equal(line.length, 2, label + " 示意弧线只用起终点");
           }
@@ -95,7 +103,8 @@ async function verify() {
   }
   assert.deepEqual(seen, required, "场景未覆盖本阶段所有停靠");
   console.log("场景校验通过：" + seen.size + "/" + stops.length + " 个停靠场景，" +
-    shots + " 个镜头，" + voices + " 则原声取自故事库。");
+    shots + " 个镜头，" + voices + " 则原声取自故事库。" +
+    (verbatim ? " " + verbatim + " 镜旁白超过 40 字并保留供稿原句。" : ""));
 }
 verify().catch(error => {
   console.error(error.message);

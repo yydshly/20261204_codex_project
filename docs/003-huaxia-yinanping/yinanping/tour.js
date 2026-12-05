@@ -361,7 +361,7 @@
     if (chapterChanged) updateTimeline(chapter, kind);
     const map = shot?.map || story?.map_id || (kind === "closing" ? chapter.maps.at(-1) : chapter.lead_in_map || chapter.maps[0]);
     const focus = overview ? undefined : shot ? shot.camera.center : story?.layer === "map" ? story.event_place.coords : undefined;
-    await placeMap(map, signal, { focus, zoom: shot?.camera.zoom, edition: shot?.edition,
+    await placeMap(map, signal, { focus, zoom: shot?.camera.zoom, edition: shot?.edition, segment: shot?.segment,
       fade: !shot?.actions.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
     if (chapter.eras) {
@@ -378,6 +378,10 @@
       }
     }
     if (!signal.aborted) sheet.dataset.ready = "true";
+    if (shot?.next_map && !overview) {
+      await delay(1100, signal);
+      if (!signal.aborted) await placeMap(shot.next_map, signal, { focus, zoom: shot.camera.zoom });
+    }
   }
 
   function updateTimeline(chapter, kind) {

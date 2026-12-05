@@ -43,8 +43,9 @@
     return palettePromise;
   }
 
-  function displayMap(cue, chapter, edition) {
-    const change = edition === "baseline" ? cue.baseline
+  function displayMap(cue, chapter, edition, segment) {
+    const change = segment !== undefined ? cue.segments?.[segment]?.transition || cue.transition
+      : edition === "baseline" ? cue.baseline
       : edition === "result" ? cue.transition : cue.segments?.[0]?.transition || cue.transition;
     const transition = window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
       window.TERRITORY_GUIDE_TRANSITION_MAPS?.[change];
@@ -95,11 +96,11 @@
       focus[0] + halfWidth, focus[1] + halfHeight,
     ] : bounds;
     const state = containers.get(host) || create(host);
-    const changed = state.id && (state.id !== cueId || state.edition !== options.edition);
+    const changed = state.id && (state.id !== cueId || state.edition !== options.edition || state.segment !== options.segment);
     const animate = !motion.matches && !options.instant;
     if (changed && animate && options.fade !== false) fade(state);
     else if (!animate || changed) state.fade?.remove();
-    const { map, decoration } = displayMap(cue, chapter, options.edition);
+    const { map, decoration } = displayMap(cue, chapter, options.edition, options.segment);
     const physical = window.GEO_BASE.rivers.map(river => ({ coordinates: river.path, kind: "river", label: "" }));
     window.drawTerritoryMap({
       ...chapter, bounds: view, assetBase: directory.href, detailCoast: Boolean(focus),
@@ -111,6 +112,7 @@
     });
     state.id = cueId;
     state.edition = options.edition;
+    state.segment = options.segment;
     state.focus = focus;
     return { svg: state.svg, bounds: full };
   };

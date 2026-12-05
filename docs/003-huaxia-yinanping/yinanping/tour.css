@@ -133,6 +133,13 @@
   filter: drop-shadow(0 0 1.5px #fff4d4) drop-shadow(0 0 1px #fff4d4);
 }
 .tour-scene-route.is-approximate { stroke-dasharray: 5 6; }
+.tour-scene-route.is-water { stroke: #407a99; stroke-width: 5; }
+.tour-scene-arrowhead { fill: #8e3f27; }
+.tour-scene-loop { fill: none; stroke: #8e3f27; stroke-width: 2; stroke-dasharray: .09 .055; }
+.tour-scene-loop.is-wave { transform-box: fill-box; transform-origin: center; stroke-dasharray: none; opacity: .5; }
+.tour-scene-region { fill: #fff4d457; stroke: #a64c28; stroke-dasharray: 4 4; }
+.tour-scene-symbol { fill: #9a4128; stroke: #fff4d4; stroke-width: 1.5; }
+.tour-scene-envelope { fill: none; stroke: #fff4d4; stroke-width: 1.2; }
 .tour-scene-dot { fill: #8e3f27; stroke: #fff4d4; stroke-width: 2.1; }
 .tour-scene-halo { fill: #fff4d470; stroke: #a64c28; stroke-width: 1.2; }
 .tour-scene-point text {
