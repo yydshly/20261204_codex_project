@@ -1,0 +1,144 @@
+{
+  "images": [
+    {
+      "id": "atlas-a",
+      "purpose": "序章暖宣纸古舆图",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/atlas-a.webp",
+      "transparent": false,
+      "reference": "hero/references/prologue-a.png",
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nUse this reference's precise coast map composition with China central and sea at right/lower. A refined coordinate-aware hand-painted Song-era atlas on warm aged ivory, generous empty ivory at the upper left and above center; folds and very subtle natural fibers; scattered exquisite miniature horizontal ink mountains and river valleys, tiny faded antiqued brush wave rows in pale blue-green water, irregular China interior lightly stained in faded brick cinnabar across hills. No other drawn borders, fixed coast, no typography or stamps. Continuous edge-to-edge composition, tall 9:16."
+    },
+    {
+      "id": "atlas-b",
+      "purpose": "序章青墨古舆图",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/atlas-b.webp",
+      "transparent": false,
+      "reference": "hero/references/prologue-a.png",
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nTrace the given exact geographic coast and use exact same layout, paint an inspired, restrained collectible ancient Song map on colder pale celadon cream xuan. Refined ink mountains in long scattered dark gray-green dry-brush ridges, form the strongest paintings in the lower half of the true mainland. Extremely delicate transverse ink wave lines around the East China Sea. Very light ink grain and washes, faint diluted cinnabar inside mainland. Upper-left to mid-left breathing space for separate lettering. Color distinctly cooler and smokier, paper without any border. Full bleed, tall 9:16."
+    },
+    {
+      "id": "figures-song",
+      "purpose": "角色设计稿与全景小人 · 宋代",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/figures-song.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nA production sprite sheet of exactly six separate Chinese SONG-era colored translucent leather shadow puppets, on a truly transparent alpha background. Precise positions with wide empty separation: THREE columns, TWO rows, left to right: top GENERAL with armor and crimson belt, infantry SOLDIER with vermilion ochre helmet and spear held upright, SCHOLAR in malachite robe and scholar's folded cap. Bottom: WOMAN in blue and apricot robes with tall bun, CHILD in carmine and golden ochre short robe, MOUNTED MESSENGER on a side-view dark umber horse in lapis robe, both fully visible. Show each entire figure in right-facing SIDE PROFILE at rest. Dark carved outlines, deep red ochre cobalt teal translucent leather panels with fine perforated florals and reticulation, evident joint pin details, NO facial features, blank dark head contours. Do not connect any figures. Grid cells occupy equal 1/3 width ×1/2 height with each figure centered in its cell with at least 8% margin. No lettering, captions, banners, border, paper, floor, background, texture behind puppets. Wide rectangular asset."
+    },
+    {
+      "id": "figures-modern",
+      "purpose": "角色设计稿与全景小人 · 近现代",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/figures-modern.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nA production sprite sheet of exactly six separate colored translucent Chinese leather shadow puppets in 20th century period dress on truly transparent alpha. Precise positions with wide empty separation: THREE columns, TWO rows, LTR top: general in stand-collar military coat with brim cap blue/ochre (NO badges), soldier in khaki puttees and cloth cap holding long rifle vertically with no use, scholar in blue-gray Zhongshan tunic and short hair holding a closed book. Bottom: woman in indigo and warm persimmon modest early twentieth-century stand-collar jacket with long plain skirt, a young pupil with brick red scarf and slate shorts, one mounted courier in cloth field cap on a side-view brown horse, no insignia. All entire figures right-facing SIDE PROFILE at rest at equal scale, with clear segmented joints, fine carved openwork in translucent leather. Blank head contours, NO eyes, NO mouth, NO identifiable face. Each centered in its cell of an equal 3×2 grid with tidy margins. No border, paper, scene or textiles in the background, no lettering, logos, flags, inscriptions. Wide rectangular asset."
+    },
+    {
+      "id": "gate-rocks",
+      "purpose": "崖门两侧山体透明剪景",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/gate-rocks.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nTrue transparent background. One wide atlas of exactly two completely separate misty rocky cliff cutouts with large blank transparent gutter between them (no contact). Left cliffs on left facing right and right headland on right facing left. Chinese Song ink brush painterly silhouette with blue-black ink/coarse stroke, pale veins of rock and a little faded indigo wash at the lower foot, intended around a night water gap. No water, no horizon, no light, no boats, no text. Horizontal, both cliffs fully within boundaries, true alpha."
+    },
+    {
+      "id": "ya-boats-a",
+      "purpose": "崖山 · 夜 · A版船阵透明景片",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/ya-boats-a.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nIsolated wide FLOATING BATTLE FLEET puppet stage prop, historical southern Chinese wooden war junks at the end of the Song, forming one compact mass of roughly eleven to fourteen sizable distinct hulls lashed gunwale-to-gunwale with curving natural hemp ropes, touching at their bows or sterns. Viewed from slightly elevated shore, 3/4 view. An elongated U or staggered interconnected fleet cluster, organic overlapping dark indigo covers and cream ghost outlines from brush ink. No perfectly geometric connecting lines, visibly the rope binds wooden ships. A single warm amber lantern hangs on the central wider command junk; no other light sources. Ships dark charcoal indigo, bronze brown, moonlit grey-blue, painted traditional ink and mineral wash; expressive, high detail laced ropes, sails furled, empty decks, no people, no flags. Only ships and ropes, truly TRANSPARENT background outside the prop, no water/sky/land or paper matte. Wide silhouette, no cut-off masts and no readable writing."
+    },
+    {
+      "id": "ya-boats-b",
+      "purpose": "崖山 · 夜 · B版船阵透明景片",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/ya-boats-b.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nIsolated fleet cutout for a night maritime Chinese ink painting: roughly twelve substantial medieval wooden southern Chinese junks with long broad dark hulls connected by visibly thick and gently sagging hemp hawsers from bow to stern and gunwale to gunwale, staggered diagonal raft of ships angled from lower-left to upper-right. Central royal junk is low but wider and only it carries a small hanging brilliant ochre amber lantern shining on the adjacent rope. The rest of the fleet silhouettes charcoal-indigo with silvery rough brush rims and furled rigging. No flags, no people, no violence. Painterly opaque and translucent ink/watercolor paper feeling on SHIPS ONLY. Truly transparent alpha around the complete ship cluster, NOT a scene: no water, foam, sky, scenery, background rectangle. Entire compact grouping fits wide image edges, margin around silhouettes."
+    },
+    {
+      "id": "ya-support",
+      "purpose": "崖山船阵后排的三艘无灯辅助船",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/ya-support.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nTrue transparent background. Three distinct, dark oak, large Song dynasty Chinese junk warships side by side as a single rear row behind a shadow puppet theatrical fleet. Each has a single furled dark cloth sail, low foredeck and sterncastle, bold thick carved cutout strokes, and thin twisted amber-dark ropes fastening their hulls to one another. Dark ink blue and grey-brown restrained low contrast. No lamps, light, flags, faces, writing, seals, sea or ground. Show all three in complete side-elevated view. Wide aspect PNG with clean true alpha."
+    },
+    {
+      "id": "yashan-sky-a",
+      "purpose": "崖门近景夜色画面",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yashan-sky-a.webp",
+      "transparent": false,
+      "reference": "hero/references/yashan-a.png",
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nA stunning vertical hand-painted Song-era dark Prussian ink and smoky teal paper painting of a sea gate gazed across from a slightly elevated angle, midnight without moon. Use the attached coast as a reference for the position of the outlet, as a real map's coastline. Paint imposing dark crags framing only the extreme left and right sides with gentle running mist, shallows opening into a big expanse of dark water in the middle and below. Leave clean dark blue at upper left and lower area for typography. Deep warm-grained indigo paper, horizontal dry-brush current, diffused fuzzy sky. No boats whatsoever, no figures, no lamps, no lights, no text. Full bleed 9:16."
+    },
+    {
+      "id": "yashan-sky-b",
+      "purpose": "崖门近景墨青画面",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yashan-sky-b.webp",
+      "transparent": false,
+      "reference": "hero/references/yashan-a.png",
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nVertical paper painting of Yamen at night from slightly elevated mariner's vista; compared to an indigo approach this rendering is blue-green smoked black ink, with high tall daunting cliffs toward the sides and very faint abstract ochre haze behind the mouth, distant capes dissolving into layers of paper. Use attached map guide for approximate outlet orientation. Lower middle and center open dark green-blue water, long subtle silver-blue hairline strokes and textured swirling ripples. Upper-left and bottom open for type. No ships, no figures, no sources of light, no text, classic horizontal ink handscroll brush marks on a full-bleed tall 9:16 poster."
+    },
+    {
+      "id": "yi-wall",
+      "purpose": "伊州 · 戈壁土城墙透明景片",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yi-wall.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nIsolated landscape-prop cutout for a Chinese Tang-era Gobi frontier walled town: squat ochre rammed-earth battlement wall rising from compact ochre foothill rubble toward the right, with a projecting rectangular rampart on top, stepped ancient earthen forms, no big Chinese tiled palace roofs, no flags, no people. Make the right-hand parapet silhouette wide enough to visually support a standing puppet on the right. Hand-painted Chinese ink wash on rough dry-brush, layered tones of burnt sienna, sandy gold and dry rock, warm semi-transparent washes with charcoal sparse outlines. Transparent alpha, keep scan clean and no sky/paper backdrop; long wide prop with lots of transparent space around. Artistic set piece, no authentic artifact appearance."
+    },
+    {
+      "id": "yi-watch",
+      "purpose": "伊州 · 近景守望的彩色皮影",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yi-watch.webp",
+      "transparent": true,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nOne isolated traditional Chinese medieval frontier soldier shadow-puppet cutout FULL BODY entirely contained on truly transparent alpha, right-facing pure SIDE silhouette. The front hand is raised horizontally as a visor just above brow, a clear unambiguous distance-watching pose. His head is a plain dark contour, NO eye, mouth, or identifiable face. Ocher/amber translucent leather helmet with stone-blue border, cinnabar garment sash, teal/dusty-indigo translucent lamellar plates over a long warm ochre robe. Clear pinned separate hand, elbow, shoulder and leg joints, delicate carved openwork geometric motifs, crisp pierced warm leather glow. A tiny helmet profile only, no plume flags, no weapon, no pedestal, NO shadow underneath. Bold graphic figure, no background or drawn paper, unique silhouette, image height mostly the single figure with enough margin."
+    },
+    {
+      "id": "yizhou-sky-a",
+      "purpose": "伊州戈壁天山暖棕画面",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yizhou-sky-a.webp",
+      "transparent": false,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nFull-bleed tall 9:16 richly hand-painted xuan-paper landscape inspired by the Hami (Yizhou) Gobi at sundown, broad sweeping very gently sloped desert steppe with low rubble foreground, dust tracing foothills, distant true Tianshan ridge silhouette in multiple blue-ink layers and a few pale snowy crests in upper middle. Warm ochre and burnt umber across desert, warm diffuse dusk light behind a central lower-middle area, faded cool dark blue sky in upper third with calm negative space. No settlement, no buildings or walls, no humans. Very delicate textured dry brush and atmospheric shapes; painterly landscape backdrop for Chinese shadow theatre, never photographic."
+    },
+    {
+      "id": "yizhou-sky-b",
+      "purpose": "伊州戈壁天山青灰画面",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-05",
+      "file": "hero/materials/yizhou-sky-b.webp",
+      "transparent": false,
+      "reference": null,
+      "prompt": "中国传统水墨淡设色与有彩皮影，纸本质感，手工描线。不要文字、印章、落款、书法、旗帜图案或可辨五官。不要照片、3D、真实史料或电影海报质感。\nA beautiful Chinese ink wash of the Gobi in cool dusty blue during the last light before dusk, the prominently long Tianshan with broken snow ridges and low lapis foothills stretching across middle distance. Broad gravel and sand shown as long quiet strokes with hints of ochre and sepia on fibrous paper, one subdued patch of golden dusk from far behind the lower-middle center and stone gray twilight at top. Horizon in middle third. Empty space for cutout earthen city in lower middle. No walls, buildings, figures, lettering. Tall full-bleed 9:16 poster, hand-scroll brushwork translated to vertical."
+    }
+  ]
+}
