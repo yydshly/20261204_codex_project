@@ -1,0 +1,222 @@
+{
+  "scenes": [
+    {
+      "story_id": "emotion-fl-yuan-guangting",
+      "title": "伊州：一座城和长安失去联系",
+      "closing": "那份官命留下了一个姓名，却送不到守城人手里。",
+      "places": {
+        "changan": {"name":"长安","coords":[108.94,34.26]},
+        "yizhou": {"name":"伊州","coords":[93.51,42.82]},
+        "beiting": {"name":"北庭","coords":[89.18,44.09]},
+        "anxi": {"name":"安西","coords":[82.96,41.72]},
+        "dunhuang": {"name":"敦煌","coords":[94.66,40.14]},
+        "hexi": {"name":"河西","coords":[100.46,38.93]},
+        "longyou": {"name":"陇右","coords":[103.84,36.06]}
+      },
+      "shots": [
+        {
+          "map": "tang-before-rebellion",
+          "camera": {"center":[96,39.1],"zoom":2.45},
+          "narration": "天宝末年，袁光庭到伊州任刺史。文书、粮食和人，都沿着河西这条路来往。",
+          "actions": [
+            {"type":"route","paths":[["changan","longyou","hexi","dunhuang","yizhou","beiting"],["yizhou","anxi"]]},
+            {"type":"light","places":["changan","yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[96,39.1],"zoom":2.45},
+          "narration": "安史之乱后，边兵东调，吐蕃陆续拿下河西、陇右。路一段一段断了。",
+          "caption": "754年与800年年例对照",
+          "actions": [
+            {"type":"recede","polity":"Tang Dynasty","from":{"map":"tang-before-rebellion"}},
+            {"type":"break","paths":[["changan","longyou","hexi","dunhuang","yizhou","beiting"],["yizhou","anxi"]],"remaining":[["changan","longyou"],["beiting","yizhou","anxi"]]},
+            {"type":"light","places":["changan","yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[88.3,42.1],"zoom":4.7},
+          "narration": "伊州、北庭、安西多次派出使者，音问隔绝十余年。",
+          "actions": [
+            {"type":"break","paths":[["yizhou","dunhuang"]],"remaining":[["yizhou","dunhuang"]]},
+            {"type":"light","places":["yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[93.51,42.82],"zoom":6},
+          "narration": "吐蕃反复招降，袁光庭始终拒绝。粮尽兵竭，他先杀了家属，自己也死在城中。",
+          "actions": [
+            {"type":"shade","opacity":0.52},
+            {"type":"light","places":["yizhou"],"state":"dim"}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[96,37.8],"zoom":2.45},
+          "narration": "建中二年，西域的使者辗转入朝。长安这才知道伊州的结局。",
+          "caption": "使者辗转入朝 · 大致示意",
+          "actions": [
+            {"type":"route","paths":[["beiting","changan"],["anxi","changan"]],"approximate":true,"arc":true},
+            {"type":"light","places":["beiting","anxi","changan"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "guard-medieval-yashan",
+      "title": "崖山：一个朝廷退到海上",
+      "closing": "船上还有哪些人，史书大多没有回答。",
+      "places": {
+        "linan": {"name":"临安","coords":[120.16,30.25]},
+        "leizhou": {"name":"雷州","coords":[110.09,20.91]},
+        "yashan": {"name":"崖山","coords":[113.08,22.25]},
+        "shuidao": {"name":"","coords":[114.16,23.62]},
+        "jian1": {"name":"","coords":[112.35,21.52]},
+        "jian2": {"name":"","coords":[113.95,21.52]},
+        "jian3": {"name":"","coords":[112.79,20.92]},
+        "jian4": {"name":"","coords":[113.52,20.92]},
+        "coast": {"name":"","coords":[116.17,23.52]},
+        "southeast": {"name":"","coords":[119.38,26]}
+      },
+      "shots": [
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"zoom":1},
+          "narration": "1276 年，临安降元。南宋还剩下东南一片土地。（015）",
+          "caption": "底色为1272年旧图",
+          "actions": [
+            {"type":"light","places":["linan"]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"zoom":1},
+          "narration": "朝廷没有了固定的都城，臣僚奉着年幼的宗室继续南行。",
+          "caption": "南宋范围变化示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true},
+            {"type":"light","places":["linan"],"state":"off"}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"center":[115.2,25.6],"zoom":3.45},
+          "narration": "端宗赵昰死去，赵昺继位，陆秀夫任丞相，宋廷迁到崖山。",
+          "caption": "南行走向 · 大致示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true,"settled":true},
+            {"type":"route","paths":[["linan","southeast","coast","leizhou","yashan"]],"approximate":true},
+            {"type":"light","places":["linan","leizhou","yashan"]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"center":[113.08,22.25],"zoom":6},
+          "narration": "张世杰把战船连在一起，把赵昺放在中间。取水的路被切断，船上只能靠干粮和咸水。",
+          "caption": "船阵与取水走向示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true,"settled":true},
+            {"type":"shade","opacity":0.42},
+            {"type":"route","paths":[["jian1","jian3","jian4","jian2"]],"compact":true},
+            {"type":"light","places":["jian1","jian2","jian3","jian4","yashan"]},
+            {"type":"break","paths":[["yashan","shuidao"]],"remaining":[["yashan","shuidao"]]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "result",
+          "camera": {"center":[113.08,22.25],"zoom":6},
+          "narration": "1279 年，宋军崩溃。陆秀夫背着幼帝投海，许多随船的人没有留下名字。",
+          "caption": "底色为1300年年例",
+          "actions": [
+            {"type":"shade","opacity":0.58},
+            {"type":"light","places":["jian1","jian2","jian3","jian4"],"state":"dim","stagger":130},
+            {"type":"light","places":["yashan"],"state":"off","delay":720}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-lin-juemin",
+      "title": "林觉民：一封信和来不及的半年",
+      "closing": "他没有等到那一天。",
+      "places": {
+        "fuzhou": {"name":"福州","coords":[119.3,26.08]},
+        "hongkong": {"name":"香港","coords":[114.17,22.28]},
+        "guangzhou": {"name":"广州","coords":[113.27,23.13]},
+        "wuchang": {"name":"武昌","coords":[114.31,30.55]}
+      },
+      "shots": [
+        {
+          "map": "qing-ending",
+          "camera": {"center":[117.4,25.2],"zoom":4.6},
+          "narration": "林觉民在福州旧宅娶了陈意映。新婚那年冬天，两人在窗前看梅影映着月光。",
+          "caption": "1910年例 · 定位书中旧宅",
+          "actions": [
+            {"type":"light","places":["fuzhou"]}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[117,24.4],"zoom":5},
+          "narration": "1911 年春，广州起义将近。他在香港给父亲和妻子各写了一封信。",
+          "caption": "两地位置示意",
+          "actions": [
+            {"type":"light","places":["fuzhou","hongkong"]},
+            {"type":"route","paths":[["fuzhou","hongkong"]]}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[114.17,22.28],"zoom":6},
+          "narration": "信里，他把孩子们往后的日子托给了妻子。",
+          "actions": [
+            {"type":"shade","opacity":0.46},
+            {"type":"light","places":["hongkong"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[113.72,22.76],"zoom":8},
+          "narration": "4 月 27 日，他参加广州起义，负伤被俘，随后遇害。",
+          "actions": [
+            {"type":"route","paths":[["hongkong","guangzhou"]]},
+            {"type":"light","places":["hongkong"]},
+            {"type":"light","places":["guangzhou"],"state":"off","delay":720}
+          ]
+        },
+        {
+          "map": "wuchang-turn",
+          "camera": {"center":[114.31,30.55],"zoom":5.8},
+          "narration": "五个多月后，武昌起义爆发。（015）",
+          "caption": "以1910年例定位武昌",
+          "actions": [
+            {"type":"light","places":["wuchang"]}
+          ]
+        },
+        {
+          "map": "wuchang-turn",
+          "camera": {"center":[116.27,24.9],"zoom":4.8},
+          "narration": "信辗转回到福州。陈意映后来生下小儿子林仲新，这个孩子长大后把信捐了出去。",
+          "caption": "书信辗转抵达 · 大致示意",
+          "actions": [
+            {"type":"route","paths":[["guangzhou","fuzhou"]],"approximate":true,"arc":true},
+            {"type":"light","places":["fuzhou"],"delay":460}
+          ]
+        }
+      ]
+    }
+  ]
+}

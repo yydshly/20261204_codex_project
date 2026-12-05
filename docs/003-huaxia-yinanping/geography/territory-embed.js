@@ -43,9 +43,11 @@
     return palettePromise;
   }
 
-  function displayMap(cue, chapter) {
+  function displayMap(cue, chapter, edition) {
+    const change = edition === "baseline" ? cue.baseline
+      : edition === "result" ? cue.transition : cue.segments?.[0]?.transition || cue.transition;
     const transition = window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
-      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[cue.segments?.[0]?.transition || cue.transition];
+      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[change];
     const selected = transition?.map || chapter.maps.find(map =>
       cue.labelPrefix ? map.label.startsWith(cue.labelPrefix) : String(map.year) === String(cue.year));
     if (!selected) throw new Error("015 缺少分镜底图：" + cue.id);
@@ -86,16 +88,18 @@
     if (options.signal?.aborted) return null;
     const bounds = options.bounds || full;
     const focus = options.focus;
+    const halfWidth = (bounds[2] - bounds[0]) / (2 * (options.zoom || 2));
+    const halfHeight = (bounds[3] - bounds[1]) / (2 * (options.zoom || 2));
     const view = focus ? [
-      focus[0] - (bounds[2] - bounds[0]) / 4, focus[1] - (bounds[3] - bounds[1]) / 4,
-      focus[0] + (bounds[2] - bounds[0]) / 4, focus[1] + (bounds[3] - bounds[1]) / 4,
+      focus[0] - halfWidth, focus[1] - halfHeight,
+      focus[0] + halfWidth, focus[1] + halfHeight,
     ] : bounds;
     const state = containers.get(host) || create(host);
-    const changed = state.id && state.id !== cueId;
+    const changed = state.id && (state.id !== cueId || state.edition !== options.edition);
     const animate = !motion.matches && !options.instant;
-    if (changed && animate) fade(state);
+    if (changed && animate && options.fade !== false) fade(state);
     else if (!animate || changed) state.fade?.remove();
-    const { map, decoration } = displayMap(cue, chapter);
+    const { map, decoration } = displayMap(cue, chapter, options.edition);
     const physical = window.GEO_BASE.rivers.map(river => ({ coordinates: river.path, kind: "river", label: "" }));
     window.drawTerritoryMap({
       ...chapter, bounds: view, assetBase: directory.href, detailCoast: Boolean(focus),
@@ -106,6 +110,7 @@
       scene: { palette, fullMap: !focus && !options.bounds, showNeighbors: false, coreIds: map.coreIds },
     });
     state.id = cueId;
+    state.edition = options.edition;
     state.focus = focus;
     return { svg: state.svg, bounds: full };
   };
