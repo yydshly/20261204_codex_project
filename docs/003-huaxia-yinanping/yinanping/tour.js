@@ -161,9 +161,11 @@
         const next = unit.frames[order + 1].shot.phase;
         controls.append(button(next === "aftermath" ? "看结局与后续 →" : "下一镜 →", () => navigate(step, 1, true)));
       }
-      if (!onBranch && final) controls.append(button(shot.heading ? "沿河西去看沙州 →" : "看这件事的后续 →", () => navigate(step, 1, true)));
+      if (!onBranch && final) controls.append(button(shot.heading ? "沿河西看后续 →" : "看这件事的后续 →", () => navigate(step, 1, true)));
       if (onBranch && final && group.handoff.frames.length > 1) {
-        controls.append(button("沿河西去看沙州 →", () => jump(steps.find(item => item.voiceKey === group.handoff.key))));
+        const after = shot.continueAt ? group.handoff.frames.findIndex(frame=>frame.shot.handoffId===shot.continueAt) : 0;
+        const label = shot.continueAt ? "继续看沙州起事 →" : "沿河西看后续 →";
+        controls.append(button(label, () => jump(steps.find(item => item.voiceKey===group.handoff.key && item.voiceShot===after))));
       }
       if (onBranch) controls.append(link("阅读全文 →", readLink(story)));
     } else if (kind === "closing") {
@@ -181,6 +183,9 @@
       } else controls.append(button("按主题回看", revisit));
     }
     if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
+    for (const {id,label} of shot.relatedStories || []) {
+      controls.append(button(label+" →", () => openStory(id,undefined,true)));
+    }
     if (controls.childElementCount) sheet.append(controls);
     if (shot.sources?.length) {
       const sources = node("details","tour-reading-sources");
@@ -642,15 +647,15 @@
     else reveal(step, true);
   }
 
-  function openStory(id, shotNumber) {
+  function openStory(id, shotNumber, fromStoryLink = false) {
     const group = spine.forStory.get(id);
     if (!group) return;
     const listening = speech?.active();
     if (listening) speech.pause();
     if (modal.open) modal.close();
-    const fromSameTheme = group === current?.group;
-    const back = branch && fromSameTheme ? branch.back : fromSameTheme && current ? current : themeSteps.get(group.id);
-    const top = branch && fromSameTheme ? branch.top : back === current ? current.sheet.getBoundingClientRect().top : null;
+    const keepPosition = fromStoryLink || group === current?.group;
+    const back = branch && keepPosition ? branch.back : keepPosition && current ? current : themeSteps.get(group.id);
+    const top = branch && keepPosition ? branch.top : back === current ? current.sheet.getBoundingClientRect().top : null;
     const timeline = storyBranch(library, spine, id);
     branchReading.replaceChildren();
     branch = {
@@ -836,7 +841,9 @@
       const story = query.get("story");
       const theme = themeSteps.get(query.get("theme"));
       const era = chapterSteps.get(query.get("era"));
-      const hash = steps.find(step => step.sheet.id === location.hash.slice(1));
+      const hashStep = () => steps.find(step => step.sheet.id === location.hash.slice(1));
+      const hash = hashStep();
+      addEventListener("hashchange", () => jump(hashStep()));
       if (story && spine.forStory.has(story)) openStory(story, Number(query.get("shot")) || undefined);
       else if (theme || era || hash) reveal(theme || era || hash);
       else selectStep();

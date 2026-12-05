@@ -12,7 +12,7 @@ process.stdout.write(JSON.stringify(spine.chapters.map(chapter => ({
   chapter: chapter.id,
   frames: spine.frames.filter(frame => frame.unit.chapter.id === chapter.id).map(frame => ({
     key: frame.unit.key, shot: frame.order, kind: frame.unit.kind,
-    minimum: Math.min(frame.shot.time, 4600), focus: Boolean(frame.unit.story),
+    minimum: frame.shot.minimumPlayback ?? Math.min(frame.shot.time, 4600), focus: Boolean(frame.unit.story),
     action: null, lines: spineLines(frame),
   })),
 }))));

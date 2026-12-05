@@ -1,5 +1,7 @@
 // Shared by the map overview and the standalone story. The city marker is a
 // regional anchor in present-day Hami, not an identification of the old walls.
+import {anxiBeitingId,anxiReport} from "./anxi-beiting-episode.mjs";
+
 export const yizhouId = "emotion-fl-yuan-guangting";
 
 const oldRoad = ["changan","longyou","hexi","dunhuang","yizhou"];
@@ -138,6 +140,7 @@ export function editYizhou(episode, story) {
         focus("changan","posthumous-title","book","追赠工部尚书","官命在死讯之后下达",at("追赠了官职",5870,6170)),
         {type:"float",voice:true,cueKind:"quote",fallback:7860},
       ],
+      relatedStories:[{id:anxiBeitingId,label:"看郭昕与安西、北庭的后续"}],
       spoken:[
         speak("公元781年，西域的奏报终于到了长安，朝廷才得知他的死讯，追赠了官职。","resolution"),
         speak(story.quote.text,"quote"),
@@ -165,6 +168,7 @@ export function hexiHandoff(shot, episodeScene) {
   const places = {...episodeScene.places,
     luoyang:{name:"洛阳",coords:[112.57,34.72]},
     tiande:{name:"天德军（约位）",coords:[108.20,41]},
+    mogao:{name:"莫高窟",coords:[94.81,40.04]},
   };
   places.luoyangOutskirts = direction(places,"luoyang","changan",.52);
   const scene = {...episodeScene,places};
@@ -173,18 +177,47 @@ export function hexiHandoff(shot, episodeScene) {
     narration:spoken.map(line=>line.text).join(""),time:15000,...visual,
   });
   return [
+    beat("长安收到消息以后，安西、北庭怎么样了？", "781—790年 · 两镇的去留", "安西 · 北庭 · 长安", [
+      speak(anxiReport,"resolution"),
+    ],{
+      map:"tang-retreat",edition:"result",lensPlaces:["anxi","beiting","changan"],
+      caption:"底色参照800年例 · 两镇往来用虚线示意",
+      minimumPlayback:6800,
+      noteText:"郭昕与李元忠获授都护。784年朝廷曾议召回两人，李泌反对，召还未实行。790年北庭失守，杨袭古退往西州。郭昕此后下落仍待考。",
+      sources:[["《资治通鉴》卷二二七 · 两镇通报","https://zh.wikisource.org/zh-hant/資治通鑑/卷227"],
+        ["《资治通鉴》卷二三一 · 朝廷议召","https://zh.wikisource.org/zh-hant/資治通鑑/卷231"],
+        ["《唐会要》卷七三 · 北庭失守","https://zh.wikisource.org/zh-hans/唐會要/卷073"]],
+      relatedStories:[{id:anxiBeitingId,label:"展开郭昕、李元忠和杨袭古的故事"}],
+      actions:[label(["anxi","beiting"],{outline:"Tang Dynasty"}),label(["changan"]),
+        focus("anxi","anxi-guo","official","郭昕 · 安西","获授安西大都护"),
+        focus("beiting","beiting-li","official","李元忠 · 北庭","获授北庭大都护",{fallback:1750}),
+        focus("beiting","beiting-after","fort","790年 · 北庭失守","杨袭古率部退到西州",{fallback:3800},"blocked"),
+        focus("anxi","guo-fate","fort","郭昕此后去向待考","安西易手的确切时间也仍待考",{fallback:5200},"blocked")],
+    }),
     beat("沿旧路回看沙州", "约七十年后 · 848年", "伊州 · 沙州（今敦煌）", [
       speak("唐军退出河西后，沙州在吐蕃治下过了许多年。","resolution"),
       speak("大中初年，张议潮趁吐蕃内乱率众起事，夺下沙州。"),
     ],{
       map:"tang-retreat",edition:"result",lensPlaces:oldRoad,
+      handoffId:"shazhou-uprising",
       caption:"底色参照800年例 · 848年沙州起事以城标呈现",
       noteText:"781年，长安得知伊州的结局。再沿旧路往东看敦煌。约七十年后，沙州的局势变了。",
+      relatedStories:[{id:"emotion-horizon-zhang-yichao",label:"展开张议潮的故事"}],
       sources:[["中国社会科学网 · 敦煌文献中的沙州起事年代","https://www.cssn.cn/dkzgxp/zgxp_zgshkx/2021nd8q/202208/t20220822_5479840.shtml"]],
       actions:[label(["yizhou","changan"]),route([oldRoad],"cut",{steady:true}),
         focus("dunhuang","shazhou-tibetan","fort","吐蕃治下的沙州","今甘肃敦煌",at("沙州在吐蕃治下",1460,1760),"blocked"),
         focus("dunhuang","zhang-rises","official","张议潮在沙州起事","848年 · 据敦煌文献",at("张议潮",1200,5720)),
         focus("dunhuang","shazhou-retaken","fort","沙州易手","此处城标只标沙州的变化",at("夺下沙州",4250,8770))],
+    }),
+    beat("河陇老幼来到长安延喜门", "849年 · 唐宣宗大中三年", "河陇 · 长安", [
+      speak("849年，长安延喜门：河陇老幼入朝的场面见于记载。","resolution"),
+    ],{
+      map:"tang-retreat",edition:"result",lensPlaces:["longyou","changan"],
+      caption:"底色参照800年例 · 延喜门以长安区域定位",
+      noteText:"这一年到长安的是河陇的老幼。两年后，沙州方面才把州郡图籍送入唐廷。沿同一片河西看过去，来见朝廷的人里也有普通家户。",
+      sources:[["《资治通鉴》卷二四八 · 延喜门朝见","https://www.shidianguji.com/zh/book/NA01977/chapter/1m6da9nd7hbmi"]],
+      relatedStories:[{id:"emotion-fl-hehuang-elders",label:"展开河陇老幼的故事"}],
+      actions:[label(["longyou","changan"]),focus("changan","hehuang-elders","resident","河陇老幼来到延喜门","849年 · 长安",at("河陇老幼",2700,3000),"geography")],
     }),
     beat("长安在沙州设归义军", "851年 · 唐宣宗大中五年", "沙州（今敦煌） · 长安", [
       speak("往东的关城仍在别人手里。","resolution"),
@@ -193,13 +226,25 @@ export function hexiHandoff(shot, episodeScene) {
     ],{
       map:"tang-retreat",edition:"result",lensPlaces:["dunhuang","tiande","changan"],
       caption:"天德军为区域约位 · 虚线只示报信绕行方向",
-      noteText:"伊州守的是联络中断之后的一座城。几十年后，沙州的人从同一条走廊向东送出了消息。",
+      noteText:"几十年后，沙州的人从同一条走廊向东送出了消息。",
       actions:[label(["dunhuang","changan"]),route([oldRoad.slice(0,4)],"cut",{steady:true}),
         route([["dunhuang","tiande"]],"dispatch",{arc:true,lift:44,traveler:"rider",travelMs:1470,...at("851年",0,3120)}),
         focus("tiande","tiande-report","letter","天德军报告来使","851年 · 沙州使者辗转入朝",at("天德军报告",1490,4590),"message"),
         route([["tiande","changan"]],"dispatch",{traveler:"letter",travelMs:1840,...at("天德军报告",1680,4780)}),
         focus("changan","registers-delivered","book","图籍送到长安","张议潮的兄长携图籍入朝",at("图籍送到长安",2170,9370),"message"),
         focus("dunhuang","guiyi-founded","fort","唐廷在沙州设归义军","851年 · 沙州（今敦煌）",at("唐在沙州设归义军",3420,10620))],
+    }),
+    beat("张议潮留在长安，敦煌在壁画里记他", "咸通年间及其后", "长安 · 敦煌莫高窟", [
+      speak("十多年后张议潮入长安，死在那里。","resolution"),
+      speak("敦煌人把他出行的队伍画在了洞窟墙上。"),
+    ],{
+      map:"tang-retreat",physical_map:true,lensPlaces:["mogao","changan"],
+      caption:"地图定位 · 长安与敦煌莫高窟",
+      noteText:"张议潮后来入朝，死在长安。敦煌莫高窟第156窟的出行图留下了地方对他的纪念。",
+      sources:[["敦煌研究院 · 张议潮与莫高窟第156窟","https://www.dha.ac.cn/info/1158/2750.htm"]],
+      relatedStories:[{id:"emotion-horizon-zhang-yichao",label:"阅读张议潮与莫高窟第156窟"}],
+      actions:[label(["dunhuang","changan"]),focus("changan","zhang-at-court","official","张议潮后来入长安","人留在长安",at("入长安",1550,1850)),
+        focus("mogao","zhang-mural","book","敦煌莫高窟第156窟","出行画留下地方的记忆",at("洞窟墙上",970,4800),"geography")],
     }),
     beat("从沙州转向唐廷的新都", "904—907年 · 唐末", "沙州 · 长安 · 洛阳", [
       speak("到九百零四年，朱温迫使唐廷迁到洛阳，三年后取代唐朝。","resolution"),
@@ -215,18 +260,22 @@ export function hexiHandoff(shot, episodeScene) {
     }),
     beat("唐亡以后，两地的日子接着过", "907—959年 · 五代", "洛阳 · 沙州（今敦煌）", [
       speak("907年，洛阳：后梁经营洛阳并招集返乡者。","resolution"),
+      speak("914年，沙州：曹议金掌沙州，曹氏后来开窟。"),
       speak("约934年，敦煌：道真等书手抄经留下题记。"),
       speak("959年，沙州：敦煌妇女重立互助约定。"),
     ],{
       map:"five-dynasties",lensPlaces:["dunhuang","changan","luoyang"],
       caption:"923年例 · 地图上的年份签标示各自的事件时间",
-      noteText:"洛阳招回离散的人，沙州仍有人补写经卷、相约照应邻里。下一站沿地图向东南，看五代后期的金陵。",
+      noteText:"洛阳招回离散的人。沙州由曹议金接掌，归义军延续。当地也有人补写经卷、相约照应邻里。再往东南，看五代后期的金陵。",
+      sources:[["荣新江《从几件文物看于阗与敦煌的关系》","https://oldnews.pku.edu.cn/wyyd/dslt/bd225baefe0641c386efea22b0cb2adb.htm"]],
+      relatedStories:[{id:"emotion-fl-cao-yijin",label:"展开曹议金接掌沙州"}],
       actions:[label(["dunhuang","luoyang"]),
         route([["luoyangOutskirts","luoyang"]],"supply",{traveler:"party",travelMs:1250,...at("招集返乡者",2570,2870),
           until:"约934年",untilAt:5000}),
         focus("luoyang","luoyang-returning","resident","洛阳招集归人","907年 · 行进方向为示意",at("招集返乡者",2990,3290),"geography"),
-        focus("dunhuang","dunhuang-scribes","book","敦煌书手留下题记","约934年 · 道真等人修抄经卷",at("道真",2270,7270),"geography"),
-        focus("dunhuang","dunhuang-charter","letter","敦煌妇女重立社约","959年 · 给邻里互助订下约定",at("敦煌妇女重立",2550,13130),"geography"),
+        focus("dunhuang","cao-guiyi","official","曹议金接掌沙州","914年 · 归义军在沙州延续",at("曹议金掌沙州",2050,6850)),
+        focus("dunhuang","dunhuang-scribes","book","敦煌书手留下题记","约934年 · 道真等人修抄经卷",at("道真",2270,11500),"geography"),
+        focus("dunhuang","dunhuang-charter","letter","敦煌妇女重立社约","959年 · 给邻里互助订下约定",at("敦煌妇女重立",2550,17600),"geography"),
       ],
     }),
   ];

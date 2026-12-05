@@ -116,7 +116,17 @@ assert.equal(yizhou[3].actions.find(action=>action.tone==="attempt").paths.lengt
 assert.deepEqual(yizhou[5].actions.filter(action=>action.type==="focus").map(action=>action.beat),
   ["dispatch-out","dispatch-arrived","death-reported","posthumous-title"]);
 assert.deepEqual(hexi.handoff.frames.map(frame=>frame.shot.orientation.when),
-  ["约七十年后 · 848年","851年 · 唐宣宗大中五年","904—907年 · 唐末","907—959年 · 五代"]);
+  ["781—790年 · 两镇的去留","约七十年后 · 848年","849年 · 唐宣宗大中三年","851年 · 唐宣宗大中五年",
+    "咸通年间及其后","904—907年 · 唐末","907—959年 · 五代"]);
+const northId="garrison-tang-anxi-beiting";
+assert(yizhou[5].relatedStories.some(entry=>entry.id===northId));
+const north=storyBranch(library,spine,northId).frames;
+assert.deepEqual(north.map(({shot})=>shot.orientation.when),["肃宗末年至781年","784年 · 兴元元年","790—791年"]);
+assert(north[2].shot.actions.some(action=>action.beat==="guo-unknown" && action.place==="anxi"));
+assert(hexi.handoff.frames.some(frame=>frame.shot.handoffId===north[2].shot.continueAt));
+for(const frame of spine.frames){
+  for(const entry of frame.shot.relatedStories || [])assert(spine.forStory.has(entry.id),entry.id);
+}
 assert.equal(spine.units[hexi.handoff.index+1].group.id,"emotion-middle-luoyang-return");
 for(const frame of [...feature.frames,...hexi.handoff.frames]){
   const {shot}=frame;
