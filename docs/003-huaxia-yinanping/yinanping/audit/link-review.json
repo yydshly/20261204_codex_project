@@ -68,5 +68,95 @@
     "url": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1",
     "status": "ok",
     "note": "人工打开并核定页面内容"
+  },
+  "auditIronReliefStudy": {
+    "url": "https://www.sinoss.net/c/2011-01-14/526920.shtml",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditDengMemory": {
+    "url": "https://www.cas.cn/cm/202410/t20241016_5036247.shtml",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditNanCAS": {
+    "url": "https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditWangRoute": {
+    "url": "https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditExclusionRepeal": {
+    "url": "https://www.archives.gov/publications/prologue/2002/summer/immigration-law-3.html",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditAngelSmithsonian": {
+    "url": "https://folkways-media.si.edu/docs/folkways/lessons/SFLN079_teacher_guide.pdf#page=5",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditLiaoKorea": {
+    "url": "https://kci.go.kr/kciportal/landing/article.kci?arti_id=ART002875175",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditHenanBaker": {
+    "url": "https://agrarianstudies.macmillan.yale.edu/sites/default/files/files/Spaces%20of%20Starvation%20-%20BAKER.pdf#page=15",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditBoyiMeng": {
+    "url": "https://zh.wikisource.org/wiki/孟子/萬章下",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditJiShishuo": {
+    "url": "https://zh.wikisource.org/wiki/世說新語/雅量",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditCaoWenxuan": {
+    "url": "https://ctext.org/wiki.pl?chapter=419410&if=en",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditGuiMing": {
+    "url": "https://zh.wikisource.org/wiki/明史/卷287",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditWenLi": {
+    "url": "https://xsg.tsinghua.edu.cn/info/1004/2786.htm",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditNanyuanArchive": {
+    "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditWolfHistory": {
+    "url": "https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditHuLanTestimony": {
+    "url": "https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "auditLuShenPoem": {
+    "url": "https://zh.wikisource.org/zh-hans/沈園_(陸游)",
+    "status": "ok",
+    "note": "已打开页面或档案文本，核对本条引用"
+  },
+  "v4WolfCourt": {
+    "url": "https://www.court.gov.cn/zixun/xiangqing/22632.html",
+    "status": "ok",
+    "note": "法院正文载原通讯题名"
   }
 }

@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "无名者与普通人留下的情义",
   lead: "一程报信、一卷补经、一张邮路上的录取通知书。沿当事人留下的字迹和脚印，看日常里的责任如何传给后来的人。",
   sources: {
+    auditWangRoute: ["《人民日报》2022年5月1日第6版 · 木里邮路与王银海访谈", "https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1"],
     folkXianPrint: ["浙江图书馆藏《春秋辑传》影印 · 弦高犒师", "https://upload.wikimedia.org/wikipedia/commons/5/58/ZJLib-6264eb7b0aa54158f39410a0-10_%E6%98%A5%E7%A7%8B%E8%BC%AF%E5%82%B3%E5%8D%81%E4%B8%89%E5%8D%B7%EF%BC%9B%E6%98%A5%E7%A7%8B%E5%87%A1%E4%BE%8B%E4%BA%8C%E5%8D%B7%E6%98%A5%E7%A7%8B%E5%AE%97%E6%97%A8%E4%B8%80%E5%8D%B7_%E7%AC%AC10%E5%86%8A.pdf#page=77"],
     folkTianShi: ["《史记》卷九十四 · 田儋列传末田横和岛中客", "https://ctext.org/wiki.pl?chapter=220400&if=gb"],
     folkTianHan: ["韩愈《祭田横墓文》", "https://zh.wikisource.org/zh-hans/祭田橫墓文"],
@@ -268,7 +269,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       sections: [
         { title: "父亲走不动了，缰绳和邮包一同交来", text: "1985年，王顺友接过父亲跑过的邮路。在四川木里，山路直到很久以后才逐渐能走汽车，村民寄回信、接通知要等乡邮员走完整段路。马驮着邮包、干粮和衣服，负担重时多由王顺友自己走。他的儿子王银海有一次跟去，过山时雪深到了膝盖，累了骑一会儿，马又走不动，父亲便扶他下来，陪他接着走。爸爸很少在家的缘由，小时候的儿子是跟着他走过才明白的。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors"] },
         { title: "最该先送到的，是信封里两封录取通知书", text: "一次木里遇到暴雨和泥石流，有些邮班可以等路好些再走。邮包里却有两份大学录取通知书，分别写着布依族女孩海旭燕和藏族女孩益争拉初的姓名。王顺友把通知书包好带在身边，去白碉乡把它们送到收件人家。据家人后来回忆，信送来时他身上是雨水和泥，腿也受了伤，交到他们手里的纸却还是干的。送信的人在山里耽搁一程，等的人要再担心几天能不能入学。", sources: ["folkPostStudents", "folkPostNotebook"] },
-        { title: "路能通摩托车以后，邮班仍须准时到", text: "王顺友走马班邮路三十二年。到了2017年，木里最后一个乡通公路，旧邮路逐步改用摩托车。王银海早已进入同一个邮政系统，在父亲外出时也代走过邮班。山中通了公路，也接通电话，邮递员有事可以先联系收件人，进村后再把通知书送去。父亲的歌词本还在老屋，儿子却用新的路继续投递。山里有人等一张纸，也一直有人负责把它递到家门前。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors", "folkPostNotebook"] },
+        { title: "路能通摩托车以后，邮班仍须准时到", text: "王顺友走马班邮路三十二年。到了2017年，木里最后一个乡通公路，旧邮路逐步改用摩托车。王银海早已进入同一个邮政系统，在父亲外出时也代走过邮班。山中通了公路，也接通电话，邮递员有事可以先联系收件人，进村后再把通知书送去。父亲的歌词本还在老屋，儿子却用新的路继续投递。山里有人等一张纸，也一直有人负责把它递到家门前。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors", "folkPostNotebook", "auditWangRoute"] },
       ],
       memory: { label: "邮路交接、受访家庭与王顺友歌词本", text: "中国邮政的从业记录与家庭访谈可对读。王银海保存的歌词本留下父亲对邮路的个人表达。", sources: ["folkPostNotice", "folkPostStudents", "folkPostNotebook"] },
       emotion: {

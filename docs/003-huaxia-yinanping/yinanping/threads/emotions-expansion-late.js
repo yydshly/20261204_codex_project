@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "从一纸直谏到一代人的事业",
   lead: "沿年代读海瑞的奏疏、江阴守城、抗战家书和跨国求援信，也看科研接力与兰考人的生计。",
   sources: {
+    auditNanCAS: ["中国科协、中国科学院《关于向南仁东同志学习的倡议书》", "https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html"],
     lateExpHaiMing: ["《明史》卷二二六·海瑞传", "https://zh.wikisource.org/zh-hans/明史/卷226#海瑞"],
     lateExpHaiMemorial: ["海瑞《治安疏》传本", "https://zh.wikisource.org/zh-hans/治安疏"],
     lateExpHaiPark: ["海口市纪委监委转载《海口日报》 · 海瑞墓修缮及公共展陈", "https://www.ycqfw.gov.cn/html/2023/tt_0811/30574.html"],
@@ -374,7 +375,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       viewpoints: ["找台址的科研人员", "把规划变成设施的工程人员", "继续调试与观测的接续者"],
       sections: [
         { title: "没找到能安放望远镜的地方，构想就要继续等", text: "上世纪九十年代初，南仁东和同行提出建设大型射电望远镜的构想。1994年团队开始在贵州选址。合适的洼地既要能容纳大设备，也要查明周围的电波干扰。他们一处处看地形，把值得复查的洼地做成数字地形图。参与选址的朱博勤回忆，团队考察过四百多个洼地，其中九十个绘了详图，最后把台址定在平塘县克度镇的大窝凼。", sources: ["lateExpNanSurvey"] },
-        { title: "山里的设备落成，工作只是从建造转到了调试", text: "选址之后，工程团队开出进场道路，把各项建造安排落进洼地。南仁东任工程首席科学家兼总工程师，和技术人员先后处理建造到观测之间的问题。2016年9月25日，五百米口径球面射电望远镜落成启用。南仁东当时有病，在现场把庆典说成起点。观测设备还要经历调校，只有经过实际观测和检查，已经建起来的设施才能向研究者正式开放。", sources: ["lateExpNanSurvey", "lateExpNanSpeech", "lateExpNanAccept"] },
+        { title: "山里的设备落成，工作只是从建造转到了调试", text: "选址之后，工程团队开出进场道路，把各项建造安排落进洼地。南仁东任工程首席科学家兼总工程师，和技术人员先后处理建造到观测之间的问题。2016年9月25日，五百米口径球面射电望远镜落成启用。南仁东当时有病，在现场把庆典说成起点。观测设备还要经历调校，只有经过实际观测和检查，已经建起来的设施才能向研究者正式开放。", sources: ["lateExpNanSurvey", "lateExpNanSpeech", "lateExpNanAccept", "auditNanCAS"] },
         { title: "他没等到验收，接手调试的人把观测做了下去", text: "2017年9月15日，南仁东因病去世。团队还留在大窝凼调试设备，检验怎样稳定地观测。2019年工程通过工艺验收并向国内天文学家试开放，2020年1月才通过国家验收正式运行。国家天文台后来用他命名一颗小行星。望远镜的故事里，走到落成仪式的人有了名字，仪式以后继续把设备用起来的人也仍在原地。", sources: ["lateExpNanNotice", "lateExpNanAccept", "lateExpNanStar"] },
       ],
       memory: { label: "国家天文台工程档案与小行星命名", text: "台史资料记录调试、验收和纪念仪式，编号79694号小行星以南仁东命名。", sources: ["lateExpNanAccept", "lateExpNanStar"] },

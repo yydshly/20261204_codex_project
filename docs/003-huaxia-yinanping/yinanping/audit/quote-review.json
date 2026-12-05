@@ -61,5 +61,47 @@
     "mark": "exact",
     "actual": "只要敌来犯，兄即到河东与弟等共同去牺牲。",
     "note": "《人民日报》刊出的亲笔信原句，版面换行已连读。"
+  },
+  "emotion-v4-lu-you-shen-garden": {
+    "quote": "伤心桥下春波绿，曾是惊鸿照影来。",
+    "url": "https://zh.wikisource.org/zh-hans/沈園_(陸游)",
+    "mark": "variant",
+    "actual": "伤心桥下春波绿，\n曾是惊鸿照影来。",
+    "note": "原作者第一首的末两句，诗行换行。"
+  },
+  "emotion-v4-liu-hulan": {
+    "quote": "你说是好人先铡你。",
+    "url": "https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html",
+    "mark": "exact",
+    "actual": "你说是好人先铡你。",
+    "note": "山西档案馆供词的报道引文，说话人为张全宝。"
+  },
+  "emotion-v4-langyashan": {
+    "quote": "棋盘坨上的五个“神兵”",
+    "url": "https://www.court.gov.cn/zixun/xiangqing/22632.html",
+    "mark": "exact",
+    "actual": "棋盘坨上的五个“神兵”",
+    "note": "最高法院报道按此转述。中央党史研究文中作「棋盘陀」。"
+  },
+  "emotion-hero-li-guang": {
+    "quote": "广结发与匈奴大小七十馀战。",
+    "url": "https://zh.wikisource.org/zh-hans/史記/卷109",
+    "mark": "variant",
+    "actual": "广结髪与匈奴大小七十馀战",
+    "note": "所引《史记》正文用异体字「髪」，其后以逗号连接。"
+  },
+  "emotion-hero-chen-tang": {
+    "quote": "明犯强汉者，虽远必诛。",
+    "url": "https://zh.wikisource.org/zh-hans/漢書/卷070",
+    "mark": "variant",
+    "actual": "明犯彊汉者，虽远必诛。",
+    "note": "《汉书》简体页保留异体字「彊」，同行接上文「以示万里」。"
+  },
+  "emotion-exp-zhouyu-guojia": {
+    "quote": "惟奉孝为能知孤意。",
+    "url": "https://zh.wikisource.org/zh-hans/三國志/卷14#郭嘉",
+    "mark": "variant",
+    "actual": "唯奉孝为能知孤意。",
+    "note": "登记本正文用通用异写「唯」。"
   }
 }
