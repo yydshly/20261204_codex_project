@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css">
+  <link rel="stylesheet" href="tour.css?v=3">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -39,11 +39,12 @@
   <script defer src="../geography/territory-guide-transition-shapes.js?v=6"></script>
   <script defer src="../geography/territory-guide-transition-maps.js?v=5"></script>
   <script defer src="../geography/territory-milestones.js?v=13"></script>
-  <script defer src="../geography/territory-postwar.js?v=7"></script>
+  <script defer src="../geography/territory-postwar.js?v=8"></script>
   <script defer src="../geography/territory-guide-data.js?v=20"></script>
   <script defer src="../geography/territory-guide-context.js?v=7"></script>
-  <script defer src="../geography/territory-embed.js?v=2"></script>
-  <script defer src="tour.js"></script>
+  <script defer src="../geography/territory-embed.js?v=4"></script>
+  <script defer src="tour-scenes.js?v=2"></script>
+  <script defer src="tour.js?v=3"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -57,10 +58,16 @@
       <figcaption class="tour-map-heading">
         <span id="tour-map-period">序章</span>
         <span id="tour-map-cue"></span>
+        <button id="tour-all-stories" type="button" aria-pressed="false" hidden>本段全部故事</button>
       </figcaption>
       <div class="tour-canvas stage-canvas">
         <div id="tour-basemap" class="tour-basemap"></div>
+        <div id="tour-compare" class="tour-compare" hidden aria-hidden="true"></div>
+        <div id="tour-shade" class="tour-shade" hidden aria-hidden="true"></div>
         <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
+        <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
+        <p id="tour-map-note" class="tour-map-note" hidden></p>
+        <blockquote id="tour-float" class="tour-float" hidden></blockquote>
         <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
           <div class="tour-popover-head">
             <strong id="tour-place"></strong>

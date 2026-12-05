@@ -1,0 +1,2042 @@
+{
+  "scenes": [
+    {
+      "story_id": "emotion-hero-wu-zixu",
+      "title": "伍子胥",
+      "places": {
+        "wu": {"name":"吴都","coords":[120.62,31.3]},
+        "gate": {"name":"吴都东门","coords":[120.62,31.3]},
+        "yue": {"name":"会稽","coords":[120.58,30]},
+        "qi": {"name":"齐都临淄","coords":[118.34,36.89]}
+      },
+      "shots": [
+        {
+          "map": "zhou",
+          "camera": {"center":[120.6,30.6],"zoom":8},
+          "narration": "夫差打败勾践，越人退到会稽请和。伍子胥劝他不要留下勾践。",
+          "actions": [
+            {"type":"light","places":["wu","yue"]}
+          ]
+        },
+        {
+          "map": "zhou",
+          "camera": {"center":[119.5,34],"zoom":5},
+          "narration": "夫差想北上与齐争雄。伍子胥说，威胁就在身边的越国。",
+          "actions": [
+            {"type":"route","paths":[["wu","qi"]],"arrow":true},
+            {"type":"light","places":["wu","qi"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "zhou",
+          "camera": {"center":[119.5,34],"zoom":5},
+          "narration": "他出使齐国，把儿子托给鲍氏，自己回吴复命。",
+          "actions": [
+            {"type":"route","paths":[["wu","qi"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["wu","qi"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "zhou",
+          "camera": {"center":[120.62,31.3],"zoom":8},
+          "narration": "夫差赐剑，令他自尽。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["gate"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "zhou",
+          "camera": {"center":[120.6,30.6],"zoom":8},
+          "narration": "吴后来亡于越。",
+          "actions": [
+            {"type":"route","paths":[["yue","wu"]],"arrow":true},
+            {"type":"light","places":["yue"]},
+            {"type":"light","places":["wu"],"state":"off"}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-exp-shang-yang",
+      "title": "商鞅",
+      "places": {
+        "qin": {"name":"秦都","coords":[108.71,34.33]},
+        "shang": {"name":"商邑","coords":[110.33,33.69]},
+        "pass": {"name":"秦境关口（示意）","coords":[110.22,34.58]},
+        "wei": {"name":"魏境","coords":[111.55,34.76]}
+      },
+      "shots": [
+        {
+          "map": "jin-after",
+          "camera": {"center":[108.71,34.33],"zoom":8},
+          "narration": "新法颁布前，卫鞅在都城南门立木，谁搬到北门就给赏金。",
+          "actions": [
+            {"type":"light","places":["qin"]}
+          ]
+        },
+        {
+          "map": "jin-after",
+          "camera": {"center":[109.5,34],"zoom":7},
+          "narration": "新法推到田亩、赋税和县制。卫鞅因战功受封商地，成为商君。",
+          "actions": [
+            {"type":"light","places":["qin","shang"]}
+          ]
+        },
+        {
+          "map": "jin-after",
+          "camera": {"center":[109.5,34.35],"zoom":8},
+          "narration": "前338年孝公去世，商鞅出逃。边关客舍不认识他，按法不收没有凭证的人。",
+          "actions": [
+            {"type":"route","paths":[["qin","pass"]],"approximate":true},
+            {"type":"light","places":["pass"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "jin-after",
+          "camera": {"center":[110.2,34.5],"zoom":7},
+          "narration": "魏人记着旧账，不肯收留，把他送回秦国。",
+          "actions": [
+            {"type":"route","paths":[["pass","wei","qin"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["wei","qin"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "jin-after",
+          "camera": {"center":[110.33,33.69],"zoom":8},
+          "narration": "他带封邑的人起兵，被击败处死。他定下的法，此后仍在秦国运转。",
+          "actions": [
+            {"type":"light","places":["shang"],"state":"off"}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-v4-li-mu",
+      "title": "李牧",
+      "places": {
+        "dai": {"name":"代","coords":[114.6,39.8]},
+        "yanmen": {"name":"雁门","coords":[112.9,39.2]},
+        "qin": {"name":"秦都","coords":[108.71,34.33]},
+        "handan": {"name":"邯郸","coords":[114.48,36.6]},
+        "army": {"name":"赵军（示意）","coords":[113.75,37.28]},
+        "fort1": {"name":"","coords":[113.6,39.55]},
+        "fort2": {"name":"","coords":[114.1,39.95]},
+        "fort3": {"name":"","coords":[113.15,39.43]}
+      },
+      "shots": [
+        {
+          "map": "qin-before",
+          "camera": {"center":[113.75,39.48],"zoom":7},
+          "narration": "李牧守代与雁门。敌来先让边民退进堡里，宁肯被讥为胆怯。",
+          "actions": [
+            {"type":"light","places":["dai","yanmen","fort1","fort2","fort3"],"stagger":110}
+          ],
+          "caption": "边堡位置示意"
+        },
+        {
+          "map": "qin-before",
+          "camera": {"center":[112,36.75],"zoom":5},
+          "narration": "秦派王翦攻赵，李牧与司马尚抵御。",
+          "actions": [
+            {"type":"route","paths":[["qin","army"]],"arrow":true},
+            {"type":"light","places":["qin","army","handan"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qin-before",
+          "camera": {"center":[111.9,35.55],"zoom":5},
+          "narration": "秦人用金贿赂郭开，让他说两将要反。",
+          "actions": [
+            {"type":"route","paths":[["qin","handan"]],"approximate":true},
+            {"type":"light","places":["handan"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qin-before",
+          "camera": {"center":[114.1,36.95],"zoom":8},
+          "narration": "赵王派人接替，李牧不受命，被秘密捕杀。",
+          "actions": [
+            {"type":"light","places":["army"],"state":"off"}
+          ],
+          "caption": "赵军位置示意"
+        },
+        {
+          "map": "qin",
+          "camera": {"center":[113.5,37.7],"zoom":4.5},
+          "narration": "不久邯郸陷落，赵王被俘。",
+          "actions": [
+            {"type":"light","places":["handan"],"state":"off"}
+          ],
+          "caption": "前221年 · 六国旧地归秦",
+          "segment": 1
+        }
+      ]
+    },
+    {
+      "story_id": "civilian-qin-family-letter",
+      "title": "黑夫与惊的家书",
+      "places": {
+        "qin": {"name":"秦都","coords":[108.71,34.33]},
+        "huaiyang": {"name":"淮阳","coords":[114.89,33.73]},
+        "anlu": {"name":"安陆","coords":[113.69,31.26]},
+        "yunmeng": {"name":"云梦睡虎地","coords":[113.76,31.04]}
+      },
+      "shots": [
+        {
+          "map": "qin",
+          "camera": {"center":[112.2,34],"zoom":5},
+          "narration": "秦灭楚的战争中，安陆人黑夫和惊在淮阳一带的前线。",
+          "actions": [
+            {"type":"route","paths":[["qin","huaiyang"]],"arrow":true},
+            {"type":"light","places":["huaiyang"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qin",
+          "camera": {"center":[114.29,32.5],"zoom":8},
+          "narration": "兄弟俩写信回家，先问母亲可好，又挂念兄长、妻子和孩子。",
+          "actions": [
+            {"type":"route","paths":[["huaiyang","anlu"]],"approximate":true},
+            {"type":"light","places":["huaiyang","anlu"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qin",
+          "camera": {"center":[113.69,31.26],"zoom":8},
+          "narration": "说到夏衣：家乡布价合算就做好送来，太贵就寄钱，他在前线买。",
+          "actions": [
+            {"type":"light","places":["anlu"]}
+          ]
+        },
+        {
+          "map": "qin",
+          "camera": {"center":[114.89,33.73],"zoom":8},
+          "narration": "回信和衣钱有没有收到，他们有没有回到母亲身边，信里都没有答案。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["huaiyang"],"state":"dim"}
+          ]
+        },
+        {
+          "map": "qin",
+          "camera": {"center":[113.76,31.04],"zoom":8},
+          "narration": "1975年，这两件木牍在湖北云梦睡虎地出土。",
+          "actions": [
+            {"type":"light","places":["yunmeng"]}
+          ],
+          "segment": 1,
+          "caption": "秦时底图用于定位出土地"
+        }
+      ]
+    },
+    {
+      "story_id": "return-li-ling-su-wu",
+      "title": "苏武与李陵",
+      "places": {
+        "changan": {"name":"长安","coords":[108.94,34.26]},
+        "court": {"name":"单于庭（示意）","coords":[103,47]},
+        "north": {"name":"北海（示意）","coords":[108,53]},
+        "juyan": {"name":"居延","coords":[101.1,41.9]},
+        "battle": {"name":"塞外（示意）","coords":[103,45]}
+      },
+      "shots": [
+        {
+          "map": "hexi",
+          "camera": {"center":[105.6,40.6],"zoom":3.3},
+          "narration": "前100年，苏武持节出使，送回扣留在汉的匈奴使者。",
+          "actions": [
+            {"type":"route","paths":[["changan","court"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["changan","court"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "hexi",
+          "camera": {"center":[106,50],"zoom":4.5},
+          "narration": "副使卷入匈奴内部的谋事。苏武不肯投降，被迁到僻远处牧羊。",
+          "actions": [
+            {"type":"route","paths":[["court","north"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["court","north"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "hexi",
+          "camera": {"center":[102.1,43.3],"zoom":7},
+          "narration": "次年李陵领兵出塞，接应落空，箭尽投降。",
+          "actions": [
+            {"type":"route","paths":[["juyan","battle"]],"approximate":true,"arrow":true},
+            {"type":"route","rings":["battle"]},
+            {"type":"light","places":["juyan"]},
+            {"type":"light","places":["battle"],"state":"dim"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "hexi",
+          "camera": {"center":[105.8,39.9],"zoom":3.6},
+          "narration": "汉廷听信传言，杀了李陵的母亲、弟弟、妻子和儿女。",
+          "actions": [
+            {"type":"break","paths":[["battle","changan"]]},
+            {"type":"light","places":["battle"]},
+            {"type":"light","places":["changan"],"state":"off"}
+          ]
+        },
+        {
+          "map": "hexi",
+          "camera": {"center":[107.7,44],"zoom":2.5},
+          "narration": "前81年，苏武回到长安，随他回来的只有九人。李陵没有回来，前74年死在匈奴。",
+          "actions": [
+            {"type":"route","paths":[["north","changan"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["north","changan"]}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-exp-geng-gong",
+      "title": "耿恭与范羌",
+      "places": {
+        "jinpu": {"name":"金蒲城","coords":[89.18,44.09]},
+        "shule": {"name":"疏勒城","coords":[89.76,43.62]},
+        "liuzhong": {"name":"柳中","coords":[90.3,42.85]},
+        "dunhuang": {"name":"敦煌","coords":[94.66,40.14]},
+        "yumen": {"name":"玉门关","coords":[93.86,40.35]},
+        "water": {"name":"","coords":[90.26,44.14]}
+      },
+      "shots": [
+        {
+          "map": "eastern-han-founded",
+          "camera": {"center":[89.47,43.85],"zoom":8},
+          "narration": "北匈奴来攻，耿恭移到有水源的疏勒城。",
+          "actions": [
+            {"type":"route","paths":[["jinpu","shule"]],"arrow":true},
+            {"type":"light","places":["jinpu","shule"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "eastern-han-founded",
+          "camera": {"center":[89.76,43.62],"zoom":8},
+          "narration": "敌人截断水道，守军在城里掘井。粮尽后煮皮革充饥，他拒绝了招降。",
+          "actions": [
+            {"type":"route","rings":["shule"]},
+            {"type":"break","paths":[["water","shule"]],"remaining":[["water","shule"]]},
+            {"type":"light","places":["shule"]}
+          ],
+          "caption": "包围与水道示意"
+        },
+        {
+          "map": "eastern-han-founded",
+          "camera": {"center":[92.45,41.6],"zoom":6},
+          "narration": "援军到了柳中，关宠已经战死，有将领准备回去。范羌说，疏勒还有人在等。",
+          "actions": [
+            {"type":"route","paths":[["dunhuang","liuzhong"]],"arrow":true},
+            {"type":"light","places":["dunhuang"]},
+            {"type":"light","places":["liuzhong"],"state":"off"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "eastern-han-founded",
+          "camera": {"center":[90,43.25],"zoom":8},
+          "narration": "范羌顶着雪到城下，守军听清是汉军，才打开城门。",
+          "actions": [
+            {"type":"route","paths":[["liuzhong","shule"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["liuzhong","shule"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "eastern-han-founded",
+          "camera": {"center":[91.9,41.95],"zoom":6},
+          "narration": "出城时剩二十六人，走到玉门关只剩十三人。",
+          "actions": [
+            {"type":"route","paths":[["shule","yumen"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["shule","yumen"]},
+            {"type":"float","text":"26 人 → 13 人"}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "guard-early-zu-ti",
+      "title": "祖逖",
+      "places": {
+        "north": {"name":"北方（示意）","coords":[115.15,37]},
+        "huaisi": {"name":"淮泗","coords":[118.5,33]},
+        "jiankang": {"name":"建康","coords":[118.78,32.06]},
+        "yongqiu": {"name":"雍丘","coords":[114.78,34.55]},
+        "qiao": {"name":"谯","coords":[115.78,33.85]},
+        "fort1": {"name":"","coords":[115,34.7]},
+        "fort2": {"name":"","coords":[115.38,34.48]},
+        "fort3": {"name":"","coords":[114.55,34.84]},
+        "fort4": {"name":"","coords":[114.8,35.08]}
+      },
+      "shots": [
+        {
+          "map": "yongjia",
+          "camera": {"center":[117,35.25],"zoom":6},
+          "narration": "西晋末年北方大乱，祖逖带亲族乡人逃到淮泗，把车马让给老人和病人。",
+          "actions": [
+            {"type":"route","paths":[["north","huaisi"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["north","huaisi"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[117,33.35],"zoom":6},
+          "narration": "司马睿只给了千人的口粮和布匹，兵员要他自己招。他带百余户部曲渡江。",
+          "actions": [
+            {"type":"route","paths":[["jiankang","huaisi"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["jiankang","huaisi"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[114.98,34.8],"zoom":8},
+          "narration": "北方乡里结寨自保。有坞主的子弟被扣在石勒那边，他准许他们两边维持。",
+          "actions": [
+            {"type":"light","places":["fort1","fort2","fort3","fort4"],"stagger":180}
+          ],
+          "caption": "坞堡位置示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[114.78,34.55],"zoom":8},
+          "narration": "他鼓励耕种，收葬遗骨，又准许两边互市。",
+          "actions": [
+            {"type":"light","places":["yongqiu"]}
+          ]
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[115.3,34.2],"zoom":8},
+          "narration": "321年，祖逖病逝于雍丘。当地百姓为他立祠。",
+          "actions": [
+            {"type":"light","places":["yongqiu"],"state":"off"},
+            {"type":"light","places":["qiao"]}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-liu-kun",
+      "title": "刘琨",
+      "places": {
+        "jinyang": {"name":"晋阳","coords":[112.45,37.71]},
+        "pingyang": {"name":"平阳","coords":[111.52,36.08]},
+        "leping": {"name":"乐平","coords":[113.7,37.6]},
+        "ji": {"name":"蓟城","coords":[116.4,39.9]}
+      },
+      "shots": [
+        {
+          "map": "western-jin",
+          "camera": {"center":[112.45,37.71],"zoom":8},
+          "narration": "307年刘琨到并州。官府民居被烧，很多人家已经南迁。他收葬枯骨，渐渐又听到鸡犬声。",
+          "actions": [
+            {"type":"shade","opacity":0.34},
+            {"type":"light","places":["jinyang"]}
+          ],
+          "verbatim": true
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[112,36.9],"zoom":8},
+          "narration": "晋阳空虚时，有人领着敌军攻来，刘琨的父母死在城中。",
+          "actions": [
+            {"type":"route","paths":[["pingyang","jinyang"]],"arrow":true},
+            {"type":"light","places":["pingyang","jinyang"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[113,37.65],"zoom":8},
+          "narration": "石勒攻乐平，部下劝他先让新附之众安顿耕种。他仍出兵，结果战败。",
+          "actions": [
+            {"type":"route","paths":[["jinyang","leping"]],"arrow":true},
+            {"type":"light","places":["jinyang"]},
+            {"type":"light","places":["leping"],"state":"dim"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[114.5,38.8],"zoom":6},
+          "narration": "又遇大旱，他守不住并州，去蓟城投靠段匹磾。",
+          "actions": [
+            {"type":"light","places":["jinyang"],"state":"dim"},
+            {"type":"route","paths":[["jinyang","ji"]],"approximate":true},
+            {"type":"light","places":["ji"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "yongjia",
+          "camera": {"center":[116.4,39.9],"zoom":8},
+          "narration": "段家怕内乱时有人推他作主，拘留了他。他写诗给卢谌，不久遇害。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["ji"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-v4-ji-kang",
+      "title": "嵇康",
+      "places": {
+        "luoyang": {"name":"洛阳","coords":[112.65,34.72]},
+        "shanyang": {"name":"山阳","coords":[113.45,35.23]}
+      },
+      "shots": [
+        {
+          "map": "three-kingdoms",
+          "camera": {"center":[112.65,34.72],"zoom":8},
+          "narration": "曹魏晚年，朝政已在司马氏手中。",
+          "actions": [
+            {"type":"light","places":["luoyang"]}
+          ]
+        },
+        {
+          "map": "three-kingdoms",
+          "camera": {"center":[113.45,35.23],"zoom":8},
+          "narration": "嵇康曾和向秀在山阳一起打铁。",
+          "actions": [
+            {"type":"light","places":["shanyang"]}
+          ]
+        },
+        {
+          "map": "three-kingdoms",
+          "camera": {"center":[112.65,34.72],"zoom":8},
+          "narration": "好友吕安被兄长告以不孝，嵇康为他作证，自己也下了狱。",
+          "actions": [
+            {"type":"light","places":["luoyang"]}
+          ]
+        },
+        {
+          "map": "three-kingdoms",
+          "camera": {"center":[112.65,34.72],"zoom":8},
+          "narration": "太学生为他请命，没有用。临刑前，他看了看日影，取琴弹了一曲。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["luoyang"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "three-kingdoms",
+          "camera": {"center":[113.45,35.23],"zoom":8},
+          "narration": "多年后，向秀经过山阳旧居，听见邻人吹笛，写下《思旧赋》。",
+          "actions": [
+            {"type":"light","places":["shanyang"]}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "city-suiyang",
+      "title": "睢阳",
+      "closing": "半个世纪后，韩愈还在为这场坚守辩护。",
+      "places": {
+        "fanyang": {"name":"范阳","coords":[116,39.9]},
+        "yongqiu": {"name":"雍丘","coords":[114.78,34.55]},
+        "suiyang": {"name":"睢阳","coords":[115.65,34.39]},
+        "linhuai": {"name":"临淮","coords":[118.04,32.92]},
+        "luoyang": {"name":"洛阳","coords":[112.45,34.62]},
+        "jianghuai": {"name":"江淮","coords":[117.38,32.72]}
+      },
+      "shots": [
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[115.35,36.95],"zoom":5.6},
+          "narration": "安史之乱中，张巡因雍丘城小粮少，转到睢阳，与太守许远一同防守。",
+          "actions": [
+            {"type":"route","paths":[["fanyang","suiyang"],["yongqiu","suiyang"]],"arrow":true},
+            {"type":"light","places":["fanyang","yongqiu","suiyang"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[116.4,33.55],"zoom":8},
+          "narration": "睢阳在河南通往江淮的路上。守住这里，叛军就难以南下。",
+          "actions": [
+            {"type":"light","places":["suiyang","jianghuai"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[116.85,33.67],"zoom":8},
+          "narration": "粮尽后，南霁云突围到临淮求援。几支唐军各自观望，援兵没有来。",
+          "actions": [
+            {"type":"route","paths":[["suiyang","linhuai"]],"approximate":true},
+            {"type":"light","places":["suiyang"]},
+            {"type":"light","places":["linhuai"],"state":"dim"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[115.65,34.39],"zoom":8},
+          "narration": "史书记载，断粮后城中妇女和老幼被杀充作军粮。死者大多没有留下名字。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["suiyang"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[114.07,34.51],"zoom":8},
+          "narration": "757年十月睢阳失守，张巡、南霁云被杀，许远被押到洛阳后遇害。",
+          "actions": [
+            {"type":"route","paths":[["suiyang","luoyang"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["suiyang"],"state":"off"},
+            {"type":"light","places":["luoyang"]}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-fl-yuan-guangting",
+      "title": "伊州：一座城和长安失去联系",
+      "closing": "那份官命留下了一个姓名，却送不到守城人手里。",
+      "places": {
+        "changan": {"name":"长安","coords":[108.94,34.26]},
+        "yizhou": {"name":"伊州","coords":[93.51,42.82]},
+        "beiting": {"name":"北庭","coords":[89.18,44.09]},
+        "anxi": {"name":"安西","coords":[82.96,41.72]},
+        "dunhuang": {"name":"敦煌","coords":[94.66,40.14]},
+        "hexi": {"name":"河西","coords":[100.46,38.93]},
+        "longyou": {"name":"陇右","coords":[103.84,36.06]}
+      },
+      "shots": [
+        {
+          "map": "tang-before-rebellion",
+          "camera": {"center":[96,39.1],"zoom":2.45},
+          "narration": "天宝末年，袁光庭到伊州任刺史。文书、粮食和人，都沿着河西这条路来往。",
+          "actions": [
+            {"type":"route","paths":[["changan","longyou","hexi","dunhuang","yizhou","beiting"],["yizhou","anxi"]]},
+            {"type":"light","places":["changan","yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[96,39.1],"zoom":2.45},
+          "narration": "安史之乱后，边兵东调，吐蕃陆续拿下河西、陇右。路一段一段断了。",
+          "caption": "754年与800年年例对照",
+          "actions": [
+            {"type":"recede","polity":"Tang Dynasty","from":{"map":"tang-before-rebellion"}},
+            {"type":"break","paths":[["changan","longyou","hexi","dunhuang","yizhou","beiting"],["yizhou","anxi"]],"remaining":[["changan","longyou"],["beiting","yizhou","anxi"]]},
+            {"type":"light","places":["changan","yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[88.3,42.1],"zoom":4.7},
+          "narration": "伊州、北庭、安西多次派出使者，音问隔绝十余年。",
+          "actions": [
+            {"type":"break","paths":[["yizhou","dunhuang"]],"remaining":[["yizhou","dunhuang"]]},
+            {"type":"light","places":["yizhou","beiting","anxi"]}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[93.51,42.82],"zoom":6},
+          "narration": "吐蕃反复招降，袁光庭始终拒绝。粮尽兵竭，他先杀了家属，自己也死在城中。",
+          "actions": [
+            {"type":"shade","opacity":0.52},
+            {"type":"light","places":["yizhou"],"state":"dim"}
+          ]
+        },
+        {
+          "map": "tang-retreat",
+          "edition": "result",
+          "camera": {"center":[96,37.8],"zoom":2.45},
+          "narration": "建中二年，西域的使者辗转入朝。长安这才知道伊州的结局。",
+          "caption": "使者辗转入朝 · 大致示意",
+          "actions": [
+            {"type":"route","paths":[["beiting","changan"],["anxi","changan"]],"approximate":true,"arc":true},
+            {"type":"light","places":["beiting","anxi","changan"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-horizon-zhang-yichao",
+      "title": "张议潮",
+      "places": {
+        "shazhou": {"name":"沙州","coords":[94.66,40.14]},
+        "guazhou": {"name":"瓜州","coords":[95.78,40.52]},
+        "suzhou": {"name":"肃州","coords":[98.49,39.73]},
+        "ganzhou": {"name":"甘州","coords":[100.45,38.93]},
+        "tiande": {"name":"天德军（示意）","coords":[108.2,41]},
+        "changan": {"name":"长安","coords":[108.94,34.26]},
+        "mogao": {"name":"莫高窟","coords":[94.81,40.04]}
+      },
+      "shots": [
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[98.8,40],"zoom":5.6},
+          "narration": "唐军退出河西后，沙州在吐蕃治下过了许多年。",
+          "actions": [
+            {"type":"light","places":["shazhou"],"state":"dim"}
+          ],
+          "caption": "800年年例",
+          "edition": "result"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[94.66,40.14],"zoom":8},
+          "narration": "大中初年，张议潮趁吐蕃内乱率众起事，夺下沙州。",
+          "actions": [
+            {"type":"light","places":["shazhou"]}
+          ],
+          "edition": "result"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[102.2,38.05],"zoom":3.6},
+          "narration": "往东的关城仍在别人手里。851年，天德军报告沙州使者到了。",
+          "actions": [
+            {"type":"route","paths":[["shazhou","tiande","changan"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["shazhou","tiande","changan"]}
+          ],
+          "caption": "走向大致示意",
+          "edition": "result"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[102,37.45],"zoom":3.5},
+          "narration": "他的兄长把十一州的图籍送到长安，唐在沙州设归义军。",
+          "actions": [
+            {"type":"route","paths":[["shazhou","changan"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["shazhou","guazhou","suzhou","ganzhou","changan"],"stagger":140}
+          ],
+          "caption": "走向大致示意",
+          "edition": "result"
+        },
+        {
+          "map": "tang-retreat",
+          "camera": {"center":[94.81,40.04],"zoom":8},
+          "narration": "十多年后张议潮入长安，死在那里。敦煌人把他出行的队伍画在了洞窟墙上。",
+          "actions": [
+            {"type":"light","places":["mogao"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "edition": "result"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-sent-li-yu",
+      "title": "李煜",
+      "places": {
+        "jinling": {"name":"金陵","coords":[118.78,32.06]},
+        "bian": {"name":"汴京","coords":[114.35,34.8]}
+      },
+      "shots": [
+        {
+          "map": "song-before",
+          "camera": {"center":[116.57,33.43],"zoom":6.4},
+          "narration": "南唐已弱于中原。宋使到来时，金陵宫殿先拆下屋脊上的鸱吻。",
+          "actions": [
+            {"type":"light","places":["jinling","bian"]}
+          ],
+          "caption": "960年前后旧图 · 定位南唐"
+        },
+        {
+          "map": "song-before",
+          "camera": {"center":[116.57,33.43],"zoom":6.4},
+          "narration": "975年宋军兵临城下，外援接不上，城里仍在放榜取士。",
+          "actions": [
+            {"type":"route","paths":[["bian","jinling"]],"arrow":true},
+            {"type":"route","rings":["jinling"]},
+            {"type":"light","places":["jinling"]}
+          ],
+          "caption": "960年前后旧图 · 定位南唐"
+        },
+        {
+          "map": "song-before",
+          "camera": {"center":[116.57,33.43],"zoom":6.4},
+          "narration": "金陵失陷，李煜出降，带着家人北上汴京。",
+          "actions": [
+            {"type":"recede","polity":"Southern Tang","shrink":true,"settled":true},
+            {"type":"route","paths":[["jinling","bian"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["jinling"],"state":"off"},
+            {"type":"light","places":["bian"]}
+          ],
+          "caption": "960年前后旧图 · 北上走向示意"
+        },
+        {
+          "map": "song-before",
+          "camera": {"center":[114.35,34.8],"zoom":8},
+          "narration": "在汴京，他受封，依朝廷供给生活，故国只在词里回望。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["bian"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "960年前后旧图 · 定位南唐"
+        },
+        {
+          "map": "song-before",
+          "camera": {"center":[118.78,32.06],"zoom":8},
+          "narration": "978年李煜在北方去世。消息传到江南，有父老在巷中哭泣。",
+          "actions": [
+            {"type":"light","places":["jinling"],"state":"dim"}
+          ],
+          "caption": "960年前后旧图 · 定位南唐"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-zong-ze",
+      "title": "宗泽",
+      "places": {
+        "kaifeng": {"name":"开封","coords":[114.35,34.8]},
+        "jin": {"name":"金境（示意）","coords":[117.11,41.1]},
+        "yangzhou": {"name":"扬州","coords":[119.42,32.39]},
+        "zhai1": {"name":"河东","coords":[112.7,36.9]},
+        "zhai2": {"name":"河北","coords":[115.13,37.65]},
+        "zhai3": {"name":"","coords":[114.53,36.85]}
+      },
+      "shots": [
+        {
+          "map": "jingkang",
+          "camera": {"center":[115.7,37.95],"zoom":5},
+          "narration": "金军攻入开封，徽、钦二帝被押北去。（015）",
+          "actions": [
+            {"type":"route","paths":[["kaifeng","jin"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["kaifeng","jin"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "jingkang",
+          "camera": {"center":[114.35,34.8],"zoom":8},
+          "narration": "宗泽到开封留守。城防残破，盗掠横行。他严办劫掠，街市渐渐恢复。",
+          "actions": [
+            {"type":"light","places":["kaifeng"]}
+          ]
+        },
+        {
+          "map": "jingkang",
+          "camera": {"center":[114.2,36.2],"zoom":7},
+          "narration": "他联络河东、河北山寨的民兵，聚起守军。",
+          "actions": [
+            {"type":"route","paths":[["zhai1","kaifeng"],["zhai2","kaifeng"],["zhai3","kaifeng"]],"approximate":true},
+            {"type":"light","places":["kaifeng","zhai1","zhai2","zhai3"],"stagger":130}
+          ],
+          "caption": "联络关系示意"
+        },
+        {
+          "map": "linan",
+          "camera": {"center":[116.88,33.6],"zoom":6.4},
+          "narration": "高宗南去。宗泽前后二十多次上书，请他回到旧都。",
+          "actions": [
+            {"type":"route","paths":[["kaifeng","yangzhou"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["kaifeng","yangzhou"]},
+            {"type":"light","places":["yangzhou"],"delay":720,"stagger":180}
+          ],
+          "caption": "上书往来示意"
+        },
+        {
+          "map": "linan",
+          "camera": {"center":[114.35,34.8],"zoom":8},
+          "narration": "他背上生疽，临终不说家事，三次喊“过河”。车驾始终没有回来。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["kaifeng"]},
+            {"type":"float","voice":true,"hold":4000,"repeat":3}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "return-yue-fei-withdrawal",
+      "title": "岳飞班师",
+      "places": {
+        "yancheng": {"name":"郾城","coords":[114.02,33.57]},
+        "yingchang": {"name":"颍昌","coords":[113.85,34.03]},
+        "linan": {"name":"临安","coords":[120.16,30.25]},
+        "hanshui": {"name":"汉水流域","coords":[112.14,32.04]},
+        "jin": {"name":"","coords":[114.9,35.5]},
+        "vill1": {"name":"","coords":[113.37,33.75]},
+        "vill2": {"name":"","coords":[114.55,33.37]},
+        "vill3": {"name":"","coords":[114.35,33.97]}
+      },
+      "shots": [
+        {
+          "map": "linan-stabilized",
+          "camera": {"center":[114.42,34.34],"zoom":8},
+          "narration": "1140年金军再攻，岳飞所部在郾城、颍昌作战，请求继续推进。",
+          "actions": [
+            {"type":"route","paths":[["jin","yancheng"]],"arrow":true},
+            {"type":"light","places":["yancheng","yingchang"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "linan-stabilized",
+          "camera": {"center":[117.1,31.91],"zoom":5.4},
+          "narration": "朝廷决定班师，其他将领已经先撤。",
+          "actions": [
+            {"type":"route","paths":[["linan","yancheng"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["linan","yancheng"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "诏令传递示意"
+        },
+        {
+          "map": "linan-stabilized",
+          "camera": {"center":[114.02,33.57],"zoom":8},
+          "narration": "南返时有居民拦路哭诉：给宋军送过粮，宋军一走就要被追究。",
+          "actions": [
+            {"type":"light","places":["yancheng","vill1","vill2","vill3"],"stagger":170}
+          ],
+          "caption": "居民聚集示意"
+        },
+        {
+          "map": "linan-stabilized",
+          "camera": {"center":[113.08,32.81],"zoom":8},
+          "narration": "岳飞留下五天等愿意迁走的人，奏请把他们安置在汉水流域。",
+          "actions": [
+            {"type":"route","paths":[["yancheng","hanshui"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["yancheng","vill1","vill2","vill3","hanshui"],"stagger":120}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "huai",
+          "camera": {"center":[117.8,32.4],"zoom":5.4},
+          "narration": "次年宋金议和，以淮河为界。年末，岳飞被赐死。",
+          "actions": [
+            {"type":"light","places":["linan"],"state":"off"}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-exp-diaoyucheng",
+      "title": "钓鱼城",
+      "places": {
+        "diaoyu": {"name":"钓鱼城","coords":[106.31,29.99]},
+        "chongqing": {"name":"重庆","coords":[106.55,29.56]},
+        "fort1": {"name":"","coords":[105.47,29.4]},
+        "fort2": {"name":"","coords":[105.85,30.4]},
+        "fort3": {"name":"","coords":[107.05,30.32]},
+        "fort4": {"name":"","coords":[106.18,30.74]}
+      },
+      "shots": [
+        {
+          "map": "yuan-established",
+          "camera": {"center":[106.23,30],"zoom":8},
+          "narration": "宋蒙相持，川东修起一座座山城。合州迁到了钓鱼山上。",
+          "actions": [
+            {"type":"light","places":["fort1","fort2","fort3","fort4","diaoyu"],"stagger":120}
+          ],
+          "caption": "山城分布示意"
+        },
+        {
+          "map": "yuan-established",
+          "camera": {"center":[106.23,30],"zoom":8},
+          "narration": "周边州城相继失陷。蒙哥派人招降，王坚拒绝。",
+          "actions": [
+            {"type":"light","places":["fort1","fort2","fort3","fort4"],"state":"off","stagger":140},
+            {"type":"light","places":["diaoyu"]}
+          ],
+          "caption": "山城分布示意"
+        },
+        {
+          "map": "yuan-established",
+          "camera": {"center":[106.31,29.99],"zoom":8},
+          "narration": "1259年，蒙哥亲自督战，雷雨持续多日。七月，蒙哥死在钓鱼山下。",
+          "actions": [
+            {"type":"route","rings":["diaoyu"]},
+            {"type":"light","places":["diaoyu"]}
+          ],
+          "caption": "围城示意"
+        },
+        {
+          "map": "yuan-linan",
+          "camera": {"center":[106.43,29.77],"zoom":14},
+          "narration": "二十年后重庆失守，钓鱼城成了孤城。",
+          "actions": [
+            {"type":"light","places":["chongqing"],"state":"off"},
+            {"type":"light","places":["diaoyu"]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "camera": {"center":[106.31,29.99],"zoom":8},
+          "narration": "守将王立开了城门，元将李德辉亲自过江安顿居民。",
+          "actions": [
+            {"type":"light","places":["diaoyu"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "guard-medieval-yashan",
+      "title": "崖山：一个朝廷退到海上",
+      "closing": "船上还有哪些人，史书大多没有回答。",
+      "places": {
+        "linan": {"name":"临安","coords":[120.16,30.25]},
+        "leizhou": {"name":"雷州","coords":[110.09,20.91]},
+        "yashan": {"name":"崖山","coords":[113.08,22.25]},
+        "shuidao": {"name":"","coords":[114.16,23.62]},
+        "jian1": {"name":"","coords":[112.35,21.52]},
+        "jian2": {"name":"","coords":[113.95,21.52]},
+        "jian3": {"name":"","coords":[112.79,20.92]},
+        "jian4": {"name":"","coords":[113.52,20.92]},
+        "coast": {"name":"","coords":[116.17,23.52]},
+        "southeast": {"name":"","coords":[119.38,26]}
+      },
+      "shots": [
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"zoom":1},
+          "narration": "1276 年，临安降元。南宋还剩下东南一片土地。（015）",
+          "caption": "底色为1272年旧图",
+          "actions": [
+            {"type":"light","places":["linan"]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"zoom":1},
+          "narration": "朝廷没有了固定的都城，臣僚奉着年幼的宗室继续南行。",
+          "caption": "南宋范围变化示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true},
+            {"type":"light","places":["linan"],"state":"off"}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"center":[115.2,25.6],"zoom":3.45},
+          "narration": "端宗赵昰死去，赵昺继位，陆秀夫任丞相，宋廷迁到崖山。",
+          "caption": "南行走向 · 大致示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true,"settled":true},
+            {"type":"route","paths":[["linan","southeast","coast","leizhou","yashan"]],"approximate":true},
+            {"type":"light","places":["linan","leizhou","yashan"]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "baseline",
+          "camera": {"center":[113.08,22.25],"zoom":6},
+          "narration": "张世杰把战船连在一起，把赵昺放在中间。取水的路被切断，船上只能靠干粮和咸水。",
+          "caption": "船阵与取水走向示意",
+          "actions": [
+            {"type":"recede","polity":"Southern Song","shrink":true,"settled":true},
+            {"type":"shade","opacity":0.42},
+            {"type":"route","paths":[["jian1","jian3","jian4","jian2"]],"compact":true},
+            {"type":"light","places":["jian1","jian2","jian3","jian4","yashan"]},
+            {"type":"break","paths":[["yashan","shuidao"]],"remaining":[["yashan","shuidao"]]}
+          ]
+        },
+        {
+          "map": "yuan-linan",
+          "edition": "result",
+          "camera": {"center":[113.08,22.25],"zoom":6},
+          "narration": "1279 年，宋军崩溃。陆秀夫背着幼帝投海，许多随船的人没有留下名字。",
+          "caption": "底色为1300年年例",
+          "actions": [
+            {"type":"shade","opacity":0.58},
+            {"type":"light","places":["jian1","jian2","jian3","jian4"],"state":"dim","stagger":130},
+            {"type":"light","places":["yashan"],"state":"off","delay":720}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-treachery-duomen",
+      "title": "于谦",
+      "places": {
+        "tumu": {"name":"土木堡","coords":[115.48,40.38]},
+        "beijing": {"name":"北京","coords":[116.4,39.91]},
+        "south": {"name":"南宫（北京城内）","coords":[116.4,39.91]},
+        "hangzhou": {"name":"杭州","coords":[120.15,30.25]}
+      },
+      "shots": [
+        {
+          "map": "ming-beijing",
+          "camera": {"center":[115.94,40.145],"zoom":8},
+          "narration": "1449年土木堡之败，英宗被俘。群臣议退，于谦力主守北京。",
+          "actions": [
+            {"type":"light","places":["tumu"],"state":"off"},
+            {"type":"route","paths":[["tumu","beijing"]],"arrow":true},
+            {"type":"light","places":["beijing"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "ming-beijing",
+          "camera": {"center":[116.4,39.91],"zoom":8},
+          "narration": "北京守住了。英宗归来，被奉为太上皇，住在南宫。",
+          "actions": [
+            {"type":"route","rings":["beijing"]},
+            {"type":"light","places":["south"]}
+          ],
+          "caption": "围城示意"
+        },
+        {
+          "map": "ming-beijing",
+          "camera": {"center":[116.4,39.91],"zoom":16},
+          "narration": "1457年正月，石亨、徐有贞等迎英宗复位。于谦当即被捕，被控谋立外藩。",
+          "actions": [
+            {"type":"light","places":["south"]}
+          ]
+        },
+        {
+          "map": "ming-beijing",
+          "camera": {"center":[116.4,39.91],"zoom":8},
+          "narration": "抄家的人打开锁得最紧的屋子，里面只有皇帝早年所赐的蟒衣和剑器。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["beijing"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "ming-beijing",
+          "camera": {"center":[118.27,35.08],"zoom":4.1},
+          "narration": "有人收殓遗骸，灵柩运回杭州。成化初年，于谦恢复官职。",
+          "actions": [
+            {"type":"route","paths":[["beijing","hangzhou"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["beijing","hangzhou"]}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "civilian-ming-suzhou-five",
+      "title": "苏州五人",
+      "places": {
+        "suzhou": {"name":"苏州","coords":[120.62,31.3]},
+        "beijing": {"name":"北京","coords":[116.4,39.91]},
+        "crowd1": {"name":"","coords":[120.38,31.45]},
+        "crowd2": {"name":"","coords":[120.48,31.15]},
+        "crowd3": {"name":"","coords":[120.82,31.13]},
+        "crowd4": {"name":"","coords":[120.81,31.46]},
+        "crowd5": {"name":"","coords":[120.63,31.54]}
+      },
+      "shots": [
+        {
+          "map": "later-jin-established",
+          "camera": {"center":[118.51,35.61],"zoom":4.5},
+          "narration": "魏忠贤势盛，退居苏州的周顺昌被牵入案件。",
+          "actions": [
+            {"type":"route","paths":[["beijing","suzhou"]],"approximate":true},
+            {"type":"light","places":["beijing","suzhou"]}
+          ],
+          "caption": "两地联系示意"
+        },
+        {
+          "map": "later-jin-established",
+          "camera": {"center":[120.62,31.3],"zoom":21},
+          "narration": "逮捕的消息传开，市民聚到现场为他求情。",
+          "actions": [
+            {"type":"light","places":["crowd1","crowd2","crowd3","crowd4","crowd5","suzhou"],"stagger":115}
+          ],
+          "caption": "聚集场面示意"
+        },
+        {
+          "map": "later-jin-established",
+          "camera": {"center":[120.62,31.3],"zoom":21},
+          "narration": "请命演变成冲突，事后五人被处死，其中一人是周顺昌的车夫。",
+          "actions": [
+            {"type":"light","places":["crowd1","crowd2","crowd3","crowd4","crowd5"],"state":"off","stagger":125},
+            {"type":"light","places":["suzhou"]}
+          ],
+          "caption": "五人光点示意"
+        },
+        {
+          "map": "later-jin-established",
+          "camera": {"center":[118.51,35.61],"zoom":4.5},
+          "narration": "周顺昌被押北上。有生员赶到京师，为他送粥和汤药。",
+          "actions": [
+            {"type":"route","paths":[["suzhou","beijing"]],"arrow":true},
+            {"type":"route","paths":[["suzhou","beijing"]],"approximate":true,"arc":true},
+            {"type":"light","places":["suzhou","beijing"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "later-jin-established",
+          "camera": {"center":[120.62,31.3],"zoom":8},
+          "narration": "五人合葬在魏忠贤生祠的废址上，张溥写下了他们的名字。",
+          "actions": [
+            {"type":"light","places":["suzhou"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-folk-she-guardian",
+      "title": "佘家守墓",
+      "places": {
+        "east": {"name":"北京东花市","coords":[116.442,39.892]},
+        "liaodong": {"name":"辽东（示意）","coords":[122.1,40.6]},
+        "dongguan": {"name":"东莞","coords":[113.75,23.05]}
+      },
+      "shots": [
+        {
+          "map": "qing-before",
+          "camera": {"center":[119.3,40.25],"zoom":5.8},
+          "narration": "1630年，守辽东的袁崇焕在北京被处死。",
+          "actions": [
+            {"type":"route","paths":[["liaodong","east"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["east"],"state":"off"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qing-before",
+          "camera": {"center":[116.442,39.892],"zoom":8},
+          "narration": "佘家后代相传，一位佘义士收葬了他，此后一家人世代守墓。",
+          "actions": [
+            {"type":"light","places":["east"]}
+          ]
+        },
+        {
+          "map": "qing",
+          "camera": {"center":[116.442,39.892],"zoom":8},
+          "narration": "朝代换了，城变了，墓一直在院子里。道光年间，墓前立了碑。",
+          "actions": [
+            {"type":"light","places":["east"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "next_map": "today"
+        },
+        {
+          "map": "today",
+          "camera": {"center":[115.1,31.47],"zoom":2.6},
+          "narration": "墓和祠几经损坏，佘幼芝走访广东宗亲和有关部门，为修复墓地奔走。",
+          "actions": [
+            {"type":"route","paths":[["east","dongguan"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["east","dongguan"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "today",
+          "camera": {"center":[116.442,39.892],"zoom":8},
+          "narration": "2020年佘幼芝去世，女儿把母亲做过的事继续讲给后来的人。",
+          "actions": [
+            {"type":"light","places":["east"]}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-exp-jiangyin",
+      "title": "江阴",
+      "places": {
+        "nanjing": {"name":"南京","coords":[118.79,32.04]},
+        "jiangyin": {"name":"江阴","coords":[120.28,31.91]},
+        "shashan": {"name":"砂山（示意）","coords":[120.4,31.85]},
+        "ward1": {"name":"","coords":[120.19,32.04]},
+        "ward2": {"name":"","coords":[120.37,32.04]},
+        "ward3": {"name":"","coords":[120.19,31.79]},
+        "ward4": {"name":"","coords":[120.37,31.79]},
+        "aid1": {"name":"","coords":[119.05,31.48]},
+        "aid2": {"name":"","coords":[121.62,32.42]}
+      },
+      "shots": [
+        {
+          "map": "qing-south",
+          "camera": {"center":[119.54,31.98],"zoom":8},
+          "narration": "1645年南京失陷，剃发令传到江阴。",
+          "actions": [
+            {"type":"route","paths":[["nanjing","jiangyin"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["nanjing"],"state":"off"},
+            {"type":"light","places":["jiangyin"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qing-south",
+          "camera": {"center":[120.34,31.88],"zoom":24},
+          "narration": "县中派人连夜出城，请回了因母病没有赴任的旧典史阎应元。",
+          "actions": [
+            {"type":"route","paths":[["shashan","jiangyin"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["shashan","jiangyin"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "qing-south",
+          "camera": {"center":[120.28,31.91],"zoom":22},
+          "narration": "他把居民分保登记，老弱、寡妇、独丁都记进册里，早上发米盐柴菜，晚上按户发油烛。",
+          "actions": [
+            {"type":"light","places":["ward1","ward2","ward3","ward4","jiangyin"],"stagger":150}
+          ],
+          "caption": "分保场面示意"
+        },
+        {
+          "map": "qing-south",
+          "camera": {"center":[120.28,31.91],"zoom":8},
+          "narration": "向外求援，有人没有发兵，有人来了又离去。",
+          "actions": [
+            {"type":"route","rings":["jiangyin"]},
+            {"type":"break","paths":[["aid1","jiangyin"],["aid2","jiangyin"]]},
+            {"type":"light","places":["jiangyin"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "围城与求援示意"
+        },
+        {
+          "map": "qing-south",
+          "camera": {"center":[120.28,31.91],"zoom":8},
+          "narration": "城终于被攻破，阎应元、陈明遇死难，许多居民没能活下来。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["jiangyin"],"state":"off"}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-v4-dai-mingshi",
+      "title": "戴名世",
+      "places": {
+        "tongcheng": {"name":"桐城","coords":[116.95,31.05]},
+        "beijing": {"name":"北京","coords":[116.4,39.9]},
+        "southwest": {"name":"西南（示意）","coords":[102.7,25.05]},
+        "spot1": {"name":"","coords":[112.38,32.1]},
+        "spot2": {"name":"","coords":[118.14,30.25]},
+        "spot3": {"name":"","coords":[117.98,33.1]}
+      },
+      "shots": [
+        {
+          "map": "nerchinsk",
+          "camera": {"center":[109.82,28.05],"zoom":3.7},
+          "narration": "桐城人戴名世想把明末的事写下来，引用了方孝标对西南的记闻。",
+          "actions": [
+            {"type":"light","places":["tongcheng"]},
+            {"type":"light","places":["southwest"],"state":"dim"}
+          ]
+        },
+        {
+          "map": "nerchinsk",
+          "camera": {"center":[115,32],"zoom":5.8},
+          "narration": "找材料时，一些遗民人家怕身份外泄，不肯拿出祖辈的书。",
+          "actions": [
+            {"type":"light","places":["spot1","spot2","spot3"],"state":"dim","stagger":160}
+          ],
+          "caption": "散落材料示意"
+        },
+        {
+          "map": "nerchinsk",
+          "camera": {"center":[116.32,35.12],"zoom":4.8},
+          "narration": "1711年《南山集》被参劾。刻书、作序的人都被追究，方苞也下了狱。",
+          "actions": [
+            {"type":"route","paths":[["beijing","tongcheng"],["beijing","spot1"],["beijing","spot3"]],"approximate":true},
+            {"type":"light","places":["beijing","tongcheng","spot1","spot3"]}
+          ],
+          "caption": "案件牵连示意"
+        },
+        {
+          "map": "nerchinsk",
+          "camera": {"center":[116.4,39.9],"zoom":8},
+          "narration": "1713年，戴名世在北京被处死。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["beijing"],"state":"off"},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "nerchinsk",
+          "camera": {"center":[115.42,32],"zoom":6.2},
+          "narration": "后来亲族和旧友一篇篇拾回散稿，才编成今天的《戴名世集》。",
+          "actions": [
+            {"type":"route","paths":[["spot1","tongcheng"],["spot2","tongcheng"],["spot3","tongcheng"]],"approximate":true},
+            {"type":"light","places":["tongcheng"],"delay":600}
+          ],
+          "caption": "辑佚过程示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-deng-shichang",
+      "title": "邓世昌",
+      "places": {
+        "dada": {"name":"大东沟外海","coords":[124.01,39.75]},
+        "ding": {"name":"定远","coords":[123.83,39.8]},
+        "zhi": {"name":"致远","coords":[123.92,39.69]},
+        "c1": {"name":"","coords":[123.73,39.91]},
+        "c2": {"name":"","coords":[123.65,39.98]},
+        "j1": {"name":"","coords":[124.31,39.68]},
+        "j2": {"name":"","coords":[124.38,39.59]},
+        "j3": {"name":"","coords":[124.45,39.51]}
+      },
+      "shots": [
+        {
+          "map": "taiwan-before",
+          "camera": {"center":[124.04,39.75],"zoom":24},
+          "narration": "1894年9月17日，北洋舰队泊在大东沟外海。日本舰队出现。",
+          "actions": [
+            {"type":"light","places":["dada","ding","zhi","c1","c2","j1","j2","j3"],"stagger":95}
+          ],
+          "caption": "舰队位置示意"
+        },
+        {
+          "map": "taiwan-before",
+          "camera": {"center":[124.03,39.75],"zoom":24},
+          "narration": "旗舰定远受创，旗帜落下。邓世昌令致远升起本舰旗，免得各舰以为失去了指挥。",
+          "actions": [
+            {"type":"route","paths":[["j1","ding"],["j2","zhi"]],"approximate":true},
+            {"type":"light","places":["ding"],"state":"dim"},
+            {"type":"light","places":["zhi"],"delay":500}
+          ],
+          "caption": "交战示意"
+        },
+        {
+          "map": "taiwan-before",
+          "camera": {"center":[123.92,39.69],"zoom":24},
+          "narration": "致远也受了重创，舰上有人慌乱，邓世昌对众人说了这句话。",
+          "actions": [
+            {"type":"light","places":["zhi"]},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "舰只位置示意"
+        },
+        {
+          "map": "taiwan-before",
+          "camera": {"center":[123.92,39.69],"zoom":24},
+          "narration": "致远沉没，邓世昌、副管带陈金揆和大多数舰员没有回来。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["zhi"],"state":"off","delay":430}
+          ],
+          "caption": "舰只位置示意"
+        },
+        {
+          "map": "taiwan-before",
+          "camera": {"center":[123.92,39.69],"zoom":24},
+          "narration": "后来，考古队在沉舰里找到刻有陈金揆姓名缩写的望远镜。",
+          "actions": [
+            {"type":"light","places":["zhi"],"state":"dim"}
+          ],
+          "caption": "沉舰位置示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-lin-juemin",
+      "title": "林觉民：一封信和来不及的半年",
+      "closing": "他没有等到那一天。",
+      "places": {
+        "fuzhou": {"name":"福州","coords":[119.3,26.08]},
+        "hongkong": {"name":"香港","coords":[114.17,22.28]},
+        "guangzhou": {"name":"广州","coords":[113.27,23.13]},
+        "wuchang": {"name":"武昌","coords":[114.31,30.55]}
+      },
+      "shots": [
+        {
+          "map": "qing-ending",
+          "camera": {"center":[117.4,25.2],"zoom":4.6},
+          "narration": "林觉民在福州旧宅娶了陈意映。新婚那年冬天，两人在窗前看梅影映着月光。",
+          "caption": "1910年例 · 定位书中旧宅",
+          "actions": [
+            {"type":"light","places":["fuzhou"]}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[117,24.4],"zoom":5},
+          "narration": "1911 年春，广州起义将近。他在香港给父亲和妻子各写了一封信。",
+          "caption": "两地位置示意",
+          "actions": [
+            {"type":"light","places":["fuzhou","hongkong"]},
+            {"type":"route","paths":[["fuzhou","hongkong"]]}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[114.17,22.28],"zoom":6},
+          "narration": "信里，他把孩子们往后的日子托给了妻子。",
+          "actions": [
+            {"type":"shade","opacity":0.46},
+            {"type":"light","places":["hongkong"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "qing-ending",
+          "camera": {"center":[113.72,22.76],"zoom":8},
+          "narration": "4 月 27 日，他参加广州起义，负伤被俘，随后遇害。",
+          "actions": [
+            {"type":"route","paths":[["hongkong","guangzhou"]]},
+            {"type":"light","places":["hongkong"]},
+            {"type":"light","places":["guangzhou"],"state":"off","delay":720}
+          ]
+        },
+        {
+          "map": "wuchang-turn",
+          "camera": {"center":[114.31,30.55],"zoom":5.8},
+          "narration": "五个多月后，武昌起义爆发。（015）",
+          "caption": "以1910年例定位武昌",
+          "actions": [
+            {"type":"light","places":["wuchang"]}
+          ]
+        },
+        {
+          "map": "wuchang-turn",
+          "camera": {"center":[116.27,24.9],"zoom":4.8},
+          "narration": "信辗转回到福州。陈意映后来生下小儿子林仲新，这个孩子长大后把信捐了出去。",
+          "caption": "书信辗转抵达 · 大致示意",
+          "actions": [
+            {"type":"route","paths":[["guangzhou","fuzhou"]],"approximate":true,"arc":true},
+            {"type":"light","places":["fuzhou"],"delay":460}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "guard-modern-sihang",
+      "title": "四行仓库",
+      "places": {
+        "shanghai": {"name":"上海","coords":[121.473,31.243]},
+        "warehouse": {"name":"四行仓库","coords":[121.473,31.243]},
+        "camp": {"name":"租界孤军营（示意）","coords":[121.46,31.23]},
+        "river1": {"name":"","coords":[121.462,31.245]},
+        "river2": {"name":"","coords":[121.47,31.243]},
+        "river3": {"name":"","coords":[121.477,31.242]},
+        "river4": {"name":"","coords":[121.485,31.241]},
+        "concession": {"name":"租界（示意）","coords":[121.477,31.237]}
+      },
+      "shots": [
+        {
+          "map": "wartime-control",
+          "camera": {"center":[121.473,31.243],"zoom":6.5},
+          "narration": "1937年秋，淞沪会战到了后期，中国军队陆续撤离。",
+          "actions": [
+            {"type":"light","places":["shanghai"]}
+          ],
+          "caption": "1944年例 · 对照华东日占范围",
+          "segment": 1
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[121.473,31.24],"zoom":1400},
+          "narration": "谢晋元、杨瑞符率部留在四行仓库，隔河就是租界。",
+          "actions": [
+            {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
+            {"type":"light","places":["warehouse","camp"]},
+            {"type":"light","places":["concession"],"symbol":"region"}
+          ],
+          "caption": "苏州河和两岸位置示意",
+          "segment": 1
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[121.473,31.243],"zoom":1400},
+          "narration": "楼顶升起旗帜，河对岸的人看得见。报纸登了出来，后来还被写进歌里。",
+          "actions": [
+            {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
+            {"type":"light","places":["warehouse"],"symbol":"flag"}
+          ],
+          "caption": "苏州河示意",
+          "segment": 1
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[121.467,31.2365],"zoom":1100},
+          "narration": "守军奉命撤进租界，随即被解除武装。",
+          "actions": [
+            {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
+            {"type":"route","paths":[["warehouse","camp"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["warehouse","camp"]}
+          ],
+          "caption": "过河方向示意",
+          "segment": 1
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[121.4665,31.237],"zoom":800},
+          "narration": "他们被关进孤军营。“八百壮士”传开了，名册上的人很久没能归队。",
+          "actions": [
+            {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
+            {"type":"light","places":["camp"]}
+          ],
+          "segment": 1,
+          "caption": "孤军营与苏州河位置示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-hero-zhao-yiman",
+      "title": "赵一曼",
+      "places": {
+        "zhuhe": {"name":"珠河","coords":[127.97,45.21]},
+        "harbin": {"name":"哈尔滨","coords":[126.63,45.75]},
+        "outer": {"name":"途中（示意）","coords":[127.06,45.6]}
+      },
+      "shots": [
+        {
+          "map": "wartime-control",
+          "camera": {"center":[127.97,45.21],"zoom":8},
+          "narration": "1935年冬，赵一曼在珠河一带负伤被俘。",
+          "actions": [
+            {"type":"light","places":["zhuhe"]}
+          ],
+          "caption": "1936年例 · 定位珠河"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[127.3,45.48],"zoom":8},
+          "narration": "她被送到哈尔滨的医院监视治疗。护士韩勇义和看守董宪勋冒险帮她逃出医院。",
+          "actions": [
+            {"type":"route","paths":[["zhuhe","harbin"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["zhuhe","harbin"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[126.84,45.67],"zoom":8},
+          "narration": "离开哈尔滨不久，她再次被捕。",
+          "actions": [
+            {"type":"route","paths":[["harbin","outer"]],"approximate":true},
+            {"type":"light","places":["harbin"]},
+            {"type":"light","places":["outer"],"state":"off"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[127.3,45.48],"zoom":8},
+          "narration": "8月2日，押往珠河的火车上，她要来纸笔给儿子写信。当天她在珠河遇害。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"route","paths":[["harbin","zhuhe"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["zhuhe"],"state":"off"},
+            {"type":"float","voice":true,"hold":4000}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[126.63,45.75],"zoom":8},
+          "narration": "21年后，长大的儿子陈掖贤来到东北烈士纪念馆，一字一字抄下了母亲的信。",
+          "actions": [
+            {"type":"light","places":["harbin"]}
+          ],
+          "caption": "战时底图用于定位哈尔滨"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-v3-xinan-lianda",
+      "title": "西南联大",
+      "places": {
+        "changsha": {"name":"长沙","coords":[112.94,28.23]},
+        "guiyang": {"name":"贵阳","coords":[106.71,26.58]},
+        "kunming": {"name":"昆明","coords":[102.71,25.05]},
+        "guangzhou": {"name":"广州","coords":[113.27,23.13]},
+        "hongkong": {"name":"香港","coords":[114.17,22.28]},
+        "vietnam": {"name":"越南（示意）","coords":[106.68,20.84]}
+      },
+      "shots": [
+        {
+          "map": "wartime-control",
+          "camera": {"center":[112.94,28.23],"zoom":8},
+          "narration": "1938年初，长沙临时大学决定继续西迁。",
+          "actions": [
+            {"type":"light","places":["changsha"]}
+          ]
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[108.44,24.6],"zoom":4.5},
+          "narration": "一部分人走海路和铁路。284名男学生和教师组成旅行团，步行入滇。",
+          "actions": [
+            {"type":"route","paths":[["changsha","guiyang","kunming"]],"arrow":true},
+            {"type":"route","paths":[["changsha","guangzhou","hongkong","vietnam","kunming"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["changsha","guiyang","kunming","guangzhou","hongkong","vietnam"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[107.82,26.64],"zoom":5},
+          "narration": "68天里，实际步行约40天，一路借地方歇脚，也把沿途见闻写进日记。",
+          "actions": [
+            {"type":"route","paths":[["changsha","guiyang","kunming"]],"arrow":true},
+            {"type":"light","places":["changsha","guiyang","kunming"]},
+            {"type":"float","text":"68 天 · 步行约 40 天"}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[102.71,25.05],"zoom":8},
+          "narration": "4月28日到达昆明。1939年新校舍建成，多是铁皮或茅草顶的土坯平房。",
+          "actions": [
+            {"type":"light","places":["kunming"]}
+          ]
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[102.71,25.05],"zoom":8},
+          "narration": "警报来时停课，解除后回来补上。",
+          "actions": [
+            {"type":"route","rings":["kunming"],"pulse":true},
+            {"type":"light","places":["kunming"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-folk-lisbon-maru",
+      "title": "东极岛渔民",
+      "places": {
+        "hongkong": {"name":"香港","coords":[114.17,22.28]},
+        "dongji": {"name":"东极","coords":[122.705,30.202]},
+        "sea": {"name":"舟山外海（示意）","coords":[122.87,30.12]},
+        "miaozihu": {"name":"庙子湖","coords":[122.69,30.196]},
+        "qingbang": {"name":"青浜","coords":[122.744,30.211]},
+        "guoju": {"name":"郭巨","coords":[121.9,29.85]},
+        "chongqing": {"name":"重庆","coords":[106.55,29.56]},
+        "boat1": {"name":"","coords":[122.73,30.187]},
+        "boat2": {"name":"","coords":[122.755,30.189]},
+        "boat3": {"name":"","coords":[122.757,30.172]},
+        "boat4": {"name":"","coords":[122.775,30.179]},
+        "shore": {"name":"","coords":[116.55,23.01]},
+        "coast1": {"name":"","coords":[120,26.4]}
+      },
+      "shots": [
+        {
+          "map": "wartime-control",
+          "camera": {"center":[118.46,26.24],"zoom":4.4},
+          "narration": "1942年10月，日军征用的里斯本丸从香港押运英国战俘去日本。",
+          "actions": [
+            {"type":"route","paths":[["hongkong","shore","coast1","sea"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["hongkong","sea"]}
+          ],
+          "caption": "航行方向示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[122.765,30.17],"zoom":75},
+          "narration": "船在舟山附近被美军潜艇击中沉没，战俘落进海里。",
+          "actions": [
+            {"type":"light","places":["sea"],"state":"off","delay":360},
+            {"type":"light","places":["dongji"]}
+          ],
+          "caption": "沉船位置示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[122.73,30.19],"zoom":300},
+          "narration": "岛上的渔民看见海上挣扎的人，划船出去救。",
+          "actions": [
+            {"type":"route","paths":[["miaozihu","boat1"],["qingbang","boat3"]],"approximate":true},
+            {"type":"light","places":["miaozihu","qingbang","boat1","boat2","boat3","boat4"],"stagger":95}
+          ],
+          "caption": "救援场面示意"
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[122.716,30.2],"zoom":310},
+          "narration": "庙子湖救起106人，青浜救起278人。岛民腾出住处和天后宫，拿出衣服、热水和吃食。",
+          "actions": [
+            {"type":"light","places":["miaozihu","qingbang"]},
+            {"type":"float","text":"庙子湖 106 人 · 青浜 278 人"}
+          ],
+          "verbatim": true
+        },
+        {
+          "map": "wartime-control",
+          "camera": {"center":[114.6,29.88],"zoom":3.6},
+          "narration": "日军上岛搜捕，多数人又被押走。三人被藏了下来，辗转到重庆，用电台讲出了这件事。",
+          "actions": [
+            {"type":"route","paths":[["dongji","guoju","chongqing"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["dongji","guoju","chongqing"]}
+          ],
+          "caption": "走向大致示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-modern-deng-jiaxian",
+      "title": "邓稼先",
+      "places": {
+        "beijing": {"name":"北京","coords":[116.39,39.93]},
+        "shanghai": {"name":"上海","coords":[121.47,31.23]},
+        "northwest": {"name":"西北（区域示意）","coords":[91.87,39.3]}
+      },
+      "shots": [
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[116.39,39.93],"zoom":8},
+          "narration": "1958年，邓稼先调去做长期保密的工作。",
+          "actions": [
+            {"type":"light","places":["beijing"]}
+          ]
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[104.13,39.61],"zoom":2.7},
+          "narration": "他在北京和西北之间往来，家人常常不知道他在哪里。",
+          "actions": [
+            {"type":"route","paths":[["beijing","northwest"]],"approximate":true,"arc":true,"arrow":true},
+            {"type":"route","paths":[["northwest","beijing"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["beijing"]},
+            {"type":"light","places":["northwest"],"symbol":"region"}
+          ],
+          "caption": "区域与往来方向示意"
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[118.93,35.58],"zoom":4.7},
+          "narration": "1971年，旧友杨振宁回国，临别问起研究有没有外国人参与。邓稼先请示后，把回信寄到上海。",
+          "actions": [
+            {"type":"route","paths":[["beijing","shanghai"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["beijing","shanghai"]}
+          ],
+          "caption": "回信传递示意",
+          "verbatim": true
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[116.39,39.93],"zoom":8},
+          "narration": "1985年他查出重病。病中写给同事的信里，第一次提到自己不舒服。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["beijing"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[116.39,39.93],"zoom":8},
+          "narration": "1986年夏，邓稼先病逝。从1958年算起，他在保密岗位上走了二十八年。",
+          "actions": [
+            {"type":"light","places":["beijing"],"state":"off"}
+          ]
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-modern-huang-xuhua",
+      "title": "黄旭华",
+      "places": {
+        "shanghai": {"name":"上海","coords":[121.47,31.23]},
+        "beijing": {"name":"北京","coords":[116.4,39.9]},
+        "haifeng": {"name":"海丰","coords":[115.33,22.97]},
+        "sea": {"name":"南海（区域示意）","coords":[115.02,16.08]}
+      },
+      "shots": [
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[118.93,35.56],"zoom":4.7},
+          "narration": "1958年，黄旭华背着一个小包去北京帮忙，从此留在保密岗位。",
+          "actions": [
+            {"type":"route","paths":[["shanghai","beijing"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["shanghai","beijing"]}
+          ],
+          "caption": "走向大致示意"
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[115.86,31.43],"zoom":2.75},
+          "narration": "父母来信问他在做什么，他说不出来。父亲病重时，他没有回乡。",
+          "actions": [
+            {"type":"route","paths":[["haifeng","beijing"]],"approximate":true},
+            {"type":"light","places":["haifeng","beijing"]}
+          ],
+          "caption": "通信关系示意"
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[115.33,22.97],"zoom":8},
+          "narration": "1987年他寄回一本杂志。文章没写他的全名，母亲从“李世英”这个名字认出了儿子。",
+          "actions": [
+            {"type":"light","places":["haifeng"],"symbol":"letter"},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[115.33,22.97],"zoom":8},
+          "narration": "他回到家乡看望母亲，在父亲墓前长跪。",
+          "actions": [
+            {"type":"light","places":["haifeng"]}
+          ]
+        },
+        {
+          "map": "postwar-islands-ports",
+          "camera": {"center":[114.65,17.94],"zoom":5.6},
+          "narration": "1988年南海深潜试验，他随艇下潜，试验完成后才返航。",
+          "actions": [
+            {"type":"light","places":["sea"],"symbol":"region"}
+          ],
+          "caption": "试验海域示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-v4-yu-you-ren",
+      "title": "于右任",
+      "places": {
+        "sanyuan": {"name":"陕西三原","coords":[108.94,34.62]},
+        "taipei": {"name":"台北","coords":[121.56,25.04]},
+        "datun": {"name":"大屯山","coords":[121.53,25.18]},
+        "fujian1": {"name":"","coords":[119.32,26.07]},
+        "fujian2": {"name":"","coords":[118.1,24.47]},
+        "fujian3": {"name":"","coords":[120.28,27.59]},
+        "taiwan2": {"name":"","coords":[120.96,24.56]},
+        "taiwan3": {"name":"","coords":[120.32,23.5]}
+      },
+      "shots": [
+        {
+          "map": "strait",
+          "camera": {"center":[108.94,34.62],"zoom":8},
+          "narration": "于右任早年在陕西长大，一生经历了清末和民国。",
+          "actions": [
+            {"type":"light","places":["sanyuan"]}
+          ],
+          "caption": "1949年例用于定位故乡"
+        },
+        {
+          "map": "strait",
+          "camera": {"center":[121.56,25.04],"zoom":8},
+          "narration": "晚年他在台湾，没有一条能回故乡的路。",
+          "actions": [
+            {"type":"light","places":["taipei"]}
+          ]
+        },
+        {
+          "map": "strait",
+          "camera": {"center":[121.56,25.04],"zoom":8},
+          "narration": "1962年，他写下《望大陆》。",
+          "actions": [
+            {"type":"shade","opacity":0.48},
+            {"type":"light","places":["taipei"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "strait",
+          "camera": {"center":[115.23,29.9],"zoom":3.5},
+          "narration": "1964年他在台北病逝，葬在大屯山。",
+          "actions": [
+            {"type":"route","paths":[["datun","sanyuan"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["datun","sanyuan"]}
+          ],
+          "caption": "望乡方向示意"
+        },
+        {
+          "map": "today",
+          "camera": {"center":[119.72,25.55],"zoom":8},
+          "narration": "很久以后两岸开放探亲，许多家庭也等到了自己的那一次过海。",
+          "actions": [
+            {"type":"route","paths":[["fujian1","taipei"],["fujian2","taiwan3"]],"approximate":true},
+            {"type":"light","places":["fujian1","fujian2","fujian3","taipei","taiwan2","taiwan3"],"stagger":130}
+          ],
+          "caption": "两岸往来示意"
+        }
+      ]
+    },
+    {
+      "story_id": "emotion-folk-zhang-guimei",
+      "title": "张桂梅",
+      "places": {
+        "huaping": {"name":"华坪","coords":[101.265,26.629]},
+        "school": {"name":"华坪女高","coords":[101.265,26.629]},
+        "v1": {"name":"","coords":[101.1,26.74]},
+        "v2": {"name":"","coords":[101.46,26.79]},
+        "v3": {"name":"","coords":[101.12,26.52]},
+        "other": {"name":"外地就读（示意）","coords":[102.68,26.1]}
+      },
+      "shots": [
+        {
+          "map": "today",
+          "camera": {"center":[101.265,26.629],"zoom":16},
+          "narration": "张桂梅在华坪教书，走访时常见女生因为家里困难停学。",
+          "actions": [
+            {"type":"light","places":["huaping"]}
+          ]
+        },
+        {
+          "map": "today",
+          "camera": {"center":[101.265,26.629],"zoom":16},
+          "narration": "2007年她讲出办免费女子高中的想法。2008年9月，华坪女高开学。",
+          "actions": [
+            {"type":"light","places":["school"]},
+            {"type":"float","voice":true,"hold":4000}
+          ]
+        },
+        {
+          "map": "today",
+          "camera": {"center":[101.265,26.629],"zoom":27},
+          "narration": "第一批学生里，有周云丽、周云翠姐妹。",
+          "actions": [
+            {"type":"route","paths":[["v1","school"],["v2","school"],["v3","school"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["v1","v2","v3","school"],"stagger":120}
+          ],
+          "caption": "村校往来示意"
+        },
+        {
+          "map": "today",
+          "camera": {"center":[101.265,26.629],"zoom":24},
+          "narration": "她生病以后，仍在清晨先去教学楼开灯，让来晨读的女生先看见光。",
+          "actions": [
+            {"type":"shade","opacity":0.54},
+            {"type":"light","places":["school"],"delay":240}
+          ]
+        },
+        {
+          "map": "today",
+          "camera": {"center":[101.97,26.36],"zoom":8},
+          "narration": "2015年姐妹大学毕业。周云丽听说母校缺数学老师，回到了华坪女高。",
+          "actions": [
+            {"type":"route","paths":[["school","other"]],"approximate":true,"arc":true,"arrow":true},
+            {"type":"route","paths":[["other","school"]],"approximate":true,"arrow":true},
+            {"type":"light","places":["other","school"]}
+          ],
+          "caption": "离校与返校示意"
+        }
+      ]
+    }
+  ]
+}

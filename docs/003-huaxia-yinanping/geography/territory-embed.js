@@ -43,12 +43,16 @@
     return palettePromise;
   }
 
-  function displayMap(cue, chapter) {
-    const transition = cue.embedYear === undefined && (window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
-      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[cue.segments?.[0]?.transition || cue.transition]);
-    const year = cue.embedYear ?? cue.year;
+  function displayMap(cue, chapter, edition, segment) {
+    const useEmbedYear = edition === undefined && segment === undefined && cue.embedYear !== undefined;
+    const year = useEmbedYear ? cue.embedYear : cue.year;
+    const change = segment !== undefined ? cue.segments?.[segment]?.transition || cue.transition
+      : edition === "baseline" ? cue.baseline
+      : edition === "result" ? cue.transition : cue.segments?.[0]?.transition || cue.transition;
+    const transition = !useEmbedYear && (window.TERRITORY_GUIDE_SITE_MAPS?.[cue.siteMap] ||
+      window.TERRITORY_GUIDE_TRANSITION_MAPS?.[change]);
     const selected = transition?.map || chapter.maps.find(map =>
-      cue.embedYear === undefined && cue.labelPrefix ? map.label.startsWith(cue.labelPrefix) : String(map.year) === String(year));
+      !useEmbedYear && cue.labelPrefix ? map.label.startsWith(cue.labelPrefix) : String(map.year) === String(year));
     if (!selected) throw new Error("015 缺少分镜底图：" + cue.id);
     const panorama = transition ? selected : { ...selected, ...selected.panorama };
     const map = panorama.mainMap ? { ...panorama, ...panorama.mainMap, image: null } : panorama;
@@ -87,16 +91,18 @@
     if (options.signal?.aborted) return null;
     const bounds = options.bounds || full;
     const focus = options.focus;
+    const halfWidth = (bounds[2] - bounds[0]) / (2 * (options.zoom || 2));
+    const halfHeight = (bounds[3] - bounds[1]) / (2 * (options.zoom || 2));
     const view = focus ? [
-      focus[0] - (bounds[2] - bounds[0]) / 4, focus[1] - (bounds[3] - bounds[1]) / 4,
-      focus[0] + (bounds[2] - bounds[0]) / 4, focus[1] + (bounds[3] - bounds[1]) / 4,
+      focus[0] - halfWidth, focus[1] - halfHeight,
+      focus[0] + halfWidth, focus[1] + halfHeight,
     ] : bounds;
     const state = containers.get(host) || create(host);
-    const changed = state.id && state.id !== cueId;
+    const changed = state.id && (state.id !== cueId || state.edition !== options.edition || state.segment !== options.segment);
     const animate = !motion.matches && !options.instant;
-    if (changed && animate) fade(state);
+    if (changed && animate && options.fade !== false) fade(state);
     else if (!animate || changed) state.fade?.remove();
-    const { map, decoration } = displayMap(cue, chapter);
+    const { map, decoration } = displayMap(cue, chapter, options.edition, options.segment);
     const physical = window.GEO_BASE.rivers.map(river => ({ coordinates: river.path, kind: "river", label: "" }));
     window.drawTerritoryMap({
       ...chapter, bounds: view, assetBase: directory.href, detailCoast: Boolean(focus),
@@ -107,6 +113,8 @@
       scene: { palette, fullMap: !focus && !options.bounds, showNeighbors: false, coreIds: map.coreIds },
     });
     state.id = cueId;
+    state.edition = options.edition;
+    state.segment = options.segment;
     state.focus = focus;
     return { svg: state.svg, bounds: full };
   };
