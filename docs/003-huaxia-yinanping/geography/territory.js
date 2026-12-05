@@ -34,13 +34,12 @@
     "han-hexi": [99.00, 39.54, "河西四郡走廊"],
     "three-kingdoms": [113.90, 30.12, "长江中游的分立转折"],
     "yongjia-southern-northern": [118.80, 32.05, "南朝政治中心建康"],
-    "sui-reunion": [118.80, 32.05, "建康易手"],
     "tang-west": [89.53, 42.85, "唐取高昌、经营安西"],
     "late-tang-contraction": [96.70, 40.35, "唐后期退出河西多地"],
     "five-dynasties-923": [113.38, 34.78, "大梁、洛阳先后易手"],
     "northern-song-unification": [116.39, 39.91, "燕云仍在辽手"],
     "song-jin": [115.41, 32.50, "宋金淮河界段"],
-    "yuan-unification": [120.16, 30.25, "元取临安"],
+    "yuan-unification": [111.50, 28.80, "南宋旧境归元"],
     "yuan-ming": [116.39, 39.91, "元廷北撤，明取大都"],
     "ming-qing": [119.76, 40.01, "清军由山海关入关"],
     "qing-northwest": [80.75, 44.00, "伊犁军政驻地"],
@@ -418,6 +417,9 @@
       "pre-qin-foundations": [
         { year: 0, shift: "商王都与区域方国沿黄河分布，聚落和都邑构成早期政治网络。" },
         { year: 1, shift: "周王室通过分封联结各地，诸侯都邑从黄河流域延伸至燕地和江汉。" }
+      ],
+      "sui-reunion": [
+        { year: 1, shift: "577年北周灭北齐，北方先行合并，陈仍据江南。" }
       ]
     };
     return chapters.flatMap((chapter, index) => {
@@ -512,8 +514,10 @@
     demo.setAttribute("aria-pressed", "true");
     demo.textContent = "Ⅱ 停止";
     wipe = false;
-    const last = chapters[active].maps.length - 1;
-    const frames = [0, last, 0, last];
+    const chapter = chapters[active];
+    const first = chapter.comparisonStart ?? 0;
+    const last = chapter.maps.length - 1;
+    const frames = chapter.demoSequence ? chapter.maps.map((_, index) => index) : [first, last, first, last];
     function step(index) {
       yearIndex = frames[index];
       drawStage();
@@ -547,7 +551,7 @@
     const physical = window.TERRITORY_PHYSICAL || {};
     const enabled = playing || guideCue ? [] : layerNames.filter(name => byId("layer-" + name).checked);
     const changesOn = !wipe && byId("layer-changes").checked;
-    const [first, last] = wipe ? [...pair].sort((a, b) => a - b) : [demonstrating ? 0 : Math.max(0, yearIndex - 1), yearIndex];
+    const [first, last] = wipe ? [...pair].sort((a, b) => a - b) : [previousYearIndex(chapter), yearIndex];
     const events = data.changes || [];
     const exact = events.find(event => event.from === first && event.to === last);
     const selected = changesOn && last > first
@@ -576,8 +580,14 @@
     points.push(...selected.flatMap(event => (event.points || []).map(point => ({ ...point, kind: point.kind || "change" }))));
     return {
       lines, points, areas, moves: selected.flatMap(event => event.moves || []),
-      note: selected.map(event => event.note).filter(Boolean).join(" ")
+      note: selected.map(event => event.note).filter(Boolean).join(" "),
+      symbolLabels: chapter.id === "yuan-unification" && areas.length && first === 1 ? { gain: "南宋旧境归元" } : undefined
     };
+  }
+
+  function previousYearIndex(chapter) {
+    if (demonstrating && !chapter.demoSequence) return chapter.comparisonStart ?? 0;
+    return Math.max(0, yearIndex - 1);
   }
 
   function updateWipePosition() {
@@ -629,7 +639,8 @@
     byId("layer-count").textContent = checked.length + Number(changeVisible) + Number(modernVisible) + Number(neighborLayer.checked);
     const note = byId("stage-note");
     const canalVisible = checked.includes("rivers") && Boolean(window.TERRITORY_CANALS?.[chapter.id]);
-    const fullNote = guideMap?.map.description || visuals[chapter.id]?.notes?.[yearIndex] || decoration?.note || map.mainMap?.note ||
+    const yuanWithoutHatch = chapter.id === "yuan-unification" && map.year === "1300" && !decoration?.areas?.length;
+    const fullNote = guideMap?.map.description || (yuanWithoutHatch ? map.description : visuals[chapter.id]?.notes?.[yearIndex]) || decoration?.note || map.mainMap?.note ||
       (canalVisible ? "虚线连运河遗址与城市，示意漕运走向。" : checked.map(name => window.TERRITORY_PHYSICAL?.[name]?.note).find(Boolean)) || "";
     const sentence = fullNote.match(/^[^。]+。/)?.[0] || fullNote;
     note.textContent = sentence.length > 38 ? sentence.replace(/[，；].*$/, "。") : sentence;
@@ -641,11 +652,12 @@
       ? "water.html#chapter/yuan-canal" : "water.html#chapter/sui-canal";
     inspect(null);
     const compare = wipe ? { first: pair[0], second: pair[1], position: Number(byId("wipe-position").value) } : undefined;
-    const previousIndex = demonstrating ? 0 : yearIndex - 1;
+    const previousIndex = previousYearIndex(chapter);
     const previousMap = guideMap?.previousMap ?? (guideMap ? null : guideCue?.baseline ??
-      (!wipe && changeVisible && yearIndex > 0 ? chapter.maps[previousIndex] : null));
+      (!wipe && changeVisible && yearIndex > previousIndex ? chapter.maps[previousIndex] : null));
     const location = changeLocations[chapter.id];
-    const locators = !guideCue && !cityReturnState && !focused && changeVisible && yearIndex > 0 && !wipe && location ?
+    const locators = !guideCue && !cityReturnState && !focused && changeVisible &&
+      yearIndex > (chapter.comparisonStart ?? 0) && !wipe && location ?
       [{ coordinates: location.slice(0, 2), label: location[2] }] : [];
     const inset = (!step?.overview && (step?.inset || guideMap?.inset)) ||
       (guideCue && chapter.id === "taiwan-penghu" && guideCue.id !== "postwar-sea-islands" ?
@@ -663,8 +675,8 @@
       scene: {
         palette, fullMap: !focused, zoomControls: mapZoom, eraRail, eraToggle, showNeighbors: neighborLayer.checked,
         modern: modernVisible ? window.TERRITORY_MODERN_REFERENCE : [],
-        coreIds: map.coreIds, previousMap, previousPolities: previousMap?.coreIds,
-        pulse: demonstrating && yearIndex > 0, layerControl: byId("map-layers"), locators, inset, guide,
+        coreIds: map.coreIds, previousMap, previousPolities: guideCue ? previousMap?.coreIds : map.previousPolities ?? previousMap?.coreIds,
+        pulse: demonstrating && yearIndex > (chapter.comparisonStart ?? 0), layerControl: byId("map-layers"), locators, inset, guide,
         cities: cityReturnState ? { items: cities, selectedId: selectedCity.id, activeKey: cityPulseKey, onSelect: selectCity } : undefined
       }
     });
@@ -694,7 +706,7 @@
     if (!guideReturnState && !cityReturnState && !playing) clearMapZoom();
     focused = false;
     wipe = false;
-    pair = [0, chapter.maps.length - 1];
+    pair = [chapter.comparisonStart ?? 0, chapter.maps.length - 1];
     byId("wipe-position").value = 50;
     for (const id of ["wipe-first", "wipe-second"]) {
       byId(id).replaceChildren(...chapter.maps.map((map, i) => new Option(yearLabel(map), i)));
@@ -826,9 +838,13 @@
   function drawComparison(chapter, first, second) {
     for (const [slot, index] of [["one", first], ["two", second]]) {
       const map = chapter.maps[index];
+      const showGain = slot === "two" && chapter.id === "yuan-unification" && second === chapter.maps.length - 1;
+      const areas = showGain ? window.TERRITORY_CHANGE_AREAS[chapter.id]?.[first + "-" + second] : undefined;
       byId("year-" + slot).textContent = map.label;
       byId("reading-" + slot).textContent = map.description;
       window.drawTerritoryMap(chapter, index, byId("comparison-map-" + slot), byId("comparison-legend-" + slot), {
+        decoration: areas ? { areas: areas.map(area => ({ ...area, kind: "gain" })),
+          symbolLabels: { gain: first === chapter.comparisonStart ? "南宋旧境归元" : "南宋、大理旧境归元" } } : undefined,
         scene: { palette, showNeighbors: neighborLayer.checked }
       });
     }
@@ -867,12 +883,13 @@
 
     const modes = byId("compare-modes");
     modes.replaceChildren();
+    const baseline = chapter.comparisonStart ?? 0;
     const last = chapter.maps.length - 1;
     if (last > 1) {
-      const comparisons = [[0, last]];
+      const comparisons = [[baseline, last]];
       for (let first = 0; first < last; first++) {
         for (let second = first + 1; second <= last; second++) {
-          if (first !== 0 || second !== last) comparisons.push([first, second]);
+          if (first !== baseline || second !== last) comparisons.push([first, second]);
         }
       }
       for (const [first, second] of comparisons) {
@@ -881,12 +898,12 @@
           for (const choice of modes.children) choice.setAttribute("aria-pressed", choice === control);
           drawComparison(chapter, first, second);
         });
-        control.setAttribute("aria-pressed", first === 0 && second === last);
+        control.setAttribute("aria-pressed", first === baseline && second === last);
         modes.append(control);
       }
     }
     drawer.showModal();
-    drawComparison(chapter, 0, last);
+    drawComparison(chapter, baseline, last);
     drawerScroll.scrollTop = 0;
     if (compareFirst) {
       const comparison = byId("compare-reading").getBoundingClientRect();

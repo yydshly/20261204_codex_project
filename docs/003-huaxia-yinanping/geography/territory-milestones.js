@@ -19,6 +19,8 @@
   const sui = polity("Sui Dynasty", "隋", "#366a89");
   const taiyuan = point("晋阳", 112.48, 37.73, "李渊起兵地", "617年，李渊从晋阳起兵，随后进入关中。");
   const mongol = polity("Mongol Empire", "大蒙古国", "#705399");
+  const mongolReference = { ...mongol, name: "蒙古诸政权合绘参照", shortName: "蒙古诸政权合绘",
+    color: "#867c95", guideReference: true, note: "1272年源图用一个轮廓合绘蒙古诸政权。大都与中亚各汗国在分立中，合绘范围只供同期方位参照。" };
   const song = polity("Southern Song", "南宋", "#be761b");
   const liaodong = point("盛京", 123.45, 41.8, "清初政治中心", "皇太极于1636年在盛京称帝，改国号大清。");
 
@@ -141,10 +143,12 @@
         polity("Western Xia", "西夏", "#346c9e"), polity("Kingdom of Dali", "大理", "#5c7842")],
         [point("斡难河流域", 111.5, 49.0, "蒙古兴起地区"), point("中都", 116.36, 39.88, "金朝都城")],
         "铁木真统一草原诸部。金、西夏、南宋和大理仍各据一方。斡难河点位只取流域参照。"),
-      map(1272, "1272年例 · 建元后与南宋并立", [
-        { ...mongol, name: "元与蒙古诸汗国合绘" }, song
-      ], [point("大都一带", 116.39, 39.91, "忽必烈的政治中心"), point("临安", 120.16, 30.25, "南宋都城")],
-        "忽必烈于1271年建元。源图合绘不同蒙古政治体，色块用于观察北方扩展及南宋仍存的格局。")
+      { ...map(1272, "1272年 · 大都与南宋并立", [
+        mongolReference, song
+      ], [point("大都", 116.39, 39.91, "忽必烈的政治中心"), point("襄阳", 112.15, 32.01, "南宋扼守汉水的城防"),
+        point("临安", 120.16, 30.25, "南宋都城")],
+        "橙色为仍由南宋统治的区域。紫灰虚边为蒙古诸政权合绘参照。忽必烈于1271年定国号大元。"),
+        coreIds: ["Southern Song"] }
     ],
     people: [{ name: "铁木真", role: "统一蒙古诸部，建立大蒙古国" }, { name: "忽必烈", role: "定国号大元" }],
     neighbors: [
@@ -164,6 +168,10 @@
     sources: [source("《元史》太祖本纪","元史/卷001"), source("《元史》世祖本纪","元史/卷007")],
     related: history("忽必烈定国号与元朝统一","kublai-dadu-xanadu")
   });
+  const yuan = find("yuan-unification");
+  yuan.maps.splice(1, 0, find("mongol-to-yuan").maps[1]);
+  yuan.comparisonStart = 1;
+  yuan.maps[2].label = "1300年 · 南宋旧境已归元";
 
   add("ming-qing", {
     id: "qing-founding", act: 5, era: "后金至清", date: "1616—1636年", shortTitle: "努尔哈赤建后金与皇太极建清",
@@ -254,6 +262,10 @@
     "北周在西，北齐在东，陈以建康为都，仍在南方。");
   const northUnited = map(577,"577年 · 北周灭齐后的格局",[northZhou,chen],[changan,ye,jiankang],
     "北齐并入北周，南方的陈仍在。旧线只对照北齐轮廓。");
+  const suiReunion = find("sui-reunion");
+  suiReunion.maps.unshift(northSplit, { ...northUnited, previousPolities: ["Northern Qi"] });
+  suiReunion.demoSequence = true;
+  window.TERRITORY_CHANGE_AREAS["han-hexi"]["0-1"].push(...window.TERRITORY_GUIDE_NANYUE_AREAS);
   const [qinStates,qinLingnan] = find("qin-unification").maps;
   const qinUnited = map(-221,"前221年 · 六国并入秦的主体范围（合绘示意）",
     qinLingnan.polities,[point("咸阳",108.71,34.35,"秦都")],

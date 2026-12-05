@@ -13,10 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_data():
-    files = ["territory-shapes.js", "estuary-shapes.js", "territory-qin-shapes.js"]
+    files = ["territory-shapes.js", "estuary-shapes.js", "territory-qin-shapes.js",
+             "territory-guide-transition-shapes.js"]
     program = """
         global.window = global;
-        for (const path of process.argv.slice(1)) require(path);
+        const [...paths] = process.argv.slice(1);
+        const supplementary = paths.pop();
+        for (const path of paths) require(path);
+        const existing = { ...window.TERRITORY_SHAPES };
+        require(supplementary);
+        Object.assign(window.TERRITORY_SHAPES, existing);
         process.stdout.write(JSON.stringify(window.TERRITORY_SHAPES));
     """
     return json.loads(subprocess.check_output(
@@ -80,14 +86,18 @@ change("qin-unification", "0-1", "六国旧地中纳入秦治的区域", of(-210
        before=of(-250, "Chu", "Zhao", "Wei", "Han", "Qi", "Yan"))
 change("han-hexi", "0-1", "河西新进入汉朝图层的区域", of(-50, "Han Dynasty"),
        before=of(-200, "Han Dynasty"), difference=True, region=(93, 35.5, 105, 42.5))
-change("sui-reunion", "0-1", "陈的旧地与隋的管辖范围重合部分", of(600, "Sui Dynasty"),
+change("sui-reunion", "0-1", "577年 · 北齐旧境并入北周", of(577, "Northern Zhou"),
+       before=of(576, "Northern Qi"))
+change("sui-reunion", "2-3", "589年 · 陈旧境并入隋", of(600, "Sui Dynasty"),
        before=of(587, "Chen Dynasty"))
 change("tang-west", "0-1", "唐在西域扩大的图层范围", of(750, "Tang Dynasty"),
        before=of(600, "Sui Dynasty"), difference=True, region=(74, 36.5, 98, 46.5))
 change("song-jin", "0-1", "北宋旧境中转入金控制的区域", of(1142, "Great Jin"),
        before=of(1100, "Northern Song"))
-change("yuan-unification", "0-1", "南宋、大理旧境中纳入元朝的部分", of(1300, "Yuan Dynasty"),
+change("yuan-unification", "0-2", "南宋、大理旧境中纳入元朝的部分", of(1300, "Yuan Dynasty"),
        before=of(1142, "Southern Song", "Kingdom of Dali"))
+change("yuan-unification", "1-2", "南宋旧境并入元朝 · 1272与1300年例重合区", of(1300, "Yuan Dynasty"),
+       before=of(1272, "Southern Song"))
 change("yuan-ming", "0-1", "元旧境中转归明朝的部分", of(1420, "Ming Dynasty"),
        before=of(1300, "Yuan Dynasty"))
 change("ming-qing", "0-1", "明朝旧境中转归清朝的部分", of(1700, "Qing Dynasty"),

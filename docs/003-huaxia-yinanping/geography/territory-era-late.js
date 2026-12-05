@@ -15,6 +15,8 @@
   const cliopatria = source("Bennett 等 · Cliopatria 历史控制范围及绘制方法", "https://doi.org/10.1038/s41597-025-04516-9");
   const newRepublic = source("全国政协 · 建立民国、清帝退位与《临时约法》", "https://www.cppcc.gov.cn/zxww/xinhai100/jlmg/index.shtml");
   const outerMongolia = source("美国国务院历史档案 · 1911—1912年的外蒙古政权", "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1215");
+  const mongoliaRecognition = source("美国国务院历史档案 · 1946年国民政府承认外蒙古独立", "https://history.state.gov/historicaldocuments/frus1946v10/d961");
+  const mongoliaRelations = source("中国外交部 · 中蒙关系回顾", "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676740/1206x2_676760/201811/t20181104_7987956.shtml");
   const officialChina = source("中国外交部 · 中国全图，含横版与竖版原图", "https://www.mfa.gov.cn/web/ziliao_674904/zgdt/202607/t20260722_11989560.shtml");
   const mapUnits = source("Natural Earth · 1∶1000万陆地行政制图单元，按实际控制概化", "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/");
   const unSeat = source("联合国大会 · 第2758（XXVI）号决议原文", "https://digitallibrary.un.org/record/192054/?ln=zh_CN");
@@ -131,17 +133,19 @@
           snapshot("1912", "1912年 · 民国建立与管辖重组", [republic1912, mongolia1912, tibet1912, japan1912], [
             place("南京", 118.80, 32.05, "中华民国临时政府", "1912年1月，孙中山在此就任临时大总统。"),
             place("北京", 116.39, 39.91, "中华民国政府", "清帝于2月退位；袁世凯3月在北京就任临时大总统。"),
-            place("库伦", 106.92, 47.92, "外蒙古地方政权驻地", "1911年自立后，于次年获得俄国支持。"),
+            place("库伦", 106.92, 47.92, "外蒙古地方政权驻地", "库伦方面1911年自立，次年获得俄国支持。蒙古人民共和国1924年才成立。"),
             place("拉萨", 91.13, 29.65, "西藏地方政府驻地", "清亡之际地方政局重组，后续仍有中央与地方及对外交涉。"),
             place("台北", 121.52, 25.04, "日本殖民统治下的台湾", "1895年《马关条约》割让台湾、澎湖，1912年仍为日本所管辖。")
           ], "清帝退位和《临时约法》确立共和政体；民国提出对原清疆域的继承，而外蒙古、西藏等地的实际政局各有变化，台澎仍由日本管辖。"),
           snapshot("1955", "1955年 · 新中国成立后的两岸格局", [prc1955, roc1955], [
             nowBeijing, nowTaipei, kinmen, matsu,
+            place("乌兰巴托", 106.92, 47.92, "蒙古人民共和国首都，原名库伦", "1946年国民政府承认蒙古独立，1949年中华人民共和国与蒙古人民共和国建立外交关系。"),
             place("香港", 114.17, 22.28, "英国管治", "1997年交接之前，香港由英国管治。"),
             place("澳门", 113.55, 22.20, "葡萄牙管治", "1999年交接之前，澳门由葡萄牙管治。")
           ], "中华人民共和国成立后管辖大陆，中华民国政府迁台。香港、澳门仍分别由英国和葡萄牙管治。1955年是两岸实际行政格局的观察点。"),
           snapshot("contemporary", "当代 · 陆海全图", [mainland, hk, macao, taiwan, paracels, spratlys], [
             nowBeijing, nowTaipei, nowHongKong, nowMacao,
+            place("中蒙界 · 二连浩特", 111.98, 43.65, "1962年中蒙边界条约", "两国于1962年签订边界条约，随后进行实地勘界。此点用于定位二连浩特一带。"),
             { ...island("钓鱼岛", 123.48, 25.74, "东海争议岛屿", "中国和台湾方面主张主权，目前由日本实际控制。"), labelSide: "north" },
             island("东沙", 116.73, 20.70, "南海东沙群岛", "点位取东沙岛，目前由台北方面实际管辖。"),
             island("西沙", 112.34, 16.83, "南海西沙群岛", "点位取永兴岛，目前由中华人民共和国实际管辖。"),
@@ -154,7 +158,7 @@
         effect:"边地治理逐渐有了分工明确的行政建置和条约界线。蒙古与中国的现代边界由1962年的边界条约划定。港澳实行特别行政区制度，海峡两岸仍由不同政府实际行政。海上事项须分别看领海主权、专属经济区及大陆架权利。",
         aside:{label:"陆海版图与海上分界", text:"中国官方横版、竖版全图可对照大陆、台湾、港澳与南海诸岛的版图表达。互动图中北部湾的两类界线均取自中越协定的21个界点；南海其他争议海域仅标岛礁位置。", href:officialChina.url, linkTitle:"查看中国外交部发布的完整陆海全图"},
         limits:"1912、1955年用概化的历史控制范围，当代陆地图层采用 Natural Earth 5.1.1 的实际行政或控制口径。岛礁点只供定位。领土主张、国际承认和海洋权益分别参照官方版图、外交文件及条约，小岛和政权变动过渡期须看大比例尺资料。",
-        sources:[newRepublic, outerMongolia, straitArchives, unSeat, mongoliaBoundary, officialChina, mapUnits, chinaSea, seaLaw, seaFeatures, southernShoal, diaoyu, gulfTreaty, gulfEffective, hongKongLaw, macaoLaw, cliopatria],
+        sources:[newRepublic, outerMongolia, mongoliaRecognition, mongoliaRelations, straitArchives, unSeat, mongoliaBoundary, officialChina, mapUnits, chinaSea, seaLaw, seaFeatures, southernShoal, diaoyu, gulfTreaty, gulfEffective, hongKongLaw, macaoLaw, cliopatria],
         related:{title:"联合国大会表决中国代表权", href:"../index.html#story/modern-un-representation"}
       },
       story:{

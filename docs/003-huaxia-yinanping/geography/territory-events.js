@@ -72,7 +72,7 @@
     "han-hexi":change("rain",{
       lines:[{coordinates:[wuwei,zhangye,jiuquan,dunhuang],label:"河西四郡所在绿洲的连线（示意）"}],
       points:[point(wuwei,"武威一带"),point(zhangye,"张掖一带"),point(jiuquan,"酒泉一带"),point(dunhuang,"敦煌一带")],
-      note:"汉廷陆续设四郡，郡县、驿站沿祁连山北麓的绿洲展开。连线按今地标示走廊方向，古道与各郡边界另有走向。",
+      note:"斜纹分别标出河西拓展与南越归汉。汉廷在祁连山北麓陆续设四郡，前111年攻取南越后以番禺为南海郡治。连线示意河西走廊方向。",
       sources:[source("中央研究院 · 汉代河西四郡的建置与开拓","https://www11.ihp.sinica.edu.tw/storage/w2_file/4019ZaKWdZe.pdf"),source("敦煌研究院 · 敦煌郡与汉代西行门户","https://www.dha.ac.cn/info/1266/2719.htm")]
     }),
     "three-kingdoms":change("rivers",{
@@ -81,12 +81,14 @@
       note:"洛阳、成都、建业成为三处朝廷驻地。孙吴将都城从武昌（今鄂州）迁至下游的建业，两地由长江相通。",
       sources:[source("南京市人民政府 · 孙吴从武昌迁都建业","https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html"),source("《三国志》卷四十七 · 吴主传","https://zh.wikisource.org/wiki/三國志/卷47")]
     }),
-    "sui-reunion":change("rivers",{
-      lines:[{coordinates:lowerYangtze,label:"建康、江都之间的长江河段（今河道参考）"}],
-      points:[point(nanjing,"589年陈都建康归隋","隋"),point([119.43,32.40],"江都，位于长江北岸","隋")],
-      note:"589年建康易手，长江下游两岸归于同一朝廷。河线帮助定位旧陈都与江北，六世纪的岸线和渡口位置另考。",
-      sources:[museum(6,"隋朝的统一"),rivers]
-    }),
+    "sui-reunion":{layer:"rivers",changes:[
+      {from:0,to:1,points:[point([114.62,36.33],"577年北齐都城邺归北周","北周")],
+        note:"577年北齐旧境并入北周，陈仍据长江以南。"},
+      {from:2,to:3,lines:[{coordinates:lowerYangtze,label:"建康、江都之间的长江河段（今河道参考）"}],
+        points:[point(nanjing,"589年陈都建康归隋","隋"),point([119.43,32.40],"江都，位于长江北岸","隋")],
+        note:"589年建康易手，长江下游两岸归于同一朝廷。河线帮助定位旧陈都与江北，六世纪的岸线和渡口位置另考。",
+        sources:[museum(6,"隋朝的统一"),rivers]}
+    ]},
     "tang-west":change("passes",{
       points:[point([89.53,42.85],"高昌，640年后置西州","唐"),point([82.95,41.72],"龟兹，安西都护府驻地","唐")],
       note:"高昌进入唐的州县体系，天山以南的龟兹则是安西驻军重镇。标出两座绿洲，便于比较不同的治理方式。",
@@ -105,11 +107,17 @@
       note:"和议以淮水中流为东部界线，西部涉及大散关。河线节选今淮河，两处之间仍有陆界。宋廷曾辗转多地，箭头只连接前后政治中心。",
       sources:[source("《宋史纪事本末》卷七十二 · 议和与分画疆界","https://www.shidianguji.com/zh/book/JINANLIB00259/chapter/1lwys3t4ritda"),dasanSource,rivers]
     }),
-    "yuan-unification":change("rain",{
-      points:[point([100.16,25.69],"1253年蒙古军攻入大理都城"),point(linan,"1276年南宋朝廷在临安降元","元"),point(beijing,"大都，元朝都城","元"),point([116.18,42.36],"上都，元廷季节性驻跸地","元")],
-      note:"大理和临安先后易手。向北看，元廷仍在大都与草原上的上都之间往返，两都同属一个朝廷。",
-      sources:[museum(7,"宋辽夏金元的疆域变迁"),source("全国哲学社会科学工作办公室 · 蒙古军攻取大理城","https://www.nopss.gov.cn/n/2015/0623/c355637-27195425.html"),source("联合国教科文组织 · 元上都遗址","https://whc.unesco.org/en/list/1389/")]
-    }),
+    "yuan-unification":{layer:"rain",changes:[
+      {from:0,to:1,points:[{...point([100.16,25.69],"1253年蒙古军攻入大理都城"),detailOnly:true}],
+        note:"蒙古先后灭西夏、金，攻取大理，忽必烈建元时南宋仍在。",
+        sources:[museum(7,"宋辽夏金元的疆域变迁"),source("全国哲学社会科学工作办公室 · 蒙古军攻取大理城","https://www.nopss.gov.cn/n/2015/0623/c355637-27195425.html")]},
+      {from:1,to:2,points:[
+        {...point([112.15,32.01],"1273年襄阳陷落，元军打开通往长江的通道","元"),shortLabel:"1273 襄阳"},
+        {...point(linan,"1276年南宋朝廷在临安降元","元"),shortLabel:"1276 临安"},
+        {...point([113.12,22.27],"1279年崖山战后南宋灭亡","元"),shortLabel:"1279 崖山"}],
+        note:"绿色斜纹取两张年图重叠的南宋旧境。襄阳、临安与崖山标出南宋失地的先后。",
+        sources:[source("故宫博物院 · 《元史》本纪","https://www.dpm.org.cn/ancient/nation/159665.html")]}
+    ]},
     "yuan-ming":change("rain",{
       points:[point(nanjing,"1368年朱元璋在应天建明","明"),point(beijing,"1368年明军进入元大都","明")],
       moves:[{from:beijing,to:[116.18,42.36],label:"1368年元廷从大都北撤至上都"},{from:nanjing,to:beijing,label:"1420年诏定迁都，次年由南京迁北京"}],

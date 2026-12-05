@@ -814,8 +814,8 @@
           swatch.style.borderColor=style.color;
           swatch.style.borderTopStyle=style.dash?"dashed":"solid";
         }
-        const label=scene?.guide && kind==="former"?"前期轮廓":
-          style?.name || ({area:"变化范围",gain:"新增／扩张",loss:"退出／退缩",transfer:"管辖易手",joint:"暂共管",occupation:"新增军事占领",zones:"早期邦国／分封辐射区（非严格实土国界）",neighbors:"淡色为同期周边范围",passes:"关隘",mountain:"山脉",locators:"变化区域定位",point:"变化地点"})[kind];
+        const label=decoration?.symbolLabels?.[kind] || (scene?.guide && kind==="former"?"前期轮廓":
+          style?.name || ({area:"变化范围",gain:"新增／扩张",loss:"退出／退缩",transfer:"管辖易手",joint:"暂共管",occupation:"新增军事占领",zones:"早期邦国／分封辐射区（非严格实土国界）",neighbors:"淡色为同期周边范围",passes:"关隘",mountain:"山脉",locators:"变化区域定位",point:"变化地点"})[kind]);
         key.append(swatch,document.createTextNode(label));
         const essential=["area","gain","loss","transfer","joint","occupation","zones"].includes(kind) ||
           (scene?.guide && ["former","guideRoute","guideFrontier"].includes(kind));
@@ -1785,7 +1785,7 @@
             position:Number.isFinite(+pair.position)?Math.max(0,Math.min(100,+pair.position)):50};
         }
       }
-      decoration=animated?options?.decoration:null;
+      decoration=options?.decoration || null;
       onInspect=animated && typeof options?.onInspect==="function"?options.onInspect:null;
       svg.setAttribute("role",onInspect || scene?.cities?"group":"img");
       legendKey=compare || (animated && sourceMap.mainMap?sourceMap.mainMap:sourceMap);

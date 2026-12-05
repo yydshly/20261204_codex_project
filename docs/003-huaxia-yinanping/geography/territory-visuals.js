@@ -53,7 +53,6 @@
   };
 
   const allPolities = (...corePolities) => ({ corePolities });
-  const one = (id, frames = 2) => allPolities(...Array.from({ length: frames }, () => [id]));
   const frontier = (coordinates, label, note, sources, from, to = from) => ({ coordinates, label, note, sources, from, to });
   function contour(index, year, id, near, label, note, citation = datedOutlines, targetSpan = 1.4) {
     // Retain the actual vertices of one short arc around this geographic anchor.
@@ -87,12 +86,10 @@
   }
   const shareLine = (chapter, line, label) => ({ ...line, label, ...chapter });
   const events = window.TERRITORY_EVENTS;
-  const riverSegments = (id, from, to) => events[id].changes[0].lines.map(line => ({
-    ...line,
-    from, to,
-    note: line.note || events[id].changes[0].note,
-    sources: events[id].changes[0].sources
-  }));
+  const riverSegments = (id, from, to) => {
+    const event = events[id].changes.find(item => item.lines?.length);
+    return event.lines.map(line => ({ ...line, from, to, note: line.note || event.note, sources: event.sources }));
+  };
   const qinStates = ["Qin", "Chu", "Zhao", "Wei", "Han", "Qi", "Yan"];
   const songBefore = ["Northern Song", "Liao Dynasty"];
   const songAfter = ["Southern Song", "Great Jin"];
@@ -108,7 +105,7 @@
     [[119.783333, 39.966667], [119.76, 40.01]], "明长城防线 · 山海关",
     "用老龙头和山海关城定位明长城入海区段。短线连接两处地标以示防御方向。", [shanhai], 0
   );
-  const suiRiver = riverSegments("sui-reunion", 0, 1)[0];
+  const suiRiver = riverSegments("sui-reunion", 2, 3)[0];
   const modernSea = window.TERRITORY_LATE_ERAS["modern-sovereign-china"].event.changes.find(event => event.from === 1 && event.to === 2);
 
   window.TERRITORY_VISUALS = {
@@ -117,18 +114,22 @@
       "以王都及封国遗址示意西周分封网络。",
       "洛邑是王室所在，晋、齐、鲁、楚各有核心地区。"
     ], sources: [yin, zhou, subutun, feudal, capitals] },
-    "qin-unification": { ...allPolities(qinStates, ["Qin Dynasty"]), frontiers: [longWall], sources: [qinWall] },
-    "han-hexi": { ...one("Han Dynasty"), frontiers: [yumenWall], sources: [hanWall] },
+    "qin-unification": { ...allPolities(qinStates, ["Qin Dynasty"]), frontiers: [longWall], sources: [qinWall],
+      notes: ["晋分出韩、赵、魏；田氏接掌齐国，齐国号沿用。"] },
+    "han-hexi": { ...allPolities(["Han Dynasty", "Nanyue"], ["Han Dynasty"]), frontiers: [yumenWall], sources: [hanWall],
+      notes: ["秦亡后赵佗据岭南建南越，定都番禺。", "两处斜纹分别标出河西拓展、南越并入汉朝。"] },
     "three-kingdoms": { ...allPolities(["Han Dynasty"], ["Cao Wei", "Shu Han", "Eastern Wu"]), frontiers: contour(
       1, 250, "Shu Han", [107.0, 33.7], "蜀汉北缘 · 三国年图", "节取250年蜀汉在汉中附近的概化轮廓。山间要塞与交通路线的实际归属另见逐年史料。"
     ) },
     "yongjia-southern-northern": { ...allPolities(["Western Jin", "Former Zhao"], ["Western Jin", "Former Zhao"], ["Northern Wei", "Liu Song Dynasty"]), frontiers: contour(
       2, 450, "Liu Song Dynasty", [115.4, 34.5], "魏宋相持 · 刘宋北缘", "从约450年刘宋北部年图提取一段。此后南北交战，州镇的归属继续变化。", weiSong
     ) },
-    "sui-reunion": { ...allPolities(["Sui Dynasty", "Chen Dynasty"], ["Sui Dynasty"]), frontiers: [
-      shareLine({ from: 0, to: 0, note: "隋陈沿长江下游对峙。近建康一段用现代河道定位，流路与洲渚曾有变化。", sources: [yangtze] }, suiRiver, "隋陈对峙 · 长江建康段"),
-      shareLine({ from: 1, to: 1, note: "隋灭陈后，旧分界所在河段成为同一政权内的交通通道。", sources: [yangtze] }, suiRiver, "隋陈旧界参考 · 长江建康段")
-    ], sources: [yangtze] },
+    "sui-reunion": { ...allPolities(["Northern Zhou", "Northern Qi", "Chen Dynasty"], ["Northern Zhou", "Chen Dynasty"],
+      ["Sui Dynasty", "Chen Dynasty"], ["Sui Dynasty"]), frontiers: [
+      shareLine({ from: 2, to: 2, note: "隋陈沿长江下游对峙。近建康一段用现代河道定位，流路与洲渚曾有变化。", sources: [yangtze] }, suiRiver, "隋陈对峙 · 长江建康段"),
+      shareLine({ from: 3, to: 3, note: "隋灭陈后，旧分界所在河段成为同一政权内的交通通道。", sources: [yangtze] }, suiRiver, "隋陈旧界参考 · 长江建康段")
+    ], notes: ["东魏、西魏先后由北齐、北周接替；南方已入陈。", "斜纹为北齐旧境归北周，陈仍在南方。",
+      "杨坚代北周建隋，陈仍以建康为都。", "589年灭陈后，斜纹所示的陈旧境归隋。"], sources: [yangtze] },
     "tang-west": { ...allPolities(["Sui Dynasty"], ["Tang Dynasty", "Tibetan Empire"]), frontiers: contour(
       1, 750, "Tang Dynasty", [86.0, 41.5], "唐 · 西域南缘年图", "节取750年年图中塔里木盆地以南的概化轮廓。唐在西域并用州县、驻军和地方首领，实际治理强度各处不同。"
     ) },
@@ -138,9 +139,8 @@
     ] },
     "five-dynasties-923": allPolities([], []),
     "song-jin": { ...allPolities(songBefore, songAfter), frontiers: riverSegments("song-jin", 1, 1).map(line => ({ ...line, label: "绍兴和议 · 淮河界线参考" })) },
-    "yuan-unification": { ...allPolities(songAfter.concat("Western Xia", "Kingdom of Dali"), ["Yuan Dynasty"]), frontiers: contour(
-      1, 1300, "Yuan Dynasty", [99.2, 24.3], "元 · 西南整合范围", "节取1300年西南轮廓。云南各地的建置、土官及军事安排随时间和地区而异。"
-    ) },
+    "yuan-unification": { ...allPolities(songAfter.concat("Western Xia", "Kingdom of Dali"), ["Southern Song"], ["Yuan Dynasty"]),
+      notes: ["南宋、金、西夏与大理仍各据一方。", "橙色为南宋，紫灰虚线合绘蒙古诸政权。", "绿斜纹标出1272年仍属南宋、1300年已属元的区域。"] },
     "yuan-ming": { ...allPolities(["Yuan Dynasty"], ["Ming Dynasty", "Northern Yuan"]), frontiers: contour(
       1, 1420, "Ming Dynasty", [112.4, 41.6], "明北缘 · 明初年图", "节取1420年明朝北缘概化轮廓，显示朝廷与草原之间的地理关系。明代长城分期建设。"
     ) },
@@ -166,6 +166,8 @@
       2, "estuary", "HKG", [114.16, 22.55], "香港特区 · 陆地边缘", "沿用现代陆地轮廓的短段定位香港。海上范围及交接时的填海状态另见正式资料。", estuaryLand, .055
     ).map(line => ({ ...line, fullLabel: "" })) },
     "modern-sovereign-china": { ...allPolities(["Republic of China"], ["People's Republic of China", "Republic of China"], ["CHN", "TWN"]),
+      notes: ["1912年图中的库伦，已于1911年宣布自立。", "蒙古于1946年获国民政府承认，1949年与中华人民共和国建交。",
+        "中国与蒙古于1962年签订边界条约。海上以北部湾划界为例。"],
       frontiers: modernSea.lines.map(line => ({ ...line, from: 2, to: 2, sources: modernSea.sources })) }
   };
 })();
