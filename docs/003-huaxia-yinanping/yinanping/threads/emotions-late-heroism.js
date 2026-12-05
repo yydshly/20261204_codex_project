@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "守城、离家与留给后来人的信",
   lead: "从靖难到近代战争，读守臣、普通军人、家人和当地人的不同处境。",
   sources: {
+    auditWeiyuanFort: ["东莞市委台港澳办 · 虎门威远炮台", "https://dgtga.dg.gov.cn/dgtw/whjd/201904/9ad9ea552e1b4f9db1f6717d3878b201.shtml"],
     emLateFangShrine: ["《浙江通志》卷二二二 · 宁海方氏祠堂","https://ctext.org/wiki.pl?chapter=735717&if=gb&remap=gb"],
     emLateLuShrine: ["无锡博物院《无锡文博》· 宜兴卢忠肃公祠陈列","https://www.wxmuseum.cn/StaticFile/pdfviewer/PDF/201502.pdf#page=84"],
     emLateXiaTomb: ["松江区地方志办公室 · 夏允彝、夏完淳父子墓及修葺","https://www.songjiang.gov.cn/sjsz/sjnj/sjnj2019/files/basic-html/page346.html"],
@@ -166,7 +167,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "炮台列传与两处祠祀", text: "《清史稿》记虎门孙长庆负尸、吴淞乡民收殓与立祠。同期军报、英方材料还可与清方记录互证交战伤亡；镇江居民避难另可读《京口偾城录》。", sources: ["emLateGuanChen","emLateLuMemorial","civLateFa"] },
       emotion: {
         protagonists: [{ name: "关天培", role: "将领", gender: "male", group: "清朝" }, { name: "陈连升", role: "将领", gender: "male", group: "土家" }],
-        visit: [{ name: "虎门炮台遗址一带", coords: [113.613, 22.804], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emLateGuanChen" }],
+        visit: [{"name":"虎门威远炮台","coords":[113.621,22.798],"note":"虎门海防遗址的参观参照点，靖远炮台与威远炮台是不同遗址。","source":"auditWeiyuanFort"}],
         rehabilitated: { year: null, what: "现有出处未见有明确日期的平反或追认" },
         tones: ["admiration", "grief", "dilemma"], motifs: ["last-stand", "loyalty-injustice"],
         quote: { text: "奉命讨贼，有进无退。", by: "《清史稿·陈化成传》所载陈化成语（节录）", source: "emLateGuanChen" },

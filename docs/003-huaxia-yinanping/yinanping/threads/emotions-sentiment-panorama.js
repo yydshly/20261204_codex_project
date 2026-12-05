@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "离宫、归田与谋生的人",
   lead: "帝王有过选错的时候，诗人也要找柴和米。循着他们作出的选择，再看文字、学校、工程和民间生活怎样传给了后来人。",
   sources: {
+    auditQuanzhouQiaopi: ["泉州市人民政府 · 泉州侨批馆在陈光纯故居开馆", "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202110/t20211015_2633997.htm"],
     sentCaoAnnals: ["《三国志》卷四·高贵乡公纪及裴松之注", "https://zh.wikisource.org/zh-hans/三國志/卷04"],
     sentCaoMirror: ["《资治通鉴》卷七十七·魏元帝景元元年", "https://zh.wikisource.org/wiki/資治通鑑_(四庫全書本)/卷077"],
     sentCaoReception: ["刘义庆《世说新语·尤悔》·王导对晋明帝述晋室得国", "https://zh.wikisource.org/zh-hans/世說新語/尤悔"],
@@ -376,7 +377,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "G2013-侨批-0191与台山李心礽银信", text: "谢家侨批可查原件影像，李心礽对妻儿的问候和汇寄钱物在档案部门的公开资料中有节录。", sources: ["sentQiaoThailand", "sentQiaoCuba"] },
       emotion: {
         protagonists: [{ name: "谢微生", role: "平民", gender: "unknown", group: "unknown" }, { name: "李心礽", role: "平民", gender: "unknown", group: "unknown" }, { name: "黄氏", role: "女性家属", gender: "female", group: "清朝" }],
-        visit: [{ name: "泉州市区", coords: [118.675, 24.874], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "sentQiaoThailand" }],
+        visit: [{ name: "泉州古城（侨批馆所在城区）", coords: [118.590, 24.910], note: "泉州侨批馆在中山中路陈光纯故居，图点采用古城区域约位。", source: "auditQuanzhouQiaopi" }],
         tones: ["longing", "relief", "dilemma"], motifs: ["home-and-country", "ordinary-courage"],
         question: "在很远的地方谋生时，要怎样照顾还在家乡等的人？",
         stakes: "汇款和回信都要靠人经手。照料家里和准备出洋本钱也要有人承担。",

@@ -1,0 +1,72 @@
+{
+  "emotion-v4-yu-you-ren": {
+    "新北市于右任墓园|121.515|25.184": {
+      "mark": "exact",
+      "evidence": "国家文化记忆库 · 于右任墓及坐标 https://tcmb.culture.tw/zh-tw/detail?id=20120424000001&indexCode=BOCH_CountryCulture_11",
+      "note": "文化资产登记经度 121.51506353974055、纬度 25.183581264519454。"
+    }
+  },
+  "emotion-v4-angel-island": {
+    "美国加州天使岛原移民站|-122.426|37.869": {
+      "mark": "corrected",
+      "evidence": "美国国家公园管理局 · 天使岛移民站地标提名表与遗址范围 https://npgallery.nps.gov/GetAsset/c15dff74-e19d-47b3-921b-9c1900fca937/#page=21",
+      "note": "旧点偏西。国家地标提名表原坐标为 UTM 10 区范围，另与现地地图和照片的位置对读。 https://www.aiisf.org/planyourvisit https://mapcarta.com/37150010"
+    }
+  },
+  "guard-mq-zeelandia": {
+    "台南安平古堡（热兰遮堡遗构）|120.16|23.001": {
+      "mark": "exact",
+      "evidence": "国家文化记忆库 · 热兰遮堡遗构与坐标 https://tcmb.culture.tw/zh-tw/detail?id=20230901000001&indexCode=BOCH_CountryCulture_11",
+      "note": "依据古迹登记经度 120.15952、纬度 23.00111。"
+    }
+  },
+  "emotion-exp-nan-rendong": {
+    "平塘大窝凼 FAST|106.857|25.653": {
+      "mark": "exact",
+      "evidence": "国家天文台 · 钱磊、岳友岭《The ITRF coordinates of the spherical center of FAST》 https://fast.bao.ac.cn/static/uploadfiles/FastPaper/The%20ITRF%20coordinates%20of%20the%20spherical%20center%20of%20FAST.pdf#page=1",
+      "note": "WGS84 经度 106°51′24.000740″、纬度 25°39′10.626537″，原数值恰为三位小数。"
+    }
+  },
+  "emotion-folk-lisbon-maru": {
+    "舟山东极青浜岛|122.705|30.202": {
+      "mark": "corrected",
+      "evidence": "国家海洋局《我国部分海域海岛标准名称》· 青浜岛 https://www.gov.cn/xinwen/2018-06/08/5297114/files/c598d7ab3259486b846cb4f0777ce44c.pdf#page=72",
+      "note": "官方名录 1063 项，东经 122°42.3′、北纬 30°12.1′。"
+    }
+  },
+  "guard-mq-taizhou": {
+    "临海桃渚古城|121.536|28.829": {
+      "mark": "corrected",
+      "evidence": "浙江省政协文史资料 · 临海桃渚城址变迁 https://cppcc.zjzx.gov.cn/zjws/zjws-rwls/123020220712101556625422.html",
+      "note": "地方文史明确今址为芙蓉所在的上旧城。现城轮廓辅助定位 https://mapcarta.com/W742414221"
+    }
+  },
+  "emotion-hero-guan-chen": {
+    "虎门威远炮台|113.621|22.798": {
+      "mark": "corrected",
+      "evidence": "东莞市委台港澳办 · 虎门威远炮台 https://dgtga.dg.gov.cn/dgtw/whjd/201904/9ad9ea552e1b4f9db1f6717d3878b201.shtml",
+      "note": "官方说明遗址在威远岛南山前。旧点落水道，按现存威远炮台轮廓校正 https://mapcarta.com/W583396711"
+    }
+  },
+  "emotion-v4-wang-guowei": {
+    "清华大学王国维纪念碑|116.318|40.001": {
+      "mark": "corrected",
+      "evidence": "清华大学 · 王国维故居与纪念碑 https://www.tsinghua.edu.cn/info/1366/81416.htm",
+      "note": "原点偏至校园东部，现碑有学校记述和现地标绘相互定位 https://mapcarta.com/N2354019862"
+    }
+  },
+  "emotion-sent-qiaopi": {
+    "泉州古城（侨批馆所在城区）|118.59|24.91": {
+      "mark": "approximate",
+      "evidence": "泉州市人民政府 · 泉州侨批馆在陈光纯故居开馆 https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202110/t20211015_2633997.htm",
+      "note": "旧点偏至东南近岸。复旦 CHGIS 的泉州治所坐标 118.58990、24.90964 用作古城参照。 https://tgaz.fudan.edu.cn/tgaz/placename/hvd_32355"
+    }
+  },
+  "emotion-hero-deng-shichang": {
+    "丹东近海（黄海战区参照）|124.011|39.746": {
+      "mark": "water-reference",
+      "evidence": "Natural Earth · 1:1000 万海岸线和陆地 https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "note": "名称和说明均明示海战区域参照，海上点保留。沉船精确位置未由本点推定。"
+    }
+  }
+}

@@ -3,6 +3,8 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "从晚清到当代的失去与重逢",
   lead: "沿遗址、档案和家书进入近现代，读国事的变化怎样落到学校、家庭和行路的人身上。",
   sources: {
+    auditAngelBoundary: ["美国国家公园管理局 · 天使岛移民站地标提名表与遗址范围", "https://npgallery.nps.gov/GetAsset/c15dff74-e19d-47b3-921b-9c1900fca937/#page=21"],
+    auditYuTomb: ["国家文化记忆库 · 于右任墓及坐标", "https://tcmb.culture.tw/zh-tw/detail?id=20120424000001&indexCode=BOCH_CountryCulture_11"],
     auditHuLanTestimony: ["人民网党史学习教育《“怕死不当共产党”》· 山西省档案馆藏张全宝供词", "https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html"],
     auditWolfHistory: ["中央党史和文献研究院所载《“狼牙山五壮士”的英雄事迹史载有据》", "https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html"],
     auditNanyuanArchive: ["盐田档案与史志信息网 · 1937 年 7 月 28 日佟麟阁、赵登禹殉国", "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html"],
@@ -167,7 +169,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: {"label":"后来的见证","text":"营房被保护为展览空间，诗壁在原地保存、解读并以活动传给公众。","sources":["v4AngelNPS","v4AngelState","v4AngelPoem"]},
       emotion: {
         protagonists: [{"name":"华人入境等候者","role":"平民","gender":"unknown","group":"汉"},{"name":"后来接力保护诗壁的人","role":"其他","gender":"unknown","group":"unknown"}],
-        visit: [{"name":"美国加州天使岛原移民站","coords":[-122.432,37.867],"note":"营房、诗壁和移民站博物馆。","source":"v4AngelState","overseas":true}],
+        visit: [{"name":"美国加州天使岛原移民站","coords":[-122.426,37.869],"note":"营房、诗壁和移民站博物馆，图点在岛北岸中国湾遗址范围。","source":"auditAngelBoundary","overseas":true}],
         tones: ["longing","anger"],
         motifs: ["cultural-flame","unfulfilled"],
         question: "在海湾里已经看见陆地，却还不能走到亲友身边，剩下的日子怎么过？",
@@ -231,7 +233,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: {"label":"后来的见证","text":"清华弟子募建纪念碑，后来的文献研究者实地考察遗迹并整理生平线索。","sources":["v4WangStele","v4WangResearch"]},
       emotion: {
         protagonists: [{"name":"王国维","role":"学者","gender":"male","group":"中华民国"},{"name":"陈寅恪","role":"学者","gender":"male","group":"中华民国"},{"name":"清华研究院学生","role":"其他","gender":"unknown","group":"中华民国"}],
-        visit: [{"name":"清华大学王国维纪念碑","coords":[116.328,40.003],"note":"清华园内由国学研究院同人及弟子捐建的纪念碑。","source":"v4WangStele"}],
+        visit: [{"name":"清华大学王国维纪念碑","coords":[116.318,40.001],"note":"清华园第一教室楼后，由国学研究院师生捐建。","source":"v4WangStele"}],
         tones: ["grief","dilemma"],
         motifs: ["cultural-flame","unfulfilled"],
         question: "亲友面对无法挽回的死，能做的最后一件事是什么？",
@@ -361,7 +363,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: {"label":"后来的见证","text":"保存诗文与书法、维护墓园，使后人还能在两处不同的地方读到他的来路。","sources":["v4YuPoem","v4YuArchive","v4YuBurial"]},
       emotion: {
         protagonists: [{"name":"于右任","role":"文人","gender":"male","group":"中华民国"}],
-        visit: [{"name":"台北大屯山于右任墓园一带","coords":[121.527,25.184],"note":"大屯山墓园区域约位。","source":"v4YuBurial"}],
+        visit: [{"name":"新北市于右任墓园","coords":[121.515,25.184],"note":"阳明山国家公园内的市定古迹，采用文化部门登记坐标。","source":"auditYuTomb"}],
         tones: ["longing","grief"],
         motifs: ["home-and-country","unfulfilled"],
         question: "想回的是具体一处家乡，为什么只剩下朝那里望的办法？",

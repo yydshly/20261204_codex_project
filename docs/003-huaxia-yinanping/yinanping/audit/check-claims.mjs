@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { auditDir, sources, stories, writeCsv } from "./audit-data.mjs";
+import { auditDir, cacheDir, sources, stories, writeCsv } from "./audit-data.mjs";
 
 const loadReview = name => {
   const file = path.join(auditDir, name);
@@ -8,7 +8,8 @@ const loadReview = name => {
 };
 const review = loadReview("claim-review.json");
 const visitReview = loadReview("visit-review.json");
-const cities = Object.values(loadReview("visit-regions.json"));
+const coastlineFile = path.join(cacheDir, "coastline.json");
+const coastline = fs.existsSync(coastlineFile) ? JSON.parse(fs.readFileSync(coastlineFile, "utf8")) : {};
 const claimRows = [];
 const visitRows = [];
 const marks = new Set(["consistent", "minor", "conflict", "unverifiable", "disputed"]);
@@ -79,17 +80,15 @@ for (const story of stories) {
     const [lon, lat] = place.coords;
     const key = [place.name, ...place.coords].join("|");
     const manual = visitReview[story.id]?.[key];
-    const coarse = cities.find(city => place.name.startsWith(city.prefix));
-    const inconsistent = coarse && (lon < coarse.bounds[0] || lon > coarse.bounds[1] ||
-      lat < coarse.bounds[2] || lat > coarse.bounds[3]);
+    const landCheck = coastline[story.id]?.[key] || "";
     const approximate = /约位|一带|区域|附近|约点/.test(place.note + place.name);
-    const status = manual?.mark || (inconsistent ? "region-mismatch" : (approximate ? "approximate" : "pending"));
+    const status = manual?.mark || (landCheck === "陆地线外" ? "coastline-check" : (approximate ? "approximate" : "pending"));
     visitTotals[status] = (visitTotals[status] || 0) + 1;
     visitRows.push([story.id, place.name, lon, lat, place.note, evidence([place.source]), status,
-      manual?.evidence || "", manual?.note || (inconsistent ? "名称与粗略地区范围不符，优先查官方地图或馆藏"
+      landCheck, manual?.evidence || "", manual?.note || (landCheck === "陆地线外" ? "初筛发现点在陆地线外，需核对小岛、港区和历史事件地点"
         : "已检查数据格式，精确位置与地名还需查对")]);
   }
 }
 writeCsv("claims.csv", ["篇目 id","事实原文","类型","对照来源标题与网址","标记","处理意见","字段","原登记出处"], claimRows);
-writeCsv("visit.csv", ["篇目 id","寻迹点","经度","纬度","现有说明","现有出处","复核标记","核查依据","处理意见"], visitRows);
+writeCsv("visit.csv", ["篇目 id","寻迹点","经度","纬度","现有说明","现有出处","复核标记","Natural Earth 初筛","核查依据","处理意见"], visitRows);
 console.log(JSON.stringify({ stories: stories.length, claims: totals, visits: visitTotals }));

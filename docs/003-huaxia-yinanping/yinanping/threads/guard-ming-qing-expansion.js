@@ -3,6 +3,7 @@ window.HUAXIA_THREADS.push({
   title: "明清的入城、守关与渡海",
   lead: "从徐达进元大都，到北洋水师退守刘公岛。沿海居民、边地人家、运粮役夫、乡勇和军中的小吏，和将领一样受战局牵动。读军令、奏报、村庙与条约，理解他们做过什么、彼此怎样相待，后来又留下了什么。",
   sources: {
+    auditTaozhuSite: ["浙江省政协文史资料 · 临海桃渚城址变迁", "https://cppcc.zjzx.gov.cn/zjws/zjws-rwls/123020220712101556625422.html"],
     mqXu: ["《明史》卷一二五 · 徐达北伐与接收元大都", "https://zh.wikisource.org/zh-hans/明史/卷125"],
     mqXuTomb: ["南京市地方志工作办公室 · 徐达墓与御制神道碑", "https://dfz.nanjing.gov.cn/gzdt/202403/t20240326_4195220.html"],
     mqQi: ["《明史》卷二一二 · 戚继光、俞大猷", "https://zh.wikisource.org/zh-hans/明史/卷212"],

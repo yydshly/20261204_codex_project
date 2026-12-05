@@ -224,7 +224,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-mq-taizhou", tones: ["admiration", "relief"], motifs: ["last-stand", "ordinary-courage"],
     protagonists: [{ name: "戚继光", role: "将领", gender: "male", group: "明朝" }, { name: "胡宗宪", role: "官员", gender: "male", group: "明朝" }, { name: "台州乡民", role: "农民", gender: "unknown", group: "明朝" }],
-    visit: [{ name: "临海桃渚古城一带", coords: [121.632, 28.851], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqQi" }],
+    visit: [{"name":"临海桃渚古城","coords":[121.536,28.829],"note":"图点标在现存石城范围。","source":"auditTaozhuSite"}],
     question: "从乡里招来的人，怎么练到危急时愿意互相接应？",
     stakes: "浙东屡遭劫掠。义乌新募士卒来自地方生活，部队日后跨村镇应援，还要面对哪里来不及赶到的难题。",
     value: "军队精气神落在训练、军令与保护居民的行动上。居民用什么回应，也可从部分地方史事查到。",
@@ -257,7 +257,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-mq-zeelandia", tones: ["admiration", "dilemma"], motifs: ["last-stand", "home-and-country"],
     protagonists: [{ name: "郑成功", role: "将领", gender: "male", group: "南明" }, { name: "揆一", role: "官员", gender: "male", group: "尼德兰" }],
-    visit: [{ name: "台南安平古堡", coords: [120.161, 23.001], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqZhengCampaign" }],
+    visit: [{"name":"台南安平古堡（热兰遮堡遗构）","coords":[120.16,23.001],"note":"国家文化资产登记的热兰遮堡遗构参照点。","source":"mqZhengFort"}],
     question: "热兰遮堡开门后，条约里为什么要写妇女、儿童与俘虏？",
     stakes: "郑军跨海，户官要筹饷，附近村社要面对驻军与屯垦。开城条约同时约定解除争斗与如何转运留守者。",
     value: "军事胜负之后，谁能安全撤离、谁继续在原地生活，需要从各方留下的具体安排查证。",

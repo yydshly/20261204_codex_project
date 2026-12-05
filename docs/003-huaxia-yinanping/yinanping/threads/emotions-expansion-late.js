@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "从一纸直谏到一代人的事业",
   lead: "沿年代读海瑞的奏疏、江阴守城、抗战家书和跨国求援信，也看科研接力与兰考人的生计。",
   sources: {
+    auditFASTCoordinates: ["国家天文台 · 钱磊、岳友岭《The ITRF coordinates of the spherical center of FAST》", "https://fast.bao.ac.cn/static/uploadfiles/FastPaper/The%20ITRF%20coordinates%20of%20the%20spherical%20center%20of%20FAST.pdf#page=1"],
     auditNanCAS: ["中国科协、中国科学院《关于向南仁东同志学习的倡议书》", "https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html"],
     lateExpHaiMing: ["《明史》卷二二六·海瑞传", "https://zh.wikisource.org/zh-hans/明史/卷226#海瑞"],
     lateExpHaiMemorial: ["海瑞《治安疏》传本", "https://zh.wikisource.org/zh-hans/治安疏"],
@@ -381,7 +382,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "国家天文台工程档案与小行星命名", text: "台史资料记录调试、验收和纪念仪式，编号79694号小行星以南仁东命名。", sources: ["lateExpNanAccept", "lateExpNanStar"] },
       emotion: {
         protagonists: [{ name: "南仁东", role: "学者", gender: "male", group: "中华人民共和国" }, { name: "FAST 工程团队", role: "学者", gender: "unknown", group: "中华人民共和国" }],
-        visit: [{ name: "平塘大窝凼 FAST", coords: [106.857, 25.653], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "lateExpNanSurvey" }],
+        visit: [{"name":"平塘大窝凼 FAST","coords":[106.857,25.653],"note":"图点为望远镜球面中心，采用国家天文台研究人员给出的 WGS84 坐标。","source":"auditFASTCoordinates"}],
         tones: ["admiration", "grief", "relief"], motifs: ["unfulfilled", "unsung-devotion"],
         question: "一个人看见了动工与落成却等不到验收，接下来要靠谁把愿望变成日常观测？",
         stakes: "台址、建设和运行是多年间各有难处的工作。只有有人继续收拾上一阶段留下的问题，仪器才真正可用。",
