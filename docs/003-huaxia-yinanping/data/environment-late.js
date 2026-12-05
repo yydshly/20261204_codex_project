@@ -1,5 +1,13 @@
 window.HISTORY_ENVIRONMENT.push({
   sources: {
+    eMingTreeRings: ["Chen 等《Science Bulletin》｜华北树轮所见晚明持续干旱","https://www.climatology.uni-mainz.de/files/2024/12/Chen_2024_SciBull.pdf#page=3"],
+    eMingDroughtMap: ["《西北大学学报》｜1637—1643年极端干旱县域复原","https://xbdz.cbpt.cnki.net/portal/journal/portal/client/paper/905e78691ab979166962e9a1de83ebc3"],
+    eMingSocialClimate: ["《Climate of the Past》｜17世纪中期的气候和社会经济条件","https://cp.copernicus.org/articles/18/1083/2022/cp-18-1083-2022.html"],
+    eQingWulingMaize: ["郗玉松｜清代土家族地区的移民与玉米引种","https://www.ims.sdu.edu.cn/__local/D/26/B8/58E0C2770482D82B479F463E605_0F0164B3_D7326.pdf#page=1"],
+    eQingCornDebates: ["《山东师范大学学报》｜浙皖山区玉米为害形象的生成与传播","https://sdss.cbpt.cnki.net/portal/journal/portal/client/paper/16ccb1bf89f4c2ff0c7bb05cb8ef52ae"],
+    eQingSweetPotato: ["《故宫学刊》｜清高宗实录所见颁行《甘薯录》","https://img.dpm.org.cn/Uploads/File/2020/02/17/u5e4a327231a87.pdf#page=9"],
+    eQingYellowTransport: ["田冰｜清代早中期黄河决溢与治黄保漕的时空变迁","https://www.zywhyj.cn/Uploads/PdfFile/2020-07-24/5f1aadaae849b.pdf#page=1"],
+    eQingCanalRecord: ["《清史稿·河渠志二》｜运河、开中河与海运","https://www.shidianguji.com/zh/book/LS0025/chapter/1kt95k8tpzqx8"],
     hlHuaxianGazette: ["《华县志》引《华州志》等文献及震害遗迹", "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/wns_16202/201405/P020240923622131799669.pdf#page=117"],
     hlShaanxiTongzhi: ["雍正《陕西通志》所引《华州志》震后赈济条", "https://www.shidianguji.com/mid-page/7554505987497132082"],
     hlHuaxianLandslide: ["《地震地质》关于1556年华县地震黄土滑坡密集区的实地与影像调查", "https://www.dzdz.ac.cn/article/2018/0253-4967-40-4-721.html"],
@@ -32,10 +40,145 @@ window.HISTORY_ENVIRONMENT.push({
   },
   records: [
     {
+      "id": "environment-ming-little-ice-drought",
+      "era": "ming",
+      "title": "明清小冰期背景下的明末大旱",
+      "date": "明末，重点看1628—1644年",
+      startYear: 1628,
+      "place": "华北、江淮及长江中游部分地区",
+      "themes": [
+        "气候与生态",
+        "旱灾与饥荒"
+      ],
+      "condition": {
+        "text": "树轮研究在华北识别出1628—1644年持续少雨。文献复原的1637—1643年大旱重心从华北与江淮部分地区转向长江中游。不同时间尺度与地点的冷暖、干湿有差别。",
+        "sources": [
+          "eMingTreeRings",
+          "eMingDroughtMap"
+        ]
+      },
+      "impact": {
+        "text": "地方文献留下秋成不足、粮价上涨、蝗灾与疫病的记载。失收之家要维持口粮，粮价上涨又压缩买粮家庭的选择。",
+        "sources": [
+          "eMingSocialClimate",
+          "eMingDroughtMap"
+        ]
+      },
+      "response": {
+        "text": "明廷和地方在饥荒中需要统筹赈粮、军费和赋税。气候研究发现各地旱情出现的时点不同，解释有的地方为何缺粮或出现起事，还须查地方仓储、军需、征收和交通。",
+        "sources": [
+          "eMingSocialClimate",
+          "eMingDroughtMap"
+        ]
+      },
+      "legacy": {
+        "text": "树轮、地方灾记和动乱记录可以按年并读，用来识别哪些冲击彼此重叠。研究对冷旱成因的解释仍有差异，明政权的瓦解还涉及财政、战事和地方组织。",
+        "sources": [
+          "eMingTreeRings",
+          "eMingSocialClimate"
+        ]
+      },
+      "limits": "树轮有地域范围，记灾多寡受地方志保存情况影响。它们无法单独还原家庭收入、粮仓余量或各支农民军的具体动员过程。",
+      "gaps": [
+        "待补同县同年的赈簿、户计与粮价，核对官府调粮是否到村。",
+        "待按北方旱区和不同水稻区比对耕种与逃荒。"
+      ]
+    },
+    {
+      "id": "environment-qing-mountain-crops-erosion",
+      "era": "qing",
+      "title": "清代山地种玉米番薯，收益和水土代价落到谁身上",
+      "date": "18世纪中期起，兼及19世纪初",
+      startYear: 1740,
+      "place": "武陵山区、浙皖山区，另读官府推广番薯材料",
+      "themes": [
+        "土地利用与污染"
+      ],
+      "condition": {
+        "text": "清中期迁入武陵山区的人群携带玉米等作物。浙皖山区也有人在林间种玉米；另有清廷推广甘薯以应民食不足的记述。不同坡地与不同作物要分别考察。",
+        "sources": [
+          "eQingWulingMaize",
+          "eQingCornDebates",
+          "eQingSweetPotato"
+        ]
+      },
+      "impact": {
+        "text": "耐旱作物扩大了一些农户可用的地。集中砍伐、焚烧、开陡坡也可能加剧肥力流失和坡面冲刷，连带影响下游。浙皖地方对玉米的指责还牵涉土著与棚民之间的土地争议。",
+        "sources": [
+          "eQingWulingMaize",
+          "eQingCornDebates"
+        ]
+      },
+      "response": {
+        "text": "清廷曾让地方刊行《甘薯录》，教民种薯。浙皖个别水灾后，地方巡抚曾限制种玉米；禁种令也被部分地方住户用于驱逐棚民。",
+        "sources": [
+          "eQingSweetPotato",
+          "eQingCornDebates"
+        ]
+      },
+      "legacy": {
+        "text": "山地收成、林业与水土代价可分别从农户、下游居民和官府角度读。地方档里对玉米的批评既保存了环境焦虑，也反映当事人争取田地与治安资源的立场。",
+        "sources": [
+          "eQingWulingMaize",
+          "eQingCornDebates"
+        ]
+      },
+      "limits": "武陵引种和浙皖讼争来自不同区域。文献指责玉米，仍需地形、坡地利用和洪水记录支持具体环境判断，也不能把对玉米的结论套到番薯。",
+      "gaps": [
+        "待找同一山地聚落的地契、轮作和砍伐记录。",
+        "待比较山区耕地收益与下游淤积的时间序列。"
+      ]
+    },
+    {
+      "id": "environment-qing-yellow-canal-grain",
+      "era": "qing",
+      "title": "黄河反复决口，漕粮怎样绕开险段",
+      "date": "17世纪后半叶至19世纪中期",
+      startYear: 1677,
+      "place": "黄河下游、淮安清口与京杭运河",
+      "themes": [
+        "洪水与水利"
+      ],
+      "condition": {
+        "text": "漕船北上所经部分运道靠近或借用黄河。黄河、淮河和运河在清口一带互相牵动，决堤、倒灌和淤塞都能阻断运输。",
+        "sources": [
+          "eQingYellowTransport",
+          "eQingCanalRecord"
+        ]
+      },
+      "impact": {
+        "text": "沿河居民遇到田庐被淹，运粮船又要等水、改道或转运。保漕之工所需经费与劳力受河势影响，朝廷、运输者与河岸住户承担的成本不同。",
+        "sources": [
+          "eQingYellowTransport",
+          "eQingCanalRecord"
+        ]
+      },
+      "response": {
+        "text": "康熙时靳辅开中河，使漕船少走险段。嘉庆后部分河段再借黄水济运。道光初试行海运，1855年黄河北徙、运道受阻后，海运渐为常行。",
+        "sources": [
+          "eQingYellowTransport",
+          "eQingCanalRecord"
+        ]
+      },
+      "legacy": {
+        "text": "河防与运粮在早期紧密相连，后来海运比重提高。运道变化可接着查码头、船户与沿岸商路怎样调整，尤其要区分河运保留的地方用途和朝廷漕粮主线。",
+        "sources": [
+          "eQingYellowTransport",
+          "eQingCanalRecord"
+        ]
+      },
+      "limits": "河渠志重朝廷经办与河工。它能指出何处发生工程与改道，居民赔补、河工出勤和船户改业还需要地方账目。",
+      "gaps": [
+        "待补淮安与清口居民在改河前后的补偿和救济档。",
+        "待核对应年份的船户收入、雇工与漕粮周转。"
+      ]
+    },
+    {
       id: "environment-huaxian-earthquake",
       era: "ming",
       title: "关中地震与黄土滑坡",
       date: "1556年，明嘉靖三十四年十二月",
+      startYear: 1556,
       place: "今陕西华州、渭南及渭河盆地周边",
       themes: ["地震与重建"],
       condition: {
@@ -62,6 +205,7 @@ window.HISTORY_ENVIRONMENT.push({
       era: "qing",
       title: "钱塘江潮汐与鱼鳞海塘",
       date: "1735年至乾隆五十二年冬",
+      startYear: 1735,
       place: "浙江钱塘江北岸，海宁、老盐仓及范公塘",
       themes: ["海岸与风暴", "洪水与水利"],
       condition: {
