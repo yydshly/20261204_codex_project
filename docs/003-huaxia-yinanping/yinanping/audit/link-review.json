@@ -2,27 +2,37 @@
   "v4HomeVoice": {
     "url": "https://ndweb.iis.sinica.edu.tw/TWM/Public/content/story/collectable.jsp?pk=187",
     "status": "ok",
-    "note": "人工打开并确认标题及正文"
+    "note": "人工打开并确认标题及正文",
+    "previous": "https://www.fjtb.gov.cn/news/201712/t20171201_11874756.htm",
+    "replacement": "https://ndweb.iis.sinica.edu.tw/TWM/Public/content/story/collectable.jsp?pk=187"
   },
   "v4HomeChang": {
     "url": "https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189",
     "status": "ok",
-    "note": "人工打开并确认标题及正文"
+    "note": "人工打开并确认标题及正文",
+    "previous": "https://tb.changzhou.gov.cn/html/twsw/2012/QJMQNMHL_0731/6189.html",
+    "replacement": "https://tb.changzhou.gov.cn/content/suitable/show?catid=1284&id=6189"
   },
   "v4YuPoem": {
     "url": "https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
     "status": "ok",
-    "note": "人工打开并确认标题及正文"
+    "note": "人工打开并确认标题及正文",
+    "previous": "https://etcnew.sdut.edu.cn/meol/analytics/resPdfShow.do%3Bjsessionid%3DB7CF4F07BAC78513555434388E44B911?lid=68062&resId=1486812#page=11",
+    "replacement": "https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187"
   },
   "v4XinMing": {
     "url": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
     "status": "ok",
-    "note": "人工打开并确认标题及正文"
+    "note": "人工打开并确认标题及正文",
+    "previous": "https://zh.wikisource.org/wiki/承天寺藏書并碑陰記",
+    "replacement": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記"
   },
   "v4WangStele": {
     "url": "https://www.tsinghua.edu.cn/info/1366/81416.htm",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://www.jiandang100.tsinghua.edu.cn/info/1014/6601.htm",
+    "replacement": "https://www.tsinghua.edu.cn/info/1366/81416.htm"
   },
   "v4WangNote": {
     "url": "https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
@@ -32,42 +42,58 @@
   "v4JiangLetter": {
     "url": "https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://www.scujj.edu.cn/html/news/xw/ztxw/2021/dsxxgy/2021/2021-06/14011.html",
+    "replacement": "https://www.xinhuanet.com/2023-11/27/c_1129995271.htm"
   },
   "v33DengAward": {
     "url": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068233.html",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://www.cas.cn/xzfc/202109/t20210929_4807592.shtml",
+    "replacement": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068233.html"
   },
   "emDevGuoBio": {
     "url": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068234.html",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://www.cas.cn/xzfc/202106/t20210609_4792278.shtml",
+    "replacement": "https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068234.html"
   },
   "medievalYashanWater": {
     "url": "https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://zh.wikisource.org/zh-hans/御批歷代通鑑輯覽_(四庫全書本)/卷095",
+    "replacement": "https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4"
   },
   "edFortKao": {
     "url": "https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://zh.wikisource.org/zh-hans/晉書新注/卷088",
+    "replacement": "https://zh.wikisource.org/zh-hans/晉書斠注/卷088"
   },
   "edTaiwanPoem": {
     "url": "https://zh.wikisource.org/wiki/春愁_(丘逢甲)",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://oge.ntu.edu.tw/storage/file/textbook/679648a16f281_%E5%BE%9E%E6%9D%B1%E4%BA%9E%E8%A7%80%E9%BB%9E%E7%9C%8B%E5%85%A8%E7%90%83%E5%8C%96%E6%99%82%E4%BB%A3%E7%9A%84%E3%80%8C%E6%96%87%E5%8C%96%E9%9C%B8%E6%AC%8A%E3%80%8D%EF%BC%88%E4%B8%80%EF%BC%89.pdf#page=12",
+    "replacement": "https://zh.wikisource.org/wiki/春愁_(丘逢甲)"
   },
   "emPowerYing": {
     "url": "https://zh.wikisource.org/zh-hans/明史/卷12",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://zh.wikisource.org/zh-hans/明史/卷012",
+    "replacement": "https://zh.wikisource.org/zh-hans/明史/卷12"
   },
   "v4ZhangLetter": {
     "url": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1",
     "status": "ok",
-    "note": "人工打开并核定页面内容"
+    "note": "人工打开并核定页面内容",
+    "previous": "https://www.81.cn/gfbmap/content/21/2020-08/14/03/2020081403_pdf.pdf#page=1",
+    "replacement": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1"
   },
   "auditIronReliefStudy": {
     "url": "https://www.sinoss.net/c/2011-01-14/526920.shtml",
@@ -157,6 +183,91 @@
   "v4WolfCourt": {
     "url": "https://www.court.gov.cn/zixun/xiangqing/22632.html",
     "status": "ok",
-    "note": "法院正文载原通讯题名"
+    "note": "法院正文载原通讯题名",
+    "previous": "https://www.court.gov.cn/shenpan/xiangqing/22632.html",
+    "replacement": "https://www.court.gov.cn/zixun/xiangqing/22632.html"
+  },
+  "lateExpHaiMemorial": {
+    "url": "https://zh.wikisource.org/zh-hans/治安疏",
+    "status": "ok",
+    "note": "人工打开并检查原文"
+  },
+  "auditZhaoPainting": {
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/913?dep=P",
+    "status": "ok",
+    "note": "人工打开并检查原文"
+  },
+  "auditZhangVoice": {
+    "url": "https://jcj.moa.gov.cn/xcjy/201606/t20160616_5174331.htm",
+    "status": "ok",
+    "note": "人工打开并检查原文"
+  },
+  "expShang": {
+    "url": "https://zh.wikisource.org/zh-hans/史記/卷068",
+    "status": "ok",
+    "note": "人工打开并检查原文"
+  },
+  "expLunyu": {
+    "url": "https://zh.wikisource.org/zh-hans/論語/微子第十八",
+    "status": "ok",
+    "note": "人工打开并检查原文",
+    "previous": "https://ctext.org/analects/wei-zi/ens",
+    "replacement": "https://zh.wikisource.org/zh-hans/論語/微子第十八"
+  },
+  "sentBaiDream": {
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之",
+    "status": "ok",
+    "note": "人工打开并检查原文",
+    "previous": "https://ctext.org/text.pl?if=gb&node=198237",
+    "replacement": "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之"
+  },
+  "edBiShen": {
+    "url": "https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22",
+    "status": "ok",
+    "note": "人工打开并检查原文",
+    "previous": "https://www.shidianguji.com/book/NGJ892411999032499228573/chapter/1lvqhd96cpp9k",
+    "replacement": "https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22"
+  },
+  "emMidDengBio": {
+    "url": "https://zh.wikisource.org/zh-hans/元史/卷172#邓文原",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "v33EaChuAnn": {
+    "url": "https://zh.wikisource.org/wiki/史記/卷007",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "v33EaQianCollected": {
+    "url": "https://www.shidianguji.com/book/SK0698/chapter/1l9z5rh3dskk3",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "v33MidYangEpitaph": {
+    "url": "https://www.shidianguji.com/book/HY1103/chapter/1kobfbpqa9tlv",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "folkSheSite": {
+    "url": "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523490/index.html",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "v33MidGuoBio": {
+    "url": "https://zh.wikisource.org/zh-hans/舊唐書/卷120",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文",
+    "previous": "https://www.shidianguji.com/book/LS0016/chapter/LS0016_465",
+    "replacement": "https://zh.wikisource.org/zh-hans/舊唐書/卷120"
+  },
+  "v33EaYurangEssay": {
+    "url": "https://zh.wikisource.org/wiki/豫讓論",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
+  },
+  "cityYanManuscript": {
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3",
+    "status": "ok",
+    "note": "人工打开并确认标题和相关正文"
   }
 }

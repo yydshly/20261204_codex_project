@@ -57,7 +57,7 @@ for (const story of stories) {
   const originalSections = chapter?.sections || record.sections;
   originalSections.forEach((section, index) =>
     addSentences(story, "section." + (index + 1), section.text, section.sources?.length ? section.sources : metadataSources));
-  for (const field of ["laterVoices", "impact", "appraisal", "actions"]) {
+  for (const field of ["laterVoices", "impact", "appraisal", "actions", "honors"]) {
     addSentences(story, "legacy." + field, emotion.legacy[field], emotion.legacy.sources);
   }
   addClaim(story, "year", String(record.year ?? emotion.year) + "｜" + record.date, metadataSources, "主线年与纪年");

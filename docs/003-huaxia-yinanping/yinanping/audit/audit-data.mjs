@@ -4,6 +4,9 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
+import rules from "../source-rules.cjs";
+
+export const { hasSession, normalizeAddress, storySourceKeys: citedByStory } = rules;
 
 export const auditDir = path.dirname(fileURLToPath(import.meta.url));
 export const cacheDir = process.env.HUAXIA_AUDIT_CACHE || path.join(tmpdir(), "huaxia-003-audit");
@@ -26,33 +29,6 @@ export const stories = HUAXIA_EMOTION_STORIES.map(emotion => ({
   record: records.get(emotion.record),
   chapter: chapters.get(emotion.record),
 })).sort((a, b) => Number(b.id.startsWith("emotion-v4-")) - Number(a.id.startsWith("emotion-v4-")));
-
-export function citedByStory({ emotion, chapter, record }) {
-  return new Set([
-    ...emotion.sources,
-    ...emotion.legacy.sources,
-    emotion.quote?.source,
-    emotion.rehabilitated?.source,
-    ...emotion.visit.map(place => place.source),
-    ...(chapter?.sections || record.sections).flatMap(section => section.sources || []),
-    ...(chapter?.values || record.values || []).flatMap(value => value.sources || []),
-    ...(chapter?.memory?.sources || record.memory?.sources || []),
-  ].filter(Boolean));
-}
-
-export function normalizeAddress(address, includeFragment = true) {
-  const url = new URL(address);
-  if (!includeFragment) url.hash = "";
-  return url.href;
-}
-
-export function hasSession(address) {
-  const url = new URL(address);
-  const parameter = /^(?:jsessionid|phpsessid|session(?:_?id|_?key|_?token)?|login(?:_?token|_?id)?|access_token)$/i;
-  return [...url.searchParams.keys()].some(key => parameter.test(key)) ||
-    /(?:^|[;/])(?:jsessionid|phpsessid|session)(?:[=/;]|$)/i.test(decodeURI(url.pathname).replace(/%3[bB]/g, ";").replace(/%3[dD]/g, "=")) ||
-    /(?:^|\/)(?:login|sign-in|signin)(?:\/|[.]|$)/i.test(url.pathname);
-}
 
 export function cachePath(url) {
   const key = createHash("sha256").update(normalizeAddress(url, false)).digest("hex");

@@ -103,5 +103,68 @@
     "mark": "variant",
     "actual": "唯奉孝为能知孤意。",
     "note": "登记本正文用通用异写「唯」。"
+  },
+  "emotion-exp-hai-rui": {
+    "quote": "是以昧死竭忠，惓惓为陛下一言之。",
+    "url": "https://zh.wikisource.org/zh-hans/治安疏",
+    "mark": "exact",
+    "actual": "是以昧死竭忠，惓惓为陛下一言之。",
+    "note": "《治安疏》末段正文"
+  },
+  "emotion-v4-zhao-mengfu": {
+    "quote": "齐之山川，独华不注最知名。",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/913?dep=P",
+    "mark": "variant",
+    "actual": "齊之山川。獨華不注最知名。",
+    "note": "故宫著录本幅题识，繁简和标点有异"
+  },
+  "emotion-v4-zhang-huangyan": {
+    "quote": "但期速死而已。",
+    "url": "https://jcj.moa.gov.cn/xcjy/201606/t20160616_5174331.htm",
+    "mark": "variant",
+    "actual": "但期速死而已",
+    "note": "后出文章转引拒降语。原文引号内无句号"
+  },
+  "emotion-exp-shang-yang": {
+    "quote": "嗟乎，为法之敝一至此哉！",
+    "url": "https://zh.wikisource.org/zh-hans/史記/卷068",
+    "mark": "exact",
+    "actual": "嗟乎，为法之敝一至此哉！",
+    "note": "《史记》卷六十八商鞅出逃、客舍拒留段"
+  },
+  "emotion-exp-bigan-boyi": {
+    "quote": "微子去之，箕子为之奴，比干谏而死。",
+    "url": "https://zh.wikisource.org/zh-hans/論語/微子第十八",
+    "mark": "exact",
+    "actual": "微子去之，箕子为之奴，比干谏而死。",
+    "note": "《论语·微子》第十八首章"
+  },
+  "emotion-sent-bai-yuan": {
+    "quote": "君埋泉下泥销骨，我寄人间雪满头。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之",
+    "mark": "exact",
+    "actual": "君埋泉下泥销骨，我寄人间雪满头。",
+    "note": "《全唐诗》卷四五八《梦微之》第三联"
+  },
+  "emotion-ed-bi-sheng": {
+    "quote": "庆历中，有布衣毕昇又为活板。",
+    "url": "https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22",
+    "mark": "exact",
+    "actual": "庆历中，有布衣毕昇又为活板。",
+    "note": "识典古籍所展示的《梦溪笔谈》卷十八活板段"
+  },
+  "city-changshan": {
+    "quote": "父陷子死，巢倾卵覆。",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3",
+    "mark": "variant",
+    "actual": "父（擒塗去）陷子死。巢傾卵覆。",
+    "note": "馆藏释文保留涂去一字的信息，页面原声按涂改后文字及现代句读。"
+  },
+  "emotion-folk-she-guardian": {
+    "quote": "有明袁大将军之墓",
+    "url": "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523490/index.html",
+    "mark": "variant",
+    "actual": "有明袁大將軍之墓",
+    "note": "北京市文物局著录道光十一年墓碑。"
   }
 }

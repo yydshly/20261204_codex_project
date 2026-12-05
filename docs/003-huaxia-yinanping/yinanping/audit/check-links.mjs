@@ -62,7 +62,16 @@ async function readBody(response, maxBytes) {
 async function request(address, store) {
   const file = cachePath(address);
   if (process.argv.includes("--resume")) {
-    try { return JSON.parse(await fs.readFile(file + ".json", "utf8")); } catch {}
+    try {
+      const saved = JSON.parse(await fs.readFile(file + ".json", "utf8"));
+      const succeeded = saved.status >= 200 && saved.status < 300 && !saved.error;
+      if (succeeded && store) {
+        await Promise.any([".html", ".pdf"].map(ext => fs.access(file + ext)));
+      }
+      if (succeeded || !process.argv.includes("--retry-failed")) return saved;
+    } catch (error) {
+      if (error.code !== "ENOENT" && !(error instanceof AggregateError)) throw error;
+    }
   }
   const result = { status: 0, final: "", title: "", contentType: "", error: "" };
   if (hasSession(address)) return { ...result, error: "跳过含临时会话标记的请求" };
@@ -136,13 +145,15 @@ const rows = urlKeys.map(key => {
   let verdict = "ok";
   if (hasSession(original) || (final && hasSession(final))) verdict = "session";
   else if (status < 200 || status >= 300 || error) verdict = "dead";
-  else if (final && normalizeAddress(final, false) !== address) verdict = "moved";
   else if (similarity < 0.22) verdict = "mismatch";
+  else if (final && normalizeAddress(final, false) !== address) verdict = "moved";
   verdict = review.status || verdict;
   totals[verdict] = (totals[verdict] || 0) + 1;
   const note = review.note || error || (!fetched ? "无可提取 HTML 标题，需人工核题" :
     (verdict === "mismatch" ? "自动标题低相似，须区分异名、繁简、卷名、错链" : ""));
-  return [key, title, original, verdict, final, review.replacement, status || "", fetched, similarity.toFixed(2), contentType, note];
+  const finalPublic = final && hasSession(final) ? new URL(final).origin : final;
+  return [key, title, review.previous || original, verdict, finalPublic, review.replacement, status || "", fetched,
+    similarity.toFixed(2), contentType, note, original];
 });
-writeCsv("links.csv", ["出处键","登记标题","原网址","状态","最终网址","替代网址","HTTP 状态码","页面标题","相似度","类型","备注"], rows);
+writeCsv("links.csv", ["出处键","登记标题","原网址","状态","最终网址","替代网址","HTTP 状态码","页面标题","相似度","类型","备注","当前登记网址"], rows);
 console.log(JSON.stringify({sources:urlKeys.length, documents:byAddress.size, totals}));

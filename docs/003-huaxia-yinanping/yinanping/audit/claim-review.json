@@ -129,5 +129,539 @@
       "evidence": "新华网《托孤绝笔中的牵挂》· 江竹筠狱中信原件及释文 https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
       "note": "同页交代家书与去世日期。"
     }
+  ],
+  "emotion-v4-gui-youguang": [
+    {
+      "field": "section.1",
+      "text": "归有光记项脊轩本来昏暗，遇雨还得挪动书案。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.1",
+      "text": "他修屋、开窗，在庭中种些花木，始能安静读书。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.1",
+      "text": "一位家中老妪曾照料两代人，一天指着门板对他说，母亲就在这里问孩子冷不冷、想不想吃饭。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.2",
+      "text": "文章后半说，早先一篇志写成之后过五年，妻子才嫁来。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.2",
+      "text": "她有时在屋内问古事，有时伏着案学写字，回娘家还听妹妹问阁子是什么。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.2",
+      "text": "等她去世，归有光没有再及时修葺旧屋。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    },
+    {
+      "field": "section.2",
+      "text": "庭中的枇杷长大，归有光把种树年份同记忆相连，保留下来的是自己再看一棵树的时间。",
+      "mark": "consistent",
+      "evidence": "归有光《项脊轩志》 https://zh.wikisource.org/wiki/項脊軒志",
+      "note": "原篇两部分分别写修屋、老妪所忆及妻子过世后的情形。"
+    }
+  ],
+  "emotion-v4-ji-kang": [
+    {
+      "field": "section.2",
+      "text": "向秀的《思旧赋》也写到临刑索琴，在较早的朋友文字里可以相互照见。",
+      "mark": "consistent",
+      "evidence": "向秀《思旧赋》 https://zh.wikisource.org/wiki/思舊賦",
+      "note": "赋序与正文写嵇、吕二人、临刑弹琴、山阳旧居、日暮及邻人笛声。"
+    },
+    {
+      "field": "section.3",
+      "text": "向秀路过山阳故居时，听到邻人吹笛。",
+      "mark": "consistent",
+      "evidence": "向秀《思旧赋》 https://zh.wikisource.org/wiki/思舊賦",
+      "note": "赋序与正文写嵇、吕二人、临刑弹琴、山阳旧居、日暮及邻人笛声。"
+    },
+    {
+      "field": "section.3",
+      "text": "两位朋友都已不在，旧屋和曾经一起游憩的回忆却仍留着。",
+      "mark": "consistent",
+      "evidence": "向秀《思旧赋》 https://zh.wikisource.org/wiki/思舊賦",
+      "note": "赋序与正文写嵇、吕二人、临刑弹琴、山阳旧居、日暮及邻人笛声。"
+    },
+    {
+      "field": "section.3",
+      "text": "向秀没有替朋友编一次重逢，他用一篇很短的赋记下自己经过的房子、日暮和隔墙的声音。",
+      "mark": "consistent",
+      "evidence": "向秀《思旧赋》 https://zh.wikisource.org/wiki/思舊賦",
+      "note": "赋序与正文写嵇、吕二人、临刑弹琴、山阳旧居、日暮及邻人笛声。"
+    },
+    {
+      "field": "legacy.laterVoices",
+      "text": "向秀经旧宅作《思旧赋》，同时记嵇康和吕安。",
+      "mark": "consistent",
+      "evidence": "向秀《思旧赋》 https://zh.wikisource.org/wiki/思舊賦",
+      "note": "赋序与正文写嵇、吕二人、临刑弹琴、山阳旧居、日暮及邻人笛声。"
+    },
+    {
+      "field": "section.2",
+      "text": "他看了日影，取琴弹奏，叹《广陵散》从此断绝于自己的传授。",
+      "mark": "consistent",
+      "evidence": "《世说新语·雅量》及刘孝标注 https://zh.wikisource.org/wiki/世說新語/雅量",
+      "note": "正文记《广陵散》和太学生请命。注引《文士传》另有《太平引》，戏台复原须谨慎。"
+    },
+    {
+      "field": "section.2",
+      "text": "今天同名的琴谱还在流传，当年刑场上演奏的音调如何，与后出的谱本能否连上，难从两份文字中确定。",
+      "mark": "consistent",
+      "evidence": "《世说新语·雅量》及刘孝标注 https://zh.wikisource.org/wiki/世說新語/雅量",
+      "note": "正文记《广陵散》和太学生请命。注引《文士传》另有《太平引》，戏台复原须谨慎。"
+    }
+  ],
+  "emotion-v4-cao-zhi": [
+    {
+      "field": "section.1",
+      "text": "黄初四年几位诸侯王入朝，曹彰在京城去世；",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.1",
+      "text": "曹植和曹彪等候返藩时，才不得不面对少了兄长的一次归程。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.1",
+      "text": "曹植所作诗有小序，能直接读到他记下的黄初四年，不必揣测曹彰死时有没有旁人在场。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.2",
+      "text": "诗序说，有司以两人归藩为由，要二人行止分开。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.2",
+      "text": "他们不能一路共住，也不能结伴多留几天。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.2",
+      "text": "曹植从洛阳出发写伊洛水深、途中有泥，想到亲人留在京城，写下身为离群者的苦楚。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "section.2",
+      "text": "诗里也试着劝自己，相知不在远近。",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    },
+    {
+      "field": "year",
+      "text": "223｜223年 · 魏黄初四年，入朝与归藩途中",
+      "mark": "consistent",
+      "evidence": "曹植《赠白马王彪》及序 https://zh.wikisource.org/wiki/贈白馬王彪",
+      "note": "小序交代黄初四年、曹彰去世和有司要求分道，正文写山水、兄弟及送别。"
+    }
+  ],
+  "emotion-v4-chinese-exclusion": [
+    {
+      "field": "section.1",
+      "text": "1882年通过的法案对华人劳工入境设禁，原本在当地已就业的人若离境再回来，也会遇到身份和返入境证明的问题。",
+      "mark": "consistent",
+      "evidence": "美国国家档案馆《Chinese Exclusion Act (1882)》原件及释文 https://www.archives.gov/milestone-documents/chinese-exclusion-act",
+      "note": "原件有签署日期，释文分别限定劳工、已在美劳工返入境及其他入境身份。"
+    },
+    {
+      "field": "section.1",
+      "text": "商人、学生等例外身份的申请程序另有要求。",
+      "mark": "consistent",
+      "evidence": "美国国家档案馆《Chinese Exclusion Act (1882)》原件及释文 https://www.archives.gov/milestone-documents/chinese-exclusion-act",
+      "note": "原件有签署日期，释文分别限定劳工、已在美劳工返入境及其他入境身份。"
+    },
+    {
+      "field": "year",
+      "text": "1882｜1882年5月6日 · 美国《排华法案》签署",
+      "mark": "consistent",
+      "evidence": "美国国家档案馆《Chinese Exclusion Act (1882)》原件及释文 https://www.archives.gov/milestone-documents/chinese-exclusion-act",
+      "note": "原件有签署日期，释文分别限定劳工、已在美劳工返入境及其他入境身份。"
+    },
+    {
+      "field": "month/day",
+      "text": "5 月 6 日｜1882年5月6日 · 美国《排华法案》签署",
+      "mark": "consistent",
+      "evidence": "美国国家档案馆《Chinese Exclusion Act (1882)》原件及释文 https://www.archives.gov/milestone-documents/chinese-exclusion-act",
+      "note": "原件有签署日期，释文分别限定劳工、已在美劳工返入境及其他入境身份。"
+    },
+    {
+      "field": "section.3",
+      "text": "战争中法案到1943年被废除，但制度变动本身不会带回已经错过的家庭生活。",
+      "mark": "consistent",
+      "evidence": "美国国家档案馆《Race, Nationality, and Reality》第三部分 https://www.archives.gov/publications/prologue/2002/summer/immigration-law-3.html",
+      "note": "核对到1943年废除排华及后续审查。"
+    }
+  ],
+  "emotion-v4-angel-island": [
+    {
+      "field": "section.1",
+      "text": "天使岛移民站在1910年启用。",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    },
+    {
+      "field": "section.1",
+      "text": "审查官要判断到港者是否符合当时入境规则，许多人因此被留在岛上。",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    },
+    {
+      "field": "section.2",
+      "text": "有些被留置的人把诗写或刻在营房的木壁上。",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    },
+    {
+      "field": "section.3",
+      "text": "移民站停用以后，保护者辨认、保存和展示营房里的文字。",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    },
+    {
+      "field": "legacy.actions",
+      "text": "营房被保护为展览空间，诗壁在原地保存、解读并以活动传给公众。",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    },
+    {
+      "field": "year",
+      "text": "1910｜1910—1940年 · 美国天使岛移民站时期",
+      "mark": "consistent",
+      "evidence": "美国国家公园管理局《U.S. Immigration Station, Angel Island》 https://www.nps.gov/places/u-s-immigration-station-angel-island.htm",
+      "note": "页内时间线记1910—1940年营运、赴站审核、原处诗作保存及现博物馆。"
+    }
+  ],
+  "emotion-v4-langyashan": [
+    {
+      "field": "section.2",
+      "text": "马宝玉、胡福才与胡德林三人遇难，葛振林、宋学义受伤而幸存。",
+      "mark": "consistent",
+      "evidence": "中央党史和文献研究院《“狼牙山五壮士”的英雄事迹史载有据》 https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html",
+      "note": "对读1941年通讯、训令及反扫荡战斗详报，注明具体异写和不同记录层次。"
+    },
+    {
+      "field": "section.3",
+      "text": "1941年《晋察冀日报》刊出通讯。",
+      "mark": "consistent",
+      "evidence": "中央党史和文献研究院《“狼牙山五壮士”的英雄事迹史载有据》 https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html",
+      "note": "对读1941年通讯、训令及反扫荡战斗详报，注明具体异写和不同记录层次。"
+    },
+    {
+      "field": "year",
+      "text": "1941｜1941年9月25日 · 河北易县狼牙山",
+      "mark": "consistent",
+      "evidence": "中央党史和文献研究院《“狼牙山五壮士”的英雄事迹史载有据》 https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html",
+      "note": "对读1941年通讯、训令及反扫荡战斗详报，注明具体异写和不同记录层次。"
+    },
+    {
+      "field": "month/day",
+      "text": "9 月 25 日｜1941年9月25日 · 河北易县狼牙山",
+      "mark": "consistent",
+      "evidence": "中央党史和文献研究院《“狼牙山五壮士”的英雄事迹史载有据》 https://www.dswxyjy.org.cn/n1/2016/0715/c396982-28557566.html",
+      "note": "对读1941年通讯、训令及反扫荡战斗详报，注明具体异写和不同记录层次。"
+    },
+    {
+      "field": "section.3",
+      "text": "军区随后嘉奖、筹建纪念设施，还将牺牲者列为连队荣誉战士，要求到纪念日仍能点到名。",
+      "mark": "consistent",
+      "evidence": "最高人民法院《名誉侵权案主审法官答记者问》 https://www.court.gov.cn/zixun/xiangqing/22632.html",
+      "note": "答问引军区训令并列后来纪念与课本传承。"
+    },
+    {
+      "field": "legacy.impact",
+      "text": "纪念塔、军中点名与课本把伤亡和当年的任务一同传下。",
+      "mark": "consistent",
+      "evidence": "最高人民法院《名誉侵权案主审法官答记者问》 https://www.court.gov.cn/zixun/xiangqing/22632.html",
+      "note": "答问引军区训令并列后来纪念与课本传承。"
+    }
+  ],
+  "emotion-v4-liu-hulan": [
+    {
+      "field": "section.2",
+      "text": "山西省档案馆存有行为人张全宝的供词。",
+      "mark": "consistent",
+      "evidence": "人民网党史学习教育《“怕死不当共产党”》 https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html",
+      "note": "記事引山西省档案馆保存的张全宝供词，注明当年作证人与受迫到场群众。"
+    }
+  ],
+  "emotion-v4-wen-yiduo": [
+    {
+      "field": "section.2",
+      "text": "7月15日，闻一多在至公堂报告会上发言，追问李公朴遇害。",
+      "mark": "consistent",
+      "evidence": "清华大学校史馆《师友情长，艰危共济——李埏与闻一多的交往》 https://xsg.tsinghua.edu.cn/info/1004/2786.htm",
+      "note": "据学生李埏交往、离昆、报告会与闻一多遇害经过。"
+    },
+    {
+      "field": "year",
+      "text": "1946｜1946年7月15日 · 昆明至公堂讲演与闻一多遇害",
+      "mark": "consistent",
+      "evidence": "清华大学校史馆《师友情长，艰危共济——李埏与闻一多的交往》 https://xsg.tsinghua.edu.cn/info/1004/2786.htm",
+      "note": "据学生李埏交往、离昆、报告会与闻一多遇害经过。"
+    },
+    {
+      "field": "month/day",
+      "text": "7 月 15 日｜1946年7月15日 · 昆明至公堂讲演与闻一多遇害",
+      "mark": "consistent",
+      "evidence": "清华大学校史馆《师友情长，艰危共济——李埏与闻一多的交往》 https://xsg.tsinghua.edu.cn/info/1004/2786.htm",
+      "note": "据学生李埏交往、离昆、报告会与闻一多遇害经过。"
+    }
+  ],
+  "emotion-v4-tong-zhao-nanyuan": [
+    {
+      "field": "section.1",
+      "text": "日军进攻时，佟麟阁与赵登禹担负指挥。",
+      "mark": "consistent",
+      "evidence": "盐田档案与史志信息网《1937年7月28日 佟麟阁、赵登禹殉国》 https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html",
+      "note": "同页对会议任命、两人分别殉国及日期有明文。"
+    },
+    {
+      "field": "section.2",
+      "text": "佟麟阁、赵登禹分别战死。",
+      "mark": "consistent",
+      "evidence": "盐田档案与史志信息网《1937年7月28日 佟麟阁、赵登禹殉国》 https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html",
+      "note": "同页对会议任命、两人分别殉国及日期有明文。"
+    },
+    {
+      "field": "year",
+      "text": "1937｜1937年7月28日 · 北平南苑守卫战",
+      "mark": "consistent",
+      "evidence": "盐田档案与史志信息网《1937年7月28日 佟麟阁、赵登禹殉国》 https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html",
+      "note": "同页对会议任命、两人分别殉国及日期有明文。"
+    },
+    {
+      "field": "month/day",
+      "text": "7 月 28 日｜1937年7月28日 · 北平南苑守卫战",
+      "mark": "consistent",
+      "evidence": "盐田档案与史志信息网《1937年7月28日 佟麟阁、赵登禹殉国》 https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735537.html",
+      "note": "同页对会议任命、两人分别殉国及日期有明文。"
+    }
+  ],
+  "emotion-exp-nan-rendong": [
+    {
+      "field": "section.1",
+      "text": "1994年团队开始在贵州选址。",
+      "mark": "consistent",
+      "evidence": "中国科协、中国科学院《关于向南仁东同志学习的倡议书》 https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html",
+      "note": "倡议书分别记1994年起负责、所任岗位、2016年启用及2017年逝世。"
+    },
+    {
+      "field": "section.2",
+      "text": "南仁东任工程首席科学家兼总工程师，和技术人员先后处理建造到观测之间的问题。",
+      "mark": "consistent",
+      "evidence": "中国科协、中国科学院《关于向南仁东同志学习的倡议书》 https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html",
+      "note": "倡议书分别记1994年起负责、所任岗位、2016年启用及2017年逝世。"
+    },
+    {
+      "field": "section.2",
+      "text": "2016年9月25日，五百米口径球面射电望远镜落成启用。",
+      "mark": "consistent",
+      "evidence": "中国科协、中国科学院《关于向南仁东同志学习的倡议书》 https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html",
+      "note": "倡议书分别记1994年起负责、所任岗位、2016年启用及2017年逝世。"
+    },
+    {
+      "field": "section.3",
+      "text": "2017年9月15日，南仁东因病去世。",
+      "mark": "consistent",
+      "evidence": "中国科协、中国科学院《关于向南仁东同志学习的倡议书》 https://kx.yancheng.gov.cn/art/2017/9/27/art_3466_1348591.html",
+      "note": "倡议书分别记1994年起负责、所任岗位、2016年启用及2017年逝世。"
+    }
+  ],
+  "emotion-folk-wang-shunyou": [
+    {
+      "field": "section.1",
+      "text": "1985年，王顺友接过父亲跑过的邮路。",
+      "mark": "consistent",
+      "evidence": "《人民日报》2022年5月1日第6版 · 木里邮路与王银海访谈 https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1",
+      "note": "报纸记1985年接过邮包、三十二年邮路及王银海使用手机联系收件人。"
+    },
+    {
+      "field": "section.3",
+      "text": "王顺友走马班邮路三十二年。",
+      "mark": "consistent",
+      "evidence": "《人民日报》2022年5月1日第6版 · 木里邮路与王银海访谈 https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1",
+      "note": "报纸记1985年接过邮包、三十二年邮路及王银海使用手机联系收件人。"
+    },
+    {
+      "field": "section.3",
+      "text": "山中通了公路，也接通电话，邮递员有事可以先联系收件人，进村后再把通知书送去。",
+      "mark": "consistent",
+      "evidence": "《人民日报》2022年5月1日第6版 · 木里邮路与王银海访谈 https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1",
+      "note": "报纸记1985年接过邮包、三十二年邮路及王银海使用手机联系收件人。"
+    }
+  ],
+  "emotion-late-qing-iron-tears": [
+    {
+      "field": "section.2",
+      "text": "苏州桃花坞公所的谢家福等负责编印并分发这套图册，图上有题与诗说，多处人士参与写作。",
+      "mark": "consistent",
+      "evidence": "夏明方《救荒活民：清末民初以前中国荒政书考论》 https://www.sinoss.net/c/2011-01-14/526920.shtml；Kathryn Edgerton-Tarpley《Pictures to Draw Tears from Iron》 https://visualizingcultures.mit.edu/tears_from_iron/tfi_essay01.html",
+      "note": "论文和 MIT 研究展陈分别说明谢家福等的刊发与筹赈目的。"
+    }
+  ],
+  "civilian-republic-henan-famine-railway": [
+    {
+      "field": "section.1",
+      "text": "1942年河南春夏歉收，部分地区还在抗战前线，征粮与运输压力持续。",
+      "mark": "consistent",
+      "evidence": "美国驻华大使高斯 1942 年 11 月 13 日公文 https://history.state.gov/historicaldocuments/frus1942China/d200",
+      "note": "报告正文据谢伟思材料提到前线、歉收、实物税、征粮和运输受限。"
+    },
+    {
+      "field": "section.1",
+      "text": "美国驻华大使11月的公文据谢伟思短期走访汇报，提到歉收、实物税、军粮征用和运输受限。",
+      "mark": "consistent",
+      "evidence": "美国驻华大使高斯 1942 年 11 月 13 日公文 https://history.state.gov/historicaldocuments/frus1942China/d200",
+      "note": "报告正文据谢伟思材料提到前线、歉收、实物税、征粮和运输受限。"
+    },
+    {
+      "field": "section.1",
+      "text": "一份当时的使馆材料能说明灾情已经进入报告，文件所用的是现场观察与估算。",
+      "mark": "consistent",
+      "evidence": "美国驻华大使高斯 1942 年 11 月 13 日公文 https://history.state.gov/historicaldocuments/frus1942China/d200",
+      "note": "报告正文据谢伟思材料提到前线、歉收、实物税、征粮和运输受限。"
+    },
+    {
+      "field": "section.3",
+      "text": "4月美国驻华使馆公文转引中国报纸消息，称有陕西小麦发往河南，铁路也曾集中运送粮食。",
+      "mark": "consistent",
+      "evidence": "美国驻华使馆代办文森特 1943 年 4 月 23 日公文 https://history.state.gov/historicaldocuments/frus1943China/d178",
+      "note": "转引中国新闻报道而未由使馆自行核定分发结果。"
+    },
+    {
+      "field": "section.3",
+      "text": "公文明记报道数量和救济继续进行的预期。",
+      "mark": "consistent",
+      "evidence": "美国驻华使馆代办文森特 1943 年 4 月 23 日公文 https://history.state.gov/historicaldocuments/frus1943China/d178",
+      "note": "转引中国新闻报道而未由使馆自行核定分发结果。"
+    }
+  ],
+  "emotion-ed-northern-forts": [
+    {
+      "field": "section.1",
+      "text": "西晋诸王争兵，张泓等人在阳翟一带掳掠。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.1",
+      "text": "颍川人庾衮带着同族和别姓乡人上禹山。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.1",
+      "text": "庾衮把大家请来商量，说彼此相处于险境，图的是老人妻儿都能活下来。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.1",
+      "text": "乡人推他主事，他答应共同当难，也叫众人莫借乱为名侵扰邻家。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.2",
+      "text": "聚居者把劳役分派开来，有余的接济缺乏的，长老由乡里推举。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.2",
+      "text": "庾衮后来携家移入林虑山，以旧乡之礼待新邻。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.2",
+      "text": "石勒兵至，当地父老商议共保大头山。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "section.2",
+      "text": "归附庾衮的人在山下耕种，等收成的日子还要靠山中野食接续。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    },
+    {
+      "field": "legacy.actions",
+      "text": "宋代目录学家晁公武又著录《庾衮保聚图》。",
+      "mark": "consistent",
+      "evidence": "吴士鉴《晋书斠注》卷八十八 · 庾衮传 https://zh.wikisource.org/zh-hans/晉書斠注/卷088",
+      "note": "本传有张泓肆掠、庾衮保禹山及分派劳役与林虑山后事，夹注引晁公武书目。"
+    }
+  ],
+  "guard-medieval-yashan": [
+    {
+      "field": "section.2",
+      "text": "另有后世汇编载元军切断取水的路，宋军只能靠干粮和咸水勉强维持。",
+      "mark": "consistent",
+      "evidence": "识典古籍《宋元资治通鉴·宋资治通鉴卷第五十二》 https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4",
+      "note": "祥兴二年条写汲路、盐水、南北夹攻与不同随船人结局。"
+    },
+    {
+      "field": "section.3",
+      "text": "1279年宋军崩溃，张世杰与苏刘义率少数船只离开，陆秀夫带幼帝投海。",
+      "mark": "consistent",
+      "evidence": "识典古籍《宋元资治通鉴·宋资治通鉴卷第五十二》 https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4",
+      "note": "祥兴二年条写汲路、盐水、南北夹攻与不同随船人结局。"
+    },
+    {
+      "field": "section.3",
+      "text": "史书同时记后宫、诸臣多从死，也记一些部队解甲而降。",
+      "mark": "consistent",
+      "evidence": "识典古籍《宋元资治通鉴·宋资治通鉴卷第五十二》 https://www.shidianguji.com/zh/book/CADAL02040611/chapter/1l7kffgb8fcc4",
+      "note": "祥兴二年条写汲路、盐水、南北夹攻与不同随船人结局。"
+    }
   ]
 }

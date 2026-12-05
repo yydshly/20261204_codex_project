@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { hasSession, normalizeAddress, storySourceKeys } = require("./source-rules.cjs");
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const context = vm.createContext({ window: {}, console });
@@ -82,6 +83,7 @@ function checkSources(keys, id) {
     const source = HUAXIA_CHRONOLOGY.sources.get(key);
     assert(source && nonempty(source[0]), id + " 的史料键无效 " + key);
     assert(webLink(source[1]), id + " 的史料网址无效 " + key);
+    assert(!hasSession(source[1]), id + " 使用了临时会话或登录网址 " + key);
     cited.add(key);
   }
 }
@@ -147,6 +149,9 @@ function checkStoryMetadata(entry, id, year) {
 }
 
 let quoteCount = 0;
+const storySourceUrls = new Map();
+const fewerThanThree = [];
+const chapterById = new Map(chapters.map(chapter => [chapter.id, chapter]));
 for (const entry of HUAXIA_EMOTION_STORIES) {
   const id = entry.record;
   const record = byId.get(id);
@@ -159,8 +164,9 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
   checkLabels(entry.tones, tones, 3, coveredTones, id);
   checkLabels(entry.motifs, motifs, 2, coveredMotifs, id);
   checkSources(entry.sources, id);
-  assert(new Set(entry.sources.map(key => HUAXIA_CHRONOLOGY.sources.get(key)[1].split("#")[0])).size >= 2,
-    id + " 缺少两个可区分的出处");
+  const documentCount = new Set(entry.sources.map(key => normalizeAddress(HUAXIA_CHRONOLOGY.sources.get(key)[1], false))).size;
+  assert(documentCount >= 2, id + " 缺少两个可区分的出处");
+  if (documentCount < 3) fewerThanThree.push(id);
   checkStoryMetadata(entry, id, entry.year ?? record.year ?? record.civilian?.year);
   assert(entry.evidence === undefined || ["history", "legend", "literature"].includes(entry.evidence),
     id + " 的证据分类无效");
@@ -177,6 +183,15 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
     checkSources([entry.quote.source], id);
     quoteCount++;
   }
+  const chapter = chapterById.get(id);
+  for (const key of storySourceKeys({ emotion: entry, chapter, record })) {
+    const source = HUAXIA_CHRONOLOGY.sources.get(key);
+    if (!source) continue;
+    const url = normalizeAddress(source[1]);
+    const existing = storySourceUrls.get(url);
+    assert(!existing || existing === key, "同一网址重复登记 " + existing + " / " + key + " " + url);
+    storySourceUrls.set(url, key);
+  }
   const counterparts = counterpartIds(entry);
   assert.equal(new Set(counterparts).size, counterparts.length, id + " 的对照篇目重复");
   assert(!counterparts.includes(id), id + " 的对照误指本篇");
@@ -188,6 +203,10 @@ for (const entry of HUAXIA_EMOTION_STORIES) {
     assert(reverse && counterpartIds(reverse).includes(id), id + " 的对照篇目缺少回链 " + linked);
   }
   periodCounts.set(record.era.id, periodCounts.get(record.era.id) + 1);
+}
+
+if (process.argv.includes("--strict-sources")) {
+  assert(!fewerThanThree.length, fewerThanThree.length + " 篇少于三个不同文档\n" + fewerThanThree.join("\n"));
 }
 
 const newChapters = chapters.filter(chapter => chapter.emotion);
