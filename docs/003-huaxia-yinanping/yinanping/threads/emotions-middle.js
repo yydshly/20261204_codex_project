@@ -181,6 +181,6 @@ window.HUAXIA_EMOTION_STORIES.push(
     value: "家书把牵挂放进等消息、约时间和请人顺路递信的细节。写信的人也给在家一方留了判断与拒绝的余地。",
     memory: "故宫藏致妻和致庆长夫妇的两页家书，并公布了原件图像和释文。",
     keywords: ["邓文原", "邓衍", "元代家书", "宣州", "报平安", "思念", "归期"],
-    sources: ["emMidDengToWife", "emMidDengToSon"],
+    sources: ["emMidDengToWife", "emMidDengToSon", "emMidDengBio"],
   },
 );

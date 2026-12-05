@@ -25,7 +25,7 @@
 
 | 入口 | 可读内容 |
 | --- | --- |
-| [时间主线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotions) | 252 篇故事，其中本轮新写 53 篇。按时期、感受和母题筛选，点简介读正文、后世回响与出处。 |
+| [时间主线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotions) | 252 篇故事，其中第一轮补写 53 篇。按时期、感受和母题筛选，点简介读正文、后世回响与出处。 |
 | [精选路线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotion-journeys)、[山河地图](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotion-map) | 13 条精选路线。地图保留 15 处综合地标，另有 252 个逐篇寻迹坐标。 |
 | [原声金句墙](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotion-quote-wall)、[资料库](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#archive-library) | 193 则有出处的原声，以及通史背景、民间人物、守城与远征、影视与史料对读。 |
 | [都江堰的岁修](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/yinanping/#emotion-story-perspective-dujiangyan)与[天灾与治理](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/#event/dujiangyan-seasonal-repairs) | 从堰工、当地农户与抢修文书回到分水工程，补看维护制度如何运转。 |
@@ -40,3 +40,21 @@
 从仓库根目录运行 `node docs/003-huaxia-yinanping/yinanping/verify-emotions.cjs`，校验篇目、引文、史料键、互链与后世回响覆盖。再运行 `node docs/003-huaxia-yinanping/transitions/verify.js` 校验兴衰更替数据、图层与站内链接。直接打开 [本地故事页](../../docs/003-huaxia-yinanping/yinanping/index.html)可离线阅读，外部史料链接需要联网。
 
 [本轮执行报告](execution-report.md)列出新增篇目、前后统计和校验结果。[现代待审篇目](modern-candidates.md)记录后续候选及其出处。
+
+## 准确性核查
+
+每次新增或修订篇目，在仓库根目录运行以下核查。网址和引文的机器筛查完成后，逐项打开出处，记录实际核对结论，再通过本页上方的两条站内校验。
+
+```sh
+node docs/003-huaxia-yinanping/yinanping/audit/build-inventory.mjs
+node docs/003-huaxia-yinanping/yinanping/audit/check-links.mjs
+python docs/003-huaxia-yinanping/yinanping/audit/check-quotes.py
+node docs/003-huaxia-yinanping/yinanping/audit/check-claims.mjs
+```
+
+- 引文脚本使用 `beautifulsoup4`、`lxml`、`opencc-python-reimplemented`、`pypdf`。外部页面的正文缓存保存在系统临时目录，`HUAXIA_AUDIT_CACHE` 可指定独立目录。仅在沿用同一次采样时给链接检查加 `--resume`。
+- 有新版点位时，可用 [Natural Earth 陆地 1:1000 万数据](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)运行 `python docs/003-huaxia-yinanping/yinanping/audit/check-coastline.py <陆地矢量压缩包>`，再生成 `visit.csv`。脚本使用 `pyshp`、`shapely`。港口、小岛和海战仍需对照所引地图与资料。
+- 在审查表登记出处未返回正文、标题低相似和引文未匹配的原因。逐条人工对读后，按原值、改值、出处登记到 `changes.csv`。新增篇目按至少三个不同的文档准备，发生文献异说时保留相关出处和说明。
+- 链接探测如需重试上次的网络失败，可使用 `node docs/003-huaxia-yinanping/yinanping/audit/check-links.mjs --resume --retry-failed`。
+- 常规校验已拒绝故事的重复网址以及临时会话链接。使用 `node docs/003-huaxia-yinanping/yinanping/verify-emotions.cjs --strict-sources` 列出少于三个文档的篇目，等既有篇目全部达标后再把该门槛用于常规校验。
+- 读者可从故事页底部进入 [纠错模板](https://github.com/yydshly/20261204_codex_project/issues/new?template=data-error.md)。本轮的检查结果、修正记录及待复查数据见[第二轮准确性核查报告](audit-report.md)。

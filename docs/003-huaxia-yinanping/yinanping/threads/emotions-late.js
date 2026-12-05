@@ -3,6 +3,7 @@ window.HUAXIA_THREADS.push({
   title: "明清至近代的人怎样记住亲身经历",
   lead: "从江舟上的一件衣、澳门水手的口述、赈灾图册到女工学会的一针，沿日记、序文、版画和馆藏实物，读危难里的人如何相助，又如何把经验留给后来的人。",
   sources: {
+    auditIronReliefStudy: ["夏明方《救荒活民：清末民初以前中国荒政书考论》", "https://www.sinoss.net/c/2011-01-14/526920.shtml"],
     lateEmotionXuChu: ["徐霞客《楚游日记》 · 崇祯十年湘江遇盗及渡舟互助", "https://zh.wikisource.org/zh-hans/徐霞客遊記/楚遊日記"],
     lateEmotionXuYue: ["徐霞客《粤西游日记三》 · 崇祯十年九月南宁访静闻", "https://zh.wikisource.org/zh-hans/徐霞客遊記/粵西遊日記三"],
     lateEmotionXuYunnan: ["《徐霞客游记》卷十二影本 · 入鸡足山及移寓悉檀寺", "https://upload.wikimedia.org/wikipedia/commons/8/8d/SSID-11381798_徐霞客遊記_附圖一冊.pdf#page=142"],
@@ -56,7 +57,7 @@ window.HUAXIA_THREADS.push({
       civilian: {name: "图册中未留姓名的受灾农户与跨省赈济者", text: "图册以田产、屋料和农具表现一家人在荒年怎样先后失去生计。经办义赈的人和赴河南办赈的张步洲，另有不同材料留下姓名。", sources: ["lateEmotionFamineBook", "lateEmotionFamineNews", "lateEmotionFamineResearch"]},
       sections: [
         {title: "家里拿得出手的东西，越卖越少", text: "连续灾荒让河南等地的许多农户缺粮。1878年的《河南奇荒铁泪图》第一图画到卖田和拆屋，配文还写如何由杀耕牛、典当农具衣物，一步步走到卖掉房料。图文用这样一条次序让外地读者认识缺粮之后失去的是什么。画上没有户名和村名，无法从这页确定一个具体家庭的身份。", sources: ["lateEmotionFamineBook", "lateEmotionFamineResearch"]},
-        {title: "谢家福等人在苏州，把灾情整理成外地人能读的册子", text: "苏州桃花坞公所的谢家福等负责编印并分发这套图册，图上有题与诗说，多处人士参与写作。一册木刻可带到赈捐处，也可经报纸传播。研究者依据当时材料辨认了主持者。画里受灾者的原话、印工的姓名和读者看图时做了什么反应，图册没有逐个记录。", sources: ["lateEmotionFamineBook", "lateEmotionFamineResearch", "lateEmotionFamineNews"]},
+        {title: "谢家福等人在苏州，把灾情整理成外地人能读的册子", text: "苏州桃花坞公所的谢家福等负责编印并分发这套图册，图上有题与诗说，多处人士参与写作。一册木刻可带到赈捐处，也可经报纸传播。研究者依据当时材料辨认了主持者。画里受灾者的原话、印工的姓名和读者看图时做了什么反应，图册没有逐个记录。", sources: ["lateEmotionFamineBook", "lateEmotionFamineResearch", "lateEmotionFamineNews", "auditIronReliefStudy"]},
         {title: "图能劝人出钱，钱能否到人手里还要看后续", text: "《申报》1878年刊过桃花坞铁泪图的募捐数字，也转发在河南济源办赈的张步洲等人的信。来函写他们从开封过黄河后亲见的旱情。募捐清单让人能追问收到多少钱，实地来函让人看到办赈人员所在的地方。灾民实际领到什么、第二年有没有恢复耕作，需要另查发放和地方账册。", sources: ["lateEmotionFamineNews", "lateEmotionFamineResearch"]},
       ],
       memory: {label: "赈灾图本、报刊与伦敦译本", text: "1878年理雅各把图文译成英文，连原版画一起在伦敦出版。中英文影件和当年的《申报》互读，能追到灾情怎样从一地传到远方，以及参与赈济的人怎样让后来人记住这场灾荒。", sources: ["lateEmotionFamineBook", "lateEmotionFamineResearch", "lateEmotionFamineNews"]},

@@ -3,6 +3,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "离宫、归田与谋生的人",
   lead: "帝王有过选错的时候，诗人也要找柴和米。循着他们作出的选择，再看文字、学校、工程和民间生活怎样传给了后来人。",
   sources: {
+    auditQuanzhouQiaopi: ["泉州市人民政府 · 泉州侨批馆在陈光纯故居开馆", "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202110/t20211015_2633997.htm"],
     sentCaoAnnals: ["《三国志》卷四·高贵乡公纪及裴松之注", "https://zh.wikisource.org/zh-hans/三國志/卷04"],
     sentCaoMirror: ["《资治通鉴》卷七十七·魏元帝景元元年", "https://zh.wikisource.org/wiki/資治通鑑_(四庫全書本)/卷077"],
     sentCaoReception: ["刘义庆《世说新语·尤悔》·王导对晋明帝述晋室得国", "https://zh.wikisource.org/zh-hans/世說新語/尤悔"],
@@ -23,7 +24,6 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     sentTaoSong: ["《宋书》卷九十三·陶潜传", "https://www.shidianguji.com/book/LS0006/chapter/LS0006_453"],
     sentTaoSu: ["苏辙《子瞻和陶渊明诗集引》·收录苏轼来信", "https://zh.wikisource.org/zh/子瞻和陶淵明詩集引"],
     sentWangBoAnnals: ["《新唐书》卷二百一·王勃传", "https://zh.wikisource.org/zh-hans/新唐書/卷201"],
-    sentWangBoPreface: ["王勃《秋日登洪府滕王阁饯别序》及《唐摭言》异说", "https://zh.wikisource.org/zh-hans/秋日登洪府滕王閣餞別序"],
     sentWangBoHan: ["韩愈《新修滕王阁记》", "https://zh.wikisource.org/zh/新修滕王閣記"],
     sentWangBoArchive: ["《古今图书集成·考工典》第百卷·阁部艺文", "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/經濟彙編/考工典/第100卷"],
     sentTangDu: ["《李太白集注》卷三十五·引杜甫《遣怀》等", "https://zh.wikisource.org/zh-hans/李太白集注_(四庫全書本)/全覽2"],
@@ -33,7 +33,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     sentTangFilm: ["央广网对话《长安三万里》导演及制片人", "https://news.cnr.cn/bwdj/20230810/t20230810_526373654.shtml"],
     sentYuanBaiHist: ["《旧唐书》卷一百六十六·元稹与白居易传", "https://zh.wikisource.org/zh-hans/舊唐書_(四庫全書本)/卷166"],
     sentBaiLetter: ["白居易《与元九书》·《白氏长庆集》卷四十五", "https://zh.wikisource.org/zh/白氏長慶集_(四庫全書本)/卷45"],
-    sentBaiDream: ["白居易《梦微之》·《全唐诗》卷四百五十八", "https://ctext.org/text.pl?if=gb&node=198237"],
+    sentBaiDream: ["白居易《梦微之》·《全唐诗》卷四五八", "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之"],
     sentYuanBaiEdition: ["元稹《白氏长庆集序》", "https://zh.wikisource.org/wiki/白氏長慶集序"],
     sentXuHist: ["《明史》卷二百五十一·徐光启传", "https://zh.wikisource.org/zh-hans/明史/卷251"],
     sentXuEdition: ["美国国会图书馆藏万历三十九年再校本《几何原本》·徐光启序跋与原件影像", "https://www.loc.gov/item/2014514121/"],
@@ -154,10 +154,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       people: ["王勃", "王福畤", "阎都督", "韩愈"], places: ["洪州", "滕王阁", "交趾"], viewpoints: ["因案失职的书生", "受牵连的父亲", "重修楼阁的后来人"],
       sections: [
         { title: "父亲也因儿子的案子离开了原来的任所", text: "王勃曾早早获得官职，也曾因替诸王斗鸡写檄文得罪高宗。后来在虢州任职，又因涉案论罪，遇赦免死。据《新唐书》，父亲王福畤也受牵连，由雍州司功参军左迁交趾令。一个家人的官职和住处变了，另一个家人即使能动身，往南也还有漫长的水陆路程。王勃赴任地探望父亲的意愿，正史还记得。", sources: ["sentWangBoAnnals"] },
-        { title: "热闹的席上，有一个还要继续赶路的人", text: "他在洪州饯宴撰文，记九月水清山暮，写孤鹜与秋水，还写到同席的都督、学士和远行的客人。文中交代自己途经此地是去探望任县令的父亲，接着又问怀才失意的人何处相见。正因为下一程还没有走完，眼前的朋友和山水才分外好。晚出的《唐摭言》排演了都督听稿的先后，有助理解这篇序怎样变成传奇。", sources: ["sentWangBoAnnals", "sentWangBoPreface"] },
-        { title: "探亲的年轻人走了，另一位贬官想来读他的文章", text: "生平传记记下王勃渡海遭难，传本对于年龄和宴会年份有出入。一个多世纪后，韩愈被贬南下，早从文章里知道滕王阁，几番调职却还没能亲自登楼，最后受邀写下修阁记。他认真记了谁在此宴饮、哪一面壁上曾留旧文、地方官怎样商量修葺。王勃曾坐过的那一席由此有了后续，外地读书人也循着文字想象赣江秋色。", sources: ["sentWangBoAnnals", "sentWangBoPreface", "sentWangBoHan"] },
+        { title: "热闹的席上，有一个还要继续赶路的人", text: "他在洪州饯宴撰文，记九月水清山暮，写孤鹜与秋水，还写到同席的都督、学士和远行的客人。文中交代自己途经此地是去探望任县令的父亲，接着又问怀才失意的人何处相见。正因为下一程还没有走完，眼前的朋友和山水才分外好。晚出的《唐摭言》排演了都督听稿的先后，有助理解这篇序怎样变成传奇。", sources: ["sentWangBoAnnals", "emHeroLiWangBo"] },
+        { title: "探亲的年轻人走了，另一位贬官想来读他的文章", text: "生平传记记下王勃渡海遭难，传本对于年龄和宴会年份有出入。一个多世纪后，韩愈被贬南下，早从文章里知道滕王阁，几番调职却还没能亲自登楼，最后受邀写下修阁记。他认真记了谁在此宴饮、哪一面壁上曾留旧文、地方官怎样商量修葺。王勃曾坐过的那一席由此有了后续，外地读书人也循着文字想象赣江秋色。", sources: ["sentWangBoAnnals", "emHeroLiWangBo", "sentWangBoHan"] },
       ],
-      memory: { label: "宴序和后来的一篇修阁记", text: "饯别序写当席所见，韩愈的修阁记让人看到文章发表一个多世纪后，楼阁如何进入另一个旅行者的愿望。", sources: ["sentWangBoPreface", "sentWangBoHan"] },
+      memory: { label: "宴序和后来的一篇修阁记", text: "饯别序写当席所见，韩愈的修阁记让人看到文章发表一个多世纪后，楼阁如何进入另一个旅行者的愿望。", sources: ["emHeroLiWangBo", "sentWangBoHan"] },
       emotion: {
         protagonists: [{ name: "王勃", role: "文人", gender: "male", group: "唐朝" }, { name: "王福畤", role: "官员", gender: "male", group: "唐朝" }],
         visit: [{ name: "南昌滕王阁", coords: [115.876, 28.684], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "sentWangBoAnnals" }],
@@ -167,8 +167,8 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         value: "光华的文章里读得到家事、失意，也读得到宾主短暂相逢的宽慰。",
         memory: "韩愈把历次修葺和旧题记写进阁记，文字成为后来人在洪州寻找前人的途径。",
         debate: "宴会年份有异说。听稿报句、都督属意女婿等情节见于晚出的笔记及传记，现场细节无法独立核对。",
-        legacy: { impact: "王勃等人留下的序、赋、记使滕王阁很早成为远方读书人向往的地方。韩愈自述读过三王文章后，更想登阁一读。", appraisal: "韩愈赞叹前人文章雄健，读者可从他的修阁记看出，唐人已把楼阁的声名与文学所写的相遇相联。", actions: "江南西道的地方官商议修葺楼阁并请韩愈作文。清修《古今图书集成》把王勃的饯别序收入楼阁艺文，与历代题记一起编存。", sources: ["sentWangBoHan", "sentWangBoPreface", "sentWangBoArchive"] },
-        quote: { text: "落霞与孤鹜齐飞，秋水共长天一色。", by: "王勃《秋日登洪府滕王阁饯别序》", source: "sentWangBoPreface" },
+        legacy: { impact: "王勃等人留下的序、赋、记使滕王阁很早成为远方读书人向往的地方。韩愈自述读过三王文章后，更想登阁一读。", appraisal: "韩愈赞叹前人文章雄健，读者可从他的修阁记看出，唐人已把楼阁的声名与文学所写的相遇相联。", actions: "江南西道的地方官商议修葺楼阁并请韩愈作文。清修《古今图书集成》把王勃的饯别序收入楼阁艺文，与历代题记一起编存。", sources: ["sentWangBoHan", "emHeroLiWangBo", "sentWangBoArchive"] },
+        quote: { text: "落霞与孤鹜齐飞，秋水共长天一色。", by: "王勃《秋日登洪府滕王阁饯别序》", source: "emHeroLiWangBo" },
         echoes: ["emotion-sent-tao-yuanming", "screen-history-tang-poets"], keywords: ["王勃", "滕王阁", "洪州", "交趾", "韩愈", "阎都督"] },
     },
     {
@@ -377,7 +377,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "G2013-侨批-0191与台山李心礽银信", text: "谢家侨批可查原件影像，李心礽对妻儿的问候和汇寄钱物在档案部门的公开资料中有节录。", sources: ["sentQiaoThailand", "sentQiaoCuba"] },
       emotion: {
         protagonists: [{ name: "谢微生", role: "平民", gender: "unknown", group: "unknown" }, { name: "李心礽", role: "平民", gender: "unknown", group: "unknown" }, { name: "黄氏", role: "女性家属", gender: "female", group: "清朝" }],
-        visit: [{ name: "泉州市区", coords: [118.675, 24.874], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "sentQiaoThailand" }],
+        visit: [{ name: "泉州古城（侨批馆所在城区）", coords: [118.590, 24.910], note: "泉州侨批馆在中山中路陈光纯故居，图点采用古城区域约位。", source: "auditQuanzhouQiaopi" }],
         tones: ["longing", "relief", "dilemma"], motifs: ["home-and-country", "ordinary-courage"],
         question: "在很远的地方谋生时，要怎样照顾还在家乡等的人？",
         stakes: "汇款和回信都要靠人经手。照料家里和准备出洋本钱也要有人承担。",

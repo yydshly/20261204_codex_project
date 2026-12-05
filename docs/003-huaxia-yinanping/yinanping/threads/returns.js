@@ -3,7 +3,7 @@ window.HUAXIA_THREADS.push({
   title: "撤守、被俘与归来",
   lead: "奉命离开的人，未必能决定什么时候归来。从汉匈战事、岳飞班师到朝鲜停战，跟着使者的消息、撤军的诏令和遣返的名册，看谁能回去、谁还在等，留下的人又怎样安顿生活。",
   sources: {
-    returnHanLiSu: ["《汉书》卷五十四 · 李陵、苏武", "https://zh.wikisource.org/zh-hans/漢書/卷054"],
+    returnHanLiSu: ["《汉书》卷五十四 · 李广苏建传", "https://zh.wikisource.org/zh-hans/漢書/卷054"],
     returnSongYue: ["《宋史》卷三百六十五 · 岳飞传", "https://www.shidianguji.com/book/LS0020/chapter/1kma2vyd1klr9"],
     returnSongCourt: ["《宋史》卷二十九 · 高宗本纪", "https://zh.wikisource.org/zh-hans/宋史/卷029"],
     returnYueHangzhou: ["杭州市政协 · 栖霞岭岳墓和岳王庙沿革", "https://www.hzzx.gov.cn/zxyw/content/2022-12/16/content_8427698.htm"],

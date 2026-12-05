@@ -33,7 +33,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         { title: "大梁一位看门人，为什么值得公子亲自迎接", text: "《魏公子列传》记侯嬴家贫，做大梁夷门监。魏无忌亲自执辔去迎，侯嬴让他绕道去见市中的屠者朱亥。旁观者看着王族公子等候一个守门人。传记也因此为后来的行动交代了起点：原来难以获得朝廷重视的人，可以凭见识和交情参与大事。", sources: ["branchHou"] },
         { title: "邯郸急等魏军，晋鄙也有自己的职责", text: "秦围邯郸，魏王派晋鄙领军后又使其停驻观望。侯嬴为魏无忌出谋，朱亥同行，魏军终于出发救赵，晋鄙则因拒绝交兵而遇害。对城中等待救兵的人，这是解围之机。对晋鄙，他接到停军的王命，又面对来夺军权的人。列传只记了少数人的名字，无法据此重建城内每户人家的经历。", sources: ["branchHou"] },
       ],
-      memory: { label: "《史记》把两种承诺写入不同篇章", text: "豫让入《刺客列传》，侯嬴与朱亥见于《魏公子列传》。大梁夷门因后者进入后世叙述，战国当地人怎样谈及三人，现存材料不足以复原。", sources: ["branchYu", "branchHou"] },
+      memory: { label: "《史记》把两种承诺写入不同篇章", text: "豫让入《刺客列传》，侯嬴与朱亥见于《魏公子列传》。大梁夷门因后者进入后世叙述，战国当地人怎样谈及三人，现存材料不足以复原。", sources: ["branchYu", "branchHou", "v33EaYurangEssay"] },
       emotion: {
         protagonists: [{ name: "豫让", role: "其他", gender: "male", group: "晋" }, { name: "侯嬴", role: "其他", gender: "male", group: "魏" }, { name: "朱亥", role: "平民", gender: "male", group: "魏" }],
         visit: [{ name: "山西太原", coords: [112.550, 37.870], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "branchYu" }],

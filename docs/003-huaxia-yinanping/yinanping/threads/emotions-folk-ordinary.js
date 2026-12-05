@@ -3,6 +3,8 @@ window.HUAXIA_ADD_EMOTION_THREAD({
   title: "无名者与普通人留下的情义",
   lead: "一程报信、一卷补经、一张邮路上的录取通知书。沿当事人留下的字迹和脚印，看日常里的责任如何传给后来的人。",
   sources: {
+    auditQingbangLocation: ["国家海洋局《我国部分海域海岛标准名称》· 青浜岛", "https://www.gov.cn/xinwen/2018-06/08/5297114/files/c598d7ab3259486b846cb4f0777ce44c.pdf#page=72"],
+    auditWangRoute: ["《人民日报》2022年5月1日第6版 · 木里邮路与王银海访谈", "https://paper.people.com.cn/rmrb/images/2022-05/01/06/rmrb2022050106.pdf#page=1"],
     folkXianPrint: ["浙江图书馆藏《春秋辑传》影印 · 弦高犒师", "https://upload.wikimedia.org/wikipedia/commons/5/58/ZJLib-6264eb7b0aa54158f39410a0-10_%E6%98%A5%E7%A7%8B%E8%BC%AF%E5%82%B3%E5%8D%81%E4%B8%89%E5%8D%B7%EF%BC%9B%E6%98%A5%E7%A7%8B%E5%87%A1%E4%BE%8B%E4%BA%8C%E5%8D%B7%E6%98%A5%E7%A7%8B%E5%AE%97%E6%97%A8%E4%B8%80%E5%8D%B7_%E7%AC%AC10%E5%86%8A.pdf#page=77"],
     folkTianShi: ["《史记》卷九十四 · 田儋列传末田横和岛中客", "https://ctext.org/wiki.pl?chapter=220400&if=gb"],
     folkTianHan: ["韩愈《祭田横墓文》", "https://zh.wikisource.org/zh-hans/祭田橫墓文"],
@@ -213,7 +215,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "东极乡救护名册、获救者合照和后代来信", text: "1948年名册和地方调查记得救人数及部分救人者。后来口述调查又增加具名参与者，使用的范围和档案原册有别。战后审判记录和战俘约翰逊所画速写可对读。", sources: ["folkLisbonArchive", "folkLisbonOral", "folkLisbonLetter", "folkLisbonTrial", "folkLisbonSketch"] },
       emotion: {
         protagonists: [{ name: "赵筱如", role: "平民", gender: "male", group: "民国" }, { name: "唐品根", role: "平民", gender: "male", group: "民国" }, { name: "里斯本丸英国战俘", role: "士卒", gender: "male", group: "英国" }],
-        visit: [{ name: "舟山东极青浜岛", coords: [122.703, 30.190], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "folkLisbonArchive" }],
+        visit: [{"name":"舟山东极青浜岛","coords":[122.705,30.202],"note":"按标准海岛名录标青浜岛，岛上具体救助地点为区域约位。","source":"auditQingbangLocation"}],
         tones: ["admiration", "grief", "relief"], motifs: ["ordinary-courage", "unsung-devotion"], question: "海上把人救起之后，谁还要给陌生人腾出一个可以过夜的地方？", stakes: "渔民冒险出船，岛上家庭在物资匮乏时给人衣食。后续搜捕又使获救者难以离开。", value: "有些人抢救于水里，有些人在岸上送一碗饭。把两边的帮助合起来，才知道一个陌生人怎么活着离开。", memory: "夏志刚团队同时收集村民后代口述、名册和英国馆藏访谈。", debate: "384人据东极乡档案所列两岛相加，也是外交记录通行数字。参与救援者随资料范围不同而变化，具体个别经历据其出处分别理解。",
         quote: { text: "情势严重，人命关天。", by: "浙江省档案馆引东极乡救护档案所记青浜救援缘由", source: "folkLisbonArchive" },
         legacy: { honors: "2022年，中国国家主席致幸存者莫利之女维尼复信，正式肯定舟山渔民营救英国战俘的事迹。", laterVoices: "幸存者莫利多次给家人讲救命经历。维尼后来写信，交代父亲希望后代记得救援。林阿根把经历讲给方励摄制组，获救战俘克里斯托弗·曼保存同伴约翰逊的沉船速写直到战后。", impact: "营救保住了许多人的生命，幸存家庭和渔村由此留下彼此能够查找的档案与口述。", appraisal: "英方幸存家庭从父辈被救的记忆出发表示感谢，舟山地方研究团队则把参与者从合计数字还原为姓名和家庭。", actions: "维尼写信接续父亲的心愿。方励团队寻找沉船、访问双方亲历者和家属，制作纪录片。夏志刚及课题组进一步复查参与救援的姓名，使村里的人也得到记录。", sources: ["folkLisbonArchive", "folkLisbonOral", "folkLisbonLetter", "folkLisbonFilm", "folkLisbonSketch"] },
@@ -268,7 +270,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       sections: [
         { title: "父亲走不动了，缰绳和邮包一同交来", text: "1985年，王顺友接过父亲跑过的邮路。在四川木里，山路直到很久以后才逐渐能走汽车，村民寄回信、接通知要等乡邮员走完整段路。马驮着邮包、干粮和衣服，负担重时多由王顺友自己走。他的儿子王银海有一次跟去，过山时雪深到了膝盖，累了骑一会儿，马又走不动，父亲便扶他下来，陪他接着走。爸爸很少在家的缘由，小时候的儿子是跟着他走过才明白的。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors"] },
         { title: "最该先送到的，是信封里两封录取通知书", text: "一次木里遇到暴雨和泥石流，有些邮班可以等路好些再走。邮包里却有两份大学录取通知书，分别写着布依族女孩海旭燕和藏族女孩益争拉初的姓名。王顺友把通知书包好带在身边，去白碉乡把它们送到收件人家。据家人后来回忆，信送来时他身上是雨水和泥，腿也受了伤，交到他们手里的纸却还是干的。送信的人在山里耽搁一程，等的人要再担心几天能不能入学。", sources: ["folkPostStudents", "folkPostNotebook"] },
-        { title: "路能通摩托车以后，邮班仍须准时到", text: "王顺友走马班邮路三十二年。到了2017年，木里最后一个乡通公路，旧邮路逐步改用摩托车。王银海早已进入同一个邮政系统，在父亲外出时也代走过邮班。山中通了公路，也接通电话，邮递员有事可以先联系收件人，进村后再把通知书送去。父亲的歌词本还在老屋，儿子却用新的路继续投递。山里有人等一张纸，也一直有人负责把它递到家门前。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors", "folkPostNotebook"] },
+        { title: "路能通摩托车以后，邮班仍须准时到", text: "王顺友走马班邮路三十二年。到了2017年，木里最后一个乡通公路，旧邮路逐步改用摩托车。王银海早已进入同一个邮政系统，在父亲外出时也代走过邮班。山中通了公路，也接通电话，邮递员有事可以先联系收件人，进村后再把通知书送去。父亲的歌词本还在老屋，儿子却用新的路继续投递。山里有人等一张纸，也一直有人负责把它递到家门前。", sources: ["folkPostNotice", "folkPostRoad", "folkPostSuccessors", "folkPostNotebook", "auditWangRoute"] },
       ],
       memory: { label: "邮路交接、受访家庭与王顺友歌词本", text: "中国邮政的从业记录与家庭访谈可对读。王银海保存的歌词本留下父亲对邮路的个人表达。", sources: ["folkPostNotice", "folkPostStudents", "folkPostNotebook"] },
       emotion: {

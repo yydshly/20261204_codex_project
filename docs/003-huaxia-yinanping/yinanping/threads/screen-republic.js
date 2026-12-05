@@ -3,6 +3,7 @@ window.HUAXIA_THREADS.push({
   title: "南京的照片与河南的逃荒路",
   lead: "一册照片从照相馆到军事法庭，一张底片留下等待乘车的灾民。沿文物、报刊、影像和档案追查拍摄、保管与呈交这些记录的人。",
   sources: {
+    auditHenanBaker: ["耶鲁大学农业研究讲座 · Mark Baker《Spaces of Starvation》", "https://agrarianstudies.macmillan.yale.edu/sites/default/files/files/Spaces%20of%20Starvation%20-%20BAKER.pdf#page=15"],
     screenRepublicAlbum: ["国家档案局 · 中国第二历史档案馆藏南京大屠杀相册", "https://www.saac.gov.cn/zt/2014-12/05/content_76541.htm"],
     screenRepublicNankingWitness: ["侵华日军南京大屠杀遇难同胞纪念馆 · 罗瑾与吴旋的回忆、重逢及相册呈交", "https://www.19371213.org.cn/sylm/xwzx/202508/t20250805_5621816.html"],
     screenRepublicNankingArchivist: ["中国第二历史档案馆刘传吉 · 相册与1946年南京《新民报》影件", "https://cpc.people.com.cn/n1/2025/0819/c64387-40545680.html"],
@@ -61,7 +62,7 @@ window.HUAXIA_THREADS.push({
       sections: [
         { title: "灾年收成减了，军粮和税粮仍要筹", text: "1942年河南春夏歉收，部分地区还在抗战前线，征粮与运输压力持续。美国驻华大使11月的公文据谢伟思短期走访汇报，提到歉收、实物税、军粮征用和运输受限。一份当时的使馆材料能说明灾情已经进入报告，文件所用的是现场观察与估算。", sources: ["screenRepublicHenan1942"] },
         { title: "有人留在站旁等车，也有人沿路步行", text: "福尔曼的底片拍下一名妇女和两个孩子与其他灾民等车。白修德1978年回忆，他和福尔曼1943年曾沿陇海线走访，看到有人聚集在站旁等车，也有人沿铁路步行。这是两名记者留下的影像与回忆。拍到的人最后去往哪里、哪些人到站后获得日用品和食物，还要靠各地收容记录逐一确认。", sources: ["screenRepublicHenanPhoto", "screenRepublicHenanWhite"] },
-        { title: "记者报道以后，运来的粮食有多少真正到手", text: "《大公报》记者张高峰从灾区发回通讯，1943年2月刊出《豫灾实录》，总编辑王芸生随后发表社评。4月美国驻华使馆公文转引中国报纸消息，称有陕西小麦发往河南，铁路也曾集中运送粮食。公文明记报道数量和救济继续进行的预期。谁得到实际配发、哪一段线路还有困难，应再查各地实施记录。", sources: ["screenRepublicHenanZhang", "screenRepublicHenanRelief"] },
+        { title: "记者报道以后，运来的粮食有多少真正到手", text: "《大公报》记者张高峰从灾区发回通讯，1943年2月刊出《豫灾实录》，总编辑王芸生随后发表社评。4月美国驻华使馆公文转引中国报纸消息，称有陕西小麦发往河南，铁路也曾集中运送粮食。公文明记报道数量和救济继续进行的预期。谁得到实际配发、哪一段线路还有困难，应再查各地实施记录。", sources: ["screenRepublicHenanZhang", "screenRepublicHenanRelief", "auditHenanBaker"] },
       ],
       memory: {
         label: "灾民底片、报人回忆和公文",

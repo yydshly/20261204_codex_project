@@ -30,7 +30,6 @@
     "v33EaLiXin": ["辛弃疾《八声甘州》词及夜读《李广传》小序","https://zh.wikisource.org/zh-hant/八聲甘州_(辛棄疾)"],
     "v33EaXuHuang": ["《三国志》卷十七 · 徐晃传","https://ctext.org/text.pl?if=en&node=602734&remap=gb"],
     "v33EaMaXin": ["辛弃疾《稼轩词》卷二 · 《满江红》“汉水东流”","https://ctext.org/wiki.pl?chapter=143361&if=en&remap=gb"],
-    "v33EaGengAward": ["新疆文化和旅游厅 · 奇台石城子入选2019年度全国十大考古新发现","https://wlt.xinjiang.gov.cn/wlt/gzdt/202005/2bc780145ad14f6c83863c719b0850dd.shtml"],
     "v33EaBiGanRegister": ["河南人大网 · 卫辉比干庙碑记、祭祀及全国重点文物保护单位","https://www.henanrd.gov.cn/2022/04-11/140326.html"],
     "v33EaLanlingStone": ["陕西师范大学人文科学高等研究院 · 兰陵忠武王碑题与碑背诗","https://gyy.snnu.edu.cn/info/1060/2203.htm"],
     "v33EaXuanzangHonor": ["《大唐大慈恩寺三藏法师传》卷十 · 高宗迁葬敕与兴建塔宇","https://ftp3.budaedu.org/ghosa3/C024/TI001313/ref/TI001313_01.pdf#page=136"],
@@ -43,7 +42,6 @@
     "v33MidYuYuan": ["浙江省纪委监委 · 于谦祠沿革及袁枚相关诗文","https://www.zjsjw.gov.cn/zhuantizhuanlan/qinglianwenhua/qingfengzhilv/201510/t20151028_2637794_ext.html"],
     "v33MidYuanArchive": ["台北故宫博物院 · 故宫档案中的袁崇焕后人及乾隆查访","https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4095#page=8"],
     "v33MidYuanComment": ["广东省文史研究馆 · 乾隆谕旨、近代评议和佘氏守墓传承","https://www.gdwsw.gov.cn/rwcq/content/post_22575.html"],
-    "v33MidYuanTomb": ["北京市文物局 · 东花市斜街袁崇焕墓和祠","https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523490/index.html"],
     "v33MidShiImperial": ["《钦定胜朝殉节诸臣录》· 乾隆关于前朝殉节者的褒赠","https://zh.wikisource.org/zh-hans/钦定胜朝殉节诸臣录"],
     "v33MidShiResearch": ["中央研究院近代史研究所 · 史可法纪念的变迁、清廷褒谥及全祖望文的传播","https://www.mh.sinica.edu.tw/FileUpload/89/%E5%8F%B2%E5%8F%AF%E6%B3%95%E8%88%87%E8%BF%91%E4%BB%A3%E4%B8%AD%E5%9C%8B%E8%A8%98%E6%86%B6%E8%88%87%E8%AA%8D%E5%90%8C%E7%9A%84%E8%AE%8A%E9%81%B7.pdf#page=7"],
     "v33MidShiDewei": ["常州地方志 · 史德威避居溧阳与安葬史可法衣冠","https://fzg.changzhou.gov.cn/html/fzg/2016/POBKOFQN_0628/31827.html"],
@@ -57,7 +55,7 @@
     "v33MidQiBook": ["安徽师范大学图书馆 · 《戚继光集》书目及谥号","https://lib1.ahnu.edu.cn/info/1010/2098.htm"],
     "v33MidGuoHonor": ["识典古籍 · 郭子仪配飨代宗庙敕命","https://www.shidianguji.com/mid-page/7662122764057640987"],
     "v33MidGuoStone": ["颜真卿《郭子仪家庙碑》·《文苑英华》传本","https://www.shidianguji.com/book/SK3180/chapter/1lbaajtepfg2b"],
-    "v33MidGuoBio": ["《旧唐书》卷一二〇 · 郭子仪传","https://www.shidianguji.com/book/LS0016/chapter/LS0016_465"],
+    "v33MidGuoBio": ["《旧唐书》卷一二〇 · 郭子仪传","https://zh.wikisource.org/zh-hans/舊唐書/卷120"],
     "v33MidBeitingDig": ["中国社会科学院考古研究所等 · 北庭故城遗址考古新进展","https://www.cssn.cn/kgxc/kgxc_xccz/202207/t20220728_5430359.shtml"],
     "v33MidBeitingWorld": ["中国丝绸博物馆 · 北庭故城世界遗产与城市沿革","https://iidos.cn/SilkRoadHeritage/info.aspx?itemid=8943&lcid=19"],
     "v33MidLiuEdition": ["刘禹锡《唐故柳州刺史柳君集纪》·《刘梦得文集》","https://www.shidianguji.com/zh/book/SBCK149/chapter/SBCK149_488"],
@@ -74,7 +72,6 @@
     "v33MidYuQueBook": ["《四库全书总目》卷一六七 ·《青阳集》与胡俨的评价","https://www.shidianguji.com/book/SK0000A/chapter/1kgsnwniblkx4"],
     "v33MidLiaoScholar": ["台湾数字典藏联合目录 · 黄一农《刘兴治兄弟与明季东江海上防线的崩溃》及期刊原始资料入口","https://catalog.digitalarchives.tw/item/00/49/77/04.html"],
     "v33MidLiaoArchive": ["韩国国史编纂委员会 · 朝贡海道改变、椵岛与东江镇资料","https://db.history.go.kr/common/compareViewer.do?levelId=jo_023_0010_0010_1030&type=diachronic"],
-    "v33MidFiveAnthology": ["苏州市地方志办公室 ·《五人墓碑记》在《古文观止》中的选录","https://dfzb.suzhou.gov.cn/dfzb/szdq/202103/0fdce6b7ad9c4b5a9775e4d713658712.shtml"],
     "v33MidJingwenEdition": ["中国国家图书馆古籍资源库 ·《徐霞客游记》及季梦良最初编录","https://pinguji.cn/bookDetail-cd8a7feba1944abf875144c142cf5b42.html"],
     "v33MidWuEdition": ["国家图书馆出版社 · 戴天章、郑重光的增广与注解本","https://www.nlcpress.com/ProductView.aspx?Id=12997"],
     "v33MidWuHistory": ["《清史稿》卷五〇二 · 吴有性及清代续治疫诸家","https://zh.wikisource.org/zh-hans/清史稿/卷502"],
@@ -114,7 +111,6 @@
     "v33LianDaSite": ["云南省人民政府 · 国立西南联合大学旧址的法定保护范围","https://www.yncj.gov.cn/r/cms/cj/201909/23014727dj30.pdf#page=1"],
     "v33LianDaWalk": ["北京大学 · 2015年师生重走西南联大路实践记录","https://news.pku.edu.cn/info/2981/2650001.htm"],
     "v33LianDaMemo": ["北京市政协《北京观察》· 冯友兰所撰碑文与湘黔滇行程","https://www.bjzx.gov.cn/zxqk/bjgc/bjgc202001/202008/P020200828522307452799.pdf#page=67"],
-    "v33NankingRegister": ["联合国教科文组织 · 2015年南京大屠杀档案入选世界记忆名录","https://www.unesco.org/en/memory-world/documents-nanjing-massacre"],
     "v33NankingApplication": ["常州市档案馆 · 朱成山等人的议案、三馆联合申报及相册","https://dag.changzhou.gov.cn/html/daj/2016/HBKBIINB_0113/15257.html"],
     "v33DaiAwards": ["无为市人民政府 · 戴安澜的追赠军衔与诸人挽诗","https://www.ww.gov.cn/zjww/wwmr/11657212.html"],
     "v33DaiKeepsake": ["腾冲市政府 · 戴澄东向滇西抗战纪念馆捐赠勋章、证书仿制件","https://tengchong.gov.cn/info/1014/21375.htm"],
@@ -147,7 +143,7 @@
     "v33ChangFan": ["甘肃丝绸之路国际文化博览会 · 樊锦诗访谈记常书鸿、段文杰与保护实践","https://www.gswbj.gov.cn/a/2019/12/26/4044.html"],
     "v33SihangSong": ["湖北省文化和旅游厅 · 桂涛声作词、夏之秋谱曲及赴海外演唱","https://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799492.shtml"],
     "v33SihangMemoir": ["上海党史网 · 谢晋元事迹引谢继民传记","https://www.ccphistory.org.cn/shds/hsrw/content/9875e49f-1195-4828-b910-b7157943cdb7.html"],
-    "v33DengAward": ["中国科学院 · 邓稼先1999年获追授「两弹一星功勋奖章」","https://www.cas.cn/xzfc/202109/t20210929_4807592.shtml"],
+    "v33DengAward": ["中国科学院科学家精神网 · 邓稼先生平及获奖","https://kyff.cas.cn/ff/ldyxyxgs/202505/t20250514_5068233.html"],
   };
 
   const additions = {
@@ -348,7 +344,7 @@
     "emotion-hero-li-guang": {
       honors: "唐德宗建中三年审定的武成王庙配享名单列有前将军李广。唐代把他纳入祭祀名录，李广在汉代生前未曾获侯爵。",
       laterVoices: "王勃在滕王阁饯别序中写“李广难封”。南宋辛弃疾词序明记夜读《李广传》不能入睡，随后把李广旧事写进《八声甘州》。",
-      sources: ["emHeroLiHan","emHeroLiWangBo","v33EaLiXin","v33EaTangRite"],
+      sources: ["returnHanLiSu","emHeroLiWangBo","v33EaLiXin","v33EaTangRite"],
     },
     "emotion-hero-chen-tang": {
       honors: "王莽秉政期间追谥陈汤为破胡壮侯，同时封其子陈冯为破胡侯。《汉书》记褒赠，还交代了主持此事者与陈汤的旧交。",
@@ -370,7 +366,7 @@
     "emotion-exp-geng-gong": {
       honors: "驻关接应的中郎将郑众在守军归来时上疏，司徒鲍昱又于洛阳陈请。耿恭拜骑都尉，范羌任共丞，另有九名归卒补入羽林。相关的奇台石城子遗址入选2019年度全国十大考古新发现。",
       laterVoices: "范晔写耿恭传论时，特意并提自己读苏武和耿恭故事的感受，也感叹两人的礼遇及其家属未能承受与功劳相称的待遇。",
-      sources: ["expGeng","expGengTongjian","expGengSite","v33EaGengAward"],
+      sources: ["expGeng","expGengTongjian","expGengSite","flFanSite"],
     },
     "emotion-hero-hulu-guang": {
       honors: "北周灭齐后追赠斛律光上柱国、崇国公，并由其子斛律钟承袭。唐代武成王庙后来也将其列入配享名录。",
@@ -415,7 +411,7 @@
       impact: "宁远与觉华岛的经过经明清史料保留下来。清代查访和近代传记又把袁案、边城守御以及对负有兵权的臣子如何追责并在同一问题里。",
       appraisal: "《明史》既写守城功绩，也载擅杀毛文龙等争论。后世常以「乾隆平反」概括此事。原谕旨所载是褒忠、怜其死和访查后人。",
       actions: "梁启超以编写专传继续辨说案件。佘氏后人长期照看墓祠，佘幼兰继续保存家族的讲述。墓祠列入全国重点文物保护单位后，照护亦由文保机构接续。",
-      sources: ["mqYuan","mqNingyuanWall","v33MidYuanArchive","v33MidYuanComment","v33MidYuanTomb"],
+      sources: ["mqYuan","mqNingyuanWall","v33MidYuanArchive","v33MidYuanComment","folkSheSite"],
     },
     "city-yangzhou": {
       honors: "史可法的衣冠由史德威葬于扬州梅花岭，清代乾隆年间墓旁建祠、追谥忠正。赐谥与衣冠冢的安葬是两个时段。",
@@ -563,7 +559,7 @@
       impact: "集资合葬与碑文将原本少见于奏疏的死者名字留在城内，苏州民众对逮捕周顺昌的反应也有了可追的痕迹。",
       appraisal: "后来读者常由文中姓名理解里巷之人的公义，墓地和朝廷列传可以同看各类材料如何叙述其死。",
       actions: "苏州民众筹款收葬，张溥写碑。后来的吴楚材、吴调侯把文章编入《古文观止》，学校教材又采用此篇，姓名得以经由具体的教学活动世代传下。",
-      sources: ["folkFiveMing","folkFiveEpitaph","folkFiveSuzhou","folkFiveSite","v33MidFiveAnthology"],
+      sources: ["folkFiveMing","folkFiveEpitaph","folkFiveSuzhou","folkFiveSite","folkFiveSuzhou"],
     },
     "emotion-ming-xu-jingwen": {
       laterVoices: "季梦良最早按地域编抄《徐霞客西游记》，序题留存编录人的名字。后来的游记传本使静闻得以在徐霞客的旅行路线之外，以同行人的身份为读者所识。",
@@ -618,7 +614,7 @@
     "emotion-horizon-zhang-yichao": {
       honors: "大中五年（851）唐廷置归义军，授张议潮节度使，确认沙州方面归附及所进呈的图籍。《张淮深修功德文》还留下他身后被追赠太保的本地记录。",
       laterVoices: "张淮深一代以功德文记旧事。近代罗振玉据敦煌碑文、写卷补作传记，向达又以新见洞窟题记修订，使读者可以比较崖壁与文字保存的张议潮。",
-      sources: ["emHorZhangChron","emHorZhangArt","v33MidZhangBestow","v33MidZhangTransmission"],
+      sources: ["emHorZhangChron","hexiCave156","v33MidZhangBestow","v33MidZhangTransmission"],
     },
     "emotion-horizon-chai-rong": {
       honors: "《五代会要》载柴荣身后谥睿武孝文皇帝，庙号世宗，葬庆陵。后周皇陵后来由国务院公布为全国重点文物保护单位。",
@@ -728,7 +724,7 @@
       impact: "随身藏过数年的相册进入法庭，成为南京战犯审判的物证。拍摄与保管的来路后来也成为史料整理和核查的一部分。",
       appraisal: "南京地方志将相册列为战时平民留下的证据。司法使用、档案保管和后来公开叙述都有各自可追的经过。",
       actions: "战后吴旋向临时参议会交出相册。2009年朱成山等人建议申遗，二史馆、南京市档案馆与遇难同胞纪念馆随后联合整理申报，把照片放回完整的证据链中。",
-      sources: ["screenRepublicAlbum","screenRepublicNankingArchivist","v33NankingRegister","v33NankingApplication"],
+      sources: ["screenRepublicAlbum","screenRepublicNankingArchivist","screenRepublicNankingUNESCO","v33NankingApplication"],
     },
     "guard-modern-taierzhuang": {
       honors: "国务院2006年将台儿庄大战旧址公布为第六批全国重点文物保护单位。",

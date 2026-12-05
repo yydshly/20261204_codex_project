@@ -1,0 +1,170 @@
+{
+  "emotion-v4-veterans-return": {
+    "quote": "想回家，怎么办？",
+    "url": "https://ndweb.iis.sinica.edu.tw/TWM/Public/content/story/collectable.jsp?pk=187",
+    "mark": "variant",
+    "actual": "想回家，怎麼辦？",
+    "note": "中央研究院藏传单的标题，标点和繁简对照。"
+  },
+  "emotion-v4-gao-feng-tongguan": {
+    "quote": "臣死之后，望陛下不轻此贼，无忘臣言。",
+    "url": "https://zh.wikisource.org/wiki/遺表_(封常清)",
+    "mark": "variant",
+    "actual": "臣死之後，望陛下不輕此賊，無忘臣言。",
+    "note": "《全唐文》与《旧唐书》所载字句一致，现按《全唐文》的句断著录。"
+  },
+  "emotion-v4-yu-you-ren": {
+    "quote": "望我故乡。",
+    "url": "https://www.cy.gov.tw/AP_Home/Op_Upload/eDoc/%E5%87%BA%E7%89%88%E5%93%81/100/100000013%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B2%BE%E5%BD%A9100%E7%9B%A3%E5%AF%9F%E6%AA%94%E6%A1%88%E5%B1%95%E7%89%B9%E8%BC%AF.pdf#page=187",
+    "mark": "variant",
+    "actual": "望我故鄉；",
+    "note": "监察档案展特辑第 187 页，繁简和句读有别。"
+  },
+  "emotion-v4-zheng-sixiao": {
+    "quote": "大宋孤臣郑思肖百拜封",
+    "url": "https://zh.wikisource.org/zh-hans/承天寺藏書並碑陰記",
+    "mark": "exact",
+    "actual": "大宋孤臣郑思肖百拜封",
+    "note": "碑记所引铁函内题。简体版本与页面引文一致。"
+  },
+  "emotion-modern-yu-min": {
+    "quote": "钱先生与我的这次谈话，改变、决定了我此后的人生道路。",
+    "url": "https://www.bjb.cas.cn/tbzt2016/dnzt/sd/jdwz/202006/t20200603_5601995.html",
+    "mark": "exact",
+    "actual": "钱先生与我的这次谈话，改变、决定了我此后的人生道路。",
+    "note": "中国科学院北京分院刊录的本人口述《艰辛的岁月，时代的使命》。"
+  },
+  "emotion-v4-wang-guowei": {
+    "quote": "五十之年，只欠一死。",
+    "url": "https://xsg.tsinghua.edu.cn/info/1004/2264.htm",
+    "mark": "exact",
+    "actual": "五十之年，只欠一死。",
+    "note": "清华档案馆公布遗书影像及节引。"
+  },
+  "emotion-v4-jiang-zhuyun": {
+    "quote": "假若不幸的话，云儿就送给你了",
+    "url": "https://www.xinhuanet.com/2023-11/27/c_1129995271.htm",
+    "mark": "exact",
+    "actual": "假若不幸的话，云儿就送给你了",
+    "note": "新华网将此句随家书照片和全文刊出。"
+  },
+  "emotion-ed-taiwan-1895": {
+    "quote": "四百万人同一哭，去年今日割台湾。",
+    "url": "https://zh.wikisource.org/wiki/春愁_(丘逢甲)",
+    "mark": "variant",
+    "actual": "四百萬人同一哭，去年今日割台灣。",
+    "note": "诗集原页给出的繁体抄录。诗中的人口数属于诗句，不直接用作人口统计。"
+  },
+  "emotion-v4-zhang-zizhong": {
+    "quote": "只要敌来犯，兄即到河东与弟等共同去牺牲。",
+    "url": "https://paper.people.com.cn/rmrb/pc/attachement/202506/18/873af366-cb87-44b8-88f8-a004e7bf7b01.pdf#page=1",
+    "mark": "exact",
+    "actual": "只要敌来犯，兄即到河东与弟等共同去牺牲。",
+    "note": "《人民日报》刊出的亲笔信原句，版面换行已连读。"
+  },
+  "emotion-v4-lu-you-shen-garden": {
+    "quote": "伤心桥下春波绿，曾是惊鸿照影来。",
+    "url": "https://zh.wikisource.org/zh-hans/沈園_(陸游)",
+    "mark": "variant",
+    "actual": "伤心桥下春波绿，\n曾是惊鸿照影来。",
+    "note": "原作者第一首的末两句，诗行换行。"
+  },
+  "emotion-v4-liu-hulan": {
+    "quote": "你说是好人先铡你。",
+    "url": "https://dangshi.people.com.cn/n1/2021/0719/c436975-32162046.html",
+    "mark": "exact",
+    "actual": "你说是好人先铡你。",
+    "note": "山西档案馆供词的报道引文，说话人为张全宝。"
+  },
+  "emotion-v4-langyashan": {
+    "quote": "棋盘坨上的五个“神兵”",
+    "url": "https://www.court.gov.cn/zixun/xiangqing/22632.html",
+    "mark": "exact",
+    "actual": "棋盘坨上的五个“神兵”",
+    "note": "最高法院报道按此转述。中央党史研究文中作「棋盘陀」。"
+  },
+  "emotion-hero-li-guang": {
+    "quote": "广结发与匈奴大小七十馀战。",
+    "url": "https://zh.wikisource.org/zh-hans/史記/卷109",
+    "mark": "variant",
+    "actual": "广结髪与匈奴大小七十馀战",
+    "note": "所引《史记》正文用异体字「髪」，其后以逗号连接。"
+  },
+  "emotion-hero-chen-tang": {
+    "quote": "明犯强汉者，虽远必诛。",
+    "url": "https://zh.wikisource.org/zh-hans/漢書/卷070",
+    "mark": "variant",
+    "actual": "明犯彊汉者，虽远必诛。",
+    "note": "《汉书》简体页保留异体字「彊」，同行接上文「以示万里」。"
+  },
+  "emotion-exp-zhouyu-guojia": {
+    "quote": "惟奉孝为能知孤意。",
+    "url": "https://zh.wikisource.org/zh-hans/三國志/卷14#郭嘉",
+    "mark": "variant",
+    "actual": "唯奉孝为能知孤意。",
+    "note": "登记本正文用通用异写「唯」。"
+  },
+  "emotion-exp-hai-rui": {
+    "quote": "是以昧死竭忠，惓惓为陛下一言之。",
+    "url": "https://zh.wikisource.org/zh-hans/治安疏",
+    "mark": "exact",
+    "actual": "是以昧死竭忠，惓惓为陛下一言之。",
+    "note": "《治安疏》末段正文"
+  },
+  "emotion-v4-zhao-mengfu": {
+    "quote": "齐之山川，独华不注最知名。",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/913?dep=P",
+    "mark": "variant",
+    "actual": "齊之山川。獨華不注最知名。",
+    "note": "故宫著录本幅题识，繁简和标点有异"
+  },
+  "emotion-v4-zhang-huangyan": {
+    "quote": "但期速死而已。",
+    "url": "https://jcj.moa.gov.cn/xcjy/201606/t20160616_5174331.htm",
+    "mark": "variant",
+    "actual": "但期速死而已",
+    "note": "后出文章转引拒降语。原文引号内无句号"
+  },
+  "emotion-exp-shang-yang": {
+    "quote": "嗟乎，为法之敝一至此哉！",
+    "url": "https://zh.wikisource.org/zh-hans/史記/卷068",
+    "mark": "exact",
+    "actual": "嗟乎，为法之敝一至此哉！",
+    "note": "《史记》卷六十八商鞅出逃、客舍拒留段"
+  },
+  "emotion-exp-bigan-boyi": {
+    "quote": "微子去之，箕子为之奴，比干谏而死。",
+    "url": "https://zh.wikisource.org/zh-hans/論語/微子第十八",
+    "mark": "exact",
+    "actual": "微子去之，箕子为之奴，比干谏而死。",
+    "note": "《论语·微子》第十八首章"
+  },
+  "emotion-sent-bai-yuan": {
+    "quote": "君埋泉下泥销骨，我寄人间雪满头。",
+    "url": "https://zh.wikisource.org/zh-hans/全唐詩/卷458#梦微之",
+    "mark": "exact",
+    "actual": "君埋泉下泥销骨，我寄人间雪满头。",
+    "note": "《全唐诗》卷四五八《梦微之》第三联"
+  },
+  "emotion-ed-bi-sheng": {
+    "quote": "庆历中，有布衣毕昇又为活板。",
+    "url": "https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22",
+    "mark": "exact",
+    "actual": "庆历中，有布衣毕昇又为活板。",
+    "note": "识典古籍所展示的《梦溪笔谈》卷十八活板段"
+  },
+  "city-changshan": {
+    "quote": "父陷子死，巢倾卵覆。",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3",
+    "mark": "variant",
+    "actual": "父（擒塗去）陷子死。巢傾卵覆。",
+    "note": "馆藏释文保留涂去一字的信息，页面原声按涂改后文字及现代句读。"
+  },
+  "emotion-folk-she-guardian": {
+    "quote": "有明袁大将军之墓",
+    "url": "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523490/index.html",
+    "mark": "variant",
+    "actual": "有明袁大將軍之墓",
+    "note": "北京市文物局著录道光十一年墓碑。"
+  }
+}

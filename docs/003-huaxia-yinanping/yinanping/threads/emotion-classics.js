@@ -33,7 +33,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "项羽一度据分封优势。楚汉持续交兵，关中供给、诸侯归向和韩信等所统部队改变了结局。",
     value: "败者的悲凉来自深陷末路，胜负的社会代价还要追到被征发、被迫迁离与连年交战的人。",
     memory: "《史记》从项羽、汉高祖和诸将多篇留下叙述。垓下歌易被传唱，普通士卒如何归乡留下的证据较少。",
-    keywords: ["项羽", "垓下", "楚歌", "韩信"], sources: ["midShiji", "midQinHan"],
+    keywords: ["项羽", "垓下", "楚歌", "韩信"], sources: ["midShiji", "midQinHan", "v33EaChuAnn"],
   },
   {
     record: "civilian-han-ganfu", tones: ["admiration", "longing"], motifs: ["unsung-devotion", "ordinary-courage"],
@@ -88,7 +88,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     value: "写史也可以是面对屈辱和遗忘的一种行动。作品保留的各类人物为后来人提供了继续追问的依据。",
     memory: "站内正文交代《史记》的体例。《汉书》保存司马迁给任安的信，使他的自述可与他人叙述互读。",
     quote: { text: "究天人之际，通古今之变，成一家之言。", by: "司马迁《报任安书》", source: "emotionMasterSimaLetter" },
-    keywords: ["司马迁", "报任安书", "李陵", "史记"], sources: ["midShiji", "emotionMasterSimaLetter"],
+    keywords: ["司马迁", "报任安书", "李陵", "史记"], sources: ["midShiji", "emotionMasterSimaLetter", "v33EaQianCollected"],
   },
   {
     record: "guard-early-jiangling", tones: ["dilemma", "longing"], motifs: ["home-and-country", "last-stand"],
@@ -160,7 +160,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "唐军联络回纥收复两京。朝廷先有给援军财物、人口的约定，洛阳父老试图用罗锦换取免遭进一步掠夺。",
     value: "收复城池的喜悦与城民自筹保家的代价发生在同一场战争中。胜利要看居民实际得到怎样的处置。",
     memory: "《资治通鉴》同时记欢迎回京和洛阳议纳罗锦，郭子仪的地方纪念则主要记将领功绩。",
-    keywords: ["郭子仪", "两京", "罗锦", "回纥"], sources: ["medievalTongjian220", "medievalGuoShrine"],
+    keywords: ["郭子仪", "两京", "罗锦", "回纥"], sources: ["medievalTongjian220", "medievalGuoShrine", "v33MidGuoBio"],
   },
   {
     record: "guard-medieval-yang-ye", tones: ["grief", "anger"], motifs: ["loyalty-injustice", "last-stand"],
@@ -171,7 +171,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     stakes: "宋军败退时需要迁出边民。杨业的建议未获采纳，陈家谷口原约接应者又移兵。",
     value: "执行前线命令时，谁能更改计划、谁替变更承担后果，是军中信任的一部分。",
     memory: "正史写杨业战死经过和事后处置。地方庙祀与后来杨家将故事又扩展为家族记忆。",
-    keywords: ["杨业", "陈家谷", "潘美", "杨家将"], sources: ["medievalYangYe", "medievalYangShrine"],
+    keywords: ["杨业", "陈家谷", "潘美", "杨家将"], sources: ["medievalYangYe", "medievalYangShrine", "v33MidYangEpitaph"],
   },
   {
     record: "return-yue-fei-withdrawal", tones: ["anger", "grief", "admiration"], motifs: ["loyalty-injustice", "unfulfilled"],
@@ -224,7 +224,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-mq-taizhou", tones: ["admiration", "relief"], motifs: ["last-stand", "ordinary-courage"],
     protagonists: [{ name: "戚继光", role: "将领", gender: "male", group: "明朝" }, { name: "胡宗宪", role: "官员", gender: "male", group: "明朝" }, { name: "台州乡民", role: "农民", gender: "unknown", group: "明朝" }],
-    visit: [{ name: "临海桃渚古城一带", coords: [121.632, 28.851], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqQi" }],
+    visit: [{"name":"临海桃渚古城","coords":[121.536,28.829],"note":"图点标在现存石城范围。","source":"auditTaozhuSite"}],
     question: "从乡里招来的人，怎么练到危急时愿意互相接应？",
     stakes: "浙东屡遭劫掠。义乌新募士卒来自地方生活，部队日后跨村镇应援，还要面对哪里来不及赶到的难题。",
     value: "军队精气神落在训练、军令与保护居民的行动上。居民用什么回应，也可从部分地方史事查到。",
@@ -242,7 +242,7 @@ window.HUAXIA_EMOTION_STORIES.push(
     memory: "城墙和《明史》可并读。边防记录详战果，觉华岛普通死难者多无名字。",
     counterpart: "emotion-treachery-late-ming",
     debate: "宁远城防、觉华岛遇难与1630年袁崇焕下狱处死属于不同战事和政局。反间叙事及问罪理由可比较《明史》与相关档案。",
-    keywords: ["袁崇焕", "宁远", "觉华岛", "守城"], sources: ["mqYuan", "mqNingyuanWall"],
+    keywords: ["袁崇焕", "宁远", "觉华岛", "守城"], sources: ["mqYuan", "mqNingyuanWall", "folkSheSite"],
   },
   {
     record: "city-yangzhou", tones: ["grief", "anger", "dilemma"], motifs: ["last-stand", "home-and-country"],
@@ -257,7 +257,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-mq-zeelandia", tones: ["admiration", "dilemma"], motifs: ["last-stand", "home-and-country"],
     protagonists: [{ name: "郑成功", role: "将领", gender: "male", group: "南明" }, { name: "揆一", role: "官员", gender: "male", group: "尼德兰" }],
-    visit: [{ name: "台南安平古堡", coords: [120.161, 23.001], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mqZhengCampaign" }],
+    visit: [{"name":"台南安平古堡（热兰遮堡遗构）","coords":[120.16,23.001],"note":"国家文化资产登记的热兰遮堡遗构参照点。","source":"mqZhengFort"}],
     question: "热兰遮堡开门后，条约里为什么要写妇女、儿童与俘虏？",
     stakes: "郑军跨海，户官要筹饷，附近村社要面对驻军与屯垦。开城条约同时约定解除争斗与如何转运留守者。",
     value: "军事胜负之后，谁能安全撤离、谁继续在原地生活，需要从各方留下的具体安排查证。",
