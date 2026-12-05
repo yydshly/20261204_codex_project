@@ -646,11 +646,12 @@
           "edition": "result",
           "camera": {"center":[96,39.1],"zoom":2.45},
           "narration": "安史之乱后，边兵东调，吐蕃陆续拿下河西、陇右。路一段一段断了。",
-          "caption": "754年与800年年例对照",
+          "caption": "底色为800年格局；三城当时仍由唐军坚守",
           "actions": [
             {"type":"recede","polity":"Tang Dynasty","from":{"map":"tang-before-rebellion"}},
             {"type":"break","paths":[["changan","longyou","hexi","dunhuang","yizhou","beiting"],["yizhou","anxi"]],"remaining":[["changan","longyou"],["beiting","yizhou","anxi"]]},
-            {"type":"light","places":["changan","yizhou","beiting","anxi"]}
+            {"type":"light","places":["changan"]},
+            {"type":"light","places":["yizhou","beiting","anxi"],"outline":"Tang Dynasty"}
           ]
         },
         {
@@ -658,19 +659,22 @@
           "edition": "result",
           "camera": {"center":[88.3,42.1],"zoom":4.7},
           "narration": "伊州、北庭、安西多次派出使者，音问隔绝十余年。",
+          "caption": "底色为800年格局；三城当时仍由唐军坚守",
           "actions": [
             {"type":"break","paths":[["yizhou","dunhuang"]],"remaining":[["yizhou","dunhuang"]]},
-            {"type":"light","places":["yizhou","beiting","anxi"]}
+            {"type":"light","places":["yizhou","beiting","anxi"],"outline":"Tang Dynasty"}
           ]
         },
         {
           "map": "tang-retreat",
           "edition": "result",
-          "camera": {"center":[93.51,42.82],"zoom":6},
+          "camera": {"center":[88.8,42.7],"zoom":6},
           "narration": "吐蕃反复招降，袁光庭始终拒绝。粮尽兵竭，他先杀了家属，自己也死在城中。",
+          "caption": "底色为800年格局；三城当时仍由唐军坚守",
           "actions": [
             {"type":"shade","opacity":0.52},
-            {"type":"light","places":["yizhou"],"state":"dim"}
+            {"type":"light","places":["beiting","anxi"],"outline":"Tang Dynasty"},
+            {"type":"light","places":["yizhou"],"state":"dim","outline":"Tang Dynasty"}
           ]
         },
         {
@@ -830,7 +834,7 @@
         {
           "map": "jingkang",
           "camera": {"center":[115.7,37.95],"zoom":5},
-          "narration": "金军攻入开封，徽、钦二帝被押北去。（015）",
+          "narration": "金军攻入开封，徽、钦二帝被押北去。",
           "actions": [
             {"type":"route","paths":[["kaifeng","jin"]],"approximate":true,"arrow":true},
             {"type":"light","places":["kaifeng","jin"]}
@@ -1024,7 +1028,7 @@
           "map": "yuan-linan",
           "edition": "baseline",
           "camera": {"zoom":1},
-          "narration": "1276 年，临安降元。南宋还剩下东南一片土地。（015）",
+          "narration": "1276 年，临安降元。南宋还剩下东南一片土地。",
           "caption": "底色为1272年旧图",
           "actions": [
             {"type":"light","places":["linan"]}
@@ -1059,6 +1063,7 @@
           "camera": {"center":[113.08,22.25],"zoom":6},
           "narration": "张世杰把战船连在一起，把赵昺放在中间。取水的路被切断，船上只能靠干粮和咸水。",
           "caption": "船阵与取水走向示意",
+          "physical_map": true,
           "actions": [
             {"type":"recede","polity":"Southern Song","shrink":true,"settled":true},
             {"type":"shade","opacity":0.42},
@@ -1511,7 +1516,7 @@
         {
           "map": "wuchang-turn",
           "camera": {"center":[114.31,30.55],"zoom":5.8},
-          "narration": "五个多月后，武昌起义爆发。（015）",
+          "narration": "五个多月后，武昌起义爆发。",
           "caption": "以1910年例定位武昌",
           "actions": [
             {"type":"light","places":["wuchang"]}
@@ -1540,7 +1545,8 @@
         "river2": {"name":"","coords":[121.47,31.243]},
         "river3": {"name":"","coords":[121.477,31.242]},
         "river4": {"name":"","coords":[121.485,31.241]},
-        "concession": {"name":"租界（示意）","coords":[121.477,31.237]}
+        "river_label": {"name":"苏州河","coords":[121.480,31.241]},
+        "concession": {"name":"公共租界","coords":[121.477,31.236]}
       },
       "shots": [
         {
@@ -1560,7 +1566,7 @@
           "actions": [
             {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
             {"type":"light","places":["warehouse","camp"]},
-            {"type":"light","places":["concession"],"symbol":"region"}
+            {"type":"light","places":["river_label","concession"],"symbol":"label"}
           ],
           "caption": "苏州河和两岸位置示意",
           "segment": 1
@@ -1571,7 +1577,8 @@
           "narration": "楼顶升起旗帜，河对岸的人看得见。报纸登了出来，后来还被写进歌里。",
           "actions": [
             {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
-            {"type":"light","places":["warehouse"],"symbol":"flag"}
+            {"type":"light","places":["warehouse"],"symbol":"flag"},
+            {"type":"light","places":["river_label","concession"],"symbol":"label"}
           ],
           "caption": "苏州河示意",
           "segment": 1
@@ -1583,7 +1590,8 @@
           "actions": [
             {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
             {"type":"route","paths":[["warehouse","camp"]],"approximate":true,"arrow":true},
-            {"type":"light","places":["warehouse","camp"]}
+            {"type":"light","places":["warehouse","camp"]},
+            {"type":"light","places":["river_label","concession"],"symbol":"label"}
           ],
           "caption": "过河方向示意",
           "segment": 1
@@ -1594,7 +1602,8 @@
           "narration": "他们被关进孤军营。“八百壮士”传开了，名册上的人很久没能归队。",
           "actions": [
             {"type":"route","paths":[["river1","river2","river3","river4"]],"water":true},
-            {"type":"light","places":["camp"]}
+            {"type":"light","places":["warehouse","camp"]},
+            {"type":"light","places":["river_label","concession"],"symbol":"label"}
           ],
           "segment": 1,
           "caption": "孤军营与苏州河位置示意"
@@ -2001,6 +2010,7 @@
           "map": "today",
           "camera": {"center":[101.265,26.629],"zoom":16},
           "narration": "2007年她讲出办免费女子高中的想法。2008年9月，华坪女高开学。",
+          "physical_map": true,
           "actions": [
             {"type":"light","places":["school"]},
             {"type":"float","voice":true,"hold":4000}
@@ -2020,6 +2030,7 @@
           "map": "today",
           "camera": {"center":[101.265,26.629],"zoom":24},
           "narration": "她生病以后，仍在清晨先去教学楼开灯，让来晨读的女生先看见光。",
+          "physical_map": true,
           "actions": [
             {"type":"shade","opacity":0.54},
             {"type":"light","places":["school"],"delay":240}

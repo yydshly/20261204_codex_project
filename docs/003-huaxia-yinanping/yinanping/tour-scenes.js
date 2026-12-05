@@ -133,13 +133,13 @@
     };
   }
 
-  function place(group, site, action, index, signal) {
+  function place(group, site, action, index, palette, signal) {
     const state = action.state || "on";
     const mark = svg(group, "g", { class: "tour-scene-point", "data-light": state });
     const bulb = svg(mark, "g", { class: "tour-scene-bulb" });
     if (action.symbol === "region") {
       svg(bulb, "ellipse", { rx: 25, ry: 14, class: "tour-scene-region" });
-    } else {
+    } else if (action.symbol !== "label") {
       svg(bulb, "circle", { r: site.name ? 8 : 4.4, class: "tour-scene-halo" });
       svg(bulb, "circle", { r: site.name ? 3.6 : 2.5, class: "tour-scene-dot" });
     }
@@ -152,9 +152,17 @@
     }
     const label = site.name ? svg(mark, "text", { "text-anchor": "start" }) : null;
     if (label) label.textContent = site.name;
+    const delay = (action.delay || 0) + (action.stagger || 0) * index;
+    if (action.outline) {
+      const ring = svg(mark, "circle", { r: 11, class: "tour-scene-outline", stroke: palette[action.outline] });
+      mark.prepend(ring);
+      if (state !== "on") animate(ring, [{ opacity: 1 }, { opacity: 0 }], {
+        duration: 600, delay, fill: "backwards",
+      }, signal);
+    }
     const finalOpacity = state === "off" ? .16 : state === "dim" ? .34 : 1;
     animate(state === "on" ? mark : bulb, state === "on" ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: finalOpacity }], {
-      duration: state === "on" ? 370 : 600, delay: (action.delay || 0) + (action.stagger || 0) * index, fill: "backwards",
+      duration: state === "on" ? 370 : 600, delay, fill: "backwards",
     }, signal);
     return { mark, label, site };
   }
@@ -176,7 +184,7 @@
     label.setAttribute("visibility", "hidden");
   }
 
-  function render(scene, shot, story, atlas, signal) {
+  function render(scene, shot, story, atlas, palette, signal) {
     ink.append(svgDefs);
     const arrow = svg(svgDefs, "marker", {
       id: "tour-scene-arrow", viewBox: "0 0 10 10", refX: 13, refY: 5,
@@ -191,7 +199,7 @@
     }
     for (const action of shot.actions) {
       if (action.type === "light") {
-        action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, signal)));
+        action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, palette, signal)));
       } else if (action.type === "route" || action.type === "break") {
         for (const path of action.paths || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal));
         for (const path of action.remaining || []) updates.push(line(lines, path.map(id => scene.places[id].coords), action, signal, true));

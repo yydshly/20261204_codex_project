@@ -17,6 +17,7 @@ const samples = ["guard-medieval-yashan", "emotion-fl-yuan-guangting", "emotion-
 const all = process.argv.includes("--all") || scenes.length !== samples.length;
 const required = new Set(all ? stops.map(stop => stop.story_id) : samples);
 const types = new Set(["light", "route", "break", "recede", "shade", "float"]);
+const attribution = /(?<!\d)015(?!\d)/u;
 
 function inside(coords, label) {
   assert(Array.isArray(coords) && coords.length === 2 && coords.every(Number.isFinite), label + " 坐标无效");
@@ -48,7 +49,10 @@ async function verify() {
     assert(story && required.has(id) && !seen.has(id), id + " 不是本阶段停靠，或重复");
     seen.add(id);
     assert(scene.title?.trim(), id + " 缺少场景标题");
-    if (Object.hasOwn(scene, "closing")) assert(scene.closing?.trim(), id + " 收尾为空");
+    if (Object.hasOwn(scene, "closing")) {
+      assert(scene.closing?.trim(), id + " 收尾为空");
+      assert.doesNotMatch(scene.closing.normalize("NFKC"), attribution, id + " 收尾含内部出处标记");
+    }
     const max = id === "emotion-hero-lin-juemin" ? 6 : 5;
     assert(scene.shots.length >= 4 && scene.shots.length <= max, id + " 镜头数越界");
     const places = new Set(Object.keys(scene.places));
@@ -61,6 +65,8 @@ async function verify() {
       if (shot.next_map) checkMap({ map: shot.next_map }, label);
       assert(!Object.hasOwn(shot, "quote") && !Object.hasOwn(shot, "voice"), label + " 原声从故事库加载");
       assert(shot.narration?.trim() && shot.actions?.length, label + " 缺少旁白或动作");
+      assert.doesNotMatch(shot.narration.normalize("NFKC"), attribution, label + " 旁白含内部出处标记");
+      if (Object.hasOwn(shot, "physical_map")) assert.equal(typeof shot.physical_map, "boolean", label + " 底图模式无效");
       const count = [...shot.narration].length;
       if (shot.verbatim === true && count > 40) verbatim++;
       else assert(count <= 40, label + " 旁白超过 40 字");
@@ -75,7 +81,8 @@ async function verify() {
         if (type === "light") {
           assert(action.places?.length && action.places.every(key => places.has(key)), label + " 光点找不到坐标");
           assert([undefined, "on", "dim", "off"].includes(action.state), label + " 光点状态无效");
-          assert([undefined, "flag", "letter", "region"].includes(action.symbol), label + " 光点符号无效");
+          assert([undefined, "flag", "letter", "region", "label"].includes(action.symbol), label + " 光点符号无效");
+          if (action.outline !== undefined) assert(typeof action.outline === "string" && action.outline.trim(), label + " 描边缺少政权标识");
         } else if (type === "route" || type === "break") {
           assert(action.paths?.length || action.rings?.length, label + " 缺少路线或标记");
           if (action.rings) assert(type === "route" && action.rings.every(key => places.has(key)), label + " 标记找不到坐标");

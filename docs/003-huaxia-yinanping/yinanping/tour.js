@@ -35,7 +35,8 @@
   const steps = [];
   const markers = new Map();
   const expanded = new Set();
-  let atlas, bounds, current, controller, currentMarker, previousMark, selectedStep, frame, positionScene, trackUntil = 0;
+  let atlas, bounds, palette, current, controller, currentMarker, previousMark, selectedStep, frame, positionScene, trackUntil = 0;
+  const scaleObserver = new MutationObserver(updateMapDetail);
 
   function node(tag, cls, text) {
     const item = document.createElement(tag);
@@ -331,15 +332,35 @@
     });
   }
 
+  function updateMapDetail() {
+    // Use the same rounded distance the reader sees in the 015 scale bar.
+    const scale = parseFloat(atlas.querySelector(".territory-scale text")?.textContent);
+    stage.toggleAttribute("data-physical-map", scale < 20 ||
+      (current.shot?.physical_map === true && !expanded.has(current.chapter.id)));
+  }
+
   async function placeMap(id, signal, options = {}) {
     const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
     if (!result || signal.aborted) return;
-    atlas = result.svg;
+    if (atlas !== result.svg) {
+      atlas = result.svg;
+      const instruments = atlas.querySelector(".territory-instruments");
+      scaleObserver.observe(instruments, { subtree: true, childList: true, characterData: true });
+    }
     bounds = result.bounds;
+    palette = result.palette;
     stage.dataset.map = id;
+    updateMapDetail();
     const period = window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues).find(cue => cue.id === id)?.label;
     get("tour-map-cue").textContent = id === "today" ? "当代全图" : period || "";
     requestPosition(true);
+  }
+
+  function fitReading(sheet) {
+    if (innerWidth >= 850) return;
+    const content = sheet.lastElementChild;
+    const height = content.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top;
+    document.documentElement.style.setProperty("--tour-reading-room", Math.max(170, Math.ceil(height) + 10) + "px");
   }
 
   async function play(step, signal) {
@@ -350,6 +371,7 @@
     current = step;
     sheet.dataset.ready = "false";
     sheet.dataset.active = "true";
+    fitReading(sheet);
     stage.dataset.mode = kind;
     stage.dataset.overview = String(overview);
     allStories.hidden = !chapter.eras;
@@ -368,7 +390,7 @@
       chapter.entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (kind === "stop") markCurrent(story);
-      if (shot && !overview) positionScene = scenes.render(scene, shot, story, atlas, signal);
+      if (shot && !overview) positionScene = scenes.render(scene, shot, story, atlas, palette, signal);
       requestPosition(true);
     } else {
       for (const entry of chapter.entries) {
@@ -510,7 +532,13 @@
       hint.hidden = true;
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
       addEventListener("scroll", queueSelection, { passive: true });
-      addEventListener("resize", queueSelection);
+      addEventListener("resize", () => {
+        if (current) fitReading(current.sheet);
+        queueSelection();
+      });
+      document.fonts.ready.then(() => {
+        if (current) fitReading(current.sheet);
+      });
       new ResizeObserver(() => requestPosition(true)).observe(overlay);
       selectStep();
     }).catch(error => {

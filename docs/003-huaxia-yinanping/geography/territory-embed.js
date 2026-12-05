@@ -116,6 +116,6 @@
     state.edition = options.edition;
     state.segment = options.segment;
     state.focus = focus;
-    return { svg: state.svg, bounds: full };
+    return { svg: state.svg, bounds: full, palette };
   };
 })();
