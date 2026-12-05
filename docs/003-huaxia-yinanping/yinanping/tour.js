@@ -44,7 +44,7 @@
   const expanded = new Set();
   let atlas, bounds, current, controller, currentMarker, previousMark, selectedStep, frame, positionScene, trackUntil = 0;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
-  let speech, visual, introLine, camera;
+  let speech, visual, camera;
   const listen = get("tour-listen");
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
@@ -125,13 +125,13 @@
     } else if (kind === "guide" || kind === "handoff") {
       const guiding = kind === "guide";
       sheet.append(node("p", "tour-step-meta", group.number + " / " + spine.groups.length + " · " +
-        group.theme.title + (guiding ? " · 当时的处境" : " · 回到地图")),
-        node("h2", "", group.title), contextLabels(orientation));
+        group.title + (guiding ? "" : " · 后来")),
+        node("h2", "", group.narrative.question), contextLabels(orientation),
+        node("p","tour-line",shot.narration));
       if (guiding) {
-        sheet.append(node("p","tour-line",group.context.before), node("p","tour-context-stakes",group.context.stakes));
         controls.append(button("看代表故事 →", () => navigate(step, 1, true)));
       } else {
-        sheet.append(node("p","tour-line",shot.narration), node("p","tour-scene-closing",group.link));
+        sheet.append(node("p","tour-scene-closing",group.link));
         controls.append(button("继续下一站 →", () => navigate(step, 1, true)));
       }
       controls.append(button("本主题 · " + group.stories.length + " 篇", () => contents(chapter, group)));
@@ -141,6 +141,7 @@
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
         (onBranch ? "故事支线" : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
         node("h2", "", story.shortName), contextLabels(orientation));
+      if (!onBranch) sheet.append(node("p","tour-episode-question",group.narrative.question));
       if (onBranch && order === 0) {
         const context = node("details","tour-scene-context");
         context.open = true;
@@ -163,7 +164,7 @@
       const intro = kind === "prologue";
       sheet.append(node("p", "tour-step-meta", intro ? "9 个时代 · 34 个主题 · 252 篇故事" : "尾声 · 当代全图"),
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
-        node("p", "tour-line", intro ? introLine : chapter.line));
+        node("p", "tour-line", shot.narration));
       if (intro) {
         sheet.append(node("p", "tour-caption", "向下滚动，跟着地图走。每段先看格局、再看人物；故事支线读完可以返回原处。"));
         controls.append(button("从先秦开始 →", () => jump(chapterSteps.get("pre-qin"))));
@@ -771,12 +772,10 @@
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
     import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
-    import("./overview/guide-speech.mjs"), import("./overview/spine-narration.mjs"),
-    import("./overview/spine-camera.mjs"),
-  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, narration, mapCamera]) => {
+    import("./overview/guide-speech.mjs"), import("./overview/spine-camera.mjs"),
+  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera]) => {
       visual = visuals;
       camera = mapCamera;
-      introLine = narration.introLine;
       library = data.buildSeries(definition, stories, screenplay.scenes, catalog);
       spine = route.buildSpine(library);
       storyBranch = route.storyBranch;

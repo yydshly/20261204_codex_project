@@ -8,7 +8,7 @@ import {spineLines} from "../../../docs/003-huaxia-yinanping/yinanping/overview/
 import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-visuals.mjs";
 import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
-import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
+import {returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
 const load=(path)=>readFileSync(new URL(path,site),"utf8");
@@ -40,7 +40,9 @@ for(const group of spine.groups){
   const [map,feature,back]=spine.units.slice(group.entry.index,group.entry.index+3);
   assert.deepEqual([map.kind,feature.kind,back.kind],["guide","feature","handoff"]);
   assert([map,feature,back].every(unit=>unit.group===group));
-  assert(group.mapLine&&group.turn&&group.link,group.id);
+  assert(group.narrative.question.endsWith("？")&&group.narrative.lead&&group.narrative.outcome&&group.link,group.id);
+  assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
+  assert.equal(spineLines(back.frames[0])[0].kind,"resolution",group.id);
   assert(Object.values(group.context).every(Boolean),group.id);
   assert.equal(map.dots.length,group.stories.length);
   assert.equal(spine.forStory.get(feature.story.story_id),group);
@@ -88,25 +90,25 @@ for(const [width,height] of [[390,425],[1120,850]]){
   assert.deepEqual(orientShot({shot:close.shot,scene:close.shot.scene,story:close.unit.story,order:3}),
     {when:"与长安隔绝期间",area:"伊州 · 北庭 · 安西"});
 }
-const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","","先看城、边界和道路怎么变，再看人在这些地方怎么守、怎么走、怎么把日子接下去。","","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
+const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
 for(const chapter of spine.chapters.filter(item=>item.eras)){
-  const opener=openings[chapter.id];
+  const opener=spine.units.find(unit=>unit.key===chapter.id).opening;
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
       "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
       "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
-      group.context.before,"",group.context.stakes,"",
+      "**这一站的问题**　"+group.narrative.question,"",group.narrative.lead,"",
       "**代表故事**　"+feature.story.shortName,"",
       ...feature.frames.map((frame,i)=>(i+1)+". "+frame.shot.narration),"",
-      "**回到地图**　"+group.turn,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",
+      "**结果**　"+group.narrative.outcome,"",group.link,"","**故事支线**　"+group.stories.length+" 篇","",
       ...group.stories.map(story=>"- "+yearText(story)+" · "+story.event_place.name+"｜["+story.shortName+
         "](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-"+story.story_id+")"),"");
   }
   guide.push("**转入下一段**　"+opener.end,"");
 }
-guide.push("## 尾声｜循迹至今","","从城池、渡口和家书一路走来，故事最终落在今天还能辨认的地方。","");
+guide.push("## 尾声｜循迹至今","",spine.frames.at(-1).shot.narration,"");
 const manuscript=guide.join("\n");
 const target=new URL("guide-script.md",import.meta.url);
 if(process.argv.includes("--write-guide"))writeFileSync(target,manuscript);

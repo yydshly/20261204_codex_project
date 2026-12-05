@@ -158,7 +158,8 @@ def assemble(frame, recordings, rng):
         length = (len(spoken) * 1000 + RATE - 1) // RATE
         end = start + length
         pieces.append(({**line, "start": start, "end": end}, spoken))
-        start = end + (600 if line["kind"] == "quote" else 360)
+        pauses = {"question": 680, "resolution": 460, "quote": 600}
+        start = end + pauses.get(line["kind"], 360)
     tail = 300 if frame["kind"] in ("thread", "closing", "epilogue") else 170
     duration = max(frame["minimum"], start + tail)
     sound = atmosphere(frame, duration, rng)
@@ -171,7 +172,7 @@ def assemble(frame, recordings, rng):
 
 
 def pace(line):
-    return .88 if line["kind"] == "quote" else .96
+    return {"question": .91, "resolution": .92, "quote": .88}.get(line["kind"], .96)
 
 
 def chapter_track(chapter, recordings, build_dir, output):

@@ -4,7 +4,7 @@
 
 每篇故事在主线都有唯一归属。主题目录和地图地点进入故事支线，读者可以查看原有分镜和全文，再回到刚才的地图主线。尾声保留纪念地与四条跨时代的主题回看路线。完整讲述稿见 [地图主线讲述稿](guide-script.md)。
 
-探索版可以滚动浏览，也可以点底部「播放讲解」自动推进。每个主题先说明时间、地点和处境，再推近故事地或沿途地点；面板同步标出本镜范围。主线和故事支线均使用同 015 的 MiniMax 中文音色。字幕、地图切换和路线动作读取音轨时间。纸本播放器 `tour-paper.html?mode=stories` 和宋辽金元 MiniMax 样板 `tour-song.html` 仍可独立访问。
+探索版可以滚动浏览，也可以点底部「播放讲解」自动推进。每个主题先提出一个能从地图和人物经历里回答的问题，随后的前情交代谁遇到了什么难题。代表场面接着演这个人的选择，结尾交代事情的结果。面板同步标出本镜范围。主线和故事支线均使用同 015 的 MiniMax 中文音色。字幕、地图切换和路线动作读取音轨时间。纸本播放器 `tour-paper.html?mode=stories` 和宋辽金元 MiniMax 样板 `tour-song.html` 仍可独立访问。
 
 地图读取 015 疆域分镜。年份、锚点和概述取自 `data/tour/`，道路和人物队形是示意。远行使用逐段展开的路线和移动剪影，守城使用围圈，隔绝使用断线，退守沿用原有地图色块变化。民国和当代的部分路线使用通用剪影。
 
@@ -12,7 +12,7 @@
 
 - `series-themes.mjs` 用篇目 ID 固定各时代线索的起点。移动线索时先核对该时代的篇目次序。
 - `spine-script.mjs` 是地图主线的讲述稿数据，含 015 底图、代表场面、地图回扣和段间过渡。运行 `node projects/003-huaxia-yinanping/overview/verify-spine.mjs --write-guide` 校验并生成读稿。
-- `spine-context.mjs` 记录每个主题的时间、区域和处境。镜头按故事中已有的坐标取景，尽量在同一画面保留路线两端。人物、物件和路线的配置在 `spine-visuals.mjs`。主线音轨位于 `overview/spine-voice/`。重新合成时，在制作命令后添加 `--spine`，再运行 `verify-spine.mjs` 核对背景旁白和画面对齐。
+- `spine-storytelling.mjs` 维护序章、时代、主题问题和结局的口语讲稿。`spine-context.mjs` 记录每个主题的时间、区域和故事支线背景。镜头按故事中已有的坐标取景，尽量在同一画面保留路线两端。人物、物件和路线的配置在 `spine-visuals.mjs`。主线音轨位于 `overview/spine-voice/`。重新合成时，在制作命令后添加 `--spine`，再运行 `verify-spine.mjs` 核对背景旁白和画面对齐。
 - `overview/catalog.json` 来自故事库中的标题、人物、证据类别、原声和寻迹资料。正文或地图数据更新后，运行 `node projects/003-huaxia-yinanping/overview/prepare-series.mjs` 刷新索引。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series.mjs` 核对 252 篇覆盖、时代线索、分镜底图和派生索引。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series-audio.mjs` 核对音轨、实际录音时长、字幕与声音覆盖。音轨与配音清单在 `overview/voice/`。改稿后用 `python projects/003-huaxia-yinanping/overview/build_series_audio.py --provider minimax --env-file <现有配置> --cache <缓存目录> --batch 6` 合成。批次使用 MiniMax 的停顿标记，再按测得的音频组装字幕时间。旁白和可选原声从现有导览与故事资料派生。[MiniMax 合成接口](https://platform.minimax.io/docs/api-reference/speech-t2a-http)

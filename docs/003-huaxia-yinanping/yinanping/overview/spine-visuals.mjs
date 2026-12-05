@@ -50,6 +50,13 @@ const cast = {
   "guard-medieval-yashan": {4:[["jian1","boat"],["jian2","boat"],["jian3","boat"],["jian4","boat"]]},
   "emotion-folk-lisbon-maru": {3:[["miaozihu","house"],["qingbang","house"]]},
 };
+const outcomes = {
+  "emotion-fl-yuan-guangting": ["changan","letter","奏报抵达长安","奏报终于到了长安"],
+  "guard-medieval-yang-ye": ["guard-medieval-chanzhou","fort","宋辽罢兵","两军撤了"],
+  "emotion-ed-bazi-army": ["hanshui","house","迁民安置在汉水一带","安置到汉水"],
+  "emotion-fl-yu-jie": ["yashan","boat","1279年，南宋在崖山覆灭","在崖山覆灭"],
+  "emotion-exp-lin-zexu": ["emotion-hero-guan-chen","person","孙长庆折回炮台寻人","又折回去寻找"],
+};
 const cue = (text, fallback) => text ? {cue:text, fallback} : {fallback};
 
 export function directVisual({shot, story, scene, group, kind, order}) {
@@ -60,12 +67,16 @@ export function directVisual({shot, story, scene, group, kind, order}) {
       type:"light", places:[place], ...cue(scene.places[place].name, index * 390),
     })) : [...shot.actions];
     const route = group.id === "emotion-fl-yuan-guangting" && labels.includes("changan") && labels.includes("yizhou");
-    if (route) {
+    if (route && kind === "guide") {
       const places = ["changan","longyou","hexi","dunhuang","yizhou"];
       if (places.every(id => scene.places[id])) {
-        cues.unshift({type:kind === "guide" ? "route" : "break", paths:[places], approximate:true,
-          ...cue(kind === "guide" ? "过敦煌" : "路断", 450)});
+        cues.unshift({type:"route", paths:[places], approximate:true, ...cue("过敦煌", 450)});
       }
+    }
+    const ending = kind === "handoff" && outcomes[group.id];
+    if (ending) {
+      const [place,symbol,label,trigger] = ending;
+      if (scene.places[place]) cues.push({type:"evidence", place, symbol, label, ...cue(trigger, 950)});
     }
     return {...shot, actions:cues};
   }

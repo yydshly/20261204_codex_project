@@ -98,9 +98,9 @@
   color: #31544a; font-size: .83rem; line-height: 1.45;
 }
 .tour-context-labels span + span { border-left: 1px solid #bad0bc; padding-left: 11px; }
-.tour-context-stakes {
-  padding-left: 10px; margin-top: 8px; border-left: 2px solid #ac8059;
-  color: #655039; font: .98rem/1.5 var(--serif);
+.tour-episode-question {
+  padding-left: 9px; margin-top: 7px; border-left: 2px solid #ac8059;
+  color: #754927; font: .91rem/1.45 var(--serif);
 }
 .tour-step[data-role="guide"] .tour-line { font-size: clamp(1rem, 2.5vw, 1.15rem); }
 .tour-scene-context { margin-top: 8px; color: #545c49; font: .86rem/1.55 var(--sans); }

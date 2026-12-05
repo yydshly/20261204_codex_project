@@ -1,6 +1,7 @@
 import {clamp} from "./timeline.mjs";
 import {moments,openings} from "./spine-script.mjs";
 import {contexts} from "./spine-context.mjs";
+import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytelling.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
 const dot=story=>({story,place:story.event_place});
@@ -27,7 +28,7 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
   });
   const range=Math.max(...limits.map(([a,b])=>b-a));
   return {
-    map:maps[0],next_map:maps[1],cutAfter:3500,
+    map:maps[0],next_map:group.id==="emotion-fl-yuan-guangting"?null:maps[1],cutAfter:3500,
     caption:group.id==="emotion-fl-yuan-guangting"?"长安通往西域的旧路（走向示意）":"",
     afterCaption:group.id==="emotion-fl-yuan-guangting"?"底色参照 800 年格局 · 标点为此前唐军镇":"",
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
@@ -45,8 +46,9 @@ function split(library) {
       const id=unit.key.slice(0,-"-thread".length);
       const plan=moments[id];
       const context=contexts[id];
-      if(!plan||!context)throw new Error("主题缺少地图讲述或前情："+id);
-      group={...plan,id,context,chapter:unit.chapter,theme:unit.theme,stories:[]};
+      const narrative=storytelling[id];
+      if(!plan||!context||!narrative)throw new Error("主题缺少地图讲述或前情："+id);
+      group={...plan,id,context,narrative,chapter:unit.chapter,theme:unit.theme,stories:[]};
       groups.push(group);
     }else if(unit.story){
       group.stories.push(unit.story);
@@ -73,11 +75,13 @@ export function buildSpine(library) {
     return info;
   }
   const intro=library.units[0];
-  add(intro,[{...intro.frames[0].shot,time:9500}]);
+  add(intro,[{...intro.frames[0].shot,narration:introLine,time:9500}]);
   let number=0;
   for(const chapter of library.chapters.filter(chapter=>chapter.eras)){
     const original=library.units.find(unit=>unit.key===chapter.id);
-    add({...original,opening:openings[chapter.id]},[{...original.frames[0].shot,time:11500}]);
+    const [line,end]=eraNarration[chapter.id];
+    const opening={title:openings[chapter.id].title,line,end};
+    add({...original,opening},[{...original.frames[0].shot,narration:line,time:11500}]);
     const seen=[];
     for(const group of groups.filter(row=>row.chapter.id===chapter.id)){
       group.number=++number;
@@ -85,7 +89,7 @@ export function buildSpine(library) {
       if(!feature||forStory.get(feature.key)!==group)throw new Error("代表故事须在本主题内："+group.id);
       const pins=group.stories.map(dot);
       const nextDots=[...seen,...pins];
-      const overview=overviewShot(group.maps,group,feature,group.mapLine,feature.frames[0].shot.scene?.places);
+      const overview=overviewShot(group.maps,group,feature,group.narrative.lead,feature.frames[0].shot.scene?.places);
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
       const chosen=group.shots.length?group.shots.map(number=>feature.frames[number-1]):feature.frames.slice(0,1);
       if(chosen.some(frame=>!frame))throw new Error("代表故事缺少分镜："+group.id);
@@ -93,16 +97,16 @@ export function buildSpine(library) {
         ...frame.shot,time:Math.max(4700,frame.shot.time),originalOrder:frame.order,
       })));
       add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},
-        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.turn,
-          time:READ(group.turn+group.link,8500,15000)}]);
+        [{...overview,map:group.maps.at(-1),next_map:null,caption:overview.afterCaption,narration:group.narrative.outcome,
+          time:READ(group.narrative.outcome+group.link,8500,15000)}]);
       seen.push(...pins);
     }
     const originalEnd=library.units.find(unit=>unit.key===chapter.id+"-end");
-    add({...originalEnd,opening:openings[chapter.id],dots:seen},
-      [{...originalEnd.frames[0].shot,time:9500}]);
+    add({...originalEnd,opening,dots:seen},
+      [{...originalEnd.frames[0].shot,narration:end,time:9500}]);
   }
   const end=library.units.at(-1);
-  add(end,[{...end.frames[0].shot,time:11000}]);
+  add(end,[{...end.frames[0].shot,narration:outroLine,time:11000}]);
   return {units,frames,duration,chapters:library.chapters,ordered:library.ordered,
     byStory:library.byStory,groups,forStory};
 }
