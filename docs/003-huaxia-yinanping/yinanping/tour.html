@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#213e36">
+  <meta name="description" content="沿华夏历史时间线，在地图上浅读 252 个意难平故事。">
+  <title>地图导览 · 华夏意难平</title>
+  <link rel="icon" href="../assets/seal.svg">
+  <link rel="stylesheet" href="../geography/atlas.css">
+  <link rel="stylesheet" href="../geography/territory-map.css">
+  <link rel="stylesheet" href="tour.css">
+  <script defer src="../geography/basemap.js"></script>
+  <script defer src="../geography/territory-shapes.js"></script>
+  <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
+  <script defer src="../geography/estuary-shapes.js"></script>
+  <script defer src="../geography/territory-qin-shapes.js?v=2"></script>
+  <script defer src="../geography/territory-era-northern-song-shapes.js"></script>
+  <script defer src="../geography/territory-era-northwest-shapes.js?v=2"></script>
+  <script defer src="../geography/territory-chapters.js?v=8"></script>
+  <script defer src="../geography/territory-amur-shapes.js"></script>
+  <script defer src="../geography/territory-modern.js?v=10"></script>
+  <script defer src="../geography/chapters.js"></script>
+  <script defer src="../geography/territory-events.js?v=10"></script>
+  <script defer src="../geography/territory-climate.js"></script>
+  <script defer src="../geography/territory-physical.js?v=5"></script>
+  <script defer src="../geography/territory-changes.js?v=2"></script>
+  <script defer src="../geography/territory-era-early-shapes.js"></script>
+  <script defer src="../geography/territory-era-early.js?v=9"></script>
+  <script defer src="../geography/territory-era-late-shapes.js?v=6"></script>
+  <script defer src="../geography/territory-era-late.js?v=4"></script>
+  <script defer src="../geography/territory-story.js?v=7"></script>
+  <script defer src="../geography/territory-context.js?v=15"></script>
+  <script defer src="../geography/territory-visuals.js?v=12"></script>
+  <script defer src="../geography/territory-modern-reference.js"></script>
+  <script defer src="../geography/territory-era-northern-song.js?v=8"></script>
+  <script defer src="../geography/territory-era-northwest.js?v=11"></script>
+  <script defer src="../geography/territory-map.js?v=42"></script>
+  <script defer src="../geography/territory-guide-transition-shapes.js?v=6"></script>
+  <script defer src="../geography/territory-guide-transition-maps.js?v=5"></script>
+  <script defer src="../geography/territory-milestones.js?v=13"></script>
+  <script defer src="../geography/territory-postwar.js?v=7"></script>
+  <script defer src="../geography/territory-guide-data.js?v=19"></script>
+  <script defer src="../geography/territory-guide-context.js?v=6"></script>
+  <script defer src="../geography/territory-embed.js"></script>
+  <script defer src="tour.js"></script>
+</head>
+<body class="tour-page">
+  <a href="#tour-reading" class="skip">跳到讲解</a>
+  <header class="tour-header">
+    <a href="index.html">← 华夏意难平</a>
+    <h1>地图导览</h1>
+    <a href="../geography/">中国疆域变迁 ↗</a>
+  </header>
+  <main class="tour-layout">
+    <figure class="tour-stage" aria-label="地图导览">
+      <figcaption class="tour-map-heading">
+        <span id="tour-map-period">序章</span>
+        <span id="tour-map-cue"></span>
+      </figcaption>
+      <div class="tour-canvas stage-canvas">
+        <div id="tour-basemap" class="tour-basemap"></div>
+        <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
+        <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
+          <div class="tour-popover-head">
+            <strong id="tour-place"></strong>
+            <button id="tour-close" type="button" aria-label="关闭故事卡">×</button>
+          </div>
+          <div id="tour-inset" class="tour-inset stage-canvas" hidden></div>
+          <p id="tour-preview"></p>
+          <a id="tour-full-story" href="index.html">阅读全文 →</a>
+        </aside>
+      </div>
+    </figure>
+    <div id="tour-reading" class="tour-reading">
+      <p id="tour-status" role="status">正在加载地图导览…</p>
+      <noscript><p>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
+    </div>
+  </main>
+  <nav class="tour-timeline" aria-label="导览时间线">
+    <div id="tour-current" class="tour-current"></div>
+    <ol id="tour-ticks"></ol>
+  </nav>
+</body>
+</html>
