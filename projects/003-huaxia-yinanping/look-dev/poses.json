@@ -1,0 +1,105 @@
+{
+  "motifs": {
+    "unfulfilled": {
+      "pose": "watch",
+      "label": "守望"
+    },
+    "home-and-country": {
+      "pose": "walk",
+      "label": "行走"
+    },
+    "ordinary-courage": {
+      "pose": "stand",
+      "label": "站立"
+    },
+    "loyalty-injustice": {
+      "pose": "kneel",
+      "label": "跪伏"
+    },
+    "last-stand": {
+      "pose": "guard",
+      "label": "死守"
+    },
+    "treachery-collapse": {
+      "pose": "kneel",
+      "label": "跪伏"
+    },
+    "cultural-flame": {
+      "pose": "write",
+      "label": "书写"
+    },
+    "unsung-devotion": {
+      "pose": "watch",
+      "label": "守望"
+    }
+  },
+  "priority": [
+    "last-stand",
+    "loyalty-injustice",
+    "treachery-collapse",
+    "unfulfilled",
+    "cultural-flame",
+    "unsung-devotion",
+    "home-and-country",
+    "ordinary-courage"
+  ],
+  "fall": {
+    "motifs": [
+      "home-and-country",
+      "ordinary-courage",
+      "last-stand"
+    ],
+    "words": [
+      "殉国",
+      "就义",
+      "牺牲",
+      "殉节",
+      "投海"
+    ],
+    "basis": "篇目题名中已明写的结局"
+  },
+  "sheet": [
+    [
+      "general",
+      "将领"
+    ],
+    [
+      "soldier",
+      "士卒"
+    ],
+    [
+      "scholar",
+      "文士"
+    ],
+    [
+      "officer",
+      "官员"
+    ],
+    [
+      "woman",
+      "妇人"
+    ],
+    [
+      "child",
+      "孩子"
+    ]
+  ],
+  "sheet_poses": [
+    [
+      "stand",
+      "站立"
+    ],
+    [
+      "walk",
+      "行走"
+    ],
+    [
+      "write",
+      "书写"
+    ],
+    [
+      "watch",
+      "守望"
+    ]
+  ]
+}

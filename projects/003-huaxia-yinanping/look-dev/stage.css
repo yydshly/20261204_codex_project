@@ -1,0 +1,34 @@
+@font-face{font-family:Noto;src:url("/docs/003-huaxia-yinanping/yinanping/assets/tour/serif.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:NotoSans;src:url("/docs/003-huaxia-yinanping/yinanping/assets/tour/sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#ECE3CF;--ink:#3B3A36;--red:#C4533A;--muted:#706450}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+body{font:400 18px/1.55 Noto, "Microsoft YaHei",serif}
+#paper{position:relative;width:540px;height:960px;overflow:hidden;transform-origin:left top}
+#map,#puppets{position:absolute;inset:0;width:540px;height:960px}
+#puppets{overflow:visible}
+#mast{position:absolute;left:39px;top:30px;right:39px}
+#mast p,#mast h1{margin:0}
+#section{font:600 13px/1.3 NotoSans,sans-serif;letter-spacing:.28em;color:#8D422F}
+#mast h1{font-size:40px;line-height:1.17;font-weight:650;letter-spacing:.13em;margin-top:9px;display:inline-block}
+#subhead{display:inline-block;margin-left:12px!important;color:var(--muted);font-size:13px;letter-spacing:.06em}
+#year{position:absolute;right:39px;top:39px;color:#8D422F;font:620 32px/1.1 Noto,serif;letter-spacing:-.015em}
+#voice{position:absolute;left:50px;right:50px;bottom:63px;min-height:88px;display:grid;place-items:center;text-align:center}
+#caption{color:#3B3A36;margin:auto;font:600 20px/1.48 Noto,serif;text-wrap:balance}
+#notes{position:absolute;bottom:34px;left:39px;right:39px;border-top:1px solid #6D5F4A55;padding-top:10px;font:500 11px/1.45 NotoSans,sans-serif;color:#645944;letter-spacing:.045em}
+#paper[data-kind="dynamic"] #mast{left:39px;top:42px;right:auto;z-index:2}
+#paper[data-kind="dynamic"] #mast h1{writing-mode:vertical-rl;margin-top:15px;font-size:31px;letter-spacing:.2em}
+#paper[data-kind="dynamic"] #notes{font-size:10px}
+#paper[data-kind="dynamic"] #section{letter-spacing:.18em}
+#paper[data-kind="dynamic"] #subhead{display:none}
+#paper[data-kind="roles"] #mast h1{font-size:36px}
+#role-sheet{position:absolute;left:39px;right:39px;top:157px;bottom:95px}
+.role-group{margin:0 0 24px}
+.role-group h2{margin:0 0 8px;font:650 19px/1.3 Noto,serif;letter-spacing:.14em;color:#8D422F}
+.role-matrix{width:100%;table-layout:fixed;border-collapse:collapse;border-top:1px solid #8E796180;border-bottom:1px solid #8E796180}
+.role-matrix tr:not(:last-child){border-bottom:1px solid #8E79612F}
+.role-matrix th,.role-matrix td{font:500 13px/1.2 NotoSans,sans-serif;text-align:center;height:43px}
+.role-matrix thead th{height:25px;color:#74624B}
+.role-matrix tbody th{width:57px;color:#594C3B}
+.role-matrix svg{display:block;width:68px;height:42px;margin:auto}
+[hidden]{display:none!important}

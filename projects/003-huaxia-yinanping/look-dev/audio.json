@@ -1,0 +1,39 @@
+{
+  "yashan": {
+    "duration": 20,
+    "voice": {
+      "provider": "MiniMax",
+      "reuse": "tour-audio.json · guard-medieval-yashan",
+      "clips": [
+        {
+          "shot": "2",
+          "start": 0.7
+        },
+        {
+          "shot": "4",
+          "start": 6.8
+        },
+        {
+          "shot": "5",
+          "start": 16.7,
+          "sentences": 2
+        }
+      ]
+    },
+    "ambient": {
+      "name": "海浪",
+      "source": "本项目代码合成的缓慢潮汐音",
+      "license": "随本小样使用",
+      "relativeDb": -18
+    }
+  },
+  "yizhou": {
+    "duration": 15,
+    "ambient": {
+      "name": "旷野风声",
+      "source": "本项目代码合成的宽带风声",
+      "license": "随本小样使用",
+      "relativeDb": -18
+    }
+  }
+}
