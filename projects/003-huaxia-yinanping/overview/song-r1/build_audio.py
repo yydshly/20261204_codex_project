@@ -74,12 +74,30 @@ def sound(unit,n,length,reference,rng):
         wave/=max(.0001,np.sqrt(np.mean(wave**2)))
         wash=(.55+.45*np.sin(2*np.pi*t/5.5)**2)
         out+=wave*swell(t)*wash*reference*.115
+    foley_level=reference*10**(-30/20)
+
+    def add_foley(at,width,kind):
+        start=round(at*RATE)
+        count=min(round(width*RATE),length-start)
+        if count<=0:
+            return
+        x=t[:count]
+        raw=rng.normal(size=count)
+        if kind=="paper":
+            tone=(raw-np.roll(raw,2))*.42*np.exp(-13*x)
+        elif kind=="board":
+            tone=(.62*np.sin(2*np.pi*196*x)+.28*np.sin(2*np.pi*307*x)+.14*raw)*np.exp(-21*x)
+        else:
+            ink=np.convolve(raw,np.ones(14)/14,mode="same")
+            tone=ink*1.3*np.sin(np.pi*np.clip(x/width,0,1))**1.4
+        out[start:start+count]+=tone*foley_level
+
     if unit["kind"] in ("thread","story"):
-        short=min(int(RATE*.32),length)
-        x=t[:short]
-        grain=rng.normal(size=short)
-        paper=(grain-np.roll(grain,2))*.55*np.exp(-12*x)
-        out[:short]+=paper*reference*(10**(-30/20))*.70
+        add_foley(.13,.32,"paper")
+    if unit.get("level") in ("A","B"):
+        add_foley(.63,.27,"board")
+    if unit["key"] in ("emotion-hero-zong-ze","return-yue-fei-withdrawal","guard-medieval-yashan"):
+        add_foley(2.30,.78,"brush")
     return out
 
 
