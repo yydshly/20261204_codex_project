@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#213e36">
-  <meta name="description" content="沿 015 中国疆域变迁的地图，从先秦走到当代，阅读 34 个主题和 252 条故事支线。">
+  <meta name="description" content="沿历史地图从先秦走到当代，每次读一个故事，从背景、经过走到结局。">
   <title>地图导览 · 华夏意难平</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=mainline-people-audit">
+  <link rel="stylesheet" href="tour.css?v=story-navigation">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -44,7 +44,7 @@
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
   <script defer src="tour-scenes.js?v=yizhou-cues"></script>
-  <script defer src="tour.js?v=mainline-people-audit"></script>
+  <script defer src="tour.js?v=story-navigation"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -58,7 +58,7 @@
       <figcaption class="tour-map-heading">
         <span id="tour-map-period">序章</span>
         <span id="tour-map-cue"></span>
-        <button id="tour-all-stories" type="button" aria-pressed="false" hidden>本段全部故事</button>
+        <button id="tour-all-stories" type="button" aria-pressed="false" hidden>时代总图</button>
       </figcaption>
       <div class="tour-canvas stage-canvas">
         <div id="tour-basemap" class="tour-basemap"></div>
@@ -76,13 +76,24 @@
           </div>
           <div id="tour-inset" class="tour-inset stage-canvas" hidden></div>
           <p id="tour-preview"></p>
-          <button id="tour-open-story" type="button">打开故事支线</button>
+          <button id="tour-open-story" type="button">打开这个故事</button>
           <a id="tour-full-story" href="index.html">阅读全文 →</a>
         </aside>
       </div>
     </figure>
     <div id="tour-reading" class="tour-reading">
       <p id="tour-status" role="status">正在加载地图导览…</p>
+      <header id="tour-case" class="tour-case" hidden>
+        <div class="tour-case-context">
+          <p id="tour-case-location"></p>
+          <button id="tour-case-back" type="button" hidden>返回原处</button>
+        </div>
+        <div class="tour-case-heading">
+          <h2 id="tour-case-title"></h2>
+          <button id="tour-case-related" type="button" hidden>相关故事</button>
+        </div>
+        <nav id="tour-phases" class="tour-phases" aria-label="故事章节"></nav>
+      </header>
       <noscript><p>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
     </div>
   </main>
@@ -91,7 +102,7 @@
       <div id="tour-current" class="tour-current"></div>
       <div class="tour-playback-controls">
         <button id="tour-listen" type="button" aria-pressed="false" disabled>播放讲解</button>
-        <button id="tour-contents" type="button" disabled>主题目录</button>
+        <button id="tour-contents" type="button" disabled>故事目录</button>
       </div>
     </div>
     <ol id="tour-ticks"></ol>
