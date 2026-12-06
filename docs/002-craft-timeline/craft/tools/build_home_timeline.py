@@ -83,6 +83,7 @@ KINDS = {
     "society": "社会总线",
     "daily": "生活技艺",
     "process": "工序台账",
+    "technique": "技法与构造",
     "workers": "手艺人",
     "subject": "单项技艺",
     "books": "书与实物",
@@ -126,20 +127,25 @@ SHARED_CASES = [
     "society#jomon everyday-skills#food-jomon",
     "society#dhra everyday-skills#food-granary",
     "society#jingtoushan bamboo#jingtoushan",
-    "society#hemudu wood#hemudu woodworkers#early wood-process#hemudu technique-ledger#making-tenon wood-origins#hemudu index#home-people-early",
+    "society#hemudu wood#hemudu woodworkers#early wood-process#hemudu technique-ledger#making-tenon wood-origins#hemudu index#home-people-early techniques#joinery-hemudu",
     "society#liangzhu technique-ledger#utilities-liangzhu",
     "society#uruk technique-ledger#log-grain",
     "society#harappa technique-ledger#log-weights",
     "society#dujiangyan technique-ledger#utilities-dujiangyan",
     "society#han-loom wood#loom textile#han technique-ledger#textile-pattern wood-workshops#loom",
     "society#qimin-preserves everyday-skills#food-winter-vegetables",
+    "techniques#home-electric-refrigerator everyday-skills#food-refrigeration",
+    "techniques#cold-chain-handoffs society#food-safety-records",
     "society#diamond technique-ledger#pub-block",
     "society#quanzhou technique-ledger#log-port",
-    "society#yingzao wood#module wood-process#yingzao technique-ledger#making-module technique-ledger#utilities-yingzao structures#timber-module wood-workshops#module index#home-people-standards",
+    "society#yingzao wood#module wood-process#yingzao technique-ledger#making-module technique-ledger#utilities-yingzao structures#timber-module wood-workshops#module index#home-people-standards techniques#build-module",
     "society#cheng-dawei observation#abacus",
     "society#arkwright textile#water-frame technique-ledger#textile-roller",
     "society#lowell textile#lowell",
     "society#london everyday-skills#water-sewers technique-ledger#utilities-london",
+    "everyday-skills#roof-rain-tulou techniques#tulou-ramming",
+    "techniques#shenyang-courtyard-outlet everyday-skills#roof-rain-shenyang",
+    "techniques#yangxin-hidden-rainwater everyday-skills#roof-rain-yangxin",
     "society#shanghai textile#shanghai technique-ledger#textile-batches",
     "society#toyoda textile#toyoda technique-ledger#textile-replenish",
     "society#nc technique-ledger#machine-nc",
@@ -150,26 +156,29 @@ SHARED_CASES = [
     "society#supply-chain-events technique-ledger#log-events",
     "society#repair everyday-skills#home-repair-parts",
     "society#vision textile#vision",
-    "society#qianshanyang-silk bamboo#qianshanyang textile#qianshanyang wood-process#qianshanyang technique-ledger#making-basket",
+    "society#qianshanyang-silk bamboo#qianshanyang textile#qianshanyang wood-process#qianshanyang technique-ledger#making-basket techniques#weaving-qianshanyang",
     "society#ming-woven-lacquer bamboo#ming-box wood-process#box technique-ledger#making-frame",
-    "society#susong-clock technique-ledger#machine-susong",
+    "society#susong-clock technique-ledger#machine-susong techniques#hydraulic-clock",
+    "society#han-paper techniques#paper-han",
+    "technique-ledger#machine-thread techniques#screw-thread",
     "society#unimate technique-ledger#machine-unimate",
     "bamboo#akari wood#akari",
     "wood#kaogong technique-ledger#machine-wheel wood-origins#kaogong",
-    "wood#furniture wood-process#table technique-ledger#making-table wood-workshops#furniture index#home-people-orders",
-    "wood#bentwood wood-process#thonet technique-ledger#making-bent wood-workshops#modern",
+    "wood#furniture wood-process#table technique-ledger#making-table wood-workshops#furniture index#home-people-orders techniques#joinery-table",
+    "wood#bentwood wood-process#thonet technique-ledger#making-bent wood-workshops#modern techniques#chair-disassembly",
     "society#yangshi-lei wood#model structures#scale-model wood-workshops#model",
     "wood#plywood wood-process#eames technique-ledger#making-plywood",
     "wood-process#panel technique-ledger#making-panel",
     "textile#gengzhi technique-ledger#textile-gengzhi",
     "textile#tiangong technique-ledger#textile-cotton",
     "technique-ledger#pub-color print#bamboo-plates",
-    "bamboo#papermould paper#paper-history",
+    "bamboo#papermould paper#paper-history techniques#paper-fibres",
     "technique-ledger#machine-roles index#home-people-automation",
+    "techniques#guangzhou-westgate-water-tower everyday-skills#water-guangzhou",
 ]
 
 PAGE_GROUPS = {
-    "年代表与工艺专题": "society everyday-skills technique-ledger wood woodworkers wood-process wood-origins wood-workshops bamboo textile",
+    "年代表与工艺专题": "society everyday-skills techniques technique-ledger wood woodworkers wood-process wood-origins wood-workshops bamboo textile",
     "行业、工位与交接": "modern-trades industry textile-handoff skills-handoff",
     "能力、典籍与观察": "craft-capabilities atlas materials structures observation performance print paper weave mend craft-reading-card",
     "实践与记录": "floor-lamp floor-lamp-full-scale wood-practice bamboo-practice textile-product entry-tray product-paths record",
@@ -260,6 +269,12 @@ def read_entries(documents):
             add("technique-ledger", node, node.first(css_class="step-date").text,
                 node.first("h3").text, "".join(part for part in description.children
                                               if isinstance(part, str)).strip(), label, "process")
+
+    for node in documents["techniques"].elements("article", "technique-case"):
+        why, impact, _ = node.elements("dd")
+        add("techniques", node, node.first(css_class="technique-date").text,
+            node.first("h3").text, why.text, node.first(css_class="technique-topic").text,
+            "technique", int(node.attrs["data-year"]), effect=impact.text)
 
     for page, label in (("wood", "木工"), ("bamboo", "竹编"), ("textile", "纺织")):
         for node in documents[page].elements("li", "moment"):
@@ -432,11 +447,24 @@ def build(documents):
     <section class="home-overview" id="timeline" aria-labelledby="overview-title">
       <header class="overview-heading"><h2 id="overview-title">年代总览</h2><p>从最早的材料与工具顺读到当代，跨期记录按起点归档。每个节点都可直接看摘要，同一实物或史事的多篇解读并列在同一处。</p><p><strong>{len(grouped)} 个年代节点 · {len(entries)} 条站内记录 · {page_count} 个专题页面</strong></p></header>
       <div class="overview-layout">
-        <nav class="overview-years" aria-label="首页年代目录"><h3>年代目录</h3>{era_nav}<a href="#overview-trails"><strong>技艺主线</strong></a><a href="#craft-guide"><strong>生活里的技艺</strong></a><a href="#craft-ideas"><strong>创新与价值</strong></a><a href="#overview-references"><strong>能力、工种与资料</strong></a></nav>
+        <nav class="overview-years" aria-label="首页年代目录"><h3>年代目录</h3>{era_nav}<a href="#overview-trails"><strong>技艺主线</strong></a><a href="#craft-guide"><strong>生活里的技艺</strong></a><a href="techniques.html#chronology"><strong>技法与构造</strong></a><a href="techniques.html#research-leads"><strong>阶段小结与后续选题</strong></a><a href="#craft-ideas"><strong>创新与价值</strong></a><a href="#overview-references"><strong>能力、工种与资料</strong></a></nav>
         <div class="overview-track">
           <section id="overview-trails" aria-labelledby="overview-trails-title">
             <h3 id="overview-trails-title">{len(trails)} 条技艺主线</h3>
             <p class="overview-index-links">{trail_links}<a href="society.html#era-trail-matrix">时代 × 技艺矩阵 →</a></p>
+            <p><a href="techniques.html">技法与构造</a>可串读榫卯、拱券和传动。<a href="techniques.html#food-preservation">食物怎样留到以后吃</a>，可从盐腌、晾晒和烟熏读到<a href="techniques.html#sugar-candied-fruit">糖渍果脯</a>、<a href="techniques.html#vinegar-pickled-vegetables">醋渍蔬菜</a>和<a href="techniques.html#wine-lees-preservation">酒糟藏食</a>，再沿<a href="techniques.html#heat-sealed-canning">加热密封罐藏</a>读玻璃瓶、铁罐和工厂杀菌。<a href="techniques.html#household-objects">家用器物</a>还能串读杆秤、提灯、锔瓷和洗衣工具。</p>
+            <p><a href="techniques.html#cold-preservation">冰藏、冷冻与冷链</a>串起冬天采冰、冰鲜运鱼、机械制冷、家用冰箱、速冻运输和收货测温。<a href="techniques.html#freeze-drying">冻干</a>从安第斯土豆读到真空脱水与复水。再沿<a href="techniques.html#package-preservation">真空包装与充氮包装</a>和<a href="techniques.html#food-packet-preservation">食品干燥剂与脱氧剂</a>看封口后怎样防回潮和减慢氧化。</p>
+            <p><a href="techniques.html#food-packaging-materials">食品外包装</a>从油纸、蜡纸、早期铝箔和玻璃纸读到铝箔复合袋。再沿<a href="techniques.html#food-package-closures">封口、易撕口和自封拉链</a>看包装怎样封住、打开、再闭合，以及工厂怎么查漏气。</p>
+            <p><a href="techniques.html#bottle-and-can-closures">瓶盖与罐口</a>从软木塞、皇冠盖和灌装压盖机读到螺纹旋盖、防拆环与易拉罐拉环，看看哪些开了还能合上。</p>
+            <p><a href="techniques.html#liquid-dispensing">怎么倒得准、按一下只出一点</a>从油壶嘴、滴管和按压泵追到工厂活塞灌装和自动称重，看看每次出量由什么决定。</p>
+            <p><a href="techniques.html#tap-and-tank-valves">水龙头和水箱怎样止水</a>从青铜旋塞、龙头垫片和浮球阀读到陶瓷阀芯，按出水嘴、接缝和水箱溢流的位置找滴漏。</p>
+            <p><a href="techniques.html#home-drainage-path">家里的水怎样排走</a>从便器存水弯接到地漏水封、排水通气管和防倒灌阀，按返臭、冒泡和污水倒流查排水路径。</p>
+            <p><a href="techniques.html#hidden-drain-blockage">看不见的管道怎样查堵</a>从清扫口、软轴疏通追到管道摄像和复检，区分户内支管、楼内共用管与市政管段。</p>
+            <p><a href="techniques.html#roof-rainwater-route">下雨的水往哪走</a>从檐沟、雨落管和养心殿柱内管，接到阳台排水、屋面分管与雨污混接排查。</p>
+            <p><a href="techniques.html#building-water-pressure-and-lift">高楼供水与地下室排水</a>从广州西关水塔读到加压泵、分区供水和集水坑的水位控制，也可查水压不足与地下室积水的报修线索。</p>
+            <p><a href="techniques.html#hot-water-delivery-route">热水为什么要放一会儿才热</a>从炉后锅炉和储水箱读到管道保温、热水回水和恒温混水，按等候时间与冷热波动判断从哪里查。</p>
+            <p><a href="techniques.html#hot-water-scale-route">热水为什么容易结水垢</a>从壶底垢壳和锅炉排污读到热水器维护与软水处理，按出水点、水流范围和加热表现查线索。</p>
+            <p><a href="techniques.html#home-water-filter-route">家里的水怎么过滤，净水器为什么要换滤芯</a>从砂滤和陶瓷滤芯读到活性炭与反渗透，对照各级和软水器的作用，也可查出水小与异味。</p>
           </section>
           <form id="overview-filters" hidden><label>按资料类型<select name="kind"><option value="">全部类型</option>{kind_options}</select></label><label>查年代、地方或技艺<input name="term" type="search" placeholder="如 修鞋、上海、1980、刻版" autocomplete="off"></label><button type="reset">恢复全部</button></form>
           <p class="overview-status" id="overview-status" role="status" hidden></p>

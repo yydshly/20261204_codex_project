@@ -1,0 +1,214 @@
+.technique-page {
+  width: min(calc(100% - var(--gutter) * 2), 1040px);
+}
+
+.technique-page .article-head {
+  padding-bottom: 1.2rem;
+}
+
+.technique-page .lede {
+  max-width: 34em;
+}
+
+.technique-page .technique-jumps {
+  gap: .5rem 1.15rem;
+  padding-top: .7rem;
+  border-top: 0;
+}
+
+.technique-questions ul,
+.technique-samples {
+  display: grid;
+  gap: .65rem;
+  margin: 1rem 0;
+}
+
+.technique-questions ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.technique-samples {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.technique-page .technique-questions li,
+.technique-samples article {
+  margin: 0;
+  padding: .95rem 1.15rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.technique-page .technique-questions h3,
+.technique-samples h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.technique-page .technique-questions p,
+.technique-page .technique-samples p {
+  margin: .35rem 0 0;
+  font-size: .92rem;
+}
+
+.technique-page .technique-timeline {
+  list-style: none;
+  margin: 1.55rem 0;
+  padding: 0;
+}
+
+.technique-page .technique-timeline > li {
+  margin: 0;
+  padding: 0 0 1.4rem 1.5rem;
+  border-left: 1px solid var(--rule);
+}
+
+.technique-page .technique-timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.technique-case {
+  position: relative;
+  scroll-margin-top: 1.5rem;
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border: 1px solid var(--rule);
+}
+
+.technique-case::before {
+  position: absolute;
+  top: 1.5rem;
+  left: calc(-1.5rem - 5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  content: "";
+}
+
+.technique-case:target {
+  border-color: var(--red);
+  background: #f4eddf;
+}
+
+.technique-page .technique-date,
+.technique-page .technique-topic {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.technique-page .technique-case h3 {
+  margin: .24em 0 .32em;
+  color: var(--green);
+  font: 700 clamp(1.16rem, 2.7vw, 1.45rem)/1.45 var(--serif);
+}
+
+.technique-case dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem 1.35rem;
+  margin: .9rem 0;
+}
+
+.technique-case dl > div:last-child {
+  grid-column: 1 / -1;
+  padding-top: .6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.technique-case dt {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.technique-case dd {
+  margin: .2rem 0 0;
+  font-size: .96rem;
+  line-height: 1.8;
+}
+
+.technique-page .technique-application {
+  margin: .6rem 0 .8rem;
+  font-size: .94rem;
+}
+
+.technique-page .technique-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0;
+  font-size: .86rem;
+}
+
+.technique-leads {
+  padding-left: 1.2rem;
+}
+
+.water-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: .8rem 0 1rem;
+}
+
+.technique-page .water-routes figure {
+  margin: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--rule);
+}
+
+.technique-page .water-routes figcaption {
+  color: var(--green);
+  font-size: .97rem;
+  font-weight: 700;
+}
+
+.technique-page .water-routes ol {
+  margin: .35rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.technique-page .water-routes li {
+  margin: .25rem 0 0;
+  padding: 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 780px) {
+  .technique-questions ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .technique-samples,
+  .water-routes {
+    grid-template-columns: 1fr;
+  }
+
+  .technique-page .technique-timeline > li {
+    padding-left: .8rem;
+  }
+
+  .technique-case::before {
+    left: calc(-.8rem - 5px);
+  }
+
+  .technique-case dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .technique-questions ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .technique-case {
+    break-inside: avoid-page;
+  }
+}
