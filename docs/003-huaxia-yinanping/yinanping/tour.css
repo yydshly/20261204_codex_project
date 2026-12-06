@@ -89,15 +89,19 @@
 .tour-reading { min-width: 0; scroll-margin-top: var(--tour-reading-top); }
 .tour-reading > p { padding: var(--tour-gap); }
 .tour-case {
+  --tour-case-muted: #eeeee6;
   margin-block: 12px 20px;
-  background: var(--tour-paper);
+  background: var(--tour-case-muted);
   border-block: 1px solid #cad1c4;
 }
 .tour-case-header {
   position: sticky; top: var(--tour-reading-top); z-index: 2;
   padding: 9px var(--tour-gap) 0;
-  background: var(--tour-paper);
+  background: var(--tour-case-muted);
   border-bottom: 1px solid #cad1c4;
+}
+.tour-case:has(> .tour-step[data-active="true"]) > .tour-case-header {
+  background: #e5ebe0;
 }
 .tour-case-context, .tour-case-heading {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
@@ -122,8 +126,20 @@
   padding: 14px var(--tour-gap) 19px;
   border-bottom: 1px solid #d8dacd;
 }
-.tour-case .tour-step { min-height: clamp(205px, 29svh, 280px); }
-.tour-case .tour-step[data-active="true"] { box-shadow: inset 3px 0 #a95d3e; }
+.tour-case > .tour-step {
+  min-height: clamp(205px, 29svh, 280px);
+  background: var(--tour-case-muted);
+}
+.tour-case > .tour-step[data-active="true"] {
+  background: var(--tour-paper);
+  box-shadow: inset 3px 0 #a95d3e;
+}
+.tour-case > .tour-step:not([data-active="true"]) :is(.tour-frame-title, .tour-line) {
+  color: #4d5b53;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-case-header, .tour-case > .tour-step { transition: background-color 150ms ease-out; }
+}
 .tour-branch .tour-step:last-child { min-height: max(215px, var(--tour-reading-height)); }
 .tour-step h2 { font-size: clamp(1.32rem, 4.5vw, 2.2rem); color: var(--tour-forest); line-height: 1.18; }
 .tour-step .tour-step-meta { margin-bottom: 4px; font-size: .75rem; letter-spacing: .035em; color: var(--tour-accent); font-weight: 700; }
@@ -349,7 +365,7 @@
   .tour-case-header { padding-top: 15px; border-radius: 7px 7px 0 0; }
   .tour-step { padding-block: 22px 18px; background: var(--tour-paper); }
   .tour-document > .tour-step { border: 1px solid #d8dacd; border-radius: 7px; margin-bottom: 13px; }
-  .tour-case .tour-step { min-height: clamp(265px, 42svh, 470px); }
+  .tour-case > .tour-step { min-height: clamp(265px, 42svh, 470px); }
   .tour-branch .tour-step:last-child { min-height: max(265px, var(--tour-reading-height)); }
   .tour-step .tour-line { font-size: 1.35rem; }
   .tour-background { gap: 9px; margin-top: 17px; }
