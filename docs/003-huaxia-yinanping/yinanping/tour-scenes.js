@@ -8,6 +8,17 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const svgDefs = document.createElementNS(ns, "defs");
   let pathId = 0;
+  let labelWidths = new WeakMap();
+  document.fonts?.addEventListener("loadingdone", () => { labelWidths = new WeakMap(); });
+
+  function labelWidth(label) {
+    if (!labelWidths.has(label)) {
+      const width = label.getComputedTextLength();
+      if (width) labelWidths.set(label, width);
+      return width;
+    }
+    return labelWidths.get(label);
+  }
 
   function svg(parent, tag, attributes = {}) {
     const element = document.createElementNS(ns, tag);
@@ -163,13 +174,17 @@
       return item;
     });
     const start = performance.now();
-    let handle;
+    let handle, path, length;
     function follow(now) {
       if (signal.aborted) return;
       const elapsed = Math.max(0, clock() ?? now - start);
       const progress = Math.min(1, elapsed / (action.travelMs || (kind === "letter" ? 2050 : 3200)));
-      if (route.hasAttribute("d")) {
-        const length = route.getTotalLength();
+      const geometry = route.getAttribute("d");
+      if (geometry) {
+        if (geometry !== path) {
+          path = geometry;
+          length = route.getTotalLength();
+        }
         figures.forEach((item, i) => {
           const gap = kind === "garrison" ? .13 : .08;
           const run = Math.max(0, Math.min(1, (progress - i * gap) / (1 - i * gap)));
@@ -274,7 +289,7 @@
   }
 
   function labelPosition(label, leader, x, y, width, height, occupied) {
-    const length = label.getComputedTextLength() + 4;
+    const length = labelWidth(label) + 4;
     const offsets = [[11, -9], [11, 16], [-11 - length, -9], [-11 - length, 16], [-length / 2, -14], [-length / 2, 23]];
     for (const [dx, dy] of offsets) {
       const left = Math.max(5, Math.min(width - length - 5, x + dx));
@@ -319,9 +334,9 @@
     return (project,width,height,occupied) => {
       const [x,y] = project(site.coords);
       const visible = x >= 0 && x <= width && y >= 0 && y <= height;
-      marker.style.display = visible ? "" : "none";
+      marker.style.visibility = visible ? "" : "hidden";
       if (!visible) return;
-      const span = Math.ceil(label.getComputedTextLength()) + 41;
+      const span = Math.ceil(labelWidth(label)) + 41;
       marker.setAttribute("transform","translate("+x+" "+y+")");
       const left = Math.max(8, Math.min(width - span - 8, x + 15));
       const top = Math.max(9, Math.min(height - 78, y - 49));
@@ -348,7 +363,7 @@
     const position = (project,width,height,occupied) => {
       const [x,y] = project(site.coords);
       mark.setAttribute("transform",`translate(${x} ${y})`);
-      const span = Math.min(width-24,Math.ceil(Math.max(title.getComputedTextLength(),detail.getComputedTextLength()))+26);
+      const span = Math.min(width-24,Math.ceil(Math.max(labelWidth(title),labelWidth(detail)))+26);
       const left = Math.max(12,Math.min(width-span-12,x-span/2));
       const top = Math.max(42,Math.min(y-92,height-150));
       card.setAttribute("transform",`translate(${left-x} ${top-y})`);
@@ -364,6 +379,8 @@
       icon.setAttribute("d",symbols[action.symbol]);
       title.textContent = action.title;
       detail.textContent = action.detail;
+      labelWidths.delete(title);
+      labelWidths.delete(detail);
       animate(card,[{opacity:.45,translate:"0 4px"},{opacity:1,translate:"0 0"}],{duration:300},signal);
     };
     return position;

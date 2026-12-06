@@ -29,6 +29,7 @@
   const get = id => document.getElementById(id);
   const basemap = get("tour-basemap");
   const stage = basemap.closest(".tour-stage");
+  const mapLayers = get("tour-map-layers");
   const overlay = get("tour-marks");
   const inset = get("tour-inset");
   const popover = get("tour-popover");
@@ -39,10 +40,11 @@
   const allStories = get("tour-all-stories");
   const modal = get("tour-dialog");
   const scenes = window.HUAXIA_TOUR_SCENES;
+  const projectionChanges = new MutationObserver(requestPosition);
   const steps = [];
   const markers = new Map();
   const expanded = new Set();
-  let atlas, bounds, current, displayed, controller, currentMarker, previousMark, frame, positionScene, trackUntil = 0;
+  let atlas, atlasCamera, bounds, current, displayed, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
   let speech, visual, camera, continuous = false;
   const listen = get("tour-listen");
@@ -325,7 +327,7 @@
 
   function position() {
     frame = 0;
-    const matrix = atlas?.querySelector(".territory-camera")?.getCTM();
+    const matrix = atlasCamera?.getCTM();
     if (!matrix) return;
     stage.dataset.cityScale = String(45 * 111.195 / Math.abs(matrix.d) < 20);
     const width = overlay.clientWidth, height = overlay.clientHeight;
@@ -361,11 +363,9 @@
           .map(([x,y],i) => (i ? "L" : "M") + x + "," + y).join(" ")).join(" "));
     }
     positionScene?.(project, width, height);
-    if (performance.now() < trackUntil) requestPosition();
   }
 
-  function requestPosition(transition = false) {
-    if (transition && !reducedMotion.matches) trackUntil = performance.now() + 970;
+  function requestPosition() {
     if (!frame) frame = requestAnimationFrame(position);
   }
 
@@ -401,6 +401,12 @@
     const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
     if (!result || signal.aborted) return;
     atlas = result.svg;
+    const nextCamera = atlas.querySelector(".territory-camera");
+    if (nextCamera !== atlasCamera) {
+      projectionChanges.disconnect();
+      atlasCamera = nextCamera;
+      if (atlasCamera) projectionChanges.observe(atlasCamera, {attributeFilter:["transform"]});
+    }
     bounds = result.bounds;
     stage.dataset.map = id;
     const period = window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues).find(cue => cue.id === id)?.label;
@@ -408,7 +414,32 @@
     const area = stage.dataset.overview === "true" ? "全段地点" : current?.orientation?.area;
     heading.textContent = area || (id === "today" ? "当代全图" : period || "");
     heading.title = [current?.orientation?.when, period].filter(Boolean).join(" · ");
-    requestPosition(true);
+    requestPosition();
+  }
+
+  function easeMap(previous, signal) {
+    const next = atlasCamera?.getCTM();
+    if (!previous?.a || !next?.a) return;
+    const {clientWidth:width,clientHeight:height} = overlay;
+    const limitX = width * .032, limitY = height * .028;
+    const offset = (mid, scale, oldScale, translate, oldTranslate, limit) =>
+      Math.max(-limit, Math.min(limit, (mid - translate) * oldScale / scale + oldTranslate - mid));
+    const x = offset(width / 2, next.a, previous.a, next.e, previous.e, limitX);
+    const y = offset(height / 2, next.d, previous.d, next.f, previous.f, limitY);
+    const zoom = Math.min(.065, Math.abs(Math.log(next.d / previous.d)) * .04);
+    const scale = 1 + Math.max(2 * Math.abs(x) / width, 2 * Math.abs(y) / height, zoom);
+    if (scale < 1.004) return;
+    // Move one composited layer. The atlas, routes and pins keep their relative positions.
+    const animation = mapLayers.animate([
+      {transform:`translate(${x}px,${y}px) scale(${scale})`},
+      {transform:"none"},
+    ], {duration:235,easing:"cubic-bezier(.18,.62,.35,1)"});
+    const cancel = () => animation.cancel();
+    signal.addEventListener("abort", cancel, {once:true});
+    animation.finished.then(
+      () => signal.removeEventListener("abort", cancel),
+      () => signal.removeEventListener("abort", cancel),
+    );
   }
 
   function sceneFor(step) {
@@ -445,7 +476,7 @@
     }
   }
 
-  async function play(step, signal) {
+  async function play(step, signal, manual) {
     const { chapter, kind, story, sheet } = step;
     const sceneFrame = sceneFor(step);
     const scene = sceneFrame.scene;
@@ -472,7 +503,8 @@
     updateTimeline(step);
     const map = shot?.map || story?.map_id || (kind === "closing" ? chapter.maps.at(-1) : chapter.lead_in_map || chapter.maps[0]);
     const lens = overview ? {} : view;
-    await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment,
+    const previousCamera = manual && !reducedMotion.matches ? atlasCamera?.getCTM() : null;
+    await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment, instant:manual,
       fade: !shot.actions?.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
     deconflictLabels(overview ? null : shot, scene);
@@ -486,7 +518,7 @@
         positionScene = scenes.render(scene, {...shot, lens}, story, atlas, signal,
           action => visual.cueStart(action, cues), () => speech?.elapsed(step));
       }
-      requestPosition(true);
+      requestPosition();
     } else {
       for (const entry of chapter.entries) {
         if (signal.aborted) return;
@@ -494,7 +526,9 @@
         if (kind === "prologue" && !reducedMotion.matches) await delay(4000 / chapter.entries.length, signal);
       }
     }
-    if (!signal.aborted) sheet.dataset.ready = "true";
+    if (signal.aborted) return;
+    if (previousCamera) easeMap(previousCamera, signal);
+    sheet.dataset.ready = "true";
     const hasCut = Boolean(shot.next_map && (kind !== "guide" || speech?.isCurrent(step)));
     if (overview || (!positionScene && !hasCut)) return;
     const start = performance.now();
@@ -545,11 +579,11 @@
     }
   }
 
-  function activate(step) {
+  function activate(step, manual = false) {
     controller?.abort();
     const next = new AbortController();
     controller = next;
-    play(step, next.signal).catch(error => {
+    play(step, next.signal, manual).catch(error => {
       if (next.signal.aborted) return;
       hint.hidden = false;
       hint.textContent = "导览暂时无法显示。" + error.message;
@@ -603,27 +637,27 @@
     pagination.replaceChildren(left, progress, right);
   }
 
-  function reveal(next, focus = false) {
+  function reveal(next, focus = false, manual = false) {
     if (displayed !== next) {
       if (displayed) displayed.sheet.hidden = true;
       displayed = next;
       next.sheet.hidden = false;
       syncStoryNavigation(next);
     }
-    reading.scrollIntoView({ block: "start", behavior: "instant" });
+    if (focus || window.scrollY > 2) reading.scrollIntoView({ block: "start", behavior: "instant" });
     if (focus) {
       const heading = next.sheet.querySelector("h2, .tour-context-labels");
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-    activate(next);
+    activate(next, manual);
   }
 
   function move(step, focus = true) {
     if (speech?.active()) speech.pause();
     continuous = false;
     if (focus) wheelGesture = undefined;
-    reveal(step, focus);
+    reveal(step, focus, true);
   }
 
   let wheelGesture;
@@ -636,11 +670,15 @@
     if (!onMap && !reading.contains(target)) return;
 
     const direction = Math.sign(deltaY);
-    if (!wheelGesture || timeStamp - wheelGesture.last > 180 || direction !== wheelGesture.direction) {
-      wheelGesture = {direction, last: timeStamp, distance: 0, reading: false, advanced: false};
+    const distance = Math.abs(deltaY) * (mode === 1 ? 16 : mode === 2 ? innerHeight : 1);
+    const gap = timeStamp - (wheelGesture?.last ?? -Infinity);
+    const notch = gap >= 76 && (mode === 1 || distance >= 72) && distance >= (wheelGesture?.lastDistance || 0) * .85;
+    if (!wheelGesture || gap > 140 || notch || direction !== wheelGesture.direction) {
+      wheelGesture = {direction, distance: 0, reading: false, advanced: false};
     }
     const gesture = wheelGesture;
     gesture.last = timeStamp;
+    gesture.lastDistance = distance;
     if (gesture.advanced) {
       event.preventDefault();
       return;
@@ -653,14 +691,14 @@
       return;
     }
     // Momentum from reading to the edge belongs to the same gesture.
-    if (gesture.reading || current.sheet.dataset.ready !== "true") return;
+    if (gesture.reading) return;
 
     const scope = storySteps(current);
     const next = scope[scope.indexOf(current) + direction];
     if (!next || !event.cancelable) return;
     event.preventDefault();
-    gesture.distance += Math.abs(deltaY) * (mode === 1 ? 16 : mode === 2 ? clientHeight : 1);
-    if (gesture.distance < 42) return;
+    gesture.distance += distance;
+    if (gesture.distance < 32) return;
     gesture.advanced = true;
     move(next, false);
   }, {passive:false});
@@ -794,7 +832,8 @@
 
   overlay.addEventListener("click", event => {
     const box = overlay.getBoundingClientRect();
-    const x = event.clientX - box.left, y = event.clientY - box.top;
+    const x = (event.clientX - box.left) * overlay.clientWidth / box.width;
+    const y = (event.clientY - box.top) * overlay.clientHeight / box.height;
     let nearest, distance = Infinity;
     for (const mark of markers.values()) {
       if (!mark.visible || !mark.position || mark.element.getAttribute("aria-hidden") === "true") continue;
@@ -891,7 +930,8 @@
       hint.hidden = true;
       get("tour-contents").disabled = false;
       enableSpeech(audio.guideSpeech);
-      new ResizeObserver(() => requestPosition(true)).observe(overlay);
+      new ResizeObserver(requestPosition).observe(overlay);
+      document.fonts?.addEventListener("loadingdone", requestPosition);
       const story = query.get("story");
       const theme = themeSteps.get(query.get("theme"));
       const era = chapterSteps.get(query.get("era"));

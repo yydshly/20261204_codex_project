@@ -38,6 +38,7 @@
 #tour-all-stories[aria-pressed="true"] { background: var(--tour-forest); color: var(--tour-paper); }
 .tour-canvas { height: var(--tour-map-height); position: relative; isolation: isolate; overflow: hidden; background: #eeeadd; }
 .tour-basemap .territory-detail-line[data-kind="river"] { opacity: .37; }
+.tour-map-layers { position: absolute; inset: 0; isolation: isolate; }
 .tour-basemap, .tour-marks, .territory-embed-live, .territory-embed-fade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .territory-embed-live, .territory-embed-fade { display: block; pointer-events: none; }
 .territory-embed-fade { z-index: 1; }
