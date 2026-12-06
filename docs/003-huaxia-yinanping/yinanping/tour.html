@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=story-continuation">
+  <link rel="stylesheet" href="tour.css?v=story-flow">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -44,7 +44,7 @@
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
   <script defer src="tour-scenes.js?v=story-motion"></script>
-  <script defer src="tour.js?v=story-continuation"></script>
+  <script defer src="tour.js?v=story-flow"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -85,17 +85,6 @@
     </figure>
     <div id="tour-reading" class="tour-reading">
       <p id="tour-status" role="status">正在加载地图导览…</p>
-      <header id="tour-case" class="tour-case" hidden>
-        <div class="tour-case-context">
-          <p id="tour-case-location"></p>
-          <button id="tour-case-back" type="button" hidden>返回原处</button>
-        </div>
-        <div class="tour-case-heading">
-          <h2 id="tour-case-title"></h2>
-          <button id="tour-case-related" type="button" hidden>相关故事</button>
-        </div>
-        <nav id="tour-phases" class="tour-phases" aria-label="故事章节"></nav>
-      </header>
       <noscript><p>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
     </div>
   </main>

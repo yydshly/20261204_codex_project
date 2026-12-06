@@ -44,13 +44,14 @@
   const steps = [];
   const markers = new Map();
   const expanded = new Set();
-  let atlas, atlasCamera, bounds, current, displayed, controller, currentMarker, previousMark, frame, positionScene;
+  let atlas, atlasCamera, bounds, mapView, current, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
-  let speech, visual, camera, continuous = false, continuation;
+  let speech, visual, camera, continuous = false, selectionFrame;
+  const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
   const subtitle = get("tour-subtitle");
-  const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map(), caseSteps = new Map();
-  const storySteps = step => step.onBranch ? branch.steps : step.group ? caseSteps.get(step.group.id) : [step];
+  const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
+  const storySteps = step => step.case?.steps || [step];
   const phaseOf = ({kind,shot}) =>
     kind === "guide" || shot.phase === "opening" ? "背景" :
     kind === "handoff" || shot.phase === "aftermath" ? "结局与后续" : "经过";
@@ -128,7 +129,6 @@
     const sheet = node("section", "tour-step");
     const base = story ? chapter.id + "-" + story.story_id : unit.key;
     sheet.id = (onBranch ? "story-" : "") + base + (order ? "-" + (order + 1) : "");
-    sheet.hidden = true;
     sheet.dataset.role = kind;
     sheet.dataset.chapter = chapter.id;
     if (group) sheet.dataset.theme = group.id;
@@ -143,7 +143,7 @@
       controls.append(button("本时代的故事", () => contents(chapter)));
     } else if (kind === "guide" || kind === "handoff") {
       const guiding = kind === "guide";
-      sheet.append(node("h2", "tour-frame-title", shot.heading || (guiding ? group.narrative.question : "故事怎样收场")),
+      sheet.append(node("h3", "tour-frame-title", shot.heading || (guiding ? group.narrative.question : "故事怎样收场")),
         contextLabels(orientation),
         node("p","tour-line",shot.narration));
       if (!guiding) {
@@ -155,7 +155,7 @@
       const final = order === unit.frames.length - 1;
       if (onBranch && shot.phase) sheet.dataset.phase = shot.phase;
       if (!onBranch || shot.originalOrder !== undefined) sheet.dataset.shot = String(onBranch ? original : order + 1);
-      if (shot.heading) sheet.append(node("h2", "tour-frame-title", shot.heading));
+      if (shot.heading) sheet.append(node("h3", "tour-frame-title", shot.heading));
       sheet.append(contextLabels(orientation));
       if (onBranch && story.evidence !== "history") {
         sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
@@ -181,7 +181,7 @@
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
         node("p", "tour-line", shot.narration));
       if (intro) {
-        sheet.append(node("p", "tour-caption", "选一个故事，用滚轮顺着背景、经过和结局读下去。读到篇末，再往下滚就能接着看。"));
+        sheet.append(node("p", "tour-caption", "沿时间线向下滚动。每篇从背景讲到结局，地图随讲解移动。"));
         const serial = button("连续播放导览", playContinuously);
         serial.id = "tour-play-series";
         serial.disabled = true;
@@ -211,21 +211,82 @@
 
   const shortLabels = ["序章","先秦","秦汉","魏晋","隋唐五代","宋辽金元","明","清","民国","当代","尾声"];
 
+  function fillCase(storyCase) {
+    const {article, steps:shots} = storyCase;
+    const first = shots[0];
+    const {chapter, group, story, onBranch} = first;
+    const feature = story || library.byStory.get(group.story).story;
+    const header = node("header", "tour-case-header");
+    const context = node("div", "tour-case-context");
+    const counter = node("span", "tour-case-count");
+    context.append(node("p", "", chapter.title + " / " + group.theme.title), counter);
+    const heading = node("div", "tour-case-heading");
+    const title = node("h2", "tour-case-title", feature.shortName);
+    title.id = first.sheet.id + "-title";
+    article.dataset.story = feature.story_id;
+    article.setAttribute("aria-labelledby", title.id);
+    heading.append(title);
+    if (onBranch) heading.append(button("返回原处", () => leaveStory()));
+    else if (group.stories.some(item => item.story_id !== feature.story_id)) {
+      heading.append(button("相关故事", () => contents(chapter, group)));
+    }
+    const phases = node("nav", "tour-phases");
+    phases.setAttribute("aria-label", "故事章节");
+    const controls = new Map();
+    shots.forEach((step, index) => {
+      const phase = phaseOf(step);
+      step.case = storyCase;
+      step.caseIndex = index;
+      step.sheet.setAttribute("aria-label", phase + "，第 " + (index + 1) + " 幕");
+      if (controls.has(phase)) return;
+      const control = button(phase, () => move(step));
+      control.setAttribute("aria-controls", step.sheet.id);
+      controls.set(phase, control);
+      phases.append(control);
+    });
+    header.append(context, heading, phases);
+    article.prepend(header);
+    Object.assign(storyCase, {header, counter, controls});
+  }
+
+  function appendReading(frames, parent, onBranch = false) {
+    const cases = [];
+    let storyCase;
+    const list = frames.map(frame => {
+      const {group} = frame.unit;
+      if (!group) storyCase = undefined;
+      else if (storyCase?.group !== group) {
+        const article = node("article", "tour-case");
+        parent.append(article);
+        storyCase = {article, group, steps:[]};
+        cases.push(storyCase);
+      }
+      const step = createStep(frame, storyCase?.article || parent, onBranch);
+      storyCase?.steps.push(step);
+      return step;
+    });
+    cases.forEach(fillCase);
+    return list;
+  }
+
   function createReading(chapters) {
     mainReading = node("div", "tour-document");
     branchReading = node("div", "tour-branch");
     branchReading.hidden = true;
     reading.append(mainReading, branchReading);
-    for (const frame of spine.frames) {
-      const step = createStep(frame, mainReading);
-      steps.push(step);
+    steps.push(...appendReading(spine.frames, mainReading));
+    steps.forEach((step, index) => {
       if (!chapterSteps.has(step.chapter.id)) chapterSteps.set(step.chapter.id, step);
       if (step.kind === "guide") themeSteps.set(step.group.id, step);
-      if (step.group) {
-        if (!caseSteps.has(step.group.id)) caseSteps.set(step.group.id, []);
-        caseSteps.get(step.group.id).push(step);
-      }
-    }
+      const group = step.case;
+      if (!group || group.steps.at(-1) !== step) return;
+      const next = steps[index + 1];
+      if (!next) return;
+      const footer = node("footer", "tour-case-footer");
+      const label = next.kind === "guide" ? "下一篇 · " + library.byStory.get(next.group.story).story.shortName : "时代收尾";
+      footer.append(button(label + " ↓", () => move(next)));
+      group.article.append(footer);
+    });
     chapters.forEach((chapter, i) => {
       const item = node("li");
       const control = button(shortLabels[i], () => jump(chapterSteps.get(chapter.id)));
@@ -234,8 +295,6 @@
       item.append(control);
       timeline.append(item);
     });
-    reading.append(node("nav","tour-case-pagination"));
-    reading.lastElementChild.setAttribute("aria-label","镜头导航");
   }
 
   function stopPreview() {
@@ -398,16 +457,20 @@
   }
 
   async function placeMap(id, signal, options = {}) {
-    const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
-    if (!result || signal.aborted) return;
-    atlas = result.svg;
-    const nextCamera = atlas.querySelector(".territory-camera");
-    if (nextCamera !== atlasCamera) {
-      projectionChanges.disconnect();
-      atlasCamera = nextCamera;
-      if (atlasCamera) projectionChanges.observe(atlasCamera, {attributeFilter:["transform"]});
+    const key = JSON.stringify([id, options.edition, options.segment, options.bounds, options.focus, options.zoom]);
+    if (mapView !== key) {
+      const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
+      if (!result || signal.aborted) return;
+      mapView = key;
+      atlas = result.svg;
+      const nextCamera = atlas.querySelector(".territory-camera");
+      if (nextCamera !== atlasCamera) {
+        projectionChanges.disconnect();
+        atlasCamera = nextCamera;
+        if (atlasCamera) projectionChanges.observe(atlasCamera, {attributeFilter:["transform"]});
+      }
+      bounds = result.bounds;
     }
-    bounds = result.bounds;
     stage.dataset.map = id;
     const period = window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues).find(cue => cue.id === id)?.label;
     const heading = get("tour-map-cue");
@@ -566,6 +629,8 @@
   }
 
   function updateTimeline({chapter, kind}) {
+    if (stage.dataset.chapter === chapter.id) return;
+    stage.dataset.chapter = chapter.id;
     get("tour-map-period").textContent = chapter.eras ? chapter.title : (kind === "prologue" ? "序章" : "尾声");
     for (const button of timeline.querySelectorAll("button")) {
       if (button.dataset.chapter === chapter.id) {
@@ -592,147 +657,64 @@
   }
 
   function syncStoryNavigation(step) {
-    const {chapter, group, story} = step;
-    const scope = storySteps(step);
-    const position = scope.indexOf(step);
-    get("tour-case").hidden = !group;
-    if (group) {
-      step.sheet.setAttribute("aria-label", phaseOf(step) + "，第 " + (position + 1) + " 镜");
-      get("tour-case-location").textContent = chapter.title + " / " + group.theme.title;
-      get("tour-case-title").textContent = story?.shortName || library.byStory.get(group.story).story.shortName;
-      get("tour-case-back").hidden = !step.onBranch;
-      const phases = new Map();
-      scope.forEach(item => {
-        const phase = phaseOf(item);
-        if (!phases.has(phase)) phases.set(phase, item);
-      });
-      const currentPhase = phaseOf(step);
-      get("tour-phases").replaceChildren(...[...phases].map(([name, target]) => {
-        const control = button(name, () => move(target));
-        if (name === currentPhase) control.setAttribute("aria-current", "step");
-        return control;
-      }));
-      get("tour-case-related").hidden = !group.stories.some(item => item.story_id !== (story?.story_id || group.story));
+    const storyCase = step.case;
+    if (!storyCase) return;
+    storyCase.counter.textContent = (step.caseIndex + 1) + " / " + storyCase.steps.length;
+    for (const [phase, control] of storyCase.controls) {
+      if (phase === phaseOf(step)) control.setAttribute("aria-current", "step");
+      else control.removeAttribute("aria-current");
     }
-    const pagination = reading.querySelector(".tour-case-pagination");
-    const previous = scope[position - 1];
-    const next = scope[position + 1];
-    continuation = !step.onBranch && !next ? steps[steps.indexOf(step) + 1] : undefined;
-    document.body.toggleAttribute("data-tour-continuation", Boolean(continuation));
-    const left = previous ? button("← 上一镜", () => move(previous)) : node("span");
-    const progress = group ? node("span", "tour-case-count", (position + 1) + " / " + scope.length) : node("span");
-    let right = node("span");
-    if (next) {
-      const nextPhase = phaseOf(next);
-      const label = phaseOf(step) === nextPhase ? "下一镜" : nextPhase === "经过" ? "进入故事" : "看" + nextPhase;
-      right = button(label + " →", () => move(next));
-    } else if (continuation) {
-      const after = continuation;
-      const label = after.kind === "guide" ? (group ? "下一故事" : "开始读故事") :
-        after.kind === "closing" ? "时代收尾" : after.kind === "epilogue" ? "尾声" : "进入" + after.chapter.title;
-      right = button(label + " →", () => jump(after));
-      if (after.kind === "guide") right.append(node("small", "tour-next-title", library.byStory.get(after.group.story).story.shortName));
-    } else if (step.onBranch) {
-      right = button("读完，返回原处 →", () => leaveStory());
-    }
-    pagination.hidden = !group && !continuation;
-    if (right.matches("button")) right.className = "tour-case-next";
-    pagination.replaceChildren(left, progress, right);
   }
 
-  function reveal(next, focus = false, manual = false) {
-    if (displayed !== next) {
-      if (displayed) displayed.sheet.hidden = true;
-      displayed = next;
-      next.sheet.hidden = false;
-      syncStoryNavigation(next);
-    }
-    if (focus || window.scrollY > 2) reading.scrollIntoView({ block: "start", behavior: "instant" });
-    if (focus) {
-      const heading = next.sheet.querySelector("h2, .tour-context-labels");
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-    activate(next, manual);
+  function readingTop() {
+    return parseFloat(getComputedStyle(stage).top) + (desktopLayout.matches ? 0 : stage.offsetHeight);
   }
 
-  function move(step, focus = true) {
+  function stepTop(step) {
+    return step.sheet.getBoundingClientRect().top - (step.case?.header.offsetHeight || 0);
+  }
+
+  function selectStep() {
+    selectionFrame = 0;
+    if (modal.open) return;
+    const visible = branch?.steps || steps;
+    const threshold = readingTop() + 32;
+    // Each story stays in normal document flow, so its frames can be found in scroll order.
+    let low = 0, high = visible.length;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (stepTop(visible[mid]) <= threshold) low = mid + 1;
+      else high = mid;
+    }
+    const step = visible[Math.max(0, low - 1)];
+    if (!step || current === step) return;
     if (speech?.active()) speech.pause();
     continuous = false;
-    if (focus) wheelGesture = undefined;
-    if (!focus && step === continuation) window.scrollTo({top:0,behavior:"instant"});
-    reveal(step, focus, true);
+    syncStoryNavigation(step);
+    activate(step, true);
   }
 
-  let wheelGesture, lastScrollTop = 0, edgeTimer, edge;
-  const nativeScrollEnd = "onscrollend" in document;
-  const finishScroll = () => {
-    const pending = edge;
-    edge = undefined;
-    if (!pending || current !== pending.origin || modal.open || speech?.active()) return;
-    if (pending.gesture) pending.gesture.advanced = true;
-    move(continuation, false);
-  };
-  if (nativeScrollEnd) document.addEventListener("scrollend", finishScroll);
-  addEventListener("keydown", event => {
-    if (continuation && ["End", "PageDown", "ArrowDown", " "].includes(event.key)) wheelGesture = undefined;
-  });
-  addEventListener("scroll", () => {
-    clearTimeout(edgeTimer);
-    edge = undefined;
-    const {scrollTop, scrollHeight, clientHeight} = document.scrollingElement;
-    const downward = scrollTop > lastScrollTop;
-    lastScrollTop = scrollTop;
-    if (!downward || !continuation || modal.open || speech?.active() || current?.sheet.dataset.ready !== "true") return;
-    if (scrollTop < 3 || scrollTop + clientHeight < scrollHeight - 2) return;
-    const gesture = performance.now() - (wheelGesture?.last ?? -Infinity) < 140 ? wheelGesture : null;
-    if (gesture?.advanced) return;
-    // Wait for scrollbar, wheel or touch momentum to finish before replacing the content.
-    edge = {origin:current, gesture};
-    if (!nativeScrollEnd) edgeTimer = setTimeout(finishScroll, 200);
-  }, {passive:true});
+  function queueSelection() {
+    if (!selectionFrame) selectionFrame = requestAnimationFrame(selectStep);
+  }
 
-  reading.closest(".tour-layout").addEventListener("wheel", event => {
-    if ((!current?.group && !continuation) || modal.open || event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
-    const mode = event.deltaMode;
-    const {deltaX, deltaY, target, timeStamp} = event;
-    if (Math.abs(deltaY) <= Math.abs(deltaX) || target.closest(".tour-popover, input, select, textarea, [contenteditable]")) return;
-    const onMap = Boolean(target.closest(".tour-canvas"));
-    if (!onMap && !reading.contains(target)) return;
-
-    const direction = Math.sign(deltaY);
-    const distance = Math.abs(deltaY) * (mode === 1 ? 16 : mode === 2 ? innerHeight : 1);
-    const gap = timeStamp - (wheelGesture?.last ?? -Infinity);
-    const notch = gap >= 76 && (mode === 1 || distance >= 72) && distance >= (wheelGesture?.lastDistance || 0) * .85;
-    if (!wheelGesture || gap > 140 || notch || direction !== wheelGesture.direction) {
-      wheelGesture = {direction, distance: 0, reading: false, advanced: false};
+  function reveal(step, focus = false, manual = false) {
+    const target = Math.max(0, window.scrollY + stepTop(step) - readingTop());
+    if (Math.abs(window.scrollY - target) > 1) window.scrollTo({top:target, behavior:"instant"});
+    if (focus) {
+      const heading = step.sheet.querySelector("h2, h3, .tour-context-labels") || step.sheet;
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
     }
-    const gesture = wheelGesture;
-    gesture.last = timeStamp;
-    gesture.lastDistance = distance;
-    if (gesture.advanced) {
-      event.preventDefault();
-      return;
-    }
+    syncStoryNavigation(step);
+    activate(step, manual);
+  }
 
-    const {scrollTop, scrollHeight, clientHeight} = document.scrollingElement;
-    const canScroll = direction > 0 ? scrollTop + clientHeight < scrollHeight - 2 : scrollTop > 2;
-    if (canScroll && (!onMap || (direction > 0 && continuation))) {
-      gesture.reading = true;
-      return;
-    }
-    // Momentum from reading to the edge belongs to the same gesture.
-    if (gesture.reading) return;
-
-    const scope = storySteps(current);
-    const next = scope[scope.indexOf(current) + direction] || (direction > 0 ? continuation : undefined);
-    if (!next || !event.cancelable) return;
-    event.preventDefault();
-    gesture.distance += distance;
-    if (gesture.distance < 32) return;
-    gesture.advanced = true;
-    move(next, false);
-  }, {passive:false});
+  function move(step) {
+    if (speech?.active()) speech.pause();
+    continuous = false;
+    reveal(step, true, true);
+  }
 
   function dialog(title, ...children) {
     if (speech?.active()) speech.pause();
@@ -824,8 +806,9 @@
     const back = current || themeSteps.get(group.id);
     const timeline = storyBranch(library, spine, id);
     const fragment = document.createDocumentFragment();
-    const nextSteps = timeline.frames.map(frame => createStep(frame, fragment, true));
-    branch = {steps:nextSteps, back, scrollY:window.scrollY, parent:branch};
+    const nextSteps = appendReading(timeline.frames, fragment, true);
+    branch = {steps:nextSteps, back, scrollY:current ? window.scrollY : null, parent:branch,
+      article:fragment.firstElementChild};
     branchReading.replaceChildren(fragment);
     mainReading.hidden = true;
     branchReading.hidden = false;
@@ -837,11 +820,11 @@
     if (!branch) return;
     const {back, scrollY, parent} = branch;
     branch = destination ? null : parent;
-    branchReading.replaceChildren(...(branch?.steps.map(step => step.sheet) || []));
+    branchReading.replaceChildren(...(branch ? [branch.article] : []));
     branchReading.hidden = !branch;
     mainReading.hidden = Boolean(branch);
     move(destination || back);
-    if (!destination) window.scrollTo({top:scrollY,behavior:"instant"});
+    if (!destination && scrollY !== null) window.scrollTo({top:scrollY,behavior:"instant"});
   }
 
   function playContinuously() {
@@ -892,8 +875,6 @@
     if (event.key === "Escape" && !popover.hidden) get("tour-close").click();
   });
   get("tour-contents").addEventListener("click", () => contents());
-  get("tour-case-related").addEventListener("click", () => contents(current.chapter, current.group));
-  get("tour-case-back").addEventListener("click", () => leaveStory());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
 
   listen.addEventListener("click", () => {
@@ -958,6 +939,8 @@
       const chapters = buildTour(definition, stories, archive);
       chapters.forEach(chapter => chapterIndex.set(chapter.id, chapter));
       createReading(chapters);
+      addEventListener("scroll", queueSelection, {passive:true});
+      addEventListener("resize", queueSelection);
       hint.hidden = true;
       get("tour-contents").disabled = false;
       enableSpeech(audio.guideSpeech);
@@ -971,7 +954,7 @@
       addEventListener("hashchange", () => jump(hashStep()));
       if (story && spine.forStory.has(story)) openStory(story, Number(query.get("shot")) || undefined);
       else if (theme || era || hash) reveal(theme || era || hash);
-      else reveal(steps[0]);
+      else selectStep();
     }).catch(error => {
       hint.textContent = "导览暂时无法加载。" + error.message;
       console.error(error);
