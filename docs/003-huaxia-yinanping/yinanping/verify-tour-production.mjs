@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { stories } from "./audit/audit-data.mjs";
 import { buildTimeline, PILOTS } from "./tour/timeline.mjs";
 import { textures } from "./tour/components/evidence.mjs";
+import { biganEpisode, biganId } from "./overview/bigan-episode.mjs";
 
 const local = fileURLToPath(new URL(".", import.meta.url));
 const data = name => JSON.parse(fs.readFileSync(path.join(local,"data","tour",name),"utf8"));
@@ -98,7 +99,9 @@ for (const entry of manifest) {
   assert(bytes.subarray(8,12).toString()==="WEBP" && bytes.length<=250000,entry.file);
   if (entry.transparent) assert(bytes.subarray(12,16).toString()==="VP8X" && (bytes[20]&16),entry.file+" 缺少透明层");
 }
-assert.deepEqual(new Set(fs.readdirSync(asset("audio"))),clips);
+const previews = biganEpisode(byId.get(biganId).emotion.quote).flatMap(({audioPreview}) =>
+  audioPreview ? [path.basename(audioPreview)] : []);
+assert.deepEqual(new Set(fs.readdirSync(asset("audio"))),new Set([...clips,...previews]));
 assert(fs.statSync(asset("air.mp3")).size>0);
 assert(data("tour-near-coast.json").coast.length>0);
 console.log("制作校验通过：3 个样板，"+images.size+" 张生成图，"+clips.size+" 段录音，"+timings+" 个字幕时间点，时间轴无跨镜头动作。");

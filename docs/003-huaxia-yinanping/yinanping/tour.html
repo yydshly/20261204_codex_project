@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=spring-map-layer">
+  <link rel="stylesheet" href="tour.css?v=jin-partition">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=spring-map-layer"></script>
-  <script defer src="tour.js?v=spring-map-layer"></script>
+  <script defer src="tour-scenes.js?v=jin-partition"></script>
+  <script defer src="tour.js?v=map-controls"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -61,13 +61,21 @@
         <button id="tour-all-stories" type="button" aria-pressed="false" hidden>时代总图</button>
       </figcaption>
       <div class="tour-canvas stage-canvas">
-        <div id="tour-map-layers" class="tour-map-layers">
+        <div id="tour-map-layers" class="tour-map-layers" role="group" tabindex="0" aria-label="导览地图"
+          aria-description="鼠标拖动地图，按 Ctrl 滚轮缩放。键盘用方向键移动，用加减键缩放，按 0 复位。">
           <div id="tour-basemap" class="tour-basemap"></div>
           <div id="tour-compare" class="tour-compare" hidden aria-hidden="true"></div>
           <svg id="tour-map-context" class="tour-map-context" aria-hidden="true"></svg>
           <div id="tour-shade" class="tour-shade" hidden aria-hidden="true"></div>
           <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
           <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
+        </div>
+        <div id="tour-map-controls" class="tour-map-controls" role="group" aria-label="地图缩放和复位"
+          title="拖动地图 · Ctrl＋滚轮缩放" hidden>
+          <button type="button" data-map-control="out" aria-label="缩小地图">−</button>
+          <output aria-label="相对本幕的缩放">1×</output>
+          <button type="button" data-map-control="in" aria-label="放大地图">＋</button>
+          <button type="button" data-map-control="reset" aria-label="回到本幕取景" disabled>复位</button>
         </div>
         <p id="tour-map-note" class="tour-map-note" hidden></p>
         <ol id="tour-map-beats" class="tour-map-beats" aria-label="本幕提示" hidden></ol>

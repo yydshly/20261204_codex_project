@@ -4,7 +4,7 @@
 
 一座城快守不住了，谁会留下？一条回家的路断了，谁肯继续往前走？从殷都到今天，这张地图沿着这些选择讲下去。我们看一条命令怎样到达一座城，也看城里一户人家接下来怎么办。
 
-主导览按时代讲 34 篇代表故事。全部 252 篇都能从地图地点或故事目录打开。
+主导览按时代讲 35 篇代表故事。全部 252 篇都能从地图地点或故事目录打开。
 
 ### 沿时间线读九个时代
 
@@ -119,9 +119,62 @@
 - 前484年 · 吴都｜[伍子胥](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-hero-wu-zixu)
 - 约前453年 · 晋阳一带｜[豫让、侯嬴与朱亥](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v3-yurang-houying)
 
-### 3 · 秦国走向统一｜秦由列国之一走向统一
+### 3 · 秦国变法｜关中的秦与黄河东面的魏
 
-**底图**　韩、赵、魏分立 → 关中与东方六国
+**底图**　韩、赵、魏分立
+
+**时间和地点**　战国初中期 · 关中 · 河西
+
+**这一站的问题**　秦孝公为什么求贤，商鞅之死以后又留下了什么？
+
+春秋时有一个晋国。韩、赵、魏三家原来都在晋国掌权。后来三家瓜分了晋国的土地，分别建立韩、赵、魏三个国家。再往东是齐，北面是燕，南面是楚。秦在关中，也就是今天陕西中部的渭河一带。魏在秦的东面。魏国曾夺走秦在黄河西岸的一些土地。这一带叫河西。前三百六十一年，秦孝公当上国君。他下令寻找能帮秦国变强的人，也想收回河西。
+  [《资治通鉴·周纪一》](https://www.shidianguji.com/ens/book/SBCK029/chapter/SBCK029_2)
+  [015 · 约前460年晋国范围的数据说明](../geography/territory-data.md)
+  [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+  [中国考古学会、上海大学 · 秦汉栎阳城遗址](https://atics.shu.edu.cn/info/1005/1035.htm)
+  [《中外历史纲要（上）》· 战国形势图](https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets/aadd94cd-2d05-4716-aa25-dab70c9fc7a4.pkg/pdf.pdf#page=17)
+  [江山时序 · 战国初期疆域示意](https://github.com/DeanChensj/jiangshan-map/blob/660216d9f6fd826f90a33d79109c54d88e1e9be9/data/atlas/zhanguo/s_zhanguo_a.geojson)
+  [《陕西省志·大事记》· 秦魏争河西](https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf#page=40)
+
+**代表故事**　商鞅
+
+1. **从魏入秦，卫鞅说了什么** 这个人当时还叫卫鞅。他是卫国人，曾在魏相公叔座手下做事。听到秦孝公招人，他从魏国向西入秦，由景监引见。《史记》写他几次和孝公见面。说到怎样让秦国强起来，孝公终于听进去了。
+     [《史记·商君列传》](https://zh.wikisource.org/zh-hans/史記/卷068)
+     [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+     [濮阳市人民政府 · 历史沿革](https://www.puyang.gov.cn/channel/list/18.html)
+2. **栎阳发新令，先让人相信赏金** 《史记》说，公布新法以前，卫鞅把木头立在都城南门，许赏搬到北门。赏金加到五十金，才有人搬。他当场付了赏金，然后颁布新法。耕织有功可以免除劳役，战场上立功可以受爵。邻里也被编组，一家犯法，其他人可能受到牵连。
+     [《史记·商君列传》](https://zh.wikisource.org/zh-hans/史記/卷068)
+     [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+     [中国考古学会、上海大学 · 秦汉栎阳城遗址](https://atics.shu.edu.cn/info/1005/1035.htm)
+3. **迁都咸阳，把乡邑并为县** 前三百五十年左右，秦迁都咸阳。秦把一些小乡邑合成县，设县令和县丞。原来的田界也重新划定，斗、升等量器有了统一的标准。今天还能看到一件秦孝公年间的商鞅方升。器身上刻着一升该有多大，也刻着地名重泉。
+     [《史记·商君列传》](https://zh.wikisource.org/zh-hans/史記/卷068)
+     [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+     [上海博物馆 · 商鞅方升](https://www.shanghaimuseum.net/mu/show/202411/4335e32d-3cce-4602-955b-17ed7e0b9e59/)
+4. **再向东，卫鞅攻魏后受封** 秦孝公二十二年，卫鞅领兵攻魏，俘获魏将公子卬。回秦以后，他得到於和商一带的十五邑，称商君。从此，人们也叫他商鞅。
+     [《史记·商君列传》](https://zh.wikisource.org/zh-hans/史記/卷068)
+     [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+     [上海博物馆 · 商鞅方升](https://www.shanghaimuseum.net/mu/show/202411/4335e32d-3cce-4602-955b-17ed7e0b9e59/)
+5. **孝公一死，商鞅回到封地** 前三百三十八年，孝公去世。太子即位，公子虔一方告商鞅谋反。《史记》说，商鞅逃到边关。客舍照他定的规矩，没有凭证，就不给住。他进了魏国。魏人记着公子卬那件事，不肯收留，又把他送回秦国。回到封地后，他发兵抵抗，最后被秦军杀死。
+     [《史记·商君列传》](https://zh.wikisource.org/zh-hans/史記/卷068)
+     [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+
+**转入下一篇**　商鞅做的变法还留在秦国。看前三百四十四年的那件方升，器身上的旧字，记着当年定下的容量。前二百二十一年，秦统一后，又有人把统一度量衡的诏书刻在方升底部。两道字留在了同一件量器上。镜头再往东北。后面的故事里，赵国边地的百姓，要靠李牧和他们一起守住堡寨。
+  [上海博物馆 · 商鞅方升](https://www.shanghaimuseum.net/mu/show/202411/4335e32d-3cce-4602-955b-17ed7e0b9e59/)
+  [《史记·秦本纪》](https://zh.wikisource.org/zh-hans/史記/卷005)
+
+**故事支线**　7 篇
+
+- 前338年 · 秦边关｜[商鞅](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-shang-yang)
+- 约前300年 · 发鸠山｜[海没有被填平](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-jingwei)
+- 约前300年 · 沅陵夸父山｜[夸父没走到大泽](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-kuafu)
+- 前279年 · 邯郸｜[廉颇曾背着荆条登门](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-lianpo)
+- 约前278年 · 汨罗江｜[屈原与楚地的诗歌](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-qu-yuan-poetry)
+- 前257年 · 杜邮｜[去杜邮的只有被贬的白起](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-bai-qi)
+- 约前256年 · 都江堰｜[都江堰的第一道渠](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-perspective-dujiangyan)
+
+### 4 · 赵国的边地｜代与雁门、邯郸
+
+**底图**　关中与东方六国
 
 **时间和地点**　战国后期 · 关中 · 赵国北部
 
@@ -143,15 +196,8 @@
 
 地图变成郡县之后，镜头落到一处前线，看秦军里的两兄弟怎样和家里通消息。
 
-**故事支线**　9 篇
+**故事支线**　2 篇
 
-- 前338年 · 秦边关｜[商鞅](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-shang-yang)
-- 约前300年 · 发鸠山｜[海没有被填平](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-jingwei)
-- 约前300年 · 沅陵夸父山｜[夸父没走到大泽](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-kuafu)
-- 前279年 · 邯郸｜[廉颇曾背着荆条登门](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-lianpo)
-- 约前278年 · 汨罗江｜[屈原与楚地的诗歌](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-qu-yuan-poetry)
-- 前257年 · 杜邮｜[去杜邮的只有被贬的白起](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-bai-qi)
-- 约前256年 · 都江堰｜[都江堰的第一道渠](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-perspective-dujiangyan)
 - 约前229年 · 赵地军中｜[李牧](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-li-mu)
 - 前227年 · 秦咸阳｜[荆轲携地图入秦](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-jing-ke-qin)
 
@@ -161,7 +207,7 @@
 
 秦设郡县，汉把往来和戍守伸向河西、西域。先听秦军兄弟在信里问家人，再往西看。有人十九年后还能回来，有人困在一座远城，要等另一个人走完最后一段路。
 
-### 4 · 统一前后的一封家书｜郡县相接，征发走进家门
+### 5 · 统一前后的一封家书｜郡县相接，征发走进家门
 
 **底图**　秦并六国，再向岭南设郡 → 刘邦建汉，关中成为中枢
 
@@ -197,7 +243,7 @@
 - 前154年 · 长安｜[文帝在营门外勒住马](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-zhou-yafu)
 - 前154年 · 长安｜[朝廷采纳了晁错的削藩意见](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-horizon-chao-cuo)
 
-### 5 · 从河西走向边塞｜河西通往西域
+### 6 · 从河西走向边塞｜河西通往西域
 
 **底图**　武威 → 敦煌
 
@@ -235,7 +281,7 @@
 - 前36年 · 汉长安｜[陈汤带着战报回来](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-hero-chen-tang)
 - 前33年 · 汉长安｜[第一次可以请行](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-fl-wang-zhaojun)
 
-### 6 · 守边与回家｜边城与归途
+### 7 · 守边与回家｜边城与归途
 
 **底图**　刘秀建东汉，洛阳成为都城 → 洛阳与东汉州郡
 
@@ -280,7 +326,7 @@
 
 从洛阳到江陵，再到长江两岸，政权分合把许多人带离旧居。有人走了还想回来，有人留下来等援军，也有人只能从一处旧居追想朋友。
 
-### 7 · 三国余局｜三国的门户与都城
+### 8 · 三国余局｜三国的门户与都城
 
 **底图**　荆州与汉中再易手 → 三国鼎立 · 魏蜀吴先后立国
 
@@ -313,7 +359,7 @@
 - 263年 · 成都｜[蜀汉｜诸葛亮身后如何守住巴蜀](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-expansion-shu-han-successors)
 - 264年 · 成都｜[城里蜀汉已降](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-jiang-wei)
 
-### 8 · 避乱与北返｜从州郡逃到坞堡，又有人渡江北上
+### 9 · 避乱与北返｜从州郡逃到坞堡，又有人渡江北上
 
 **底图**　晋灭吴，南北短暂统一 → 洛阳 → 建康
 
@@ -343,7 +389,7 @@
 - 313年 · 雍丘｜[祖逖](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-early-zu-ti)
 - 383年 · 淝水｜[淝水两岸](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-ancient-feishui)
 
-### 9 · 江南与北方｜建康、长安和仍要过的日子
+### 10 · 江南与北方｜建康、长安和仍要过的日子
 
 **底图**　北魏与刘宋 → 北周灭北齐，北方先统一
 
@@ -381,7 +427,7 @@
 
 先找长安。玄奘从这里向西，走出去还能带经卷回来。安史之乱以后，同一方向的道路连送一个消息都难。这一段跟着道路的开合，看城里的人怎么等，城外的人怎么走。
 
-### 10 · 盛世的往来｜长安连着走廊，也连着海路
+### 11 · 盛世的往来｜长安连着走廊，也连着海路
 
 **底图**　建康易手 → 河西 → 西州 → 龟兹
 
@@ -409,7 +455,7 @@
 - 742年 · 扬州｜[六次想过海](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-fl-jianzhen)
 - 约744年 · 开封吹台｜[他们曾一起登吹台](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-libai-gaoshi)
 
-### 11 · 安史之乱中的城｜乱起后，河南与江淮之间
+### 12 · 安史之乱中的城｜乱起后，河南与江淮之间
 
 **底图**　河西与陇右 → 河西逐段易手
 
@@ -448,7 +494,7 @@
 - 757年 · 临淮｜[席上饭菜已经端来](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-ed-nan-jiyun)
 - 757年 · 长安｜[郭子仪随军收复两京](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-medieval-two-capitals)
 
-### 12 · 河西断了消息｜河西的路断了
+### 13 · 河西断了消息｜河西的路断了
 
 **底图**　河西与陇右 → 河西逐段易手
 
@@ -491,7 +537,7 @@
 - 848年 · 沙州｜[张议潮](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-horizon-zhang-yichao)
 - 849年 · 长安延喜门｜[谁换了衣冠](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-fl-hehuang-elders)
 
-### 13 · 唐亡后的地方｜新政权，旧城市
+### 14 · 唐亡后的地方｜新政权，旧城市
 
 **底图**　汴洛易手 → 开封与南方诸国
 
@@ -529,7 +575,7 @@
 
 这段从燕云走到崖山。一开始是宋辽要在北边怎样相处，后来是宋廷南渡、居民南迁。每次图上的边线挪动，都有人要重新决定留下还是走。
 
-### 14 · 北边的门｜燕云与宋辽的北边
+### 15 · 北边的门｜燕云与宋辽的北边
 
 **底图**　燕云仍在辽手
 
@@ -554,7 +600,7 @@
 - 986年 · 陈家谷一带｜[雁门以北的居民等着南迁](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-medieval-yang-ye)
 - 1004年 · 澶州｜[宋辽在澶州交锋](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-medieval-chanzhou)
 
-### 15 · 太平年月里的人｜从都城到江南，多了些可以做的事
+### 16 · 太平年月里的人｜从都城到江南，多了些可以做的事
 
 **底图**　北宋都城开封
 
@@ -585,7 +631,7 @@
 - 1075年 · 密州｜[十年后苏轼写窗前那个人](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-su-shi-wang-fu)
 - 1080年 · 黄州｜[贬居黄州的苏轼重写赤壁](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-su-shi-huangzhou-writing)
 
-### 16 · 南渡以后北望｜开封失守，淮河成为新的分界
+### 17 · 南渡以后北望｜开封失守，淮河成为新的分界
 
 **底图**　太原失守，金入开封 → 淮河界段与大散关
 
@@ -621,7 +667,7 @@
 - 1199年 · 绍兴沈园｜[园子已经换了主人](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-lu-you-shen-garden)
 - 1210年 · 山阴｜[陆游在家里把诗留给孩子](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-lu-you)
 
-### 17 · 守到最后一座城｜从川东山城退到海上
+### 18 · 守到最后一座城｜从川东山城退到海上
 
 **底图**　金夏大理易手，忽必烈建元 → 从襄阳失守到南宋旧地归元
 
@@ -652,7 +698,7 @@
 - 1274年 · 临安｜[伯颜渡江到临安](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-yuan-linan)
 - 1279年 · 崖山｜[崖山：一个朝廷退到海上](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-medieval-yashan)
 
-### 18 · 亡国之后｜大都之外，村镇仍有人生活
+### 19 · 亡国之后｜大都之外，村镇仍有人生活
 
 **底图**　大都与南方接通
 
@@ -692,7 +738,7 @@
 
 先把南京和北京放在一张图上。迁都后，北方边地的战事离京城更近。随后沿河道、海岸和南方道路走，看看守城、治河和送朋友归葬的人，各自要过哪一关。
 
-### 19 · 从南京到北京｜从南京到北京，守都城的人
+### 20 · 从南京到北京｜从南京到北京，守都城的人
 
 **底图**　朱元璋建明，朱棣迁都北京
 
@@ -720,7 +766,7 @@
 - 1449年 · 北京｜[土木堡败后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-middle-yu-qian-beijing)
 - 1457年 · 北京｜[于谦](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-treachery-duomen)
 
-### 20 · 朝廷与地方｜海防、河工与城里的生计
+### 21 · 朝廷与地方｜海防、河工与城里的生计
 
 **底图**　朱元璋建明，朱棣迁都北京
 
@@ -754,7 +800,7 @@
 - 1601年 · 苏州｜[苏州机房关了门](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-folk-ge-cheng)
 - 1607年 · 北京｜[徐光启反复改了译稿](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-xu-guangqi)
 
-### 21 · 辽东失守前后｜辽东告急，事情传到海岸和京城
+### 22 · 辽东失守前后｜辽东告急，事情传到海岸和京城
 
 **底图**　努尔哈赤建立后金 → 辽东与山海关
 
@@ -790,7 +836,7 @@
 - 1626年 · 宁远｜[宁远胜了](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-mq-ningyuan)
 - 1630年 · 北京东花市｜[佘家守墓](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-folk-she-guardian)
 
-### 22 · 易代之前｜易代前留下的生活
+### 23 · 易代之前｜易代前留下的生活
 
 **底图**　辽东与山海关 → 清入关前后，北京两次易手
 
@@ -826,7 +872,7 @@
 
 先从清初江南的城池和书斋讲起。有人守住一户人的日子，有人想把旧事写给后人。再移到沿海炮台和香港、广州，看看到了晚清，决定出门的人会给家里留下什么。
 
-### 23 · 明清易代｜过了南京，江南城中的去留
+### 24 · 明清易代｜过了南京，江南城中的去留
 
 **底图**　南京易手与台湾设府
 
@@ -863,7 +909,7 @@
 - 1664年 · 常熟｜[书楼烧过一次](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-liu-rushi)
 - 1664年 · 杭州｜[已遣散旧部的张煌言](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-zhang-huangyan)
 
-### 24 · 故纸里的日常｜从家门和书页看清初
+### 25 · 故纸里的日常｜从家门和书页看清初
 
 **底图**　盛清全局
 
@@ -892,7 +938,7 @@
 - 约1780年 · 苏州｜[陈芸的针线供弟弟读书](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-civilian-qing-chen-yun)
 - 1820年 · 澳门｜[水手谢清高失明后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-qing-xie-hailu)
 
-### 25 · 沿海战事与开眼看世界｜从虎门炮台看到外海
+### 26 · 沿海战事与开眼看世界｜从虎门炮台看到外海
 
 **底图**　盛清全局 → 黑龙江与乌苏里江
 
@@ -928,7 +974,7 @@
 - 1876年 · 河西肃州｜[左宗棠西征时](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-mq-western-campaign)
 - 1878年 · 苏州桃花坞｜[苏州人刊了《铁泪图》](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-late-qing-iron-tears)
 
-### 26 · 海峡、海战与新路｜海峡、港口和新的交通线
+### 27 · 海峡、海战与新路｜海峡、港口和新的交通线
 
 **底图**　《马关条约》后的台澎 → 清末 · 北京与武昌
 
@@ -977,7 +1023,7 @@
 
 从上海的车站出发。这一段留心几条离开原地的路：北平的文物装箱南运，长沙的师生步行入滇，舟山的渔船出岛去接落水的人。
 
-### 27 · 离乡、立国与动荡｜跨太平洋的离乡与新政体
+### 28 · 离乡、立国与动荡｜跨太平洋的离乡与新政体
 
 **底图**　清末 · 北京与武昌 → 孙中山在南京就任，清帝在北京退位
 
@@ -1004,7 +1050,7 @@
 - 1914年 · 南通｜[沈寿病中讲一针一线](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-republic-shen-embroidery)
 - 1927年 · 北京颐和园｜[王国维留书托人处理藏书](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-wang-guowei)
 
-### 28 · 南迁路与狱中手稿｜从北平南下，带得走什么
+### 29 · 南迁路与狱中手稿｜从北平南下，带得走什么
 
 **底图**　孙中山在南京就任，清帝在北京退位 → 日军占领怎样由东北扩大
 
@@ -1033,7 +1079,7 @@
 - 1935年 · 南昌｜[两名士兵从方志敏身上搜到一只表、一支笔](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-exp-fang-zhimin)
 - 1936年 · 珠河一带｜[赵一曼](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-hero-zhao-yiman)
 
-### 29 · 战场与后方｜占领区之外，后方怎样撑起来
+### 30 · 战场与后方｜占领区之外，后方怎样撑起来
 
 **底图**　日军占领怎样由东北扩大
 
@@ -1074,7 +1120,7 @@
 - 1940年 · 濛江一带｜[杨靖宇最后随身带着一本笔记](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-hero-yang-jingyu)
 - 1940年 · 宜城一带｜[军令写在前面](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-zhang-zizhong)
 
-### 30 · 百姓、证据与记忆｜山村、海岛与战后的记忆
+### 31 · 百姓、证据与记忆｜山村、海岛与战后的记忆
 
 **底图**　日军占领怎样由东北扩大 → 日本投降与分区受降
 
@@ -1124,7 +1170,7 @@
 
 这一段从迁居和重建开始。有人隔海想家，有人做着不能告诉家人的工作，也有人终于踏上返乡的路。最后到华坪，看看走出山里的人为什么又回到原来的学校。
 
-### 31 · 分隔与重建｜城市重建，同时有人隔海迁居
+### 32 · 分隔与重建｜城市重建，同时有人隔海迁居
 
 **底图**　新中国成立与中华民国政府迁台 → 海南、两岸各岛与旅顺基地
 
@@ -1156,7 +1202,7 @@
 - 1952年 · 上甘岭战区｜[上甘岭坑道里](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-modern-shangganling)
 - 1955年 · 基隆｜[离开大陈之后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-civilian-modern-dachen)
 
-### 32 · 实验室、山野与家书｜建设向内地展开，消息却不总能寄回家
+### 33 · 实验室、山野与家书｜建设向内地展开，消息却不总能寄回家
 
 **底图**　海南、两岸各岛与旅顺基地
 
@@ -1192,7 +1238,7 @@
 - 1964年 · 攀枝花｜[先在山里安一处床](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-third-front)
 - 1968年 · 北京近郊｜[同一个公文包](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-modern-guo-yonghuai)
 
-### 33 · 回家与重新出发｜重新出发，也重新见到家人
+### 34 · 回家与重新出发｜重新出发，也重新见到家人
 
 **底图**　海南、两岸各岛与旅顺基地 → 从中蒙陆界到北部湾海界
 
@@ -1227,7 +1273,7 @@
 - 1987年 · 常州武进｜[可以探亲以后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-veterans-return)
 - 1988年 · 广东海丰｜[黄旭华](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-modern-huang-xuhua)
 
-### 34 · 我们还能走到的现场｜今天还能走到的地方
+### 35 · 我们还能走到的现场｜今天还能走到的地方
 
 **底图**　从中蒙陆界到北部湾海界
 

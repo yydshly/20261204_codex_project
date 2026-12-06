@@ -8,6 +8,12 @@
 
 地图读取 015 疆域分镜。年份、锚点和概述取自 `data/tour/`，道路和人物队形是示意。远行使用逐段展开的路线和移动剪影，守城使用围圈，隔绝使用断线，退守沿用原有地图色块变化。民国和当代的部分路线使用通用剪影。
 
+## 故事地图的画法
+
+- 开场先用同一时期的疆域和地名交代故事环境。选用有出处的连片色块，让人看得出主要政权的位置和彼此关系。概略疆域注明覆盖年代，争夺地区和约位单独标示。
+- 讲到人物时沿地图平移、推近，周边政权和关键地名以淡色保留。旁白讲到哪处，才加强对应的地点、路线或变化。「时代总图」与故事开场沿用同一套疆域资料。
+- 浏览时可以拖动地图，点加减按钮或按 Ctrl 滚轮缩放。普通滚动继续切换讲解，换幕时镜头回到本幕的自动取景。
+
 ## 资料及验收
 
 - `series-themes.mjs` 用篇目 ID 固定各时代线索的起点。移动线索时先核对该时代的篇目次序。
@@ -16,6 +22,9 @@
 - `overview/catalog.json` 来自故事库中的标题、人物、证据类别、原声和寻迹资料。252 篇独立故事都有当时的处境、经过、结局和后续记忆，摘编依据记录在同一目录的索引里。正文或地图数据更新后，运行 `node projects/003-huaxia-yinanping/overview/prepare-series.mjs` 刷新索引。
 - 《商周换了天下》的主线和独立故事共用 `overview/bigan-episode.mjs` 的分镜。地图将殷墟与丰镐并列，标明牧野的区域约位，另用今址说明卫辉的北魏吊文及北宋重刻。篇末随周室东迁转入伍子胥。
 - 《伍子胥》在七幕中保留周、晋、齐、楚、吴、越的底图标识。旁白讲到的列国在开场加强显示，正文沿同一张底图推近吴越。角落的小图同时提供今天的地理位置和近景下的列国方位。MiniMax 音轨逐幕之间留 310 毫秒。「时代总图」默认显示史事，可切换到传说与文学。
+- 《商鞅》从战国格局和秦魏河西讲起。导览及时代总图复用 015 的地形，叠加《江山时序》前403至前331年分镜的七国和东周疆域示意。雍城、栎阳、咸阳均落在秦的关中范围内，河西在旁白提到时标为秦魏争地。色块表示分镜覆盖时期的大致范围，每幕标题给出故事年份。入秦、迁都、返封地路线为走向示意，篇末以商鞅方升接李牧。[江山时序分镜原始数据](https://github.com/DeanChensj/jiangshan-map/blob/660216d9f6fd826f90a33d79109c54d88e1e9be9/data/atlas/zhanguo/s_zhanguo_a.geojson)
+- 《商鞅》开场先显示 015 约前460年的晋国概略轮廓，以晋都新田定位。旁白讲到分地立国时，晋国退成虚线，韩、赵、魏依次亮起并保留在图上。这里用两个时期的范围概览分立过程。[015 疆域来源](../../../docs/003-huaxia-yinanping/geography/territory-data.md) · [《资治通鉴·周纪一》](https://www.shidianguji.com/ens/book/SBCK029/chapter/SBCK029_2)
+- 商鞅疆域数据署名《江山时序》，Copyright © 2026 DeanChensj。上游注明列国轮廓最初参照 Historical Basemaps，随后依据史料重绘。导览只提取政权轮廓、整理多边形环及修复自交，衍生数据随源码发布，采用 GPL-3.0。[江山时序许可说明](https://github.com/DeanChensj/jiangshan-map#data-sources--license) · [Historical Basemaps](https://github.com/aourednik/historical-basemaps) · [随附许可](../../../docs/003-huaxia-yinanping/yinanping/overview/warring-states-license.txt)
 - 伊州独立故事的样板分镜在 `overview/yizhou-episode.mjs`，复用已核对的 MiniMax 录音片段。地图按补给、受阻、使者入朝区分线色，路线均为走向示意，刺史任职及追赠来自已有故事资料。
 - 完整故事录音在 `overview/episode-voice/`，制作命令添加 `--episodes`，校验命令使用 `verify-series-audio.mjs --episodes`。只有全部旁白均到齐的故事进完整配音清单，可以使用 `--episodes --cached-only` 复用已经合成的 MiniMax 片段。页面将暂未合成的镜头标为配音待补，原有场面的旁白仍可播放。
 - 逐篇更新时，用 `--episodes --story <篇目 ID>` 更新独立故事，用 `--spine --chapter <时代 ID>` 更新主线所属时代。文稿和时长符合要求的旧镜头会复用原录音。
