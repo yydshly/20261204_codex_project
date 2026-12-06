@@ -10,6 +10,7 @@ import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
 import {returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
+import {references,overviewReferences,storyReferences} from "../../../docs/003-huaxia-yinanping/yinanping/overview/literary-references.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
 const load=(path)=>readFileSync(new URL(path,site),"utf8");
@@ -37,6 +38,22 @@ const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>sectio
 assert.equal(spine.groups.length,34);
 assert.equal(spine.forStory.size,252);
 assert.deepEqual(spine.groups.flatMap(group=>group.stories.map(story=>story.story_id)),stops.map(stop=>stop.story_id));
+assert.equal(storyReferences.size,references.filter(note=>note.story).length,"故事短注重复");
+assert.equal(overviewReferences.size,references.filter(note=>note.after).length,"导览短注重复");
+for(const {story,after,work,person,summary,textUrl,historyUrl} of references){
+  assert(story||after,work);
+  assert(story||person,work);
+  assert(work?.trim()&&summary?.trim()&&[...summary].length<=90,work);
+  assert.equal(new URL(textUrl).protocol,"https:",work);
+  if(historyUrl)assert.equal(new URL(historyUrl).protocol,"https:",work);
+  const group=spine.groups.find(item=>item.id===after);
+  if(after)assert(group,work);
+  if(story){
+    const attached=spine.forStory.get(story);
+    assert(attached,work);
+    if(after)assert.equal(group.id,attached.id,work);
+  }
+}
 
 for(const group of spine.groups){
   const [map,feature,back]=spine.units.slice(group.entry.index,group.entry.index+3);
