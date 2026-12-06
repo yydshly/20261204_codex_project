@@ -19,6 +19,9 @@
 .tour-header a:last-child { justify-self: end; }
 .tour-header h1 { font-size: 1.14rem; letter-spacing: .11em; }
 .tour-layout { max-width: 1600px; margin-inline: auto; }
+.tour-page[data-tour-continuation] .tour-layout {
+  min-height: calc(100svh - var(--tour-header) - var(--tour-timeline) + 64px);
+}
 .tour-stage {
   position: sticky; top: var(--tour-header); z-index: 3;
   margin: 0 0 0; background: var(--tour-paper);
@@ -112,6 +115,7 @@
   color: var(--tour-forest); border-radius: 4px; text-align: left; font-size: .83rem;
 }
 .tour-case-pagination .tour-case-next { justify-self: end; background: var(--tour-forest); color: var(--tour-paper); }
+.tour-next-title { display: block; font-size: .74rem; color: #d7e4d6; overflow-wrap: anywhere; }
 .tour-case-count { color: #586d63; font-size: .78rem; }
 .tour-step {
   padding: 14px var(--tour-gap) 15px;

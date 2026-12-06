@@ -46,7 +46,7 @@
   const expanded = new Set();
   let atlas, atlasCamera, bounds, current, displayed, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
-  let speech, visual, camera, continuous = false;
+  let speech, visual, camera, continuous = false, continuation;
   const listen = get("tour-listen");
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map(), caseSteps = new Map();
@@ -181,7 +181,7 @@
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
         node("p", "tour-line", shot.narration));
       if (intro) {
-        sheet.append(node("p", "tour-caption", "选一个故事，用滚轮顺着背景、经过和结局读下去。也可以从这里连续听完整导览。"));
+        sheet.append(node("p", "tour-caption", "选一个故事，用滚轮顺着背景、经过和结局读下去。读到篇末，再往下滚就能接着看。"));
         const serial = button("连续播放导览", playContinuously);
         serial.id = "tour-play-series";
         serial.disabled = true;
@@ -617,7 +617,8 @@
     const pagination = reading.querySelector(".tour-case-pagination");
     const previous = scope[position - 1];
     const next = scope[position + 1];
-    const after = !step.onBranch && steps[steps.indexOf(scope.at(-1)) + 1];
+    continuation = !step.onBranch && !next ? steps[steps.indexOf(step) + 1] : undefined;
+    document.body.toggleAttribute("data-tour-continuation", Boolean(continuation));
     const left = previous ? button("← 上一镜", () => move(previous)) : node("span");
     const progress = group ? node("span", "tour-case-count", (position + 1) + " / " + scope.length) : node("span");
     let right = node("span");
@@ -625,14 +626,16 @@
       const nextPhase = phaseOf(next);
       const label = phaseOf(step) === nextPhase ? "下一镜" : nextPhase === "经过" ? "进入故事" : "看" + nextPhase;
       right = button(label + " →", () => move(next));
-    } else if (after) {
+    } else if (continuation) {
+      const after = continuation;
       const label = after.kind === "guide" ? (group ? "下一故事" : "开始读故事") :
         after.kind === "closing" ? "时代收尾" : after.kind === "epilogue" ? "尾声" : "进入" + after.chapter.title;
       right = button(label + " →", () => jump(after));
+      if (after.kind === "guide") right.append(node("small", "tour-next-title", library.byStory.get(after.group.story).story.shortName));
     } else if (step.onBranch) {
       right = button("读完，返回原处 →", () => leaveStory());
     }
-    pagination.hidden = !group && !after;
+    pagination.hidden = !group && !continuation;
     if (right.matches("button")) right.className = "tour-case-next";
     pagination.replaceChildren(left, progress, right);
   }
@@ -657,12 +660,40 @@
     if (speech?.active()) speech.pause();
     continuous = false;
     if (focus) wheelGesture = undefined;
+    if (!focus && step === continuation) window.scrollTo({top:0,behavior:"instant"});
     reveal(step, focus, true);
   }
 
-  let wheelGesture;
+  let wheelGesture, lastScrollTop = 0, edgeTimer, edge;
+  const nativeScrollEnd = "onscrollend" in document;
+  const finishScroll = () => {
+    const pending = edge;
+    edge = undefined;
+    if (!pending || current !== pending.origin || modal.open || speech?.active()) return;
+    if (pending.gesture) pending.gesture.advanced = true;
+    move(continuation, false);
+  };
+  if (nativeScrollEnd) document.addEventListener("scrollend", finishScroll);
+  addEventListener("keydown", event => {
+    if (continuation && ["End", "PageDown", "ArrowDown", " "].includes(event.key)) wheelGesture = undefined;
+  });
+  addEventListener("scroll", () => {
+    clearTimeout(edgeTimer);
+    edge = undefined;
+    const {scrollTop, scrollHeight, clientHeight} = document.scrollingElement;
+    const downward = scrollTop > lastScrollTop;
+    lastScrollTop = scrollTop;
+    if (!downward || !continuation || modal.open || speech?.active() || current?.sheet.dataset.ready !== "true") return;
+    if (scrollTop < 3 || scrollTop + clientHeight < scrollHeight - 2) return;
+    const gesture = performance.now() - (wheelGesture?.last ?? -Infinity) < 140 ? wheelGesture : null;
+    if (gesture?.advanced) return;
+    // Wait for scrollbar, wheel or touch momentum to finish before replacing the content.
+    edge = {origin:current, gesture};
+    if (!nativeScrollEnd) edgeTimer = setTimeout(finishScroll, 200);
+  }, {passive:true});
+
   reading.closest(".tour-layout").addEventListener("wheel", event => {
-    if (!current?.group || modal.open || event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
+    if ((!current?.group && !continuation) || modal.open || event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
     const mode = event.deltaMode;
     const {deltaX, deltaY, target, timeStamp} = event;
     if (Math.abs(deltaY) <= Math.abs(deltaX) || target.closest(".tour-popover, input, select, textarea, [contenteditable]")) return;
@@ -686,7 +717,7 @@
 
     const {scrollTop, scrollHeight, clientHeight} = document.scrollingElement;
     const canScroll = direction > 0 ? scrollTop + clientHeight < scrollHeight - 2 : scrollTop > 2;
-    if (!onMap && canScroll) {
+    if (canScroll && (!onMap || (direction > 0 && continuation))) {
       gesture.reading = true;
       return;
     }
@@ -694,7 +725,7 @@
     if (gesture.reading) return;
 
     const scope = storySteps(current);
-    const next = scope[scope.indexOf(current) + direction];
+    const next = scope[scope.indexOf(current) + direction] || (direction > 0 ? continuation : undefined);
     if (!next || !event.cancelable) return;
     event.preventDefault();
     gesture.distance += distance;
