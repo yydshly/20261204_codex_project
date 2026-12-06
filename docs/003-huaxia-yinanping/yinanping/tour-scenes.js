@@ -1,13 +1,21 @@
 (() => {
   const ns = "http://www.w3.org/2000/svg";
   const ink = document.getElementById("tour-scene");
+  const contextInk = document.getElementById("tour-map-context");
   const note = document.getElementById("tour-map-note");
   const quote = document.getElementById("tour-float");
+  const beatList = document.getElementById("tour-map-beats");
+  const guide = document.getElementById("tour-map-guide");
+  const locator = document.getElementById("tour-locator");
+  const subtitle = document.getElementById("tour-subtitle");
   const shade = document.getElementById("tour-shade");
   const comparison = document.getElementById("tour-compare");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const svgDefs = document.createElementNS(ns, "defs");
   let pathId = 0;
+  let guidePlaces;
+  let locatorRegion;
+  let springLayer;
   let labelWidths = new WeakMap();
   document.fonts?.addEventListener("loadingdone", () => { labelWidths = new WeakMap(); });
 
@@ -41,14 +49,29 @@
 
   const hide = element => { element.hidden = true; };
 
-  function clear() {
+  function clear(keepGuide = false) {
     ink.replaceChildren();
     svgDefs.replaceChildren();
     quote.replaceChildren();
     hide(quote);
     hide(note);
+    if (!keepGuide) {
+      hide(guide);
+      guidePlaces = null;
+      clearContext();
+    }
+    if (beatList) {
+      beatList.replaceChildren();
+      hide(beatList);
+    }
     hide(shade);
     hide(comparison);
+  }
+
+  function clearContext() {
+    if (springLayer) contextInk.replaceChildren();
+    springLayer = null;
+    hide(locator);
   }
 
   function territory(action, shot, atlas, signal) {
@@ -108,7 +131,9 @@
       class: "tour-scene-route" + (dashed ? " is-approximate" : "") + (action.water ? " is-water" : ""),
       "data-tone": action.tone || "default",
     });
-    if (action.arrow) line.setAttribute("marker-end", action.tone === "march" ? "url(#tour-march-arrow)" : "url(#tour-scene-arrow)");
+    if (action.arrow) line.setAttribute("marker-end",
+      "url(#" + ({march:"tour-march-arrow",planned:"tour-march-arrow",dispatch:"tour-march-arrow",
+        supply:"tour-return-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     if (action.type === "route" && !action.steady && !motion.matches) {
       const id = "tour-route-reveal-" + ++pathId;
@@ -145,6 +170,7 @@
     pass: "M-10,5L-5,-5L-1,2L4,-8L10,5 M-1,2V8",
     staff: "M-1,8L3,-8 M3,-8C-6,-9 -7,-4 -4,-2 M3,-6C-4,-7 -5,-3 -2,-1",
     letter: "M-8,-5H8V5H-8ZM-8,-5L0,1L8,-5",
+    stele: "M-8,8H8M-6,6V-5Q0,-11 6,-5V6ZM-2,-3H2M-2,0H2M-2,3H2",
     book: "M0,-4Q-5,-8 -10,-5V5Q-5,3 0,7Q5,3 10,5V-5Q5,-8 0,-4V7",
     grain: "M-4,-6H4L2,-2Q7,0 7,5Q0,9 -7,5Q-7,0 -2,-2ZM-3,-1H3",
     loom: "M-9,7V-7H9V7 M-9,3H9 M-5,-6V3 M0,-6V3 M5,-6V3 M-7,7H7",
@@ -169,7 +195,7 @@
     const count = kind === "boat" ? 3 : shapes.length;
     const figures = Array.from({ length: count }, (_, index) => {
       const symbol = shapes[index % shapes.length];
-      const item = svg(group, "g", {class:"tour-route-traveler","data-travel":kind,"data-symbol":symbol});
+      const item = svg(group, "g", {class:"tour-route-traveler","data-travel":kind,"data-symbol":symbol,"data-tone":action.tone});
       svg(item, "path", {d:symbols[symbol],"stroke-linecap":"round","stroke-linejoin":"round"});
       return item;
     });
@@ -265,6 +291,8 @@
     if (action.outline === "Tang Dynasty") {
       svg(bulb,"circle",{class:"tour-frontier-post",r:9});
       svg(bulb,"path",{class:"tour-frontier-post-wall",d:symbols.fort,transform:"scale(.57)"});
+    } else if (action.symbol === "water") {
+      svg(bulb, "path", {d:symbols.water,class:"tour-scene-water"});
     } else if (action.symbol === "region") {
       svg(bulb, "ellipse", { rx: 25, ry: 14, class: "tour-scene-region" });
     } else {
@@ -338,8 +366,18 @@
       if (!visible) return;
       const span = Math.ceil(labelWidth(label)) + 41;
       marker.setAttribute("transform","translate("+x+" "+y+")");
-      const left = Math.max(8, Math.min(width - span - 8, x + 15));
-      const top = Math.max(9, Math.min(height - 78, y - 49));
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const shifts = action.pin === "below" ? [[15,19],[-span-15,19],[15,-49],[-span-15,-49]] :
+        [[15,-49],[-span-15,-49],[15,19],[-span-15,19]];
+      shifts.push([15,-102],[-span-15,-102]);
+      const candidates = shifts.map(([dx,dy]) => [clamp(x+dx,8,width-span-8),clamp(y+dy,9,height-78)]);
+      const placement = action.pin ? candidates.find(([l,t]) =>
+        !occupied.some(([al,at,ar,ab])=>l < ar && l+span > al && t < ab && t+30 > at)) : candidates[0];
+      if (!placement) {
+        marker.style.visibility = "hidden";
+        return;
+      }
+      const [left, top] = placement;
       chip.setAttribute("transform","translate("+(left-x)+" "+(top-y)+")");
       paper.setAttribute("width",span);
       const tether = marker.firstChild;
@@ -360,12 +398,21 @@
     const title = svg(card,"text",{class:"tour-scene-focus-title",x:13,y:23});
     const detail = svg(card,"text",{class:"tour-scene-focus-detail",x:13,y:43});
     let site;
-    const position = (project,width,height,occupied) => {
+    const position = (project,width,height,occupied,topInset,bottomInset) => {
       const [x,y] = project(site.coords);
       mark.setAttribute("transform",`translate(${x} ${y})`);
       const span = Math.min(width-24,Math.ceil(Math.max(labelWidth(title),labelWidth(detail)))+26);
-      const left = Math.max(12,Math.min(width-span-12,x-span/2));
-      const top = Math.max(42,Math.min(y-92,height-150));
+      const above = y - 92;
+      const minTop = topInset ?? 42;
+      const maxTop = Math.max(minTop, Math.min(height-104,(bottomInset ?? height)-64));
+      const clamp = (left, top) => [Math.max(12,Math.min(width-span-12,left)),
+        Math.max(minTop,Math.min(top,maxTop))];
+      const preferred = topInset === undefined ? [x-span/2,Math.min(above,height-150)] :
+        [x-span/2,above >= topInset ? above : y+26];
+      const candidates = [preferred,[x-span-27,y-33],[x+27,y-33],[x-span/2,y-115],[x-span/2,y+38]]
+        .map(([left,top]) => clamp(left,top));
+      const [left,top] = candidates.find(([l,t]) => !occupied.some(([ol,ot,or,ob]) =>
+        l < or && l + span > ol && t < ob && t + 58 > ot)) || candidates[0];
       card.setAttribute("transform",`translate(${left-x} ${top-y})`);
       paper.setAttribute("width",span);
       tether.setAttribute("x2",Math.max(left+6,Math.min(left+span-6,x))-x);
@@ -386,9 +433,184 @@
     return position;
   }
 
-  function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null) {
+  function stageBeats(entries) {
+    if (!entries?.length || !beatList) return null;
+    const items = new Map();
+    for (const {beat, title, detail} of entries) {
+      const entry = document.createElement("li");
+      entry.dataset.beat = beat;
+      const label = document.createElement("strong");
+      const caption = document.createElement("span");
+      label.textContent = title;
+      caption.textContent = detail;
+      entry.append(label, caption);
+      items.set(beat, entry);
+    }
+    beatList.replaceChildren(...items.values());
+    beatList.hidden = false;
+    let active;
+    return beat => {
+      const entry = items.get(beat);
+      if (!entry || active === entry) return;
+      active?.removeAttribute("aria-current");
+      active = entry;
+      active.setAttribute("aria-current", "step");
+    };
+  }
+
+  function mapGuide(config) {
+    if (!config) return null;
+    const line = guide.querySelector(".tour-map-guide-line");
+    line.textContent = config.opening;
+    const setLine = text => { line.textContent = text; };
+    if (guidePlaces === config.places) return setLine;
+    guidePlaces = config.places;
+    const detail = guide.querySelector(".tour-place-detail");
+    const list = guide.querySelector(".tour-map-places");
+    const buttons = config.places.map(place => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = place.label;
+      button.setAttribute("aria-controls", detail.id);
+      button.setAttribute("aria-expanded", "false");
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        for (const item of buttons) item.setAttribute("aria-expanded", String(open && item === button));
+        detail.querySelector("strong").textContent = place.title;
+        detail.querySelector("p").textContent = place.description;
+        const source = detail.querySelector("a");
+        source.href = place.source[1];
+        source.title = place.source[0];
+        detail.hidden = !open;
+      });
+      return button;
+    });
+    detail.hidden = true;
+    list.replaceChildren(...buttons);
+    guide.hidden = false;
+    return setLine;
+  }
+
+  function showLocator(config, scene) {
+    if (locatorRegion !== config.region) {
+      const map = locator.querySelector("svg");
+      const outline = project => window.TERRITORY_MODERN_REFERENCE.map(({coordinates,closed}) =>
+        coordinates.map((point,i)=>(i?"L":"M")+project(point).map(value=>value.toFixed(2)).join(",")).join("")+
+        (closed?"Z":"")).join("");
+      map.replaceChildren();
+      const national = svg(map,"g",{class:"tour-locator-national"});
+      const local = svg(map,"g",{class:"tour-locator-local"});
+      const country = ([lon,lat]) => [5+(lon-73)*1.22,4+(54-lat)*1.28];
+      const [west,south,east,north] = config.region;
+      const [x,y] = country([west,north]);
+      const [right,bottom] = country([east,south]);
+      svg(national,"path",{class:"tour-locator-outline",d:outline(country)});
+      svg(national,"rect",{class:"tour-locator-frame",x,y,width:right-x,height:bottom-y,rx:1});
+
+      const region = ([lon,lat]) => [12+(lon-west)*4.4,7+(north-lat)*3.75];
+      svg(local,"path",{class:"tour-locator-outline",d:outline(region)});
+      const shifts = {luoyi:[9,4],jin:[-8,-6],chu:[-9,1],qi:[8,-3],wu:[9,-4],yue:[9,7]};
+      for (const site of config.references) {
+        const [px,py] = region(scene.places[site.place].coords);
+        const [dx,dy] = shifts[site.place];
+        const mark = svg(local,"g",{class:"tour-locator-polity","data-place":site.place,"data-tone":site.tone});
+        svg(mark,"line",{x1:px,y1:py,x2:px+dx*.64,y2:py+dy*.64});
+        svg(mark,"circle",{cx:px,cy:py,r:1.45});
+        svg(mark,"text",{x:px+dx,y:py+dy,"text-anchor":"middle","dominant-baseline":"central"}).textContent = site.name[0];
+      }
+      locatorRegion = config.region;
+    }
+    locator.hidden = false;
+  }
+
+  function springContext(scene, config) {
+    if (!config) {
+      clearContext();
+      return null;
+    }
+    if (springLayer?.config === config) return springLayer.position;
+    contextInk.replaceChildren();
+    showLocator(config,scene);
+    let currentPlaces = new Set();
+    const early = window.TERRITORY_VISUALS["pre-qin-foundations"].zones[2];
+    const core = svg(contextInk,"g",{class:"tour-spring-zones"});
+    const ref = svg(contextInk,"g",{class:"tour-spring-names"});
+    const entries = config.references.map(site => {
+      const inherited = early.find(zone=>zone.name.startsWith(site.name.slice(0,1)+" ·"));
+      const area = svg(core, inherited ? "path" : "ellipse", {class:"tour-spring-zone","data-place":site.place,
+        fill:inherited?.color || (site.place==="wu" ? "#b06037" : "#348169")});
+      const group = svg(ref,"g",{class:"tour-map-reference","data-place":site.place,"data-tone":site.tone || "context"});
+      const dot = svg(group,"circle",{r:3,class:"tour-reference-dot"});
+      const leader = svg(group,"line",{class:"tour-reference-leader"});
+      const label = svg(group,"g",{class:"tour-reference-label"});
+      const paper = svg(label,"rect",{rx:3});
+      const name = svg(label,"text",{x:7,y:15,class:"tour-reference-name"});
+      name.textContent = site.name;
+      return {site,area,inherited,group,dot,leader,paper,label,name};
+    });
+    const position = (project,width,height,occupied,marked,canvasWidth) => {
+      let cropped = false;
+      for (const {site,area,inherited,group,dot,leader,label,paper,name} of entries) {
+        const [lon,lat] = scene.places[site.place].coords;
+        const [x,y] = project([lon,lat]);
+        const active = currentPlaces.has(site.place);
+        area.classList.toggle("is-mentioned",active);
+        if (group.classList.contains("is-mentioned") !== active) labelWidths.delete(name);
+        group.classList.toggle("is-mentioned",active);
+        if (inherited) {
+          area.setAttribute("d",inherited.coordinates.map((point,i)=>(i?"L":"M")+project(point).join(",")).join("")+"Z");
+        } else {
+          const [east,north] = project([lon+.69,lat+.43]);
+          area.setAttribute("cx",x);
+          area.setAttribute("cy",y);
+          area.setAttribute("rx",Math.abs(east-x));
+          area.setAttribute("ry",Math.abs(north-y));
+        }
+        const inView = x >= 6 && x < width - 6 && y >= 5 && y < height - 18;
+        cropped ||= x <= 0 || x >= canvasWidth || y <= 0 || y >= height;
+        group.style.display = inView ? "" : "none";
+        if (!inView) continue;
+        dot.setAttribute("visibility",marked.has(site.place) ? "hidden" : "visible");
+        const text = active ? site.name : site.name[0];
+        if (name.textContent !== text) {
+          name.textContent = text;
+          labelWidths.delete(name);
+        }
+        const span = Math.ceil(labelWidth(name)) + 14;
+        const tall = 22;
+        const offsets = [[10,-tall-6],[-span-10,-tall-6],[10,9],[-span-10,9],[-span/2,-tall-24],[-span/2,22]];
+        const candidates = offsets.map(([dx,dy])=>[Math.max(7,Math.min(width-span-7,x+dx)),
+          Math.max(7,Math.min(height-tall-18,y+dy))]);
+        const placement = candidates.find(([l,t]) => !occupied.some(([ol,ot,or,ob]) =>
+          l < or && l+span > ol && t < ob && t+tall > ot));
+        label.setAttribute("visibility",placement ? "visible" : "hidden");
+        leader.setAttribute("visibility",placement ? "visible" : "hidden");
+        group.setAttribute("transform",`translate(${x} ${y})`);
+        if (!placement) continue;
+        const [left,top] = placement;
+        label.setAttribute("transform",`translate(${left-x} ${top-y})`);
+        paper.setAttribute("width",span);
+        paper.setAttribute("height",tall);
+        leader.setAttribute("x2",Math.max(left,Math.min(left+span,x))-x);
+        leader.setAttribute("y2",Math.max(top,Math.min(top+tall,y))-y);
+        occupied.push([left-3,top-2,left+span+3,top+tall+2]);
+      }
+      const mode = cropped ? "regional" : "national";
+      if (locator.dataset.mode !== mode) {
+        locator.dataset.mode = mode;
+        locator.querySelector("span").textContent = cropped ? "春秋列国方位" : "故事所在区域";
+        locator.setAttribute("aria-label",cropped ?
+          "春秋列国方位，周、晋、楚、齐、吴、越" : "以今天的地形定位故事区域");
+      }
+    };
+    position.show = ids => { currentPlaces = new Set(ids); };
+    springLayer = {config,position};
+    return position;
+  }
+
+  function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null, steer = () => {}) {
     ink.append(svgDefs);
-    for (const id of ["tour-scene-arrow","tour-march-arrow"]) {
+    for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow"]) {
       const arrow = svg(svgDefs, "marker", {
         id, viewBox: "0 0 10 10", refX: 13, refY: 5,
         markerWidth: 4, markerHeight: 4, orient: "auto",
@@ -397,8 +619,13 @@
     }
     const land = svg(ink,"g"), lines = svg(ink,"g"), points = svg(ink,"g");
     const updates = [], sites = [], captions = [];
+    const marked = new Set();
     const strongholds = new Map();
     let focus;
+    const setBeat = stageBeats(shot.stageBeats);
+    const guideLine = mapGuide(shot.mapGuide);
+    const geographic = springContext(scene,shot.contextMap);
+    geographic?.show([]);
     if (shot.caption) {
       note.textContent = shot.caption;
       note.hidden = false;
@@ -411,11 +638,19 @@
     const retirements = [];
     let next = 0;
     function apply({action,time}) {
+      setBeat?.(action.beat);
       const actionClock = () => {
         const elapsed = clock();
         return elapsed == null ? null : elapsed - time;
       };
-      if (action.type === "evidence") {
+      if (action.view) {
+        steer(action.view);
+        geographic?.show([]);
+      }
+      if (action.guidance) guideLine?.(action.guidance);
+      if (action.type === "orientation") {
+        geographic?.show(action.places);
+      } else if (action.type === "evidence") {
         const layer = action.until ? svg(points,"g") : points;
         if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
         captions.push(evidence(layer, action, scene.places[action.place], signal));
@@ -431,7 +666,10 @@
       } else if (action.type === "actor") {
         updates.push(actor(points, action, scene.places[action.place], signal));
       } else if (action.type === "light") {
-        action.places.forEach((id, index) => sites.push(place(points, scene.places[id], action, index, signal)));
+        action.places.forEach((id, index) => {
+          marked.add(id);
+          sites.push(place(points, scene.places[id], action, index, signal));
+        });
       } else if (action.type === "route" || action.type === "break") {
         const routeLayer = action.until ? svg(lines,"g") : lines;
         if (action.until) retirements.push({
@@ -483,19 +721,34 @@
       for (const update of updates) update(project,width,height);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
       const occupied = locations.map(({ xy: [x, y] }) => [x - 5, y - 5, x + 5, y + 5]);
-      focus?.(project,width,height,occupied);
-      for (const caption of captions) caption(project, width, height, occupied);
+      const rail = shot.roomForEraRail ? document.getElementById("tour-era-rail") : null;
+      const labelArea = rail ? Math.max(width * .6, width - rail.offsetWidth - 15) : width;
+      const topInset = rail && !beatList?.hidden ? beatList.offsetTop + beatList.offsetHeight + 8 : undefined;
+      let bottomInset;
+      if (rail) {
+        const origin = ink.getBoundingClientRect();
+        for (const element of [note,guide,subtitle,locator,...(beatList?.children || [])]) {
+          if (element.hidden) continue;
+          const rect = element.getBoundingClientRect();
+          if (element === subtitle && shot.mapGuide) bottomInset = rect.top - origin.top;
+          occupied.push([rect.left - origin.left - 4,rect.top - origin.top - 3,
+            rect.right - origin.left + 4,rect.bottom - origin.top + 3]);
+        }
+      }
+      focus?.(project,labelArea,height,occupied,topInset,bottomInset);
+      for (const caption of captions) caption(project,labelArea,height,occupied);
       for (const { mark, label, leader, xy: [x, y] } of locations) {
         mark.setAttribute("transform", "translate(" + x + " " + y + ")");
         if (label) {
           const visible = x >= 0 && x <= width && y >= 0 && y <= height;
-          if (visible) labelPosition(label,leader,x,y,width,height,occupied);
+          if (visible) labelPosition(label,leader,x,y,labelArea,height,occupied);
           else {
             label.setAttribute("visibility","hidden");
             leader.setAttribute("visibility","hidden");
           }
         }
       }
+      geographic?.(project,labelArea,height,occupied,marked,width);
     };
     position.advance = time => {
       const before = next;

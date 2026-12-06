@@ -42,13 +42,33 @@ export function stageView({shot, scene, story, kind}, width, height) {
   // endpoints visible in either orientation, including room for their names.
   const focus = min.map((edge, i) => (edge + max[i]) / 2);
   const cos = Math.cos(focus[1] * Math.PI / 180);
-  const ratio = Math.max(.65, width / height);
+  const rail = shot.roomForEraRail && width < 550 ? 76 : 0;
+  const ratio = Math.max(.65, (width - rail) / height);
   const chain = kind === "guide" || kind === "handoff";
   const floor = shot.lensSpan ?? (chain ? 9 : shot.physical_map ? 1.9 : 3.4);
   const span = Math.max(floor, (max[1]-min[1]) * 1.55, (max[0]-min[0]) * cos / ratio * 1.46);
   const halfLat = span / 2;
-  const halfLon = halfLat * ratio / cos;
+  const halfLon = halfLat * Math.max(.65, width / height) / cos;
+  if (rail) {
+    focus[0] += rail / width * halfLon;
+    if (sites.length > 1) focus[1] += 42 / height * halfLat;
+  }
   return {focus, zoom:1, bounds:[
     focus[0] - halfLon, focus[1] - halfLat, focus[0] + halfLon, focus[1] + halfLat,
   ]};
+}
+
+export function regionalViewport(bounds, view, width, height) {
+  const [west, south, east, north] = bounds;
+  const [lon, lat, factor] = view;
+  const centreLon = (west + east) / 2;
+  const centreLat = (north + south) / 2;
+  const cos = Math.cos(centreLat * Math.PI / 180);
+  const margin = width < 500 ? 10 : 16;
+  const scale = Math.min((width - margin * 2) / ((east - west) * cos), (height - margin * 2) / (north - south));
+  return {
+    factor,
+    x: (centreLon - lon) * scale * cos * factor / width,
+    y: (lat - centreLat) * scale * factor / height,
+  };
 }

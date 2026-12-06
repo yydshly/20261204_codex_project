@@ -1,5 +1,4 @@
-export function voicePlayer(onEnd,onError) {
-  const media=new Audio();
+export function voicePlayer(onEnd,onError,media=new Audio()) {
   const files=new Map();
   let current=null, version=0;
 

@@ -4,6 +4,9 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {runInNewContext} from "node:vm";
 import {buildSeries,frameAt,marks} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
+import {anxiBeitingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anxi-beiting-episode.mjs";
+import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
+import {wuZixuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wu-zixu-episode.mjs";
 import {themes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-themes.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -13,6 +16,10 @@ const stops=json("data/tour/tour-stops.json");
 const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
+const directedPhases={
+  [biganId]:["opening","action","action","aftermath","aftermath"],
+  [wuZixuId]:["opening","action","action","action","action","aftermath","aftermath"],
+};
 const guide={window:{}};
 for(const [,path] of read("tour-paper.html").matchAll(/<script defer src="(\.\.\/geography\/[^"]+)"/gu)){
   if(["territory-map.js","territory-embed.js"].some(name=>path.endsWith(name)))continue;
@@ -39,12 +46,20 @@ for(const unit of actual) {
   assert(marks[unit.story.mark],unit.key);
   assert(unit.frames.every(frame=>frame.shot.narration&&!/（015）/u.test(frame.shot.narration)),unit.key);
   const {frames,featureShots}=unit;
-  assert.equal(frames.length,featureShots.length+2,unit.key);
   assert.equal(frames[0].shot.phase,"opening",unit.key);
-  assert(frames.slice(1,-1).every(({shot},i)=>shot.phase==="action"&&shot.originalOrder===i),unit.key);
   const last=frames.at(-1).shot;
   assert.equal(last.phase,"aftermath",unit.key);
-  assert(last.outcome&&last.memory&&unit.story.episode.sources.length,unit.key);
+  assert(unit.story.episode.sources.length,unit.key);
+  if(directedPhases[unit.key]){
+    assert.deepEqual(frames.map(({shot})=>shot.phase),directedPhases[unit.key]);
+    assert(frames.every(({shot})=>shot.sources.length>=2&&shot.spoken.length));
+    assert(last.spoken.some(line=>line.kind==="memory"));
+  }else{
+    assert.equal(frames.length,featureShots.length+2,unit.key);
+    assert(frames.slice(1,-1).every(({shot},i)=>shot.phase==="action"&&
+      (shot.originalOrder===i || (unit.key===anxiBeitingId && shot.originalOrder===undefined && shot.sources?.length))),unit.key);
+    assert(last.outcome&&last.memory,unit.key);
+  }
   if(featureShots.length===1)assert.equal(featureShots[0].map,unit.story.map_id,unit.key);
   if(unit.story.event_place.off_map)assert(unit.frames.every(frame=>!frame.shot.camera.center),unit.key);
 }

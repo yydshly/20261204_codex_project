@@ -16,6 +16,7 @@ function periodFor(year, chapter) {
 }
 
 export function tourPeriod({chapter, story, orientation}) {
+  if (orientation?.eraLabel) return orientation.eraLabel;
   if (!story) return chapter.title;
   const frameTime = orientation?.when?.replace(/^篇目年份\s*/u, "") || "";
   if (story.evidence === "legend") return "传说流传";

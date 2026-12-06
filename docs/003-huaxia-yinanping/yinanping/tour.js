@@ -49,10 +49,16 @@
   let atlas, atlasCamera, bounds, mapView, current, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
   let overviewReferences, storyReferences;
-  let speech, visual, camera, tourPeriod, continuous = false, selectionFrame;
+  let speech, visual, camera, tourPeriod, continuous = false, selectionFrame, alignedScroll;
   let activeEra;
+  let regionalView;
   const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
+  const media = get("tour-audio");
+  const eraLayerControl = get("tour-era-layer");
+  let eraLayer = "history";
+  const audioStatus = get("tour-audio-status");
+  const volume = get("tour-volume");
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
   const eraControls = new Map();
@@ -188,6 +194,7 @@
       }
       if (onBranch && final) {
         appendLiteraryReference(sheet, storyReferences.get(story.story_id));
+        if (shot.nextTheme) controls.append(button(shot.nextTheme.label + " →", () => jump(themeSteps.get(shot.nextTheme.id))));
         controls.append(link("阅读全文 →", readLink(story)));
       }
     } else if (kind === "closing") {
@@ -196,15 +203,19 @@
         node("h2", "", opening.title), node("p", "tour-line", opening.end));
     } else {
       const intro = kind === "prologue";
-      sheet.append(node("p", "tour-step-meta", intro ? "9 个时代 · 34 个主题 · 252 篇故事" : "尾声 · 当代全图"),
+      sheet.append(node("p", "tour-step-meta", intro ? "序章 · 全史概述" : "尾声 · 当代全图"),
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
         node("p", "tour-line", shot.narration));
       if (intro) {
-        sheet.append(node("p", "tour-caption", "沿时间线向下滚动。每篇从背景讲到结局，地图随讲解移动。"));
+        sheet.append(node("p", "tour-intro-scope",
+          "主导览按时代讲 " + spine.groups.length + " 篇代表故事。全部 " + chapter.entries.length +
+          " 篇都能从地图地点或故事目录打开。"));
+        controls.append(button("从先秦读起", () => jump(chapterSteps.get("pre-qin"))));
         const serial = button("连续播放导览", playContinuously);
         serial.id = "tour-play-series";
         serial.disabled = true;
         controls.append(serial);
+        sheet.insertBefore(controls, sheet.querySelector(".tour-line"));
       } else controls.append(button("按主题回看", revisit));
     }
     if (shot.people?.length) sheet.querySelector(".tour-line").after(scenePeople(shot.people));
@@ -212,7 +223,22 @@
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id)));
     }
-    if (controls.childElementCount) sheet.append(controls);
+    if (shot.audioPreview || shot.inlinePlayback) {
+      const player = button("播放旁白", () => toggleSpeech(step));
+      player.className = "tour-story-listen";
+      player.disabled = true;
+      controls.classList.add("tour-story-audio");
+      controls.append(player);
+      if (shot.audioPreview) {
+        const standalone = link("单听音轨 ↗", shot.audioPreview);
+        standalone.target = "_blank";
+        standalone.rel = "noopener";
+        standalone.className = "tour-story-audio-link";
+        controls.append(standalone);
+      }
+      sheet.querySelector(".tour-line").before(controls);
+    }
+    if (controls.childElementCount && !controls.parentNode) sheet.append(controls);
     if (shot.sources?.length) {
       const sources = node("details","tour-reading-sources");
       sources.append(node("summary","","史料与地望"));
@@ -288,12 +314,32 @@
     return list;
   }
 
-  function createReading(chapters) {
+  function overviewTimeline(chapters, openings) {
+    const overview = node("section", "tour-overview");
+    overview.setAttribute("aria-labelledby", "tour-overview-title");
+    const heading = node("h3", "", "沿时间线读九个时代");
+    heading.id = "tour-overview-title";
+    const list = node("ol", "tour-overview-list");
+    for (const chapter of chapters.filter(entry => entry.eras)) {
+      const row = node("li");
+      const control = button("", () => jump(chapterSteps.get(chapter.id)));
+      const header = node("span", "tour-overview-era");
+      header.append(node("strong", "", chapter.title), node("span", "", chapter.years));
+      control.append(header, node("span", "tour-overview-preview", openings[chapter.id].preview));
+      row.append(control);
+      list.append(row);
+    }
+    overview.append(heading, list);
+    return overview;
+  }
+
+  function createReading(chapters, openings) {
     mainReading = node("div", "tour-document");
     branchReading = node("div", "tour-branch");
     branchReading.hidden = true;
     reading.append(mainReading, branchReading);
     steps.push(...appendReading(spine.frames, mainReading));
+    steps[0].sheet.append(overviewTimeline(chapters, openings));
     steps.forEach((step, index) => {
       if (!chapterSteps.has(step.chapter.id)) chapterSteps.set(step.chapter.id, step);
       if (step.kind === "guide") themeSteps.set(step.group.id, step);
@@ -356,7 +402,7 @@
   }
 
   function makeMark(story, place, edge) {
-    const kind = edge ? "edge" : story.evidence === "legend" ? "legend" : "point";
+    const kind = edge ? "edge" : story.evidence === "legend" ? "legend" : story.evidence === "literature" ? "literature" : "point";
     const g = svgNode("g", {
       class: "tour-marker", "data-story": story.story_id, "data-kind": kind,
       tabindex: "0", role: "button", "aria-label": place.name + " · " + story.intro,
@@ -468,6 +514,23 @@
     stopPreview();
   }
 
+  const traditional = story => ["legend","literature"].includes(story.evidence);
+
+  function eraEntries(chapter, show) {
+    eraLayerControl.hidden = !show;
+    if (!show) return [];
+    const history = chapter.entries.filter(story => !traditional(story));
+    const tradition = chapter.entries.filter(traditional);
+    for (const tab of eraLayerControl.querySelectorAll("button")) {
+      const isHistory = tab.dataset.eraLayer === "history";
+      const count = isHistory ? history.length : tradition.length;
+      tab.textContent = (isHistory ? "史事 " : "传说与文学 ") + count;
+      tab.hidden = !count;
+      tab.setAttribute("aria-pressed", String(eraLayer === tab.dataset.eraLayer));
+    }
+    return eraLayer === "tradition" ? tradition : history;
+  }
+
   function markCurrent(story) {
     currentMarker?.classList.remove("is-current");
     currentMarker = story ? markers.get(story.story_id)?.element : null;
@@ -488,7 +551,7 @@
   }
 
   async function placeMap(id, signal, options = {}) {
-    const key = JSON.stringify([id, options.edition, options.segment, options.bounds, options.focus, options.zoom]);
+    const key = JSON.stringify([id, options.edition, options.segment, options.bounds, options.focus, options.zoom, options.regional]);
     if (mapView !== key) {
       const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
       if (!result || signal.aborted) return;
@@ -509,6 +572,48 @@
     heading.textContent = area || (id === "today" ? "当代全图" : period || "");
     heading.title = [current?.orientation?.when, period].filter(Boolean).join(" · ");
     requestPosition();
+  }
+
+  function regionalCamera(config, signal) {
+    if (regionalView?.id !== config.id || regionalView.atlas !== atlas) {
+      regionalView = {id:config.id, atlas, bounds:config.bounds};
+      apply(config.start);
+    }
+    const state = regionalView;
+    let flight;
+    function apply(view) {
+      regionalView.view = view;
+      positionRegionalView();
+    }
+    function steer(to, now) {
+      if (reducedMotion.matches) {
+        apply(to);
+        return;
+      }
+      if (state.view.every((value, i) => Math.abs(value - to[i]) < .001)) return;
+      flight = {from:state.view, to, start:now, painted:now};
+    }
+    steer(config.start, performance.now());
+    return {
+      steer,
+      advance(now) {
+        if (!flight || signal.aborted || regionalView !== state || now - flight.painted < 28) return;
+        const fraction = reducedMotion.matches ? 1 : Math.min(1, (now - flight.start) / 1450);
+        const mix = fraction ** 2 * (3 - 2 * fraction);
+        apply(flight.from.map((start, i) => start + (flight.to[i] - start) * mix));
+        flight.painted = now;
+        if (fraction === 1) flight = null;
+      },
+      moving: () => Boolean(flight),
+    };
+  }
+
+  function positionRegionalView() {
+    if (!regionalView) return;
+    const {clientWidth:width,clientHeight:height} = overlay;
+    if (!width || !height) return;
+    const {bounds, view} = regionalView;
+    window.setTerritoryViewport(regionalView.atlas, camera.regionalViewport(bounds, view, width, height), true);
   }
 
   function easeMap(previous, signal) {
@@ -579,9 +684,13 @@
     const view = camera.stageView({shot, scene, story, kind}, overlay.clientWidth, overlay.clientHeight);
     if (speech?.active()) expanded.delete(chapter.id);
     const overview = expanded.has(chapter.id);
+    const region = overview ? null : shot.regionalCamera;
+    if (!region) regionalView = null;
     current?.sheet.removeAttribute("data-active");
+    if (current !== step) audioStatus.hidden = true;
     current = step;
     updateListen();
+    if (speech && !speech.active() && step.case?.steps[0].shot.audioPreview) speech.warm(step).catch(() => {});
     sheet.dataset.ready = "false";
     sheet.dataset.active = "true";
     stage.dataset.mode = kind;
@@ -589,29 +698,34 @@
     stage.dataset.physicalMap = String(!overview && Boolean(shot?.physical_map));
     stage.dataset.overview = String(overview);
     allStories.hidden = !chapter.eras;
+    allStories.textContent = overview ? "返回讲解" : "时代总图";
     allStories.setAttribute("aria-pressed", String(overview));
+    const overviewStories = eraEntries(chapter,overview);
     positionScene = null;
-    scenes.clear();
+    scenes.clear(Boolean(region));
     resetMarkers();
     delete stage.dataset.focus;
     updateTimeline(step);
     updateEraRail(step);
     const map = shot?.map || story?.map_id || (kind === "closing" ? chapter.maps.at(-1) : chapter.lead_in_map || chapter.maps[0]);
-    const lens = overview ? {} : view;
-    const previousCamera = manual && !reducedMotion.matches ? atlasCamera?.getCTM() : null;
+    const lens = overview ? (chapter.id === "pre-qin" ? {bounds:[101.5,23.4,127,42.4]} : {}) :
+      region ? {bounds:region.bounds, regional:region.id} : view;
+    const previousCamera = !region && manual && !reducedMotion.matches ? atlasCamera?.getCTM() : null;
     await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment, instant:manual,
       fade: !shot.actions?.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
+    const tracking = region && regionalCamera(region, signal);
     deconflictLabels(overview ? null : shot, scene);
     if (chapter.eras) {
-      const entries = overview ? chapter.entries : shot.showStoryMarkers === false ? [] : (step.group?.stories || chapter.entries);
+      const entries = overview ? overviewStories : shot.showStoryMarkers === false ? [] : (step.group?.stories || chapter.entries);
       entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (story) markCurrent(story);
       if (scene && !overview) {
         const cues = speech?.isCurrent(step) ? speech.recording(step)?.cues : null;
         positionScene = scenes.render(scene, {...shot, lens}, story, atlas, signal,
-          action => visual.cueStart(action, cues), () => speech?.elapsed(step));
+          action => visual.cueStart(action, cues), () => speech?.elapsed(step),
+          target => tracking?.steer(target, performance.now()));
       }
       requestPosition();
     } else {
@@ -649,13 +763,14 @@
       if (signal.aborted) return;
       const played = speech?.elapsed(step);
       const elapsed = played ?? (reducedMotion.matches ? Infinity : now - start);
+      tracking?.advance(now);
       if (positionScene?.advance(elapsed)) requestPosition();
       const cutAt = played != null && change ? Math.min(change.end, change.start + (shot.cutOffset || 0)) : shot.cutAfter ?? 1100;
       if (!changed && hasCut && elapsed >= cutAt) {
         changed = true;
         changeMap().catch(error => { if (!signal.aborted) console.error(error); });
       }
-      if (positionScene?.pending() || (hasCut && !changed)) requestAnimationFrame(advance);
+      if (positionScene?.pending() || tracking?.moving() || (hasCut && !changed)) requestAnimationFrame(advance);
     }
     requestAnimationFrame(advance);
   }
@@ -685,7 +800,7 @@
       entry?.control.setAttribute("aria-current", "step");
     }
     if (!entry) return;
-    const label = step.story ? tourPeriod(step) : "";
+    const label = step.story || step.orientation?.eraLabel ? tourPeriod(step) : "";
     const detail = label === entry.label ? "" : label;
     if (entry.period.textContent !== detail) entry.period.textContent = detail;
     entry.period.hidden = !detail;
@@ -728,7 +843,9 @@
 
   function selectStep() {
     selectionFrame = 0;
-    if (modal.open) return;
+    const aligned = alignedScroll;
+    alignedScroll = undefined;
+    if (modal.open || (aligned !== undefined && Math.abs(scrollY - aligned) < 2)) return;
     const visible = branch?.steps || steps;
     const threshold = readingTop() + 32;
     // Each story stays in normal document flow, so its frames can be found in scroll order.
@@ -752,7 +869,10 @@
 
   function reveal(step, focus = false, manual = false) {
     const target = Math.max(0, window.scrollY + stepTop(step) - readingTop());
-    if (Math.abs(window.scrollY - target) > 1) window.scrollTo({top:target, behavior:"instant"});
+    if (Math.abs(window.scrollY - target) > 1) {
+      window.scrollTo({top:target, behavior:"instant"});
+      alignedScroll = window.scrollY;
+    }
     if (focus) {
       const heading = step.sheet.querySelector("h2, h3, .tour-context-labels") || step.sheet;
       heading.tabIndex = -1;
@@ -901,6 +1021,7 @@
     if (branch) leaveStory(steps[0]);
     continuous = true;
     hint.hidden = true;
+    audioStatus.hidden = true;
     speech.start(steps, steps[0]);
   }
 
@@ -908,8 +1029,19 @@
     if (speech?.active()) speech.pause();
     const id = current.chapter.id;
     if (expanded.has(id)) expanded.delete(id);
-    else expanded.add(id);
+    else {
+      eraLayer = "history";
+      expanded.add(id);
+    }
     activate(current);
+  });
+  eraLayerControl.addEventListener("click", event => {
+    const layer = event.target.closest("button")?.dataset.eraLayer;
+    if (!layer || eraLayer === layer || !expanded.has(current.chapter.id)) return;
+    eraLayer = layer;
+    resetMarkers();
+    eraEntries(current.chapter,true).forEach(story => addStory(story));
+    if (current.story) markCurrent(current.story);
   });
 
   overlay.addEventListener("click", event => {
@@ -945,44 +1077,74 @@
   get("tour-contents").addEventListener("click", () => contents());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
 
-  listen.addEventListener("click", () => {
-    if (!current || !speech) return;
-    if (speech.active()) speech.pause();
-    else {
-      hint.hidden = true;
-      speech.start(continuous ? steps : storySteps(current), current, true);
+  function toggleSpeech(start = current) {
+    if (!start || !speech) return;
+    if (speech.active() && current?.case === start.case) {
+      speech.pause();
+      return;
     }
+    hint.hidden = true;
+    audioStatus.hidden = true;
+    if (start !== current) continuous = false;
+    speech.start(continuous ? steps : storySteps(start), start, true);
+  }
+
+  listen.addEventListener("click", () => toggleSpeech());
+  volume.addEventListener("input", () => {
+    media.volume = volume.valueAsNumber / 100;
+    media.muted = media.volume === 0;
+    get("tour-volume-value").value = volume.value + "%";
   });
 
   function updateListen() {
     if (!current || !speech) return;
     const playing = speech.active();
+    const loading = speech.loading();
     const available = speech.recording(current);
     const original = current.onBranch && !speech.complete(current);
     listen.disabled = !playing && !available;
-    listen.textContent = playing ? (continuous ? "暂停连播" : "暂停讲解") : !available ? "本镜配音待补" :
+    listen.textContent = loading ? "加载声音…" : playing ? (continuous ? "暂停连播" : "暂停讲解") : !available ? "本镜配音待补" :
       continuous ? "继续连播" :
       original ? "播放已有旁白" : current.group ? "播放本故事" : "播放讲解";
     listen.setAttribute("aria-pressed", String(playing));
+    listen.toggleAttribute("data-loading", loading);
+    for (const player of reading.querySelectorAll(".tour-story-listen")) {
+      const active = player.closest(".tour-case") === current.case?.article;
+      player.disabled = active && !playing && !available;
+      player.textContent = active && loading ? "加载声音…" : active && playing ? "暂停旁白" : "播放旁白";
+      player.setAttribute("aria-pressed", String(active && playing));
+    }
   }
 
   function enableSpeech(create) {
     Promise.all(["spine-voice","voice","episode-voice"].map(folder =>
-      request("overview/"+folder+"/manifest.json","json")))
+      request("overview/"+folder+"/manifest.json?v=spring-context","json")))
       .then(([main, branches, complete]) => {
         speech = create({main,branches,complete}, {
+          media,
           onFrame: step => reveal(step),
           onCue: cue => {
             subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
             subtitle.hidden = !cue;
+            if (regionalView) requestPosition();
           },
           onState: updateListen,
           onError: error => {
-            hint.hidden = false;
-            hint.textContent = "讲解音频暂时无法播放。" + (error?.message || "");
+            audioStatus.textContent = error?.name === "NotAllowedError"
+              ? "浏览器未允许出声，请再点一次播放。"
+              : "音轨暂时无法播放，请重试。";
+            const backup = current?.case?.steps[0].shot.audioPreview;
+            if (backup) {
+              const direct = link("单听音轨 ↗", backup);
+              direct.target = "_blank";
+              direct.rel = "noopener";
+              audioStatus.append(direct);
+            }
+            audioStatus.hidden = false;
           },
         });
         get("tour-play-series").disabled = false;
+        if (current?.case?.steps[0].shot.audioPreview) speech.warm(current).catch(() => {});
         updateListen();
       }).catch(() => {
         listen.textContent = "讲解音频未载入";
@@ -994,8 +1156,8 @@
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
     import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
-    import("./overview/guide-speech.mjs"), import("./overview/spine-camera.mjs"),
-    import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=rail"),
+    import("./overview/guide-speech.mjs?v=wu-zixu"), import("./overview/spine-camera.mjs?v=wu-map-flow"),
+    import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"),
   ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera, literary, periods]) => {
       visual = visuals;
       camera = mapCamera;
@@ -1010,13 +1172,16 @@
       const archive = Object.entries(catalog).map(([record, entry]) => ({record, ...entry}));
       const chapters = buildTour(definition, stories, archive);
       chapters.forEach(chapter => chapterIndex.set(chapter.id, chapter));
-      createReading(chapters);
+      createReading(chapters, script.openings);
       addEventListener("scroll", queueSelection, {passive:true});
       addEventListener("resize", queueSelection);
       hint.hidden = true;
       get("tour-contents").disabled = false;
       enableSpeech(audio.guideSpeech);
-      new ResizeObserver(requestPosition).observe(overlay);
+      new ResizeObserver(() => {
+        positionRegionalView();
+        requestPosition();
+      }).observe(overlay);
       document.fonts?.addEventListener("loadingdone", requestPosition);
       const story = query.get("story");
       const theme = themeSteps.get(query.get("theme"));
