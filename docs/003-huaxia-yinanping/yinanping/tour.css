@@ -186,6 +186,42 @@
 .tour-memory-title { margin-top: 12px; color: #754927; font: 700 .8rem/1.4 var(--sans); }
 .tour-memory { margin-top: 6px; color: #4f5140; font: .99rem/1.55 var(--serif); }
 .tour-step :is(h2,h3):focus { outline: none; }
+.tour-intro-scope {
+  margin-top: 12px;
+  color: #475a50;
+  font-size: .88rem; line-height: 1.55;
+}
+#prologue .tour-line { text-wrap: pretty; }
+#prologue .tour-scene-controls { margin-block: 10px 14px; }
+#prologue button {
+  scroll-margin-block: var(--tour-reading-top) var(--tour-timeline);
+}
+#prologue .tour-scene-controls button:first-child {
+  background: var(--tour-forest); color: var(--tour-paper);
+}
+.tour-overview {
+  margin-top: 26px;
+  border-top: 1px solid #cad1c4;
+}
+.tour-overview h3 {
+  margin-block: 14px 8px;
+  color: var(--tour-forest); font-size: 1.06rem;
+}
+.tour-overview-list { margin: 0; padding: 0; list-style: none; }
+.tour-overview-list button {
+  width: 100%; min-height: 44px;
+  padding: 9px 8px 9px 10px;
+  border-bottom: 1px solid #d8dacd;
+  text-align: left;
+}
+.tour-overview-list button:is(:hover, :focus-visible) { background: #e5ebe0; }
+.tour-overview-era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 10px;
+  margin-bottom: 3px;
+  color: var(--tour-forest); font-size: .91rem;
+}
+.tour-overview-era span { font-size: .75rem; color: #695441; }
+.tour-overview-preview { display: block; color: #475a50; font-size: .86rem; line-height: 1.5; }
 .tour-caption { margin-top: 5px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .tour-background { margin-top: 9px; display: grid; gap: 3px; }
 .tour-background details { min-width: 0; font-size: .87rem; line-height: 1.43; }

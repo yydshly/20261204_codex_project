@@ -8,7 +8,7 @@ import {spineLines} from "../../../docs/003-huaxia-yinanping/yinanping/overview/
 import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-visuals.mjs";
 import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
-import {returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
+import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
 import {references,overviewReferences,storyReferences} from "../../../docs/003-huaxia-yinanping/yinanping/overview/literary-references.mjs";
 
@@ -195,7 +195,13 @@ for(const [width,height] of [[390,425],[1120,850]]){
   assert.deepEqual(orientShot({shot:close.shot,scene:close.shot.scene,story:close.unit.story,order:3}),
     {when:"与长安隔绝期间",area:"伊州 · 北庭 · 安西"});
 }
-const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
+const eras=spine.chapters.filter(item=>item.eras);
+assert.deepEqual(Object.keys(openings),eras.map(chapter=>chapter.id));
+assert(eras.every(chapter=>openings[chapter.id].preview?.trim()),"九个时代都需要速览");
+const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"",
+  "主导览按时代讲 "+spine.groups.length+" 篇代表故事。全部 "+spine.forStory.size+" 篇都能从地图地点或故事目录打开。","",
+  "### 沿时间线读九个时代","",
+  ...eras.map(chapter=>"- **"+chapter.title+"**（"+chapter.years+"）"+openings[chapter.id].preview),""];
 const peopleLines=(shot,indent="")=>(shot.people || []).map(({name,role,summary})=>indent+"- **"+name+"**（"+role+"）"+summary);
 const peopleSources=(shot,indent="")=>shot.peopleNarration?shot.sources.map(([title,url])=>indent+"  ["+title+"]("+url+")"):[];
 for(const chapter of spine.chapters.filter(item=>item.eras)){

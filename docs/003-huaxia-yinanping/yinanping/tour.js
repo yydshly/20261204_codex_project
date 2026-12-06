@@ -196,15 +196,19 @@
         node("h2", "", opening.title), node("p", "tour-line", opening.end));
     } else {
       const intro = kind === "prologue";
-      sheet.append(node("p", "tour-step-meta", intro ? "9 个时代 · 34 个主题 · 252 篇故事" : "尾声 · 当代全图"),
+      sheet.append(node("p", "tour-step-meta", intro ? "序章 · 全史概述" : "尾声 · 当代全图"),
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
         node("p", "tour-line", shot.narration));
       if (intro) {
-        sheet.append(node("p", "tour-caption", "沿时间线向下滚动。每篇从背景讲到结局，地图随讲解移动。"));
+        sheet.append(node("p", "tour-intro-scope",
+          "主导览按时代讲 " + spine.groups.length + " 篇代表故事。全部 " + chapter.entries.length +
+          " 篇都能从地图地点或故事目录打开。"));
+        controls.append(button("从先秦读起", () => jump(chapterSteps.get("pre-qin"))));
         const serial = button("连续播放导览", playContinuously);
         serial.id = "tour-play-series";
         serial.disabled = true;
         controls.append(serial);
+        sheet.insertBefore(controls, sheet.querySelector(".tour-line"));
       } else controls.append(button("按主题回看", revisit));
     }
     if (shot.people?.length) sheet.querySelector(".tour-line").after(scenePeople(shot.people));
@@ -212,7 +216,7 @@
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id)));
     }
-    if (controls.childElementCount) sheet.append(controls);
+    if (controls.childElementCount && !controls.parentNode) sheet.append(controls);
     if (shot.sources?.length) {
       const sources = node("details","tour-reading-sources");
       sources.append(node("summary","","史料与地望"));
@@ -288,12 +292,32 @@
     return list;
   }
 
-  function createReading(chapters) {
+  function overviewTimeline(chapters, openings) {
+    const overview = node("section", "tour-overview");
+    overview.setAttribute("aria-labelledby", "tour-overview-title");
+    const heading = node("h3", "", "沿时间线读九个时代");
+    heading.id = "tour-overview-title";
+    const list = node("ol", "tour-overview-list");
+    for (const chapter of chapters.filter(entry => entry.eras)) {
+      const row = node("li");
+      const control = button("", () => jump(chapterSteps.get(chapter.id)));
+      const header = node("span", "tour-overview-era");
+      header.append(node("strong", "", chapter.title), node("span", "", chapter.years));
+      control.append(header, node("span", "tour-overview-preview", openings[chapter.id].preview));
+      row.append(control);
+      list.append(row);
+    }
+    overview.append(heading, list);
+    return overview;
+  }
+
+  function createReading(chapters, openings) {
     mainReading = node("div", "tour-document");
     branchReading = node("div", "tour-branch");
     branchReading.hidden = true;
     reading.append(mainReading, branchReading);
     steps.push(...appendReading(spine.frames, mainReading));
+    steps[0].sheet.append(overviewTimeline(chapters, openings));
     steps.forEach((step, index) => {
       if (!chapterSteps.has(step.chapter.id)) chapterSteps.set(step.chapter.id, step);
       if (step.kind === "guide") themeSteps.set(step.group.id, step);
@@ -1010,7 +1034,7 @@
       const archive = Object.entries(catalog).map(([record, entry]) => ({record, ...entry}));
       const chapters = buildTour(definition, stories, archive);
       chapters.forEach(chapter => chapterIndex.set(chapter.id, chapter));
-      createReading(chapters);
+      createReading(chapters, script.openings);
       addEventListener("scroll", queueSelection, {passive:true});
       addEventListener("resize", queueSelection);
       hint.hidden = true;
