@@ -179,7 +179,7 @@
         node("h2", "", intro ? "沿地图看三千年" : "循迹至今"),
         node("p", "tour-line", shot.narration));
       if (intro) {
-        sheet.append(node("p", "tour-caption", "先选一个故事，顺着背景、经过和结局读下去。也可以从这里连续听完整导览。"));
+        sheet.append(node("p", "tour-caption", "选一个故事，用滚轮顺着背景、经过和结局读下去。也可以从这里连续听完整导览。"));
         const serial = button("连续播放导览", playContinuously);
         serial.id = "tour-play-series";
         serial.disabled = true;
@@ -619,11 +619,51 @@
     activate(next);
   }
 
-  function move(step) {
+  function move(step, focus = true) {
     if (speech?.active()) speech.pause();
     continuous = false;
-    reveal(step, true);
+    if (focus) wheelGesture = undefined;
+    reveal(step, focus);
   }
+
+  let wheelGesture;
+  reading.closest(".tour-layout").addEventListener("wheel", event => {
+    if (!current?.group || modal.open || event.defaultPrevented || event.ctrlKey || event.shiftKey) return;
+    const mode = event.deltaMode;
+    const {deltaX, deltaY, target, timeStamp} = event;
+    if (Math.abs(deltaY) <= Math.abs(deltaX) || target.closest(".tour-popover, input, select, textarea, [contenteditable]")) return;
+    const onMap = Boolean(target.closest(".tour-canvas"));
+    if (!onMap && !reading.contains(target)) return;
+
+    const direction = Math.sign(deltaY);
+    if (!wheelGesture || timeStamp - wheelGesture.last > 180 || direction !== wheelGesture.direction) {
+      wheelGesture = {direction, last: timeStamp, distance: 0, reading: false, advanced: false};
+    }
+    const gesture = wheelGesture;
+    gesture.last = timeStamp;
+    if (gesture.advanced) {
+      event.preventDefault();
+      return;
+    }
+
+    const {scrollTop, scrollHeight, clientHeight} = document.scrollingElement;
+    const canScroll = direction > 0 ? scrollTop + clientHeight < scrollHeight - 2 : scrollTop > 2;
+    if (!onMap && canScroll) {
+      gesture.reading = true;
+      return;
+    }
+    // Momentum from reading to the edge belongs to the same gesture.
+    if (gesture.reading || current.sheet.dataset.ready !== "true") return;
+
+    const scope = storySteps(current);
+    const next = scope[scope.indexOf(current) + direction];
+    if (!next || !event.cancelable) return;
+    event.preventDefault();
+    gesture.distance += Math.abs(deltaY) * (mode === 1 ? 16 : mode === 2 ? clientHeight : 1);
+    if (gesture.distance < 42) return;
+    gesture.advanced = true;
+    move(next, false);
+  }, {passive:false});
 
   function dialog(title, ...children) {
     if (speech?.active()) speech.pause();
