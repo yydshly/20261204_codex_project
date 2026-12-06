@@ -11,6 +11,7 @@ import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping
 import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
 import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
 import {wuZixuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wu-zixu-episode.mjs";
+import {shangYangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/shang-yang-episode.mjs";
 import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
 import {references,overviewReferences,storyReferences} from "../../../docs/003-huaxia-yinanping/yinanping/overview/literary-references.mjs";
 
@@ -37,7 +38,7 @@ for(const [,path] of load("tour.html").matchAll(/<script defer src="(\.\.\/geogr
   runInNewContext(load(path),scope,{filename:path});
 }
 const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>section.cues).map(cue=>[cue.id,cue]));
-assert.equal(spine.groups.length,34);
+assert.equal(spine.groups.length,35);
 assert.equal(spine.forStory.size,252);
 assert.deepEqual(spine.groups.flatMap(group=>group.stories.map(story=>story.story_id)),stops.map(stop=>stop.story_id));
 assert.equal(storyReferences.size,references.filter(note=>note.story).length,"故事短注重复");
@@ -62,9 +63,9 @@ for(const group of spine.groups){
   assert.deepEqual([map.kind,feature.kind,back.kind],["guide","feature","handoff"]);
   assert([map,feature,back].every(unit=>unit.group===group));
   assert(group.narrative.question.endsWith("？")&&group.narrative.lead&&group.narrative.outcome&&group.link,group.id);
-  if(group.id===biganId||group.story===wuZixuId)assert.equal(spineLines(map.frames[0])[0].kind,"context",group.id);
+  if([biganId,wuZixuId,shangYangId].includes(group.story))assert.equal(spineLines(map.frames[0])[0].kind,"context",group.id);
   else assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
-  assert.equal(spineLines(back.frames[0])[0].kind,group.story===wuZixuId?"memory":"resolution",group.id);
+  assert.equal(spineLines(back.frames[0])[0].kind,[wuZixuId,shangYangId].includes(group.story)?"memory":"resolution",group.id);
   assert([...feature.frames,...back.frames].some(frame=>spineLines(frame).some(cue=>cue.kind==="memory")),group.id);
   assert(Object.values(group.context).every(Boolean),group.id);
   assert.equal(map.dots.length,group.stories.length);
@@ -152,6 +153,83 @@ for(const frame of wuBranch){
       assert(action.approximate&&action.arrow&&action.traveler&&action.travelMs,shot.heading);
       assert(cueStart(action,record.cues)+action.travelMs<=record.length,action.cue);
     }
+  }
+}
+const shangGroup=spine.forStory.get(shangYangId);
+const shangBranch=storyBranch(library,spine,shangYangId).frames;
+const shangFeature=spine.units[shangGroup.entry.index+1];
+const shangMain=[shangGroup.entry.frames[0],...shangFeature.frames,shangGroup.handoff.frames[0]];
+assert.equal(shangBranch.length,7);
+assert.deepEqual(shangMain.map(frame=>frame.shot),shangBranch.map(frame=>frame.shot));
+assert.equal(spine.units[shangGroup.handoff.index+1].group.story,"emotion-v4-li-mu");
+const shangOpening=shangBranch[0].shot;
+const {references:shangReferences,territories:shangTerritories}=shangOpening.contextMap;
+assert.equal(shangReferences.filter(({earlierShape})=>!earlierShape).length,8);
+function inTerritory(rings,[x,y]) {
+  let inside=false;
+  for(const ring of rings) {
+    for(let i=1;i<ring.length;i++) {
+      const [a,b]=ring[i-1];
+      const [c,d]=ring[i];
+      if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a) inside=!inside;
+    }
+  }
+  return inside;
+}
+for(const {place,earlierShape} of shangReferences) {
+  const rings=earlierShape ? scope.window.TERRITORY_SHAPES[earlierShape.year].find(({id})=>id===earlierShape.id).rings :
+    shangTerritories[place];
+  assert(rings?.length,place);
+  for(const ring of rings) assert.deepEqual([...ring[0]],[...ring.at(-1)],place);
+  assert(inTerritory(rings,shangOpening.scene.places[place].coords),place);
+}
+assert.deepEqual(shangOpening.initialTerritories,["jin"]);
+const contextSequence=shangOpening.actions.filter(action=>action.type==="territory-context");
+assert.deepEqual(contextSequence.map(action=>action.places),[["han"],["han","zhao"],["han","zhao","wei"],undefined]);
+assert(contextSequence.slice(0,3).every(action=>action.outline==="jin"&&action.cue==="分别建立韩"));
+for(const place of ["yong","yueyang","xianyang"]) {
+  assert(inTerritory(shangTerritories.qin,shangOpening.scene.places[place].coords),place);
+}
+assert(!inTerritory(shangTerritories.qin,shangOpening.scene.places.hexi.coords),"河西争地须单独标记");
+assert(!inTerritory(shangTerritories.qin,[104.07,30.67]),"商鞅时期的秦不含后来的蜀地");
+const [riverGuide,westBank]=shangOpening.actions.filter(action=>action.type==="river-feature");
+assert.equal(riverGuide.place,"yellowRiver");
+assert.equal(westBank.place,"hexi");
+const [riverWest,riverSouth,riverEast,riverNorth]=westBank.bounds;
+const riverPath=scope.window.GEO_BASE.rivers.find(({name,path})=>name===westBank.river&&
+  path.some(([lon,lat])=>lon>=riverWest&&lon<=riverEast&&lat>=riverSouth&&lat<=riverNorth)).path;
+const [bankX,bankY]=shangOpening.scene.places.hexi.coords;
+const bankSegment=riverPath.findIndex(([lon,lat],i)=>lon>=riverWest&&lon<=riverEast&&lat>=bankY&&riverPath[i+1]?.[1]<bankY);
+assert(bankSegment>=0);
+const [[startX,startY],[endX,endY]]=riverPath.slice(bankSegment,bankSegment+2);
+const riverX=startX+(endX-startX)*(bankY-startY)/(endY-startY);
+assert(bankX<riverX&&bankX>riverX-westBank.westBank,"河西标点须落在黄河西岸示意带内");
+assert(shangBranch[4].shot.actions.some(action=>action.type==="river-feature"&&action.place==="hexi"));
+assert(shangBranch[2].shot.actions.some(action=>action.type==="local-passage"&&action.place==="yueyang"));
+for(const [frames,timing] of [[shangMain,audio],[shangBranch,episodeAudio]]) {
+  let previous;
+  for(const frame of frames) {
+    const shot=frame.shot;
+    const row=timing.shots.get(voiceKey(frame.unit.key,frame.order));
+    assert.equal(shot.map,"jin-after");
+    assert(shot.physical_map&&shot.contextMap.replaceTerritories,"商鞅各幕须隐藏有误的旧年图疆界");
+    assert.strictEqual(shot.contextMap,shangBranch[0].shot.contextMap);
+    assert.deepEqual(row.cues.map(({text,kind})=>({text,kind})),shot.spoken);
+    if(previous) {
+      assert.strictEqual(previous.track,row.track);
+      assert.equal(previous.start+previous.length,row.start);
+    }
+    for(const action of shot.actions) {
+      const cue=row.cues.find(item=>item.text.includes(action.cue));
+      assert(cue,action.cue);
+      assert(cueStart(action,row.cues)<cue.end,action.cue);
+      if(action.type==="route")assert(cueStart(action,row.cues)+action.travelMs<=row.length,action.cue);
+    }
+    if(shot===shangOpening){
+      const cuts=contextSequence.map(action=>cueStart(action,row.cues));
+      assert(cuts.every((at,i)=>i===0||at>cuts[i-1]),"晋国图与三国色块按旁白依次推进");
+    }
+    previous=row;
   }
 }
 const bigan=spine.groups[0];
@@ -291,7 +369,7 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
-    const directed=group.id===biganId||group.story===wuZixuId;
+    const directed=[biganId,wuZixuId,shangYangId].includes(group.story);
     const entry=group.entry.frames[0];
     const followup=directed
       ? ["**转入下一篇**　"+recordedText(group.handoff.frames[0]),...sourceLines(group.handoff.frames[0].shot)]
@@ -323,4 +401,4 @@ const manuscript=guide.join("\n");
 const target=new URL("guide-script.md",import.meta.url);
 if(process.argv.includes("--write-guide"))writeFileSync(target,manuscript);
 else assert(readFileSync(target,"utf8").replace(/\r\n/gu,"\n")===manuscript,"讲述稿需要刷新");
-console.log("地图主线校验通过：9 个时代、34 个主题、"+spine.frames.length+" 个讲述画面、252 条故事支线。");
+console.log("地图主线校验通过：9 个时代、"+spine.groups.length+" 个主题、"+spine.frames.length+" 个讲述画面、252 条故事支线。");

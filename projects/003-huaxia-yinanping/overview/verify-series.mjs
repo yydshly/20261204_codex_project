@@ -7,6 +7,7 @@ import {buildSeries,frameAt,marks} from "../../../docs/003-huaxia-yinanping/yina
 import {anxiBeitingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anxi-beiting-episode.mjs";
 import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
 import {wuZixuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wu-zixu-episode.mjs";
+import {shangYangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/shang-yang-episode.mjs";
 import {themes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-themes.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -19,6 +20,7 @@ const catalog=json("overview/catalog.json");
 const directedPhases={
   [biganId]:["opening","action","action","aftermath","aftermath"],
   [wuZixuId]:["opening","action","action","action","action","aftermath","aftermath"],
+  [shangYangId]:["opening","action","action","action","action","action","aftermath"],
 };
 const guide={window:{}};
 for(const [,path] of read("tour-paper.html").matchAll(/<script defer src="(\.\.\/geography\/[^"]+)"/gu)){

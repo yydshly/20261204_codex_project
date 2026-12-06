@@ -30,6 +30,7 @@
   const basemap = get("tour-basemap");
   const stage = basemap.closest(".tour-stage");
   const mapLayers = get("tour-map-layers");
+  const mapToolbar = get("tour-map-controls");
   const overlay = get("tour-marks");
   const inset = get("tour-inset");
   const popover = get("tour-popover");
@@ -51,7 +52,7 @@
   let overviewReferences, storyReferences;
   let speech, visual, camera, tourPeriod, continuous = false, selectionFrame, alignedScroll;
   let activeEra;
-  let regionalView;
+  let regionalView, viewportControls;
   const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
   const media = get("tour-audio");
@@ -552,7 +553,8 @@
 
   async function placeMap(id, signal, options = {}) {
     const key = JSON.stringify([id, options.edition, options.segment, options.bounds, options.focus, options.zoom, options.regional]);
-    if (mapView !== key) {
+    const changed = mapView !== key;
+    if (changed) {
       const result = await window.drawTerritoryEmbed(id, basemap, { ...options, signal });
       if (!result || signal.aborted) return;
       mapView = key;
@@ -572,18 +574,18 @@
     heading.textContent = area || (id === "today" ? "当代全图" : period || "");
     heading.title = [current?.orientation?.when, period].filter(Boolean).join(" · ");
     requestPosition();
+    return changed;
   }
 
   function regionalCamera(config, signal) {
     if (regionalView?.id !== config.id || regionalView.atlas !== atlas) {
-      regionalView = {id:config.id, atlas, bounds:config.bounds};
-      apply(config.start);
+      regionalView = {id:config.id, atlas, bounds:config.bounds, view:config.start};
     }
     const state = regionalView;
     let flight;
     function apply(view) {
       regionalView.view = view;
-      positionRegionalView();
+      syncViewport();
     }
     function steer(to, now) {
       if (reducedMotion.matches) {
@@ -608,12 +610,11 @@
     };
   }
 
-  function positionRegionalView() {
-    if (!regionalView) return;
+  function syncViewport(options) {
     const {clientWidth:width,clientHeight:height} = overlay;
     if (!width || !height) return;
-    const {bounds, view} = regionalView;
-    window.setTerritoryViewport(regionalView.atlas, camera.regionalViewport(bounds, view, width, height), true);
+    const view = regionalView ? camera.regionalViewport(regionalView.bounds, regionalView.view, width, height) : null;
+    viewportControls.setAutomatic(view,options);
   }
 
   function easeMap(previous, signal) {
@@ -676,6 +677,7 @@
   }
 
   async function play(step, signal, manual) {
+    const adjusted = viewportControls.clear();
     const { chapter, kind, story, sheet } = step;
     const sceneFrame = sceneFor(step);
     const scene = sceneFrame.scene;
@@ -695,7 +697,7 @@
     sheet.dataset.active = "true";
     stage.dataset.mode = kind;
     stage.dataset.layer = step.onBranch ? "branch" : "main";
-    stage.dataset.physicalMap = String(!overview && Boolean(shot?.physical_map));
+    stage.dataset.physicalMap = String(Boolean(shot.physical_map && (!overview || shot.contextMap?.replaceTerritories)));
     stage.dataset.overview = String(overview);
     allStories.hidden = !chapter.eras;
     allStories.textContent = overview ? "返回讲解" : "时代总图";
@@ -711,10 +713,12 @@
     const lens = overview ? (chapter.id === "pre-qin" ? {bounds:[101.5,23.4,127,42.4]} : {}) :
       region ? {bounds:region.bounds, regional:region.id} : view;
     const previousCamera = !region && manual && !reducedMotion.matches ? atlasCamera?.getCTM() : null;
-    await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment, instant:manual,
+    const changedMap = await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment, instant:manual,
       fade: !shot.actions?.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
     const tracking = region && regionalCamera(region, signal);
+    syncViewport({redraw:true,alreadyDrawn:changedMap || !adjusted});
+    mapToolbar.hidden = !atlasCamera;
     deconflictLabels(overview ? null : shot, scene);
     if (chapter.eras) {
       const entries = overview ? overviewStories : shot.showStoryMarkers === false ? [] : (step.group?.stories || chapter.entries);
@@ -726,6 +730,10 @@
         positionScene = scenes.render(scene, {...shot, lens}, story, atlas, signal,
           action => visual.cueStart(action, cues), () => speech?.elapsed(step),
           target => tracking?.steer(target, performance.now()));
+      } else if (scene && shot.contextMap?.replaceTerritories) {
+        positionScene = scenes.render(scene,{
+          contextMap:shot.contextMap,caption:shot.contextMap.caption,actions:[],roomForEraRail:true,
+        },story,atlas,signal);
       }
       requestPosition();
     } else {
@@ -747,8 +755,9 @@
     let changed = false;
     async function changeMap() {
       const control = shot.controlChange;
-      await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
+      const changedMap = await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
       if (signal.aborted) return;
+      syncViewport({redraw:true,alreadyDrawn:changedMap});
       deconflictLabels(shot, scene);
       if (control) {
         positionScene?.showControlChange(control);
@@ -1118,7 +1127,7 @@
 
   function enableSpeech(create) {
     Promise.all(["spine-voice","voice","episode-voice"].map(folder =>
-      request("overview/"+folder+"/manifest.json?v=spring-context","json")))
+      request("overview/"+folder+"/manifest.json?v=warring-states-story","json")))
       .then(([main, branches, complete]) => {
         speech = create({main,branches,complete}, {
           media,
@@ -1157,10 +1166,27 @@
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
     import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
     import("./overview/guide-speech.mjs?v=wu-zixu"), import("./overview/spine-camera.mjs?v=wu-map-flow"),
-    import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"),
-  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera, literary, periods]) => {
+    import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
+  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera, literary, periods, {mapControls}]) => {
       visual = visuals;
       camera = mapCamera;
+      viewportControls = mapControls({
+        surface:mapLayers, toolbar:mapToolbar, projection:()=>atlasCamera?.getCTM(), bounds:()=>bounds,
+        draw(view,preview) {
+          if (!atlasCamera) return;
+          window.setTerritoryViewport(atlas,view,preview);
+          positionScene?.syncViewport(view,preview);
+          if (!preview && current) {
+            const {shot,scene} = sceneFor(current);
+            deconflictLabels(stage.dataset.overview === "true" ? null : shot,scene);
+          }
+          requestPosition();
+        },
+        onExplore() {
+          mapLayers.getAnimations().forEach(animation=>animation.cancel());
+          stopPreview();
+        },
+      });
       tourPeriod = periods.tourPeriod;
       library = data.buildSeries(definition, stories, screenplay.scenes, catalog);
       spine = route.buildSpine(library);
@@ -1179,7 +1205,7 @@
       get("tour-contents").disabled = false;
       enableSpeech(audio.guideSpeech);
       new ResizeObserver(() => {
-        positionRegionalView();
+        if (regionalView) syncViewport();
         requestPosition();
       }).observe(overlay);
       document.fonts?.addEventListener("loadingdone", requestPosition);

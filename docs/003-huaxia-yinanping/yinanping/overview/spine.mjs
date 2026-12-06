@@ -5,6 +5,7 @@ import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytellin
 import {hexiHandoff,yizhouId} from "./yizhou-episode.mjs";
 import {biganHandoff,biganId} from "./bigan-episode.mjs";
 import {wuZixuId} from "./wu-zixu-episode.mjs";
+import {shangYangId} from "./shang-yang-episode.mjs";
 import {peoplePlacements} from "./spine-people.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
@@ -104,15 +105,15 @@ export function buildSpine(library) {
       const nextDots=[...seen,...pins];
       const hexi=group.id===yizhouId;
       const bigan=group.id===biganId;
-      const wu=group.story===wuZixuId;
-      const overview=bigan||wu ? feature.frames[0].shot : overviewShot(group.maps,group,feature,hexi?"先看唐都长安。":group.narrative.lead,
+      const fullEpisode=[wuZixuId,shangYangId].includes(group.story);
+      const overview=bigan||fullEpisode ? feature.frames[0].shot : overviewShot(group.maps,group,feature,hexi?"先看唐都长安。":group.narrative.lead,
         (hexi?feature.frames[0].shot:feature.featureShots[0]).scene?.places);
-      if(!bigan&&!wu)overview.people=openingPeople[group.id];
+      if(!bigan&&!fullEpisode)overview.people=openingPeople[group.id];
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
       const selected=group.shots.length?group.shots:[1];
       const chosen=selected.map(number=>feature.featureShots[number-1]);
       if(chosen.some(shot=>!shot))throw new Error("代表故事缺少分镜："+group.id);
-      const directed=bigan ? feature.frames.slice(1) : wu ? feature.frames.slice(1,-1) : hexi ? feature.frames : null;
+      const directed=bigan ? feature.frames.slice(1) : fullEpisode ? feature.frames.slice(1,-1) : hexi ? feature.frames : null;
       add({...feature,kind:"feature",group,dots:nextDots},directed?directed.map(frame=>frame.shot):chosen.map((shot,i)=>({
         ...shot,narration:group.narrative.featureNarration?.[selected[i]]??shot.narration,
         time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
@@ -121,7 +122,7 @@ export function buildSpine(library) {
       const handoff={...overview,map:group.maps.at(-1),next_map:null,caption:"",narration:group.narrative.outcome,memory,
         people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
-      group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:wu?[feature.frames.at(-1).shot]:hexi?
+      group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[feature.frames.at(-1).shot]:hexi?
         hexiHandoff({...handoff,memory:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       seen.push(...pins);
     }
