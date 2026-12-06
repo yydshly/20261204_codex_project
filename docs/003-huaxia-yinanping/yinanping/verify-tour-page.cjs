@@ -7,6 +7,7 @@ const load = name => JSON.parse(fs.readFileSync(path.join(__dirname, "data", "to
 
 async function verify() {
   const { stories } = await import("./audit/audit-data.mjs");
+  const { tourPeriod } = await import("./overview/tour-period.mjs");
   const data = load("tour-chapters.json");
   const sourceStops = load("tour-stops.json");
   const chapters = buildTour(data, sourceStops, stories.map(story => story.emotion));
@@ -25,6 +26,21 @@ async function verify() {
   assert.equal(shown.length, 252);
   assert.equal(new Set(shown.map(story => story.story_id)).size, 252);
   assert.deepEqual(new Set(shown.map(story => story.story_id)), new Set(sourceStops.map(story => story.story_id)));
+  const evidence = new Map(stories.map(({id,emotion}) => [id,emotion.evidence]));
+  const periodFor = (id, when) => {
+    const story = sourceStops.find(stop => stop.story_id === id);
+    return tourPeriod({chapter: data.chapters.find(chapter => chapter.id === story.chapter_id),
+      story: {...story, evidence: evidence.get(id)}, orientation: when && {when}});
+  };
+  assert(shown.every(story => periodFor(story.story_id)));
+  assert.equal(periodFor("emotion-exp-bigan-boyi","商末周初 · 前1046年前后"),"商周之际");
+  assert.equal(periodFor("emotion-exp-bigan-boyi","北魏494年 · 北宋1090年"),"北魏、北宋");
+  assert.equal(periodFor("emotion-fl-yuan-guangting","天宝末年"),"唐");
+  assert.equal(periodFor("guard-medieval-yashan"),"南宋、元");
+  assert.equal(periodFor("emotion-v4-wen-tianxiang"),"元");
+  assert.equal(periodFor("emotion-v4-angel-island"),"清末至民国");
+  assert.equal(periodFor("emotion-v4-jingwei"),"传说流传");
+  assert.equal(periodFor("emotion-folk-mulan-fubing"),"南北朝 · 文学");
   const holds = eras.flatMap(chapter => chapter.holds);
   assert.equal(holds.length, 32);
   assert.equal(holds.filter(story => !story.quote?.text).length, 6);

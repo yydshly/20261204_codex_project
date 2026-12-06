@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=story-focus">
+  <link rel="stylesheet" href="tour.css?v=map-era-rail">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -44,7 +44,7 @@
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
   <script defer src="tour-scenes.js?v=story-motion"></script>
-  <script defer src="tour.js?v=story-flow"></script>
+  <script defer src="tour.js?v=map-era-rail"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -71,6 +71,9 @@
         <p id="tour-map-note" class="tour-map-note" hidden></p>
         <p id="tour-subtitle" class="tour-subtitle" hidden></p>
         <blockquote id="tour-float" class="tour-float" hidden></blockquote>
+        <nav id="tour-era-rail" class="tour-era-rail" aria-label="朝代时间轴">
+          <ol></ol>
+        </nav>
         <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
           <div class="tour-popover-head">
             <strong id="tour-place"></strong>
