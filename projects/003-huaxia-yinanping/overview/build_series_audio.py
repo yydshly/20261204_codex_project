@@ -149,7 +149,8 @@ def atmosphere(frame, duration, rng):
 
 
 def assemble(frame, recordings, rng):
-    start = 300
+    continuous = frame.get("pacing") == "continuous"
+    start = 120 if continuous else 300
     pieces = []
     for line in frame["lines"]:
         if line["kind"] == "quote":
@@ -161,29 +162,60 @@ def assemble(frame, recordings, rng):
         pauses = {"question": 680, "resolution": 460, "quote": 600}
         start = end + pauses.get(line["kind"], 360)
     tail = 300 if frame["kind"] in ("thread", "closing", "epilogue") else 170
-    duration = max(frame["minimum"], start + tail)
+    if continuous:
+        duration = max(frame["minimum"], pieces[-1][0]["end"] + 190)
+    else:
+        duration = max(frame["minimum"], start + tail)
     sound = atmosphere(frame, duration, rng)
     for cue, wave in pieces:
         index = at(cue["start"])
         sound[index:index + len(wave)] += wave
     chunk = (np.clip(sound, -.98, .98) * 32767).astype("<i2").tobytes()
-    return chunk, {"key": frame["key"], "shot": frame["shot"], "length": duration,
-                   "cues": [cue for cue, _ in pieces]}
+    metadata = {"key": frame["key"], "shot": frame["shot"], "length": duration,
+                "cues": [cue for cue, _ in pieces]}
+    if continuous:
+        metadata["pacing"] = frame["pacing"]
+    return chunk, metadata
 
 
 def pace(line):
     return {"question": .91, "resolution": .92, "quote": .88}.get(line["kind"], .96)
 
 
-def chapter_track(chapter, recordings, build_dir, output):
+def frame_key(frame):
+    return frame["key"], frame["shot"]
+
+
+def matches(frame, previous):
+    return previous and previous.get("pacing") == frame.get("pacing") and previous["length"] >= frame["minimum"] and frame["lines"] == [
+        {key: cue[key] for key in ("kind", "text")} for cue in previous["cues"]
+    ]
+
+
+def chapter_track(chapter, recordings, build_dir, output, previous=None):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
             "-ac", "1", "-i", "-", "-codec:a", "libmp3lame", "-b:a", "64k", str(target)]
     frames = []
+    reused = {}
+    if previous:
+        samples = subprocess.check_output(
+            ["ffmpeg", "-v", "error", "-i", str(output / previous["file"]),
+             "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-"]
+        )
+        elapsed = 0
+        for frame in previous["frames"]:
+            end = elapsed + frame["length"]
+            reused[frame_key(frame)] = (samples[at(elapsed)*2:at(end)*2], frame)
+            elapsed = end
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
         for frame in chapter["frames"]:
-            chunk, metadata = assemble(frame, recordings, rng)
+            old = reused.get(frame_key(frame))
+            if old and matches(frame, old[1]):
+                chunk, metadata = old
+            else:
+                chunk, metadata = assemble(frame, recordings, rng)
             encoder.stdin.write(chunk)
             frames.append(metadata)
         encoder.stdin.close()
@@ -221,6 +253,9 @@ def main():
     parser.add_argument("--cached-only", action="store_true", help="Assemble only episodes with every cue cached")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--cache", type=Path)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--chapter", help="Replace one existing overview chapter")
+    scope.add_argument("--story", help="Replace one story in the existing episode tracks")
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--batch", type=int, choices=range(2, 9), help="Group missing MiniMax cues per request")
     args = parser.parse_args()
@@ -228,6 +263,12 @@ def main():
         parser.error("--cache is required for MiniMax")
     if args.cached_only and (not args.episodes or args.provider != "minimax"):
         parser.error("--cached-only requires MiniMax episodes")
+    if args.story and not args.episodes:
+        parser.error("--story requires --episodes")
+    if args.chapter and args.episodes:
+        parser.error("Use --story to update an episode")
+    if args.cached_only and (args.chapter or args.story):
+        parser.error("--cached-only applies to a full episode rebuild")
     directory = "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
     output = OUTPUT.with_name(directory)
     output.mkdir(parents=True, exist_ok=True)
@@ -236,10 +277,27 @@ def main():
     if args.episodes:
         command.append("--episodes")
     plan = json.loads(subprocess.check_output(command, encoding="utf-8"))
+    previous_tracks = {}
+    if args.chapter or args.story:
+        saved = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+        if saved["provider"] != "MiniMax" or saved["model"] != MODEL or saved["voice"] != VOICE or args.provider != "minimax":
+            parser.error("A partial update needs the existing MiniMax voice")
+        previous_tracks = {part["chapter"]: part for part in saved["tracks"]}
+        if args.chapter:
+            plan = [part for part in plan if part["chapter"] == args.chapter]
+        else:
+            plan = [part for part in plan if any(frame["key"] == args.story for frame in part["frames"])]
+            for part in plan:
+                keys = {frame_key(frame) for frame in previous_tracks.get(part["chapter"], {}).get("frames", [])}
+                part["frames"] = [frame for frame in part["frames"] if frame["key"] == args.story or frame_key(frame) in keys]
+        if len(plan) != 1 or plan[0]["chapter"] not in previous_tracks:
+            parser.error("Partial update did not identify one existing chapter")
     if args.cached_only:
         plan = cached_episode_plan(plan, args.cache)
         print(f"Complete cached stories: {len({frame['key'] for part in plan for frame in part['frames']})}", flush=True)
-    order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"] for line in frame["lines"])
+    previous_frames = {frame_key(frame): frame for part in previous_tracks.values() for frame in part["frames"]}
+    order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"]
+                          if not matches(frame, previous_frames.get(frame_key(frame))) for line in frame["lines"])
     print(f"Recording {len(order)} unique lines with {args.provider}", flush=True)
     with TemporaryDirectory(prefix="huaxia-series-voice-") as build_dir:
         stage = Path(build_dir)
@@ -251,12 +309,18 @@ def main():
             authorization = None if args.cached_only else config(args.env_file)
             args.cache.mkdir(parents=True, exist_ok=True)
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
-        tracks = [chapter_track(part, recordings, stage, output) for part in plan]
+        rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output, previous_tracks.get(part["chapter"]))
+                   for part in plan}
+        tracks = list((previous_tracks | rebuilt).values())
     manifest = {"provider": provider, "model": model, "voice": voice,
                 "duration": sum(track["duration"] for track in tracks), "tracks": tracks}
     pending = output / "manifest.pending.json"
     pending.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     pending.replace(output / "manifest.json")
+    for chapter, track in rebuilt.items():
+        previous = previous_tracks.get(chapter)
+        if previous and previous["file"] != track["file"]:
+            (output / previous["file"]).unlink()
     print(f"Complete: {len(tracks)} tracks, {manifest['duration'] / 1000:.2f}s", flush=True)
 
 

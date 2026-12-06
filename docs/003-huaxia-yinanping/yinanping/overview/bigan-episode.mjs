@@ -26,9 +26,9 @@ const light = (places,timing={}) => ({type:"light",places,...timing});
 const focus = (place,beat,symbol,title,detail,timing={},tone="ink") =>
   ({type:"focus",place,beat,symbol,title,detail,tone,...timing});
 
-function shot({phase,heading,when,area,spoken,...visual}) {
+function shot({phase,heading,when,area,eraLabel,spoken,...visual}) {
   return {
-    phase,heading,orientation:{when,area},spoken,scene,showStoryMarkers:false,
+    phase,heading,orientation:{when,area,eraLabel},spoken,scene,showStoryMarkers:false,
     narration:spoken.filter(line=>line.kind!=="quote").map(line=>line.text).join(""),
     time:Math.max(6500,spoken.reduce((duration,line)=>duration+line.text.length*220+360,800)),
     ...visual,
@@ -39,6 +39,7 @@ export function biganEpisode(quote) {
   return [
     shot({
       phase:"opening",heading:"先找殷都和丰镐",when:"商末周初 · 前1046年前后",area:"安阳 · 关中",
+      eraLabel:"商周之际",
       map:"late-shang",lensPlaces:["yin","fenghao"],lensSpan:4.8,physical_map:true,
       caption:"晚商与先周 · 黄河流域两处都邑",
       stageBeats:[
@@ -168,6 +169,7 @@ export function biganEpisode(quote) {
 export function biganHandoff() {
   return shot({
     phase:"aftermath",heading:"从丰镐到洛邑，进入列国的故事",when:"西周至东周 · 前770年前后",area:"丰镐 · 洛邑",
+    eraLabel:"西周、东周",
     map:"zhou-west",next_map:"zhou",cutCue:"东迁到洛邑",cutOffset:850,cutAfter:8500,
     lensPlaces:["fenghao","luoyi"],lensSpan:4.75,
     caption:"拉回西周 · 丰镐与洛邑",

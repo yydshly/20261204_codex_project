@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=bigan-sound-and-map">
+  <link rel="stylesheet" href="tour.css?v=spring-map-layer">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=bigan-sound-and-map"></script>
-  <script defer src="tour.js?v=bigan-sound-and-map"></script>
+  <script defer src="tour-scenes.js?v=spring-map-layer"></script>
+  <script defer src="tour.js?v=spring-map-layer"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -64,14 +64,35 @@
         <div id="tour-map-layers" class="tour-map-layers">
           <div id="tour-basemap" class="tour-basemap"></div>
           <div id="tour-compare" class="tour-compare" hidden aria-hidden="true"></div>
+          <svg id="tour-map-context" class="tour-map-context" aria-hidden="true"></svg>
           <div id="tour-shade" class="tour-shade" hidden aria-hidden="true"></div>
           <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
           <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
         </div>
         <p id="tour-map-note" class="tour-map-note" hidden></p>
         <ol id="tour-map-beats" class="tour-map-beats" aria-label="本幕提示" hidden></ol>
+        <div id="tour-era-layer" class="tour-era-layer" role="group" aria-label="时代总图的故事类型" hidden>
+          <button type="button" data-era-layer="history" aria-pressed="true"></button>
+          <button type="button" data-era-layer="tradition" aria-pressed="false"></button>
+        </div>
+        <section id="tour-map-guide" class="tour-map-guide" aria-label="故事地图导读" hidden>
+          <p class="tour-map-guide-line"></p>
+          <div class="tour-map-places" role="group" aria-label="了解地图上的地点"></div>
+          <aside id="tour-place-detail" class="tour-place-detail" hidden>
+            <strong></strong>
+            <p></p>
+            <a target="_blank" rel="noopener noreferrer">查看依据 ↗</a>
+          </aside>
+        </section>
+        <aside id="tour-locator" class="tour-locator" aria-label="以今天的地形定位故事区域" hidden>
+          <svg width="88" height="56" viewBox="0 0 88 56" aria-hidden="true"></svg>
+          <span>故事所在区域</span>
+        </aside>
         <p id="tour-subtitle" class="tour-subtitle" hidden></p>
         <blockquote id="tour-float" class="tour-float" hidden></blockquote>
+        <nav id="tour-era-rail" class="tour-era-rail" aria-label="朝代时间轴">
+          <ol></ol>
+        </nav>
         <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
           <div class="tour-popover-head">
             <strong id="tour-place"></strong>

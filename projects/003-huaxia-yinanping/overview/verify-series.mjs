@@ -6,6 +6,7 @@ import {runInNewContext} from "node:vm";
 import {buildSeries,frameAt,marks} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
 import {anxiBeitingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anxi-beiting-episode.mjs";
 import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
+import {wuZixuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wu-zixu-episode.mjs";
 import {themes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-themes.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -15,6 +16,10 @@ const stops=json("data/tour/tour-stops.json");
 const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
+const directedPhases={
+  [biganId]:["opening","action","action","aftermath","aftermath"],
+  [wuZixuId]:["opening","action","action","action","action","aftermath","aftermath"],
+};
 const guide={window:{}};
 for(const [,path] of read("tour-paper.html").matchAll(/<script defer src="(\.\.\/geography\/[^"]+)"/gu)){
   if(["territory-map.js","territory-embed.js"].some(name=>path.endsWith(name)))continue;
@@ -45,8 +50,8 @@ for(const unit of actual) {
   const last=frames.at(-1).shot;
   assert.equal(last.phase,"aftermath",unit.key);
   assert(unit.story.episode.sources.length,unit.key);
-  if(unit.key===biganId){
-    assert.deepEqual(frames.map(({shot})=>shot.phase),["opening","action","action","aftermath","aftermath"]);
+  if(directedPhases[unit.key]){
+    assert.deepEqual(frames.map(({shot})=>shot.phase),directedPhases[unit.key]);
     assert(frames.every(({shot})=>shot.sources.length>=2&&shot.spoken.length));
     assert(last.spoken.some(line=>line.kind==="memory"));
   }else{

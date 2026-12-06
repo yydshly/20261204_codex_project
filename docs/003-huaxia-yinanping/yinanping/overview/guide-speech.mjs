@@ -8,10 +8,15 @@ export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState
   const player = voicePlayer(finish, fail, media);
   let steps = [], index = -1, running = false, loading = false, handle = 0, version = 0;
   let previousCue, elapsed = null;
+  const matches = (step, row) => row && (!step.shot.spoken ||
+    (step.shot.spoken.length === row.cues.length &&
+      step.shot.spoken.every((line,i)=>line.text === row.cues[i].text && line.kind === row.cues[i].kind)));
   const recording = step => {
     const key = voiceKey(step.voiceKey, step.voiceShot);
-    if (!step.onBranch) return guide.shots.get(key);
-    return episodes.shots.get(key) ?? archive.shots.get(voiceKey(step.voiceKey, step.shot.originalOrder));
+    const row = step.onBranch ? episodes.shots.get(key) : guide.shots.get(key);
+    if (matches(step,row)) return row;
+    if (step.onBranch && !step.shot.spoken) return archive.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));
+    return undefined;
   };
 
   function stopped() {
