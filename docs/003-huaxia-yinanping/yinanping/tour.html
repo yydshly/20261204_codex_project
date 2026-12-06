@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=era-overview">
+  <link rel="stylesheet" href="tour.css?v=bigan-sound-and-map">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=bigan-episode"></script>
-  <script defer src="tour.js?v=bigan-episode"></script>
+  <script defer src="tour-scenes.js?v=bigan-sound-and-map"></script>
+  <script defer src="tour.js?v=bigan-sound-and-map"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -69,6 +69,7 @@
           <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
         </div>
         <p id="tour-map-note" class="tour-map-note" hidden></p>
+        <ol id="tour-map-beats" class="tour-map-beats" aria-label="本幕提示" hidden></ol>
         <p id="tour-subtitle" class="tour-subtitle" hidden></p>
         <blockquote id="tour-float" class="tour-float" hidden></blockquote>
         <aside id="tour-popover" class="tour-popover" hidden aria-label="故事地点">
@@ -88,11 +89,21 @@
       <noscript><p>此导览需要 JavaScript。<a href="index.html">返回故事时间线</a>。</p></noscript>
     </div>
   </main>
+  <audio id="tour-audio" preload="auto" aria-hidden="true"></audio>
+  <p id="tour-audio-status" class="tour-audio-status" role="status" hidden></p>
   <nav class="tour-timeline" aria-label="导览时间线">
     <div class="tour-timeline-row">
       <div id="tour-current" class="tour-current"></div>
       <div class="tour-playback-controls">
         <button id="tour-listen" type="button" aria-pressed="false" disabled>播放讲解</button>
+        <details class="tour-sound">
+          <summary>声音</summary>
+          <div class="tour-sound-panel">
+            <label for="tour-volume">旁白音量</label>
+            <output id="tour-volume-value" for="tour-volume">100%</output>
+            <input id="tour-volume" type="range" min="0" max="100" value="100">
+          </div>
+        </details>
         <button id="tour-contents" type="button" disabled>故事目录</button>
       </div>
     </div>

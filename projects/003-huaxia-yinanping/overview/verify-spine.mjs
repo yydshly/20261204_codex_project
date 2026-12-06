@@ -118,6 +118,9 @@ assert.deepEqual(biganFeature.frames.map(frame=>frame.shot),biganBranch.slice(1)
 assert.equal(spine.units[bigan.handoff.index+1].group.story,"emotion-hero-wu-zixu");
 assert.equal(bigan.handoff.frames[0].shot.next_map,"zhou");
 assert.deepEqual(biganBranch[0].shot.lensPlaces,["yin","fenghao"]);
+const preview=biganBranch[0].shot.audioPreview;
+const previewHash=createHash("sha256").update(readFileSync(new URL(preview,site))).digest("hex").slice(0,12);
+assert(preview.endsWith("-"+previewHash+".mp3"));
 assert.equal(biganBranch[2].shot.spoken.find(line=>line.kind==="quote").text,catalog[biganId].quote.text);
 assert.equal(biganBranch[3].shot.next_map,"zhou-west");
 assert.deepEqual(biganBranch[4].shot.lensPlaces,["yin","weihui"]);
@@ -127,6 +130,9 @@ for(const frame of biganBranch){
 }
 for(const frame of [bigan.entry.frames[0],...biganFeature.frames,bigan.handoff.frames[0]]){
   const record=audio.shots.get(voiceKey(frame.unit.key,frame.order));
+  const {stageBeats,actions}=frame.shot;
+  assert(stageBeats.length&&stageBeats.every(item=>item.title&&actions.some(action=>action.beat===item.beat)));
+  assert.equal(new Set(stageBeats.map(item=>item.beat)).size,stageBeats.length);
   let previous=0;
   for(const action of frame.shot.actions.filter(action=>action.type==="focus")){
     if(action.cue)assert(record.cues.some(line=>line.text.includes(action.cue)),action.cue);

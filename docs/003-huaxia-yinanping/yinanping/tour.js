@@ -49,10 +49,13 @@
   let atlas, atlasCamera, bounds, mapView, current, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
   let overviewReferences, storyReferences;
-  let speech, visual, camera, tourPeriod, continuous = false, selectionFrame;
+  let speech, visual, camera, tourPeriod, continuous = false, selectionFrame, alignedScroll;
   let activeEra;
   const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
+  const media = get("tour-audio");
+  const audioStatus = get("tour-audio-status");
+  const volume = get("tour-volume");
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
   const eraControls = new Map();
@@ -215,6 +218,18 @@
     if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id)));
+    }
+    if (shot.audioPreview) {
+      const player = button("播放旁白", () => toggleSpeech(step));
+      player.className = "tour-story-listen";
+      player.disabled = true;
+      const standalone = link("单听音轨 ↗", shot.audioPreview);
+      standalone.target = "_blank";
+      standalone.rel = "noopener";
+      standalone.className = "tour-story-audio-link";
+      controls.classList.add("tour-story-audio");
+      controls.append(player, standalone);
+      sheet.querySelector(".tour-line").before(controls);
     }
     if (controls.childElementCount && !controls.parentNode) sheet.append(controls);
     if (shot.sources?.length) {
@@ -604,8 +619,10 @@
     if (speech?.active()) expanded.delete(chapter.id);
     const overview = expanded.has(chapter.id);
     current?.sheet.removeAttribute("data-active");
+    if (current !== step) audioStatus.hidden = true;
     current = step;
     updateListen();
+    if (speech && !speech.active() && step.case?.steps[0].shot.audioPreview) speech.warm(step).catch(() => {});
     sheet.dataset.ready = "false";
     sheet.dataset.active = "true";
     stage.dataset.mode = kind;
@@ -752,7 +769,9 @@
 
   function selectStep() {
     selectionFrame = 0;
-    if (modal.open) return;
+    const aligned = alignedScroll;
+    alignedScroll = undefined;
+    if (modal.open || (aligned !== undefined && Math.abs(scrollY - aligned) < 2)) return;
     const visible = branch?.steps || steps;
     const threshold = readingTop() + 32;
     // Each story stays in normal document flow, so its frames can be found in scroll order.
@@ -776,7 +795,10 @@
 
   function reveal(step, focus = false, manual = false) {
     const target = Math.max(0, window.scrollY + stepTop(step) - readingTop());
-    if (Math.abs(window.scrollY - target) > 1) window.scrollTo({top:target, behavior:"instant"});
+    if (Math.abs(window.scrollY - target) > 1) {
+      window.scrollTo({top:target, behavior:"instant"});
+      alignedScroll = window.scrollY;
+    }
     if (focus) {
       const heading = step.sheet.querySelector("h2, h3, .tour-context-labels") || step.sheet;
       heading.tabIndex = -1;
@@ -925,6 +947,7 @@
     if (branch) leaveStory(steps[0]);
     continuous = true;
     hint.hidden = true;
+    audioStatus.hidden = true;
     speech.start(steps, steps[0]);
   }
 
@@ -969,25 +992,43 @@
   get("tour-contents").addEventListener("click", () => contents());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
 
-  listen.addEventListener("click", () => {
-    if (!current || !speech) return;
-    if (speech.active()) speech.pause();
-    else {
-      hint.hidden = true;
-      speech.start(continuous ? steps : storySteps(current), current, true);
+  function toggleSpeech(start = current) {
+    if (!start || !speech) return;
+    if (speech.active() && current?.case === start.case) {
+      speech.pause();
+      return;
     }
+    hint.hidden = true;
+    audioStatus.hidden = true;
+    if (start !== current) continuous = false;
+    speech.start(continuous ? steps : storySteps(start), start, true);
+  }
+
+  listen.addEventListener("click", () => toggleSpeech());
+  volume.addEventListener("input", () => {
+    media.volume = volume.valueAsNumber / 100;
+    media.muted = media.volume === 0;
+    get("tour-volume-value").value = volume.value + "%";
   });
 
   function updateListen() {
     if (!current || !speech) return;
     const playing = speech.active();
+    const loading = speech.loading();
     const available = speech.recording(current);
     const original = current.onBranch && !speech.complete(current);
     listen.disabled = !playing && !available;
-    listen.textContent = playing ? (continuous ? "暂停连播" : "暂停讲解") : !available ? "本镜配音待补" :
+    listen.textContent = loading ? "加载声音…" : playing ? (continuous ? "暂停连播" : "暂停讲解") : !available ? "本镜配音待补" :
       continuous ? "继续连播" :
       original ? "播放已有旁白" : current.group ? "播放本故事" : "播放讲解";
     listen.setAttribute("aria-pressed", String(playing));
+    listen.toggleAttribute("data-loading", loading);
+    for (const player of reading.querySelectorAll(".tour-story-listen")) {
+      const active = player.closest(".tour-case") === current.case?.article;
+      player.disabled = active && !playing && !available;
+      player.textContent = active && loading ? "加载声音…" : active && playing ? "暂停旁白" : "播放旁白";
+      player.setAttribute("aria-pressed", String(active && playing));
+    }
   }
 
   function enableSpeech(create) {
@@ -995,6 +1036,7 @@
       request("overview/"+folder+"/manifest.json","json")))
       .then(([main, branches, complete]) => {
         speech = create({main,branches,complete}, {
+          media,
           onFrame: step => reveal(step),
           onCue: cue => {
             subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
@@ -1002,11 +1044,21 @@
           },
           onState: updateListen,
           onError: error => {
-            hint.hidden = false;
-            hint.textContent = "讲解音频暂时无法播放。" + (error?.message || "");
+            audioStatus.textContent = error?.name === "NotAllowedError"
+              ? "浏览器未允许出声，请再点一次播放。"
+              : "音轨暂时无法播放，请重试。";
+            const backup = current?.case?.steps[0].shot.audioPreview;
+            if (backup) {
+              const direct = link("单听音轨 ↗", backup);
+              direct.target = "_blank";
+              direct.rel = "noopener";
+              audioStatus.append(direct);
+            }
+            audioStatus.hidden = false;
           },
         });
         get("tour-play-series").disabled = false;
+        if (current?.case?.steps[0].shot.audioPreview) speech.warm(current).catch(() => {});
         updateListen();
       }).catch(() => {
         listen.textContent = "讲解音频未载入";
@@ -1018,7 +1070,7 @@
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
     import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
     import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
-    import("./overview/guide-speech.mjs"), import("./overview/spine-camera.mjs"),
+    import("./overview/guide-speech.mjs?v=tour-sound"), import("./overview/spine-camera.mjs"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=rail"),
   ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera, literary, periods]) => {
       visual = visuals;

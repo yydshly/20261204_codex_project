@@ -20,6 +20,7 @@ const sites = [
 const lateCourt = ["王红亮 · 殷墟延续与朝歌地望诸说","https://www11.ihp.sinica.edu.tw/storage/w2_file/4592IkvHspS.pdf#page=38"];
 
 const speak = (text,kind="narration") => ({text,kind});
+const beat = (beat,title,detail) => ({beat,title,detail});
 const at = (cue,fallback,cueOffset=0) => ({cue,fallback,cueOffset});
 const light = (places,timing={}) => ({type:"light",places,...timing});
 const focus = (place,beat,symbol,title,detail,timing={},tone="ink") =>
@@ -39,7 +40,12 @@ export function biganEpisode(quote) {
     shot({
       phase:"opening",heading:"先找殷都和丰镐",when:"商末周初 · 前1046年前后",area:"安阳 · 关中",
       map:"late-shang",lensPlaces:["yin","fenghao"],lensSpan:4.8,physical_map:true,
-      caption:"殷都与丰镐 · 位置对照",
+      caption:"晚商与先周 · 黄河流域两处都邑",
+      stageBeats:[
+        beat("bigan-fenghao","西 · 丰镐","沣河两岸 · 今西安西南"),
+        beat("bigan-yin","东 · 殷都","洹河两岸 · 今河南安阳"),
+      ],
+      audioPreview:"assets/tour/audio/bigan-narration-1321da1bc75d.mp3",
       spoken:[
         speak("先往东看。今天河南安阳，洹河两岸的殷墟，是晚商的王都。","context"),
         speak("再往西看。今天陕西西安西南，沣河两岸是丰京和镐京，合称丰镐。","context"),
@@ -57,7 +63,12 @@ export function biganEpisode(quote) {
     shot({
       phase:"action",heading:"比干是谁，商朝遇到了什么",when:"商末",area:"殷商故地",
       map:"late-shang",lensPlaces:["yin"],lensSpan:2.6,physical_map:true,
-      caption:"殷墟用于定位晚商王都 · 朝中事件作区域示意",
+      caption:"朝中人物示意 · 地图标出晚商故地",
+      stageBeats:[
+        beat("bigan-identity","比干","商王室成员"),
+        beat("bigan-king","帝辛","商朝最后一位君主"),
+        beat("bigan-weizi","微子","劝谏后离开"),
+      ],
       spoken:[
         speak("比干是商王室的一员，也是商王帝辛的亲族。","context"),
         speak("《史记》说，西边的周日渐强盛，一些诸侯转而归周。"),
@@ -68,6 +79,7 @@ export function biganEpisode(quote) {
       actions:[
         focus("yin","bigan-identity","official","比干 · 商王室成员","商王帝辛的亲族"),
         {type:"actor",symbol:"official",place:"yin",...at("比干是",0,700)},
+        focus("yin","bigan-king","fort","帝辛 · 商王","后世也称商纣王",at("商王帝辛",2250,2200)),
         {type:"note",text:"《史记》记载 · 一些诸侯转而归周",...at("一些诸侯转而归周",4000)},
         focus("yin","bigan-weizi","person","微子离开了朝廷","多次进谏，商王没有采纳",at("微子后来离开",7900),"blocked"),
       ],
@@ -76,7 +88,12 @@ export function biganEpisode(quote) {
     shot({
       phase:"action",heading:"比干仍进谏，最终被处死",when:"商末 · 武王克商前",area:"殷商故地",
       map:"late-shang",lensPlaces:["yin"],lensSpan:2.6,physical_map:true,
-      caption:"《史记》所载进谏与结局 · 区域示意",
+      caption:"一位宗室的选择 · 传世文献记载",
+      stageBeats:[
+        beat("bigan-remonstrance","比干进谏","劝阻商王"),
+        beat("bigan-executed","比干身死","《史记》记下结局"),
+        beat("bigan-analects","《论语》","并记微子、箕子和比干"),
+      ],
       spoken:[
         speak("比干继续直言进谏。《史记·宋微子世家》写他担心，君主有过，臣下若不劝阻，百姓就要承受后果。"),
         speak("帝辛没有听从劝告。按《史记》的记载，比干被商王处死。","resolution"),
@@ -90,7 +107,7 @@ export function biganEpisode(quote) {
         {type:"evidence",place:"yin",symbol:"person",label:"比干进谏",...at("直言进谏",1300),until:"被商王处死",untilAt:7500},
         {type:"shade",opacity:.33,...at("被商王处死",7500,450)},
         focus("yin","bigan-executed","official","比干被处死","结局见《史记》",at("被商王处死",7500,450),"blocked"),
-        {type:"float",voice:true,cueKind:"quote",fallback:12400},
+        {type:"float",beat:"bigan-analects",voice:true,cueKind:"quote",fallback:12400},
       ],
       sources:[shijiSong,shijiYin,["《论语·微子》","https://zh.wikisource.org/zh-hans/論語/微子第十八"]],
     }),
@@ -99,6 +116,11 @@ export function biganEpisode(quote) {
       map:"late-shang",next_map:"zhou-west",cutCue:"图上换到西周",cutAfter:8250,
       caption:"晚商底图为约前1200年例 · 箭头示东进方向",
       afterCaption:"西周底图为约前950年例 · 色块概示各方核心范围",
+      stageBeats:[
+        beat("bigan-eastward","周师东进","大致方向"),
+        beat("bigan-muye","牧野","商军战败 · 区域约位"),
+        beat("bigan-zhou-capital","丰镐","西周王室都邑"),
+      ],
       lensPlaces:["fenghao","muye"],lensSpan:4.75,
       spoken:[
         speak("后来，周武王率军东进。商军在牧野战败，商朝灭亡。","resolution"),
@@ -107,7 +129,7 @@ export function biganEpisode(quote) {
       ],
       actions:[
         light(["fenghao","muye"]),
-        {type:"route",paths:[["fenghao","muye"]],approximate:true,arrow:true,tone:"march",
+        {type:"route",beat:"bigan-eastward",paths:[["fenghao","muye"]],approximate:true,arrow:true,tone:"march",
           traveler:"garrison",travelMs:2200,...at("率军东进",1050,500),until:"图上换到西周",untilAt:8250},
         focus("muye","bigan-muye","pass","牧野 · 商军战败","今新乡一带，确切地望有异说",at("在牧野战败",3000,500)),
         focus("fenghao","bigan-zhou-capital","fort","西周 · 丰镐","王室的主要都邑",at("西边的丰镐",9700,450),"geography"),
@@ -118,7 +140,12 @@ export function biganEpisode(quote) {
     shot({
       phase:"aftermath",heading:"谁把比干的名字刻进石头",when:"北魏494年 · 北宋1090年",area:"今河南卫辉",
       map:"today",physical_map:true,lensPlaces:["yin","weihui"],lensSpan:2.15,
-      caption:"比干庙为今日寻迹地 · 图标为石碑示意",
+      caption:"卫辉比干庙 · 图标为石碑示意",
+      stageBeats:[
+        beat("bigan-wei-inscription","494年","北魏作吊文、立碑"),
+        beat("bigan-song-recut","1090年","北宋据拓本重刻"),
+        beat("bigan-present-memorial","今天","卫辉比干庙"),
+      ],
       spoken:[
         speak("到了公元四百九十四年，北魏孝文帝经过比干墓。《魏书》记他写了吊文，立碑刻下来。","memory"),
         speak("原碑后来毁了。公元一千零九十年，北宋的吴处厚依据留下的拓本，重新刻了这块碑。","memory"),
@@ -145,16 +172,22 @@ export function biganHandoff() {
     lensPlaces:["fenghao","luoyi"],lensSpan:4.75,
     caption:"拉回西周 · 丰镐与洛邑",
     afterCaption:"后出的春秋格局图 · 箭头示意较早的王室东迁",
+    stageBeats:[
+      beat("bigan-return-to-zhou","西周 · 丰镐","回到历史地图"),
+      beat("bigan-luoyi","东周 · 洛邑","周王室东迁"),
+      beat("bigan-next-story","下一篇 · 伍子胥","进入列国之间"),
+    ],
     spoken:[
       speak("比干生前没能劝动商王。他的名字，先被写进书，后来又被刻上碑。","resolution"),
       speak("回到历史地图。周王室以丰镐为中心，后来又东迁到洛邑。","context"),
       speak("列国争强的时候，也有一个臣子劝不动自己的国君。下一篇，从吴国的伍子胥讲起。"),
     ],
     actions:[
-      light(["fenghao","luoyi"]),
+      {type:"light",beat:"bigan-return-to-zhou",places:["fenghao","luoyi"]},
       {type:"route",paths:[["fenghao","luoyi"]],approximate:true,arrow:true,tone:"dispatch",
         ...at("东迁到洛邑",8500,250)},
       focus("luoyi","bigan-luoyi","fort","王室东迁 · 洛邑","前770年以后进入东周",at("东迁到洛邑",8500,1100),"geography"),
+      {type:"note",beat:"bigan-next-story",text:"下一篇 · 吴国的伍子胥",...at("下一篇，从吴国",13300)},
     ],
     sources:[shijiZhou],
   });

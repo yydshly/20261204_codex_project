@@ -3,6 +3,7 @@
   const ink = document.getElementById("tour-scene");
   const note = document.getElementById("tour-map-note");
   const quote = document.getElementById("tour-float");
+  const beatList = document.getElementById("tour-map-beats");
   const shade = document.getElementById("tour-shade");
   const comparison = document.getElementById("tour-compare");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -47,6 +48,10 @@
     quote.replaceChildren();
     hide(quote);
     hide(note);
+    if (beatList) {
+      beatList.replaceChildren();
+      hide(beatList);
+    }
     hide(shade);
     hide(comparison);
   }
@@ -387,6 +392,31 @@
     return position;
   }
 
+  function stageBeats(entries) {
+    if (!entries?.length || !beatList) return null;
+    const items = new Map();
+    for (const {beat, title, detail} of entries) {
+      const entry = document.createElement("li");
+      entry.dataset.beat = beat;
+      const label = document.createElement("strong");
+      const caption = document.createElement("span");
+      label.textContent = title;
+      caption.textContent = detail;
+      entry.append(label, caption);
+      items.set(beat, entry);
+    }
+    beatList.replaceChildren(...items.values());
+    beatList.hidden = false;
+    let active;
+    return beat => {
+      const entry = items.get(beat);
+      if (!entry || active === entry) return;
+      active?.removeAttribute("aria-current");
+      active = entry;
+      active.setAttribute("aria-current", "step");
+    };
+  }
+
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null) {
     ink.append(svgDefs);
     for (const id of ["tour-scene-arrow","tour-march-arrow"]) {
@@ -400,6 +430,7 @@
     const updates = [], sites = [], captions = [];
     const strongholds = new Map();
     let focus;
+    const setBeat = stageBeats(shot.stageBeats);
     if (shot.caption) {
       note.textContent = shot.caption;
       note.hidden = false;
@@ -412,6 +443,7 @@
     const retirements = [];
     let next = 0;
     function apply({action,time}) {
+      setBeat?.(action.beat);
       const actionClock = () => {
         const elapsed = clock();
         return elapsed == null ? null : elapsed - time;
