@@ -63,3 +63,40 @@ export const sceneOrientation = {
     5:["1279年","崖山海口"],
   },
 };
+
+// The numbers follow the original story's shots, even when the overview skips a shot.
+export const scenePeople = {
+  "emotion-exp-geng-gong": {
+    3:[
+      {name:"关宠",role:"戊己校尉",summary:"他守柳中，与耿恭分驻两地。援军抵达柳中时，他已身故。"},
+      {name:"范羌",role:"耿恭部下的军吏",summary:"原被派往敦煌领寒衣，后来在柳中坚持去接耿恭，带援兵冒雪赶到疏勒。",storyId:"emotion-fl-fan-qiang",
+        spokenIntro:"范羌是耿恭部下的军吏，原先被派去敦煌，给守军领冬衣。"},
+    ],
+  },
+  "city-suiyang": {
+    2:[
+      {name:"张巡",role:"唐军守将",summary:"原守雍丘，后来到睢阳，与许远一同守城。"},
+      {name:"许远",role:"睢阳太守",summary:"把军事指挥交给张巡，和他共守睢阳。城破后被押往洛阳，后来遇害。"},
+    ],
+    3:[
+      {name:"南霁云",role:"张巡部将",summary:"早年做过船工。奉命去临淮求援，后来又从宁陵带兵回城，城破后拒降遇害。",storyId:"emotion-ed-nan-jiyun",
+        spokenIntro:"南霁云早年替人撑船，后来成了张巡的部将。"},
+      {name:"贺兰进明",role:"驻临淮的唐将",summary:"南霁云向他请求出兵，临淮的援兵始终没有出发。"},
+    ],
+  },
+};
+
+export const openingPeople = {
+  "emotion-early-li-shan-care":[
+    {name:"车师后王夫人",role:"当地接济者",summary:"耿恭受围时，她暗中向守军通报消息、送粮。史书只记了她的身份。"},
+  ],
+};
+
+export const handoffPeople = {
+  "emotion-exp-geng-gong":[
+    {name:"郑众",role:"中郎将",summary:"在玉门关接到剩下的十三名守卒，安排他们沐浴、换衣。"},
+  ],
+  "city-suiyang":[
+    {name:"陆家姑",role:"张巡的姐姐",summary:"她在军中替人缝补，大家叫她陆家姑。《新唐书》只记下这个称呼，她比张巡更早遇害。"},
+  ],
+};

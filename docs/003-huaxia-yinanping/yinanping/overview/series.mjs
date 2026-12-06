@@ -3,6 +3,7 @@ import {themes} from "./series-themes.mjs";
 import {voiceKey} from "./series-voice.mjs";
 import {editYizhou,yizhouId} from "./yizhou-episode.mjs";
 import {anxiBeitingEpisode,anxiBeitingId} from "./anxi-beiting-episode.mjs";
+import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
   guard:["last-stand","home-and-country","treachery-collapse","loyalty-injustice"],
@@ -63,11 +64,12 @@ function basicShot(story) {
 }
 
 function sceneShots(scene,story) {
-  return scene.shots.map(shot=>{
+  return scene.shots.map((shot,index)=>{
     const narration=shot.narration.replace(/\s*[（(]015[）)]/gu,"");
     const motion=shot.actions.some(action=>action.type==="route"||action.type==="break");
     const quote=shot.actions.some(action=>action.type==="float"&&action.voice)?story.quote:null;
     return {...shot,narration,quote,scene,
+      people:scenePeople[story.story_id]?.[index+1],
       time:reading(narration, motion?3750:2950,6200)+(quote?1400:0),
     };
   });

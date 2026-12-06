@@ -1,6 +1,6 @@
 import {clamp} from "./timeline.mjs";
 import {moments,openings} from "./spine-script.mjs";
-import {contexts} from "./spine-context.mjs";
+import {contexts,openingPeople,handoffPeople} from "./spine-context.mjs";
 import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytelling.mjs";
 import {hexiHandoff,yizhouId} from "./yizhou-episode.mjs";
 
@@ -94,15 +94,18 @@ export function buildSpine(library) {
       const hexi=group.id===yizhouId;
       const overview=overviewShot(group.maps,group,feature,hexi?"先看唐都长安。":group.narrative.lead,
         (hexi?feature.frames[0].shot:feature.featureShots[0]).scene?.places);
+      overview.people=openingPeople[group.id];
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
       const selected=group.shots.length?group.shots:[1];
       const chosen=selected.map(number=>feature.featureShots[number-1]);
       if(chosen.some(shot=>!shot))throw new Error("代表故事缺少分镜："+group.id);
       add({...feature,kind:"feature",group,dots:nextDots},hexi?feature.frames.map(frame=>frame.shot):chosen.map((shot,i)=>({
-        ...shot,time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
+        ...shot,narration:group.narrative.featureNarration?.[selected[i]]??shot.narration,
+        time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
       })));
       const memory=feature.story.episode.memory;
       const handoff={...overview,map:group.maps.at(-1),next_map:null,caption:"",narration:group.narrative.outcome,memory,
+        people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},hexi?
         hexiHandoff({...handoff,memory:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);

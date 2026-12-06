@@ -96,10 +96,17 @@ export function editYizhou(episode, story) {
     edit(waiting,{
       title:"使者出去，音问十余年不通", when:"与长安隔绝期间", area:"伊州 · 北庭 · 安西",
       lensPlaces:[...forts,"dunhuang"], caption:"朱砂城标 · 当时仍驻守的唐军镇；底色为800年例",
+      displayNarration:"三座唐军镇反复派人报信，十余年音问不通。伊州始终没等到援兵。",
+      people:[
+        {name:"郭昕",role:"安西四镇留后",summary:"郭子仪的侄子。他留守安西，多次派人向长安报信。",storyId:anxiBeitingId},
+        {name:"李元忠",role:"伊西、北庭节度使",summary:"他留守北庭，也曾多次派使者向朝廷报信。"},
+      ],
       actions:[
         label(["yizhou"],{outline:"Tang Dynasty"}),
-        label(["beiting"],{outline:"Tang Dynasty",...at("伊州、北庭",780,1080)}),
-        label(["anxi"],{outline:"Tang Dynasty",...at("北庭、安西",1630,1930)}),
+        label(["anxi"],{outline:"Tang Dynasty",...at("安西的守将郭昕",0,300)}),
+        focus("anxi","guo-intro","official","郭昕 · 安西留守","郭子仪的侄子",at("安西的守将郭昕",0,300)),
+        label(["beiting"],{outline:"Tang Dynasty",...at("北庭则由李元忠",0,3300)}),
+        focus("beiting","li-intro","official","李元忠 · 北庭守将","与安西分守两处边镇",at("北庭则由李元忠",0,3300)),
         label(["dunhuang"],{state:"dim"}),
         route([["yizhou","dunhuang"]],"cut",{steady:true}),
         route(outwardPaths,"attempt",{...at("多次派出使者",2440,2740),traveler:"letter",travelMs:1420,allPaths:true,
@@ -108,6 +115,8 @@ export function editYizhou(episode, story) {
         focus("yizhou","no-relief","fort","援军始终未至","伊州仍在固守",at("援军始终没有到",0,6150),"blocked"),
       ],
       spoken:[
+        speak("安西的守将郭昕，是郭子仪的侄子。","context"),
+        speak("北庭则由李元忠镇守。","context"),
         speak("伊州、北庭、安西多次派出使者，音问隔绝十余年。"),
         speak("援军始终没有到。","resolution"),
       ],
@@ -140,6 +149,7 @@ export function editYizhou(episode, story) {
         focus("changan","posthumous-title","book","追赠工部尚书","官命在死讯之后下达",at("追赠了官职",5870,6170)),
         {type:"float",voice:true,cueKind:"quote",fallback:7860},
       ],
+      people:[{name:"郭昕",role:"安西守将",summary:"他的使者带回伊州死讯。奏报到朝廷后，他获授安西大都护，最终去向仍待考。"}],
       relatedStories:[{id:anxiBeitingId,label:"看郭昕与安西、北庭的后续"}],
       spoken:[
         speak("公元781年，西域的奏报终于到了长安，朝廷才得知他的死讯，追赠了官职。","resolution"),
@@ -183,7 +193,11 @@ export function hexiHandoff(shot, episodeScene) {
       map:"tang-retreat",edition:"result",lensPlaces:["anxi","beiting","changan"],
       caption:"底色参照800年例 · 两镇往来用虚线示意",
       minimumPlayback:6800,
-      noteText:"郭昕与李元忠获授都护。784年朝廷曾议召回两人，李泌反对，召还未实行。790年北庭失守，杨袭古退往西州。郭昕此后下落仍待考。",
+      noteText:"奏报送到后，郭昕与李元忠获授都护。朝廷随后还议过两镇的去留，郭昕最终去向仍待考。",
+      people:[
+        {name:"李泌",role:"唐廷大臣",summary:"784年德宗考虑召回两镇主将。李泌为当地久守的军民陈情，召还和交地未实行。"},
+        {name:"杨袭古",role:"北庭节度使",summary:"790年北庭失守后率部退往西州。次年再战，战败后遇害。"},
+      ],
       sources:[["《资治通鉴》卷二二七 · 两镇通报","https://zh.wikisource.org/zh-hant/資治通鑑/卷227"],
         ["《资治通鉴》卷二三一 · 朝廷议召","https://zh.wikisource.org/zh-hant/資治通鑑/卷231"],
         ["《唐会要》卷七三 · 北庭失守","https://zh.wikisource.org/zh-hans/唐會要/卷073"]],
@@ -222,17 +236,20 @@ export function hexiHandoff(shot, episodeScene) {
     beat("长安在沙州设归义军", "851年 · 唐宣宗大中五年", "沙州（今敦煌） · 长安", [
       speak("往东的关城仍在别人手里。","resolution"),
       speak("851年，天德军报告沙州使者到了。"),
-      speak("他的兄长把十一州的图籍送到长安，唐在沙州设归义军。"),
+      speak("张议潮的兄长张议潭，把十一州的图籍送到长安。"),
+      speak("唐在沙州设归义军。"),
     ],{
       map:"tang-retreat",edition:"result",lensPlaces:["dunhuang","tiande","changan"],
       caption:"天德军为区域约位 · 虚线只示报信绕行方向",
       noteText:"几十年后，沙州的人从同一条走廊向东送出了消息。",
+      people:[{name:"张议潭",role:"张议潮的兄长",summary:"851年，他带着十一州的地图和户籍入朝，随后留在长安。"}],
+      sources:[["敦煌研究院《敦煌传奇——张议潮归义军》","https://www.dhafund.cn/cms/whhy/290.html"]],
       actions:[label(["dunhuang","changan"]),route([oldRoad.slice(0,4)],"cut",{steady:true}),
         route([["dunhuang","tiande"]],"dispatch",{arc:true,lift:44,traveler:"rider",travelMs:1470,...at("851年",0,3120)}),
         focus("tiande","tiande-report","letter","天德军报告来使","851年 · 沙州使者辗转入朝",at("天德军报告",1490,4590),"message"),
         route([["tiande","changan"]],"dispatch",{traveler:"letter",travelMs:1840,...at("天德军报告",1680,4780)}),
-        focus("changan","registers-delivered","book","图籍送到长安","张议潮的兄长携图籍入朝",at("图籍送到长安",2170,9370),"message"),
-        focus("dunhuang","guiyi-founded","fort","唐廷在沙州设归义军","851年 · 沙州（今敦煌）",at("唐在沙州设归义军",3420,10620))],
+        focus("changan","registers-delivered","book","图籍送到长安","张议潭携十一州图籍入朝",at("图籍送到长安",3400,10600),"message"),
+        focus("dunhuang","guiyi-founded","fort","唐廷在沙州设归义军","851年 · 沙州（今敦煌）",at("唐在沙州设归义军",0,11900))],
     }),
     beat("张议潮留在长安，敦煌在壁画里记他", "咸通年间及其后", "长安 · 敦煌莫高窟", [
       speak("十多年后张议潮入长安，死在那里。","resolution"),

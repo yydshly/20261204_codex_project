@@ -102,6 +102,19 @@
     return row;
   }
 
+  function scenePeople(people) {
+    const list = node("ul", "tour-people");
+    list.setAttribute("aria-label", "本段人物");
+    for (const {name,role,summary,storyId} of people) {
+      const item = node("li", "tour-person");
+      const person = storyId ? button(name, () => openStory(storyId,undefined,true)) : node("strong", "tour-person-name", name);
+      if (storyId) person.setAttribute("aria-label", "读"+name+"的故事");
+      item.append(person,node("span","tour-person-role",role),node("p","",summary));
+      list.append(item);
+    }
+    return list;
+  }
+
   function createStep(frame, parent, onBranch = false) {
     const { unit, shot, order } = frame;
     const { story, group, opening } = unit;
@@ -145,11 +158,11 @@
       sheet.append(node("p", "tour-step-meta", group.theme.title + " · " +
         (shot.heading ? story.shortName : onBranch ? phase : "代表场面") + " · " + (order + 1) + "/" + unit.frames.length),
         node("h2", "", shot.heading || story.shortName), contextLabels(orientation));
-      if (!onBranch && !shot.heading) sheet.append(node("p","tour-episode-question",group.narrative.question));
+      if (!onBranch && !shot.heading && !shot.people?.length) sheet.append(node("p","tour-episode-question",group.narrative.question));
       if (onBranch && story.evidence !== "history") {
         sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
       }
-      sheet.append(node("p", "tour-line", shot.outcome || shot.narration));
+      sheet.append(node("p", "tour-line", shot.outcome || shot.displayNarration || shot.narration));
       if (onBranch && shot.memory) {
         if (!shot.heading) sheet.append(node("h3","tour-memory-title","后来"));
         sheet.append(node("p","tour-memory",shot.memory));
@@ -182,6 +195,7 @@
         controls.append(button("从先秦开始 →", () => jump(chapterSteps.get("pre-qin"))));
       } else controls.append(button("按主题回看", revisit));
     }
+    if (shot.people?.length) sheet.querySelector(".tour-line").after(scenePeople(shot.people));
     if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id,undefined,true)));

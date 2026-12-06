@@ -10,6 +10,9 @@ export function spineLines({unit, shot}) {
     ...byKind(shot.narration,"resolution"), ...byKind(shot.memory,"memory"), ...byKind(unit.group.link),
   ];
   const lines = byKind(shot.narration);
+  for (const person of shot.people || []) {
+    if (person.spokenIntro) lines.push({kind:"context",text:person.spokenIntro});
+  }
   if (shot.quote) lines.push({kind:"quote",text:shot.quote.text});
   return lines;
 }

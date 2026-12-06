@@ -126,6 +126,14 @@ assert(north[2].shot.actions.some(action=>action.beat==="guo-unknown" && action.
 assert(hexi.handoff.frames.some(frame=>frame.shot.handoffId===north[2].shot.continueAt));
 for(const frame of spine.frames){
   for(const entry of frame.shot.relatedStories || [])assert(spine.forStory.has(entry.id),entry.id);
+  for(const {name,role,summary,storyId} of frame.shot.people || []){
+    assert(name && role && summary,name || frame.unit.key);
+    if(storyId)assert(spine.forStory.has(storyId),storyId);
+  }
+}
+for(const [storyId,originalOrder,name] of [["emotion-exp-geng-gong",2,"范羌"],["city-suiyang",2,"南霁云"],[hexi.story,2,"郭昕"]]){
+  const frame=spine.frames.find(frame=>frame.unit.kind==="feature" && frame.unit.key===storyId && frame.shot.originalOrder===originalOrder);
+  assert(frame?.shot.people?.some(person=>person.name===name),name);
 }
 assert.equal(spine.units[hexi.handoff.index+1].group.id,"emotion-middle-luoyang-return");
 for(const frame of [...feature.frames,...hexi.handoff.frames]){
@@ -151,20 +159,24 @@ for(const [width,height] of [[390,425],[1120,850]]){
     {when:"与长安隔绝期间",area:"伊州 · 北庭 · 安西"});
 }
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
+const peopleLines=(shot,indent="")=>(shot.people || []).map(({name,role,summary})=>indent+"- **"+name+"**（"+role+"）"+summary);
 for(const chapter of spine.chapters.filter(item=>item.eras)){
   const opener=spine.units.find(unit=>unit.key===chapter.id).opening;
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
     const followup=group.handoff.frames.length>1
-      ? group.handoff.frames.map(frame=>"- "+frame.shot.orientation.when+" · "+frame.shot.narration)
-      : ["**结果**　"+group.narrative.outcome,"","**后续**　"+feature.story.episode.memory,"",group.link];
+      ? group.handoff.frames.flatMap(({shot})=>["- "+shot.orientation.when+" · "+shot.narration,...peopleLines(shot,"  ")])
+      : ["**结果**　"+group.narrative.outcome,"","**后续**　"+feature.story.episode.memory,"",group.link,...peopleLines(group.handoff.frames[0].shot)];
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
       "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
       "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
-      "**这一站的问题**　"+group.narrative.question,"",group.entry.frames[0].shot.narration,"",
+      "**这一站的问题**　"+group.narrative.question,"",group.entry.frames[0].shot.narration,...peopleLines(group.entry.frames[0].shot),"",
       "**代表故事**　"+feature.story.shortName,"",
-      ...feature.frames.map((frame,i)=>(i+1)+". "+(frame.shot.noteText?frame.shot.noteText+" ":"")+frame.shot.narration),"",
+      ...feature.frames.flatMap(({shot},i)=>[
+        (i+1)+". "+(shot.noteText?shot.noteText+" ":"")+shot.narration+(shot.people || []).map(person=>person.spokenIntro || "").join(""),
+        ...peopleLines(shot,"   "),
+      ]),"",
       ...followup,"","**故事支线**　"+group.stories.length+" 篇","",
       ...group.stories.map(story=>"- "+yearText(story)+" · "+story.event_place.name+"｜["+story.shortName+
         "](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-"+story.story_id+")"),"");

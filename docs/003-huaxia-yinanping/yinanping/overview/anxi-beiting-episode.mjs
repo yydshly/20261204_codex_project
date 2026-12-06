@@ -9,6 +9,8 @@ const locations = {
 };
 const pins = (...places) => ({type:"light",places});
 const focus = (place,beat,symbol,title,detail,fallback=0,tone="ink") => ({type:"focus",place,beat,symbol,title,detail,tone,fallback});
+const beitingAftermath = "790年北庭降于吐蕃，守将杨袭古率部退到西州。次年，他随回鹘军出兵，战败后被诱至回鹘牙帐杀害。";
+const guoAftermath = "郭昕所在的安西有另外一条时间线，他最后的下落与安西易手的确切时间仍待考。";
 
 export function anxiBeitingEpisode() {
   const scene = {places:locations};
@@ -36,8 +38,9 @@ export function anxiBeitingEpisode() {
         sources:[["《资治通鉴》卷二三一","https://zh.wikisource.org/zh-hant/資治通鑑/卷231"]],
       }),
     shot("北庭失守，安西守将的结局待考", "790—791年", "北庭 · 西州 · 安西",
-      "790年北庭降于吐蕃，守将杨袭古率部退到西州。次年，他随回鹘军出兵，战败后被诱至回鹘牙帐杀害。郭昕所在的安西有另外一条时间线，他最后的下落与安西易手的确切时间仍待考。",{
+      beitingAftermath+guoAftermath,{
         phase:"aftermath",continueAt:"shazhou-uprising",lensPlaces:["anxi","beiting","xizhou"],caption:"箭头示北庭退往西州的方向 · 郭昕去向见史料说明",
+        outcome:beitingAftermath,memory:guoAftermath,
         actions:[pins("anxi","beiting","xizhou"),focus("beiting","beiting-falls","fort","790年 · 北庭失守","杨袭古率部退往西州"),
           {type:"route",paths:[["beiting","xizhou"]],approximate:true,tone:"march",arrow:true,traveler:"column",fallback:700},
           focus("xizhou","yang-retreat","soldier","杨袭古退至西州","次年再战，后遇害",2650,"blocked"),
