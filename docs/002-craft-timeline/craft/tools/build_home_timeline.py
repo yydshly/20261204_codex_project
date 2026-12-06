@@ -447,7 +447,7 @@ def build(documents):
     <section class="home-overview" id="timeline" aria-labelledby="overview-title">
       <header class="overview-heading"><h2 id="overview-title">年代总览</h2><p>从最早的材料与工具顺读到当代，跨期记录按起点归档。每个节点都可直接看摘要，同一实物或史事的多篇解读并列在同一处。</p><p><strong>{len(grouped)} 个年代节点 · {len(entries)} 条站内记录 · {page_count} 个专题页面</strong></p></header>
       <div class="overview-layout">
-        <nav class="overview-years" aria-label="首页年代目录"><h3>年代目录</h3>{era_nav}<a href="#overview-trails"><strong>技艺主线</strong></a><a href="#craft-guide"><strong>生活里的技艺</strong></a><a href="techniques.html#chronology"><strong>技法与构造</strong></a><a href="techniques.html#research-leads"><strong>阶段小结与后续选题</strong></a><a href="#craft-ideas"><strong>创新与价值</strong></a><a href="#overview-references"><strong>能力、工种与资料</strong></a></nav>
+        <nav class="overview-years" aria-label="首页年代目录"><h3>年代目录</h3>{era_nav}<a href="#overview-trails"><strong>技艺主线</strong></a><a href="#craft-guide"><strong>生活里的技艺</strong></a><a href="techniques.html#technique-map"><strong>技法与构造总览图</strong></a><a href="techniques.html#research-leads"><strong>阶段小结与后续选题</strong></a><a href="#craft-ideas"><strong>创新与价值</strong></a><a href="#overview-references"><strong>能力、工种与资料</strong></a></nav>
         <div class="overview-track">
           <section id="overview-trails" aria-labelledby="overview-trails-title">
             <h3 id="overview-trails-title">{len(trails)} 条技艺主线</h3>

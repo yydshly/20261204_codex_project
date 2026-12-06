@@ -16,6 +16,170 @@
   border-top: 0;
 }
 
+.technique-page .technique-map {
+  --map-line: color-mix(in srgb, var(--green) 25%, var(--paper));
+  margin: 0 0 2rem;
+  border: 1px solid var(--map-line);
+  background: color-mix(in srgb, var(--paper) 80%, white);
+  scroll-margin-top: 1rem;
+}
+
+.technique-map .technique-map-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1.1rem;
+  padding: clamp(.9rem, 2.5vw, 1.55rem);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.technique-map .technique-map-caption h2 {
+  color: inherit;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+}
+
+.technique-map-caption p {
+  margin-top: .25rem;
+}
+
+.technique-map-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .18rem 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.technique-map-count strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.technique-map-count:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.technique-map .technique-map-time,
+.technique-map .technique-map-topics,
+.technique-map-topics ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technique-map .technique-map-time li,
+.technique-map .technique-map-topics li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+}
+
+.technique-map-time {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--map-line);
+  background: color-mix(in srgb, var(--green) 6%, var(--paper));
+}
+
+.technique-map-time a {
+  position: relative;
+  display: grid;
+  gap: .1rem;
+  padding: 1.85rem clamp(.75rem, 2vw, 1.35rem) .7rem;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.technique-map-time a::before,
+.technique-map-time a::after {
+  position: absolute;
+  top: .85rem;
+  left: clamp(.75rem, 2vw, 1.35rem);
+  content: "";
+}
+
+.technique-map-time a::before {
+  right: calc(-1 * clamp(.75rem, 2vw, 1.35rem));
+  border-top: 1px solid var(--map-line);
+}
+
+.technique-map-time li:last-child a::before {
+  right: 1rem;
+}
+
+.technique-map-time a::after {
+  z-index: 1;
+  width: .5rem;
+  height: .5rem;
+  transform: translateY(-.23rem);
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.technique-map-time span {
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+.technique-map-time .technique-map-date {
+  color: var(--red);
+  font-size: .8rem;
+}
+
+.technique-map-time a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+}
+
+.technique-map-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.technique-map .technique-map-topics > li {
+  padding: .9rem clamp(.75rem, 2vw, 1.35rem);
+  border-bottom: 1px solid var(--map-line);
+  border-inline-end: 1px solid var(--map-line);
+}
+
+.technique-map-topics > li:nth-child(3n) {
+  border-inline-end: 0;
+}
+
+.technique-map-topics h3 {
+  margin: 0 0 .32rem;
+  color: var(--green);
+  font-size: 1.04rem;
+}
+
+.technique-map-topics ul {
+  font-size: .87rem;
+}
+
+.technique-map-topics a {
+  display: inline-block;
+  padding: .16rem 0;
+  text-decoration-color: var(--map-line);
+}
+
+.technique-map-topics a > span {
+  display: inline-block;
+}
+
+.technique-map-topics a:hover {
+  text-decoration-color: currentColor;
+}
+
+.technique-map .technique-map-reading {
+  gap: .3rem 1.5rem;
+  padding: .55rem clamp(.75rem, 2vw, 1.35rem);
+  border-top: 0;
+  background: color-mix(in srgb, var(--green) 5%, var(--paper));
+}
+
 .technique-questions ul,
 .technique-samples {
   display: grid;
@@ -183,6 +347,28 @@
 }
 
 @media (max-width: 640px) {
+  .technique-map-time,
+  .technique-map-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technique-map-time li:nth-child(even) a::before {
+    right: 1rem;
+  }
+
+  .technique-map .technique-map-topics > li:nth-child(3n) {
+    border-inline-end: 1px solid var(--map-line);
+  }
+
+  .technique-map .technique-map-topics > li:nth-child(even),
+  .technique-map .technique-map-topics > li:last-child {
+    border-inline-end: 0;
+  }
+
+  .technique-map-topics > li:last-child {
+    grid-column: 1 / -1;
+  }
+
   .technique-samples,
   .water-routes {
     grid-template-columns: 1fr;
