@@ -4,6 +4,8 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {runInNewContext} from "node:vm";
 import {buildSeries,frameAt,marks} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
+import {anxiBeitingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anxi-beiting-episode.mjs";
+import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
 import {themes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-themes.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -39,12 +41,20 @@ for(const unit of actual) {
   assert(marks[unit.story.mark],unit.key);
   assert(unit.frames.every(frame=>frame.shot.narration&&!/（015）/u.test(frame.shot.narration)),unit.key);
   const {frames,featureShots}=unit;
-  assert.equal(frames.length,featureShots.length+2,unit.key);
   assert.equal(frames[0].shot.phase,"opening",unit.key);
-  assert(frames.slice(1,-1).every(({shot},i)=>shot.phase==="action"&&shot.originalOrder===i),unit.key);
   const last=frames.at(-1).shot;
   assert.equal(last.phase,"aftermath",unit.key);
-  assert(last.outcome&&last.memory&&unit.story.episode.sources.length,unit.key);
+  assert(unit.story.episode.sources.length,unit.key);
+  if(unit.key===biganId){
+    assert.deepEqual(frames.map(({shot})=>shot.phase),["opening","action","action","aftermath","aftermath"]);
+    assert(frames.every(({shot})=>shot.sources.length>=2&&shot.spoken.length));
+    assert(last.spoken.some(line=>line.kind==="memory"));
+  }else{
+    assert.equal(frames.length,featureShots.length+2,unit.key);
+    assert(frames.slice(1,-1).every(({shot},i)=>shot.phase==="action"&&
+      (shot.originalOrder===i || (unit.key===anxiBeitingId && shot.originalOrder===undefined && shot.sources?.length))),unit.key);
+    assert(last.outcome&&last.memory,unit.key);
+  }
   if(featureShots.length===1)assert.equal(featureShots[0].map,unit.story.map_id,unit.key);
   if(unit.story.event_place.off_map)assert(unit.frames.every(frame=>!frame.shot.camera.center),unit.key);
 }

@@ -9,6 +9,7 @@ import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanpin
 import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
 import {openings,returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
+import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
 import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
 import {references,overviewReferences,storyReferences} from "../../../docs/003-huaxia-yinanping/yinanping/overview/literary-references.mjs";
 
@@ -60,7 +61,8 @@ for(const group of spine.groups){
   assert.deepEqual([map.kind,feature.kind,back.kind],["guide","feature","handoff"]);
   assert([map,feature,back].every(unit=>unit.group===group));
   assert(group.narrative.question.endsWith("？")&&group.narrative.lead&&group.narrative.outcome&&group.link,group.id);
-  assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
+  if(group.id===biganId)assert.equal(spineLines(map.frames[0])[0].kind,"context",group.id);
+  else assert.equal(spineLines(map.frames[0])[0].text,group.narrative.question,group.id);
   assert.equal(spineLines(back.frames[0])[0].kind,"resolution",group.id);
   assert([...feature.frames,...back.frames].some(frame=>spineLines(frame).some(cue=>cue.kind==="memory")),group.id);
   assert(Object.values(group.context).every(Boolean),group.id);
@@ -107,6 +109,33 @@ assert(yizhou.every(shot=>shot.heading&&shot.orientation));
 assert.deepEqual(yizhou[1].lensPlaces,yizhou[2].lensPlaces);
 assert.equal(yizhou[2].next_map,"tang-retreat");
 const episodeAudio=voiceTiming(json("overview/episode-voice/manifest.json"),"episode-voice");
+const bigan=spine.groups[0];
+assert.equal(bigan.id,biganId);
+const biganBranch=storyBranch(library,spine,biganId).frames;
+const biganFeature=spine.units[bigan.entry.index+1];
+assert.equal(biganBranch[0].shot,bigan.entry.frames[0].shot);
+assert.deepEqual(biganFeature.frames.map(frame=>frame.shot),biganBranch.slice(1).map(frame=>frame.shot));
+assert.equal(spine.units[bigan.handoff.index+1].group.story,"emotion-hero-wu-zixu");
+assert.equal(bigan.handoff.frames[0].shot.next_map,"zhou");
+assert.deepEqual(biganBranch[0].shot.lensPlaces,["yin","fenghao"]);
+assert.equal(biganBranch[2].shot.spoken.find(line=>line.kind==="quote").text,catalog[biganId].quote.text);
+assert.equal(biganBranch[3].shot.next_map,"zhou-west");
+assert.deepEqual(biganBranch[4].shot.lensPlaces,["yin","weihui"]);
+for(const frame of biganBranch){
+  const record=episodeAudio.shots.get(voiceKey(biganId,frame.order));
+  assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),frame.shot.spoken);
+}
+for(const frame of [bigan.entry.frames[0],...biganFeature.frames,bigan.handoff.frames[0]]){
+  const record=audio.shots.get(voiceKey(frame.unit.key,frame.order));
+  let previous=0;
+  for(const action of frame.shot.actions.filter(action=>action.type==="focus")){
+    if(action.cue)assert(record.cues.some(line=>line.text.includes(action.cue)),action.cue);
+    const start=cueStart(action,record.cues);
+    assert(start>=previous && start<record.length,action.beat);
+    previous=start;
+  }
+  if(frame.shot.cutCue)assert(record.cues.some(item=>item.text.includes(frame.shot.cutCue)),frame.shot.cutCue);
+}
 const disruption=episodeAudio.shots.get(voiceKey(hexi.story,2));
 const [departure,loss,breakup]=[
   yizhou[2].actions.find(action=>action.traveler==="garrison"),
@@ -203,13 +232,19 @@ const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spi
   "### 沿时间线读九个时代","",
   ...eras.map(chapter=>"- **"+chapter.title+"**（"+chapter.years+"）"+openings[chapter.id].preview),""];
 const peopleLines=(shot,indent="")=>(shot.people || []).map(({name,role,summary})=>indent+"- **"+name+"**（"+role+"）"+summary);
-const peopleSources=(shot,indent="")=>shot.peopleNarration?shot.sources.map(([title,url])=>indent+"  ["+title+"]("+url+")"):[];
+const sourceLines=(shot,indent="")=>(shot.sources || []).map(([title,url])=>indent+"  ["+title+"]("+url+")");
+const peopleSources=(shot,indent="")=>shot.peopleNarration?sourceLines(shot,indent):[];
+const recordedText=frame=>spineLines(frame).map(({kind,text})=>kind==="quote"?"「"+text+"」":text).join("");
 for(const chapter of spine.chapters.filter(item=>item.eras)){
   const opener=spine.units.find(unit=>unit.key===chapter.id).opening;
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
   for(const group of spine.groups.filter(item=>item.chapter.id===chapter.id)){
     const feature=spine.units[group.entry.index+1];
-    const followup=group.handoff.frames.length>1
+    const directed=group.id===biganId;
+    const entry=group.entry.frames[0];
+    const followup=directed
+      ? ["**转入下一篇**　"+recordedText(group.handoff.frames[0]),...sourceLines(group.handoff.frames[0].shot)]
+      : group.handoff.frames.length>1
       ? group.handoff.frames.flatMap(({shot})=>["- "+shot.orientation.when+" · "+shot.narration,...peopleLines(shot,"  ")])
       : ["**结果**　"+group.narrative.outcome,
         ...group.handoff.frames.flatMap(({shot})=>shot.peopleNarration?["",shot.peopleNarration.text,...peopleSources(shot)]:[]),
@@ -217,10 +252,11 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
       "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
       "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
-      "**这一站的问题**　"+group.narrative.question,"",group.entry.frames[0].shot.narration,...peopleLines(group.entry.frames[0].shot),"",
+       "**这一站的问题**　"+group.narrative.question,"",entry.shot.narration,...peopleLines(entry.shot),...(directed?sourceLines(entry.shot):[]),"",
       "**代表故事**　"+feature.story.shortName,"",
       ...feature.frames.flatMap((frame,i)=>{
         const {shot}=frame;
+        if(directed)return [(i+1)+". **"+shot.heading+"** "+recordedText(frame),...peopleLines(shot,"   "),...sourceLines(shot,"   ")];
         const line=shot.peopleNarration?spineLines(frame).filter(cue=>cue.kind!=="quote").map(cue=>cue.text).join("")
           :shot.narration+(shot.people || []).map(person=>person.spokenIntro || "").join("");
         return [(i+1)+". "+(shot.noteText?shot.noteText+" ":"")+line,...peopleLines(shot,"   "),...peopleSources(shot,"   ")];

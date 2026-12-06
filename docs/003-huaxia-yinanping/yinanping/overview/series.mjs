@@ -3,6 +3,7 @@ import {themes} from "./series-themes.mjs";
 import {voiceKey} from "./series-voice.mjs";
 import {editYizhou,yizhouId} from "./yizhou-episode.mjs";
 import {anxiBeitingEpisode,anxiBeitingId} from "./anxi-beiting-episode.mjs";
+import {biganEpisode,biganId} from "./bigan-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -76,6 +77,7 @@ function sceneShots(scene,story) {
 }
 
 function episodeShots(story, featureShots, hasScreenplay) {
+  if(story.story_id===biganId)return biganEpisode(story.quote);
   if(story.story_id===anxiBeitingId)return anxiBeitingEpisode();
   const {opening,action,outcome,memory}=story.episode;
   const place=story.event_place;
