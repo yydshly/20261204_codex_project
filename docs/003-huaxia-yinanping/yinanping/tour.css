@@ -246,6 +246,7 @@
 .tour-scene-point:not([data-light="on"]) text { opacity: .76; }
 .tour-receded-shape { transform-box: fill-box; transform-origin: center bottom; scale: 1 .48; }
 .tour-stage[data-mode="scene"] .tour-marks, .tour-step[data-role="scene"] { touch-action: pan-x pinch-zoom; }
+.tour-step[data-role="scene"][data-people] { touch-action: pan-y pinch-zoom; }
 .tour-timeline {
   position: fixed; inset: auto 0 0; z-index: 6; height: var(--tour-timeline);
   color: #e7eee2; background: var(--tour-forest); padding: 4px var(--tour-gap) 8px;

@@ -93,9 +93,6 @@ export const openingPeople = {
 };
 
 export const handoffPeople = {
-  "emotion-exp-geng-gong":[
-    {name:"郑众",role:"中郎将",summary:"在玉门关接到剩下的十三名守卒，安排他们沐浴、换衣。"},
-  ],
   "city-suiyang":[
     {name:"陆家姑",role:"张巡的姐姐",summary:"她在军中替人缝补，大家叫她陆家姑。《新唐书》只记下这个称呼，她比张巡更早遇害。"},
   ],

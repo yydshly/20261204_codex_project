@@ -3,6 +3,7 @@ import {moments,openings} from "./spine-script.mjs";
 import {contexts,openingPeople,handoffPeople} from "./spine-context.mjs";
 import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytelling.mjs";
 import {hexiHandoff,yizhouId} from "./yizhou-episode.mjs";
+import {peoplePlacements} from "./spine-people.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
 const dot=story=>({story,place:story.event_place});
@@ -66,7 +67,15 @@ export function buildSpine(library) {
   let duration=0;
   function add(unit,shots) {
     const info={...unit,index:units.length,start:duration};
-    info.frames=shots.map((shot,order)=>{
+    info.frames=shots.map((script,order)=>{
+      const placement=peoplePlacements[info.key]?.[order+1];
+      const shot=placement?{
+        ...script,
+        people:[...(script.people||[]),...placement.people],
+        peopleNarration:placement.narration,
+        sources:[...(script.sources||[]),...placement.sources],
+        actions:[...script.actions,...placement.actions],
+      }:script;
       const frame={unit:info,order,index:frames.length,start:duration,end:duration+shot.time,shot};
       frames.push(frame);
       duration=frame.end;

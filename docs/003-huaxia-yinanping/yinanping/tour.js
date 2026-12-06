@@ -195,7 +195,10 @@
         controls.append(button("从先秦开始 →", () => jump(chapterSteps.get("pre-qin"))));
       } else controls.append(button("按主题回看", revisit));
     }
-    if (shot.people?.length) sheet.querySelector(".tour-line").after(scenePeople(shot.people));
+    if (shot.people?.length) {
+      sheet.dataset.people = "";
+      sheet.querySelector(".tour-line").after(scenePeople(shot.people));
+    }
     if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id,undefined,true)));
@@ -708,7 +711,7 @@
 
   function activeSceneAt(target) {
     return current?.kind === "scene" && current.shot.phase !== "aftermath" && !modal.open &&
-      !target.closest(".tour-timeline, .tour-header, .tour-popover, button, a");
+      !target.closest(".tour-step[data-people], .tour-timeline, .tour-header, .tour-popover, button, a");
   }
 
   let lastWheel, touch;

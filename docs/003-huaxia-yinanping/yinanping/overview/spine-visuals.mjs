@@ -17,7 +17,7 @@ const evidence = {
   "guard-medieval-chanzhou": {1:["event","letter","宋辽交战后议和","和议"]},
   "emotion-middle-fan-estate": {1:["event","grain","义庄按户给米","给米"]},
   "emotion-hero-zong-ze": {3:["kaifeng","person","山寨民兵汇集开封","民兵"],4:["yangzhou","letter","奏疏送往扬州","上书","letter"]},
-  "return-yue-fei-withdrawal": {3:["yancheng","grain","送过军粮的百姓拦路","送过粮"],4:["hanshui","person","愿迁居民安置在汉水流域","安置","column"]},
+  "return-yue-fei-withdrawal": {3:["yancheng","grain","送过军粮的百姓拦路","送过粮"],4:["hanshui","person","奏请在汉水流域安置居民","安置","column"]},
   "guard-medieval-yashan": {3:["yashan","boat","宋廷沿海南下","迁到崖山","boat"],4:["yashan","jug","战船相连，取水路断","取水"]},
   "emotion-ed-huang-daopo": {1:["event","loom","黄道婆传授棉纺织","棉纺织"]},
   "emotion-treachery-duomen": {1:["beijing","fort","于谦力主守北京","力主守"],2:["south","fort","英宗归来，住在南宫","南宫"]},
@@ -53,7 +53,7 @@ const cast = {
 const outcomes = {
   "emotion-fl-yuan-guangting": ["changan","letter","奏报抵达长安","奏报终于到了长安"],
   "guard-medieval-yang-ye": ["guard-medieval-chanzhou","fort","宋辽罢兵","两军撤了"],
-  "emotion-ed-bazi-army": ["hanshui","house","迁民安置在汉水一带","安置到汉水"],
+  "emotion-ed-bazi-army": ["hanshui","house","奏请在汉水一带安置迁民","安置到汉水"],
   "emotion-fl-yu-jie": ["yashan","boat","1279年，南宋在崖山覆灭","在崖山覆灭"],
   "emotion-exp-lin-zexu": ["emotion-hero-guan-chen","person","孙长庆折回炮台寻人","又折回去寻找"],
 };

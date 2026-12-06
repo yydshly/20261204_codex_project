@@ -9,6 +9,7 @@ import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanpin
 import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
 import {voiceKey,voiceTiming} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-voice.mjs";
 import {returnRoutes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-script.mjs";
+import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
 const load=(path)=>readFileSync(new URL(path,site),"utf8");
@@ -131,6 +132,25 @@ for(const frame of spine.frames){
     if(storyId)assert(spine.forStory.has(storyId),storyId);
   }
 }
+const peopleUnits=new Map(spine.units.map(unit=>[unit.key,unit]));
+const featuredPeople=new Set();
+for(const [key,placements] of Object.entries(peoplePlacements)){
+  for(const [order,placement] of Object.entries(placements)){
+    const frame=peopleUnits.get(key)?.frames[Number(order)-1];
+    assert(frame?.shot.people?.length,key+"/"+order);
+    assert.equal(frame.shot.peopleNarration,placement.narration,key);
+    assert(placement.sources.every(([title,url])=>title&&new URL(url).protocol==="https:"),key);
+    const recorded=audio.shots.get(voiceKey(key,frame.order));
+    for(const action of placement.actions){
+      const place=frame.shot.scene.places[action.place];
+      const line=recorded.cues.find(cue=>cue.kind==="context"&&cue.text.includes(action.cue));
+      assert(place?.coords.every(Number.isFinite)&&!place.off_map,action.beat);
+      assert(line&&cueStart(action,recorded.cues)===line.start,action.beat);
+    }
+    featuredPeople.add(frame.unit.group.id);
+  }
+}
+console.log("人物补述校验通过："+featuredPeople.size+" 个主题，旁白、地图地点和出处逐一对应。");
 for(const [storyId,originalOrder,name] of [["emotion-exp-geng-gong",2,"范羌"],["city-suiyang",2,"南霁云"],[hexi.story,2,"郭昕"]]){
   const frame=spine.frames.find(frame=>frame.unit.kind==="feature" && frame.unit.key===storyId && frame.shot.originalOrder===originalOrder);
   assert(frame?.shot.people?.some(person=>person.name===name),name);
@@ -160,6 +180,7 @@ for(const [width,height] of [[390,425],[1120,850]]){
 }
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"","9 个时代、34 个主题，252 篇故事都有一处可以返回的地图主线。",""];
 const peopleLines=(shot,indent="")=>(shot.people || []).map(({name,role,summary})=>indent+"- **"+name+"**（"+role+"）"+summary);
+const peopleSources=(shot,indent="")=>shot.peopleNarration?shot.sources.map(([title,url])=>indent+"  ["+title+"]("+url+")"):[];
 for(const chapter of spine.chapters.filter(item=>item.eras)){
   const opener=spine.units.find(unit=>unit.key===chapter.id).opening;
   guide.push("## "+chapter.title+"｜"+opener.title,"",opener.line,"");
@@ -167,16 +188,20 @@ for(const chapter of spine.chapters.filter(item=>item.eras)){
     const feature=spine.units[group.entry.index+1];
     const followup=group.handoff.frames.length>1
       ? group.handoff.frames.flatMap(({shot})=>["- "+shot.orientation.when+" · "+shot.narration,...peopleLines(shot,"  ")])
-      : ["**结果**　"+group.narrative.outcome,"","**后续**　"+feature.story.episode.memory,"",group.link,...peopleLines(group.handoff.frames[0].shot)];
+      : ["**结果**　"+group.narrative.outcome,
+        ...group.handoff.frames.flatMap(({shot})=>shot.peopleNarration?["",shot.peopleNarration.text,...peopleSources(shot)]:[]),
+        "","**后续**　"+feature.story.episode.memory,"",group.link,...peopleLines(group.handoff.frames[0].shot)];
     guide.push("### "+group.number+" · "+group.theme.title+"｜"+group.title,"",
       "**底图**　"+group.maps.map(id=>cues.get(id).label).join(" → "),"",
       "**时间和地点**　"+group.context.when+" · "+group.context.area,"",
       "**这一站的问题**　"+group.narrative.question,"",group.entry.frames[0].shot.narration,...peopleLines(group.entry.frames[0].shot),"",
       "**代表故事**　"+feature.story.shortName,"",
-      ...feature.frames.flatMap(({shot},i)=>[
-        (i+1)+". "+(shot.noteText?shot.noteText+" ":"")+shot.narration+(shot.people || []).map(person=>person.spokenIntro || "").join(""),
-        ...peopleLines(shot,"   "),
-      ]),"",
+      ...feature.frames.flatMap((frame,i)=>{
+        const {shot}=frame;
+        const line=shot.peopleNarration?spineLines(frame).filter(cue=>cue.kind!=="quote").map(cue=>cue.text).join("")
+          :shot.narration+(shot.people || []).map(person=>person.spokenIntro || "").join("");
+        return [(i+1)+". "+(shot.noteText?shot.noteText+" ":"")+line,...peopleLines(shot,"   "),...peopleSources(shot,"   ")];
+      }),"",
       ...followup,"","**故事支线**　"+group.stories.length+" 篇","",
       ...group.stories.map(story=>"- "+yearText(story)+" · "+story.event_place.name+"｜["+story.shortName+
         "](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-"+story.story_id+")"),"");
