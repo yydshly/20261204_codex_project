@@ -18,6 +18,22 @@ const sites = [
   ["故宫博物院院刊 · 沣河两岸的丰京、镐京","https://www.dpm.org.cn/Uploads/File/2023/07/19/u64b7512583939.pdf#page=11"],
 ];
 const lateCourt = ["王红亮 · 殷墟延续与朝歌地望诸说","https://www11.ihp.sinica.edu.tw/storage/w2_file/4592IkvHspS.pdf#page=38"];
+const battlefield = ["苏德荣 ·《谈牧野大战的战场地望》","https://hnsk.cbpt.cnki.net/portal/journal/portal/client/paper/e451a8d70da8e89d2bd5d3a9c5d074d4"];
+const inscription = ["复旦大学出土文献研究中心 · 霍德柱《吊比干墓文》考释","https://fdgwz.org.cn/Web/Show/873"];
+const yinGuide = {label:"殷都",title:"殷墟 · 今河南安阳",
+  description:"洹河两岸有晚商王都遗址。商末朝廷故事在图上以晚商故地定位。",source:sites[0]};
+const fenghaoGuide = {label:"丰镐",title:"丰京和镐京 · 今西安西南",
+  description:"两处遗址在沣河两岸。地图上这里在殷都以西，后来成为西周王室的主要都邑。",source:sites[1]};
+const muyeGuide = {label:"牧野",title:"牧野 · 新乡一带",
+  description:"《史记》记周军在牧野击败商军。战场地望有异说，图上以今河南新乡一带定位。",source:battlefield};
+const steleGuide = {label:"比干庙",title:"卫辉比干庙 · 北宋重刻碑",
+  description:"北魏孝文帝的原碑已毁，现存石碑是北宋吴处厚依拓本重刻的。",source:inscription};
+const luoyiGuide = {label:"洛邑",title:"洛邑 · 今河南洛阳",
+  description:"周王室后来从西边东迁，洛邑成为东周王室所在。",source:shijiZhou};
+const capitals = [yinGuide,fenghaoGuide];
+const campaign = [...capitals,muyeGuide];
+const memorial = [yinGuide,steleGuide];
+const relocation = [fenghaoGuide,luoyiGuide];
 
 const speak = (text,kind="narration") => ({text,kind});
 const beat = (beat,title,detail) => ({beat,title,detail});
@@ -25,10 +41,12 @@ const at = (cue,fallback,cueOffset=0) => ({cue,fallback,cueOffset});
 const light = (places,timing={}) => ({type:"light",places,...timing});
 const focus = (place,beat,symbol,title,detail,timing={},tone="ink") =>
   ({type:"focus",place,beat,symbol,title,detail,tone,...timing});
+const guide = (guidance,timing) => ({type:"guidance",guidance,...timing});
 
-function shot({phase,heading,when,area,eraLabel,spoken,...visual}) {
+function shot({phase,heading,when,area,eraLabel,spoken,lead,places=capitals,...visual}) {
   return {
-    phase,heading,orientation:{when,area,eraLabel},spoken,scene,showStoryMarkers:false,
+    phase,heading,orientation:{when,area,eraLabel},spoken,scene,showStoryMarkers:false,roomForEraRail:true,
+    mapGuide:{opening:lead,places},
     narration:spoken.filter(line=>line.kind!=="quote").map(line=>line.text).join(""),
     time:Math.max(6500,spoken.reduce((duration,line)=>duration+line.text.length*220+360,800)),
     ...visual,
@@ -42,6 +60,7 @@ export function biganEpisode(quote) {
       eraLabel:"商周之际",
       map:"late-shang",lensPlaces:["yin","fenghao"],lensSpan:4.8,physical_map:true,
       caption:"晚商与先周 · 黄河流域两处都邑",
+      lead:"先找东边的殷都，再找西边的丰镐。",
       stageBeats:[
         beat("bigan-fenghao","西 · 丰镐","沣河两岸 · 今西安西南"),
         beat("bigan-yin","东 · 殷都","洹河两岸 · 今河南安阳"),
@@ -57,14 +76,16 @@ export function biganEpisode(quote) {
         focus("yin","bigan-yin","fort","殷都 · 晚商王都","今河南安阳，洹河两岸",{},"geography"),
         light(["fenghao"],at("再往西看",3900)),
         focus("fenghao","bigan-fenghao","fort","丰镐 · 周人都邑","今陕西西安西南，沣河两岸",at("再往西看",3900),"geography"),
+        guide("西边是周人兴起的地方，东边是晚商的王都。",at("相隔数百公里",8500,350)),
         {type:"note",text:"西 · 丰镐　东 · 殷都",...at("相隔数百公里",8500,350)},
       ],
       sources:[...sites],
     }),
     shot({
       phase:"action",heading:"比干是谁，商朝遇到了什么",when:"商末",area:"殷商故地",
-      map:"late-shang",lensPlaces:["yin"],lensSpan:2.6,physical_map:true,
+      map:"late-shang",lensPlaces:["yin","fenghao"],lensSpan:4.8,physical_map:true,
       caption:"朝中人物示意 · 地图标出晚商故地",
+      lead:"把目光留在殷都，比干是商王帝辛的亲族。",
       stageBeats:[
         beat("bigan-identity","比干","商王室成员"),
         beat("bigan-king","帝辛","商朝最后一位君主"),
@@ -79,9 +100,11 @@ export function biganEpisode(quote) {
         {name:"微子",role:"商王室成员",summary:"《史记》记他多次进谏，得不到采纳，后来离开。"}],
       actions:[
         focus("yin","bigan-identity","official","比干 · 商王室成员","商王帝辛的亲族"),
+        light(["yin"]),
         {type:"actor",symbol:"official",place:"yin",...at("比干是",0,700)},
         focus("yin","bigan-king","fort","帝辛 · 商王","后世也称商纣王",at("商王帝辛",2250,2200)),
-        {type:"note",text:"《史记》记载 · 一些诸侯转而归周",...at("一些诸侯转而归周",4000)},
+        light(["fenghao"],at("西边的周日渐强盛",4000,1400)),
+        guide("西边的周渐渐强起来，一些诸侯转而归周。",at("西边的周日渐强盛",4000,1400)),
         focus("yin","bigan-weizi","person","微子离开了朝廷","多次进谏，商王没有采纳",at("微子后来离开",7900),"blocked"),
       ],
       sources:[shijiYin,shijiSong,lateCourt],
@@ -90,6 +113,7 @@ export function biganEpisode(quote) {
       phase:"action",heading:"比干仍进谏，最终被处死",when:"商末 · 武王克商前",area:"殷商故地",
       map:"late-shang",lensPlaces:["yin"],lensSpan:2.6,physical_map:true,
       caption:"一位宗室的选择 · 传世文献记载",
+      lead:"微子离开了朝廷，比干留下来继续劝谏。",
       stageBeats:[
         beat("bigan-remonstrance","比干进谏","劝阻商王"),
         beat("bigan-executed","比干身死","《史记》记下结局"),
@@ -108,6 +132,7 @@ export function biganEpisode(quote) {
         {type:"evidence",place:"yin",symbol:"person",label:"比干进谏",...at("直言进谏",1300),until:"被商王处死",untilAt:7500},
         {type:"shade",opacity:.33,...at("被商王处死",7500,450)},
         focus("yin","bigan-executed","official","比干被处死","结局见《史记》",at("被商王处死",7500,450),"blocked"),
+        guide("殷都用来定位商末朝廷。比干的结局见《史记》。",at("被商王处死",7500,450)),
         {type:"float",beat:"bigan-analects",voice:true,cueKind:"quote",fallback:12400},
       ],
       sources:[shijiSong,shijiYin,["《论语·微子》","https://zh.wikisource.org/zh-hans/論語/微子第十八"]],
@@ -117,6 +142,7 @@ export function biganEpisode(quote) {
       map:"late-shang",next_map:"zhou-west",cutCue:"图上换到西周",cutAfter:8250,
       caption:"晚商底图为约前1200年例 · 箭头示东进方向",
       afterCaption:"西周底图为约前950年例 · 色块概示各方核心范围",
+      lead:"从西边的丰镐沿虚线向东，看到牧野一带。",places:campaign,
       stageBeats:[
         beat("bigan-eastward","周师东进","大致方向"),
         beat("bigan-muye","牧野","商军战败 · 区域约位"),
@@ -133,15 +159,17 @@ export function biganEpisode(quote) {
         {type:"route",beat:"bigan-eastward",paths:[["fenghao","muye"]],approximate:true,arrow:true,tone:"march",
           traveler:"garrison",travelMs:2200,...at("率军东进",1050,500),until:"图上换到西周",untilAt:8250},
         focus("muye","bigan-muye","pass","牧野 · 商军战败","今新乡一带，确切地望有异说",at("在牧野战败",3000,500)),
+        guide("牧野在图上是约位，可点「牧野」查看依据。",at("牧野的确切地点",6100)),
         focus("fenghao","bigan-zhou-capital","fort","西周 · 丰镐","王室的主要都邑",at("西边的丰镐",9700,450),"geography"),
+        guide("换到西周图，王室的中心转到西边的丰镐。",at("图上换到西周",8250)),
       ],
-      sources:[shijiYin,shijiZhou,sites[1],
-        ["苏德荣 ·《谈牧野大战的战场地望》","https://hnsk.cbpt.cnki.net/portal/journal/portal/client/paper/e451a8d70da8e89d2bd5d3a9c5d074d4"]],
+      sources:[shijiYin,shijiZhou,sites[1],battlefield],
     }),
     shot({
       phase:"aftermath",heading:"谁把比干的名字刻进石头",when:"北魏494年 · 北宋1090年",area:"今河南卫辉",
       map:"today",physical_map:true,lensPlaces:["yin","weihui"],lensSpan:2.15,
       caption:"卫辉比干庙 · 图标为石碑示意",
+      lead:"图上从晚商都城遗址转到今天的卫辉比干庙。",places:memorial,
       stageBeats:[
         beat("bigan-wei-inscription","494年","北魏作吊文、立碑"),
         beat("bigan-song-recut","1090年","北宋据拓本重刻"),
@@ -158,9 +186,10 @@ export function biganEpisode(quote) {
         focus("weihui","bigan-wei-inscription","stele","北魏孝文帝立碑","494年 · 亲作吊文",at("写了吊文",4100)),
         focus("weihui","bigan-song-recut","stele","北宋吴处厚重刻","1090年 · 据留存拓本",at("北宋的吴处厚",8000,700),"message"),
         focus("weihui","bigan-present-memorial","stele","今 · 卫辉比干庙","庙中保存北宋重刻的碑",at("还在河南卫辉",13000,550),"geography"),
+        guide("今天在卫辉能看到的是北宋重刻的碑。",at("还在河南卫辉",13000,550)),
       ],
       sources:[["《魏书·高祖纪下》","https://zh.wikisource.org/zh-hans/魏書/卷7下"],
-        ["复旦大学出土文献研究中心 · 霍德柱《吊比干墓文》考释","https://fdgwz.org.cn/Web/Show/873"],
+        inscription,
         ["卫辉市委统战部 · 比干庙古碑","https://xx.rootinhenan.gov.cn/sitesources/xx/page_pc/gqwh/article447d197f6f8646bfaf834c9d4df1d08d.html"]],
     }),
   ].map((frame,originalOrder)=>({...frame,originalOrder}));
@@ -174,6 +203,7 @@ export function biganHandoff() {
     lensPlaces:["fenghao","luoyi"],lensSpan:4.75,
     caption:"拉回西周 · 丰镐与洛邑",
     afterCaption:"后出的春秋格局图 · 箭头示意较早的王室东迁",
+    lead:"回到时间主线，沿着王室东迁的方向看洛邑。",places:relocation,
     stageBeats:[
       beat("bigan-return-to-zhou","西周 · 丰镐","回到历史地图"),
       beat("bigan-luoyi","东周 · 洛邑","周王室东迁"),
@@ -186,9 +216,10 @@ export function biganHandoff() {
     ],
     actions:[
       {type:"light",beat:"bigan-return-to-zhou",places:["fenghao","luoyi"]},
-      {type:"route",paths:[["fenghao","luoyi"]],approximate:true,arrow:true,tone:"dispatch",
+      {type:"route",paths:[["fenghao","luoyi"]],approximate:true,arrow:true,tone:"dispatch",traveler:"party",travelMs:1750,
         ...at("东迁到洛邑",8500,250)},
       focus("luoyi","bigan-luoyi","fort","王室东迁 · 洛邑","前770年以后进入东周",at("东迁到洛邑",8500,1100),"geography"),
+      guide("丰镐在西，洛邑在东。接下来进入列国的故事。",at("东迁到洛邑",8500,1100)),
       {type:"note",beat:"bigan-next-story",text:"下一篇 · 吴国的伍子胥",...at("下一篇，从吴国",13300)},
     ],
     sources:[shijiZhou],

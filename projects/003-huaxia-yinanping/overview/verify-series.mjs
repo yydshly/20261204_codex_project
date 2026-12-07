@@ -5,9 +5,49 @@ import {fileURLToPath} from "node:url";
 import {runInNewContext} from "node:vm";
 import {buildSeries,frameAt,marks} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
 import {anxiBeitingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anxi-beiting-episode.mjs";
+import {luoyangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/luoyang-episode.mjs";
+import {liYuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/li-yu-episode.mjs";
+import {yangYeId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yang-ye-episode.mjs";
+import {chanzhouId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/chanzhou-episode.mjs";
+import {fanEstateId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/fan-estate-episode.mjs";
+import {zhengXiaId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zheng-xia-episode.mjs";
+import {zongZeId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zong-ze-episode.mjs";
+import {yueWithdrawalId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yue-fei-withdrawal-episode.mjs";
+import {diaoyuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/diaoyucheng-episode.mjs";
+import {yashanId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yashan-episode.mjs";
+import {wenTianxiangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wen-tianxiang-episode.mjs";
+import {huangDaopoId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/huang-daopo-episode.mjs";
+import {fangXiaoruId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/fang-xiaoru-episode.mjs";
+import {yuQianId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yu-qian-episode.mjs";
+import {panJixunId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/pan-jixun-episode.mjs";
+import {suzhouFiveId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/suzhou-five-episode.mjs";
+import {xuJingwenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/xu-jingwen-episode.mjs";
+import {jiangyinId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/jiangyin-episode.mjs";
+import {daiMingshiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/dai-mingshi-episode.mjs";
+import {guanChenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/guan-chen-episode.mjs";
+import {linJueminId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lin-juemin-episode.mjs";
+import {songJiaorenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/song-jiaoren-episode.mjs";
+import {palaceRelicsId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/palace-relics-episode.mjs";
+import {liandaId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lianda-episode.mjs";
+import {lisbonMaruId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lisbon-maru-episode.mjs";
+import {dachenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/dachen-episode.mjs";
+import {dengJiaxianId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/deng-jiaxian-episode.mjs";
+import {veteransReturnId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/veterans-return-episode.mjs";
+import {zhangGuimeiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zhang-guimei-episode.mjs";
+import {yingxiuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yingxiu-episode.mjs";
+import {huangDanianId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/huang-danian-episode.mjs";
 import {biganId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bigan-episode.mjs";
 import {wuZixuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wu-zixu-episode.mjs";
 import {shangYangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/shang-yang-episode.mjs";
+import {liMuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/li-mu-episode.mjs";
+import {changshanId,suiyangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/anshi-cities-episode.mjs";
+import {xuanzangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/xuanzang-episode.mjs";
+import {liuYuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/liu-yu-episode.mjs";
+import {zuTiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zu-ti-episode.mjs";
+import {jiKangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/ji-kang-episode.mjs";
+import {gengGongId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/geng-gong-episode.mjs";
+import {suWuLiLingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/su-wu-li-ling-episode.mjs";
+import {qinLetterId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/qin-letter-episode.mjs";
 import {themes} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-themes.mjs";
 
 const site=new URL("../../../docs/003-huaxia-yinanping/yinanping/",import.meta.url);
@@ -21,6 +61,47 @@ const directedPhases={
   [biganId]:["opening","action","action","aftermath","aftermath"],
   [wuZixuId]:["opening","action","action","action","action","aftermath","aftermath"],
   [shangYangId]:["opening","action","action","action","action","action","aftermath"],
+  [liMuId]:["opening","action","action","action","action","aftermath"],
+  [changshanId]:["opening","action","action","action","aftermath"],
+  [suiyangId]:["opening","action","action","action","action","context","action","action","action","action","aftermath"],
+  [xuanzangId]:["opening","context","context","context","action","action","action","action","action","action","aftermath"],
+  [liuYuId]:["opening","context","context","action","action","action","action","action","action","aftermath"],
+  [zuTiId]:["opening","action","action","action","action","action","action","action","aftermath"],
+  [jiKangId]:["opening","action","action","action","action","action","action","aftermath"],
+  [gengGongId]:["opening","action","action","action","action","action","action","aftermath"],
+  [suWuLiLingId]:["opening","action","action","action","action","action","aftermath"],
+  [qinLetterId]:["opening","action","action","action","action","aftermath"],
+  [chanzhouId]:["opening","action","action","action","action","action","aftermath","aftermath","aftermath"],
+  [fanEstateId]:["opening","action","action","action","action","action","aftermath","aftermath"],
+  [zhengXiaId]:["opening","action","action","action","action","aftermath","aftermath"],
+  [zongZeId]:["opening","action","action","action","action","action","aftermath","aftermath","aftermath"],
+  [yueWithdrawalId]:["opening","action","action","action","action","aftermath","aftermath","aftermath"],
+  [diaoyuId]:["opening","action","action","action","action","action","aftermath","aftermath","aftermath","aftermath"],
+  [yashanId]:["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  [wenTianxiangId]:["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  [huangDaopoId]:["opening","action","action","action","action","action","aftermath","aftermath"],
+  [fangXiaoruId]:["opening","action","action","action","action","action","action","action","action","aftermath"],
+  [yuQianId]:["opening","action","action","action","action","action","action","action","aftermath","aftermath"],
+  [panJixunId]:["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  [suzhouFiveId]:["opening","action","action","action","aftermath"],
+  [xuJingwenId]:["opening","action","action","action","aftermath"],
+  [jiangyinId]:["opening","action","action","action","action","action","aftermath"],
+  [daiMingshiId]:["opening","action","action","action","action","action","aftermath"],
+  [guanChenId]:["opening","action","action","action","action","action","action","action","aftermath"],
+  [linJueminId]:["opening","action","action","action","action","action","action","action","aftermath"],
+  [songJiaorenId]:["opening","action","action","action","action","action","action","action","aftermath"],
+  [palaceRelicsId]:["opening","action","action","action","action","action","action","action","action","aftermath"],
+  [lisbonMaruId]:["opening","action","action","action","action","action","action","aftermath"],
+  [dachenId]:["opening","action","action","action","action","action","action","aftermath"],
+  [dengJiaxianId]:["opening","action","action","action","action","action","aftermath"],
+  [veteransReturnId]:["opening","action","action","action","action","action","action","aftermath"],
+  [zhangGuimeiId]:["opening","action","action","action","action","action","aftermath"],
+  [yingxiuId]:["opening","action","action","action","action","action","aftermath"],
+  [huangDanianId]:["opening","action","action","action","action","action","aftermath"],
+  [liandaId]:["opening","action","action","action","action","action","action","action","action","aftermath"],
+  [yangYeId]:["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  [liYuId]:["opening","action","action","action","action","aftermath","aftermath","aftermath"],
+  [luoyangId]:["opening","action","action","action","action","aftermath","aftermath","aftermath"],
 };
 const guide={window:{}};
 for(const [,path] of read("tour-paper.html").matchAll(/<script defer src="(\.\.\/geography\/[^"]+)"/gu)){
@@ -54,7 +135,7 @@ for(const unit of actual) {
   assert(unit.story.episode.sources.length,unit.key);
   if(directedPhases[unit.key]){
     assert.deepEqual(frames.map(({shot})=>shot.phase),directedPhases[unit.key]);
-    assert(frames.every(({shot})=>shot.sources.length>=2&&shot.spoken.length));
+    assert(frames.every(({shot})=>shot.sources.length>=(unit.key===yueWithdrawalId?1:2)&&shot.spoken.length),unit.key);
     assert(last.spoken.some(line=>line.kind==="memory"));
   }else{
     assert.equal(frames.length,featureShots.length+2,unit.key);

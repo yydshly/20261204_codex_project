@@ -58,14 +58,26 @@ export function stageView({shot, scene, story, kind}, width, height) {
   ]};
 }
 
+function regionalScale(bounds,width,height) {
+  const [west,south,east,north] = bounds;
+  const cos = Math.cos((north + south) * Math.PI / 360);
+  const margin = width < 500 ? 10 : 16;
+  return Math.min((width - margin * 2) / ((east - west) * cos), (height - margin * 2) / (north - south));
+}
+
+export function regionalEntry(bounds,matrix,width,height) {
+  if (!matrix?.a || !matrix.d || !width || !height) return null;
+  return [(width / 2 - matrix.e) / matrix.a, (matrix.f - height / 2) / matrix.d,
+    matrix.d / regionalScale(bounds,width,height)];
+}
+
 export function regionalViewport(bounds, view, width, height) {
   const [west, south, east, north] = bounds;
   const [lon, lat, factor] = view;
   const centreLon = (west + east) / 2;
   const centreLat = (north + south) / 2;
   const cos = Math.cos(centreLat * Math.PI / 180);
-  const margin = width < 500 ? 10 : 16;
-  const scale = Math.min((width - margin * 2) / ((east - west) * cos), (height - margin * 2) / (north - south));
+  const scale = regionalScale(bounds,width,height);
   return {
     factor,
     x: (centreLon - lon) * scale * cos * factor / width,

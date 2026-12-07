@@ -19,9 +19,9 @@ export const themes = {
   ],
   "sui-tang-five": [
     ["emotion-exp-xuanzang", "盛世的往来", "玄奘西行，鉴真东渡。地图上的长路连着译经的人、送别的人，也连着边地的军镇。"],
-    ["city-changshan", "安史之乱中的城", "战事牵动常山、长安、潼关和睢阳。守城、求援与收复在同一年份接连发生。"],
+    ["city-changshan", "常山与睢阳", "战事牵动常山、长安、潼关和睢阳。守城、求援与收复在同一年份接连发生。"],
     ["emotion-fl-yuan-guangting", "河西断了消息", "从伊州守城和北庭来使，看到沙州起事，再看到敦煌人怎样把家园的故事留下。"],
-    ["emotion-middle-luoyang-return", "唐亡后的地方", "新旧政权交替。洛阳招集返乡者，沙州留下抄经题记与妇女的互助约定。"],
+    ["emotion-middle-luoyang-return", "洛阳招归人", "从沙州到汴洛，看五代分立，也看流离的百姓怎样回洛阳复耕。篇末转向南唐金陵。"],
   ],
   "song-liao-jin-yuan": [
     ["guard-medieval-yang-ye", "北边的门", "从杨业撤至陈家谷，到宋辽在澶州交锋后议和，先看北方边地。"],
@@ -31,7 +31,7 @@ export const themes = {
     ["emotion-v4-wen-tianxiang", "亡国之后", "宋亡之后，有人在大都就义，也有人把身后的日子写进书、家信与田契。"],
   ],
   "ming": [
-    ["emotion-hero-fang-xiaoru", "从南京到北京", "地图从南京移到北京。方孝孺拒草诏，于谦守城，后来又在英宗复位后被杀。"],
+    ["emotion-hero-fang-xiaoru", "从南京到北京", "从朱元璋在应天建明讲起。朱棣攻入南京后，建文旧臣方孝孺被杀。迁都以后，再看于谦怎样守北京。"],
     ["emotion-fl-wang-yangming", "朝廷与地方", "贬谪、奏疏、治河、守海和市民停织，把视线带到朝堂之外。"],
     ["civilian-late-liaodong-refugees", "辽东失守前后", "辽东有居民渡海避难，京师有督师和官员被问罪，苏州也有人站出来请命。"],
     ["emotion-ming-xu-jingwen", "易代之前", "有人送友人遗骨归葬，有人写工艺与医案，地图最终回到失守的北京。"],

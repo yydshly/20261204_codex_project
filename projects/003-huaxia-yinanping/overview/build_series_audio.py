@@ -249,6 +249,7 @@ def main():
     parser.add_argument("--provider", choices=("minimax", "windows"), default="minimax")
     output_kind = parser.add_mutually_exclusive_group()
     output_kind.add_argument("--spine", action="store_true", help="Record the map-led overview")
+    output_kind.add_argument("--preview", action="store_true", help="Record the short chronology preview")
     output_kind.add_argument("--episodes", action="store_true", help="Record the complete story episodes")
     parser.add_argument("--cached-only", action="store_true", help="Assemble only episodes with every cue cached")
     parser.add_argument("--env-file", type=Path)
@@ -269,10 +270,10 @@ def main():
         parser.error("Use --story to update an episode")
     if args.cached_only and (args.chapter or args.story):
         parser.error("--cached-only applies to a full episode rebuild")
-    directory = "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
+    directory = "preview-voice" if args.preview else "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
     output = OUTPUT.with_name(directory)
     output.mkdir(parents=True, exist_ok=True)
-    plan_script = "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
+    plan_script = "preview-voice-plan.mjs" if args.preview else "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
     command = ["node", str(HERE / plan_script)]
     if args.episodes:
         command.append("--episodes")

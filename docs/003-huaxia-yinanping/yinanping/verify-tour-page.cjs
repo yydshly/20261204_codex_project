@@ -8,6 +8,7 @@ const load = name => JSON.parse(fs.readFileSync(path.join(__dirname, "data", "to
 async function verify() {
   const { stories } = await import("./audit/audit-data.mjs");
   const { tourPeriod } = await import("./overview/tour-period.mjs");
+  const { catalogLayout } = await import("./overview/catalog-layout.mjs");
   const data = load("tour-chapters.json");
   const sourceStops = load("tour-stops.json");
   const chapters = buildTour(data, sourceStops, stories.map(story => story.emotion));
@@ -49,6 +50,29 @@ async function verify() {
   assert.equal(inset.length, 5);
   assert.deepEqual(new Set(inset.map(story => story.story_id)), new Set(sourceStops.filter(story => story.event_place.off_map).map(story => story.story_id)));
   assert(shown.filter(story => story.event_place.off_map).every(story => story.layer !== "map"));
+
+  for (const [width,height] of [[920,710],[390,424]]) {
+    for (const zoom of [1,4]) {
+      const pins = shown.map(story => {
+        const [lon,lat] = story.event_place.coords;
+        const edge = story.layer === "edge";
+        const position = edge ? {x:16,y:height/2} : {
+          x:width/2 + (lon-106.5)*width*zoom/87,
+          y:height/2 - (lat-32.5)*height*zoom/61,
+        };
+        return {story,edge,position};
+      }).filter(({edge,position:{x,y}})=>edge || (x>=0 && x<=width && y>=0 && y<=height));
+      const {groups} = catalogLayout(pins,width,height,(_group,compact)=>({width:compact ? 82 : 104}));
+      assert.deepEqual(groups.flatMap(group=>group.pins.map(pin=>pin.story.story_id)).sort(),
+        pins.map(pin=>pin.story.story_id).sort(),width+"×"+height+" at "+zoom);
+      assert(groups.filter(group=>group.edge).every(group=>group.pins.length===1));
+      for (const [index,{box:a}] of groups.entries()) {
+        assert(a && a.x>=0 && a.y>=0 && a.x+a.w<=width && a.y+a.h<=height);
+        assert(groups.slice(0,index).every(({box:b})=>
+          a.x+a.w<=b.x || a.y+a.h<=b.y || b.x+b.w<=a.x || b.y+b.h<=a.y));
+      }
+    }
+  }
 
   console.log("导览页面校验通过：11 段、252 个时代光点、32 个停靠、5 个画幅外小窗。");
 }
