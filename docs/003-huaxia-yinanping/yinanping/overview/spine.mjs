@@ -1,12 +1,56 @@
 import {clamp} from "./timeline.mjs";
 import {moments,openings} from "./spine-script.mjs";
 import {contexts,openingPeople,handoffPeople} from "./spine-context.mjs";
-import {eraNarration,introLine,outroLine,storytelling} from "./spine-storytelling.mjs";
+import {eraNarration,introLine,storytelling} from "./spine-storytelling.mjs";
 import {hexiHandoff,yizhouId} from "./yizhou-episode.mjs";
+import {luoyangId} from "./luoyang-episode.mjs";
+import {liYuId} from "./li-yu-episode.mjs";
+import {yangYeId} from "./yang-ye-episode.mjs";
+import {chanzhouId} from "./chanzhou-episode.mjs";
+import {fanEstateId} from "./fan-estate-episode.mjs";
+import {jingkangId,jingkangTitle,jingkangEpisode} from "./jingkang-episode.mjs";
+import {zongZeId,zongZeTitle} from "./zong-ze-episode.mjs";
+import {yueWithdrawalId} from "./yue-fei-withdrawal-episode.mjs";
+import {diaoyuId,diaoyuTitle} from "./diaoyucheng-episode.mjs";
+import {yashanId} from "./yashan-episode.mjs";
+import {wenTianxiangId} from "./wen-tianxiang-episode.mjs";
+import {huangDaopoId} from "./huang-daopo-episode.mjs";
+import {fangXiaoruId,fangTitle} from "./fang-xiaoru-episode.mjs";
+import {yuQianId} from "./yu-qian-episode.mjs";
+import {panJixunId} from "./pan-jixun-episode.mjs";
+import {suzhouFiveId} from "./suzhou-five-episode.mjs";
+import {xuJingwenId} from "./xu-jingwen-episode.mjs";
+import {jiangyinId} from "./jiangyin-episode.mjs";
+import {daiMingshiId} from "./dai-mingshi-episode.mjs";
+import {guanChenId} from "./guan-chen-episode.mjs";
+import {linJueminId} from "./lin-juemin-episode.mjs";
+import {songJiaorenId} from "./song-jiaoren-episode.mjs";
+import {palaceRelicsId} from "./palace-relics-episode.mjs";
+import {liandaId} from "./lianda-episode.mjs";
+import {lisbonMaruId} from "./lisbon-maru-episode.mjs";
+import {dachenId} from "./dachen-episode.mjs";
+import {dengJiaxianId} from "./deng-jiaxian-episode.mjs";
+import {veteransReturnId} from "./veterans-return-episode.mjs";
+import {zhangGuimeiId} from "./zhang-guimei-episode.mjs";
+import {yingxiuId} from "./yingxiu-episode.mjs";
+import {huangDanianId} from "./huang-danian-episode.mjs";
+import {epilogueFrames} from "./epilogue.mjs";
+import {zhengXiaId} from "./zheng-xia-episode.mjs";
 import {biganHandoff,biganId} from "./bigan-episode.mjs";
 import {wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangId} from "./shang-yang-episode.mjs";
+import {liMuId} from "./li-mu-episode.mjs";
+import {qinLetterId} from "./qin-letter-episode.mjs";
+import {suiyangId} from "./anshi-cities-episode.mjs";
+import {xuanzangId} from "./xuanzang-episode.mjs";
+import {liuYuId} from "./liu-yu-episode.mjs";
+import {zuTiId} from "./zu-ti-episode.mjs";
+import {jiKangId} from "./ji-kang-episode.mjs";
+import {gengGongId} from "./geng-gong-episode.mjs";
+import {suWuLiLingId} from "./su-wu-li-ling-episode.mjs";
 import {peoplePlacements} from "./spine-people.mjs";
+import {preQinOpening} from "./pre-qin-opening.mjs";
+import {preQinTraditions,traditionsKey} from "./pre-qin-traditions.mjs";
 
 const READ=(line,min,max)=>clamp(1200+[...line].length*145,min,max);
 const dot=story=>({story,place:story.event_place});
@@ -14,7 +58,6 @@ const dot=story=>({story,place:story.event_place});
 const namedPlaces={
   "emotion-hero-wu-zixu":["wu","yue","qi"],
   "civilian-qin-family-letter":["huaiyang","anlu"],
-  "emotion-fl-yuan-guangting":["changan","yizhou","beiting","anxi"],
   "city-changshan":["suiyang","linhuai"],
   "emotion-ed-bazi-army":["yancheng","hanshui"],
   "emotion-fl-yu-jie":["linan","leizhou","yashan"],
@@ -33,13 +76,10 @@ function overviewShot(maps,group,feature,text,scenePlaces) {
   });
   const range=Math.max(...limits.map(([a,b])=>b-a));
   return {
-    map:maps[0],next_map:group.id===yizhouId?null:maps[1],cutAfter:3500,
-    physical_map:group.id===yizhouId,
-    lensPlaces:group.id===yizhouId?["changan","longyou","hexi","dunhuang","yizhou"]:undefined,
-    caption:group.id===yizhouId?"灰线 · 后来受阻的旧路走向示意":"",
+    map:maps[0],next_map:maps[1],cutAfter:3500,
     camera:coords.length?{center:limits.map(([a,b])=>(a+b)/2),zoom:clamp(43/range,1,2.55)}:{},
     actions:[{type:"light",places:Object.keys(anchors),stagger:210}],
-    scene:{places:group.id==="emotion-fl-yuan-guangting"?{...scenePlaces,...anchors}:anchors},narration:text,
+    scene:{places:anchors},narration:text,
     time:READ(text,7200,13100),
   };
 }
@@ -95,7 +135,8 @@ export function buildSpine(library) {
     const original=library.units.find(unit=>unit.key===chapter.id);
     const [line,end]=eraNarration[chapter.id];
     const opening={title:openings[chapter.id].title,line,end};
-    add({...original,opening},[{...original.frames[0].shot,narration:line,time:11500}]);
+    const mapOpening=chapter.id==="pre-qin"?preQinOpening:chapter.id==="ming"?{map:"dadu"}:{};
+    add({...original,opening},[{...original.frames[0].shot,...mapOpening,narration:line,time:11500}]);
     const seen=[];
     for(const group of groups.filter(row=>row.chapter.id===chapter.id)){
       group.number=++number;
@@ -103,17 +144,37 @@ export function buildSpine(library) {
       if(!feature||forStory.get(feature.key)!==group)throw new Error("代表故事须在本主题内："+group.id);
       const pins=group.stories.map(dot);
       const nextDots=[...seen,...pins];
+      if(group.id==="emotion-ed-bazi-army"){
+        const {story}=library.byStory.get("li-qingzhao-jinshi");
+        const keeper=library.byStory.get(zongZeId);
+        group.preludes=[
+          add({key:jingkangId,kind:"feature",chapter,group,story,dots:pins,storyModule:true,
+            caseTitle:jingkangTitle,readLabel:"读李清照的故事 →"},jingkangEpisode()),
+          add({...keeper,kind:"feature",group,dots:pins,storyModule:true,caseTitle:zongZeTitle},
+            keeper.frames.map(frame=>frame.shot)),
+        ];
+      }
+      if(group.id==="emotion-fl-yu-jie"){
+        const fortress=library.byStory.get(diaoyuId);
+        group.preludes=[add({...fortress,kind:"feature",group,dots:pins,storyModule:true,caseTitle:diaoyuTitle},
+          fortress.frames.map(frame=>frame.shot))];
+      }
+      if(group.id===fangXiaoruId){
+        const predecessor=library.byStory.get(fangXiaoruId);
+        group.preludes=[add({...predecessor,kind:"feature",group,dots:pins,storyModule:true,caseTitle:fangTitle},
+          predecessor.frames.map(frame=>frame.shot))];
+      }
       const hexi=group.id===yizhouId;
       const bigan=group.id===biganId;
-      const fullEpisode=[wuZixuId,shangYangId].includes(group.story);
-      const overview=bigan||fullEpisode ? feature.frames[0].shot : overviewShot(group.maps,group,feature,hexi?"先看唐都长安。":group.narrative.lead,
-        (hexi?feature.frames[0].shot:feature.featureShots[0]).scene?.places);
-      if(!bigan&&!fullEpisode)overview.people=openingPeople[group.id];
+      const fullEpisode=[wuZixuId,shangYangId,liMuId,qinLetterId,suWuLiLingId,gengGongId,jiKangId,zuTiId,liuYuId,xuanzangId,suiyangId,luoyangId,yangYeId,fanEstateId,yueWithdrawalId,yashanId,wenTianxiangId,yuQianId,panJixunId,suzhouFiveId,xuJingwenId,jiangyinId,daiMingshiId,guanChenId,linJueminId,songJiaorenId,palaceRelicsId,liandaId,lisbonMaruId,dachenId,dengJiaxianId,veteransReturnId,zhangGuimeiId].includes(group.story);
+      const overview=bigan||fullEpisode||hexi ? feature.frames[0].shot : overviewShot(group.maps,group,feature,group.narrative.lead,
+        feature.featureShots[0].scene?.places);
+      if(!bigan&&!fullEpisode&&!hexi)overview.people=openingPeople[group.id];
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
       const selected=group.shots.length?group.shots:[1];
       const chosen=selected.map(number=>feature.featureShots[number-1]);
       if(chosen.some(shot=>!shot))throw new Error("代表故事缺少分镜："+group.id);
-      const directed=bigan ? feature.frames.slice(1) : fullEpisode ? feature.frames.slice(1,-1) : hexi ? feature.frames : null;
+      const directed=bigan||hexi ? feature.frames.slice(1) : fullEpisode ? feature.frames.slice(1,-1) : null;
       add({...feature,kind:"feature",group,dots:nextDots},directed?directed.map(frame=>frame.shot):chosen.map((shot,i)=>({
         ...shot,narration:group.narrative.featureNarration?.[selected[i]]??shot.narration,
         time:Math.max(4700,shot.time),originalOrder:selected[i]-1,
@@ -123,15 +184,25 @@ export function buildSpine(library) {
         people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[feature.frames.at(-1).shot]:hexi?
-        hexiHandoff({...handoff,memory:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
+        hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
+      const nextStories={
+        [luoyangId]:[liYuId],[yangYeId]:[chanzhouId],[fanEstateId]:[zhengXiaId],[wenTianxiangId]:[huangDaopoId],[zhangGuimeiId]:[yingxiuId,huangDanianId],
+      }[group.story] || [];
+      for(const nextStory of nextStories){
+        const followup=library.byStory.get(nextStory);
+        add({...followup,kind:"feature",group,dots:nextDots,storyModule:true},followup.frames.map(frame=>frame.shot));
+      }
       seen.push(...pins);
     }
+    if(chapter.id==="pre-qin")add({key:traditionsKey,kind:"tradition",chapter},[preQinTraditions(library)]);
+    if(chapter.id==="modern")continue;
     const originalEnd=library.units.find(unit=>unit.key===chapter.id+"-end");
-    add({...originalEnd,opening,dots:seen},
-      [{...originalEnd.frames[0].shot,narration:end,time:9500}]);
+    const closing=originalEnd.frames[0].shot;
+    const map=units.at(-1).storyModule ? units.at(-1).frames.at(-1).shot.map : closing.map;
+    add({...originalEnd,opening,dots:seen},[{...closing,map,narration:end,time:9500}]);
   }
   const end=library.units.at(-1);
-  add(end,[{...end.frames[0].shot,narration:outroLine,time:11000}]);
+  add(end,epilogueFrames());
   return {units,frames,duration,chapters:library.chapters,ordered:library.ordered,
     byStory:library.byStory,groups,forStory};
 }

@@ -31,6 +31,12 @@
   const stage = basemap.closest(".tour-stage");
   const mapLayers = get("tour-map-layers");
   const mapToolbar = get("tour-map-controls");
+  const locator = get("tour-locator");
+  const mapOptions = stage.querySelector(".tour-map-options");
+  const materialTrigger = get("tour-material-trigger");
+  const citySetting = get("tour-modern-cities");
+  const materialSetting = get("tour-image-setting");
+  const speed = get("tour-playback-speed");
   const overlay = get("tour-marks");
   const inset = get("tour-inset");
   const popover = get("tour-popover");
@@ -46,13 +52,13 @@
   const projectionChanges = new MutationObserver(requestPosition);
   const steps = [];
   const markers = new Map();
-  const expanded = new Set();
+  let overviewOpen = false;
   let atlas, atlasCamera, bounds, mapView, current, controller, currentMarker, previousMark, frame, positionScene;
-  let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes, yashanPassage;
+  let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes;
   let overviewReferences, storyReferences;
-  let speech, visual, camera, tourPeriod, continuous = false, selectionFrame, alignedScroll;
+  let speech, visual, camera, tourPeriod, selectionFrame, alignedScroll;
   let activeEra;
-  let regionalView, viewportControls;
+  let regionalView, viewportControls, mapReference, materialFor, activeMaterial;
   const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
   const media = get("tour-audio");
@@ -63,9 +69,13 @@
   const subtitle = get("tour-subtitle");
   const chapterSteps = new Map(), chapterIndex = new Map(), themeSteps = new Map();
   const eraControls = new Map();
-  const storySteps = step => step.case?.steps || [step];
+  function storySteps(step) {
+    const own = step.case?.steps || [step];
+    const next = chapterSteps.get(own.at(-1).shot.continueTo);
+    return next ? own.concat(steps.slice(steps.indexOf(next))) : own;
+  }
   const phaseOf = ({kind,shot}) =>
-    kind === "guide" || shot.phase === "opening" ? "背景" :
+    kind === "guide" || shot.phase === "opening" || shot.phase === "context" ? "背景" :
     kind === "handoff" || shot.phase === "aftermath" ? "结局与后续" : "经过";
 
   function node(tag, cls, text) {
@@ -100,6 +110,58 @@
     item.href = href;
     return item;
   }
+  function preference(key,value) {
+    try {
+      if (value === undefined) return localStorage.getItem("huaxia-tour-" + key);
+      localStorage.setItem("huaxia-tour-" + key,value);
+    } catch {}
+  }
+  function materialPhoto(card) {
+    const image = node("img");
+    image.src = card.file;
+    image.alt = card.title;
+    image.decoding = "async";
+    return image;
+  }
+  function openMaterial(card) {
+    if (speech?.active()) speech.pause();
+    const figure = node("figure","tour-material-figure");
+    figure.append(materialPhoto(card));
+    const caption = node("figcaption");
+    caption.append(node("strong","",card.kind),node("p","",card.summary),node("small","",card.credit));
+    const sources = node("p","tour-material-sources");
+    for (const [title,url] of [["图像出处与授权",card.source],["许可条款",card.license],["文物或地点依据",card.evidence]]) {
+      const source = link(title + " ↗",url);
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      sources.append(source);
+    }
+    caption.append(sources);
+    figure.append(caption);
+    dialog(card.title,figure);
+  }
+  function addMaterial(sheet,card) {
+    const preview = button("",() => openMaterial(card));
+    preview.className = "tour-reading-material";
+    const image = materialPhoto(card);
+    image.loading = "lazy";
+    const label = node("span");
+    label.append(node("small","",card.kind),node("strong","",card.title));
+    preview.append(image,label);
+    sheet.append(preview);
+  }
+  function displayMaterial(card) {
+    activeMaterial = card;
+    const show = Boolean(card && materialSetting.checked);
+    materialTrigger.hidden = !show;
+    if (show) {
+      materialTrigger.querySelector("img").src = card.file;
+      materialTrigger.title = card.title;
+      materialTrigger.querySelector("span").textContent = card.buttonText || "资料图";
+      materialTrigger.setAttribute("aria-label","查看资料图：" + card.title);
+    }
+  }
+  materialTrigger.addEventListener("click", () => { if (activeMaterial) openMaterial(activeMaterial); });
   function appendLiteraryReference(sheet, reference) {
     if (!reference) return;
     const note = node("p", "tour-reading-note tour-literary-reference");
@@ -120,6 +182,8 @@
       background.append(detail);
     }
     sheet.append(background);
+    if (chapter.id === "pre-qin") sheet.append(node("p", "tour-reading-note",
+      "切换地图上的三个时期，沿黄河、渭河找古都。河道用现代底图作方位参考。打开「时代总图」可按类型查看故事。"));
   }
 
   function contextLabels(place) {
@@ -147,7 +211,7 @@
     const chapter = chapterIndex.get(unit.chapter.id);
     const kind = story ? "scene" : unit.kind;
     const sheet = node("section", "tour-step");
-    const base = story ? chapter.id + "-" + story.story_id : unit.key;
+    const base = story ? chapter.id + "-" + (unit.storyModule ? unit.key : story.story_id) : unit.key;
     sheet.id = (onBranch ? "story-" : "") + base + (order ? "-" + (order + 1) : "");
     sheet.dataset.role = kind;
     sheet.dataset.chapter = chapter.id;
@@ -155,8 +219,9 @@
     if (story) sheet.dataset.story = story.story_id;
     const original = (shot.originalOrder ?? order) + 1;
     const orientation = camera.orientShot({shot, scene:shot.scene, story, group, kind, order:original});
-    const step = { chapter, kind, story, sheet, shot, scene: shot.scene, group, dots: unit.dots, onBranch,
-      orientation, voiceKey: unit.key, voiceShot: order };
+    const material = materialFor(shot);
+    const step = { chapter, kind, story, sheet, shot, material, scene: shot.scene, group, dots: unit.dots, onBranch,
+      orientation, caseTitle: unit.caseTitle, voiceKey: unit.key, voiceShot: order };
     const controls = node("div", "tour-scene-controls");
     if (kind === "background") {
       introduction(chapter, sheet, opening);
@@ -170,7 +235,11 @@
         if (shot.memory) sheet.append(node("p","tour-memory",shot.memory));
         if (!shot.heading) sheet.append(node("p","tour-scene-closing",group.link));
         if (order === unit.frames.length - 1) {
-          appendLiteraryReference(sheet, overviewReferences.get(group.id));
+          const reference = overviewReferences.get(group.id);
+          const next = spine.units[unit.index + 1];
+          if (!next?.storyModule || next.key !== reference?.story) {
+            appendLiteraryReference(sheet, reference);
+          }
           controls.append(link("阅读全文 →", readLink(library.byStory.get(group.story).story)));
         }
       }
@@ -188,20 +257,42 @@
         if (!shot.heading) sheet.append(node("h3","tour-memory-title","后来"));
         sheet.append(node("p","tour-memory",shot.memory));
       }
-      if (onBranch && final && group.handoff.frames.length > 1) {
+      if (onBranch && final && (shot.continueAt || story.story_id === "emotion-fl-yuan-guangting")) {
         const after = shot.continueAt ? group.handoff.frames.findIndex(frame=>frame.shot.handoffId===shot.continueAt) : 0;
         const label = shot.continueAt ? "继续看沙州起事 →" : "沿河西看后续 →";
         controls.append(button(label, () => jump(steps.find(item => item.voiceKey===group.handoff.key && item.voiceShot===after))));
       }
-      if (onBranch && final) {
+      if (onBranch && final && shot.continueTo) {
+        controls.append(button("接着看尾声 ↓", () => jump(chapterSteps.get(shot.continueTo))));
+      }
+      if (final && (onBranch || unit.storyModule)) {
         appendLiteraryReference(sheet, storyReferences.get(story.story_id));
         if (shot.nextTheme) controls.append(button(shot.nextTheme.label + " →", () => jump(themeSteps.get(shot.nextTheme.id))));
-        controls.append(link("阅读全文 →", readLink(story)));
+        controls.append(link(unit.readLabel || "阅读全文 →", readLink(story)));
       }
+    } else if (kind === "tradition") {
+      const topics = node("div","tour-tradition-topics");
+      for (const topic of shot.traditionTopics) {
+        const detail = node("details");
+        const story = library.byStory.get(topic.id).story;
+        const summary = node("summary", "", topic.title);
+        summary.append(node("small","",topic.kind));
+        detail.append(summary,node("p","",topic.text),link("阅读全文 →",readLink(story)));
+        topics.append(detail);
+      }
+      sheet.append(node("p","tour-step-meta","先秦 · 神话、传说与戏曲"),
+        node("h2","",shot.heading),node("p","tour-line",shot.narration),topics);
     } else if (kind === "closing") {
       sheet.dataset.ready = "false";
       sheet.append(node("p", "tour-step-meta", chapter.title + " · 时代收尾"),
         node("h2", "", opening.title), node("p", "tour-line", opening.end));
+    } else if (kind === "epilogue" && shot.scene) {
+      sheet.append(node("p","tour-step-meta","尾声 · 循迹至今 · "+(order+1)+" / "+unit.frames.length),
+        node("h2","",shot.heading),contextLabels(orientation),node("p","tour-line",shot.displayNarration || shot.narration));
+      if (shot.visitSites) {
+        addVisitList(step);
+        controls.append(button("按主题回看", revisit));
+      }
     } else {
       const intro = kind === "prologue";
       sheet.append(node("p", "tour-step-meta", intro ? "序章 · 全史概述" : "尾声 · 当代全图"),
@@ -209,7 +300,7 @@
         node("p", "tour-line", shot.narration));
       if (intro) {
         sheet.append(node("p", "tour-intro-scope",
-          "主导览按时代讲 " + spine.groups.length + " 篇代表故事。全部 " + chapter.entries.length +
+          "主导览沿 " + spine.groups.length + " 个主题讲述代表故事。全部 " + chapter.entries.length +
           " 篇都能从地图地点或故事目录打开。"));
         controls.append(button("从先秦读起", () => jump(chapterSteps.get("pre-qin"))));
         const serial = button("连续播放导览", playContinuously);
@@ -221,11 +312,13 @@
     }
     if (shot.people?.length) sheet.querySelector(".tour-line").after(scenePeople(shot.people));
     if (shot.noteText) sheet.append(node("p","tour-reading-note",shot.noteText));
+    if (material) addMaterial(sheet,material);
     for (const {id,label} of shot.relatedStories || []) {
       controls.append(button(label+" →", () => openStory(id)));
     }
     if (shot.audioPreview || shot.inlinePlayback) {
-      const player = button("播放旁白", () => toggleSpeech(step));
+      const player = button(kind === "tradition" ? "听五则短讲" : onBranch ? "播放旁白" : "连续播放",
+        () => toggleSpeech(step.case && step.case === current?.case ? current : step));
       player.className = "tour-story-listen";
       player.disabled = true;
       controls.classList.add("tour-story-audio");
@@ -267,7 +360,7 @@
     const counter = node("span", "tour-case-count");
     context.append(node("p", "", chapter.title + " / " + group.theme.title), counter);
     const heading = node("div", "tour-case-heading");
-    const title = node("h2", "tour-case-title", feature.shortName);
+    const title = node("h2", "tour-case-title", first.caseTitle || feature.shortName);
     title.id = first.sheet.id + "-title";
     article.dataset.story = feature.story_id;
     article.setAttribute("aria-labelledby", title.id);
@@ -299,12 +392,13 @@
     const cases = [];
     let storyCase;
     const list = frames.map(frame => {
-      const {group} = frame.unit;
+      const {group, storyModule} = frame.unit;
+      const caseKey = storyModule ? frame.unit.key : group?.id;
       if (!group) storyCase = undefined;
-      else if (storyCase?.group !== group) {
+      else if (storyCase?.key !== caseKey) {
         const article = node("article", "tour-case");
         parent.append(article);
-        storyCase = {article, group, steps:[]};
+        storyCase = {article, key:caseKey, steps:[]};
         cases.push(storyCase);
       }
       const step = createStep(frame, storyCase?.article || parent, onBranch);
@@ -349,7 +443,9 @@
       const next = steps[index + 1];
       if (!next) return;
       const footer = node("footer", "tour-case-footer");
-      const label = next.kind === "guide" ? "下一篇 · " + library.byStory.get(next.group.story).story.shortName : "时代收尾";
+      const label = next.kind === "guide" || next.story ?
+        "下一篇 · " + (next.caseTitle || (next.story || library.byStory.get(next.group.story).story).shortName) :
+        next.kind === "epilogue" ? "接着看尾声" : next.kind === "tradition" ? "接着看 · 神话与传说" : "时代收尾";
       footer.append(button(label + " ↓", () => move(next)));
       group.article.append(footer);
     });
@@ -389,7 +485,18 @@
     mark.element.classList.add("is-selected");
     const place = mark.place;
     get("tour-place").textContent = place.name;
-    get("tour-preview").textContent = mark.story.intro;
+    const evidence = get("tour-preview-evidence");
+    evidence.hidden = !place.category && !traditional(mark.story);
+    evidence.textContent = place.category || (mark.story.evidence === "legend"
+      ? "神话或民间传说 · 图上标相关地名或流传地"
+      : mark.story.evidence === "literature" ? "文学作品 · 图上标作品相关地" : "");
+    get("tour-preview").textContent = place.description || mark.story.intro;
+    const source = get("tour-visit-source");
+    source.hidden = !place.category;
+    if (place.category) {
+      source.title = place.source[0];
+      source.href = place.source[1];
+    }
     get("tour-full-story").href = readLink(mark.story);
     get("tour-open-story").onclick = () => openStory(mark.story.story_id);
     popover.hidden = false;
@@ -402,11 +509,67 @@
     }
   }
 
+  function addVisitList(step) {
+    const list = node("ul","tour-visit-list");
+    for (const place of step.shot.visitSites) {
+      const item = node("li");
+      const control = button("", () => {
+        if (current !== step || step.sheet.dataset.ready !== "true") {
+          step.selectedVisit = place.id;
+          jump(step);
+          return;
+        }
+        if (!markers.has(place.id)) {
+          speech?.pause();
+          step.visitDirectory = false;
+          showEpilogueVisits(step);
+        }
+        preview(markers.get(place.id));
+      });
+      control.append(node("small","",place.category),node("strong","",place.name));
+      item.append(control);
+      list.append(item);
+    }
+    const expanded = button("浏览全部寻迹点", () => {
+      if (current !== step || step.sheet.dataset.ready !== "true") {
+        step.visitDirectory = true;
+        jump(step);
+        return;
+      }
+      speech?.pause();
+      step.visitDirectory = !step.visitDirectory;
+      showEpilogueVisits(step);
+    });
+    expanded.className = "tour-visit-toggle";
+    expanded.setAttribute("aria-pressed","false");
+    step.visitToggle = expanded;
+    step.sheet.append(list,expanded);
+  }
+
+  function showEpilogueVisits(step) {
+    resetMarkers();
+    if (step.visitDirectory) {
+      step.chapter.entries.forEach(story => addStory(story));
+    } else {
+      for (const place of step.shot.visitSites) {
+        const story = library.byStory.get(place.storyId).story;
+        const mark = makeMark(story,place,false);
+        mark.element.dataset.visitType = place.category;
+        markers.set(place.id,mark);
+      }
+      overlay.dataset.count = markers.size;
+    }
+    step.visitToggle.setAttribute("aria-pressed",String(Boolean(step.visitDirectory)));
+    step.visitToggle.textContent = step.visitDirectory ? "回到尾声精选" : "浏览全部寻迹点";
+    requestPosition();
+  }
+
   function makeMark(story, place, edge) {
-    const kind = edge ? "edge" : story.evidence === "legend" ? "legend" : story.evidence === "literature" ? "literature" : "point";
+    const kind = edge ? "edge" : traditional(story) ? story.evidence : "point";
+    const type = story.evidence === "legend" ? "传说 · " : story.evidence === "literature" ? "文学 · " : "";
     const g = svgNode("g", {
       class: "tour-marker", "data-story": story.story_id, "data-kind": kind,
-      tabindex: "0", role: "button", "aria-label": place.name + " · " + story.intro,
+      tabindex: "0", role: "button", "aria-label": type + place.name + " · " + (place.description || story.intro),
     }, overlay);
     svgNode("rect", { x: -16, y: -16, width: 32, height: 32, class: "tour-marker-hit" }, g);
     svgNode("circle", { r: 9, class: "tour-pulse" }, g);
@@ -414,8 +577,7 @@
     if (edge) {
       svgNode("path", { d: "M-5,-6L6,0L-5,6L-2,0Z", class: "tour-dot", "pointer-events": "none" }, g);
     } else {
-      svgNode("circle", { r: story.stop ? 4.6 : 3.5, class: "tour-dot" }, g);
-      if (kind === "legend") svgNode("text", {x: 7, y: -6}, g).textContent = "传说";
+      svgNode("circle", { r: place.category ? 5.5 : story.stop ? 4.6 : 3.5, class: "tour-dot" }, g);
     }
     return { story, place, edge, element: g };
   }
@@ -484,7 +646,7 @@
     }
     for (const mark of markers.values()) {
       const { x, y, angle } = mark.position;
-      const browsing = !current.chapter.eras || expanded.has(current.chapter.id) || current.kind !== "scene" ||
+      const browsing = !current.chapter.eras || stage.dataset.overviewLayer || current.kind !== "scene" ||
         mark.story.story_id === current.story?.story_id;
       mark.visible = (browsing || !mark.edge) && (mark.edge || (x >= 0 && x <= width && y >= 0 && y <= height));
       mark.element.style.display = mark.visible ? "" : "none";
@@ -494,12 +656,13 @@
       if (mark.edge) mark.element.querySelector("path").setAttribute("transform", "rotate(" + angle + ")");
     }
     const routePath = overlay.querySelector(".tour-route");
-    if (routePath && expanded.has(current.chapter.id)) {
+    if (routePath && stage.dataset.overviewLayer) {
       routePath.setAttribute("d", [...markers.values()].filter(({story}) => story.route)
         .map(({story}) => [story.route.start, story.route.end].map(site => project(site.coords))
           .map(([x,y],i) => (i ? "L" : "M") + x + "," + y).join(" ")).join(" "));
     }
     positionScene?.(project, width, height);
+    mapReference?.update(atlas,matrix,width,height,project,bounds);
   }
 
   function requestPosition() {
@@ -519,16 +682,21 @@
 
   function eraEntries(chapter, show) {
     eraLayerControl.hidden = !show;
+    stage.dataset.overviewLayer = show ? eraLayer : "";
+    get("tour-era-traditions").hidden = !show || chapter.id !== "pre-qin" || eraLayer !== "tradition";
     if (!show) return [];
     const history = chapter.entries.filter(story => !traditional(story));
     const tradition = chapter.entries.filter(traditional);
-    for (const tab of eraLayerControl.querySelectorAll("button")) {
+    for (const tab of eraLayerControl.querySelectorAll("button[data-era-layer]")) {
       const isHistory = tab.dataset.eraLayer === "history";
       const count = isHistory ? history.length : tradition.length;
       tab.textContent = (isHistory ? "史事 " : "传说与文学 ") + count;
       tab.hidden = !count;
       tab.setAttribute("aria-pressed", String(eraLayer === tab.dataset.eraLayer));
     }
+    get("tour-era-key").textContent = eraLayer === "tradition"
+      ? "虚线圈：神话或民间传说。空心圈：文学。点位标相关地，年代常取文献记录。"
+      : "朱砂点标史事相关地，点击看简介。";
     return eraLayer === "tradition" ? tradition : history;
   }
 
@@ -570,7 +738,7 @@
     stage.dataset.map = id;
     const period = mapCues.get(id)?.label;
     const heading = get("tour-map-cue");
-    const area = stage.dataset.overview === "true" ? "全段地点" : current?.orientation?.area;
+    const area = stage.dataset.overviewLayer ? "全段地点" : current?.orientation?.area;
     heading.textContent = area || (id === "today" ? "当代全图" : period || "");
     heading.title = [current?.orientation?.when, period].filter(Boolean).join(" · ");
     requestPosition();
@@ -578,8 +746,8 @@
   }
 
   function regionalCamera(config, signal) {
-    if (regionalView?.id !== config.id || regionalView.atlas !== atlas) {
-      regionalView = {id:config.id, atlas, bounds:config.bounds, view:config.start};
+    if (regionalView?.id !== config.id || regionalView.bounds !== config.bounds) {
+      regionalView = {id:config.id, bounds:config.bounds, view:config.start};
     }
     const state = regionalView;
     let flight;
@@ -593,14 +761,15 @@
         return;
       }
       if (state.view.every((value, i) => Math.abs(value - to[i]) < .001)) return;
-      flight = {from:state.view, to, start:now, painted:now};
+      flight = {from:state.view, to, painted:now, elapsed:0};
     }
     steer(config.start, performance.now());
     return {
       steer,
       advance(now) {
         if (!flight || signal.aborted || regionalView !== state || now - flight.painted < 28) return;
-        const fraction = reducedMotion.matches ? 1 : Math.min(1, (now - flight.start) / 1450);
+        flight.elapsed += (now-flight.painted) * (speech?.active() ? media.playbackRate : 1);
+        const fraction = reducedMotion.matches ? 1 : Math.min(1, flight.elapsed / 1450);
         const mix = fraction ** 2 * (3 - 2 * fraction);
         apply(flight.from.map((start, i) => start + (flight.to[i] - start) * mix));
         flight.painted = now;
@@ -642,31 +811,9 @@
     );
   }
 
-  function sceneFor(step) {
-    const {shot, story, scene, sheet} = step;
-    if (!story || !scene || (shot.phase && shot.phase !== "action")) return { shot, scene };
-    const order = shot.originalOrder ?? Number(sheet.dataset.shot) - 1;
-    const sailed = story.story_id === "guard-medieval-yashan" && order === 2;
-    const walked = (story.story_id === "return-yue-fei-withdrawal" && order === 3) ||
-      (story.story_id === "emotion-v3-xinan-lianda" && order === 1);
-    if (!sailed && !walked) return { shot, scene };
-    const places = { ...scene.places };
-    const path = sailed ? yashanPassage(story.event_place).map((place, i, points) => {
-      if (i === 0) return "linan";
-      if (i === points.length - 1) return "yashan";
-      const key = "sea-" + i;
-      places[key] = place;
-      return key;
-    }) : null;
-    const actions = shot.actions.map(action => action.type === "route" && !action.water
-      ? { ...action, paths: path ? [path] : action.paths, traveler: sailed ? "boat" : "party" }
-      : action);
-    return { shot: { ...shot, actions }, scene: { ...scene, places } };
-  }
-
   function deconflictLabels(shot, scene) {
     const names = new Set((shot?.actions || []).filter(action => action.type === "light")
-      .flatMap(action => action.places.map(id => scene?.places[id]?.name?.split(/[（(]/u,1)[0]).filter(Boolean)));
+      .flatMap(action => action.places.map(id => scene?.places[id]?.name?.split(/[（(·]/u,1)[0].trim()).filter(Boolean)));
     for (const name of atlas.querySelectorAll(".territory-place-name")) {
       const text = name.textContent.trim();
       name.classList.toggle("tour-repeated-place", [...names].some(place => text.startsWith(place)));
@@ -674,22 +821,65 @@
     for (const name of atlas.querySelectorAll(".territory-detail-labels text")) {
       name.classList.toggle("tour-repeated-place", Boolean(shot && scene && name.textContent === "现代河道"));
     }
+    const namesUnderPolities = ".territory-place-name, .territory-detail-labels text";
+    const contextNames = stage.dataset.overview === "true" && shot?.contextMap?.labelsOnly
+      ? new Set(shot.contextMap.references.map(reference => (reference.idleLabel || reference.name).split(" · ", 1)[0]))
+      : new Set();
+    const polityLabels = [...atlas.querySelectorAll(".territory-polity-name")].filter(label => {
+      label.classList.remove("tour-polity-label-compact");
+      return !label.classList.toggle("tour-repeated-place", contextNames.has(label.textContent.trim()));
+    });
+    const overlaps = (a,b) => a.left-2 < b.right && a.right+2 > b.left &&
+      a.top-2 < b.bottom && a.bottom+2 > b.top;
+    let polityBoxes = [];
+    if (stage.dataset.physicalMap !== "true" && stage.dataset.cityScale !== "true") {
+      const boxes = polityLabels.map(label => label.getBoundingClientRect());
+      polityLabels.forEach((label,i) => {
+        if (boxes.some((other,j) => i!==j && overlaps(boxes[i],other))) {
+          label.classList.add("tour-polity-label-compact");
+        }
+      });
+      polityBoxes = polityLabels.map(label => label.getBoundingClientRect());
+    }
+    for (const label of atlas.querySelectorAll(namesUnderPolities)) {
+      const rect = polityBoxes.length && label.getBoundingClientRect();
+      label.classList.toggle("territory-label-behind-polity",Boolean(rect && polityBoxes.some(box=>overlaps(rect,box))));
+    }
   }
 
   async function play(step, signal, manual) {
     const adjusted = viewportControls.clear();
-    const { chapter, kind, story, sheet } = step;
-    const sceneFrame = sceneFor(step);
-    const scene = sceneFrame.scene;
-    const order = sceneFrame.shot.originalOrder === undefined ? Number(sheet.dataset.shot) : sceneFrame.shot.originalOrder + 1;
-    const shot = visual.directVisual({ ...sceneFrame, story, group:step.group, kind, order });
+    const { chapter, kind, story, sheet, scene, shot: initialShot } = step;
+    const order = initialShot.originalOrder === undefined ? Number(sheet.dataset.shot) : initialShot.originalOrder + 1;
+    const shot = visual.directVisual({ ...step, order });
     const view = camera.stageView({shot, scene, story, kind}, overlay.clientWidth, overlay.clientHeight);
-    if (speech?.active()) expanded.delete(chapter.id);
-    const overview = expanded.has(chapter.id);
-    const region = overview ? null : shot.regionalCamera;
+    const overview = Boolean(chapter.eras && overviewOpen);
+    const elapsedOnEntry = speech?.elapsed(step);
+    const narrated = elapsedOnEntry != null;
+    const browseEra = overview && !narrated;
+    const showScene = !browseEra;
+    const recording = narrated ? speech.recording(step) : null;
+    const cues = recording?.cues || [];
+    const hasCut = Boolean(showScene && shot.next_map && (kind !== "guide" || narrated || shot.nextSegment !== undefined));
+    const change = cues.find(item => shot.cutCue ? item.text.includes(shot.cutCue) :
+      /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
+    const fallbackCut = shot.cutAfter ?? 1100;
+    const cutAt = change ? (shot.cueWithinLine && shot.cutCue
+      ? visual.cueStart({cue:shot.cutCue,cueOffset:shot.cutOffset,fallback:fallbackCut},cues,true)
+      : Math.min(change.end, change.start + (shot.cutOffset || 0))) : fallbackCut;
+    let changed = hasCut && narrated && elapsedOnEntry >= cutAt;
+    let region = overview ? null : shot.regionalCamera;
+    if (region && shot.inheritCamera && current?.shot.continueTo === chapter.id && atlasCamera) {
+      const start = camera.regionalEntry(region.bounds,atlasCamera.getCTM(),overlay.clientWidth,overlay.clientHeight);
+      if (start) region = {...region,start};
+    }
     if (!region) regionalView = null;
     current?.sheet.removeAttribute("data-active");
-    if (current !== step) audioStatus.hidden = true;
+    if (current?.chapter !== chapter) eraLayer = "history";
+    if (current !== step) {
+      audioStatus.hidden = true;
+      mapOptions.open = false;
+    }
     current = step;
     updateListen();
     if (speech && !speech.active() && step.case?.steps[0].shot.audioPreview) speech.warm(step).catch(() => {});
@@ -697,68 +887,97 @@
     sheet.dataset.active = "true";
     stage.dataset.mode = kind;
     stage.dataset.layer = step.onBranch ? "branch" : "main";
-    stage.dataset.physicalMap = String(Boolean(shot.physical_map && (!overview || shot.contextMap?.replaceTerritories)));
+    stage.dataset.physicalMap = String(Boolean(shot.physical_map && (!overview || (!shot.mapStages && shot.contextMap?.replaceTerritories))));
     stage.dataset.overview = String(overview);
+    stage.dataset.mapLayout = shot.mapLayout || "";
+    locator.setAttribute("aria-pressed",String(overview));
+    locator.disabled = !chapter.eras;
+    locator.title = chapter.eras ? (overview ? "回到本幕" : "点击放大时代总图") : "朱砂框是主地图的取景";
+    get("tour-traditions-shortcut").hidden = chapter.id !== "pre-qin" || kind === "tradition" || overview;
     allStories.hidden = !chapter.eras;
-    allStories.textContent = overview ? "返回讲解" : "时代总图";
+    allStories.textContent = overview ? "回到本幕" : "时代总图";
     allStories.setAttribute("aria-pressed", String(overview));
-    const overviewStories = eraEntries(chapter,overview);
+    const overviewStories = eraEntries(chapter,browseEra);
+    mapToolbar.querySelector('[data-map-control="reset"]').setAttribute(
+      "aria-label", overview ? "回到时代总图取景" : "回到本幕取景");
     positionScene = null;
+    const material = showScene ? step.material : null;
+    const speaking = narrated && speech.active();
+    displayMaterial(speaking ? null : material);
     scenes.clear(Boolean(region));
     resetMarkers();
     delete stage.dataset.focus;
     updateTimeline(step);
     updateEraRail(step);
     const map = shot?.map || story?.map_id || (kind === "closing" ? chapter.maps.at(-1) : chapter.lead_in_map || chapter.maps[0]);
-    const lens = overview ? (chapter.id === "pre-qin" ? {bounds:[101.5,23.4,127,42.4]} : {}) :
+    const lens = overview ? (browseEra && chapter.id === "pre-qin" ? {bounds:[101.5,23.4,127,42.4]} : {}) :
       region ? {bounds:region.bounds, regional:region.id} : view;
     const previousCamera = !region && manual && !reducedMotion.matches ? atlasCamera?.getCTM() : null;
-    const changedMap = await placeMap(map, signal, {...lens, edition:shot.edition, segment:shot.segment, instant:manual,
+    const changedMap = await placeMap(changed ? shot.next_map : map, signal, {...lens,
+      edition:changed ? shot.nextEdition : shot.edition, segment:changed ? shot.nextSegment : shot.segment, instant:manual,
       fade: !shot.actions?.some(action => action.type === "recede" && action.from) });
     if (signal.aborted) return;
     const tracking = region && regionalCamera(region, signal);
     syncViewport({redraw:true,alreadyDrawn:changedMap || !adjusted});
     mapToolbar.hidden = !atlasCamera;
-    deconflictLabels(overview ? null : shot, scene);
+    deconflictLabels(showScene ? shot : null, scene);
     if (chapter.eras) {
-      const entries = overview ? overviewStories : shot.showStoryMarkers === false ? [] : (step.group?.stories || chapter.entries);
+      const entries = browseEra ? overviewStories : shot.showStoryMarkers === false ? [] :
+        (step.group?.stories || chapter.entries).filter(entry => !traditional(entry) || entry.story_id === story?.story_id);
       entries.forEach(entry => addStory(entry));
       if (story) stage.dataset.focus = story.story_id;
       if (story) markCurrent(story);
-      if (scene && !overview) {
-        const cues = speech?.isCurrent(step) ? speech.recording(step)?.cues : null;
-        positionScene = scenes.render(scene, {...shot, lens}, story, atlas, signal,
-          action => visual.cueStart(action, cues), () => speech?.elapsed(step),
-          target => tracking?.steer(target, performance.now()));
-      } else if (scene && shot.contextMap?.replaceTerritories) {
-        positionScene = scenes.render(scene,{
-          contextMap:shot.contextMap,caption:shot.contextMap.caption,actions:[],roomForEraRail:true,
-        },story,atlas,signal);
-      }
-      requestPosition();
-    } else {
+    } else if (!scene) {
       for (const entry of chapter.entries) {
         if (signal.aborted) return;
         addStory(entry, kind === "prologue");
         if (kind === "prologue" && !reducedMotion.matches) await delay(4000 / chapter.entries.length, signal);
       }
     }
+    const mapContextShot = overview && shot.fullMapContext ? {...shot,...shot.fullMapContext} : shot;
+    if (scene && showScene) {
+      positionScene = scenes.render(scene, {...mapContextShot, lens}, story, atlas, signal,
+        action => visual.cueStart(action, cues, shot.cueWithinLine), () => speech?.elapsed(step),
+        target => tracking?.steer(target, performance.now()), {
+          narrated: Boolean(recording),
+          visitPins: shot.visitSites && (() => {
+            if (markers.has(shot.visitSites[0].id) || step.visitDirectory && markers.size) return;
+            showEpilogueVisits(step);
+          }),
+          selectStage: selection => {
+            if (kind === "tradition") {
+              if (speech?.active()) {
+                speech.start(steps, step, false, selection.cue);
+                return;
+              }
+              step.selectedCue = selection.cue;
+            } else speech?.pause();
+            requestPosition();
+          },
+        });
+    } else if (scene && !shot.mapStages && shot.contextMap?.replaceTerritories) {
+      positionScene = scenes.render(scene,{
+        contextMap:mapContextShot.contextMap,initialTerritories:mapContextShot.initialTerritories,
+        caption:shot.caption ?? shot.contextMap.caption,actions:[],roomForEraRail:true,
+      },story,atlas,signal);
+    }
+    requestPosition();
     if (signal.aborted) return;
     if (previousCamera) easeMap(previousCamera, signal);
     sheet.dataset.ready = "true";
-    const hasCut = Boolean(shot.next_map && (kind !== "guide" || speech?.isCurrent(step)));
-    if (overview || (!positionScene && !hasCut)) return;
+    if (shot.visitSites && (step.selectedVisit || step.visitDirectory)) {
+      const selected = step.selectedVisit;
+      delete step.selectedVisit;
+      if (selected) step.visitDirectory = false;
+      showEpilogueVisits(step);
+      if (selected) preview(markers.get(selected));
+    }
+    if (!showScene || (!positionScene && !hasCut)) return;
     const start = performance.now();
-    const cues = speech?.recording(step)?.cues || [];
-    const change = cues.find(item => shot.cutCue ? item.text.includes(shot.cutCue) :
-      /边兵调往|吐蕃|收缩|降元/u.test(item.text)) || cues[Math.floor(cues.length / 2)];
-    let changed = false;
-    async function changeMap() {
+    const materialAt = material && speaking ? visual.cueStart(material.timing,cues) : null;
+    let materialPending = materialAt !== null;
+    function showAfterCut() {
       const control = shot.controlChange;
-      const changedMap = await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, instant:reducedMotion.matches});
-      if (signal.aborted) return;
-      syncViewport({redraw:true,alreadyDrawn:changedMap});
-      deconflictLabels(shot, scene);
       if (control) {
         positionScene?.showControlChange(control);
         requestPosition();
@@ -768,18 +987,31 @@
         get("tour-map-note").hidden = false;
       }
     }
+    async function changeMap() {
+      const changedMap = await placeMap(shot.next_map, signal, {...lens, edition:shot.nextEdition, segment:shot.nextSegment, instant:reducedMotion.matches});
+      if (signal.aborted) return;
+      syncViewport({redraw:true,alreadyDrawn:changedMap});
+      deconflictLabels(shot, scene);
+      showAfterCut();
+    }
+    if (narrated && positionScene?.advance(elapsedOnEntry)) requestPosition();
+    if (changed) showAfterCut();
     function advance(now) {
       if (signal.aborted) return;
       const played = speech?.elapsed(step);
       const elapsed = played ?? (reducedMotion.matches ? Infinity : now - start);
       tracking?.advance(now);
       if (positionScene?.advance(elapsed)) requestPosition();
-      const cutAt = played != null && change ? Math.min(change.end, change.start + (shot.cutOffset || 0)) : shot.cutAfter ?? 1100;
+      if (materialPending && elapsed >= materialAt) {
+        materialPending = false;
+        displayMaterial(material);
+        requestPosition();
+      }
       if (!changed && hasCut && elapsed >= cutAt) {
         changed = true;
         changeMap().catch(error => { if (!signal.aborted) console.error(error); });
       }
-      if (positionScene?.pending() || tracking?.moving() || (hasCut && !changed)) requestAnimationFrame(advance);
+      if (positionScene?.pending() || tracking?.moving() || materialPending || (hasCut && !changed)) requestAnimationFrame(advance);
     }
     requestAnimationFrame(advance);
   }
@@ -867,7 +1099,6 @@
     const step = visible[Math.max(0, low - 1)];
     if (!step || current === step) return;
     if (speech?.active()) speech.pause();
-    continuous = false;
     syncStoryNavigation(step);
     activate(step, true);
   }
@@ -893,7 +1124,6 @@
 
   function move(step) {
     if (speech?.active()) speech.pause();
-    continuous = false;
     reveal(step, true, true);
   }
 
@@ -1013,40 +1243,51 @@
     move(entry);
   }
 
-  function leaveStory(destination) {
+  function leaveStory(destination, continuous = false) {
     if (!branch) return;
     const {back, scrollY, parent} = branch;
     branch = destination ? null : parent;
     branchReading.replaceChildren(...(branch ? [branch.article] : []));
     branchReading.hidden = !branch;
     mainReading.hidden = Boolean(branch);
-    move(destination || back);
+    if (continuous) reveal(destination);
+    else move(destination || back);
     if (!destination && scrollY !== null) window.scrollTo({top:scrollY,behavior:"instant"});
   }
+
+  function playTraditions() {
+    const step = steps.find(item => item.kind === "tradition");
+    if (!step) return;
+    if (branch) leaveStory(step);
+    delete step.selectedCue;
+    if (speech) speech.start(steps, step);
+    else move(step);
+  }
+
+  get("tour-era-traditions").addEventListener("click", playTraditions);
+  get("tour-traditions-shortcut").addEventListener("click", playTraditions);
 
   function playContinuously() {
     if (!speech) return;
     if (modal.open) modal.close();
     if (branch) leaveStory(steps[0]);
-    continuous = true;
     hint.hidden = true;
     audioStatus.hidden = true;
     speech.start(steps, steps[0]);
   }
 
   allStories.addEventListener("click", () => {
-    if (speech?.active()) speech.pause();
-    const id = current.chapter.id;
-    if (expanded.has(id)) expanded.delete(id);
-    else {
-      eraLayer = "history";
-      expanded.add(id);
-    }
-    activate(current);
+    if (!current?.chapter.eras) return;
+    overviewOpen = !overviewOpen;
+    if (overviewOpen) eraLayer = "history";
+    activate(current, true);
+  });
+  locator.addEventListener("click", () => {
+    if (current?.chapter.eras) allStories.click();
   });
   eraLayerControl.addEventListener("click", event => {
     const layer = event.target.closest("button")?.dataset.eraLayer;
-    if (!layer || eraLayer === layer || !expanded.has(current.chapter.id)) return;
+    if (!layer || eraLayer === layer || !stage.dataset.overviewLayer) return;
     eraLayer = layer;
     resetMarkers();
     eraEntries(current.chapter,true).forEach(story => addStory(story));
@@ -1081,24 +1322,61 @@
     returnTo?.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !popover.hidden) get("tour-close").click();
+    if (event.key !== "Escape") return;
+    if (!popover.hidden) get("tour-close").click();
+    if (mapOptions.open) {
+      mapOptions.open = false;
+      mapOptions.querySelector("summary").focus();
+    }
+  });
+  document.addEventListener("click",event => {
+    if (mapOptions.open && !mapOptions.contains(event.target)) mapOptions.open = false;
   });
   get("tour-contents").addEventListener("click", () => contents());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
 
   function toggleSpeech(start = current) {
     if (!start || !speech) return;
-    if (speech.active() && current?.case === start.case) {
+    if (speech.active() && (current === start || (start.case && current?.case === start.case))) {
       speech.pause();
       return;
     }
     hint.hidden = true;
     audioStatus.hidden = true;
-    if (start !== current) continuous = false;
-    speech.start(continuous ? steps : storySteps(start), start, true);
+    const selectedCue = start.selectedCue;
+    delete start.selectedCue;
+    speech.start(start.onBranch ? storySteps(start) : steps, start, true, selectedCue);
   }
 
   listen.addEventListener("click", () => toggleSpeech());
+  const storedRate = preference("speed");
+  if ([...speed.options].some(option=>option.value===storedRate)) speed.value=storedRate;
+  function applySpeed() {
+    media.defaultPlaybackRate = media.playbackRate = Number(speed.value);
+  }
+  applySpeed();
+  speed.addEventListener("change", () => {
+    applySpeed();
+    preference("speed",speed.value);
+  });
+  media.addEventListener("loadedmetadata",applySpeed);
+  citySetting.checked=preference("cities")!=="off";
+  citySetting.addEventListener("change", () => {
+    mapReference?.showCities(citySetting.checked);
+    preference("cities",citySetting.checked?"on":"off");
+    requestPosition();
+  });
+  materialSetting.checked=preference("images")!=="off";
+  function toggleMaterials() {
+    stage.dataset.materials=materialSetting.checked?"on":"off";
+    reading.dataset.materials=stage.dataset.materials;
+    displayMaterial(activeMaterial);
+  }
+  toggleMaterials();
+  materialSetting.addEventListener("change", () => {
+    preference("images",materialSetting.checked?"on":"off");
+    toggleMaterials();
+  });
   volume.addEventListener("input", () => {
     media.volume = volume.valueAsNumber / 100;
     media.muted = media.volume === 0;
@@ -1111,27 +1389,34 @@
     const loading = speech.loading();
     const available = speech.recording(current);
     const original = current.onBranch && !speech.complete(current);
+    const elapsed = speech.elapsed(current);
+    const continuing = !current.onBranch && elapsed > 0 && elapsed < available?.length - 12;
     listen.disabled = !playing && !available;
-    listen.textContent = loading ? "加载声音…" : playing ? (continuous ? "暂停连播" : "暂停讲解") : !available ? "本镜配音待补" :
-      continuous ? "继续连播" :
-      original ? "播放已有旁白" : current.group ? "播放本故事" : "播放讲解";
+    listen.textContent = loading ? "加载声音…" : playing ? (current.onBranch ? "暂停讲解" : "暂停连播") :
+      !available ? "本镜配音待补" : current.onBranch ? (original ? "播放已有旁白" : "播放本故事") :
+      continuing ? "继续连播" : "连续播放";
     listen.setAttribute("aria-pressed", String(playing));
     listen.toggleAttribute("data-loading", loading);
     for (const player of reading.querySelectorAll(".tour-story-listen")) {
-      const active = player.closest(".tour-case") === current.case?.article;
+      const active = player.closest(".tour-step") === current.sheet ||
+        Boolean(current.case && player.closest(".tour-case") === current.case.article);
       player.disabled = active && !playing && !available;
-      player.textContent = active && loading ? "加载声音…" : active && playing ? "暂停旁白" : "播放旁白";
+      const branchPlayer = Boolean(player.closest(".tour-branch"));
+      player.textContent = active && loading ? "加载声音…" :
+        active && playing ? (branchPlayer ? "暂停旁白" : "暂停连播") :
+        branchPlayer ? "播放旁白" : active && continuing ? "继续连播" :
+        player.closest('[data-role="tradition"]') ? "听五则短讲" : "连续播放";
       player.setAttribute("aria-pressed", String(active && playing));
     }
   }
 
   function enableSpeech(create) {
     Promise.all(["spine-voice","voice","episode-voice"].map(folder =>
-      request("overview/"+folder+"/manifest.json?v=warring-states-story","json")))
+      request("overview/"+folder+"/manifest.json?v=tour-epilogue","json")))
       .then(([main, branches, complete]) => {
         speech = create({main,branches,complete}, {
           media,
-          onFrame: step => reveal(step),
+          onFrame: step => branch && !step.onBranch ? leaveStory(step,true) : reveal(step),
           onCue: cue => {
             subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
             subtitle.hidden = !cue;
@@ -1163,13 +1448,19 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs"), import("./overview/spine.mjs"), import("./overview/spine-script.mjs"),
-    import("./overview/travel.mjs"), import("./overview/spine-visuals.mjs"),
-    import("./overview/guide-speech.mjs?v=wu-zixu"), import("./overview/spine-camera.mjs?v=wu-map-flow"),
+    import("./overview/series.mjs?v=tour-epilogue"), import("./overview/spine.mjs?v=tour-epilogue"), import("./overview/spine-script.mjs"),
+    import("./overview/spine-visuals.mjs?v=tour-epilogue"),
+    import("./overview/guide-speech.mjs?v=tour-epilogue"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
-  ]).then(([definition, stories, catalog, screenplay, data, route, script, travel, visuals, audio, mapCamera, literary, periods, {mapControls}]) => {
+    import("./overview/tour-map-reference.mjs?v=chanzhou-episode"),import("./overview/tour-materials.mjs?v=dachen-episode"),
+  ]).then(([definition, stories, catalog, screenplay, data, route, script, visuals, audio, mapCamera, literary, periods, {mapControls},
+    {referenceMap}, materials]) => {
       visual = visuals;
       camera = mapCamera;
+      materialFor = materials.materialFor;
+      mapReference = referenceMap({layer:get("tour-present-map"),locator,stage,legend:get("tour-map-legend"),
+        modernOutline:window.TERRITORY_MODERN_REFERENCE});
+      mapReference.showCities(citySetting.checked);
       viewportControls = mapControls({
         surface:mapLayers, toolbar:mapToolbar, projection:()=>atlasCamera?.getCTM(), bounds:()=>bounds,
         draw(view,preview) {
@@ -1177,8 +1468,8 @@
           window.setTerritoryViewport(atlas,view,preview);
           positionScene?.syncViewport(view,preview);
           if (!preview && current) {
-            const {shot,scene} = sceneFor(current);
-            deconflictLabels(stage.dataset.overview === "true" ? null : shot,scene);
+            const {shot,scene} = current;
+            deconflictLabels(stage.dataset.overviewLayer ? null : shot,scene);
           }
           requestPosition();
         },
@@ -1194,7 +1485,6 @@
       returnRoutes = script.returnRoutes;
       overviewReferences = literary.overviewReferences;
       storyReferences = literary.storyReferences;
-      yashanPassage = travel.yashanPassage;
       const archive = Object.entries(catalog).map(([record, entry]) => ({record, ...entry}));
       const chapters = buildTour(definition, stories, archive);
       chapters.forEach(chapter => chapterIndex.set(chapter.id, chapter));
@@ -1208,6 +1498,12 @@
         if (regionalView) syncViewport();
         requestPosition();
       }).observe(overlay);
+      const mapGuide = get("tour-map-guide");
+      new ResizeObserver(([entry]) => {
+        const inset = parseFloat(getComputedStyle(entry.target).bottom);
+        const clearance = Math.ceil(entry.target.getBoundingClientRect().height + inset + 8);
+        entry.target.parentElement.style.setProperty("--tour-guide-clearance", clearance + "px");
+      }).observe(mapGuide);
       document.fonts?.addEventListener("loadingdone", requestPosition);
       const story = query.get("story");
       const theme = themeSteps.get(query.get("theme"));

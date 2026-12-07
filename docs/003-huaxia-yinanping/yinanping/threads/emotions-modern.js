@@ -16,6 +16,7 @@ window.HUAXIA_THREADS.push({
     emotionSunRules: ["民政部令第24号 · 救助管理办法实施细则", "https://www.huangpi.gov.cn/fbjd_33/xxgkml/gysyjs/shbz_mh/shjz/202205/t20220509_1968145.html"],
     emotionWenchuanMa: ["财新记者现场报道 · 马元江在映秀获救", "https://china.caixin.com/m/2008-05-20/100058985.html"],
     emotionWenchuanYu: ["北方网记者现场报道 · 虞锦华在映秀获救", "https://news.enorth.com.cn/system/2008/05/19/003284595.shtml"],
+    emotionWenchuanYuOral: ["《燕赵晚报》· 映秀湾水力发电总厂职工虞锦华在成都的口述", "https://news.sina.com.cn/o/2008-09-08/065214417590s.shtml"],
     emotionWenchuanMourning: ["文化部办公厅 · 关于执行国务院全国哀悼日公告的通知", "https://zwgk.mct.gov.cn/zfxxgkml/qt/202012/t20201205_915286.html"],
   },
   chapters: [
@@ -118,13 +119,13 @@ window.HUAXIA_EMOTION_STORIES.push(
   },
   {
     record: "emotion-modern-yingxiu-rescue", tones: ["relief", "admiration", "grief"],
-    protagonists: [{ name: "虞锦华", role: "士卒", gender: "male", group: "中华人民共和国" }, { name: "马元江", role: "工匠", gender: "male", group: "中华人民共和国" }],
+    protagonists: [{ name: "虞锦华", role: "其他", gender: "female", group: "中华人民共和国" }, { name: "马元江", role: "工匠", gender: "male", group: "中华人民共和国" }],
     visit: [{ name: "汶川映秀镇", coords: [103.490, 31.065], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emotionWenchuanYu" }],
     motifs: ["ordinary-courage","unsung-devotion"],
     question: "为什么同一周里，人们为获救而高兴，也在为没能回家的人哀悼？",
     stakes: "救援队在一处倒塌的办公楼里先后找到两名职工，仍要继续与时间争取。报道里可见救援与临时医疗如何接上。",
     value: "珍视生命落实到一次次搜寻、轮换和接应。幸存者与死难者家属后来各自面对的日子，也值得接着记录。",
     memory: "现场新闻留下两位获救者的姓名，哀悼日的公文留下同一时期集体悼念的时刻。",
-    keywords: ["汶川地震", "映秀湾", "虞锦华", "马元江", "179小时"], sources: ["emotionWenchuanYu", "emotionWenchuanMa", "emotionWenchuanMourning"],
+    keywords: ["汶川地震", "映秀湾", "虞锦华", "马元江", "179小时"], sources: ["emotionWenchuanYu", "emotionWenchuanMa", "emotionWenchuanYuOral", "emotionWenchuanMourning"],
   },
 );

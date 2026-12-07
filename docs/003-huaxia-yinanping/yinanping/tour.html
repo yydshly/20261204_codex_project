@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=jin-partition">
+  <link rel="stylesheet" href="tour.css?v=tour-epilogue">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,8 +43,8 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=jin-partition"></script>
-  <script defer src="tour.js?v=map-controls"></script>
+  <script defer src="tour-scenes.js?v=tour-epilogue"></script>
+  <script defer src="tour.js?v=tour-epilogue"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -58,6 +58,21 @@
       <figcaption class="tour-map-heading">
         <span id="tour-map-period">序章</span>
         <span id="tour-map-cue"></span>
+        <button id="tour-material-trigger" class="tour-material-trigger" type="button" hidden>
+          <img alt="" width="23" height="20"><span>资料图</span>
+        </button>
+        <details class="tour-map-options">
+          <summary aria-label="地图图层与图例">图层</summary>
+          <div class="tour-map-options-panel">
+            <label><input id="tour-modern-cities" type="checkbox" checked>现代地名</label>
+            <label><input id="tour-image-setting" type="checkbox" checked>随讲资料图</label>
+            <p><i class="tour-outline-key" aria-hidden="true"></i>墨绿虚线是现代中国陆地轮廓参照</p>
+            <p>历史色块按所注年例绘制，斜纹标示该幕讲到的控制范围变化。</p>
+            <ul id="tour-map-legend"></ul>
+            <a href="../geography/territory-data.md" target="_blank" rel="noopener">地图来源与说明 ↗</a>
+          </div>
+        </details>
+        <button id="tour-traditions-shortcut" type="button" aria-label="听神话与传说" hidden>听传说</button>
         <button id="tour-all-stories" type="button" aria-pressed="false" hidden>时代总图</button>
       </figcaption>
       <div class="tour-canvas stage-canvas">
@@ -66,6 +81,7 @@
           <div id="tour-basemap" class="tour-basemap"></div>
           <div id="tour-compare" class="tour-compare" hidden aria-hidden="true"></div>
           <svg id="tour-map-context" class="tour-map-context" aria-hidden="true"></svg>
+          <svg id="tour-present-map" class="tour-present-map" aria-hidden="true"></svg>
           <div id="tour-shade" class="tour-shade" hidden aria-hidden="true"></div>
           <svg id="tour-marks" class="tour-marks" role="group" aria-label="地图上的故事"></svg>
           <svg id="tour-scene" class="tour-scene" aria-hidden="true"></svg>
@@ -73,15 +89,17 @@
         <div id="tour-map-controls" class="tour-map-controls" role="group" aria-label="地图缩放和复位"
           title="拖动地图 · Ctrl＋滚轮缩放" hidden>
           <button type="button" data-map-control="out" aria-label="缩小地图">−</button>
-          <output aria-label="相对本幕的缩放">1×</output>
+          <output aria-label="相对当前取景的缩放">1×</output>
           <button type="button" data-map-control="in" aria-label="放大地图">＋</button>
           <button type="button" data-map-control="reset" aria-label="回到本幕取景" disabled>复位</button>
         </div>
         <p id="tour-map-note" class="tour-map-note" hidden></p>
         <ol id="tour-map-beats" class="tour-map-beats" aria-label="本幕提示" hidden></ol>
-        <div id="tour-era-layer" class="tour-era-layer" role="group" aria-label="时代总图的故事类型" hidden>
+        <div id="tour-era-layer" class="tour-era-layer" role="group" aria-label="时代总图的故事类型" aria-describedby="tour-era-key" hidden>
           <button type="button" data-era-layer="history" aria-pressed="true"></button>
           <button type="button" data-era-layer="tradition" aria-pressed="false"></button>
+          <button id="tour-era-traditions" type="button" hidden>听地图导读</button>
+          <p id="tour-era-key"></p>
         </div>
         <section id="tour-map-guide" class="tour-map-guide" aria-label="故事地图导读" hidden>
           <p class="tour-map-guide-line"></p>
@@ -92,10 +110,11 @@
             <a target="_blank" rel="noopener noreferrer">查看依据 ↗</a>
           </aside>
         </section>
-        <aside id="tour-locator" class="tour-locator" aria-label="以今天的地形定位故事区域" hidden>
-          <svg width="88" height="56" viewBox="0 0 88 56" aria-hidden="true"></svg>
-          <span>故事所在区域</span>
-        </aside>
+        <button id="tour-locator" class="tour-locator" type="button" aria-label="地图全局定位" aria-pressed="false" hidden>
+          <svg width="103" height="62" viewBox="0 0 103 62" aria-hidden="true"></svg>
+          <span>全局定位</span>
+          <small class="tour-locator-key"><i class="tour-outline-key" aria-hidden="true"></i>现代轮廓</small>
+        </button>
         <p id="tour-subtitle" class="tour-subtitle" hidden></p>
         <blockquote id="tour-float" class="tour-float" hidden></blockquote>
         <nav id="tour-era-rail" class="tour-era-rail" aria-label="朝代时间轴">
@@ -107,9 +126,11 @@
             <button id="tour-close" type="button" aria-label="关闭故事卡">×</button>
           </div>
           <div id="tour-inset" class="tour-inset stage-canvas" hidden></div>
+          <p id="tour-preview-evidence" class="tour-preview-evidence" hidden></p>
           <p id="tour-preview"></p>
           <button id="tour-open-story" type="button">打开这个故事</button>
           <a id="tour-full-story" href="index.html">阅读全文 →</a>
+          <a id="tour-visit-source" target="_blank" rel="noopener" hidden>地点资料 ↗</a>
         </aside>
       </div>
     </figure>
@@ -124,7 +145,15 @@
     <div class="tour-timeline-row">
       <div id="tour-current" class="tour-current"></div>
       <div class="tour-playback-controls">
-        <button id="tour-listen" type="button" aria-pressed="false" disabled>播放讲解</button>
+        <button id="tour-listen" type="button" aria-pressed="false" disabled>连续播放</button>
+        <select id="tour-playback-speed" aria-label="旁白倍速" title="旁白倍速">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+        </select>
         <details class="tour-sound">
           <summary>声音</summary>
           <div class="tour-sound-panel">
