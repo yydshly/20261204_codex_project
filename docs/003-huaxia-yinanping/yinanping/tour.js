@@ -54,7 +54,7 @@
   const steps = [];
   const markers = new Map();
   const catalogClusters = new Map();
-  let pointedCatalogCluster = null;
+  let catalogLayout, catalogLayers;
   let overviewOpen = false;
   let atlas, atlasCamera, bounds, mapView, current, controller, currentMarker, previousMark, frame, positionScene;
   let spine, library, branch, mainReading, branchReading, storyBranch, returnRoutes;
@@ -671,132 +671,138 @@
   function catalogLabel(story) {
     const name = story.people[0]?.name;
     const text = name && !/姓名未载|不详|无名/u.test(name) ? name : story.shortName;
-    const letters = [...text];
-    return letters.length > 8 ? letters.slice(0,7).join("")+"…" : text;
+    return text.split(/[（(]/u,1)[0].trim() || story.shortName;
   }
 
-  function positionCatalogLabels(labels,groups,width,height) {
-    const occupied = groups.map(({x,y})=>[x-17,y-17,x+17,y+17]);
-    const ordered = labels.sort((a,b)=>Number(b.node===pointedCatalogCluster)-Number(a.node===pointedCatalogCluster) ||
-      b.count-a.count);
-    for (const {x,y,leader,label,labelWidth:wide,node:marker} of ordered) {
-      marker.classList.toggle("is-linked",marker===pointedCatalogCluster);
-      label.setAttribute("visibility","hidden");
-      leader.setAttribute("visibility","hidden");
+  function describeCatalogGroup({pins},compact) {
+    const stories = pins.map(pin=>pin.story);
+    const representatives = catalogRepresentatives(stories);
+    const names = [...new Set(representatives.map(catalogLabel))];
+    const count = stories.length;
+    const prefix = count>1 ? 32 : 23;
+    const limit = compact ? (count===1 ? 5 : 4) : 6;
+    const letters = [...(count===1 ? stories[0].shortName : names[0]+"等")];
+    const name = letters.length>limit ? letters.slice(0,limit-1).join("")+"…" : letters.join("");
+    return {stories,representatives,names,name,prefix,width:prefix+name.length*11+6};
+  }
 
-      const offsets = [[17,-11],[-wide-17,-11],[-wide/2,17],[-wide/2,-39],
-        [23,-34],[23,13],[-wide-23,-34],[-wide-23,13],[17,-54],[-wide-17,31],
-        [-wide/2,-62],[-wide/2,42],[-wide/2,-82],[-wide/2,62],[-wide/2,-96]];
-      const box = offsets.map(([dx,dy])=>[x+dx,y+dy,x+dx+wide,y+dy+22])
-        .find(([left,top,right,bottom])=>left>=10 && right<=width-10 && top>57 &&
-          bottom<height-48 && (right<width-139 || bottom<height-132) &&
-          !occupied.some(([a,b,c,d])=>left<c && right>a && top<d && bottom>b));
-      if (!box) continue;
-      occupied.push(box);
-      const [dx,dy] = [box[0]-x,box[1]-y];
-      const edgeX = Math.max(dx,Math.min(0,dx+wide));
-      const edgeY = Math.max(dy,Math.min(0,dy+22));
-      const lengthToLabel = Math.hypot(edgeX,edgeY);
-      leader.setAttribute("d","M"+(13*edgeX/lengthToLabel)+","+(13*edgeY/lengthToLabel)+"L"+edgeX+","+edgeY);
-      leader.setAttribute("visibility","visible");
-      label.firstElementChild.setAttribute("width",wide);
-      label.setAttribute("transform","translate("+dx+" "+dy+")");
-      label.setAttribute("visibility","visible");
-    }
+  function catalogPin(group,key,compact) {
+    const {pins,edge,label:{stories,representatives,names,name,prefix}} = group;
+    const count = pins.length;
+    const kind = count>1 ? "cluster" : pins[0].element.dataset.kind;
+    const summary = count>1
+      ? count+" 篇附近故事 · "+representatives.map(story=>story.shortName).join("、")
+      : pins[0].element.getAttribute("aria-label");
+    const {anchors,labels} = catalogLayers;
+    const marker = svgNode("g",{
+      class:"tour-catalog-pin",tabindex:"0",role:"button","aria-label":summary,
+      "data-story-count":count,"data-kind":kind,
+    },labels);
+    svgNode("title",{},marker).textContent = summary;
+    const paper = svgNode("rect",{class:"tour-catalog-pin-paper",rx:5},marker);
+    const hit = svgNode("rect",{class:"tour-catalog-pin-hit",y:-1,height:32},marker);
+    let arrow;
+    if (count>1) {
+      svgNode("rect",{class:"tour-catalog-pin-badge",x:4,y:6,width:24,height:18,rx:9},marker);
+      svgNode("text",{class:"tour-catalog-pin-number",x:16,y:15,
+        "text-anchor":"middle","dominant-baseline":"central"},marker).textContent = count;
+    } else if (edge) {
+      arrow = svgNode("path",{class:"tour-catalog-pin-bullet",d:"M-5-5L5 0L-5 5L-2 0Z"},marker);
+    } else svgNode("circle",{class:"tour-catalog-pin-bullet",cx:14,cy:15,r:3.8},marker);
+    svgNode("text",{class:"tour-catalog-pin-name",x:prefix,y:19},marker).textContent = name;
+    const anchor = svgNode("g",{class:"tour-catalog-pin-origin","data-kind":kind},anchors);
+    const leader = svgNode("line",{class:"tour-catalog-pin-leader"},anchor);
+    const dot = svgNode("circle",{class:"tour-catalog-pin-bullet",r:count>1 ? 4 : 3},anchor);
+    const show = () => {
+      if (count>1) contents(undefined,undefined,stories);
+      else preview({...pins[0],element:marker}).catch(console.error);
+    };
+    marker.addEventListener("click",event=>{event.stopPropagation();show();});
+    marker.addEventListener("keydown",event=>{
+      if (!["Enter"," "].includes(event.key)) return;
+      event.preventDefault();
+      show();
+      if (count===1) get("tour-close").focus({preventScroll:true});
+    });
+    const linked = value => {
+      marker.classList.toggle("is-linked",value);
+      anchor.classList.toggle("is-linked",value);
+    };
+    const directoryItem = node("li");
+    const entry = button("",show);
+    entry.setAttribute("aria-label",summary);
+    const shownNames = names.slice(0,2);
+    const representative = count===1 ? stories[0].shortName : shownNames.join("、") + (count>shownNames.length ? "等" : "");
+    entry.append(node("span","tour-map-group-count",String(count)),node("span","",representative));
+    entry.addEventListener("pointerenter",()=>linked(true));
+    entry.addEventListener("pointerleave",()=>linked(false));
+    entry.addEventListener("focus",()=>linked(true));
+    entry.addEventListener("blur",()=>linked(false));
+    marker.addEventListener("pointerenter",()=>linked(true));
+    marker.addEventListener("pointerleave",()=>linked(false));
+    marker.addEventListener("focus",()=>linked(true));
+    marker.addEventListener("blur",()=>linked(false));
+    directoryItem.append(entry);
+    return {marker,paper,hit,anchor,dot,leader,arrow,directoryItem,key,count,compact};
   }
 
   function positionCatalogClusters(width,height) {
-    const groups = [];
-    const grouped = new Set();
+    if (!catalogLayers) {
+      catalogLayers = {
+        anchors:svgNode("g",{"aria-hidden":"true"},overlay),
+        labels:svgNode("g",{},overlay),
+      };
+    }
+    const pins = [...markers.values()].filter(({edge,position:{x,y}})=>edge || (x>=0 && x<=width && y>=0 && y<=height));
+    const {groups,compact} = catalogLayout(pins,width,height,describeCatalogGroup);
     const used = new Set();
-    const labels = [];
-    for (const mark of markers.values()) {
-      const {x,y} = mark.position;
-      if (mark.edge || x < 0 || x > width || y < 0 || y > height) continue;
-      const nearby = groups.find(group=>Math.hypot(group.x-x,group.y-y)<34);
-      if (nearby) nearby.marks.push(mark);
-      else groups.push({x,y,marks:[mark]});
-    }
-    for (const {x,y,marks:group} of groups) {
-      if (group.length < 2) continue;
-      group.forEach(mark=>grouped.add(mark));
-      const stories = group.map(mark=>mark.story);
-      const key = stories.map(story=>story.story_id).join("/");
+    const placed = [];
+    for (const group of groups) {
+      const {x,y,box} = group;
+      const key = group.pins.map(pin=>pin.story.story_id).join("/");
       used.add(key);
-      let cluster = catalogClusters.get(key);
-      if (!cluster) {
-        const representatives = catalogRepresentatives(stories);
-        const names = [...new Set(representatives.map(catalogLabel))];
-        const showStories = () => contents(undefined,undefined,stories);
-        const labelText = group.length+" · "+names[0]+"等";
-        const summary = group.length+" 篇附近故事 · "+representatives.map(story=>story.shortName).join("、");
-        const marker = svgNode("g",{
-          class:"tour-catalog-cluster",tabindex:"0",role:"button","aria-label":summary,"data-story-count":group.length,
-        },overlay);
-        svgNode("title",{},marker).textContent = summary;
-        svgNode("circle",{r:17,class:"tour-catalog-cluster-hit"},marker);
-        svgNode("circle",{r:13,class:"tour-catalog-cluster-dot"},marker);
-        svgNode("text",{class:"tour-catalog-cluster-number","text-anchor":"middle","dominant-baseline":"central"},marker).textContent = group.length;
-        const leader = svgNode("path",{class:"tour-catalog-cluster-leader","aria-hidden":"true"},marker);
-        const label = svgNode("g",{class:"tour-catalog-cluster-label","aria-hidden":"true"},marker);
-        svgNode("rect",{rx:3,height:22},label);
-        svgNode("text",{x:6,y:15},label).textContent = labelText;
-        const show = event=>{
-          event.stopPropagation();
-          showStories();
-        };
-        marker.addEventListener("click",show);
-        marker.addEventListener("keydown",event=>{
-          if (!["Enter"," "].includes(event.key)) return;
-          event.preventDefault();
-          show(event);
-        });
-        const point = ()=>{
-          pointedCatalogCluster=marker;
-          requestPosition();
-        };
-        const unpoint = ()=>{
-          if (pointedCatalogCluster===marker) pointedCatalogCluster=null;
-          requestPosition();
-        };
-        marker.addEventListener("pointerenter",point);
-        marker.addEventListener("pointerleave",unpoint);
-        marker.addEventListener("focus",point);
-        marker.addEventListener("blur",unpoint);
-        const directoryItem = node("li");
-        const entry = button("",showStories);
-        entry.setAttribute("aria-label",summary);
-        const shownNames = names.slice(0,2);
-        const representative = shownNames.join("、") + (group.length > shownNames.length ? "等" : "");
-        entry.append(node("span","tour-map-group-count",String(group.length)),node("span","",representative));
-        for (const type of ["pointerenter","focus"]) entry.addEventListener(type,point);
-        for (const type of ["pointerleave","blur"]) entry.addEventListener(type,unpoint);
-        directoryItem.append(entry);
-        const textWidth = [...labelText].reduce((width,char)=>width+(/[\x00-\x7f]/u.test(char)?7:12),12);
-        cluster = {node:marker,leader,label,labelWidth:textWidth,directoryItem,key};
-        catalogClusters.set(key,cluster);
+      let pin = catalogClusters.get(key);
+      if (pin && pin.compact!==compact) {
+        pin.marker.remove();
+        pin.anchor.remove();
+        pin = null;
       }
-      cluster.node.setAttribute("transform","translate("+x+" "+y+")");
-      labels.push({...cluster,x,y,count:group.length});
+      if (!pin) {
+        pin = catalogPin(group,key,compact);
+        catalogClusters.set(key,pin);
+      }
+      pin.marker.setAttribute("transform","translate("+box.x+" "+box.y+")");
+      pin.paper.setAttribute("width",box.w);
+      pin.paper.setAttribute("height",box.h);
+      pin.hit.setAttribute("width",box.w);
+      pin.arrow?.setAttribute("transform","translate(14 15) rotate("+group.pins[0].position.angle+")");
+      pin.dot.setAttribute("cx",x);
+      pin.dot.setAttribute("cy",y);
+      pin.leader.setAttribute("x1",x);
+      pin.leader.setAttribute("y1",y);
+      pin.leader.setAttribute("x2",Math.max(box.x,Math.min(box.x+box.w,x)));
+      pin.leader.setAttribute("y2",Math.max(box.y,Math.min(box.y+box.h,y)));
+      placed.push(pin);
     }
-    for (const [key,cluster] of catalogClusters) {
+    for (const [key,pin] of catalogClusters) {
       if (used.has(key)) continue;
-      if (pointedCatalogCluster===cluster.node) pointedCatalogCluster=null;
-      cluster.node.remove();
+      pin.marker.remove();
+      pin.anchor.remove();
       catalogClusters.delete(key);
     }
-    positionCatalogLabels(labels,groups,width,height);
     const {catalogDirectory} = current;
-    const ordered = labels.sort((a,b)=>b.count-a.count || a.y-b.y || a.x-b.x);
-    const signature = ordered.map(group=>group.key).join("|");
+    const ordered = placed.sort((a,b)=>b.count-a.count);
+    const signature = (compact ? "mobile|" : "wide|")+ordered.map(group=>group.key).join("|");
     if (catalogDirectory.signature!==signature) {
       catalogDirectory.signature = signature;
       catalogDirectory.directory.hidden = !ordered.length;
-      catalogDirectory.title.textContent = "地图上的 "+ordered.length+" 组故事";
+      catalogDirectory.title.textContent = "本图 "+ordered.length+" 处故事标记";
       catalogDirectory.list.replaceChildren(...ordered.map(group=>group.directoryItem));
     }
-    overlay.dataset.clusters = catalogClusters.size;
-    return grouped;
+    const tally = "本图 "+pins.length+" 篇 · 已选 "+markers.size+" 篇";
+    if (current.catalogCount.textContent!==tally) current.catalogCount.textContent = tally;
+    overlay.dataset.clusters = placed.filter(pin=>pin.count>1).length;
+    return new Set(pins);
   }
 
   function addStory(story, flash = false) {
@@ -891,7 +897,7 @@
   function resetMarkers() {
     markers.clear();
     catalogClusters.clear();
-    pointedCatalogCluster = null;
+    catalogLayers = null;
     delete overlay.dataset.clusters;
     currentMarker = null;
     overlay.replaceChildren();
@@ -1730,8 +1736,10 @@
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
     import("./overview/tour-map-reference.mjs?v=chanzhou-episode"),import("./overview/tour-materials.mjs?v=dachen-episode"),
     previewMode ? import("./overview/chronology-preview.mjs?v=chronology-modern") : null,
+    previewMode ? import("./overview/catalog-layout.mjs") : null,
   ]).then(([definition, stories, catalog, screenplay, data, route, script, visuals, audio, mapCamera, literary, periods, {mapControls},
-    {referenceMap}, materials, preview]) => {
+    {referenceMap}, materials, preview, mapCatalog]) => {
+      catalogLayout = mapCatalog?.catalogLayout;
       visual = visuals;
       camera = mapCamera;
       materialFor = materials.materialFor;

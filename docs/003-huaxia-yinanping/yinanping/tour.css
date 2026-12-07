@@ -1098,13 +1098,31 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
 .tour-stage:is([data-city-scale="true"],[data-physical-map="true"])
   .tour-basemap [data-legend-key]:has(> .territory-polity-name) { display: none; }
 .tour-stage[data-summary-catalog] .tour-era-rail { display: none; }
-.tour-catalog-cluster { cursor: pointer; }
-.tour-catalog-cluster-hit { fill: transparent; }
-.tour-catalog-cluster-dot { fill: #995033; stroke: #fff7e8; stroke-width: 1.5; }
-.tour-catalog-cluster-number { fill: #fffdf2; font: 700 12px var(--sans); pointer-events: none; }
-.tour-catalog-cluster-leader { fill: none; stroke: #895b46; stroke-width: 1; pointer-events: none; }
-.tour-catalog-cluster-label rect { fill: #f9f4e5; stroke: #b08a73; }
-.tour-catalog-cluster-label text { fill: #582f20; font: 700 12px var(--sans); }
+.tour-catalog-pin { cursor: pointer; outline: none; }
+.tour-catalog-pin-hit { fill: transparent; }
+.tour-catalog-pin-paper { fill: #fbf7e9ed; stroke: #9f7865; }
+.tour-catalog-pin:not([data-kind="cluster"]) .tour-catalog-pin-paper { fill: transparent; stroke: transparent; }
+.tour-catalog-pin-badge,.tour-catalog-pin-bullet { fill: #995033; }
+.tour-catalog-pin-bullet { stroke: #fff7e8; stroke-width: 1; }
+.tour-catalog-pin-number { fill: #fffdf2; font: 700 11px var(--sans); }
+.tour-catalog-pin-name { fill: #422a1d; font: 700 11px var(--sans); }
+.tour-catalog-pin:not([data-kind="cluster"]) .tour-catalog-pin-name {
+  stroke: #fffbed; stroke-width: 2.6px; paint-order: stroke fill;
+}
+.tour-catalog-pin-origin { pointer-events: none; }
+.tour-catalog-pin-leader { stroke: #875b46; stroke-width: 1; }
+:is(.tour-catalog-pin,.tour-catalog-pin-origin)[data-kind="legend"] .tour-catalog-pin-bullet {
+  stroke: #995033; stroke-dasharray: 1.6 1.4; fill: #fff7e8;
+}
+:is(.tour-catalog-pin,.tour-catalog-pin-origin)[data-kind="literature"] .tour-catalog-pin-bullet {
+  stroke: #536a5b; fill: #fff7e8;
+}
+.tour-catalog-pin:is(:focus-visible,.is-linked,.is-selected) .tour-catalog-pin-paper {
+  fill: #f2e3ca; stroke: #743920; stroke-width: 2;
+}
+.tour-catalog-pin-origin.is-linked :is(.tour-catalog-pin-leader,.tour-catalog-pin-bullet) {
+  stroke: #743920; stroke-width: 2;
+}
 .tour-story-list .tour-nearby-entry {
   display: grid;
   gap: 3px;
@@ -1121,8 +1139,7 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
   .tour-dialog .tour-catalog-filters { flex-wrap: wrap; }
   .tour-dialog .tour-catalog-filters .tour-search { min-width: 0; }
 }
-.tour-catalog-cluster:is(:hover,:focus-visible,.is-linked) .tour-catalog-cluster-dot { fill: #71361f; stroke-width: 2.5; }
-.tour-catalog-cluster.is-linked .tour-catalog-cluster-leader { stroke-width: 1.8; }
+
 .tour-map-groups {
   margin-block: .9rem;
   color: var(--tour-forest);
