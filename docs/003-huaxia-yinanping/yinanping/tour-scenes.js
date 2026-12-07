@@ -1364,7 +1364,8 @@
     const land = svg(ink,"g"), lines = svg(ink,"g"), points = svg(ink,"g");
     const updates = [], sites = [], captions = [];
     if (shot.waterDetail) {
-      const {rings,landRings}=shot.waterDetail;
+      const {rings,landRings,citySchematic}=shot.waterDetail;
+      if (citySchematic) svg(land,"rect",{width:"100%",height:"100%",class:"tour-city-schematic-ground"});
       const layers = [[rings,"tour-local-water"]];
       if (landRings) layers.push([landRings,"tour-local-coast"]);
       const shapes = layers.map(([polygons,className]) => svg(land,"path",{

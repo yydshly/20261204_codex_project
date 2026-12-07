@@ -1,3 +1,4 @@
+import {chronologyPreview} from "../../../docs/003-huaxia-yinanping/yinanping/overview/chronology-preview.mjs";
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -2050,6 +2051,49 @@ assert(eras.every(chapter=>openings[chapter.id].preview?.trim()),"九个时代�
     assert(lon>=bounds[0] && lon<=bounds[2] && lat>=bounds[1] && lat<=bounds[3],visit.id);
   }
   assert.equal(frames.at(-1).shot.actions.at(-1).type,"visit-pins");
+}
+
+{
+  const frames=chronologyPreview(library.chapters);
+  const preview=json("overview/preview-voice/manifest.json");
+  const timing=voiceTiming(preview,"preview-voice");
+  assert.equal(preview.provider,"MiniMax");
+  assert.equal(preview.voice,manifest.voice);
+  assert.equal(timing.shots.size,frames.length);
+  assert.deepEqual([...new Set(frames.map(({unit})=>unit.chapter.id))],["prologue","pre-qin","qin-han","wei-jin","sui-tang-five","song-liao-jin-yuan","ming","qing","republic","modern","epilogue"]);
+  assert.equal(frames.filter(({shot})=>shot.catalogMap).length,1);
+  assert(frames.at(-1).shot.catalogMap);
+  for(const track of timing.chapters.values()){
+    const hash=createHash("sha256").update(readFileSync(new URL("overview/preview-voice/"+track.file,site))).digest("hex").slice(0,12);
+    assert(track.file.endsWith("-"+hash+".mp3"),track.file);
+  }
+  assert.deepEqual(readdirSync(new URL("overview/preview-voice/",site)).filter(name=>name.endsWith(".mp3")).sort(),
+    preview.tracks.map(({file})=>file).sort());
+  for(const {unit,order,shot} of frames){
+    assert(cues.has(shot.map),shot.map);
+    const recorded=timing.shots.get(voiceKey(unit.key,order));
+    if(shot.next_map){
+      assert(cues.has(shot.next_map),shot.next_map);
+      assert(recorded.cues.some(line=>line.text.includes(shot.cutCue)),shot.cutCue);
+      assert(cueStart({cue:shot.cutCue},recorded.cues,true)<recorded.length,shot.cutCue);
+    }
+    assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for(const action of shot.actions){
+      const ids=[action.place,action.from,action.to,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean);
+      assert(ids.every(id=>shot.scene.places[id]?.coords.every(Number.isFinite)),shot.heading);
+      if(action.cue) assert(recorded.cues.some(line=>line.text.includes(action.cue)),action.cue);
+      assert(cueStart(action,recorded.cues,shot.cueWithinLine)<recorded.length,shot.heading);
+    }
+    for(const [id] of shot.related || []) assert(library.byStory.has(id),id);
+    for(const [,url] of shot.sources){
+      const source=new URL(url,site);
+      if(source.protocol==="file:"){
+        assert.equal(source.pathname,new URL("../geography/",site).pathname,url);
+        assert([...cues.values()].some(cue=>source.hash==="#chapter/"+cue.chapter),url);
+      }else assert.equal(source.protocol,"https:",url);
+    }
+  }
+  console.log("全史概览样板校验通过："+frames.length+" 幕，"+(preview.duration/1000).toFixed(1)+" 秒。");
 }
 
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"",

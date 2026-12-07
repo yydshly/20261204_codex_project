@@ -18,12 +18,14 @@ function subtitlePhrases(cues) {
   });
 }
 
-export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState, onError, media}) {
+export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue, onState, onError, media}) {
   const guide = voiceTiming(main, "spine-voice");
   const archive = voiceTiming(branches, "voice");
   const episodes = voiceTiming(complete, "episode-voice");
+  const summary = preview && voiceTiming(preview,"preview-voice");
   const player = voicePlayer(finish, fail, media);
   const subtitles = new WeakMap();
+  const bookmarks = new WeakMap();
   let steps = [], index = -1, running = false, loading = false, handle = 0, version = 0;
   let previousCue, elapsed = null;
   const matches = (step, row) => row && (!step.shot.spoken ||
@@ -31,7 +33,8 @@ export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState
       step.shot.spoken.every((line,i)=>line.text === row.cues[i].text && line.kind === row.cues[i].kind)));
   const recording = step => {
     const key = voiceKey(step.voiceKey, step.voiceShot);
-    const row = step.onBranch && !step.shot.mainVoice ? episodes.shots.get(key) : guide.shots.get(key);
+    const row = step.kind === "summary" ? summary?.shots.get(key) :
+      step.onBranch && !step.shot.mainVoice ? episodes.shots.get(key) : guide.shots.get(key);
     if (matches(step,row)) return row;
     if (step.onBranch && !step.shot.spoken) return archive.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));
     return undefined;
@@ -104,7 +107,8 @@ export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState
   }
 
   async function start(list, step, resume = false, fromCue) {
-    const pausedAt = resume && steps[index] === step ? elapsed ?? 0 : 0;
+    const pausedAt = resume ? (steps[index] === step ? elapsed ?? 0 : bookmarks.get(step) ?? 0) : 0;
+    bookmarks.delete(step);
     const request = ++version;
     cancelAnimationFrame(handle);
     player.pause();
@@ -143,7 +147,12 @@ export function guideSpeech({main, branches, complete}, {onFrame, onCue, onState
     active: () => running,
     loading: () => loading,
     warm: step => player.warm(recording(step)?.track),
-    elapsed: step => steps[index] === step ? elapsed : null,
+    elapsed: step => steps[index] === step ? elapsed : bookmarks.get(step) ?? null,
+    remember(step) {
+      if (steps[index] === step && elapsed > 0 && elapsed < recording(step)?.length - 12) {
+        bookmarks.set(step,elapsed);
+      }
+    },
     isCurrent: step => steps[index] === step,
     recording,
     complete: step => episodes.shots.has(voiceKey(step.voiceKey, 0)),

@@ -599,6 +599,8 @@
 .tour-tally-person { fill: #4b6b59; stroke: #4b6b59; stroke-width: 1px; transition: fill .65s, stroke .65s; }
 .tour-tally-person[data-present="false"] { fill: #fbf4e7; stroke: #a79a82; }
 
+.tour-city-schematic-ground { display: none; fill: #eae5d3; pointer-events: none; }
+.tour-stage[data-city-scale="true"][data-overview="false"] .tour-city-schematic-ground { display: block; }
 .tour-local-water { fill: #b5cbd0; pointer-events: none; }
 .tour-local-coast {
   fill: #e7e3c9; stroke: #657f77; stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none;
@@ -1057,3 +1059,108 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
     scroll-margin-block: var(--tour-reading-top) calc(var(--tour-timeline) + 12px);
   }
 }
+
+.tour-summary-scope, .tour-summary-count {
+  color: #495f54;
+  font-size: .84rem;
+  margin-top: 8px;
+}
+#summary-intro .tour-scene-controls, .tour-summary-filter { margin: 12px 0; }
+#summary-intro #tour-play-series, #prologue .tour-scene-controls > a {
+  background: #28463b;
+  color: #fff9e8;
+  text-decoration: none;
+  padding-inline: 11px;
+  border-radius: 4px;
+}
+.tour-summary-filter select {
+  min-height: 34px;
+  padding-inline: 6px;
+  border: 1px solid #9caf9c;
+  border-radius: 4px;
+  background: var(--tour-paper);
+  color: var(--tour-forest);
+}
+.tour-summary-count { margin: 0; }
+@media (max-width: 550px) {
+  .tour-stage[data-map-layout="chronology-summary"] .tour-map-note { max-width: calc(100% - 164px); }
+  .tour-stage[data-map-layout="chronology-summary"] .tour-canvas:has(.tour-locator:not([hidden])) .tour-subtitle {
+    bottom: 28px;
+    left: 9px;
+    right: auto;
+    max-width: calc(100% - 125px);
+    margin-inline: 0;
+  }
+}
+
+
+/* 015 draws some polity labels with an independent backing rect and leader. */
+.tour-stage:is([data-city-scale="true"],[data-physical-map="true"])
+  .tour-basemap [data-legend-key]:has(> .territory-polity-name) { display: none; }
+.tour-stage[data-summary-catalog] .tour-era-rail { display: none; }
+.tour-catalog-cluster { cursor: pointer; }
+.tour-catalog-cluster-hit { fill: transparent; }
+.tour-catalog-cluster-dot { fill: #995033; stroke: #fff7e8; stroke-width: 1.5; }
+.tour-catalog-cluster-number { fill: #fffdf2; font: 700 12px var(--sans); pointer-events: none; }
+.tour-catalog-cluster-leader { fill: none; stroke: #895b46; stroke-width: 1; pointer-events: none; }
+.tour-catalog-cluster-label rect { fill: #f9f4e5; stroke: #b08a73; }
+.tour-catalog-cluster-label text { fill: #582f20; font: 700 12px var(--sans); }
+.tour-story-list .tour-nearby-entry {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  padding: 8px 9px;
+}
+.tour-story-list .tour-nearby-feature {
+  border-inline-start: 2px solid #995033;
+  background: #f4f0e5;
+}
+.tour-nearby-people { color: #3f5c50; font-size: .76rem; }
+.tour-nearby-summary { color: #3c4840; font-size: .85rem; line-height: 1.45; }
+@media (max-width: 550px) {
+  .tour-dialog .tour-catalog-filters { flex-wrap: wrap; }
+  .tour-dialog .tour-catalog-filters .tour-search { min-width: 0; }
+}
+.tour-catalog-cluster:is(:hover,:focus-visible,.is-linked) .tour-catalog-cluster-dot { fill: #71361f; stroke-width: 2.5; }
+.tour-catalog-cluster.is-linked .tour-catalog-cluster-leader { stroke-width: 1.8; }
+.tour-map-groups {
+  margin-block: .9rem;
+  color: var(--tour-forest);
+  border-block-start: 1px solid #bdc9bc;
+  padding-block-start: .7rem;
+}
+.tour-map-groups summary { cursor: pointer; font: 700 .88rem var(--sans); }
+.tour-map-group-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr));
+  gap: 0 12px;
+  padding: 0;
+  margin: .5rem 0 0;
+  list-style: none;
+}
+.tour-map-group-list button {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: .25rem 0;
+  border: 0;
+  border-block-end: 1px solid #d7dacf;
+  border-radius: 0;
+  text-align: start;
+  font: .78rem var(--sans);
+}
+.tour-map-group-count {
+  flex-shrink: 0;
+  min-width: 1.6rem;
+  padding: .18rem .35rem;
+  border-radius: 999px;
+  background: #995033;
+  color: #fffdf2;
+  text-align: center;
+  font-weight: 700;
+}
+.tour-nearby-count { margin: .4rem 0; color: var(--tour-forest); font: .81rem var(--sans); }
+.tour-summary-narration p { margin: 0; }
+.tour-summary-narration p + p { margin-top: .55em; }
