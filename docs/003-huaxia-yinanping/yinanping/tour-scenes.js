@@ -1590,18 +1590,19 @@
         territory(action, shot, atlas, signal, () => mapViewport);
       }
     }
-    const position = (project, width, height) => {
+    const position = (project,width,height,storyPoints) => {
       updateStageRoute?.(project);
       for (const update of updates) update(project,width,height);
       illustration?.position(project,width);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
-      const occupied = locations.map(({ xy: [x, y] }) => [x - 5, y - 5, x + 5, y + 5]);
+      const pad = storyPoints ? 8 : 5;
+      const occupied = [...(storyPoints || []),...locations.map(({xy:[x,y]})=>[x-pad,y-pad,x+pad,y+pad])];
       if (stageRouteCoords) {
         const [[x1,y1],[x2,y2]] = stageRouteCoords.map(project);
         occupied.push([Math.min(x1,x2)-5,Math.min(y1,y2)-5,Math.max(x1,x2)+5,Math.max(y1,y2)+5]);
       }
       const rail = shot.roomForEraRail ? document.getElementById("tour-era-rail") : null;
-      const labelArea = rail ? Math.max(width * .6, width - rail.offsetWidth - 15) : width;
+      const labelArea = rail && !rail.hidden ? Math.max(width * .6, width - rail.offsetWidth - 15) : width;
       const topInset = rail && !beatList?.hidden ? beatList.offsetTop + beatList.offsetHeight + 8 : undefined;
       let bottomInset;
       if (rail) {

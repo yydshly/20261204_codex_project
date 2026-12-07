@@ -18,7 +18,7 @@ function subtitlePhrases(cues) {
   });
 }
 
-export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue, onState, onError, media}) {
+export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue, onState, onError, onComplete, media}) {
   const guide = voiceTiming(main, "spine-voice");
   const archive = voiceTiming(branches, "voice");
   const episodes = voiceTiming(complete, "episode-voice");
@@ -103,6 +103,7 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue
     else {
       elapsed = recording(steps[index]).length;
       pause();
+      onComplete?.(steps);
     }
   }
 

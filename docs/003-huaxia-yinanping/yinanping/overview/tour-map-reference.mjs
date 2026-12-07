@@ -12,7 +12,9 @@ const format = value => Number(value.toFixed(4));
 const geometry = outline => outline.map(({coordinates,closed}) =>
   coordinates.map(([x,y],i)=>(i?"L":"M")+x+","+(-y)).join("")+(closed?"Z":"")).join("");
 
-export function referenceMap({layer,locator,stage,legend,modernOutline}) {
+const shortName = text => text.trim().split(/[ ·（(]/u,1)[0].replace(/^北平$/u,"北京");
+
+export function referenceMap({layer,locator,stage,legend,modernOutline,avoidAtlasLabels=false}) {
   const d = geometry(modernOutline);
   const outline = svg(layer,"g",{class:"tour-present-outline"});
   svg(outline,"path",{class:"tour-present-halo",d});
@@ -23,7 +25,7 @@ export function referenceMap({layer,locator,stage,legend,modernOutline}) {
     svg(mark,"circle",{r:1.7});
     const text = svg(mark,"text",{x:5,y:3});
     text.textContent = name;
-    return {coords:[lon,lat],mark,tier,span:[...name].length*12+10};
+    return {coords:[lon,lat],name,mark,text,tier,span:[...name].length*11+3};
   });
   const mini = locator.querySelector("svg");
   const drawing = svg(mini,"g",{class:"tour-locator-geography"});
@@ -102,49 +104,106 @@ export function referenceMap({layer,locator,stage,legend,modernOutline}) {
     }
   }
 
-  function landmarks(matrix,width,height,project) {
-    if (names.style.display === "none") return;
-    const group = stage.querySelector(".tour-canvas");
+  function mapLabels(group) {
     const canvas = group.getBoundingClientRect();
-    // Re-measure cards and dominant historical labels only when their content
-    // changes or a camera move is in progress. Soft modern labels yield to them.
-    const score = Math.abs(matrix.d);
-    const now = performance.now();
-    if (!lastRead || now-lastRead>120) {
-      lastRead=now;
-      blocked = [...group.querySelectorAll(
-        ".tour-map-controls,.tour-era-rail,.tour-map-note,.tour-map-guide,.tour-map-beats,.tour-locator,.tour-subtitle,.tour-float,.tour-scene-focus-card,.tour-scene-point text,.tour-route-direction,.tour-reference-label,.territory-polity-name,.territory-place-name"
-      )].flatMap(node => {
-        if (!node.getClientRects().length || getComputedStyle(node).visibility === "hidden") return [];
-        const rect=node.getBoundingClientRect();
-        if (!rect.width||!rect.height) return [];
-        return [[rect.left-canvas.left-6,rect.top-canvas.top-4,rect.right-canvas.left+6,rect.bottom-canvas.top+4]];
-      });
+    const bounds = [0,0,canvas.width,canvas.height];
+    function boxFor(element) {
+      if (!element.getClientRects().length || getComputedStyle(element).visibility === "hidden") return null;
+      const rect = element.getBoundingClientRect();
+      const box = [rect.left-canvas.left-3,rect.top-canvas.top-2,rect.right-canvas.left+3,rect.bottom-canvas.top+2];
+      return rect.width && rect.height && intersects(box,bounds) ? box : null;
     }
+    const covers = group.querySelectorAll(
+      ".tour-map-controls,.tour-era-rail,.tour-map-note,.tour-map-guide,.tour-map-beats,.tour-locator,.tour-subtitle,.tour-float," +
+      ".tour-scene-focus-card,.tour-scene-focus-pin,.tour-scene-bulb,.tour-scene-point text,.tour-route-direction,.tour-reference-label," +
+      ".tour-marker[aria-hidden=false] .tour-dot,.tour-catalog-pin-paper,.tour-catalog-pin-name");
+    const occupied = [...covers].map(boxFor).filter(Boolean);
+    const shownNames = [...covers].filter(element=>element.matches(".tour-scene-point text,.tour-reference-label"))
+      .flatMap(element=>{
+        const box=boxFor(element);
+        return box ? [{name:shortName(element.textContent),box}] : [];
+      });
+    const selectors = [".territory-polity-name",".territory-place-name",".territory-detail-labels text"];
+    const historical = selectors.flatMap(selector=>[...group.querySelectorAll(".territory-embed-live "+selector)]);
+    if (avoidAtlasLabels) {
+      for (const element of historical) {
+        element.classList.remove("tour-label-collision");
+        element.style.removeProperty("translate");
+      }
+      const namedDots = [...group.querySelectorAll(".territory-embed-live :is(.territory-place-dot,.territory-detail-point path)")]
+        .map(boxFor).filter(Boolean);
+      for (const [element,box] of historical.map(element=>[element,boxFor(element)])) {
+        if (!box) continue;
+        const polity = element.matches(".territory-polity-name");
+        const name = shortName(element.textContent);
+        const repeats = shownNames.some(other=>other.name===name &&
+          intersects([box[0]-22,box[1]-16,box[2]+22,box[3]+16],other.box));
+        const offsets = polity ? [[0,0]] : [[0,0],[0,-13],[0,13],[-12,0],[12,0],[-11,-15],[11,15]];
+        const placement = !repeats && offsets.map(([dx,dy])=>({
+          dx,dy,box:[box[0]+dx,box[1]+dy,box[2]+dx,box[3]+dy],
+        })).find(({box:proposed})=>
+          proposed[0]>3 && proposed[1]>3 && proposed[2]<bounds[2]-3 && proposed[3]<bounds[3]-4 &&
+          !occupied.some(other=>intersects(proposed,other)) &&
+          (polity || !namedDots.some(other=>intersects(proposed,other))));
+        if (!placement) {
+          element.classList.add("tour-label-collision");
+          continue;
+        }
+        const {dx,dy,box:placed} = placement;
+        if (dx || dy) {
+          const transform = element.getScreenCTM();
+          if (transform?.a && transform.d) element.style.translate = (dx/transform.a)+"px "+(dy/transform.d)+"px";
+        }
+        occupied.push(placed);
+        shownNames.push({name,box:placed});
+      }
+    } else {
+      for (const element of historical) {
+        const box=boxFor(element);
+        if (box) occupied.push(box);
+      }
+    }
+    blocked = occupied;
+    valid = shownNames;
+  }
+
+  function landmarks(width,height,project,score) {
     const used = [...blocked];
     const cap = width<550 ? (score<11 ? 12 : 15) : score<10 ? 22 : 32;
     let count=0;
-    for(const row of labels){
-      const [x,y]=project(row.coords);
-      const box=[x-4,y-11,x+row.span,y+9];
-      const allowed = count<cap && (row.tier===1||score>=8) && x>15 && y>38 && box[2]<width-9 && y<height-25 &&
-        !used.some(other=>intersects(box,other));
-      if (row.visible!==allowed) {
-        row.visible=allowed;
-        row.mark.setAttribute("visibility", allowed?"visible":"hidden");
+    for (const row of labels) {
+      const [x,y] = project(row.coords);
+      let position;
+      const duplicate = valid.some(({name,box})=>name===row.name &&
+        x>=box[0]-38 && x<=box[2]+38 && y>=box[1]-27 && y<=box[3]+27);
+      if (!duplicate && count<cap && (row.tier===1 || score>=8) && x>9 && x<width-9 && y>39 && y<height-21) {
+        const options = [[6,3],[-row.span-4,3],[6,-8],[6,15],[-row.span-4,-8],[-row.span-4,15]];
+        for (const [dx,dy] of options) {
+          const box = [x+dx-2,y+dy-11,x+dx+row.span,y+dy+4];
+          if (box[0]<7 || box[2]>width-7 || box[1]<39 || box[3]>height-18 ||
+              used.some(other=>intersects(box,other))) continue;
+          used.push(box);
+          position=[dx,dy];
+          break;
+        }
       }
-      if(allowed){
+      row.mark.setAttribute("visibility",position?"visible":"hidden");
+      if (position) {
+        const [dx,dy]=position;
         row.mark.setAttribute("transform",`translate(${format(x)} ${format(y)})`);
-        used.push([x-19,y-15,box[2]+9,y+15]);
+        row.text.setAttribute("x",dx);
+        row.text.setAttribute("y",dy);
         count++;
       }
     }
   }
 
   return {
+    invalidateLabels() { lastRead = null; },
     showCities(show) {
       cityLabelMask=show;
       names.style.display=show?"":"none";
+      lastRead = null;
     },
     update(atlas,matrix,width,height,project,bounds) {
       if (!atlas || !matrix.a || !matrix.d || !bounds || !width || !height) return;
@@ -152,7 +211,11 @@ export function referenceMap({layer,locator,stage,legend,modernOutline}) {
       outline.setAttribute("transform",transform);
       layer.setAttribute("viewBox",`0 0 ${width} ${height}`);
       updateExtent(atlas,matrix,bounds);
-      if(cityLabelMask!==false) landmarks(matrix,width,height,project);
+      if ((!lastRead || performance.now()-lastRead>90) && (avoidAtlasLabels || cityLabelMask!==false)) {
+        mapLabels(stage.querySelector(".tour-canvas"));
+        lastRead=performance.now();
+      }
+      if (cityLabelMask!==false) landmarks(width,height,project,Math.abs(matrix.d));
       const [west,south,east,north]=bounds;
       const left=Math.max(west,-matrix.e/matrix.a), top=Math.max(-north,-matrix.f/matrix.d);
       const right=Math.min(east,(width-matrix.e)/matrix.a), bottom=Math.min(-south,(height-matrix.f)/matrix.d);

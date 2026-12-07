@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=chronology-catalog-pins">
+  <link rel="stylesheet" href="tour.css?v=chronology-controls">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -43,14 +43,17 @@
   <script defer src="../geography/territory-guide-data.js?v=19"></script>
   <script defer src="../geography/territory-guide-context.js?v=6"></script>
   <script defer src="../geography/territory-embed.js?v=3"></script>
-  <script defer src="tour-scenes.js?v=chronology-catalog-pins"></script>
-  <script defer src="tour.js?v=chronology-catalog-pins"></script>
+  <script defer src="tour-scenes.js?v=chronology-controls"></script>
+  <script defer src="tour.js?v=chronology-controls"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
   <header class="tour-header">
     <a href="index.html">← 华夏意难平</a>
-    <h1>地图导览</h1>
+    <div class="tour-header-title">
+      <h1>地图导览</h1>
+      <button id="tour-depth" type="button" hidden>速览</button>
+    </div>
     <a href="../geography/">中国疆域变迁 ↗</a>
   </header>
   <main class="tour-layout">
@@ -75,7 +78,8 @@
         <button id="tour-traditions-shortcut" type="button" aria-label="听神话与传说" hidden>听传说</button>
         <button id="tour-all-stories" type="button" aria-pressed="false" hidden>时代总图</button>
       </figcaption>
-      <div class="tour-canvas stage-canvas">
+      <div class="tour-canvas stage-canvas" aria-busy="true">
+        <p id="tour-map-loading" class="tour-map-loading" role="status">正在加载地图…</p>
         <div id="tour-map-layers" class="tour-map-layers" role="group" tabindex="0" aria-label="导览地图"
           aria-description="鼠标拖动地图，按 Ctrl 滚轮缩放。键盘用方向键移动，用加减键缩放，按 0 复位。">
           <div id="tour-basemap" class="tour-basemap"></div>
@@ -145,6 +149,8 @@
     <div class="tour-timeline-row">
       <div id="tour-current" class="tour-current"></div>
       <div class="tour-playback-controls">
+        <button id="tour-prev-frame" class="tour-frame-nav" type="button" aria-label="上一幕" title="上一幕（← 或 ↑）" disabled hidden>‹ <span>上一幕</span></button>
+        <button id="tour-next-frame" class="tour-frame-nav" type="button" aria-label="下一幕" title="下一幕（→ 或 ↓）" disabled hidden><span>下一幕</span> ›</button>
         <button id="tour-listen" type="button" aria-pressed="false" disabled>连续播放</button>
         <select id="tour-playback-speed" aria-label="旁白倍速" title="旁白倍速">
           <option value="0.75">0.75×</option>
@@ -157,6 +163,7 @@
         <details class="tour-sound">
           <summary>声音</summary>
           <div class="tour-sound-panel">
+            <p id="tour-sound-status" class="tour-sound-status">正在准备旁白</p>
             <label for="tour-volume">旁白音量</label>
             <output id="tour-volume-value" for="tour-volume">100%</output>
             <input id="tour-volume" type="range" min="0" max="100" value="100">
