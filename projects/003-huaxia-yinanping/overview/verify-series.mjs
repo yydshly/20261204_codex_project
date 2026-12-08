@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "tour-qin-liye":["opening","action","action","action","action","aftermath"],
   "emotion-treachery-zhao-gao":["opening","action","action","action","action","aftermath"],
   "chu-han-struggle":["opening","action","action","action","action","action","action","aftermath"],
   "emotion-v4-boyi-shuqi":["opening","action","action","aftermath","aftermath"],
@@ -129,10 +130,12 @@ for(const [,path] of read("tour-paper.html").matchAll(/<script defer src="(\.\.\
 }
 const cues=new Set(guide.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>section.cues.map(cue=>cue.id)));
 const series=buildSeries(chapterData,stops,scenes,catalog);
-const actual=series.units.filter(unit=>unit.kind==="story");
+const actual=series.units.filter(unit=>unit.kind==="story"&&!unit.story.supplemental);
 assert.equal(actual.length,252);
 assert.deepEqual(actual.map(unit=>unit.key),stops.map(story=>story.story_id));
-assert.equal(series.byStory.size,catalog&&Object.keys(catalog).length);
+const supplements=series.units.filter(unit=>unit.story?.supplemental);
+assert.deepEqual(supplements.map(unit=>unit.key),["tour-qin-liye"]);
+assert.equal(series.byStory.size,Object.keys(catalog).length+supplements.length);
 assert.equal(actual.filter(unit=>unit.featureShots.length>1).length,32);
 assert.equal(series.chapters.filter(chapter=>chapter.eras).length,9);
 for(const chapter of series.chapters.filter(chapter=>chapter.eras)){
@@ -144,7 +147,7 @@ for(const chapter of series.chapters.filter(chapter=>chapter.eras)){
   assert(entries.every((entry,i)=>!i||entry.story.year>=entries[i-1].story.year));
   assert.equal(series.units.find(unit=>unit.key===chapter.id+"-end").dots.length,entries.length);
 }
-for(const unit of actual) {
+for(const unit of [...actual,...supplements]) {
   assert(marks[unit.story.mark],unit.key);
   assert(unit.frames.every(frame=>frame.shot.narration&&!/（015）/u.test(frame.shot.narration)),unit.key);
   const {frames,featureShots}=unit;

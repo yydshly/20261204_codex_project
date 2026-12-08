@@ -177,24 +177,24 @@ export function qinLetterEpisode({chronological=true}={}) {
       sources:[museum,provenance],
     }),
     chronological ? frame({
-      phase:"aftermath",heading:"从士卒的家书，走到秦统一后的咸阳",
+      phase:"aftermath",heading:"从士卒的家书，走到秦统一后的一座县城",
       when:"约前223年至前221年",where:"淮阳 → 咸阳",view:wide,
       map:"qin",segment:1,contextMap:null,physical_map:false,speechPacing:"even",
       caption:"前221年 · 六国旧地归秦",
       lead:"回到家书写成的年代，看打完这一仗的秦后来怎样。",
-      stageBeats:[tab("letter","淮阳","寄出家书"),tab("unification","前221年","秦并六国"),tab("next","下一篇","沙丘与上郡")],
+      stageBeats:[tab("letter","淮阳","寄出家书"),tab("unification","前221年","秦并六国"),tab("next","下一篇","里耶秦简")],
       spoken:[
         say("木牍替黑夫和惊留住了从前线寄回家的一问。他们后来有没有回家，我们还不知道。","memory"),
-        say("家书写成后不久，秦统一六国，咸阳成了秦朝的都城。接下去，我们看秦始皇最后一次出巡，和另一封送往边军的信。","resolution"),
+        say("家书写成后不久，秦统一六国，咸阳成了秦朝的都城。接下来往南看，湘西有一座县城。那里出土的木简，让我们看见统一后的秦怎样办事。","resolution"),
       ],
       actions:[
         light(["huaiyang"],at("从前线寄回家",120)),
         focus("huaiyang","letter","tablet","淮阳 · 秦军前线","黑夫和惊寄信问家安",at("从前线寄回家",120),"memory"),
         light(["qin"],at("咸阳成了秦朝的都城",9300)),
         focus("qin","unification","fort","前221年 · 秦统一","六国旧地归秦，咸阳为都",at("咸阳成了秦朝的都城",9300),"geography"),
-        hint("下一篇 · 沙丘与上郡之间，又有一封信。",{beat:"next",...at("另一封送往边军的信",16000)}),
+        hint("下一篇 · 到湘西迁陵，看一座秦县怎样办事。",{beat:"next",...at("接下来往南看",16000)}),
       ],
-      relatedStories:[{id:"emotion-treachery-zhao-gao",label:"接着看 · 沙丘的车继续向前"}],
+      relatedStories:[{id:"tour-qin-liye",label:"接着看 · 里耶秦简"}],
       sources:[analysis,annals],
     }) : frame({
       phase:"aftermath",heading:"从统一后的秦地图，接到汉人远行的边塞",
@@ -218,6 +218,7 @@ export function qinLetterEpisode({chronological=true}={}) {
         hint("接下来，从长安沿河西向西。",{beat:"west",...at("从长安往西看",14300,3500)}),
       ],
       nextTheme:{id:"civilian-han-ganfu",label:"接着看河西与边塞"},
+      relatedStories:[{id:"tour-qin-liye",label:"接着看 · 里耶秦简"}],
       sources:[annals,hanAnnals],
     }),
   ].map((shot,originalOrder)=>({...shot,originalOrder}));

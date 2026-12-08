@@ -49,8 +49,9 @@ import {lianpoEpisode,quYuanEpisode,baiQiEpisode,dujiangyanEpisode,jingKeEpisode
 import {wuZixuEpisode,wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangEpisode,shangYangId} from "./shang-yang-episode.mjs";
 import {liMuEpisode,liMuId} from "./li-mu-episode.mjs";
-import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=shaqiu";
-import {shaqiuEpisode,shaqiuId,shaqiuTitle} from "./shaqiu-episode.mjs";
+import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=liye";
+import {liyeEpisode,liyeId,liyeStory,liyeTitle} from "./liye-episode.mjs";
+import {shaqiuEpisode,shaqiuId,shaqiuTitle} from "./shaqiu-episode.mjs?v=liye";
 import {chuHanEpisode,chuHanId,chuHanTitle} from "./chu-han-episode.mjs";
 import {changshanId,suiyangId,changshanEpisode,suiyangEpisode} from "./anshi-cities-episode.mjs";
 import {xuanzangId,xuanzangEpisode} from "./xuanzang-episode.mjs";
@@ -158,6 +159,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===shangYangId)return shangYangEpisode();
   if(story.story_id===liMuId)return liMuEpisode(story.quote);
   if(story.story_id===qinLetterId)return qinLetterEpisode();
+  if(story.story_id===liyeId)return liyeEpisode();
   if(story.story_id===shaqiuId)return shaqiuEpisode();
   if(story.story_id===chuHanId)return chuHanEpisode();
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
@@ -220,13 +222,16 @@ function episodeShots(story, featureShots, hasScreenplay) {
 
 export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true}={}) {
   const entries=new Map(scenes.map(scene=>[scene.story_id,scene]));
-  const ordered=[...stops].sort((a,b)=>a.order-b.order).map(stop=>{
+  const indexed=[...stops].sort((a,b)=>a.order-b.order).map(stop=>{
     const data=catalog[stop.story_id];
     if(!data?.episode)throw new Error("故事缺少完整讲述索引："+stop.story_id);
     const story={...stop,...data,shortName:entries.get(stop.story_id)?.title||compactTitle(data.title)};
     story.mark=marker(story);
     return story;
   });
+  const ordered=episodes ? indexed.flatMap(story=>story.story_id===qinLetterId
+    ? [story,{...liyeStory,mark:marker(liyeStory),supplemental:true}] : [story]) : indexed;
+  const nextStory=new Map(ordered.slice(0,-1).map((story,index)=>[story.story_id,ordered[index+1]]));
   const chapters=definition.chapters;
   const units=[],frames=[],byStory=new Map();
   let duration=0;
@@ -249,7 +254,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
     if(unit.story)byStory.set(unit.story.story_id,unit);
   }
   const prologue=chapters[0],epilogue=chapters.at(-1);
-  const chronology=[...ordered].sort((a,b)=>a.year-b.year||a.order-b.order);
+  const chronology=[...indexed].sort((a,b)=>a.year-b.year||a.order-b.order);
   add({key:prologue.id,kind:"prologue",chapter:prologue,dots:chronology.map(placeDot)},
     [{...mapShot("today"),time:6800}]);
   for(const chapter of chapters.filter(chapter=>chapter.eras)){
@@ -273,22 +278,22 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
       const caseTitle={
         [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
-        [yurangId]:yurangTitle,[shaqiuId]:shaqiuTitle,[chuHanId]:chuHanTitle,
+        [yurangId]:yurangTitle,[liyeId]:liyeTitle,[shaqiuId]:shaqiuTitle,[chuHanId]:chuHanTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},
         episodes?episodeShots(story,featureShots,Boolean(scene)):featureShots);
-      seen.push(placeDot(story));
+      if(!story.supplemental)seen.push(placeDot(story));
       previous=story;
     }
     add({key:chapter.id+"-end",kind:"closing",chapter,theme,dots:seen},
       [{...mapShot(maps.at(-1)),time:5000}]);
   }
   add({key:epilogue.id,kind:"epilogue",chapter:epilogue,
-    dots:ordered.flatMap(story=>story.visit.map(place=>({story,place:{...place,off_map:offMap(place.coords)}})))},
+    dots:indexed.flatMap(story=>story.visit.map(place=>({story,place:{...place,off_map:offMap(place.coords)}})))},
     [{...mapShot("today"),time:7000}]);
   if(voice&&(duration!==voice.duration||frames.length!==voice.shots.size))throw new Error("配音与画面数量不一致");
-  return {chapters,ordered,units,frames,byStory,duration};
+  return {chapters,ordered,units,frames,byStory,nextStory,duration};
 }
 
 export function frameAt(series,time) {

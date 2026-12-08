@@ -93,7 +93,7 @@
     if (!step.onBranch || !speech?.episodeReady(library.byStory.get(step.story.story_id)?.frames)) return;
     const ending = step.case.steps.at(-1).shot;
     if (!previewMode && ending.continueTo) return;
-    const next = library.ordered[step.story.order];
+    const next = library.nextStory.get(step.story.story_id);
     if (!next) return;
     const voiced = id => speech.episodeReady(library.byStory.get(id)?.frames);
     if (voiced(next.story_id)) return next.story_id;
@@ -136,7 +136,7 @@
     return response[format]();
   }
 
-  const readLink = story => "index.html#emotion-story-" + encodeURIComponent(story.story_id);
+  const readLink = story => story.readHref || "index.html#emotion-story-" + encodeURIComponent(story.story_id);
   function button(label, handler) {
     const control = node("button", "", label);
     control.type = "button";
@@ -309,7 +309,7 @@
       if (final && (onBranch || unit.storyModule)) {
         appendLiteraryReference(sheet, storyReferences.get(story.story_id));
         if (shot.nextTheme) controls.append(button(shot.nextTheme.label + " →", () => jump(themeSteps.get(shot.nextTheme.id))));
-        controls.append(link(unit.readLabel || "阅读全文 →", readLink(story)));
+        controls.append(link(unit.readLabel || story.readLabel || "阅读全文 →", readLink(story)));
         if (onBranch && previewMode && !branch && current?.kind === "summary" && current.voiceKey !== "summary-stories") {
           controls.append(button("返回概览并继续播放 →", () => {
             const previous = leaveStory();
@@ -1536,8 +1536,9 @@
     const update = () => {
       const term = search.value.replace(/[《》]/gu, "").trim();
       const excluded = current?.story?.story_id || group?.story;
-      const stories = (nearby || group?.stories || spine.ordered).filter(story =>
-        (group ? story.story_id !== excluded : !era.value || story.chapter_id === era.value) &&
+      const stories = (nearby || library.ordered).filter(story =>
+        (group ? spine.forStory.get(story.story_id) === group && story.story_id !== excluded :
+          !era.value || story.chapter_id === era.value) &&
         (!theme.value || spine.forStory.get(story.story_id)?.id === theme.value) &&
         (!term || [story.shortName, story.title, story.intro, story.event_place.name, storyReferences.get(story.story_id)?.work ?? "",
           ...story.people.map(person => person.name)]
@@ -1858,7 +1859,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=chu-han","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=liye","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
@@ -1920,7 +1921,7 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=chu-han"), import("./overview/spine.mjs?v=shaqiu-episode"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=liye"), import("./overview/spine.mjs?v=liye"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
     import("./overview/guide-speech.mjs?v=story-continuity"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
