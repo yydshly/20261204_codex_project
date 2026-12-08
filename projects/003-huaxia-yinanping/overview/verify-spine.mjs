@@ -131,7 +131,7 @@ for(const stage of traditionShot.mapStages){
 }
 assert.equal(spine.groups.length,35);
 assert.equal(spine.ordered.length,252);
-assert.equal(spine.forStory.size,253);
+assert.equal(spine.forStory.size,254);
 assert.deepEqual(spine.groups.flatMap(group=>group.stories.map(story=>story.story_id)),stops.map(stop=>stop.story_id));
 assert.equal(storyReferences.size,references.filter(note=>note.story).length,"故事短注重复");
 assert.equal(overviewReferences.size,references.filter(note=>note.after).length,"导览短注重复");
@@ -395,7 +395,8 @@ assert.deepEqual(tourEnd.actions.find(action=>action.traveler==="cart").paths,[[
 assert.deepEqual(edict.actions.find(action=>action.traveler==="letter").paths,[["shaqiu","shangjun"]]);
 assert.deepEqual(court.actions.find(action=>action.traveler==="cart").paths,[["shaqiu","jingxing","jiuyuan","xianyang"]]);
 assert(shangjun.caption.includes("不精确落点")&&court.spoken.some(line=>line.text.includes("《赵正书》")));
-assert.deepEqual([fall.next_map,fall.relatedStories[0].id],["chu-han-rivalry","chu-han-struggle"]);
+assert.equal(fall.map,"qin");
+assert.equal(fall.relatedStories[0].id,"tour-dazexiang");
 const letterEnd=episodeAudio.shots.get(voiceKey(qinLetterId,qinLetterBranch.at(-1).order));
 const shaqiuStart=episodeAudio.shots.get(voiceKey(shaqiuId,0));
 const liyeId="tour-qin-liye";
@@ -451,7 +452,34 @@ assert(gaixia.actions.some(action=>action.rings?.includes("gaixia")));
 assert.equal(hanFounded.next_map,"western-han-founded");
 const shaqiuEnd=episodeAudio.shots.get(voiceKey(shaqiuId,shaqiu.at(-1).order));
 const chuHanStart=episodeAudio.shots.get(voiceKey(chuHanId,0));
-assert(shaqiuEnd.track===chuHanStart.track&&shaqiuEnd.start+shaqiuEnd.length===chuHanStart.start);
+const dazeId="tour-dazexiang";
+const daze=storyBranch(library,spine,dazeId).frames;
+const dazeStart=episodeAudio.shots.get(voiceKey(dazeId,0));
+const dazeEnd=episodeAudio.shots.get(voiceKey(dazeId,daze.at(-1).order));
+assert.equal(library.nextStory.get(shaqiuId).story_id,dazeId);
+assert.equal(library.nextStory.get(dazeId).story_id,chuHanId);
+assert.equal(daze.at(-1).shot.relatedStories[0].id,chuHanId);
+assert(shaqiuEnd.track===dazeStart.track&&shaqiuEnd.start+shaqiuEnd.length===dazeStart.start);
+assert(dazeEnd.track===chuHanStart.track&&dazeEnd.start+dazeEnd.length===chuHanStart.start);
+const [dazeRain,dazeChoice,dazeWest,dazeSpread,dazeLoss]=daze.map(({shot})=>shot);
+assert.deepEqual(dazeRain.actions.find(action=>action.type==="bearing").paths,[["daze","yuyang"]]);
+assert(dazeChoice.spoken.some(({text})=>text.includes("目前还没有定论")));
+assert.deepEqual(dazeWest.actions.filter(action=>action.type==="route").flatMap(action=>action.paths),[["daze","qi"],["qi","chen"]]);
+assert.deepEqual(dazeSpread.actions.flatMap(action=>action.paths||[]),[["chen","handan"]],"沛、吴两地各自起兵");
+assert(dazeLoss.actions.some(action=>action.paths?.some(path=>path.join("/") === "chen/ruyin/chengfu")));
+for(const {shot,order} of daze){
+  assert.equal(shot.map,"qin");
+  const recording=episodeAudio.shots.get(voiceKey(dazeId,order));
+  assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+  for(const action of shot.actions){
+    for(const phrase of [action.cue,action.until].filter(Boolean)){
+      assert(recording.cues.some(({text})=>text.includes(phrase)),phrase);
+    }
+    for(const site of [action.place,...(action.places||[]),...(action.paths||[]).flat()].filter(Boolean)){
+      assert(shot.scene.places[site],site);
+    }
+  }
+}
 for(const {shot,order} of chuHan){
   const recorded=episodeAudio.shots.get(voiceKey(chuHanId,order));
   assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);

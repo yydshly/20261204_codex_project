@@ -7,8 +7,6 @@ const annals = ["《史记·秦始皇本纪》","https://zh.wikisource.org/zh-ha
 const liSi = ["《史记·李斯列传》","https://zh.wikisource.org/zh-hans/史記/卷087"];
 const meng = ["《史记·蒙恬列传》","https://zh.wikisource.org/zh-hans/史記/卷088"];
 const chen = ["《史记·陈涉世家》","https://zh.wikisource.org/zh-hans/史記/卷048"];
-const han = ["《史记·高祖本纪》","https://zh.wikisource.org/zh-hans/史記/卷008"];
-const xiang = ["《史记·项羽本纪》","https://zh.wikisource.org/zh-hans/史記/卷007"];
 const bamboo = ["陈侃理〈《史记》与《赵正书》——历史记忆的战争〉","https://fh.pku.edu.cn/docs/2018-11/20181110165249809759.pdf#page=9"];
 const shaqiuStudy = ["《邯郸学院学报》 · 沙丘平台地望","https://dept.hdc.edu.cn/u/cms/xb/201801/06091255h6u1.pdf#page=23"];
 const yulin = ["陕西地方志《榆林市志》 · 上郡与肤施","https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/yls_16204/201405/P020240923617521731618.pdf#page=93"];
@@ -24,10 +22,6 @@ const places = {
   jingxing:place("井陉 · 太行通道",[114.14,38.04],roadway,"据《史记》，车队从此穿过太行山，往北到九原。"),
   jiuyuan:place("九原 · 今包头一带",[109.88,40.61],roadway,"《史记》记车队抵达九原后，从直道南返咸阳。"),
   daze:place("大泽乡 · 今安徽宿州一带",[117.10,33.50],chen,"戍卒陈胜、吴广在这里起事。"),
-  pei:place("沛地 · 今江苏沛县一带",[116.94,34.72],han,"刘邦在此起兵，后来由东向西进入关中。"),
-  han:place("关中 · 楚汉争夺时属汉",[108.87,34.38],han,"秦亡之后，刘邦先封汉王，后来从汉中再入关中。","left"),
-  pengcheng:place("彭城 · 西楚都城",[117.19,34.26],xiang,"今江苏徐州，项羽以此为都。"),
-  xingyang:place("荥阳 · 楚汉相持",[113.44,34.8],han,"在关中与彭城之间，是楚汉争夺的要地。"),
 };
 
 const territory = [103.0,22.0,125.0,42.5];
@@ -151,33 +145,26 @@ export function shaqiuEpisode() {
       sources:[annals,roadway,bamboo],
     },
     {
-      phase:"aftermath",map:"qin",segment:2,next_map:"chu-han-rivalry",
-      cutCue:"秦亡以后",cutAfter:29500,afterCaption:"约前203年 · 楚汉相持的年例",
+      phase:"aftermath",map:"qin",segment:2,
       regionalCamera:camera("ending",middle,[112.8,34.3,1.27]),
-      heading:"戍卒起事，秦亡之后轮到楚汉相争",
-      when:"前209年以后 · 秦末至楚汉",area:"咸阳 · 大泽乡 · 荥阳与彭城",
-      sites:["xianyang","daze","pei","pengcheng","xingyang"],
-      opening:"镜头从继位的咸阳移到戍卒起事的大泽乡，再拉开看楚汉。",
-      caption:"秦末事迹落点沿用秦图，楚汉相持另换年例",
+      heading:"咸阳仍在征人，视线向东转到大泽乡",
+      when:"前209年 · 秦二世元年",area:"咸阳 · 大泽乡",
+      sites:["xianyang","daze"],
+      opening:"从关中的咸阳向东看。大泽乡在今天安徽宿州一带。",
+      caption:"约前210年秦疆作底 · 大泽乡标所在区域",
       spoken:[
-        say("胡亥即位后，朝廷继续征发人力、调运粮草。前二百零九年，陈胜、吴广带着同去戍边的人在大泽乡起事，各地随后有人响应。","resolution"),
-        say("《陈涉世家》还记得，他们借扶苏和楚将项燕的名义号召众人。"),
-        say("项羽击败了北面的秦军。刘邦从沛地起兵，后来先到了关中，秦王子婴在咸阳附近向他投降。"),
-        say("秦亡以后，再看地图西边的关中、东边的彭城。两人各据一方，在中间的荥阳一带交锋。下一篇，从鸿门宴讲到汉王朝。","memory"),
+        say("胡亥即位后，朝廷继续征发人力、调运粮草。把地图从咸阳向东移，找到今天安徽宿州一带的大泽乡。","resolution"),
+        say("前二百零九年，一队被征去戍边的人走到这里。陈胜和吴广后来借扶苏的名义号召众人。沙丘那封信里的名字，在史书记下的起事中再次出现。","memory"),
+        say("下一篇就从这群戍卒讲起。出了咸阳的命令，为什么到了大泽乡，就执行不下去了？","question"),
       ],
       actions:[
         point("朝廷继续征发人力","xianyang"),
-        point("在大泽乡起事","daze"),
-        mark("在大泽乡起事","daze","soldier","大泽乡 · 陈胜、吴广起事","这批戍卒此后没有按原计划向北戍守","ink","大泽乡","戍卒起事"),
-        point("刘邦从沛地起兵","pei"),
-        mark("秦王子婴在咸阳附近向他投降","xianyang","fort","关中 · 子婴向刘邦投降","秦亡，楚汉继续争夺天下","geography","关中","子婴出降"),
-        point("西边的关中","han"),
-        point("东边的彭城","pengcheng"),
-        point("中间的荥阳一带","xingyang"),
-        mark("中间的荥阳一带","xingyang","fort","荥阳 · 楚汉相持","西边是关中，东边是彭城","geography","荥阳","楚汉相持"),
+        point("安徽宿州一带","daze"),
+        cueView("从咸阳向东移","从秦都向东看今天的安徽宿州一带。",[114.2,34.1,1.24]),
+        mark("走到这里","daze","soldier","大泽乡 · 戍卒经过","陈胜和吴广在这支队里","ink","大泽乡","戍卒经过"),
       ],
-      relatedStories:[link("chu-han-struggle","从鸿门宴到汉王朝")],
-      sources:[annals,chen,han,xiang],
+      relatedStories:[link("tour-dazexiang","大泽乡起事")],
+      sources:[annals,chen],
     },
   ],{eraLabel:"秦汉",shortLabels:true});
 }
