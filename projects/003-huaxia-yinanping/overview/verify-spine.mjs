@@ -1208,6 +1208,40 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   }
 }
 
+{
+  const id="emotion-exp-du-fu";
+  const previous="city-changshan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,entry,build,storm,poem,returning,river,hunan,memory]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-gao-feng-tongguan");
+  const tail=episodeAudio.shots.get(voiceKey(previous,storyBranch(library,spine,previous).frames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail.track===head.track && tail.start+tail.length===head.start,id);
+  assert(opening.contextMap.references.some(place=>place.shape?.year===754));
+  assert(entry.actions.some(action=>action.traveler==="family" && action.paths[0].join()==="tonggu,jianmen,chengdu"));
+  assert.deepEqual(build.actions.filter(action=>action.type==="character").map(action=>action.name),["杜甫","王十五司马","严武"]);
+  assert.deepEqual(storm.actions.filter(action=>action.type==="cottage-weather").map(action=>action.state),["built","wind","rain"]);
+  assert.equal(poem.quote.text,catalog[id].quote.text);
+  assert([build,storm,poem].every(shot=>shot.waterways?.length===3 && shot.mapAttribution?.[0].includes("ODbL")));
+  assert(returning.actions.some(action=>action.type==="city-control" && action.owner==="revolt"));
+  assert(river.actions.some(action=>action.traveler==="boat" && action.paths[0].join()==="kuizhou,wuxia,yiling,jiangling"));
+  assert(hunan.actions.some(action=>action.traveler==="boat" && action.paths[0].join()==="yuezhou,tanzhou,hengzhou"));
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,"emotion-v4-gao-feng-tongguan");
+  assert(readFileSync(new URL(opening.characterArt.src,site),"utf8").startsWith("<svg"));
+  for(const {order,shot} of frames){
+    const record=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions) {
+      for(const cue of [action.cue,action.until].filter(Boolean)) assert(record.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.paths) assert(action.approximate && action.arrow && action.paths.flat().every(site=>actionPlaceExists(shot,action,site)),action.direction);
+      if(action.traveler==="boat") assert(action.travelerCount===1 && action.water);
+      if(action.type==="character") assert(shot.characterArt.roles.includes(action.role),action.name);
+    }
+  }
+}
+
 const boyiId="emotion-v4-boyi-shuqi";
 const boyi=storyBranch(library,spine,boyiId).frames;
 assert.equal(spine.forStory.get(boyiId).id,biganId);

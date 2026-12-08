@@ -1281,6 +1281,86 @@
     return position;
   }
 
+  function cottageWeather(parent, site) {
+    const width = 176, height = 113;
+    const titleFor = {built:"茅屋搭成",wind:"风卷茅草",rain:"屋漏逢夜雨"};
+    const group = svg(parent,"g",{class:"tour-cottage-weather",role:"img"});
+    const leader = svg(group,"line",{class:"tour-textile-tether"});
+    const card = svg(group,"g");
+    svg(card,"rect",{class:"tour-textile-paper",width,height,rx:5});
+    const title = svg(card,"text",{class:"tour-textile-title",x:12,y:19});
+    svg(card,"text",{class:"tour-cottage-credit",x:164,y:19,"text-anchor":"end"}).textContent = "据诗示意";
+    const sketch = svg(card,"g",{class:"tour-cottage-sketch"});
+    svg(sketch,"path",{class:"tour-cottage-stream",d:"M13 92q25-9 50-2t45 5 54-4m-139 9q24-3 45 0t33 5 50-4"});
+    svg(sketch,"path",{class:"tour-cottage-wall",d:"M47 85V61l38-28 37 28v24ZM80 85V68h16v17"});
+    svg(sketch,"path",{class:"tour-cottage-rafter",d:"m38 64 47-33 47 33M53 80h18m32 0h15"});
+    svg(sketch,"path",{class:"tour-cottage-roof",d:"M35 64l41-34 11-4 12 5 35 32-6 3-40-32-49 35Z"});
+    const straw = svg(sketch,"g",{class:"tour-cottage-straw"});
+    svg(straw,"path",{d:"M87 27l30 15m-19-1 31 13m-17-17 28 14m-28 7 21 7m1-15 19 9m-18 7 19 5"});
+    const rain = svg(sketch,"g",{class:"tour-cottage-rain"});
+    svg(rain,"path",{d:"M23 31l-5 12m18-16-5 12m20-10-5 12m75-13-5 12m25-12-5 12m20-11-5 12m-13 18-5 12m23-9-5 12M101 50l-3 12m1 4-3 10m15-19-3 11m1 4-3 9m-14 4q12-5 23 0"});
+    let state;
+    let sceneClock;
+    let startedAt;
+    let previous;
+    const position = (project,available,canvasHeight,occupied,topInset,bottomInset,mapWidth) => {
+      const [x,y] = project(site.coords);
+      const scale = available < 380 ? .81 : 1;
+      const w = width*scale, h = height*scale;
+      const top = topInset ?? 47;
+      const bottom = Math.max(top,Math.min(canvasHeight,bottomInset ?? canvasHeight)-h-8);
+      if (x < 0 || x > mapWidth || y < 0 || y > canvasHeight) {
+        group.setAttribute("visibility","hidden");
+        return;
+      }
+      const candidates = [[x-w-22,y-h-11],[x+22,y-h-11],[x-w/2,y+19],
+        [x-w/2,y-h-23],[x-w-21,y-28],[x+21,y-28]];
+      for (let ySlot=top;ySlot<=bottom;ySlot+=12) {
+        candidates.push([x-w/2,ySlot],[7,ySlot],[available-w-7,ySlot]);
+      }
+      const slots = candidates.map(([l,t])=>[Math.max(7,Math.min(available-w-7,l)),Math.max(top,Math.min(bottom,t))]);
+      const slot = slots.find(([l,t])=>!occupied.some(([ol,ot,or,ob])=>
+        l-2<or && l+w+2>ol && t-2<ob && t+h+2>ot));
+      if (!slot) {
+        group.setAttribute("visibility","hidden");
+        return;
+      }
+      group.removeAttribute("visibility");
+      const [left,yTop] = slot;
+      card.setAttribute("transform",`translate(${left} ${yTop}) scale(${scale})`);
+      leader.setAttribute("x1",x);
+      leader.setAttribute("y1",y);
+      leader.setAttribute("x2",Math.max(left+7,Math.min(left+w-7,x)));
+      leader.setAttribute("y2",Math.max(yTop+6,Math.min(yTop+h-6,y)));
+      occupied.push([left-3,yTop-3,left+w+3,yTop+h+3]);
+    };
+    position.set = (action,clock) => {
+      state = action.state;
+      group.dataset.state = state;
+      title.textContent = titleFor[state];
+      group.setAttribute("aria-label","草堂示意，"+titleFor[state]);
+      sceneClock = clock;
+      startedAt = performance.now();
+      previous = undefined;
+      position.advance();
+    };
+    position.advance = () => {
+      if (state === "built") return;
+      const elapsed = Math.max(0,sceneClock() ?? performance.now()-startedAt);
+      const progress = motion.matches ? 1 : Math.min(elapsed/1500,1);
+      const phase = state === "rain" && !motion.matches ? Math.floor(elapsed/100)%6 : progress;
+      if (phase === previous) return;
+      previous = phase;
+      if (state === "wind") {
+        straw.setAttribute("transform",`translate(${progress*31} ${-progress*15}) rotate(${-progress*8} 100 43)`);
+        straw.style.opacity = String(1-progress*.6);
+      } else {
+        rain.setAttribute("transform",`translate(${-phase*.65} ${phase*1.1})`);
+      }
+    };
+    return position;
+  }
+
   function textilePanel(parent, site) {
     const panelWidth=226, panelHeight=132;
     const group=svg(parent,"g",{class:"tour-textile"});
@@ -1871,6 +1951,9 @@
     const castLeaders = shot.characterArt && svg(ink,"g");
     const points = svg(ink,"g");
     const updates = [], sites = [], captions = [], timedPassages = [];
+    for (const coordinates of shot.waterways || []) {
+      updates.push(riverFeature(land,{coordinates,place:"chengdu-waterways"},signal));
+    }
     if (shot.waterDetail) {
       const {rings,landRings,citySchematic}=shot.waterDetail;
       if (citySchematic) svg(land,"rect",{width:"100%",height:"100%",class:"tour-city-schematic-ground"});
@@ -1895,7 +1978,7 @@
     const withdrawals = [];
     const transfers = [];
     let activeCity;
-    let focus, shelter, choices, mapViewport, illustration;
+    let focus, shelter, choices, mapViewport, illustration, cottage;
     const mapStages = shot.mapStages;
     const stageRoute = mapStages && svg(lines,"g");
     let stageRouteCoords, updateStageRoute;
@@ -1914,15 +1997,16 @@
     geographic?.show([]);
     if (shot.caption) {
       note.textContent = shot.caption;
-      if(shot.waterDetail?.source){
-        const [title,url]=shot.waterDetail.source;
+      const attribution = shot.mapAttribution ?? shot.waterDetail?.source;
+      if (attribution) {
+        const [title,url]=attribution;
         const link=document.createElement("a");
-        link.textContent="ESA 水域";
+        link.textContent=shot.mapAttribution ? title : "ESA 水域";
         link.title=title;
         link.href=url;
         link.target="_blank";
         link.rel="noopener";
-        note.append(" · ",link);
+        note.append(shot.mapAttribution ? document.createElement("br") : " · ",link);
       }
       note.hidden = false;
     }
@@ -2006,6 +2090,12 @@
         const passage = gatePassage(layer,scene.places[action.place],signal,action,actionClock);
         captions.push(passage);
         if (passage.advance) timedPassages.push(passage.advance);
+      } else if (action.type === "cottage-weather") {
+        if (!cottage) {
+          cottage = cottageWeather(points,scene.places[action.place]);
+          timedPassages.push(cottage.advance);
+        }
+        cottage.set(action,actionClock);
       } else if (action.type === "household-work") {
         const layer = svg(points,"g");
         retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
@@ -2228,6 +2318,7 @@
           }
         }
       };
+      cottage?.(project,labelArea,height,occupied,topInset,bottomInset,width);
       const current = activeCity && locations.find(({mark})=>mark===activeCity);
       if (current) placeLabel(current);
       if (shot.prioritizeCityLabels) palace?.(project,labelArea,height,occupied,topInset,bottomInset);
