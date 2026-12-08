@@ -5,7 +5,7 @@
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
-| 秦汉 | 29 | 4 | 25 | 3 / 3 |
+| 秦汉 | 29 | 5 | 24 | 3 / 3 |
 | 魏晋南北朝 | 17 | 3 | 14 | 3 / 3 |
 | 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
@@ -13,9 +13,11 @@
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 64 | 188 | 35 / 35 |
+| 合计 | 252 | 65 | 187 | 35 / 35 |
 
 ## 本批完成
+
+- [从鸿门宴到汉王朝](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=chu-han-struggle) · 从子婴出降讲到刘项争关中，沿霸上、鸿门、汉中、陈仓、彭城、荥阳、垓下和定陶推进。分封用核心区域示意，楚汉相持与汉朝建立按疆域年例切换。八幕均有 MiniMax 旁白，与沙丘篇连续播放。
 
 - [沙丘的车继续向前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-zhao-gao) · 从黑夫家书接上秦统一，分开画末次巡行、向上郡送诏和车队南返。扶苏接诏和蒙恬被囚均按史书记载交代，地名只标可靠范围。并读《史记》《赵正书》，用秦末起事转到楚汉地图。六幕均有 MiniMax 旁白。
 
@@ -79,9 +81,8 @@
 下列篇目已有导览位置，按时代和记录的年份排列。
 
 <details>
-<summary>秦汉 · 25 篇</summary>
+<summary>秦汉 · 24 篇</summary>
 
-- [从鸿门宴到汉王朝](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=chu-han-struggle)
 - [洛阳在前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-tian-heng)
 - [乌江亭长把船等在岸边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xiang-yu-wujiang)
 - [前线已经没有韩信](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-han-xin)
