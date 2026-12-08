@@ -101,6 +101,7 @@ function split(library) {
       forStory.set(unit.key,group);
     }
   }
+  for(const group of groups)group.stories.sort((a,b)=>a.order-b.order);
   return {groups,forStory};
 }
 
@@ -205,7 +206,8 @@ export function buildSpine(library) {
   }
   const end=library.units.at(-1);
   add(end,epilogueFrames());
-  return {units,frames,duration,chapters:library.chapters,ordered:library.ordered.filter(story=>!story.supplemental),
+  return {units,frames,duration,chapters:library.chapters,
+    ordered:library.ordered.filter(story=>!story.supplemental).sort((a,b)=>a.order-b.order),
     byStory:library.byStory,groups,forStory};
 }
 

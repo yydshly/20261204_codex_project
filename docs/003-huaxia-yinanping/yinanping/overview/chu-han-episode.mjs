@@ -29,7 +29,6 @@ const places = {
   gaixia:place("垓下 · 今皖北沱河一带",[117.421,33.319],gaixia,"点位取固镇濠城垓下遗址一带。古战场范围与核心地点有不同说法。"),
   shouchun:place("寿春 · 今安徽寿县",[116.79,32.57],xiang,"《项羽本纪》记刘贾军经寿春方向，与诸军会于垓下。","left"),
   liang:place("梁地 · 彭越所部方向",[115.67,34.42],xiang,"彭越曾袭击楚军粮道，答应并力后也会于垓下。点位只示意梁地方向。","left"),
-  wujiang:place("乌江 · 今和县乌江镇一带",[118.48,31.85],xiang,"《项羽本纪》记项羽在乌江自刎，《高祖本纪》则写追击至东城一带。"),
   dingtao:place("定陶 · 氾水之阳一带",[115.56,35.04],dingtao,"《高祖本纪》记刘邦于氾水之阳即皇帝位。点位为今菏泽定陶一带的区域参照。"),
   luoyang:place("洛阳 · 汉初暂都",[112.45,34.65],han,"刘邦称帝后先都洛阳，随后采纳刘敬、张良的建议入都关中。"),
   changan:place("长安 · 后来的西汉都城",[108.88,34.34],xian,"政治中心西移关中，后定在长安，与旧秦都咸阳不是同一个点。","left"),
@@ -201,13 +200,13 @@ export function chuHanEpisode() {
     {
       phase:"action",map:"chu-han-rivalry",regionalCamera:camera("gaixia",east,[116.5,33.15,1.23]),
       heading:"诸军会于垓下，项羽带人向南突围",
-      when:"前203年末至前202年初 · 楚军败亡",area:"垓下 · 沱河一带 · 乌江方向",sites:["gaixia","shouchun","wujiang"],
+      when:"前203年末至前202年初 · 楚军败亡",area:"垓下 · 沱河一带 · 寿春方向",sites:["gaixia","shouchun"],
       opening:"韩信、彭越等部向垓下会合。图上箭头表示大致来向。",
       caption:"垓下约位 · 合围与南走示意",
       spoken:[
         say("议和之后，刘邦接受张良、陈平的建议，继续追击。起初韩信、彭越没按约赶来，刘邦吃了败仗。给两人承诺分地之后，诸军才会合。"),
         say("韩信从齐地来。刘贾等军从寿春方向来，彭越也到了垓下。项羽兵少粮尽，营外被围。夜里听见四面楚歌，他以为楚地尽失。"),
-        say("《项羽本纪》写，虞姬在帐中与他和歌。后来项羽带骑兵向南突围，跟得上的人越来越少。史书记他最后到了乌江，没有再渡江。"),
+        say("《项羽本纪》写，名叫虞的女子在帐中与他和歌。后来项羽带骑兵向南突围。垓下到乌江的经过，接下来的乌江篇会细讲。"),
       ],
       actions:[
         point("诸军才会合","gaixia"),
@@ -216,11 +215,9 @@ export function chuHanEpisode() {
         route("彭越也到了垓下",["liang","gaixia"],"彭越 · 梁地方向","planned","column",2900),
         {type:"route",cue:"营外被围",rings:["gaixia"],paths:[]},
         tag("听见四面楚歌","gaixia","soldier","垓下 · 楚军兵少粮尽","汉军与诸侯军完成包围","army","垓下","楚营被围"),
-        {type:"focus-clear",cue:"向南突围"},
-        route("向南突围",["gaixia","wujiang"],"楚骑南走 · 大致方向","envoy","rider",3200),
-        point("到了乌江","wujiang"),
-        tag("到了乌江","wujiang","person","乌江 · 项羽未渡","据《项羽本纪》","ink","乌江","项羽未渡"),
+        tag("向南突围","gaixia","person","垓下 · 楚骑南走","突围以后的节点见乌江篇","ink","楚骑","向南突围"),
       ],
+      relatedStories:[link("emotion-v4-xiang-yu-wujiang","项羽乌江")],
       sources:[xiang,han,gaixia],
     },
     {
@@ -235,6 +232,7 @@ export function chuHanEpisode() {
         say("项羽败亡后，诸侯和将相推举汉王。前二百零二年，刘邦称帝，地点在氾水北岸，今山东定陶一带。","resolution"),
         say("汉初暂都洛阳。听了刘敬和张良的建议，朝廷向西进入关中，政治中心最终落在长安。汉朝沿用不少秦的郡县，也保留诸侯王。","resolution"),
         say("《高祖本纪》记，称帝后那年五月，军队解散，士卒获准回家。从秦末征发到楚汉交兵，能踏上归路，是战事结束对这些人的具体意味。","memory"),
+        say("下一篇，我们把时间拨回垓下。汉军眼前还有归路，突围的楚军又能走到哪里？","resolution"),
       ],
       actions:[
         point("今山东定陶一带","dingtao"),
@@ -245,7 +243,7 @@ export function chuHanEpisode() {
         point("最终落在长安","changan"),
         tag("士卒获准回家","changan","house","战后 · 士卒获准返乡","《高祖本纪》记五月罢兵","memory","战后","士卒归家"),
       ],
-      relatedStories:[link("emotion-folk-tian-heng","田横与岛上等消息的人")],
+      relatedStories:[link("emotion-v4-xiang-yu-wujiang","项羽乌江")],
       sources:[han,xiang,dingtao,xian],
     },
   ],{eraLabel:"秦汉",shortLabels:true});

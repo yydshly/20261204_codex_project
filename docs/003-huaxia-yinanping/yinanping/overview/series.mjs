@@ -53,7 +53,8 @@ import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=liye";
 import {liyeEpisode,liyeId,liyeStory,liyeTitle} from "./liye-episode.mjs";
 import {shaqiuEpisode,shaqiuId,shaqiuTitle} from "./shaqiu-episode.mjs?v=dazexiang";
 import {dazeEpisode,dazeId,dazeStory,dazeTitle} from "./dazexiang-episode.mjs";
-import {chuHanEpisode,chuHanId,chuHanTitle} from "./chu-han-episode.mjs";
+import {chuHanEpisode,chuHanId,chuHanTitle} from "./chu-han-episode.mjs?v=wujiang";
+import {wujiangEpisode,wujiangId,wujiangTitle} from "./wujiang-episode.mjs";
 import {changshanId,suiyangId,changshanEpisode,suiyangEpisode} from "./anshi-cities-episode.mjs";
 import {xuanzangId,xuanzangEpisode} from "./xuanzang-episode.mjs";
 import {liuYuId,liuYuEpisode} from "./liu-yu-episode.mjs";
@@ -164,6 +165,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===shaqiuId)return shaqiuEpisode();
   if(story.story_id===dazeId)return dazeEpisode();
   if(story.story_id===chuHanId)return chuHanEpisode();
+  if(story.story_id===wujiangId)return wujiangEpisode(story.quote);
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
   if(story.story_id===gengGongId)return gengGongEpisode();
   if(story.story_id===jiKangId)return jiKangEpisode(story.quote);
@@ -232,8 +234,12 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
     return story;
   });
   const supplements={[qinLetterId]:liyeStory,[shaqiuId]:dazeStory};
+  const wujiang=indexed.find(story=>story.story_id===wujiangId);
   const ordered=episodes ? indexed.flatMap(story=>{
     const supplement=supplements[story.story_id];
+    // On the listening route, complete the Gaixia handoff before moving to early Han.
+    if(story.story_id===chuHanId && wujiang)return [story,wujiang];
+    if(story===wujiang)return [];
     return supplement ? [story,{...supplement,mark:marker(supplement),supplemental:true}] : [story];
   }) : indexed;
   const nextStory=new Map(ordered.slice(0,-1).map((story,index)=>[story.story_id,ordered[index+1]]));
@@ -284,7 +290,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
         [yurangId]:yurangTitle,[liyeId]:liyeTitle,[shaqiuId]:shaqiuTitle,[dazeId]:dazeTitle,
-        [chuHanId]:chuHanTitle,
+        [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

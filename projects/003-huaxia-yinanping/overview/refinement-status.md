@@ -5,7 +5,7 @@
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
-| 秦汉 | 29 | 5 | 24 | 3 / 3 |
+| 秦汉 | 29 | 6 | 23 | 3 / 3 |
 | 魏晋南北朝 | 17 | 3 | 14 | 3 / 3 |
 | 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
@@ -13,9 +13,11 @@
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 65 | 187 | 35 / 35 |
+| 合计 | 252 | 66 | 186 | 35 / 35 |
 
 ## 本批完成
+
+- [项羽乌江 · 有船，为什么没渡](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xiang-yu-wujiang) · 从垓下突围写到渡淮、阴陵与东城，再讲亭长等船和项羽拒渡。乌江与东城的地望和史书记法并列，诗、戏曲和今天的霸王祠另用一幕。六幕 MiniMax 旁白接续楚汉篇。
 
 - [大泽乡起事 · 戍卒走向陈县](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=tour-dazexiang) · 秦末补讲。区分戍卒原定北上与起事后西进，交代蕲县、张楚、武臣北进和沛、吴两地各自起兵。并读《史记》与《徭律》，讲到吴广、陈胜、吕臣的后续。六幕 MiniMax 旁白同轨接续沙丘与楚汉篇。
 
@@ -85,10 +87,9 @@
 下列篇目已有导览位置，按时代和记录的年份排列。
 
 <details>
-<summary>秦汉 · 24 篇</summary>
+<summary>秦汉 · 23 篇</summary>
 
 - [洛阳在前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-tian-heng)
-- [乌江亭长把船等在岸边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xiang-yu-wujiang)
 - [前线已经没有韩信](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-han-xin)
 - [文帝在宣室挪近坐席](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-jia-yi)
 - [缇萦随父到了长安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-tiying-petition)
