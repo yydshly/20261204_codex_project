@@ -22,6 +22,15 @@ PILOTS = ("guard-medieval-yashan", "emotion-hero-lin-juemin", "emotion-folk-she-
 MODEL = "speech-2.8-hd"
 VOICE = "Chinese (Mandarin)_Radio_Host"
 RATE = 32000
+PRONUNCIATION = {
+    "郦食其": "(li4)(yi4)(ji1)",
+    "龙且": "(long2)(ju1)",
+    "陈豨": "(chen2)(xi1)",
+    "下邳": "(xia4)(pi1)",
+    "臧荼": "(zang1)(tu2)",
+    "蒯通": "(kuai3)(tong1)",
+    "良狗亨": "(liang2)(gou3)(peng1)",
+}
 
 
 def load(name):
@@ -50,6 +59,9 @@ def clip_request(text, speed):
     packet = {"model": MODEL, "text": text, "language_boost": "Chinese", "stream": False,
               "output_format": "hex", "voice_setting": {"voice_id": VOICE, "speed": speed, "vol": 1, "pitch": 0},
               "audio_setting": {"sample_rate": RATE, "bitrate": 64000, "format": "mp3", "channel": 1}}
+    tone = [f"{name}/{reading}" for name, reading in PRONUNCIATION.items() if name in text]
+    if tone:
+        packet["pronunciation_dict"] = {"tone": tone}
     return json.dumps(packet, ensure_ascii=False).encode()
 
 

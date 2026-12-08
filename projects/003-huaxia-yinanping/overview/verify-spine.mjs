@@ -526,6 +526,74 @@ const wujiangFrames=storyBranch(library,spine,wujiangId).frames;
   }
 }
 
+{
+  const id="emotion-folk-tian-heng";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,qiLoss,island,summons,travels,news,remembrance]=frames.map(({shot})=>shot);
+  assert.equal(opening.map,"western-han-founded");
+  assert.equal(qiLoss.map,"chu-han-rivalry");
+  assert.equal(island.map,"today");
+  assert.deepEqual(island.actions.filter(action=>action.symbol==="region").flatMap(action=>action.places),
+    ["jimo","yuzhou"]);
+  assert(island.caption.includes("岛址未定")&&paths(island).length===0);
+  assert.deepEqual(paths(summons),[["luoyang","coast"],["luoyang","coast"]]);
+  assert.deepEqual(paths(travels),[["coast","shixiang"]]);
+  assert.deepEqual(paths(news),[["luoyang","coast"]]);
+  assert(frames.flatMap(({shot})=>paths(shot).flat()).every(id=>id!=="jimo"&&id!=="yuzhou"));
+  assert(remembrance.spoken.some(line=>line.kind==="quote"&&line.text===library.byStory.get(id).story.quote.text));
+  assert.equal(remembrance.relatedStories[0].id,"emotion-v4-han-xin");
+  const end=episodeAudio.shots.get(voiceKey(wujiangId,wujiangFrames.at(-1).order));
+  const start=episodeAudio.shots.get(voiceKey(id,0));
+  assert(end.track===start.track&&end.start+end.length===start.start);
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const place of [...(action.paths || []).flat(),...(action.places || []),action.place].filter(Boolean)){
+        assert(shot.scene.places[place],place);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-v4-han-xin", prior="emotion-folk-tian-heng";
+  const frames=storyBranch(library,spine,id).frames;
+  const [kingdoms,zhao,qi,rank,dai,palace,records]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  const end=episodeAudio.shots.get(voiceKey(prior,storyBranch(library,spine,prior).frames.at(-1).order));
+  const start=episodeAudio.shots.get(voiceKey(id,0));
+  assert(end.track===start.track&&end.start+end.length===start.start);
+  assert.deepEqual(kingdoms.contextMap.references.map(({place})=>place).sort(),
+    ["court","yan","zhao","liang","han","huainan","changsha","chu"].sort());
+  assert(kingdoms.contextMap.references.every(region=>region.approximate));
+  assert(kingdoms.spoken.some(line=>line.text.includes("两个人")));
+  assert.deepEqual(paths(zhao),[["taihang","jingxing"]]);
+  assert.deepEqual(paths(qi),[["zhao","lixia","linzi"],["linzi","weiRiver"]]);
+  assert.deepEqual(paths(rank),[["xiapi","chen"],["chen","luoyang"]]);
+  assert.deepEqual(paths(dai),[["changan","handan"]]);
+  assert.equal(palace.lensPlaces[0],"palace");
+  assert(palace.caption.includes("遗址区域")&&paths(palace).length===0);
+  assert(records.spoken.some(({text})=>text.includes("没有案卷可复核")));
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      const referenced=[...(action.paths || []).flat(),...(action.places || []),action.place].filter(Boolean);
+      const regions=new Set(shot.contextMap?.references.map(region=>region.place));
+      for(const place of referenced){
+        assert(action.type==="territory-context" ? regions.has(place) : shot.scene.places[place],place);
+      }
+    }
+  }
+}
+
 const suWuGroup=spine.forStory.get(suWuLiLingId);
 const suWuBranch=storyBranch(library,spine,suWuLiLingId).frames;
 const suWuMain=[...suWuGroup.entry.frames,...spine.units[suWuGroup.entry.index+1].frames,...suWuGroup.handoff.frames];

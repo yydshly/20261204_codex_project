@@ -55,6 +55,8 @@ import {shaqiuEpisode,shaqiuId,shaqiuTitle} from "./shaqiu-episode.mjs?v=dazexia
 import {dazeEpisode,dazeId,dazeStory,dazeTitle} from "./dazexiang-episode.mjs";
 import {chuHanEpisode,chuHanId,chuHanTitle} from "./chu-han-episode.mjs?v=wujiang";
 import {wujiangEpisode,wujiangId,wujiangTitle} from "./wujiang-episode.mjs";
+import {tianHengEpisode,tianHengId,tianHengTitle} from "./tian-heng-episode.mjs?v=han-xin";
+import {hanXinEpisode,hanXinId,hanXinTitle} from "./han-xin-episode.mjs";
 import {changshanId,suiyangId,changshanEpisode,suiyangEpisode} from "./anshi-cities-episode.mjs";
 import {xuanzangId,xuanzangEpisode} from "./xuanzang-episode.mjs";
 import {liuYuId,liuYuEpisode} from "./liu-yu-episode.mjs";
@@ -166,6 +168,8 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===dazeId)return dazeEpisode();
   if(story.story_id===chuHanId)return chuHanEpisode();
   if(story.story_id===wujiangId)return wujiangEpisode(story.quote);
+  if(story.story_id===tianHengId)return tianHengEpisode(story.quote);
+  if(story.story_id===hanXinId)return hanXinEpisode(story.quote);
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
   if(story.story_id===gengGongId)return gengGongEpisode();
   if(story.story_id===jiKangId)return jiKangEpisode(story.quote);
@@ -290,7 +294,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
         [yurangId]:yurangTitle,[liyeId]:liyeTitle,[shaqiuId]:shaqiuTitle,[dazeId]:dazeTitle,
-        [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,
+        [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,[tianHengId]:tianHengTitle,[hanXinId]:hanXinTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},
