@@ -35,6 +35,17 @@ import {zhangGuimeiId,zhangGuimeiEpisode} from "./zhang-guimei-episode.mjs";
 import {yingxiuId,yingxiuEpisode} from "./yingxiu-episode.mjs";
 import {huangDanianId,huangDanianEpisode} from "./huang-danian-episode.mjs";
 import {biganEpisode,biganId} from "./bigan-episode.mjs";
+import {boyiEpisode,boyiId,boyiTitle} from "./boyi-episode.mjs";
+import {zhaoWangEpisode,zhaoWangId,zhaoWangTitle} from "./zhou-zhaowang-episode.mjs";
+import {yuDingEpisode,yuDingId,yuDingTitle} from "./yu-ding-episode.mjs";
+import {shaoGongEpisode,shaoGongId,shaoGongTitle} from "./shao-gong-episode.mjs";
+import {xianGaoEpisode,xianGaoId,xianGaoTitle} from "./xian-gao-episode.mjs";
+import {zhaoOrphanEpisode,zhaoOrphanId,zhaoOrphanTitle} from "./zhao-orphan-episode.mjs";
+import {qiLiangWifeEpisode,qiLiangWifeId,qiLiangWifeTitle} from "./qi-liang-wife-episode.mjs";
+import {confuciusEpisode,confuciusId,confuciusTitle} from "./confucius-episode.mjs";
+import {yurangEpisode,yurangId,yurangTitle} from "./yurang-episode.mjs";
+import {cowherdEpisode,jingweiEpisode,kuafuEpisode} from "./pre-qin-legend-episodes.mjs";
+import {lianpoEpisode,quYuanEpisode,baiQiEpisode,dujiangyanEpisode,jingKeEpisode} from "./pre-qin-history-episodes.mjs";
 import {wuZixuEpisode,wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangEpisode,shangYangId} from "./shang-yang-episode.mjs";
 import {liMuEpisode,liMuId} from "./li-mu-episode.mjs";
@@ -118,8 +129,29 @@ function sceneShots(scene,story) {
   });
 }
 
+const additionalPreQin = {
+  "emotion-v4-niulang-zhinu":["牛郎织女",cowherdEpisode],
+  "emotion-v4-jingwei":["精卫填海",jingweiEpisode],
+  "emotion-v4-kuafu":["夸父逐日",kuafuEpisode],
+  "emotion-exp-lianpo":["廉颇与蔺相如",lianpoEpisode],
+  "qu-yuan-poetry":["屈原与楚地的诗歌",quYuanEpisode],
+  "emotion-v4-bai-qi":["白起与长平",baiQiEpisode],
+  "perspective-dujiangyan":["李冰与都江堰",dujiangyanEpisode],
+  "jing-ke-qin":["荆轲与易水送别",jingKeEpisode],
+};
+
 function episodeShots(story, featureShots, hasScreenplay) {
+  if(additionalPreQin[story.story_id])return additionalPreQin[story.story_id][1](story.quote);
   if(story.story_id===biganId)return biganEpisode(story.quote);
+  if(story.story_id===boyiId)return boyiEpisode(story.quote);
+  if(story.story_id===zhaoWangId)return zhaoWangEpisode(story.quote);
+  if(story.story_id===yuDingId)return yuDingEpisode(story.quote);
+  if(story.story_id===shaoGongId)return shaoGongEpisode(story.quote);
+  if(story.story_id===xianGaoId)return xianGaoEpisode(story.quote);
+  if(story.story_id===zhaoOrphanId)return zhaoOrphanEpisode(story.quote);
+  if(story.story_id===qiLiangWifeId)return qiLiangWifeEpisode();
+  if(story.story_id===confuciusId)return confuciusEpisode(story.quote);
+  if(story.story_id===yurangId)return yurangEpisode(story.quote);
   if(story.story_id===wuZixuId)return wuZixuEpisode();
   if(story.story_id===shangYangId)return shangYangEpisode();
   if(story.story_id===liMuId)return liMuEpisode(story.quote);
@@ -234,7 +266,12 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
       const scene=entries.get(story.story_id);
       const featureShots=scene?sceneShots(scene,story):[basicShot(story)];
       if(!scene)featureShots[0].time=reading(featureShots[0].narration,3350,5100);
-      const caseTitle={[yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫"}[story.story_id];
+      const caseTitle={
+        [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
+        [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
+        [yurangId]:yurangTitle,
+        [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
+      }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},
         episodes?episodeShots(story,featureShots,Boolean(scene)):featureShots);
       seen.push(placeDot(story));

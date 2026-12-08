@@ -18,7 +18,7 @@ function subtitlePhrases(cues) {
   });
 }
 
-export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue, onState, onError, onComplete, media}) {
+export function guideSpeech({main, branches, complete, preview}, {onFrame, onNext, onCue, onState, onError, onComplete, media}) {
   const guide = voiceTiming(main, "spine-voice");
   const archive = voiceTiming(branches, "voice");
   const episodes = voiceTiming(complete, "episode-voice");
@@ -39,6 +39,20 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue
     if (step.onBranch && !step.shot.spoken) return archive.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));
     return undefined;
   };
+  const episodeReady = frames => frames?.length > 0 && frames.every(({unit, shot, order}) => {
+    const track = shot.mainVoice ? guide : episodes;
+    return matches({shot}, track.shots.get(voiceKey(unit.key, order)));
+  });
+
+  function enterFrame(step) {
+    onFrame(step);
+    if (index !== steps.length - 1) return;
+    const upcoming = onNext?.(step);
+    if (!upcoming?.length) return;
+    steps = steps.concat(upcoming);
+    const first = recording(upcoming[0]);
+    if (first && first.track !== recording(step).track) player.warm(first.track).catch(() => {});
+  }
 
   function stopped() {
     running = false;
@@ -90,7 +104,7 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue
       }
       index++;
       elapsed = 0;
-      onFrame(next);
+      enterFrame(next);
       if (time < after.track.start + after.start) break;
     }
     handle = requestAnimationFrame(update);
@@ -129,7 +143,7 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue
     loading = true;
     onState(true);
     onCue(null);
-    onFrame(step);
+    enterFrame(step);
     try {
       if (await player.start(row.track, row.start + Math.min(offset, row.length - 80)) && request === version) {
         loading = false;
@@ -155,7 +169,7 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onCue
       }
     },
     isCurrent: step => steps[index] === step,
-    recording,
+    recording, episodeReady,
     complete: step => episodes.shots.has(voiceKey(step.voiceKey, 0)),
   };
 }

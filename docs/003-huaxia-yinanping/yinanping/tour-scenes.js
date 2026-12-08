@@ -71,6 +71,7 @@
 
   function clearContext() {
     if (contextLayer) contextInk.replaceChildren();
+    contextInk.removeAttribute("data-early-polities");
     contextLayer = null;
   }
 
@@ -246,6 +247,7 @@
     oar: "M-8 8L3 -3M0 -6L7 -10L10 -7L6 0ZM-10 0q3 2 6 0m-8 4q3 2 6 0",
     cart: "M-11 4H9L7-3H-8L-11 4ZM-7 5a2 2 0 1 0 .01 0m10 0a2 2 0 1 0 .01 0M7-3l5-3M-5-4l2-4h5l2 4",
     tablet: "M-5,-10h10l2,2v16l-2,2h-10l-2,-2v-16zM-3,-5h5m-5,5h6m-6,5h4",
+    ding: "M-9,-4H9L7,3Q0,7 -7,3ZM-6,-4V-9H-3V-4 M3,-4V-9H6V-4 M-5,4L-6,9 M0,5V10 M5,4L6,9",
     garment: "M-4,-9l-7,4l3,7l4,-2v9h8v-9l4,2l3,-7l-7,-4zM-4,-9q4,6 8,0",
     coin: "M0,-8a8,8 0 1,0 .01,0M-2,-2h4v4h-4z",
     star: "M0,-9L2,-2L9,0L2,2L0,9L-2,2L-9,0L-2,-2Z",
@@ -826,7 +828,7 @@
     return position;
   }
 
-  function garrisonTally(parent, scene, total, signal) {
+  function garrisonTally(parent, scene, total, signal, perDot=1) {
     const group = svg(parent,"g",{class:"tour-garrison-tally"});
     const tether = svg(group,"line",{class:"tour-letter-tether",x1:0,y1:0});
     const panel = svg(group,"g");
@@ -834,9 +836,10 @@
     svg(panel,"rect",{class:"tour-letter-paper",width,height,rx:5});
     const label = svg(panel,"text",{class:"tour-tally-label",x:14,y:24});
     const count = svg(panel,"text",{class:"tour-tally-count",x:182,y:25,"text-anchor":"end"});
-    const dots = Array.from({length:total},(_,index)=>svg(panel,"circle",{
+    const dots = Array.from({length:Math.ceil(total/perDot)},(_,index)=>svg(panel,"circle",{
       cx:17+(index%13)*13.5,cy:46+Math.floor(index/13)*17,r:3.25,class:"tour-tally-person",
     }));
+    if (perDot>1) svg(panel,"text",{class:"tour-tally-unit",x:14,y:70}).textContent="每点 "+perDot+" 人";
     let site;
     const position = (project,available,canvasHeight,occupied,topInset,bottomInset) => {
       if (!site) return;
@@ -859,7 +862,7 @@
       group.dataset.count = action.count;
       label.textContent = action.label;
       count.textContent = action.count+" 人";
-      dots.forEach((dot,index)=>dot.dataset.present=String(index<action.count));
+      dots.forEach((dot,index)=>dot.dataset.present=String(index*perDot<action.count));
       animate(panel,[{opacity:.48},{opacity:1}],{duration:460,fill:"backwards"},signal);
     };
     position.clear = () => {
@@ -1172,6 +1175,7 @@
     }
     if (contextLayer?.config === config) return contextLayer.position;
     contextInk.replaceChildren();
+    contextInk.toggleAttribute("data-early-polities", Boolean(config.early));
     let currentPlaces = new Set();
     let visiblePlaces;
     const visible = site => visiblePlaces ? visiblePlaces.has(site.place) : !site.earlierShape;
@@ -1187,6 +1191,8 @@
       const rings = shape
         ? window.TERRITORY_SHAPES[shape.year].find(({id})=>id===shape.id).rings
         : config.territories?.[site.place] || (inherited && [inherited.coordinates]);
+      const coords = site.coords || scene.places[site.place]?.coords || [0,1].map(axis =>
+        inherited.coordinates.reduce((sum,point) => sum + point[axis],0) / inherited.coordinates.length);
       const fill = site.color || inherited?.color || (site.place==="wu" ? "#b06037" : "#348169");
       const area = svg(core,rings ? "path" : "ellipse",{class:"tour-spring-zone","data-place":site.place,fill});
       if (rings) {
@@ -1199,9 +1205,19 @@
         area.setAttribute("stroke",fill);
         area.setAttribute("vector-effect","non-scaling-stroke");
       }
+      if (config.early && rings) {
+        area.classList.add("tour-early-core");
+        area.setAttribute("stroke",fill);
+        area.setAttribute("vector-effect","non-scaling-stroke");
+      }
+      if (site.approximate) {
+        area.classList.add("tour-early-approximate");
+        area.setAttribute("stroke",fill);
+      }
+      if (site.pointOnly) area.setAttribute("display","none");
       const polity = Boolean(rings);
       const group = svg(ref,"g",{class:"tour-map-reference","data-place":site.place,"data-tone":site.tone || "context",
-        "data-kind":polity ? "polity" : "place"});
+        "data-kind":polity ? "polity" : site.approximate ? "approximate" : "place"});
       if (polity) group.style.setProperty("--tour-polity-fill",fill);
       const dot = polity ? null : svg(group,"circle",{r:3,class:"tour-reference-dot"});
       const leader = svg(group,"line",{class:"tour-reference-leader"});
@@ -1209,15 +1225,15 @@
       const paper = svg(label,"rect",{rx:3});
       const name = svg(label,"text",{x:7,y:15,class:"tour-reference-name"});
       name.textContent = site.name;
-      return {site,area,rings,polity,group,dot,leader,paper,label,name};
+      return {site,coords,area,rings,polity,group,dot,leader,paper,label,name};
     });
     let ordered = entries;
     const position = (project,width,height,occupied,marked,canvasWidth) => {
       const [offsetX,offsetY] = project([0,0]);
       const [unitX,unitY] = project([1,-1]);
       const projected = `matrix(${unitX-offsetX} 0 0 ${unitY-offsetY} ${offsetX} ${offsetY})`;
-      for (const {site,area,rings,polity,group,dot,leader,label,paper,name} of ordered) {
-        const [lon,lat] = scene.places[site.place].coords;
+      for (const {site,coords,area,rings,polity,group,dot,leader,label,paper,name} of ordered) {
+        const [lon,lat] = coords;
         const [x,y] = project([lon,lat]);
         const shown = visible(site);
         const active = currentPlaces.has(site.place);
@@ -1247,7 +1263,7 @@
           labelWidths.delete(name);
         }
         const span = Math.ceil(labelWidth(name)) + 14;
-        const tall = polity ? (canvasWidth < 600 ? 29 : 34) : 22;
+        const tall = polity ? (canvasWidth < 600 ? (config.early ? 23 : 29) : 34) : 22;
         const west = -span-10, east = 10;
         const [first,second] = site.labelSide === "left" ? [west,east] : [east,west];
         const offsets = [[first,-tall-6],[second,-tall-6],[first,9],[second,9],[-span/2,-tall-24],[-span/2,22],
@@ -1255,6 +1271,10 @@
         if (polity) {
           offsets.unshift([-span/2,-tall/2],[-span/2,-tall-7],[-span/2,9],[first,-tall/2],[second,-tall/2]);
           offsets.push([first,-tall-36],[second,-tall-36],[first,32],[second,32]);
+        }
+        if (config.early) {
+          offsets.push([-span/2,6],[-span/2,2],[west-35,-tall/2],[east+35,-tall/2],
+            [west-32,13],[east+32,13],[west-32,-tall-12],[east+32,-tall-12]);
         }
         const candidates = offsets.map(([dx,dy])=>[Math.max(7,Math.min(width-span-7,x+dx)),
           Math.max(7,Math.min(height-tall-18,y+dy))]);
@@ -1516,7 +1536,7 @@
         chain ??= personChain(points,scene.places[action.place],action.rows,signal);
         chain.set(action.active);
       } else if (action.type === "tally") {
-        tally ??= garrisonTally(points,scene,action.total,signal);
+        tally ??= garrisonTally(points,scene,action.total,signal,action.perDot);
         tally.set(action);
       } else if (action.type === "tally-clear") {
         tally?.clear();
@@ -1666,6 +1686,10 @@
       const map = comparison.hidden ? null : comparison.querySelector(".territory-embed-live");
       if (map) window.setTerritoryViewport(map,view,true);
       if (!preview) for (const action of withdrawals) territory({...action,settled:true},shot,atlas,signal);
+    };
+    position.setTerritories = places => {
+      geographic?.territories(places);
+      geographic?.show([]);
     };
     position.showControlChange = ({chapter,years}) => {
       const areas = window.TERRITORY_EARLY_CHANGES?.[chapter]?.[years];

@@ -58,6 +58,23 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-v4-boyi-shuqi":["opening","action","action","aftermath","aftermath"],
+  "emotion-v4-zhou-zhaowang":["opening","action","action","aftermath","aftermath","aftermath"],
+  "emotion-v4-yu-ding-soldiers":["opening","action","action","action","aftermath","aftermath"],
+  "emotion-v4-shao-gong":["opening","action","action","action","action","aftermath"],
+  "emotion-folk-xian-gao":["opening","action","action","action","aftermath","aftermath"],
+  "emotion-v4-zhao-orphan":["opening","action","action","aftermath","aftermath","aftermath"],
+  "civilian-spring-qi-liang-wife":["opening","action","action","aftermath","aftermath","aftermath"],
+  "emotion-fl-confucius":["opening","action","action","action","action","aftermath","aftermath"],
+  "emotion-v3-yurang-houying":["opening","action","action","context","action","action","aftermath","aftermath"],
+  "emotion-v4-niulang-zhinu":["opening","action","aftermath"],
+  "emotion-v4-jingwei":["opening","action","aftermath"],
+  "emotion-v4-kuafu":["opening","action","aftermath"],
+  "emotion-exp-lianpo":["opening","action","action","aftermath"],
+  "qu-yuan-poetry":["opening","action","action","aftermath"],
+  "emotion-v4-bai-qi":["opening","action","action","aftermath"],
+  "perspective-dujiangyan":["opening","action","action","aftermath"],
+  "jing-ke-qin":["opening","action","action","aftermath"],
   [biganId]:["opening","action","action","aftermath","aftermath"],
   [wuZixuId]:["opening","action","action","action","action","aftermath","aftermath"],
   [shangYangId]:["opening","action","action","action","action","action","aftermath"],
@@ -154,7 +171,10 @@ for(const [i,frame] of series.frames.entries()){
 }
 assert.equal(series.units[0].dots.length,252);
 assert(series.units.at(-1).dots.length>=252);
-assert(read("index.html").includes('href="tour.html">全史地图导览'));
+const homepage=read("index.html");
+assert(homepage.includes('href="tour.html?mode=overview">全史地图概览'));
+assert(homepage.includes('href="tour.html?mode=overview&amp;pace=quick">各时代开篇速览'));
+assert(homepage.includes('href="tour.html">逐篇地图导览'));
 assert(read("tour-paper.html").includes('href="?mode=stories"'));
 assert(read("overview/series-player.mjs").includes('pilot.href="tour-song.html"'));
 assert(read("tour-song.html").includes('src="overview/player.mjs"'));

@@ -56,6 +56,7 @@
   const mapCues = new Map(window.TERRITORY_GUIDE_SECTIONS.flatMap(section => section.cues.map(cue => [cue.id, cue])));
   const projectionChanges = new MutationObserver(requestPosition);
   const steps = [];
+  const queuedStories = new WeakMap();
   const markers = new Map();
   const catalogClusters = new Map();
   let catalogLayout, catalogLayers;
@@ -86,6 +87,30 @@
     const own = step.case?.steps || [step];
     const next = !previewMode && chapterSteps.get(own.at(-1).shot.continueTo);
     return next ? own.concat(steps.slice(steps.indexOf(next))) : own;
+  }
+
+  function nextVoicedStory(step) {
+    if (!step.onBranch || !speech?.episodeReady(library.byStory.get(step.story.story_id)?.frames)) return;
+    const ending = step.case.steps.at(-1).shot;
+    if (!previewMode && ending.continueTo) return;
+    const next = library.ordered[step.story.order];
+    if (!next) return;
+    const voiced = id => speech.episodeReady(library.byStory.get(id)?.frames);
+    if (voiced(next.story_id)) return next.story_id;
+    if (next.chapter_id !== step.chapter.id) {
+      // A recorded handoff can name a follow-up in the next era when its first story has no full track.
+      return ending.relatedStories?.find(({id}) =>
+        library.byStory.get(id)?.chapter.id === next.chapter_id && voiced(id))?.id;
+    }
+  }
+
+  function queueNextStory(step) {
+    if (branch?.steps.at(-1) !== step) return;
+    const id = nextVoicedStory(step);
+    if (!id) return;
+    const following = {...branch, ...prepareStory(id)};
+    queuedStories.set(following.steps[0], following);
+    return following.steps;
   }
   const phaseOf = ({kind,shot}) =>
     kind === "guide" || shot.phase === "opening" || shot.phase === "context" ? "背景" :
@@ -264,8 +289,9 @@
       if (!onBranch || shot.originalOrder !== undefined) sheet.dataset.shot = String(onBranch ? original : order + 1);
       if (shot.heading) sheet.append(node("h3", "tour-frame-title", shot.heading));
       sheet.append(contextLabels(orientation));
-      if (onBranch && story.evidence !== "history") {
-        sheet.append(node("p","tour-caption",story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传"));
+      if (onBranch && (shot.evidenceLabel || story.evidence !== "history")) {
+        const label = shot.evidenceLabel || (story.evidence === "legend" ? "传说及其流传" : "文学作品及其流传");
+        sheet.append(node("p","tour-caption",label));
       }
       sheet.append(node("p", "tour-line", shot.outcome || shot.displayNarration || shot.narration));
       if (onBranch && shot.memory) {
@@ -284,6 +310,13 @@
         appendLiteraryReference(sheet, storyReferences.get(story.story_id));
         if (shot.nextTheme) controls.append(button(shot.nextTheme.label + " →", () => jump(themeSteps.get(shot.nextTheme.id))));
         controls.append(link(unit.readLabel || "阅读全文 →", readLink(story)));
+        if (onBranch && previewMode && !branch && current?.kind === "summary" && current.voiceKey !== "summary-stories") {
+          controls.append(button("返回概览并继续播放 →", () => {
+            const previous = leaveStory();
+            if (previous && speech?.recording(previous)) toggleSpeech(previous);
+          }));
+          sheet.querySelector(".tour-line").before(controls);
+        }
       }
     } else if (kind === "tradition") {
       const topics = node("div","tour-tradition-topics");
@@ -292,7 +325,9 @@
         const story = library.byStory.get(topic.id).story;
         const summary = node("summary", "", topic.title);
         summary.append(node("small","",topic.kind));
-        detail.append(summary,node("p","",topic.text),link("阅读全文 →",readLink(story)));
+        detail.append(summary,node("p","",topic.text),
+          button("打开地图讲解 →", () => openStory(topic.id)),
+          link("阅读全文 →",readLink(story)));
         topics.append(detail);
       }
       sheet.append(node("p","tour-step-meta","先秦 · 神话、传说与戏曲"),
@@ -425,6 +460,7 @@
       controls.append(button("听故事 · "+title,()=>openStory(id)));
     }
     if (order === 0) controls.append(link("展开这个时代 →","tour.html?era="+chapter.id));
+    if (controls.childElementCount) narration.before(controls);
   }
 
   const shortLabels = ["序章","先秦","秦汉","魏晋","隋唐五代","宋辽金元","明","清","民国","当代","尾声"];
@@ -1293,6 +1329,10 @@
     const materialAt = material && speaking ? visual.cueStart(material.timing,cues) : null;
     let materialPending = materialAt !== null;
     function showAfterCut() {
+      if (mapContextShot.nextTerritories) {
+        positionScene?.setTerritories(mapContextShot.nextTerritories);
+        requestPosition();
+      }
       const control = shot.controlChange;
       if (control) {
         positionScene?.showControlChange(control);
@@ -1583,6 +1623,20 @@
     else move(step);
   }
 
+  function prepareStory(id) {
+    const timeline = storyBranch(library, spine, id);
+    const fragment = document.createDocumentFragment();
+    const storySteps = appendReading(timeline.frames, fragment, true);
+    return {steps:storySteps, article:fragment.firstElementChild};
+  }
+
+  function mountStory(next) {
+    branch = next;
+    branchReading.replaceChildren(branch.article);
+    mainReading.hidden = true;
+    branchReading.hidden = false;
+  }
+
   function openStory(id, shotNumber) {
     const group = spine.forStory.get(id);
     if (!group) return;
@@ -1593,14 +1647,7 @@
     }
     const back = current || themeSteps.get(group.id) || steps[0];
     if (previewMode && !branch) speech?.remember(back);
-    const timeline = storyBranch(library, spine, id);
-    const fragment = document.createDocumentFragment();
-    const nextSteps = appendReading(timeline.frames, fragment, true);
-    branch = {steps:nextSteps, back, scrollY:current ? window.scrollY : null, parent:branch,
-      article:fragment.firstElementChild};
-    branchReading.replaceChildren(fragment);
-    mainReading.hidden = true;
-    branchReading.hidden = false;
+    mountStory({...prepareStory(id), back, scrollY:current ? window.scrollY : null, parent:branch});
     const entry = branch.steps.find(step => step.shot.originalOrder === shotNumber - 1) || branch.steps[0];
     move(entry);
   }
@@ -1616,6 +1663,7 @@
     if (continuous) reveal(returnStep);
     else move(returnStep);
     if (!destination && returnStep===back && scrollY!==null && !previewMode) window.scrollTo({top:scrollY,behavior:"instant"});
+    return returnStep;
   }
 
   function playTraditions() {
@@ -1749,7 +1797,8 @@
   const cityKey = previewMode ? "overview-cities" : "cities";
   let manualCities = preference(cityKey);
   function syncCityLabels(step) {
-    const defaultsOn = !previewMode || ["modern","epilogue"].includes(step?.chapter.id);
+    const earlyRegions = step?.shot.contextMap?.early;
+    const defaultsOn = (!previewMode && !earlyRegions) || ["modern","epilogue"].includes(step?.chapter.id);
     citySetting.checked = manualCities ? manualCities==="on" : defaultsOn;
     mapReference?.showCities(citySetting.checked);
   }
@@ -1783,11 +1832,12 @@
     const loading = speech.loading();
     const available = speech.recording(current);
     const original = current.onBranch && !speech.complete(current);
+    const next = available && !playing && nextVoicedStory(current);
     const elapsed = speech.elapsed(current);
     const continuing = !current.onBranch && elapsed > 0 && elapsed < available?.length - 12;
     listen.disabled = !playing && !available;
     listen.textContent = loading ? "加载声音…" : playing ? (current.onBranch ? "暂停讲解" : "暂停连播") :
-      !available ? "本镜配音待补" : current.onBranch ? (original ? "播放已有旁白" : "播放本故事") :
+      !available ? "本镜配音待补" : current.onBranch ? (next ? "连续听故事" : original ? "播放已有旁白" : "播放本故事") :
       continuing ? "继续连播" : "连续播放";
     listen.setAttribute("aria-pressed", String(playing));
     listen.toggleAttribute("data-loading", loading);
@@ -1798,7 +1848,8 @@
       const branchPlayer = Boolean(player.closest(".tour-branch"));
       player.textContent = active && loading ? "加载声音…" :
         active && playing ? (branchPlayer ? "暂停旁白" : "暂停连播") :
-        branchPlayer ? "播放旁白" : active && continuing ? "继续连播" :
+        active && !available ? "配音待补" :
+        branchPlayer ? (active && next ? "连续听故事" : "播放旁白") : active && continuing ? "继续连播" :
         player.closest('[data-role="tradition"]') ? "听五则短讲" : "连续播放";
       player.setAttribute("aria-pressed", String(active && playing));
     }
@@ -1807,11 +1858,24 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=chronology-modern","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=story-continuity","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
-          onFrame: step => branch && !step.onBranch ? leaveStory(step,true) : reveal(step),
+          onFrame: step => {
+            if (branch && !step.onBranch) {
+              leaveStory(step,true);
+              return;
+            }
+            const following = queuedStories.get(step);
+            if (following) {
+              queuedStories.delete(step);
+              mountStory(following);
+            }
+            reveal(step);
+            if (following) alignedScroll = window.scrollY;
+          },
+          onNext: queueNextStory,
           onComplete: list => {
             if (list===quickOpenings && quickMode && !branch) reveal(quickSteps.at(-1),false,true);
           },
@@ -1856,9 +1920,9 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=tour-epilogue"), import("./overview/spine.mjs?v=tour-epilogue"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=pre-qin-complete"), import("./overview/spine.mjs?v=tour-epilogue"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
-    import("./overview/guide-speech.mjs?v=chronology-controls"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
+    import("./overview/guide-speech.mjs?v=story-continuity"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
     import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=dachen-episode"),
     previewMode ? import("./overview/chronology-preview.mjs?v=chronology-modern") : null,

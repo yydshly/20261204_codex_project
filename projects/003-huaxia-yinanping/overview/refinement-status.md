@@ -4,23 +4,48 @@
 
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
-| 先秦 | 21 | 4 | 17 | 4 / 4 |
+| 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 3 | 26 | 3 / 3 |
 | 魏晋南北朝 | 17 | 3 | 14 | 3 / 3 |
-| 隋唐五代 | 26 | 6 | 20 | 4 / 4 |
+| 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 45 | 207 | 35 / 35 |
+| 合计 | 252 | 63 | 189 | 35 / 35 |
 
 ## 本批完成
+
+- [牛郎织女](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-niulang-zhinu) · 从《诗经·大东》的星名和劳役，讲到汉以后诗歌、七夕传说与昆明池石像。三幕。
+- [精卫填海](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jingwei) · 从《北山经》的发鸠山和女娃，讲到陶渊明的诗与长子精卫湖。三幕。
+- [夸父逐日](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-kuafu) · 并读《海外北经》《大荒北经》，再把地图转向湖南沅陵的地方讲述。三幕。
+- [廉颇与蔺相如](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-lianpo) · 从渑池赴会到邯郸负荆，再走大梁、寿春，交代郭开买通使者及后世《将相和》。四幕。
+- [屈原与楚地的诗歌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=qu-yuan-poetry) · 从秦楚格局与郢都讲到放逐、汨罗、《离骚》、贾谊和江畔端午。四幕。
+- [白起与长平](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-bai-qi) · 从上党易手、长平降卒被杀，讲到白起拒攻邯郸、被遣至杜邮，以及两地后世记忆。四幕。
+- [李冰与都江堰](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=perspective-dujiangyan) · 从蜀郡落图到岷江出山，演示分水流向，讲历代养护、1949年末请修和东汉石像。四幕。
+- [荆轲与易水送别](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=jing-ke-qin) · 从赵都失守接燕的处境，讲易水送别、入秦失败、燕退辽东与后世纪念，接秦汉篇。四幕。
+
+八篇共 29 幕，都有 MiniMax 旁白。古书场景、历史事件和后世纪念按各自的证据落图。
+
+- [豫让、侯嬴与朱亥](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v3-yurang-houying) · 从伍子胥篇接晋阳之围，分清智氏败亡与韩、赵、魏受封。再转至近两百年后的大梁、邺和邯郸，交代如姬取兵符、晋鄙奉命停军、魏楚援赵和士卒归养。八幕均有 MiniMax 旁白，篇末明确回拨到商鞅入秦的年代。
+- [孔子周游列国](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-confucius) · 从齐鲁转到孔子离鲁，沿卫、曹、宋、郑、陈几站讲同行见闻与借宿。并读《论语》与《史记》的陈蔡之困，再讲冉求促成归鲁和今日曲阜三孔。七幕均有 MiniMax 旁白，行路用虚线示意，断粮处未详。
+- [杞梁妻 · 从辞郊吊到孟姜女](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-spring-qi-liang-wife) · 从晋都转到齐都临淄和莒国，先讲袭莒与辞郊吊，再并读哭夫、城崩与敦煌写本，末幕定位博山传唱和山海关贞女祠。六幕均已补录 MiniMax，可由末幕进入孔子篇。
+- [赵氏孤儿 · 史书与戏台](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhao-orphan) · 从洛邑转到晋都新田，分幕讲《左传》随母在宫中、《赵世家》程婴等护孤、元杂剧改为亲子相代。侯马定位晋都，盂县藏山定位后世讲述。六幕均已补录 MiniMax。
+- [弦高犒秦师](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-xian-gao) · 秦军东行、同行商人报信和秦军西归分开落图。弦高辞赏据《淮南子·人间训》，奚施报信据《吕氏春秋·悔过》。六幕均已补录 MiniMax。
+- [召公护太子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-shao-gong) · 标丰镐、洛邑及厉王出奔的彘。围宅用王都约位，儿子下落未详，共和并列《史记》和清华简《系年》两种记载。六幕均已补录 MiniMax。
+- [禹鼎里的出征者](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-yu-ding-soldiers) · 沿丰镐、洛邑、南阳与汉淮方位读两件鼎。点阵按每点百名显示一千步卒，噩侯墓地用作地望线索。六幕均已补录 MiniMax。
+
+- [周昭王南征](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhou-zhaowang) · 从伯夷、叔齐接到西周王室与封国，从金文看随王伐荆，从汉水看昭王和随军将士的结局，另分一幕讲渡河与胶船两说，最后回到召陵会盟。蓝线使用 015 现代汉水河段，仅供地理参照。六幕均有 MiniMax 旁白。
+
+- [伯夷与叔齐](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-boyi-shuqi) · 从殷都转到孤竹一带，经投周、劝阻东征讲到采薇而死。地图并列首阳山的永济、偃师两种传统指认。五幕均有 MiniMax 配音，从全史概览先秦开篇可进入，篇末可回到原处接着播放。
 
 - [尾声 · 循迹至今](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?era=epilogue) · 从黄大年篇的长春地质宫接播，按年代回看六地，收束到全图八处寻迹点。尾声共五幕，独立于故事篇数统计。
 - [黄大年回到地质宫](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-huang-danian) · 映秀到长春、赴英国读博与工作、2009年全职回国、航空物探与跨学科协作、团队接续与地质宫两间房。
 
 ## 近期完成
+
+- [安西和北庭重新通报以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=garrison-tang-anxi-beiting) · 先前已完成专篇配音和地图讲解，现补进精修统计。
 
 - [汶川地震和映秀救援](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-yingxiu-rescue) · 从华坪到映秀，讲震中和断路、居民互救、徒步与舟艇接力、虞锦华和马元江先后获救，以及复课和纪念。
 
@@ -50,29 +75,6 @@
 ## 其他待精修故事
 
 下列篇目已有导览位置，按时代和记录的年份排列。
-
-<details>
-<summary>先秦 · 17 篇</summary>
-
-- [换了天下之后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-boyi-shuqi)
-- [周昭王没有回来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhou-zhaowang)
-- [星星之间那道水](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-niulang-zhinu)
-- [禹鼎记住一位领兵者](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-yu-ding-soldiers)
-- [太子躲进召公家](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-shao-gong)
-- [弦高留下说话](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-xian-gao)
-- [换来的孩子活下去以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhao-orphan)
-- [从杞梁妻坚持在家受吊](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-spring-qi-liang-wife)
-- [弟子饿得起不来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-confucius)
-- [豫让、侯嬴与朱亥](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v3-yurang-houying)
-- [海没有被填平](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jingwei)
-- [夸父没走到大泽](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-kuafu)
-- [廉颇曾背着荆条登门](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-lianpo)
-- [屈原与楚地的诗歌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=qu-yuan-poetry)
-- [去杜邮的只有被贬的白起](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-bai-qi)
-- [都江堰的第一道渠](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=perspective-dujiangyan)
-- [荆轲携地图入秦](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=jing-ke-qin)
-
-</details>
 
 <details>
 <summary>秦汉 · 26 篇</summary>
@@ -127,7 +129,7 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 20 篇</summary>
+<summary>隋唐五代 · 19 篇</summary>
 
 - [王勃把秋水留给洪州](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-wang-bo)
 - [送进宫的是一束好禾](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-li-yang)
@@ -138,7 +140,6 @@
 - [马嵬驿门外不肯上路的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei)
 - [席上饭菜已经端来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun)
 - [郭子仪随军收复两京](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-medieval-two-capitals)
-- [安西和北庭重新通报以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=garrison-tang-anxi-beiting)
 - [元稹把旧文留在白居易手边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-bai-yuan)
 - [柳宗元惦记刘禹锡的母亲](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-liu-liu-farewell)
 - [张议潮](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-zhang-yichao)

@@ -251,6 +251,7 @@ export function shangYangEpisode() {
       lead:"一件量器，留下变法前后的两道铭文。",
       stageBeats:[beat("old-measure","前344年","方升刻容量"),beat("new-inscription","前221年","加刻统一诏书")],
       nextTheme:{id:"emotion-v4-li-mu",label:"接着看李牧守赵地"},
+      relatedStories:[{id:"emotion-v4-jingwei",label:"沿时间线继续 · 精卫填海"}],
       spoken:[
         say("商鞅做的变法还留在秦国。看前三百四十四年的那件方升，器身上的旧字，记着当年定下的容量。","memory"),
         say("前二百二十一年，秦统一后，又有人把统一度量衡的诏书刻在方升底部。两道字留在了同一件量器上。","memory"),

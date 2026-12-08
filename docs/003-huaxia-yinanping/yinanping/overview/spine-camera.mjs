@@ -53,6 +53,9 @@ export function stageView({shot, scene, story, kind}, width, height) {
     focus[0] += rail / width * halfLon;
     if (sites.length > 1) focus[1] += 42 / height * halfLat;
   }
+  if (width < 550 && shot.mobileLensAnchor !== undefined) {
+    focus[1] -= span * (.5 - shot.mobileLensAnchor);
+  }
   return {focus, zoom:1, bounds:[
     focus[0] - halfLon, focus[1] - halfLat, focus[0] + halfLon, focus[1] + halfLat,
   ]};

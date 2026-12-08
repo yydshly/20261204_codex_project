@@ -148,23 +148,52 @@ def atmosphere(frame, duration, rng):
     return sound
 
 
+def even_out_pauses(recording):
+    window = at(10)
+    blocks = recording[:len(recording) // window * window].reshape(-1, window)
+    energy = np.sqrt(np.mean(blocks ** 2, axis=1))
+    peak = np.max(np.abs(blocks), axis=1)
+    audible = np.flatnonzero((energy > .007) | (peak > .027)) * window
+    if not len(audible):
+        return recording
+    # Measure brief windows so a stray quiet sample does not split a pause.
+    # Keep the edges of each phrase and crossfade only inside the silence.
+    parts = []
+    start = max(0, audible[0] - at(25))
+    fade = np.linspace(0, 1, at(8), dtype=np.float32)
+    for gap in np.flatnonzero(np.diff(audible) > at(265)):
+        end = audible[gap] + window + at(95)
+        start_next = audible[gap + 1] - at(95)
+        parts.append(recording[start:end - len(fade)])
+        parts.append(recording[end - len(fade):end] * (1 - fade) +
+                     recording[start_next:start_next + len(fade)] * fade)
+        start = start_next + len(fade)
+    parts.append(recording[start:audible[-1] + window + at(40)])
+    return np.concatenate(parts)
+
+
 def assemble(frame, recordings, rng):
-    continuous = frame.get("pacing") == "continuous"
-    start = 120 if continuous else 300
+    pacing = frame.get("pacing")
+    even = pacing == "even"
+    start = 85 if even else 120 if pacing == "continuous" else 300
+    pauses = {"quote": 205} if even else {"question": 680, "resolution": 460, "quote": 600}
+    sentence_pause = 145 if even else 360
     pieces = []
     for line in frame["lines"]:
-        if line["kind"] == "quote":
-            start += 230
+        if line["kind"] == "quote" and (not even or pieces):
+            start += 60 if even else 230
         spoken = recordings[(line["text"], pace(line))]
+        if even:
+            spoken = even_out_pauses(spoken)
         length = (len(spoken) * 1000 + RATE - 1) // RATE
         end = start + length
         pieces.append(({**line, "start": start, "end": end}, spoken))
-        pauses = {"question": 680, "resolution": 460, "quote": 600}
-        start = end + pauses.get(line["kind"], 360)
-    tail = 300 if frame["kind"] in ("thread", "closing", "epilogue") else 170
-    if continuous:
-        duration = max(frame["minimum"], pieces[-1][0]["end"] + 190)
+        start = end + pauses.get(line["kind"], sentence_pause)
+    if pacing in ("even", "continuous"):
+        tail = 240 if even else 190
+        duration = max(frame["minimum"], pieces[-1][0]["end"] + tail)
     else:
+        tail = 300 if frame["kind"] in ("thread", "closing", "epilogue") else 170
         duration = max(frame["minimum"], start + tail)
     sound = atmosphere(frame, duration, rng)
     for cue, wave in pieces:
@@ -173,8 +202,8 @@ def assemble(frame, recordings, rng):
     chunk = (np.clip(sound, -.98, .98) * 32767).astype("<i2").tobytes()
     metadata = {"key": frame["key"], "shot": frame["shot"], "length": duration,
                 "cues": [cue for cue, _ in pieces]}
-    if continuous:
-        metadata["pacing"] = frame["pacing"]
+    if pacing in ("even", "continuous"):
+        metadata["pacing"] = pacing
     return chunk, metadata
 
 
@@ -192,7 +221,7 @@ def matches(frame, previous):
     ]
 
 
-def chapter_track(chapter, recordings, build_dir, output, previous=None):
+def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
@@ -210,12 +239,20 @@ def chapter_track(chapter, recordings, build_dir, output, previous=None):
             reused[frame_key(frame)] = (samples[at(elapsed)*2:at(end)*2], frame)
             elapsed = end
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
-        for frame in chapter["frames"]:
+        plan = chapter["frames"]
+        for index, frame in enumerate(plan):
             old = reused.get(frame_key(frame))
             if old and matches(frame, old[1]):
                 chunk, metadata = old
             else:
                 chunk, metadata = assemble(frame, recordings, rng)
+            if episodes and (index == len(plan) - 1 or plan[index + 1]["key"] != frame["key"]):
+                # Older episodes reserved several seconds for the last map. Keep a short
+                # beat after the last word so the next story can play in the same track.
+                end = metadata["cues"][-1]["end"] + 270
+                if metadata["length"] > end:
+                    chunk = chunk[:at(end) * 2]
+                    metadata = {**metadata, "length": end}
             encoder.stdin.write(chunk)
             frames.append(metadata)
         encoder.stdin.close()
@@ -256,7 +293,7 @@ def main():
     parser.add_argument("--cache", type=Path)
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--chapter", help="Replace one existing overview chapter")
-    scope.add_argument("--story", help="Replace one story in the existing episode tracks")
+    scope.add_argument("--story", action="append", help="Replace a story. Repeat for stories in the same chapter")
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--batch", type=int, choices=range(2, 9), help="Group missing MiniMax cues per request")
     args = parser.parse_args()
@@ -287,10 +324,14 @@ def main():
         if args.chapter:
             plan = [part for part in plan if part["chapter"] == args.chapter]
         else:
-            plan = [part for part in plan if any(frame["key"] == args.story for frame in part["frames"])]
+            stories = set(args.story)
+            plan = [part for part in plan if any(frame["key"] in stories for frame in part["frames"])]
+            found = {frame["key"] for part in plan for frame in part["frames"]}
+            if not stories <= found:
+                parser.error("Unknown story: " + ", ".join(sorted(stories - found)))
             for part in plan:
                 keys = {frame_key(frame) for frame in previous_tracks.get(part["chapter"], {}).get("frames", [])}
-                part["frames"] = [frame for frame in part["frames"] if frame["key"] == args.story or frame_key(frame) in keys]
+                part["frames"] = [frame for frame in part["frames"] if frame["key"] in stories or frame_key(frame) in keys]
         if len(plan) != 1 or plan[0]["chapter"] not in previous_tracks:
             parser.error("Partial update did not identify one existing chapter")
     if args.cached_only:
@@ -310,7 +351,8 @@ def main():
             authorization = None if args.cached_only else config(args.env_file)
             args.cache.mkdir(parents=True, exist_ok=True)
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
-        rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output, previous_tracks.get(part["chapter"]))
+        rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output,
+                                                  previous_tracks.get(part["chapter"]), episodes=args.episodes)
                    for part in plan}
         tracks = list((previous_tracks | rebuilt).values())
     manifest = {"provider": provider, "model": model, "voice": voice,

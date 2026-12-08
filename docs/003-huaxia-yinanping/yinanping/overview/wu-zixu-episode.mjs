@@ -232,12 +232,12 @@ export function wuZixuEpisode() {
     shot({
       phase:"aftermath",heading:"吴人后来怎样记住他",when:"后世 · 今日苏州",area:"苏州胥门一带",
       lensPlaces:["xumen"],lensSpan:1.75,lead:"仍在苏州这一带，找后人留下的纪念。",
-      nextTheme:{id:"emotion-exp-shang-yang",label:"接着看秦国变法"},
+      relatedStories:[{id:"emotion-v3-yurang-houying",label:"接着看 · 豫让、侯嬴与朱亥"}],
       caption:"胥门是今天的寻迹点 · 史书没有留下当时江边祠址的坐标",
       stageBeats:[beat("wu-river-shrine","吴人为他立祠","见《史记》"),beat("wu-duanwu","苏州端午","今日仍有纪念")],
       spoken:[
         speak("《史记》记吴人在江边为伍子胥立祠。今天到苏州，还能在胥门一带找到他的名字。","memory"),
-        speak("苏州的端午习俗里，也有人纪念伍子胥。从吴越这段故事往后走，我们再去西边看秦国怎样变强。","memory"),
+        speak("苏州的端午习俗里，也有人纪念伍子胥。从吴越这段往后走，我们去看晋阳。那里原来只有一个晋国，后来分出了韩、赵、魏。","memory"),
       ],
       actions:[
         light("xumen",cue("吴人在江边",0)),

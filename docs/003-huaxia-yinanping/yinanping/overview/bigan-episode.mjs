@@ -1,3 +1,5 @@
+import {earlyPolities,highlightCore} from "./early-polities.mjs";
+
 export const biganId = "emotion-exp-bigan-boyi";
 
 // Yin and Fenghao use 015's site anchors. The Muye pin identifies a debated
@@ -50,6 +52,7 @@ function shot({phase,heading,when,area,eraLabel,spoken,lead,places=capitals,...v
     narration:spoken.filter(line=>line.kind!=="quote").map(line=>line.text).join(""),
     time:Math.max(6500,spoken.reduce((duration,line)=>duration+line.text.length*220+360,800)),
     ...visual,
+    ...(visual.map === "today" ? {} : earlyPolities(visual.map,{nextMap:visual.next_map})),
   };
 }
 
@@ -59,7 +62,7 @@ export function biganEpisode(quote) {
       phase:"opening",heading:"先找殷都和丰镐",when:"商末周初 · 前1046年前后",area:"安阳 · 关中",
       eraLabel:"商周之际",
       map:"late-shang",lensPlaces:["yin","fenghao"],lensSpan:4.8,physical_map:true,
-      caption:"晚商与先周 · 黄河流域两处都邑",
+      caption:"晚商与先周 · 色块示意核心区域",
       lead:"先找东边的殷都，再找西边的丰镐。",
       stageBeats:[
         beat("bigan-fenghao","西 · 丰镐","沣河两岸 · 今西安西南"),
@@ -72,9 +75,11 @@ export function biganEpisode(quote) {
         speak("商王室和周人兴起的关中，相隔数百公里。接下来，先看商王朝中的比干。"),
       ],
       actions:[
+        highlightCore(["late-shang-core"]),
         light(["yin"]),
         focus("yin","bigan-yin","fort","殷都 · 晚商王都","今河南安阳，洹河两岸",{},"geography"),
         light(["fenghao"],at("再往西看",3900)),
+        highlightCore(["early-zhou-core"],"再往西看",3900),
         focus("fenghao","bigan-fenghao","fort","丰镐 · 周人都邑","今陕西西安西南，沣河两岸",at("再往西看",3900),"geography"),
         guide("西边是周人兴起的地方，东边是晚商的王都。",at("相隔数百公里",8500,350)),
         {type:"note",text:"西 · 丰镐　东 · 殷都",...at("相隔数百公里",8500,350)},
@@ -104,6 +109,7 @@ export function biganEpisode(quote) {
         {type:"actor",symbol:"official",place:"yin",...at("比干是",0,700)},
         focus("yin","bigan-king","fort","帝辛 · 商王","后世也称商纣王",at("商王帝辛",2250,2200)),
         light(["fenghao"],at("西边的周日渐强盛",4000,1400)),
+        highlightCore(["early-zhou-core"],"西边的周日渐强盛",4000),
         guide("西边的周渐渐强起来，一些诸侯转而归周。",at("西边的周日渐强盛",4000,1400)),
         focus("yin","bigan-weizi","person","微子离开了朝廷","多次进谏，商王没有采纳",at("微子后来离开",7900),"blocked"),
       ],
@@ -140,8 +146,8 @@ export function biganEpisode(quote) {
     shot({
       phase:"aftermath",heading:"牧野之后，王室的重心转向丰镐",when:"约前1046年 · 商周易代",area:"丰镐 · 牧野（约位）",
       map:"late-shang",next_map:"zhou-west",cutCue:"图上换到西周",cutAfter:8250,
-      caption:"晚商底图为约前1200年例 · 箭头示东进方向",
-      afterCaption:"西周底图为约前950年例 · 色块概示各方核心范围",
+      caption:"晚商与先周核心 · 箭头示东进方向",
+      afterCaption:"约前950年例 · 西周王室和封国核心",
       lead:"从西边的丰镐沿虚线向东，看到牧野一带。",places:campaign,
       stageBeats:[
         beat("bigan-eastward","周师东进","大致方向"),
@@ -201,8 +207,8 @@ export function biganHandoff() {
     eraLabel:"西周、东周",
     map:"zhou-west",next_map:"zhou",cutCue:"东迁到洛邑",cutOffset:850,cutAfter:8500,
     lensPlaces:["fenghao","luoyi"],lensSpan:4.75,
-    caption:"拉回西周 · 丰镐与洛邑",
-    afterCaption:"后出的春秋格局图 · 箭头示意较早的王室东迁",
+    caption:"西周核心分布 · 丰镐与洛邑",
+    afterCaption:"春秋核心分布 · 东迁线路示意",
     lead:"回到时间主线，沿着王室东迁的方向看洛邑。",places:relocation,
     stageBeats:[
       beat("bigan-return-to-zhou","西周 · 丰镐","回到历史地图"),
