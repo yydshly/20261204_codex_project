@@ -40,6 +40,7 @@
 | [华夏兴衰更替](https://yydshly.github.io/20261204_codex_project/004-huaxia-transitions/) | 沿治国难题、政权交接和并立地图理解各方的选择。 |
 | [华夏对抗史 · 子项目 012](../012-huaxia-conflicts/) · [在线故事时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/conflicts/#stories) | 沿年代读对外战争、内战和并立政权的交锋，结合人物对读及地图核对地方易手、撤军与管辖。 |
 | [中国疆域变迁 · 子项目 015](../015-huaxia-geography/) · [在线疆域时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) | 在同一张东亚地图上对照历代政权范围、都城迁移、地方接管与界线。 |
+| [先秦时空图 · 子项目 017](../017-pre-qin-atlas/) · [在线导览](https://yydshly.github.io/20261204_codex_project/017-pre-qin-atlas/) | 用地图、字幕和语音讲解串联地理序章与先秦 145 站，可按章节收听和对照同期史事。 |
 | [技艺研究室](https://yydshly.github.io/20261204_codex_project/002-craft-timeline/craft/#timeline)、[天灾与治理](https://yydshly.github.io/20261204_codex_project/001-disaster-governance-timeline/) | 分别细读生产技艺、劳动分工和灾害应对，回到通史理解它们的社会背景。 |
 | [思想经纬](https://yydshly.github.io/20261204_codex_project/006-sixiang-timeline/#timeline) | 沿年代读思想的传承、制度实践与海外同期争论，补充通史中的思想背景。 |
 | [华夏文明创新与社会跃迁](https://yydshly.github.io/20261204_codex_project/007-huaxia-innovation-timeline/#timeline) | 从通史转入治水、工艺、教育与民生等创新专题，比较新做法怎样运转以及改变了谁的日常。 |

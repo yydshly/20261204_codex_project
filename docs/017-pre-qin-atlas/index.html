@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <meta name="description" content="从远古人群到前 221 年秦统一，沿 8 个时期、145 站追读聚落、河流与列国格局。MiniMax 普通话讲解同步驱动字幕、疆域标识、文物图片和大小地图。">
+  <link rel="canonical" href="https://yydshly.github.io/20261204_codex_project/017-pre-qin-atlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="先秦时空图 · 华夏纪事">
+  <meta property="og:description" content="从远古人群到前 221 年秦统一，沿 8 个时期、145 站追读聚落、河流与列国格局。MiniMax 普通话讲解同步驱动字幕、疆域标识、文物图片和大小地图。">
+  <meta property="og:url" content="https://yydshly.github.io/20261204_codex_project/017-pre-qin-atlas/">
+  <title>先秦时空图 · 华夏纪事</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../003-huaxia-yinanping/geography/basemap.js"></script>
+  <script defer src="../003-huaxia-yinanping/geography/territory-modern-reference.js"></script>
+  <script defer src="../003-huaxia-yinanping/geography/territory-shapes.js"></script>
+  <script defer src="../003-huaxia-yinanping/geography/territory-qin-shapes.js"></script>
+  <script defer src="../003-huaxia-yinanping/geography/territory-guide-transition-shapes.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="timeline.js"></script>
+  <script defer src="history-water-data.js"></script>
+  <script defer src="tour-data.js"></script>
+  <script defer src="prologue-data.js"></script>
+  <script defer src="river-geometry.js"></script>
+  <script defer src="water-motion.js"></script>
+  <script defer src="place-history.js"></script>
+  <script defer src="tour-audio.js"></script>
+  <script defer src="subtitle-times.js"></script>
+  <script defer src="captions.js"></script>
+  <script defer src="media-data.js"></script>
+  <script defer src="visual-data.js"></script>
+  <script defer src="history-water.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="visual.js"></script>
+  <script defer src="prologue.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8 20 12 8 19.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h13v15H7a2 2 0 0 1-2-2V4Zm0 13a2 2 0 0 1 2-2h11M9 8h5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13-1a6 6 0 0 1 0 8"/></symbol>
+  </svg>
+  <a class="skip" href="#timeline">跳到历史时间轴</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../005-huaxia-chronicle/index.html" aria-label="返回华夏纪事"><span class="brand-seal" aria-hidden="true">華</span><span>华夏纪事</span></a>
+      <nav aria-label="本站导航">
+        <a href="#timeline" aria-current="page">时空图</a>
+        <a href="#method">读图说明</a>
+        <button class="search-launch" id="search-open" type="button"><svg class="icon"><use href="#i-search"/></svg><span>搜索史事</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="site-title">
+      <div>
+        <p class="kicker"><svg class="icon"><use href="#i-map"/></svg>华夏历史地图</p>
+        <h1 id="site-title">先秦时空图</h1>
+        <p class="intro-copy">沿时间看人群怎样定居、古城在哪里兴起、诸侯又如何走向一统。</p>
+      </div>
+      <div class="intro-actions">
+        <div class="tour-start-actions">
+          <button class="tour-resume" id="tour-resume" type="button" hidden>继续上次导览</button>
+          <button class="tour-start" id="tour-start" type="button"><svg class="icon"><use href="#i-play"/></svg>从头播放全程导览</button>
+          <button class="tour-resume" id="prologue-open" type="button">疆域与河流导读</button>
+          <button class="tour-resume" id="story-scroll-start" type="button">从头滚动读</button>
+        </div>
+        <p class="tour-bookmark" id="tour-bookmark" hidden></p>
+        <p class="tour-meta" id="tour-meta">约 170 万年前至前 221 年</p>
+      </div>
+    </section>
+
+    <section class="map-prologue" id="map-prologue" aria-labelledby="prologue-title" hidden>
+      <header class="prologue-heading">
+        <div><p class="small-label">先秦时空图 · 地理序章</p><h2 id="prologue-title">疆域与河流</h2></div>
+        <button class="tour-resume" id="prologue-enter" type="button">进入时间线 <span aria-hidden="true">→</span></button>
+      </header>
+      <div class="prologue-body">
+        <div class="prologue-frame" id="prologue-frame" tabindex="0" aria-label="地理序章地图，使用方向键切换段落">
+          <svg id="prologue-map" role="img" aria-labelledby="prologue-map-label" xmlns="http://www.w3.org/2000/svg">
+            <title id="prologue-map-label">现代地理参照</title>
+          </svg>
+          <span class="prologue-north" aria-hidden="true">北 ↑</span>
+          <span class="prologue-reach" id="prologue-reach" hidden></span>
+          <div class="prologue-view" role="group" aria-label="河流地图范围">
+            <button id="prologue-full-map" type="button" aria-pressed="true">全图</button>
+            <button id="prologue-local-map" type="button" aria-pressed="false">局部</button>
+          </div>
+          <div class="prologue-legend" aria-hidden="true"><span>现代地形与概化河线</span><span id="prologue-outline-key">虚线 · 导览主要范围</span><span id="prologue-flow-key" hidden>箭头 · 顺流方向</span></div>
+          <p class="map-subtitle prologue-subtitle" id="prologue-caption" aria-live="off" hidden></p>
+          <button class="prologue-inset" id="prologue-inset" type="button" aria-label="全图小地图，切换到局部">
+            <svg id="prologue-inset-map" viewBox="0 0 160 92" aria-hidden="true"></svg>
+            <span class="prologue-inset-label" id="prologue-inset-label">全图 · 看局部</span>
+          </button>
+        </div>
+        <div class="prologue-reader">
+          <p class="small-label" id="prologue-position"></p>
+          <h3 id="prologue-stage-title"></h3>
+          <div class="prologue-routes" id="prologue-routes" hidden></div>
+          <div class="prologue-copy" id="prologue-copy"></div>
+          <details id="prologue-reference"><summary>地理资料来源</summary><ul id="prologue-source-list"></ul></details>
+        </div>
+      </div>
+      <nav class="prologue-stages" id="prologue-stages" aria-label="地理序章段落"></nav>
+      <div class="prologue-player">
+        <button class="tour-start" id="prologue-play" type="button">播放 MiniMax 讲解</button>
+        <input id="prologue-progress" type="range" aria-label="地理序章播放进度" min="0" value="0" step=".01" disabled>
+        <span class="prologue-time" id="prologue-time"></span>
+        <label class="playback-speed">倍速 <select id="prologue-speed" aria-label="地理序章播放倍速"></select></label>
+        <label class="layer-toggle"><input type="checkbox" id="prologue-subtitles" checked> 字幕</label>
+        <button class="tour-resume" id="prologue-prev" type="button">上一段</button>
+        <button class="tour-resume" id="prologue-next" type="button">下一段</button>
+      </div>
+      <audio id="prologue-audio" preload="metadata"></audio>
+      <p class="prologue-status" id="prologue-status" role="status" hidden></p>
+    </section>
+
+    <section class="chronology" aria-label="按主题查阅史事">
+      <div class="filter-row">
+        <span class="filter-label">按主题看</span>
+        <div class="filters" id="filters" aria-label="筛选主题"></div>
+      </div>
+    </section>
+
+    <div class="atlas" id="atlas">
+      <section class="tour-dock" id="tour-dock" aria-label="语音导览" hidden>
+        <div class="tour-transport" aria-label="导览播放控制">
+          <button id="tour-previous" type="button" aria-label="上一站" title="上一站"><svg class="icon"><use href="#i-back"/></svg></button>
+          <button id="tour-play" type="button" aria-label="暂停全程导览"><svg class="icon"><use id="tour-play-icon" href="#i-pause"/></svg></button>
+          <button id="tour-next" type="button" aria-label="下一站" title="下一站"><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="tour-progress">
+          <div><strong id="tour-position">全程导览</strong><span id="tour-elapsed"></span></div>
+          <progress id="tour-progress" aria-label="导览进度" max="1" value="0"></progress>
+          <p id="tour-date"></p>
+        </div>
+        <div class="tour-actions">
+          <button id="tour-next-chapter" type="button" hidden>播放下一章</button>
+          <button id="tour-exit" type="button">退出导览</button>
+        </div>
+      </section>
+      <section class="map-sheet" aria-labelledby="map-title">
+        <div class="map-heading">
+          <div>
+            <p class="small-label" id="map-period"></p>
+            <h2 id="map-title"><span id="map-overview-title"></span><span id="map-event-title"></span></h2>
+          </div>
+          <div class="map-layers" id="map-layers">
+            <label class="layer-toggle"><input type="checkbox" id="modern" checked> <span>现代参照</span></label>
+            <label class="layer-toggle"><input type="checkbox" id="regions" checked> <span>历史范围</span></label>
+            <label class="layer-toggle"><input type="checkbox" id="map-hints" checked> <span>图文提示</span></label>
+            <label class="layer-toggle"><input type="checkbox" id="show-subtitles" checked> <span>字幕</span></label>
+          </div>
+        </div>
+        <div class="display-stage">
+          <div class="map-frame" id="map-frame">
+            <svg id="map" aria-label="先秦史事交互地图" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="compass" id="map-compass" aria-hidden="true"><span>北</span><i></i></div>
+            <div class="map-controls" id="map-controls" aria-label="地图控制">
+              <button id="zoom-in" type="button" aria-label="放大" title="放大"><svg class="icon"><use href="#i-plus"/></svg></button>
+              <button id="zoom-out" type="button" aria-label="缩小" title="缩小"><svg class="icon"><use href="#i-minus"/></svg></button>
+              <button id="locate-event" type="button" aria-label="定位当前史事" title="定位当前史事"><svg class="icon"><use href="#i-pin"/></svg></button>
+              <button id="reset-map" type="button" aria-label="查看全图" title="查看全图"><svg class="icon"><use href="#i-reset"/></svg></button>
+            </div>
+            <nav id="map-era" class="map-era" aria-label="地图年代"></nav>
+            <button class="locator" id="locator" type="button" aria-label="全图小地图">
+              <svg id="locator-map" viewBox="0 0 152 92" aria-hidden="true"></svg>
+              <span id="locator-label">全图 · 点击查看</span>
+            </button>
+            <div class="map-caption" id="map-caption"><span class="map-scale" id="map-scale" aria-hidden="true"></span><span>现代水系与地形参照</span></div>
+            <p class="map-subtitle" id="map-subtitle" aria-live="off" hidden></p>
+            <button type="button" class="map-callout" id="map-callout" aria-controls="picture-detail" aria-expanded="false" hidden>
+              <span class="callout-thumb" id="callout-thumb" hidden>
+                <img id="callout-image" alt="">
+                <span id="callout-marks" aria-hidden="true" hidden></span>
+              </span>
+              <span class="callout-reference" id="callout-reference" aria-hidden="true" hidden></span>
+              <span class="callout-text">
+                <span class="callout-kind" id="callout-kind"></span>
+                <strong id="callout-title"></strong>
+                <span id="callout-note"></span>
+                <span id="callout-intro" hidden></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="history-water-note" id="history-water-note" hidden>
+          <strong id="history-water-name"></strong><span id="history-water-text"></span>
+          <a id="history-water-source" target="_blank" rel="noopener noreferrer" hidden>资料</a>
+        </div>
+        <div class="scene-guide" id="scene-guide">
+          <div class="scene-steps" aria-label="跳到讲解段落">
+            <button type="button" data-cue="0">找位置</button>
+            <button type="button" data-cue="1">看史实</button>
+            <button type="button" data-cue="2">看变化</button>
+            <button id="time-compare-toggle" type="button" aria-pressed="false" aria-controls="time-compare">同一时期</button>
+          </div>
+          <span id="scene-note"></span>
+          <div class="scene-actions">
+            <button id="map-play" type="button"><svg class="icon"><use id="map-play-icon" href="#i-play"/></svg><span id="map-play-label">播放本站</span></button>
+            <label class="playback-speed">
+              <span>倍速</span>
+              <select id="playback-speed" aria-label="讲解播放倍速">
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+                <option value="1.75">1.75×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+            <button id="story-scroll-toggle" type="button" aria-pressed="false" aria-controls="story-scroll">滚动读故事</button>
+            <button id="tour-from-here" type="button">从本站连播</button>
+            <div id="chapter-controls" class="chapter-controls">
+              <button id="chapter-tour" type="button" title="从本章第一站播放，到章末停止">只听本章 <small id="chapter-duration"></small></button>
+              <button id="chapter-from-here" type="button">从本站播到章末 <small id="chapter-remaining"></small></button>
+            </div>
+          </div>
+        </div>
+        <div id="story-scroll" class="story-scroll" aria-label="滚动读故事控制" hidden>
+          <button id="story-previous" type="button">上一段</button>
+          <div class="story-position">
+            <strong id="story-position" aria-live="polite"></strong>
+            <span id="story-scroll-help">地图内下滚继续，上滚回看</span>
+          </div>
+          <button id="story-next" type="button">下一段</button>
+        </div>
+        <div class="map-legend" id="map-legend" aria-label="地图图例">
+          <span><i class="legend-current"></i>当前史事</span>
+          <span id="modern-legend"><i class="legend-modern"></i>现代陆地轮廓</span>
+          <span><i class="legend-region"></i><span id="region-legend">历史活动区示意</span></span>
+          <span id="route-legend"><i class="legend-route"></i><span id="route-label">历史方向或联系</span></span>
+          <span id="compare-legend" hidden><i class="legend-compare"></i>对照地点</span>
+          <span id="time-legend" hidden><i class="legend-time"></i>同期对照</span>
+        </div>
+        <ul id="area-key" class="area-key" aria-label="当前地图上的区域颜色" hidden></ul>
+        <nav id="wu-yue-story" class="wu-yue-story" aria-label="吴越沿革" hidden></nav>
+        <section class="time-compare" id="time-compare" aria-labelledby="time-compare-title" hidden>
+          <div class="time-compare-head">
+            <div>
+              <h3 id="time-compare-title">同一时期的史事</h3>
+              <p id="time-window"></p>
+            </div>
+            <button id="time-compare-close" type="button">关闭对照</button>
+          </div>
+          <div class="time-compare-base">
+            <span>对照基准</span>
+            <button id="time-base" type="button"></button>
+            <button id="time-rebase" type="button" hidden>以本站为基准</button>
+          </div>
+          <label id="time-phase-control" hidden>选择遗址阶段 <select id="time-phase"></select></label>
+          <p id="time-compare-count" role="status"></p>
+          <ul class="time-results" id="time-compare-list"></ul>
+          <details id="time-uncertain" hidden>
+            <summary id="time-uncertain-summary"></summary>
+            <p>这些站点仅有可能与该时段重合，可手动勾选作为参照。</p>
+            <ul class="time-results" id="time-uncertain-list"></ul>
+          </details>
+        </section>
+      </section>
+      <aside class="reader" aria-labelledby="event-title">
+        <details class="era-index" id="timeline" open>
+          <summary class="era-index-head">
+            <span class="era-summary">
+              <span id="timeline-title" role="heading" aria-level="2">先秦时间轴</span>
+              <span class="era-context"><span>当前所属</span><strong id="era-context"></strong></span>
+            </span>
+            <span id="era-position"></span>
+            <svg class="icon chevron"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="era-rail" id="stages" aria-label="选择先秦时期"></div>
+        </details>
+        <div class="event-copy event-head">
+          <div class="event-meta">
+            <span class="event-date"><svg class="icon"><use href="#i-clock"/></svg><span id="event-date"></span></span>
+            <span class="badge" id="event-proof"></span>
+          </div>
+          <p id="event-date-source" class="small-label" hidden></p>
+          <h2 id="event-title" aria-live="polite"></h2>
+          <div class="context-tags">
+            <span class="location"><svg class="icon"><use href="#i-pin"/></svg><span id="event-place"></span></span>
+            <span class="context-topic" id="event-topic"></span>
+          </div>
+          <p id="event-summary" class="summary"></p>
+          <p id="event-reading-note" class="summary" hidden></p>
+        </div>
+        <div class="player">
+          <button id="play" class="play-button" type="button" aria-label="播放普通话讲解"><svg class="icon"><use id="play-icon" href="#i-play"/></svg></button>
+          <div class="player-body">
+            <div class="player-heading"><strong>普通话讲解 <span class="voice-credit">MiniMax</span></strong><label class="autoplay" id="continuous-control"><input id="continuous" type="checkbox"> 顺序连播</label></div>
+            <div class="progress-row">
+              <input id="audio-progress" type="range" aria-label="讲解进度" min="0" max="1" step="0.1" value="0" disabled>
+              <span id="player-time">0:00</span>
+            </div>
+            <p id="audio-status" role="status" hidden></p>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+        </div>
+        <section class="event-copy event-clues" aria-labelledby="clue-title">
+          <h3 id="clue-title">本节线索</h3>
+          <ul id="event-clue-list"></ul>
+        </section>
+        <section class="event-copy place-history" id="place-history" aria-labelledby="place-history-title">
+          <p class="small-label">这里的历史</p>
+          <h3 id="place-history-title"></h3>
+          <p id="place-history-summary"></p>
+          <ul id="place-history-stops"></ul>
+        </section>
+        <details class="picture-detail event-copy" id="picture-detail">
+          <summary id="picture-detail-summary"><svg class="icon"><use href="#i-map"/></svg><span>图文资料</span><svg class="icon chevron"><use href="#i-chevron"/></svg></summary>
+          <div class="picture-select" id="picture-select" aria-label="选择查看的画面"></div>
+          <h3 id="picture-title"></h3>
+          <div class="picture-detail-media">
+            <figure id="photo-window" hidden>
+              <div class="photo-plate" id="photo-plate">
+                <img id="photo-image" alt="">
+                <span id="photo-marks" aria-hidden="true"></span>
+              </div>
+            </figure>
+            <div class="diagram" id="picture-diagram" hidden></div>
+          </div>
+          <p class="picture-kind" id="picture-kind"></p>
+          <p id="picture-note"></p>
+          <div class="picture-links">
+            <a id="photo-expand" target="_blank" rel="noopener noreferrer" hidden>查看大图</a>
+            <a id="photo-source" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a id="photo-original" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a id="photo-license" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </details>
+        <details class="tour-transcript" id="tour-transcript">
+          <summary>本节点导览词</summary>
+          <ol id="tour-lines"></ol>
+        </details>
+        <div class="event-copy event-context">
+          <div class="change">
+            <h3>发生了什么变化</h3>
+            <p id="event-change"></p>
+          </div>
+          <details id="event-comparisons" hidden>
+            <summary><svg class="icon"><use href="#i-map"/></svg><span>相关史事</span><svg class="icon chevron"><use href="#i-chevron"/></svg></summary>
+            <ul id="comparison-list"></ul>
+          </details>
+          <details id="event-evidence">
+            <summary><svg class="icon"><use href="#i-book"/></svg><span>查阅史料</span><svg class="icon chevron"><use href="#i-chevron"/></svg></summary>
+            <ul id="event-sources"></ul>
+          </details>
+        </div>
+        <div class="reader-nav" aria-label="按时间切换史事">
+          <button id="prev" type="button"><svg class="icon"><use href="#i-back"/></svg>上一节点</button>
+          <span id="event-position"></span>
+          <button id="next" type="button">下一节点<svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="period-events" aria-labelledby="cluster-title">
+      <div class="section-top">
+        <h2 id="cluster-title"></h2>
+        <span id="cluster-count"></span>
+      </div>
+      <p class="cluster-intro" id="cluster-intro"></p>
+      <ol class="event-list" id="event-list"></ol>
+    </section>
+
+    <details class="method" id="method">
+      <summary><span>读图说明与资料</span><svg class="icon"><use href="#i-chevron"/></svg></summary>
+      <div class="method-body">
+        <p><strong>时间</strong>　按节点的代表年代排序，「同一时期」按独立记录的年代范围匹配。远古人群章使用距今纪年。自农耕章起，已具备日历年代依据的节点用公元前纪年。部分早期遗址以常用约数对齐时间轴，原资料的距今表达可在卡片上查阅。春秋、战国采用前 770—前 476、前 475—前 221 年的分期。</p>
+        <p><strong>空间</strong>　底图提供现代水系、海岸和陆地轮廓参照。虚线色块示意发现地、活动范围或区域中心，色块中心可用于定位活动范围。实线色块使用有出处的疆域复原，图例显示参照年代。路线和连线示意方向、引水关系或都邑方位。</p>
+        <p><strong>证据</strong>　节点标注考古实证、传世记载、考古与文献、解释有争议或传说文本。每条都可展开查阅来源。现收录跨各时期的代表性变化。</p>
+        <p><strong>图像</strong>　讲解时，地图地点旁的小卡片随语音显示照片或线索。点开卡片可以看原图、图解和来源。复制品、遗址现状和后世图像各自标明。网页图片以缩放后的 WebP 展示，按原图授权使用。</p>
+        <p><strong>底图</strong>　沿用《中国疆域变迁》的 Mapzen Terrarium 地形、Natural Earth 参照轮廓和历史疆域资料。约前 460 年与前 400 年复原取自 Cliopatria v0.2.1（CC BY 4.0）。约前 250 年采用 Ian Remsen 的 CC0 战国图，前 221 年的统一主体范围为站内对照复原。</p>
+        <p><a href="../003-huaxia-yinanping/geography/territory-data.md">历史疆域图层出处</a> · <a href="https://commons.wikimedia.org/wiki/File:Warring_States_c._250_BC.svg">战国底图</a> · <a href="https://github.com/Seshat-Global-History-Databank/cliopatria/releases/tag/v0.2.1">Cliopatria 数据</a></p>
+        <ul id="references"></ul>
+      </div>
+    </details>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-row"><span>先秦时空图 · 华夏纪事</span><a href="../index.html#project-017">研究库索引</a></div></footer>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-heading">
+      <h2 id="search-title">搜索史事</h2>
+      <button id="search-close" type="button" aria-label="关闭搜索"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <label for="search-field" class="sr-only">按史事、地名、年代搜索</label>
+    <input type="search" id="search-field" placeholder="试试 良渚、秦、前 260 年" autocomplete="off">
+    <p id="search-count" role="status"></p>
+    <ul id="search-results"></ul>
+  </dialog>
+  <noscript><p class="wrap">此互动地图需要开启 JavaScript。</p></noscript>
+</body>
+</html>
