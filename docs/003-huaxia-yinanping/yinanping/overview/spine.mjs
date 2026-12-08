@@ -40,7 +40,7 @@ import {biganHandoff,biganId} from "./bigan-episode.mjs";
 import {wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangId} from "./shang-yang-episode.mjs";
 import {liMuId} from "./li-mu-episode.mjs";
-import {qinLetterId} from "./qin-letter-episode.mjs";
+import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=shaqiu";
 import {suiyangId} from "./anshi-cities-episode.mjs";
 import {xuanzangId} from "./xuanzang-episode.mjs";
 import {liuYuId} from "./liu-yu-episode.mjs";
@@ -183,7 +183,9 @@ export function buildSpine(library) {
       const handoff={...overview,map:group.maps.at(-1),next_map:null,caption:"",narration:group.narrative.outcome,memory,
         people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
-      group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[feature.frames.at(-1).shot]:hexi?
+      const chronologicalEnd=feature.frames.at(-1).shot;
+      const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) : chronologicalEnd;
+      group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       const nextStories={
         [luoyangId]:[liYuId],[yangYeId]:[chanzhouId],[fanEstateId]:[zhengXiaId],[wenTianxiangId]:[huangDaopoId],[zhangGuimeiId]:[yingxiuId,huangDanianId],

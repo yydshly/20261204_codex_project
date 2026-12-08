@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-treachery-zhao-gao":["opening","action","action","action","action","aftermath"],
   "emotion-v4-boyi-shuqi":["opening","action","action","aftermath","aftermath"],
   "emotion-v4-zhou-zhaowang":["opening","action","action","aftermath","aftermath","aftermath"],
   "emotion-v4-yu-ding-soldiers":["opening","action","action","action","aftermath","aftermath"],
