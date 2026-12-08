@@ -81,6 +81,7 @@ import {lanlingEpisode,lanlingId,lanlingTitle} from "./lanling-episode.mjs";
 import {wangBoEpisode,wangBoId,wangBoTitle} from "./wang-bo-episode.mjs";
 import {tianbaoReportsEpisode,tianbaoReportsId,tianbaoReportsTitle} from "./tianbao-reports-episode.mjs";
 import {jianzhenEpisode,jianzhenId,jianzhenTitle} from "./jianzhen-episode.mjs";
+import {liangSongPoetsEpisode,liangSongPoetsId,liangSongPoetsTitle} from "./li-bai-gao-shi-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -207,6 +208,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===wangBoId)return wangBoEpisode(story.quote);
   if(story.story_id===tianbaoReportsId)return tianbaoReportsEpisode(story.quote);
   if(story.story_id===jianzhenId)return jianzhenEpisode(story.quote);
+  if(story.story_id===liangSongPoetsId)return liangSongPoetsEpisode(story.quote);
   if(story.story_id===suiyangId)return suiyangEpisode();
   if(story.story_id===changshanId)return changshanEpisode();
   if(story.story_id===luoyangId)return luoyangEpisode();
@@ -333,6 +335,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [wangBoId]:wangBoTitle,
         [tianbaoReportsId]:tianbaoReportsTitle,
         [jianzhenId]:jianzhenTitle,
+        [liangSongPoetsId]:liangSongPoetsTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

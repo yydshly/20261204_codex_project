@@ -15,15 +15,17 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 10 | 16 | 4 / 4 |
+| 隋唐五代 | 26 | 11 | 15 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 85 | 167 | 35 / 35 |
+| 合计 | 252 | 86 | 166 | 35 / 35 |
 
 ## 本批完成
+
+- [李白、高适与杜甫 · 梁宋一别](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-libai-gaoshi) · 从奈良回溯到天宝初年，辨认洛阳、汴州、宋州和单父，再沿三色线路展开三人分开后的去向。地图区分唐、燕与永王所部，展现高适守潼关与赴安州、李白入幕与被判流放、杜甫一家避乱与赴凤翔。九幕 MiniMax。梁宋同游的系年、夜郎行程和电影演绎各作标明。[杜甫《遣怀》《昔游》](https://zh.wikisource.org/zh-hans/全唐詩/卷222) [《旧唐书·高适传》](https://zh.wikisource.org/zh-hans/舊唐書/卷111#高适)
 
 - [鉴真东渡 · 从扬州到奈良](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-jianzhen) · 接扬州大明寺邀约，讲清先后五次受阻、荣叡病逝和普照与思讬再同行。第六次区分黄泗浦装船、第二船经冲绳和屋久岛、萨摩登岸、延庆接引、东大寺授戒与唐招提寺。海上虚线只指史料节点，旧历与西历分别注明。十幕 MiniMax，与天宝奏报篇同轨接播。[《唐大和上东征传》](https://zh.wikisource.org/wiki/唐大和上東征傳)
 
@@ -147,9 +149,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 16 篇</summary>
+<summary>隋唐五代 · 15 篇</summary>
 
-- [他们曾一起登吹台](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-libai-gaoshi)
 - [自家的茅屋被风掀开](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-du-fu)
 - [潼关军中宣敕时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gao-feng-tongguan)
 - [马嵬驿门外不肯上路的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei)

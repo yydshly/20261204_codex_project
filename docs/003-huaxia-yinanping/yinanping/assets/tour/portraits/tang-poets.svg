@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 192" width="768" height="192">
+  <defs>
+    <g id="gown" stroke="#4c3929" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#c6a373" d="M64 170q-11 5-22 1l2-11h21m42 10q-13 5-24 1l3-11h20z"/>
+      <path fill="currentColor" d="M77 64q22 5 34 33l10 62q-38 10-75-1l5-32-12-9 18-32q8-13 20-21z"/>
+      <path fill="#dab67c" d="M73 65q21 10 28 28l-14 25-8-4 13-22q-10-13-25-19zm32 58 4 28-10 2-2-20zm-48-9 14 11-4 5-17-11z"/>
+      <path fill="#46382d" d="M77 65v-11q-10-7-10-23 0-15 20-18 17-2 25 14l2 7 6 6-5 5-1 8-16 6-2 10z"/>
+      <path fill="none" stroke="#e4c59b" stroke-width="1.8" d="M52 154q27 7 60 0m-58-13 8-7m25 18 5-20m-14-9-4 22"/>
+    </g>
+  </defs>
+  <g><use href="#gown" color="#365f66"/><path fill="#283a3c" d="M64 28q8-22 30-24 21 2 26 22l-18-5-37 13-22-2z"/><path fill="#d6bc83" stroke="#604935" stroke-width="2.5" d="M104 106q11-13 24-11l14 18-8 9-23-2z"/><path stroke="#8e6941" stroke-width="2" d="m117 104 14 11"/><path fill="#315b64" d="M68 30q-14 11-28 18 17-4 22-1L48 62q17-8 30-21z"/></g>
+  <g transform="translate(192)"><use href="#gown" color="#89704c"/><path fill="#594734" d="M63 30q5-18 28-21l21 8 6 16-19-5-33 9z"/><path fill="#eee0b1" stroke="#5b4531" stroke-width="2.5" d="M103 102q15-1 26 8v15q-15-10-26-5z"/><path stroke="#9f794e" stroke-width="1.7" d="m108 110 16 6m-14 0 15 5"/><path d="M49 118l1 37" stroke="#543f2e" stroke-width="2"/></g>
+  <g transform="translate(384)"><use href="#gown" color="#8b4836"/><path fill="#483a32" d="M62 31l6-22 24-4 17 12 9 14-28-4-27 9-20-2z"/><path d="M107 108 136 92m-20 10 21-5" stroke="#4e3929" stroke-width="3"/><path fill="#7d6544" stroke="#4e3929" stroke-width="2" d="M98 125l12-4 19 21-10 8z"/></g>
+  <g transform="translate(576)"><use href="#gown" color="#696453"/><path fill="#41372d" d="M64 30q3-19 20-23 17-2 24 11l10 12-37-1-22 6z"/><path fill="#e2c790" stroke="#4e3929" stroke-width="2.5" d="M95 103h39v19H95z"/><path stroke="#947950" stroke-width="2" d="M100 110h28m-28 5h22"/></g>
+</svg>
