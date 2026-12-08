@@ -21,6 +21,6 @@ export const jianzhenCharacterArt = {
 
 export const tangPoetArt = {
   src:"assets/tour/portraits/tang-poets.svg",cellSize:192,columns:4,
-  roles:["li-bai","du-fu","gao-shi","editor"],
+  roles:["li-bai","du-fu","gao-shi","editor","relative","governor"],
   caption:"人物图形示意",
 };

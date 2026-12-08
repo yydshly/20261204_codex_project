@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-exp-du-fu":["opening","context","action","action","action","action","aftermath","aftermath","aftermath"],
   "emotion-sent-libai-gaoshi":["opening","context","action","action","action","action","action","aftermath","aftermath"],
   "emotion-fl-jianzhen":["opening","context","action","action","action","action","action","action","aftermath","aftermath"],
   "emotion-treachery-li-yang":["opening","context","action","action","action","action","action","aftermath","aftermath"],

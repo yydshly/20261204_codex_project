@@ -15,15 +15,17 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 11 | 15 | 4 / 4 |
+| 隋唐五代 | 26 | 12 | 14 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 86 | 166 | 35 / 35 |
+| 合计 | 252 | 87 | 165 | 35 / 35 |
 
 ## 本批完成
+
+- [杜甫与成都草堂 · 给一家人找个住处](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-du-fu) · 接常山睢阳后的战局，经华州、秦州、同谷与剑门到成都。分开讲王十五司马送来营建费用和严武后来照应。茅屋随原诗依次呈现建屋、风卷茅草、屋漏夜雨，再读原声。晚年顺江出峡、走到湖湘，离蜀与严武去世先后、杜甫去世地点保留异说。九幕 MiniMax。[《杜诗详注》卷九](https://wk.100ke.info/zh-hans/杜詩詳註_(四庫全書本)/卷09) [成都杜甫草堂博物馆](https://www.cddfct.cn/)
 
 - [李白、高适与杜甫 · 梁宋一别](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-libai-gaoshi) · 从奈良回溯到天宝初年，辨认洛阳、汴州、宋州和单父，再沿三色线路展开三人分开后的去向。地图区分唐、燕与永王所部，展现高适守潼关与赴安州、李白入幕与被判流放、杜甫一家避乱与赴凤翔。九幕 MiniMax。梁宋同游的系年、夜郎行程和电影演绎各作标明。[杜甫《遣怀》《昔游》](https://zh.wikisource.org/zh-hans/全唐詩/卷222) [《旧唐书·高适传》](https://zh.wikisource.org/zh-hans/舊唐書/卷111#高适)
 
@@ -149,9 +151,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 15 篇</summary>
+<summary>隋唐五代 · 14 篇</summary>
 
-- [自家的茅屋被风掀开](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-du-fu)
 - [潼关军中宣敕时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gao-feng-tongguan)
 - [马嵬驿门外不肯上路的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei)
 - [席上饭菜已经端来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun)
