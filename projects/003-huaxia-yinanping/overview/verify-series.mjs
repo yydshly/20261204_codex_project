@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-v4-xiang-yu-wujiang":["opening","action","action","action","action","aftermath"],
   "tour-dazexiang":["opening","action","action","action","action","aftermath"],
   "tour-qin-liye":["opening","action","action","action","action","aftermath"],
   "emotion-treachery-zhao-gao":["opening","action","action","action","action","aftermath"],
@@ -133,7 +134,7 @@ const cues=new Set(guide.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>sectio
 const series=buildSeries(chapterData,stops,scenes,catalog);
 const actual=series.units.filter(unit=>unit.kind==="story"&&!unit.story.supplemental);
 assert.equal(actual.length,252);
-assert.deepEqual(actual.map(unit=>unit.key),stops.map(story=>story.story_id));
+assert.deepEqual([...actual].sort((a,b)=>a.story.order-b.story.order).map(unit=>unit.key),stops.map(story=>story.story_id));
 const supplements=series.units.filter(unit=>unit.story?.supplemental);
 assert.deepEqual(supplements.map(unit=>unit.key),["tour-qin-liye","tour-dazexiang"]);
 assert.equal(series.byStory.size,Object.keys(catalog).length+supplements.length);

@@ -449,6 +449,7 @@ assert.deepEqual(paths(returnToGuanzhong),[["nanzheng","chencang"],["chencang","
 assert(paths(pengcheng).some(path=>path[0]==="qi"&&path.at(-1)==="pengcheng"));
 assert.equal(stalemate.map,"chu-han-rivalry");
 assert(gaixia.actions.some(action=>action.rings?.includes("gaixia")));
+assert.equal(gaixia.relatedStories[0].id,"emotion-v4-xiang-yu-wujiang");
 assert.equal(hanFounded.next_map,"western-han-founded");
 const shaqiuEnd=episodeAudio.shots.get(voiceKey(shaqiuId,shaqiu.at(-1).order));
 const chuHanStart=episodeAudio.shots.get(voiceKey(chuHanId,0));
@@ -492,6 +493,37 @@ for(const {shot,order} of chuHan){
     }
   }
   if(shot.cutCue)assert(recorded.cues.some(line=>line.text.includes(shot.cutCue)),shot.cutCue);
+}
+
+const wujiangId="emotion-v4-xiang-yu-wujiang";
+const wujiangFrames=storyBranch(library,spine,wujiangId).frames;
+{
+  const [siege,flight,eastCity,boat,dispute,memory]=wujiangFrames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(chuHanId).story_id,wujiangId);
+  assert.equal(hanFounded.relatedStories[0].id,wujiangId);
+  const last=episodeAudio.shots.get(voiceKey(chuHanId,chuHan.at(-1).order));
+  const first=episodeAudio.shots.get(voiceKey(wujiangId,0));
+  assert(last.track===first.track&&last.start+last.length===first.start);
+  assert(siege.actions.some(action=>action.rings?.includes("gaixia")));
+  assert.deepEqual(flight.actions.flatMap(action=>action.paths||[]),[["gaixia","huai"],["huai","yinling"]]);
+  assert.deepEqual(eastCity.actions.flatMap(action=>action.paths||[]),[["yinling","eastCity"]]);
+  assert(boat.actions.some(action=>action.type==="actor"&&action.symbol==="boat"));
+  assert(boat.actions.some(action=>action.type==="river-feature"&&action.river==="Yangtze"));
+  assert(boat.spoken.some(line=>line.kind==="quote"&&line.text===library.byStory.get(wujiangId).story.quote.text));
+  assert(dispute.actions.some(action=>action.type==="bearing"&&!action.traveler&&action.approximate));
+  assert(memory.map==="today"&&memory.actions.some(action=>action.title?.includes("后世演绎")));
+  for(const {shot,order} of wujiangFrames){
+    const recording=episodeAudio.shots.get(voiceKey(wujiangId,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(({text})=>text.includes(phrase)),phrase);
+      }
+      for(const place of [action.place,...(action.places||[]),...(action.paths||[]).flat()].filter(Boolean)){
+        assert(shot.scene.places[place],place);
+      }
+    }
+  }
 }
 
 const suWuGroup=spine.forStory.get(suWuLiLingId);
