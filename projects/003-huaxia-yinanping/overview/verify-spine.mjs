@@ -1106,6 +1106,37 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   }
 }
 
+{
+  const id="emotion-treachery-li-yang";
+  const previous="emotion-sent-wang-bo";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,advice,harvest,commands,visit,warning,advance,memory,handoff]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-fl-jianzhen");
+  const before=episodeAudio.shots.get(voiceKey(previous,storyBranch(library,spine,previous).frames.at(-1).order));
+  const after=episodeAudio.shots.get(voiceKey(id,0));
+  assert(before.track===after.track && before.start+before.length===after.start,id);
+  assert.equal(opening.contextMap.references[0].shape.year,754);
+  assert(advice.actions.some(action=>action.paths?.[0].join()==="changan,jingzhou"));
+  assert.equal(harvest.storyStrip.steps.length,3);
+  assert.deepEqual(commands.actions.filter(action=>action.owner==="commands").map(action=>action.place),["taiyuan","fanyang","pinglu"]);
+  assert(visit.actions.some(action=>action.type==="float" && action.cue===catalog[id].quote.text));
+  assert.deepEqual(warning.actions.filter(action=>action.traveler==="letter").map(action=>action.paths[0].join()),["taiyuan,huaqing","eastfort,huaqing"]);
+  assert(advance.actions.some(action=>action.owner==="yan" && action.place==="luoyang"));
+  assert(memory.actions.some(action=>action.place==="changshan" && action.symbol==="letter"));
+  assert.equal(handoff.relatedStories[0].id,"emotion-fl-jianzhen");
+  assert(readFileSync(new URL(opening.characterArt.src,site)).length>1000);
+  for(const {order,shot} of frames){
+    const record=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until].filter(Boolean)) assert(record.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.paths) assert(action.approximate && action.arrow && action.paths.flat().every(site=>actionPlaceExists(shot,action,site)),action.direction);
+      if(action.type==="character") assert(shot.characterArt.roles.includes(action.role),action.name);
+    }
+  }
+}
+
 const boyiId="emotion-v4-boyi-shuqi";
 const boyi=storyBranch(library,spine,boyiId).frames;
 assert.equal(spine.forStory.get(boyiId).id,biganId);
