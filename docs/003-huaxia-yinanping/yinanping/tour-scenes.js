@@ -168,7 +168,8 @@
       "url(#" + ({march:"tour-march-arrow",planned:"tour-march-arrow",dispatch:"tour-march-arrow",
         supply:"tour-return-arrow",envoy:"tour-return-arrow",survivors:"tour-survivors-arrow",
         "cao-support":"tour-march-arrow","shu-move":"tour-shu-arrow","civilian":"tour-civilian-arrow",
-        "pan-yellow":"tour-pan-yellow-arrow","pan-huai":"tour-pan-huai-arrow","pan-canal":"tour-pan-canal-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        "pan-yellow":"tour-pan-yellow-arrow","pan-huai":"tour-pan-huai-arrow","pan-canal":"tour-pan-canal-arrow",
+        crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -212,7 +213,7 @@
     const text = svg(chip,"text",{class:"tour-direction-text",x:27,y:16});
     text.textContent = action.direction;
     animate(chip,[{opacity:0},{opacity:1}],{duration:350,fill:"backwards"},signal);
-    return (project,available,height,occupied) => {
+    return (project,available,height,occupied,_topInset,_bottomInset,canvasWidth=available) => {
       if (parent.dataset.retired==="true") return;
       const points = path.map(project);
       const [startX,startY] = points[0];
@@ -226,9 +227,10 @@
       const width = Math.ceil(labelWidth(text))+34;
       let placement;
       let anchor;
+      const anchorLimit = action.water ? canvasWidth : available;
       for (const point of possible) {
         const {x,y} = point;
-        if (x < 10 || x >= available-9 || y < 22 || y >= height-45) continue;
+        if (x < 10 || x >= anchorLimit-9 || y < 22 || y >= height-45) continue;
         const candidates = [[x-width/2,y-42],[x-width/2,y+12],[x+13,y-31],[x-width-13,y+7],
           [x-width/2,y-62],[x-width-15,y-12],[x+15,y-12]];
         if (action.priorityLabel) {
@@ -318,7 +320,7 @@
   function travelers(group, route, action, signal, clock) {
     const kind = action.traveler;
     const shapes = {refugees:["cart","resident","person"],party:["resident","person"],family:["person","resident","resident"],column:["soldier","resident"],garrison:["soldier","soldier","soldier"],escort:["soldier","person","soldier"],cargo:["chest"],supply:["letter","grain","resident"]}[kind] || [kind];
-    const count = kind === "boat" ? 3 : shapes.length;
+    const count = action.travelerCount ?? (kind === "boat" ? 3 : shapes.length);
     const figures = Array.from({ length: count }, (_, index) => {
       const symbol = shapes[index % shapes.length];
       const item = svg(group, "g", {class:"tour-route-traveler","data-travel":kind,"data-symbol":symbol,"data-tone":action.tone});
@@ -1515,9 +1517,11 @@
       const inherited = (site.corePeriod !== undefined || !config.territories) &&
         earlyZones.find(zone => zone.name.startsWith((site.coreName || site.name[0]) + " ·"));
       const shape = site.shape || site.earlierShape;
-      const rings = shape
-        ? window.TERRITORY_SHAPES[shape.year].find(({id})=>id===shape.id).rings
-        : config.territories?.[site.place] || (inherited && [inherited.coordinates]);
+      const neighborAtlas = shape?.neighbor ? window.TERRITORY_NEIGHBOR_ATLAS : null;
+      const neighborIndex = neighborAtlas?.slices[shape.year]?.find(index=>neighborAtlas.features[index].id===shape.id);
+      const dated = shape?.neighbor ? neighborAtlas?.features[neighborIndex] :
+        shape && window.TERRITORY_SHAPES[shape.year]?.find(({id})=>id===shape.id);
+      const rings = dated?.rings || config.territories?.[site.place] || (inherited && [inherited.coordinates]);
       const coords = site.coords || scene.places[site.place]?.coords || [0,1].map(axis =>
         inherited.coordinates.reduce((sum,point) => sum + point[axis],0) / inherited.coordinates.length);
       const fill = site.color || inherited?.color || (site.place==="wu" ? "#b06037" : "#348169");
@@ -1775,7 +1779,7 @@
       class:"tour-character","data-person":action.name,"data-role":action.role,
       "data-place":action.place,visibility:"hidden",
     });
-    svg(mark,"title").textContent = action.name + " · " + site.name + " · " + action.detail + " · AI 生成示意";
+    svg(mark,"title").textContent = [action.name,site.name,action.detail,art.caption ?? "AI 生成示意"].join(" · ");
     const tether = svg(leaders,"path",{class:"tour-character-tether","data-role":action.role,visibility:"hidden"});
     const pin = svg(mark,"circle",{class:"tour-character-pin",r:5});
     const card = svg(mark,"g");
@@ -1977,10 +1981,11 @@
         illustration?.panel.remove();
         illustration=surveyDemo(points,action.step,signal,actionClock);
       } else if (action.type === "character" && castLayer) {
-        characters.get(action.place)?.remove();
-        characters.delete(action.place);
+        const slot = action.slot ?? action.place;
+        characters.get(slot)?.remove();
+        characters.delete(slot);
         const person = character(castLayer, castLeaders, scene.places[action.place], action, action.art ?? shot.characterArt, signal);
-        characters.set(action.place,person);
+        characters.set(slot,person);
         if (action.until) retirements.push({node:person.mark,at:schedule({cue:action.until,fallback:action.untilAt})});
       } else if (action.type === "river-feature") {
         updates.push(riverFeature(land,action,signal));
@@ -2223,7 +2228,7 @@
       const current = activeCity && locations.find(({mark})=>mark===activeCity);
       if (current) placeLabel(current);
       if (shot.prioritizeCityLabels) palace?.(project,labelArea,height,occupied,topInset,bottomInset);
-      for (const caption of captions) caption(project,labelArea,height,occupied,topInset,bottomInset);
+      for (const caption of captions) caption(project,labelArea,height,occupied,topInset,bottomInset,width);
       geographic?.(project,labelArea,height,occupied,marked,width);
       for (const location of locations) {
         if (location !== current) placeLabel(location);

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 192" width="768" height="192">
+  <defs>
+    <g id="monk" stroke="#473729" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#e2c290" d="M78 170q-14 3-24 0l2-10h23m37 10q-10 5-24 3l1-13h19z"/>
+      <path fill="#d1ae77" d="M83 64q24 8 34 35l16 64q-37 10-87-3l5-29-8-7 9-23q12-28 31-37z"/>
+      <path fill="currentColor" d="M82 65q17 12 20 34l17 62q-25 6-60-1l12-48-24 13-4-8 12-24q12-19 27-28z"/>
+      <path fill="#43372e" d="M82 66l1-9q-10-9-10-22 0-19 19-22 15-2 22 11l4 11 6 6-5 5-2 11-12 5-1 10z"/>
+      <path fill="#c99c64" d="M77 70q15 18 25 42l-11 4q-6-18-22-35z"/>
+      <path fill="none" stroke="#edc78e" stroke-width="1.7" d="M61 104l-9 10m39 15l-9 23m25 3-3-15m-51 15 5-17"/>
+    </g>
+  </defs>
+  <g><use href="#monk" color="#863e2b"/><path d="M106 105h28v13h-28q-8-6 0-13z" fill="#e4c68b" stroke="#594030" stroke-width="2.5"/><path d="M129 106v11m-21-8h14" stroke="#846440" stroke-width="2"/></g>
+  <g transform="translate(192)"><use href="#monk" color="#3d6068"/><path d="M107 105h25l6 10-7 12h-26l-7-11z" fill="#d5bb82" stroke="#594030" stroke-width="2.5"/><path d="M112 108l-5 13m19-13 5 13" stroke="#846440" stroke-width="2"/></g>
+  <g transform="translate(384)"><use href="#monk" color="#8c642f"/><path d="M99 112q15-9 29-4v16q-18-4-26-1z" fill="#edcf95" stroke="#594030" stroke-width="2.5"/><path d="M106 112l17-1m-16 6 15-1" stroke="#846440" stroke-width="1.5"/></g>
+  <g transform="translate(576)"><use href="#monk" color="#5f624e"/><path d="M105 109q15-17 32-10l-6 21-20 8-10-9z" fill="#ac784e" stroke="#594030" stroke-width="2.5"/><path d="M111 110q10-4 18-5l-4 11-13 4z" fill="#dfc690"/></g>
+</svg>

@@ -12,3 +12,9 @@ export const tangCharacterArt = {
   src:"assets/tour/portraits/tang-roles.webp",cellSize:192,columns:3,
   roles:["general","soldier","official","woman","child","messenger"],
 };
+
+export const jianzhenCharacterArt = {
+  src:"assets/tour/portraits/jianzhen-roles.svg",cellSize:192,columns:4,
+  roles:["teacher","student","courier","disciple"],
+  caption:"人物图形示意",
+};
