@@ -18,7 +18,7 @@ const series=buildSeries(read("data/tour/tour-chapters.json"),read("data/tour/to
 const rate=32000;
 const available=new Set(manifest.tracks.flatMap(track=>track.frames.map(frame=>frame.key)));
 if(episodes){
-  assert(available.size>0&&available.size<=252);
+  assert(available.size>0&&available.size<=series.byStory.size);
   for(const key of available){
     const story=series.byStory.get(key);
     assert(story&&story.frames.every(frame=>timing.shots.has(voiceKey(key,frame.order))),key);

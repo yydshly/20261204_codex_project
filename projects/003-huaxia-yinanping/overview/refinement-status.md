@@ -17,9 +17,11 @@
 
 ## 本批完成
 
+- [里耶秦简 · 一个秦县怎样办事](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=tour-qin-liye) · 秦汉段补讲。沿黑夫家书进入迁陵，六幕讲郡县定位、蛮强家的户籍、吾武和憗的垦地申请、久铁的口粮、启陵乡的公文及沙丘接续。洞庭郡标属县分布一带，乡里、田地和军营未按推测落点。六幕 MiniMax 旁白与前后两篇同轨。
+
 - [从鸿门宴到汉王朝](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=chu-han-struggle) · 从子婴出降讲到刘项争关中，沿霸上、鸿门、汉中、陈仓、彭城、荥阳、垓下和定陶推进。分封用核心区域示意，楚汉相持与汉朝建立按疆域年例切换。八幕均有 MiniMax 旁白，与沙丘篇连续播放。
 
-- [沙丘的车继续向前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-zhao-gao) · 从黑夫家书接上秦统一，分开画末次巡行、向上郡送诏和车队南返。扶苏接诏和蒙恬被囚均按史书记载交代，地名只标可靠范围。并读《史记》《赵正书》，用秦末起事转到楚汉地图。六幕均有 MiniMax 旁白。
+- [沙丘的车继续向前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-zhao-gao) · 从迁陵文书拉回秦都，分开画末次巡行、向上郡送诏和车队南返。扶苏接诏和蒙恬被囚均按史书记载交代，地名只标可靠范围。并读《史记》《赵正书》，用秦末起事转到楚汉地图。六幕均有 MiniMax 旁白。
 
 - [牛郎织女](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-niulang-zhinu) · 从《诗经·大东》的星名和劳役，讲到汉以后诗歌、七夕传说与昆明池石像。三幕。
 - [精卫填海](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jingwei) · 从《北山经》的发鸠山和女娃，讲到陶渊明的诗与长子精卫湖。三幕。

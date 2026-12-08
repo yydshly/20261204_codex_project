@@ -1498,7 +1498,10 @@
       } else if (action.type === "evidence") {
         const layer = action.until ? svg(points,"g") : points;
         if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
-        captions.push(evidence(layer, action, scene.places[action.place], signal));
+        const layout = evidence(layer, action, scene.places[action.place], signal);
+        captions.push((...args) => {
+          if (layer.dataset.retired !== "true") layout(...args);
+        });
       } else if (action.type === "focus-clear") {
         focus?.clear();
       } else if (action.type === "focus") {
@@ -1668,9 +1671,11 @@
       const before = next;
       while (next < pending.length && pending[next].time <= time) apply(pending[next++]);
       textile?.advance();
+      let retired = false;
       for (const item of retirements) {
         if (!item.done && time >= item.at) {
           item.done = true;
+          retired = true;
           if (item.node === quote) quote.hidden = true;
           else {
             item.node.dataset.retired = "true";
@@ -1679,7 +1684,7 @@
           }
         }
       }
-      return before !== next;
+      return before !== next || retired;
     };
     position.pending = () => next < pending.length || retirements.some(item=>!item.done) || textile?.pending();
     position.syncViewport = (view,preview) => {

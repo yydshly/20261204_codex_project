@@ -40,7 +40,7 @@ import {biganHandoff,biganId} from "./bigan-episode.mjs";
 import {wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangId} from "./shang-yang-episode.mjs";
 import {liMuId} from "./li-mu-episode.mjs";
-import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=shaqiu";
+import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=liye";
 import {suiyangId} from "./anshi-cities-episode.mjs";
 import {xuanzangId} from "./xuanzang-episode.mjs";
 import {liuYuId} from "./liu-yu-episode.mjs";
@@ -97,7 +97,7 @@ function split(library) {
       group={...plan,id,context,narrative,chapter:unit.chapter,theme:unit.theme,stories:[]};
       groups.push(group);
     }else if(unit.story){
-      group.stories.push(unit.story);
+      if(!unit.story.supplemental)group.stories.push(unit.story);
       forStory.set(unit.key,group);
     }
   }
@@ -205,7 +205,7 @@ export function buildSpine(library) {
   }
   const end=library.units.at(-1);
   add(end,epilogueFrames());
-  return {units,frames,duration,chapters:library.chapters,ordered:library.ordered,
+  return {units,frames,duration,chapters:library.chapters,ordered:library.ordered.filter(story=>!story.supplemental),
     byStory:library.byStory,groups,forStory};
 }
 

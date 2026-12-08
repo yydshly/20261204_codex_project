@@ -130,7 +130,8 @@ for(const stage of traditionShot.mapStages){
   lastTraditionStart=timed.start;
 }
 assert.equal(spine.groups.length,35);
-assert.equal(spine.forStory.size,252);
+assert.equal(spine.ordered.length,252);
+assert.equal(spine.forStory.size,253);
 assert.deepEqual(spine.groups.flatMap(group=>group.stories.map(story=>story.story_id)),stops.map(stop=>stop.story_id));
 assert.equal(storyReferences.size,references.filter(note=>note.story).length,"故事短注重复");
 assert.equal(overviewReferences.size,references.filter(note=>note.after).length,"导览短注重复");
@@ -371,7 +372,7 @@ assert.deepEqual(letterOptions.actions.filter(action=>action.type==="letter-plan
 assert(!letterOptions.actions.some(action=>action.type==="route")&&!letterWaiting.actions.some(action=>action.type==="route"));
 assert(letterWaiting.people.some(person=>person.name==="益"));
 assert.equal(letterFound.map,"today");
-assert.deepEqual([letterNext.map,letterNext.segment,letterNext.relatedStories[0].id],["qin",1,"emotion-treachery-zhao-gao"]);
+assert.deepEqual([letterNext.map,letterNext.segment,letterNext.relatedStories[0].id],["qin",1,"tour-qin-liye"]);
 assert.equal(qinLetterMain.at(-1).shot.next_map,"western-han-founded");
 for(const [frames,timing] of [[qinLetterMain,audio],[qinLetterBranch,episodeAudio]]){
   for(const frame of frames){
@@ -397,7 +398,34 @@ assert(shangjun.caption.includes("不精确落点")&&court.spoken.some(line=>lin
 assert.deepEqual([fall.next_map,fall.relatedStories[0].id],["chu-han-rivalry","chu-han-struggle"]);
 const letterEnd=episodeAudio.shots.get(voiceKey(qinLetterId,qinLetterBranch.at(-1).order));
 const shaqiuStart=episodeAudio.shots.get(voiceKey(shaqiuId,0));
-assert(letterEnd.track===shaqiuStart.track&&letterEnd.start+letterEnd.length===shaqiuStart.start);
+const liyeId="tour-qin-liye";
+const liye=storyBranch(library,spine,liyeId).frames;
+const liyeStart=episodeAudio.shots.get(voiceKey(liyeId,0));
+const liyeEnd=episodeAudio.shots.get(voiceKey(liyeId,liye.at(-1).order));
+assert.equal(library.nextStory.get(qinLetterId).story_id,liyeId);
+assert.equal(library.nextStory.get(liyeId).story_id,shaqiuId);
+assert.equal(qinLetterBranch.at(-1).shot.relatedStories[0].id,liyeId);
+assert.equal(liye.at(-1).shot.relatedStories[0].id,shaqiuId);
+assert.equal(spine.forStory.get(liyeId),qinLetterGroup);
+assert(letterEnd.track===liyeStart.track&&letterEnd.start+letterEnd.length===liyeStart.start);
+assert(liyeEnd.track===shaqiuStart.track&&liyeEnd.start+liyeEnd.length===shaqiuStart.start);
+const liyeActions=liye.flatMap(({shot})=>shot.actions);
+const documents=liyeActions.filter(action=>action.type==="evidence").map(action=>action.label);
+for(const id of ["8-1151","K27","9-2350","9-14","9-762"]){
+  assert(documents.some(label=>label.startsWith(id)),id);
+}
+assert(liyeActions.some(action=>action.type==="person-chain"&&action.rows.some(row=>row.name==="县廷")));
+for(const frame of liye){
+  const {shot}=frame;
+  assert.equal(shot.map,"qin");
+  assert.equal(shot.scene.places.qianling.precision,"site");
+  assert.equal(shot.scene.places.dongting.precision,"region");
+  const record=episodeAudio.shots.get(voiceKey(liyeId,frame.order));
+  assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+  for(const action of shot.actions){
+    assert(record.cues.some(line=>line.text.includes(action.cue)),action.cue);
+  }
+}
 for(const frame of shaqiu){
   const {shot}=frame;
   const record=episodeAudio.shots.get(voiceKey(shaqiuId,frame.order));
@@ -2443,7 +2471,7 @@ assert(eras.every(chapter=>openings[chapter.id].preview?.trim()),"九个时代�
 }
 
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"",
-  "主导览沿 "+spine.groups.length+" 个主题讲述代表故事。全部 "+spine.forStory.size+" 篇都能从地图地点或故事目录打开。","",
+  "主导览沿 "+spine.groups.length+" 个主题讲述代表故事。全部 "+spine.ordered.length+" 篇都能从地图地点或故事目录打开。","",
   "### 沿时间线读九个时代","",
   ...eras.map(chapter=>"- **"+chapter.title+"**（"+chapter.years+"）"+openings[chapter.id].preview),""];
 const peopleLines=(shot,indent="")=>(shot.people || []).map(({name,role,summary})=>indent+"- **"+name+"**（"+role+"）"+summary);

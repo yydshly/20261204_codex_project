@@ -9,14 +9,13 @@ const meng = ["《史记·蒙恬列传》","https://zh.wikisource.org/zh-hans/�
 const chen = ["《史记·陈涉世家》","https://zh.wikisource.org/zh-hans/史記/卷048"];
 const han = ["《史记·高祖本纪》","https://zh.wikisource.org/zh-hans/史記/卷008"];
 const xiang = ["《史记·项羽本纪》","https://zh.wikisource.org/zh-hans/史記/卷007"];
-const familyLetters = ["中国文物报 · 千年云梦，简牍留痕","https://wlt.hubei.gov.cn/bmdt/mtjj/202411/t20241108_5405730.shtml"];
 const bamboo = ["陈侃理〈《史记》与《赵正书》——历史记忆的战争〉","https://fh.pku.edu.cn/docs/2018-11/20181110165249809759.pdf#page=9"];
 const shaqiuStudy = ["《邯郸学院学报》 · 沙丘平台地望","https://dept.hdc.edu.cn/u/cms/xb/201801/06091255h6u1.pdf#page=23"];
 const yulin = ["陕西地方志《榆林市志》 · 上郡与肤施","https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/yls_16204/201405/P020240923617521731618.pdf#page=93"];
 const roadway = ["中国社会科学网 · 秦直道与车队返抵咸阳","https://www.cssn.cn/dfpd/djbd/202506/t20250619_5880112.shtml"];
 
 const places = {
-  huaiyang:place("淮阳 · 今河南周口",[114.89,33.73],familyLetters,"上篇秦卒家书的前线。秦统一后的淮阳一带，由秦的郡县管辖。"),
+  qianling:place("迁陵县 · 今湘西里耶",[109.295,28.789],["湖南省文物局 · 里耶秦简","https://wwj.hunan.gov.cn/wwj/c100310/c100313/202510/t20251031_33837727.html"],"里耶出土了秦迁陵县档案。上一站在这里看地方如何收发公文。"),
   xianyang:place("咸阳 · 秦都",[108.87,34.38],annals,"全国政令从关中发出。车队回到这里后才公布始皇死讯。","left"),
   lingnan:place("岭南 · 秦置郡一带",[111.3,23.7],annals,"秦统一六国之后，继续向南拓展，设南海、桂林等郡。"),
   langya:place("琅邪 · 今青岛西南一带",[120,35.66],annals,"《秦始皇本纪》列出的最后一次巡行节点之一。"),
@@ -49,23 +48,23 @@ export function shaqiuEpisode() {
       cutCue:"秦又往南",cutAfter:17500,caption:"前221年 · 六国旧地归秦",
       afterCaption:"约前210年 · 秦兼并六国及岭南设郡后的年例",
       regionalCamera:camera("empire",territory,[113.5,33,1.08]),
-      heading:"上一封信还在前线，秦已把六国并成一国",
-      when:"前221年 · 秦统一",area:"咸阳 · 淮阳 · 岭南",sites:["huaiyang","xianyang","lingnan"],
-      opening:"以咸阳为中心，认一认统一后的秦，再找到黑夫家书写自何处。",
+      heading:"从县衙的往来文书，转向天子巡行的车队",
+      when:"前221年至前210年 · 秦统一后",area:"迁陵 · 咸阳 · 岭南",sites:["qianling","xianyang","lingnan"],
+      opening:"离开湘西迁陵，把地图拉回秦都咸阳。再往东看巡行的地方。",
       spoken:[
-        say("黑夫和惊写家书时，秦军还在淮阳一带打仗。后来秦灭了楚，又灭齐。前二百二十一年，六国都归了秦。","context"),
+        say("上一站在湘西迁陵，县衙把来往的文书留在了木简上。现在，从一个县拉回秦朝全图。","context"),
         say("看地图西侧的咸阳。那里是秦都。地方由郡、县官按朝廷法令办事。秦又往南，越过南岭设郡。","context"),
         say("天下的命令从咸阳发出。可十一年后，皇帝在外巡行，最要紧的消息却没有先送回咸阳。","question"),
       ],
       actions:[
-        point("还在淮阳","huaiyang"),
-        mark("还在淮阳","huaiyang","tablet","上篇 · 黑夫和惊寄信","秦军在楚国旧地作战","memory","黑夫家书","淮阳前线"),
+        point("湘西迁陵","qianling"),
+        mark("湘西迁陵","qianling","tablet","上篇 · 迁陵县文书","户籍、口粮和往来公文","memory","里耶秦简","迁陵县档案"),
         point("西侧的咸阳","xianyang"),
         mark("西侧的咸阳","xianyang","fort","咸阳 · 秦朝的都城","六国旧地纳入秦的郡县","geography","秦统一","咸阳为都"),
         point("越过南岭","lingnan"),
         mark("越过南岭","lingnan","fort","岭南 · 秦朝设郡","范围取约前210年例","geography","向岭南","越岭设郡"),
       ],
-      sources:[annals,familyLetters],
+      sources:[annals,places.qianling.source],
     },
     {
       phase:"action",map:"qin",segment:2,regionalCamera:camera("east",journey,[116.3,36.2,1.32]),
