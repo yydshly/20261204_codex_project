@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-sent-wang-bo":["opening","context","action","action","action","action","aftermath"],
   "guard-early-jiangling":["opening","action","action","action","action","aftermath","aftermath","aftermath"],
   "emotion-v4-cao-zhi":["opening","action","action","action","aftermath","aftermath"],
   "guard-ancient-wuzhangyuan":["opening","action","action","action","action","aftermath","aftermath","aftermath"],
