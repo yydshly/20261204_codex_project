@@ -1243,7 +1243,8 @@
         if (rings) {
           area.setAttribute("transform",projected);
         } else {
-          const [east,north] = project([lon+.69,lat+.43]);
+          const [spanX,spanY] = site.span || [1.38,.86];
+          const [east,north] = project([lon+spanX/2,lat+spanY/2]);
           area.setAttribute("cx",x);
           area.setAttribute("cy",y);
           area.setAttribute("rx",Math.abs(east-x));

@@ -407,6 +407,37 @@ for(const frame of shaqiu){
   }
 }
 
+const chuHanId="chu-han-struggle";
+const chuHan=storyBranch(library,spine,chuHanId).frames;
+const [qinEnd,banquet,fiefs,returnToGuanzhong,pengcheng,stalemate,gaixia,hanFounded]=chuHan.map(frame=>frame.shot);
+const paths=shot=>shot.actions.flatMap(action=>action.paths || []);
+assert(paths(qinEnd).some(path=>path.includes("wuguan")&&path.at(-1)==="bashang"));
+assert.deepEqual(paths(banquet),[["bashang","hongmen"],["hongmen","bashang"]]);
+assert.deepEqual(fiefs.actions.filter(action=>action.type==="territory-context").at(-1).places,
+  ["western-chu","han-fief","three-qin"]);
+assert(fiefs.contextMap.references.every(site=>site.approximate&&site.span.every(value=>value>0)));
+assert.deepEqual(paths(returnToGuanzhong),[["nanzheng","chencang"],["chencang","xianyang"]]);
+assert(paths(pengcheng).some(path=>path[0]==="qi"&&path.at(-1)==="pengcheng"));
+assert.equal(stalemate.map,"chu-han-rivalry");
+assert(gaixia.actions.some(action=>action.rings?.includes("gaixia")));
+assert.equal(hanFounded.next_map,"western-han-founded");
+const shaqiuEnd=episodeAudio.shots.get(voiceKey(shaqiuId,shaqiu.at(-1).order));
+const chuHanStart=episodeAudio.shots.get(voiceKey(chuHanId,0));
+assert(shaqiuEnd.track===chuHanStart.track&&shaqiuEnd.start+shaqiuEnd.length===chuHanStart.start);
+for(const {shot,order} of chuHan){
+  const recorded=episodeAudio.shots.get(voiceKey(chuHanId,order));
+  assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+  for(const action of shot.actions){
+    for(const phrase of [action.cue,action.until].filter(Boolean)){
+      assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+    }
+    for(const id of [...(action.paths || []).flat(),...(action.rings || []),action.place].filter(Boolean)){
+      assert(shot.scene.places[id],id);
+    }
+  }
+  if(shot.cutCue)assert(recorded.cues.some(line=>line.text.includes(shot.cutCue)),shot.cutCue);
+}
+
 const suWuGroup=spine.forStory.get(suWuLiLingId);
 const suWuBranch=storyBranch(library,spine,suWuLiLingId).frames;
 const suWuMain=[...suWuGroup.entry.frames,...spine.units[suWuGroup.entry.index+1].frames,...suWuGroup.handoff.frames];
