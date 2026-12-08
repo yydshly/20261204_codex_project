@@ -90,7 +90,9 @@ function frame({phase,heading,when,where,lead,spoken,view=twoPlaces,eraLabel="�
   };
 }
 
-export function jiKangEpisode(quote) {
+export function jiKangEpisode(quote,{chronological=true}={}) {
+  const transition = chronological ? "先把时间拨回诸葛亮去世的二百三十四年。地图从洛阳转向成都和汉中，看看蜀汉怎么又守了近三十年。" :
+    "下一篇，时间再往后走。西晋末年，中原又乱起来了，祖逖带着乡亲往南走。";
   return [
     frame({
       phase:"opening",heading:"先看江陵怎样易手，再把地图拉到魏、蜀、吴",
@@ -273,20 +275,22 @@ export function jiKangEpisode(quote) {
       next_map:"western-jin-founded",cutCue:"司马炎取代曹魏",cutAfter:4140,cutOffset:4020,
       afterCaption:"司马炎代魏 · 西晋建立",
       lead:"再认一次洛阳和山阳。",
-      stageBeats:[tab("jin","265年","司马炎代魏建晋"),tab("memory","向秀的文字","保存两个朋友的名字"),tab("next","下一篇","西晋末年的南渡")],
+      stageBeats:[tab("jin","265年","司马炎代魏建晋"),tab("memory","向秀的文字","保存两个朋友的名字"),tab("next","下一篇",chronological?"诸葛亮身后的蜀汉":"西晋末年的南渡")],
       spoken:[
         say("二百六十五年，司马昭去世。他的儿子司马炎取代曹魏，在洛阳建立西晋。国号从魏换成了晋。","resolution"),
         say("再往黄河北边看，向秀留下了山阳的旧屋和两位朋友的名字。《晋书》保存了他的《思旧赋》。","memory"),
-        say("下一篇，时间再往后走。西晋末年，中原又乱起来了，祖逖带着乡亲往南走。","memory"),
+        say(transition,"memory"),
       ],
       actions:[
         light(["luoyang"]),
         focus("luoyang","jin","fort","265年 · 司马炎代魏建晋","改了国号，都城仍在洛阳",at("司马炎取代曹魏",4140,4020)),
         light(["shanyang"],at("再往黄河北边看",10527),"region"),
         focus("shanyang","memory","book","山阳 · 《思旧赋》记下的旧地","向秀记嵇康，也记吕安",at("向秀留下了山阳的旧屋",11807,1280),"message"),
-        hint("下一篇，祖逖带乡亲南下。",{beat:"next",...at("下一篇，时间再往后走",17619)},wide),
+        hint(chronological?"下一篇，从洛阳回看成都和汉中。":"下一篇，祖逖带乡亲南下。",
+          {beat:"next",...at(chronological?"先把时间拨回":"下一篇，时间再往后走",17619)},wide),
       ],
-      nextTheme:{id:"emotion-ed-northern-forts",label:"接着看祖逖南渡"},
+      nextTheme:chronological ? {id:"expansion-shu-han-successors",label:"接着看诸葛亮身后的蜀汉"} :
+        {id:"emotion-ed-northern-forts",label:"接着看祖逖南渡"},
       sources:[succession,memory,jin],
     }),
   ].map((shot,originalOrder)=>({...shot,originalOrder}));

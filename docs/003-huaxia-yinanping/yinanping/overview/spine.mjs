@@ -44,8 +44,8 @@ import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=liye";
 import {suiyangId} from "./anshi-cities-episode.mjs";
 import {xuanzangId} from "./xuanzang-episode.mjs";
 import {liuYuId} from "./liu-yu-episode.mjs";
-import {zuTiId} from "./zu-ti-episode.mjs";
-import {jiKangId} from "./ji-kang-episode.mjs";
+import {zuTiId,zuTiEpisode} from "./zu-ti-episode.mjs";
+import {jiKangEpisode,jiKangId} from "./ji-kang-episode.mjs";
 import {gengGongId} from "./geng-gong-episode.mjs";
 import {suWuLiLingId} from "./su-wu-li-ling-episode.mjs";
 import {peoplePlacements} from "./spine-people.mjs";
@@ -185,7 +185,9 @@ export function buildSpine(library) {
         people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
       const chronologicalEnd=feature.frames.at(-1).shot;
-      const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) : chronologicalEnd;
+      const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) :
+        group.story===jiKangId ? jiKangEpisode(feature.story.quote,{chronological:false}).at(-1) :
+        group.story===zuTiId ? zuTiEpisode().at(-1) : chronologicalEnd;
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       const nextStories={

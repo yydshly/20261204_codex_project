@@ -64,6 +64,20 @@ import {zuTiId,zuTiEpisode} from "./zu-ti-episode.mjs";
 import {jiKangId,jiKangEpisode} from "./ji-kang-episode.mjs";
 import {gengGongId,gengGongEpisode} from "./geng-gong-episode.mjs";
 import {suWuLiLingId,suWuLiLingEpisode} from "./su-wu-li-ling-episode.mjs";
+import {jianglingEpisode,jianglingId,jianglingTitle} from "./jiangling-episode.mjs";
+import {caoZhiEpisode,caoZhiId,caoZhiTitle} from "./cao-zhi-episode.mjs";
+import {wuzhangEpisode,wuzhangId,wuzhangTitle} from "./wuzhangyuan-episode.mjs";
+import {caoMaoEpisode,caoMaoId,caoMaoTitle} from "./cao-mao-episode.mjs";
+import {shuSuccessorsEpisode,shuSuccessorsId,shuSuccessorsTitle} from "./shu-successors-episode.mjs";
+import {jiangWeiEpisode,jiangWeiId,jiangWeiTitle} from "./jiang-wei-episode.mjs";
+import {yuGunEpisode,yuGunId,yuGunTitle} from "./yu-gun-episode.mjs";
+import {liuKunEpisode,liuKunId,liuKunTitle} from "./liu-kun-episode.mjs";
+import {feishuiEpisode,feishuiId,feishuiTitle} from "./feishui-episode.mjs";
+import {taoEpisode,taoId,taoTitle} from "./tao-yuanming-episode.mjs";
+import {tanEpisode,tanId,tanTitle} from "./tan-daoji-episode.mjs";
+import {mulanEpisode,mulanId,mulanTitle} from "./mulan-episode.mjs";
+import {huluEpisode,huluId,huluTitle} from "./hulu-guang-episode.mjs";
+import {lanlingEpisode,lanlingId,lanlingTitle} from "./lanling-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -173,6 +187,20 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
   if(story.story_id===gengGongId)return gengGongEpisode();
   if(story.story_id===jiKangId)return jiKangEpisode(story.quote);
+  if(story.story_id===jianglingId)return jianglingEpisode();
+  if(story.story_id===caoZhiId)return caoZhiEpisode(story.quote);
+  if(story.story_id===wuzhangId)return wuzhangEpisode();
+  if(story.story_id===caoMaoId)return caoMaoEpisode(story.quote);
+  if(story.story_id===shuSuccessorsId)return shuSuccessorsEpisode();
+  if(story.story_id===jiangWeiId)return jiangWeiEpisode(story.quote);
+  if(story.story_id===yuGunId)return yuGunEpisode(story.quote);
+  if(story.story_id===liuKunId)return liuKunEpisode(story.quote);
+  if(story.story_id===feishuiId)return feishuiEpisode();
+  if(story.story_id===taoId)return taoEpisode(story.quote);
+  if(story.story_id===tanId)return tanEpisode(story.quote);
+  if(story.story_id===mulanId)return mulanEpisode(story.quote);
+  if(story.story_id===huluId)return huluEpisode(story.quote);
+  if(story.story_id===lanlingId)return lanlingEpisode(story.quote);
   if(story.story_id===suiyangId)return suiyangEpisode();
   if(story.story_id===changshanId)return changshanEpisode();
   if(story.story_id===luoyangId)return luoyangEpisode();
@@ -208,7 +236,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===huangDanianId)return huangDanianEpisode(story.quote);
   if(story.story_id===xuanzangId)return xuanzangEpisode();
   if(story.story_id===liuYuId)return liuYuEpisode();
-  if(story.story_id===zuTiId)return zuTiEpisode();
+  if(story.story_id===zuTiId)return zuTiEpisode({chronological:true});
   if(story.story_id===anxiBeitingId)return anxiBeitingEpisode();
   const {opening,action,outcome,memory}=story.episode;
   const place=story.event_place;
@@ -295,6 +323,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
         [yurangId]:yurangTitle,[liyeId]:liyeTitle,[shaqiuId]:shaqiuTitle,[dazeId]:dazeTitle,
         [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,[tianHengId]:tianHengTitle,[hanXinId]:hanXinTitle,
+        [jianglingId]:jianglingTitle,[caoZhiId]:caoZhiTitle,[wuzhangId]:wuzhangTitle,[caoMaoId]:caoMaoTitle,[shuSuccessorsId]:shuSuccessorsTitle,[jiangWeiId]:jiangWeiTitle,[yuGunId]:yuGunTitle,[liuKunId]:liuKunTitle,[feishuiId]:feishuiTitle,[taoId]:taoTitle,[tanId]:tanTitle,[mulanId]:mulanTitle,[huluId]:huluTitle,[lanlingId]:lanlingTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

@@ -25,6 +25,7 @@ window.HUAXIA_THREADS.push({
     ancientSun: ["《三国志》卷四十七 · 吴主传，合肥退兵", "https://zh.wikisource.org/zh-hans/三國志/卷47"],
     ancientHefei: ["合肥庐阳文化旅游发展集团 · 逍遥津三国馆展陈", "https://www.hflyct.com/show.php?i_id=274"],
     ancientZhuge: ["《三国志》卷三十五 · 诸葛亮传与五丈原屯田", "https://zh.wikisource.org/zh-hans/三國志/卷35"],
+    ancientWuzhangGeo: ["《岐山县志》 · 五丈原地貌与石头河川道", "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/bjs_16199/201405/P020240923614803156924.pdf#page=70"],
     ancientBaoji: ["宝鸡市文物局 · 五丈原诸葛亮庙书画展和纪念活动", "https://wwj.baoji.gov.cn/col1896/col1891/202305/t20230505_858554.html"],
     ancientTempleFair: ["宝鸡市商务局 · 五丈原诸葛亮庙会活动", "https://swj.baoji.gov.cn/col788/col797/202303/t20230321_664576.html"],
     ancientFeishui: ["《晋书》卷七十九 · 谢安、谢玄与淝水之战", "https://zh.wikisource.org/zh-hans/晉書/卷079"],
@@ -400,7 +401,7 @@ window.HUAXIA_THREADS.push({
         {
           title: "能否守住阵地，取决于能不能吃过下一季",
           text: "诸葛亮率军再次从汉中向关中，屯在五丈原，同司马懿对峙。此前北伐曾因粮食接续不上而难以推进。《三国志》记载他因此分兵屯田，准备久驻。蜀军有人守军阵，也有人到田里干活。这一次能待多久，还要等实际收成。",
-          sources: ["ancientZhuge"],
+          sources: ["ancientZhuge", "ancientWuzhangGeo"],
         },
         {
           title: "两路人在一处耕作，史书赞的是军队有所约束",

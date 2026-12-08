@@ -58,6 +58,20 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "guard-early-jiangling":["opening","action","action","action","action","aftermath","aftermath","aftermath"],
+  "emotion-v4-cao-zhi":["opening","action","action","action","aftermath","aftermath"],
+  "guard-ancient-wuzhangyuan":["opening","action","action","action","action","aftermath","aftermath","aftermath"],
+  "emotion-ed-northern-forts":["opening","action","action","action","action","action","action","aftermath"],
+  "emotion-v4-jiang-wei":["opening","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-hero-liu-kun":["opening","action","action","action","action","action","aftermath"],
+  "guard-ancient-feishui":["opening","action","action","action","action","action","aftermath"],
+  "emotion-sent-tao-yuanming":["opening","action","action","action","memory","aftermath"],
+  "emotion-v4-tan-daoji":["opening","action","action","action","action","action","aftermath"],
+  "emotion-folk-mulan-fubing":["opening","context","action","action","action","memory","aftermath"],
+  "emotion-hero-hulu-guang":["opening","action","action","action","action","action","aftermath"],
+  "emotion-exp-gao-changgong":["opening","action","action","action","action","action","aftermath"],
+  "expansion-shu-han-successors":["opening","action","action","action","action","action","action","aftermath"],
+  "emotion-sent-cao-mao":["opening","action","action","action","aftermath","aftermath","aftermath","aftermath"],
   "emotion-v4-xiang-yu-wujiang":["opening","action","action","action","action","aftermath"],
   "tour-dazexiang":["opening","action","action","action","action","aftermath"],
   "tour-qin-liye":["opening","action","action","action","action","aftermath"],

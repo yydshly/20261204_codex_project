@@ -2,20 +2,43 @@
 
 统计口径为独立逐幕讲解、对应地图标识或动作、专篇 MiniMax 旁白逐句匹配。252 篇均已编入全史导览，部分篇目的既有短讲或场景也有录音。
 
+## 逐篇验收
+
+- 开篇从上一站接入，先交代当时的主要势力、疆域年例和故事发生地。
+- 人物初登场时讲明身份、所属和所在，回到同一人物时沿用名字和标记，篇末交代当事人及有记载的士卒、百姓的去向。
+- 念到地名时地图指出该处。行进标出起点、方向与去向，政权或疆域有变化时跟着旁白切换。无确址的地名和路线标明约位或示意。
+- 手机、桌面分别边听边看，核查讲到的人和地点是否可辨，动画是否跟上旁白，以及全图播放、篇间接播是否连续。
+
+
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
-| 魏晋南北朝 | 17 | 3 | 14 | 3 / 3 |
+| 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 68 | 184 | 35 / 35 |
+| 合计 | 252 | 82 | 170 | 35 / 35 |
 
 ## 本批完成
+
+- [兰陵王 · 金墉城上的人认出了他](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-gao-changgong) · 接斛律光回拨到564年。用同期疆域解释洛阳西线，配合潼关东进、晋阳南援、邙山和金墉城脱盔辨认。后段讲高纬的猜忌、郑氏劝求见与赐死，分开史传中的《入阵曲》和乐舞面具。七幕 MiniMax。 [《北史》卷五十二](https://zh.wikisource.org/wiki/北史/卷052) [《旧唐书·音乐志》](https://zh.wikisource.org/wiki/舊唐書/卷29)
+- [斛律光 · 从汾水边防到邺城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-hulu-guang) · 接高洋建北齐，辨邺城、长安和建康。沿汾河讲筑寨与退守，分开571年回军等候与572年宫廷召见。对照童谣、密奏、幽州接防及577年北齐灭亡。七幕 MiniMax。 [《北齐书》卷十七](https://zh.wikisource.org/wiki/北齊書/卷17) [《资治通鉴》卷一百七十](https://zh.wikisource.org/wiki/資治通鑑/卷170)
+- [《木兰诗》和北朝征兵](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-mulan-fubing) · 接宋魏对峙，展示北魏迁都与东西魏分立、约547年的三朝概形。瓜州计帐按敦煌定位，木兰一家及出征归家放在独立的诗意示意卡里。七幕 MiniMax。 [《乐府诗集》](https://zh.wikisource.org/wiki/樂府詩集_(四庫全書本)/卷025) [瓜州计帐](https://www.gswbj.gov.cn/a/2023/01/17/16216.html)
+- [檀道济](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-tan-daoji) · 从刘裕建宋接到宋魏争黄河诸城，分清滑台守军与历城撤回的援军。再沿长江看两道召命，标出建康与寻阳遇害的亲属和部将，收于450年北魏到瓜步。七幕 MiniMax。 [《宋书·檀道济传》](https://www.hanyuguoxue.com/zh-hant/book/songshu/juan-43) [《资治通鉴》卷一百二十二](https://zh.wikisource.org/wiki/資治通鑑/卷122)
+- [陶渊明辞官](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-tao-yuanming) · 接淝水战后，从江陵、建康收拢到长江边的柴桑和古彭泽。分幕讲本人自序所记的家贫、奔丧，与《宋书》另载的督邮和解印，再讲归田、子女与后世的和陶诗。六幕 MiniMax 同轨接播。 [《归去来辞并序》](https://zh.wikisource.org/zh-hans/歸去來辭並序) [古彭泽定位](https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41154)
+- [淝水两岸](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-feishui) · 从祖逖篇末的寿春接到寿阳。用战前轮廓讲前秦并北方和东晋守江淮，逐幕看韩氏筑城、胡彬退守、朱序传话、刘牢之先渡洛涧，以及秦军后撤与晋军渡淝水。带上淮北乡人送饭和慕容垂接应，再回寿县寻迹。七幕 MiniMax 同轨接播，人物缩略图与局部地图同步。 [战前范围依据与许可](https://commons.wikimedia.org/wiki/File:淝水之战前后形势图.PNG)
+- [刘琨与晋阳](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-liu-kun) · 从庾衮接到307年的晋阳、离石与邺。讲收葬、招抚与带盾耕地，分标雁门应敌和东向常山收兵两种记载。跟着晋阳失守、拓跋援兵和相异的阳邑、阳曲驻地，再到乐平败退、百姓被迁与刘琨经飞狐入蓟，最后讲赠诗、旧部和追悼。七幕 MiniMax 同轨播放，篇末接祖逖。局部人物缩略图随旁白出现，全图可续播。
+- [庾衮带着乡亲上禹山](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-northern-forts) · 接姜维篇末的洛阳，换图说明西晋灭吴与宗室争权。分清颍川郡与阳翟，沿虚线从阳翟西南入禹山。山寨示意随旁白呈现修墙立栅、守寨与来人退去，再讲乡约、分工和互济。把郭秀的先前家事、林虑父老另择大头山、门人立碑和儿子南渡分开讲。八幕 MiniMax 同轨接播。
+- [姜维的最后一次选择](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jiang-wei) · 从涪县向西南到成都，分开卫瓘收捕邓艾、钟会起兵和未能成行的北进计划。单列陈寿正文及裴注所引三种复蜀记载，再用城中示意图讲亲兵传话、各营进城。交代张翼、廖化等人的去向，末幕跟刘禅一家东迁至洛阳并转入西晋。八幕 MiniMax 同轨接播。
+- [诸葛亮身后，蜀汉怎么守住巴蜀](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=expansion-shu-han-successors) · 从嵇康篇末由洛阳回看234年的成都与汉中。讲蒋琬、费祎、姜维交接，分开244年兴势守关与263年三路入蜀。跟着地图辨剑阁相持与邓艾绕行，再看成都朝议、送降书和前线解甲。八幕 MiniMax，沿时间线接姜维。
+- [曹髦 · 走出宫门时，谁还听他的](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-cao-mao) · 接五丈原，从曹芳被废讲到司马昭掌军。定位汉魏洛阳故城，以带人物和走向的示意图依次讲王经劝阻、王沈王业报信、两处相遇。分开奏表和裴注，交代向雄哭王经、王礼葬曹髦与曹奂入洛。落到今日遗址博物馆后接嵇康，八幕 MiniMax 同轨自动接播。
+- [五丈原 · 驻军的人怎样过日子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-wuzhangyuan) · 接曹植，以大字号辨魏、蜀汉、吴，沿褒斜道从汉中到五丈原。以《岐山县志》修正旧点位，地图上两军营地方向均在渭水南岸。将留营士卒、屯田军士、渭滨居民分别标出，再讲居民报信、杨仪姜维带队撤军、魏延先期南归。区分裴注与小说，末尾寻迹定军山、沔阳和岐山，接260年洛阳的曹髦。八幕 MiniMax 同轨接播。
+- [曹植 · 没能一道归藩](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-cao-zhi) · 接江陵，以250年例辨魏、蜀汉和孙权的地盘，再转回223年洛阳。分开史传、裴注与后世笔记对曹彰去世的写法。沿虚线讲兄弟东归，以分宿小图、首阳和伊洛的约位随读《赠白马王彪》。尾段交代曹植身后整理作品、曹彪一家去向，再接234年五丈原。六幕 MiniMax 同轨接播。
+- [江陵易手 · 家里的消息怎样传到前线](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-early-jiangling) · 从蔡琰篇末回到219年夏，以大字号势力名签辨曹操、刘备、孙权，讲北围樊城、沿江西上、公安和江陵相继换色。以人物标识、上门安置、使者去城和家信回军交代军属与前线，最终讲麦城离散与大疫免租。八幕 MiniMax，转场接曹植。
 
 - [韩信 · 从赵齐战场到长乐宫](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-han-xin) · 接田横篇，用 015 年例及封国约位分清汉初七个异姓王，再回看井陉、历下、临淄和潍水。分开讲陈县被捕降爵、代地起兵及长乐宫案，注明史书所载与后来的争议。七幕 MiniMax 旁白与田横篇同轨。
 
@@ -114,26 +137,6 @@
 - [鲍出兄弟外出找吃的](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-bao-chu-family)
 - [曹操送郭嘉](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhouyu-guojia)
 - [蔡琰回到故土以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-cai-wenji)
-
-</details>
-
-<details>
-<summary>魏晋南北朝 · 14 篇</summary>
-
-- [江陵易手后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-early-jiangling)
-- [曹彰没能回来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-cao-zhi)
-- [诸葛亮到五丈原以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-wuzhangyuan)
-- [曹髦仍是皇帝](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-cao-mao)
-- [蜀汉｜诸葛亮身后如何守住巴蜀](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=expansion-shu-han-successors)
-- [城里蜀汉已降](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jiang-wei)
-- [颍川人带着父母妻儿上山](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-northern-forts)
-- [刘琨](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-liu-kun)
-- [淝水两岸](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-feishui)
-- [陶渊明辞了官](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-tao-yuanming)
-- [渡船还未开](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-tan-daoji)
-- [木兰诗先写一家人看到了征发名册](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-mulan-fubing)
-- [斛律光还掌着边军](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-hulu-guang)
-- [金墉城上的人看清他的脸](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-gao-changgong)
 
 </details>
 

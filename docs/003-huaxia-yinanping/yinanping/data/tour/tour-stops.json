@@ -1294,11 +1294,11 @@
     "event_place": {
       "name": "五丈原",
       "coords": [
-        107.626,
-        34.318
+        107.622,
+        34.253
       ],
-      "precision": "site",
-      "basis": "《三国志》卷三十五 · 诸葛亮传与五丈原屯田（ancientZhuge）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "《三国志·诸葛亮传》记驻军于渭南五丈原；《岐山县志》（ancientWuzhangGeo）所载五丈原地貌和石头河川道用于定位台原一带。军营确址未详。",
       "off_map": false
     },
     "stop": false,
@@ -1313,15 +1313,15 @@
     "year": 260,
     "date": "260年 · 甘露五年，曹髦在洛阳遇害",
     "approximate": false,
-    "intro": "260年，洛阳：曹髦带近臣出宫后遇害",
+    "intro": "260年，汉魏洛阳故城：曹髦率宫中随从出宫后遇害",
     "event_place": {
-      "name": "洛阳",
+      "name": "汉魏洛阳故城",
       "coords": [
-        112.483,
-        34.687
+        112.645,
+        34.722
       ],
-      "precision": "city",
-      "basis": "《三国志》卷四·高贵乡公纪及裴松之注（sentCaoAnnals）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "《三国志》卷四·高贵乡公纪及裴注（sentCaoAnnals）载遇害经过。以洛龙区文物名录（sentCaoSite）所列汉魏洛阳故城一带定位，宫门确址未定。",
       "off_map": false
     },
     "stop": false,
@@ -1410,11 +1410,11 @@
     "event_place": {
       "name": "颍川禹山",
       "coords": [
-        113.489,
-        34.141
+        113.316,
+        34.106
       ],
       "precision": "region",
-      "basis": "《晋书》卷八十八 · 庾衮传影印本，第1376页（edFortYu）。以篇目对应地点的现有坐标定位。",
+      "basis": "据《晋书·庾衮传》（edFortYu）、《十六国疆域志·阳翟条》关联阳翟与禹山，参照许昌市政府所列今禹州西南大禹山标区域约位。具体寨址和入山路线未详。",
       "off_map": false
     },
     "stop": false,
@@ -1500,15 +1500,15 @@
     "year": 405,
     "date": "405年 · 乙巳岁十一月，自彭泽归田",
     "approximate": false,
-    "intro": "405年，彭泽：陶渊明辞彭泽令归田",
+    "intro": "405年，古彭泽（今湖口一带）：陶渊明辞官归田",
     "event_place": {
-      "name": "彭泽",
+      "name": "古彭泽（今湖口一带）",
       "coords": [
-        116.555,
-        29.896
+        116.232,
+        29.585
       ],
-      "precision": "city",
-      "basis": "陶渊明《归去来辞并序》·辞官自述（sentTaoReturn）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "陶渊明《归去来辞并序》记彭泽任职（sentTaoReturn）；CHGIS（hvd_41154）据地方志定位东晋县治于今湖口柳德昭一带。",
       "off_map": false
     },
     "stop": false,

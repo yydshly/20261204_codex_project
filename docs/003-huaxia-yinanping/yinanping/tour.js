@@ -97,6 +97,11 @@
     if (!next) return;
     const voiced = id => speech.episodeReady(library.byStory.get(id)?.frames);
     if (voiced(next.story_id)) return next.story_id;
+    if (ending.listenNext && voiced(ending.listenNext)) {
+      const nextRecorded = library.ordered.slice(library.ordered.indexOf(next)).find(story =>
+        story.chapter_id === step.chapter.id && voiced(story.story_id));
+      if (nextRecorded?.story_id === ending.listenNext) return ending.listenNext;
+    }
     if (next.chapter_id !== step.chapter.id) {
       // A recorded handoff can name a follow-up in the next era when its first story has no full track.
       return ending.relatedStories?.find(({id}) =>
@@ -947,7 +952,8 @@
     frame = 0;
     const matrix = atlasCamera?.getCTM();
     if (!matrix) return;
-    stage.dataset.cityScale = String(45 * 111.195 / Math.abs(matrix.d) < 20);
+    const kmPer45px = 45 * 111.195 / Math.abs(matrix.d);
+    stage.dataset.cityScale = String(kmPer45px < 20);
     const width = overlay.clientWidth, height = overlay.clientHeight;
     const project = ([lon, lat]) => [matrix.a * lon + matrix.e, matrix.d * -lat + matrix.f];
     const outside = [];
@@ -984,7 +990,7 @@
     }
     const points = previewMode ? [...markers.values()].filter(mark=>mark.visible && !mark.edge)
       .map(({position:{x,y}})=>[x-8,y-8,x+8,y+8]) : undefined;
-    positionScene?.(project,width,height,points);
+    positionScene?.(project,width,height,points,{full:stage.dataset.overview === "true",kmPer45px});
     mapReference?.update(atlas,matrix,width,height,project,bounds);
   }
 
@@ -1859,7 +1865,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=han-xin","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=lanling-2","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
@@ -1919,9 +1925,9 @@
   }
 
   Promise.all([
-    request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json", "json"),
+    request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=ban-chao-return", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=han-xin"), import("./overview/spine.mjs?v=wujiang"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=lanling-2"), import("./overview/spine.mjs?v=lanling-2"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
     import("./overview/guide-speech.mjs?v=story-continuity"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
