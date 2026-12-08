@@ -15,15 +15,17 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
+| 隋唐五代 | 26 | 8 | 18 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 82 | 170 | 35 / 35 |
+| 合计 | 252 | 83 | 169 | 35 / 35 |
 
 ## 本批完成
+
+- [王勃 · 从洪州去交趾](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-wang-bo) · 接兰陵王回看北周灭齐、隋渡江灭陈和唐建立，再讲王福畤受牵连远调、洪州饯宴与渡海记载。用韩愈修阁记收尾。七幕 MiniMax，与玄奘篇连续播放。 [《滕王阁序》](https://zh.wikisource.org/zh-hans/滕王阁序) [《新修滕王閣記》](https://zh.wikisource.org/wiki/新修滕王閣記)
 
 - [兰陵王 · 金墉城上的人认出了他](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-gao-changgong) · 接斛律光回拨到564年。用同期疆域解释洛阳西线，配合潼关东进、晋阳南援、邙山和金墉城脱盔辨认。后段讲高纬的猜忌、郑氏劝求见与赐死，分开史传中的《入阵曲》和乐舞面具。七幕 MiniMax。 [《北史》卷五十二](https://zh.wikisource.org/wiki/北史/卷052) [《旧唐书·音乐志》](https://zh.wikisource.org/wiki/舊唐書/卷29)
 - [斛律光 · 从汾水边防到邺城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-hulu-guang) · 接高洋建北齐，辨邺城、长安和建康。沿汾河讲筑寨与退守，分开571年回军等候与572年宫廷召见。对照童谣、密奏、幽州接防及577年北齐灭亡。七幕 MiniMax。 [《北齐书》卷十七](https://zh.wikisource.org/wiki/北齊書/卷17) [《资治通鉴》卷一百七十](https://zh.wikisource.org/wiki/資治通鑑/卷170)
@@ -141,9 +143,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 19 篇</summary>
+<summary>隋唐五代 · 18 篇</summary>
 
-- [王勃把秋水留给洪州](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-wang-bo)
 - [送进宫的是一束好禾](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-li-yang)
 - [六次想过海](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-jianzhen)
 - [他们曾一起登吹台](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-libai-gaoshi)
