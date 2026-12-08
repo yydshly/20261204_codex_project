@@ -1,6 +1,26 @@
 {
   "images": [
     {
+      "id": "mulan-map-poem-portraits",
+      "purpose": "地图导览《木兰诗》叙事卡中的六个示意缩略图",
+      "tool": "OpenAI ImageGen（内置）",
+      "generated_on": "2026-12-09",
+      "file": "../../../docs/003-huaxia-yinanping/yinanping/assets/tour/portraits/mulan-roles.webp",
+      "transparent": false,
+      "reference_notes": "三列两行。织布的木兰、从军的木兰、父亲、母亲、姐姐、小弟。造型为诗意示意，无历史肖像依据。",
+      "prompt": "Use case: historical-scene. Asset: exact 3-column by 2-row sprite sheet, six equally sized square cells tightly tiling the entire landscape 3:2 canvas, absolutely no gutters, grid strokes or margins. New Northern Dynasties poetic character illustrations for a Chinese historical map tour. Use the input only as a style and bust-scale reference, six busts in right-facing three-quarter profile, each head centered in its cell, fits circles at tiny thumbnail scale. Top left: woodcut silhouette of young adult woman Mulan in plain indigo cross-collar woven clothes, hair tied in a simple low bun. Top middle: the same adult woman with identical visual identity in muted umber cloth cap and simple lamellar guard armor, an unornamented older Northern Dynasties silhouette. Top right: elderly father in a soft brown wrapped cloth cap with grey beard. Bottom left: elderly mother in plain dark russet with silver-grey hair in a bun. Bottom middle: adult older sister with neat dark hair knot and pale ochre collar. Bottom right: young younger brother with modest grey-green cross-collar clothing and simple hair knot. These are fictional role silhouettes from a poem. The visual style is restrained Chinese paper-cut illustration, visibly textured rice paper in warm sand with subtly shaded large cut-paper color shapes, graphite edges, dark muted indigo, olive, cinnabar and warm brown. No facial features, no inscriptions, no symbols, no flags, no marks, no borders, no clear realistic likeness, no photo look, no modern costume. Fill the six squares with a continuous solid warm cream ground, each figure stays at least 12% away from the vertical cell edges; shoulders may be at bottom of their own cells. Include no elements other than these six busts on paper. Output a high quality landscape sheet for sampling all six cells as squares."
+    },
+    {
+      "id": "western-jin-map-portraits",
+      "purpose": "地图导览庾衮篇的六种通用人物示意头像",
+      "tool": "OpenAI ImageGen",
+      "generated_on": "2026-12-09",
+      "file": "../../../docs/003-huaxia-yinanping/yinanping/assets/tour/portraits/western-jin-roles.webp",
+      "transparent": true,
+      "reference_notes": "三列两行。西晋帝王、宗室、将领、乡里主事者、孩子、长者。服饰和轮廓为示意，无人物画像依据。",
+      "prompt": "Use case: historical-scene.\nCreate one landscape 3:2 sprite atlas of six separate historical character thumbnail busts for a Chinese map guide. Transparent background. Strict 3 columns × 2 rows, six equal square cells, without visible grid lines. In each cell the single cutout is exactly centered, fully contained with at least 16% padding on all sides, chest and head, all at matching scale. Row-major positions: top left a Chinese Western Jin ceremonial emperor with a horizontal flat black crown board, subdued jade and ochre robes; top middle an adult Western Jin royal prince with clean tall ink-blue cap, folded chestnut and ink-blue robe; top right a Western Jin army officer with a peaked dark cap with ear guards, very simplified slate textile armor, restrained rust accent. Bottom left a Western Jin rural scholar and peasant organizer, lean silhouette with a folded soft dark cloth cap, ochre plain cross-collar hemp robes; bottom middle a child, small two tied hair tufts, muted celadon hemp clothing; bottom right a rural elder with a simple folded headwrap, a lightly indicated short white beard silhouette and plain sage-brown garments. Stylized three-quarter side profile chest silhouettes: ancient Chinese ink and flat cut-paper craft with subtle textured pigment, warm muted mineral ochre, brick red, slate and sage, high contrast readable at 40 pixels. Each human is a period role symbol rather than a named likeness, minimal facial planes with NO visible eyes, nose details or mouth, no visible age lines, no individual portrait features. No scenery, ornaments outside cutouts, stamps, flags, text, letters, digits, borders, visible grid, weapons, aura or extra characters. Subtle grounded brushwork, simple distinctly recognizable silhouettes."
+    },
+    {
       "id": "overview-song-atlas-scenery",
       "purpose": "布景图谱",
       "tool": "OpenAI ImageGen",

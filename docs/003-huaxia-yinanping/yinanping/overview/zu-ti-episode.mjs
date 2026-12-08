@@ -106,7 +106,7 @@ function frame({phase,heading,when,where,lead,spoken,view=frontier,eraLabel="东
   };
 }
 
-export function zuTiEpisode() {
+export function zuTiEpisode({chronological=false}={}) {
   return [
     frame({
       phase:"opening",heading:"司马炎建晋时，长江下游还有孙吴",
@@ -327,11 +327,13 @@ export function zuTiEpisode() {
       when:"321年以后 · 谯、梁乡里记祖逖",where:"谯、梁 · 雍丘 · 寿春",view:towns,
       caption:"谯、梁立祠 · 各祠具体位置未详",
       lead:"从雍丘回看谯、梁立祠。",
-      stageBeats:[tab("memory","谯、梁立祠","百姓记住祖逖"),tab("retreat","退到寿春","祖约没守住"),tab("next","下一篇","东晋后期的长安父老")],
+      stageBeats:[tab("memory","谯、梁立祠","百姓记住祖逖"),tab("retreat","退到寿春","祖约没守住"),
+        tab("next","下一篇",chronological ? "淝水两岸" : "东晋后期的长安父老")],
       spoken:[
         say("祖逖死后，《晋书》记谯、梁一带的百姓给他立祠。最初他带数百户离开战乱，后来又带百余户渡江北上，帮一些留在北方的人归家、恢复生活。","resolution"),
         say("范阳人李产曾为避乱追随祖逖。祖逖死后，他带着十多个子弟离开祖约，回到乡里。次年后赵重新攻入河南，祖约抵挡不住，往南退到了寿春。","memory"),
-        say("沿时间线再往后看，东晋北伐军到了长安。那里也有一群父老，出来挽留就要离开的人。","memory"),
+        say(chronological ? "几十年后，这座淮河边的城叫寿阳。下一篇把地图留在这里，看北方的前秦怎么一路打到淝水。" :
+          "沿时间线再往后看，东晋北伐军到了长安。那里也有一群父老，出来挽留就要离开的人。","memory"),
       ],
       actions:[
         light(["yongqiu"],{},"region"),
@@ -342,10 +344,12 @@ export function zuTiEpisode() {
         route(["henanFront","shouchun"],"army","column",at("往南退到了寿春",25986,11980),
           {beat:"retreat",direction:"向南退到寿春"}),
         light(["shouchun"],at("往南退到了寿春",25986,11980),"region"),
-        hint("下一站，东晋后期的长安。",{beat:"next",...at("东晋北伐军到了长安",29722,1640)},wide),
+        chronological ? hint("下一站 · 寿春一带后称寿阳，回到淝水两岸。",{beat:"next",...at("这座淮河边的城叫寿阳",29722)},[116.79,32.66,2.4]) :
+          hint("下一站，东晋后期的长安。",{beat:"next",...at("东晋北伐军到了长安",29722,1640)},wide),
       ],
       people:[person("李产","从范阳来避乱的人","曾投靠祖逖。祖逖死后，李产带十多个子弟悄悄回乡，史书没有留下具体路线。")],
-      nextTheme:{id:"emotion-sent-tao-yuanming",label:"接着看长安父老"},
+      nextTheme:chronological ? {id:"guard-ancient-feishui",label:"接着看淝水两岸"} :
+        {id:"emotion-sent-tao-yuanming",label:"接着看长安父老"},
       sources:[biography,compilation],
     }),
   ].map((shot,originalOrder)=>({...shot,originalOrder}));

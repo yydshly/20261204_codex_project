@@ -4,6 +4,8 @@ export const point = (cue,...places) => ({type:"light",places,cue});
 export const focus = (cue,place,symbol,title,detail,tone="ink") =>
   ({type:"focus",beat:cue,cue,place,symbol,title,detail,tone});
 export const callout = (cue,guidance) => ({type:"guidance",cue,guidance});
+export const character = (cue,place,name,role,detail,until) =>
+  ({type:"character",cue,place,name,role,detail,until});
 export const arrow = (cue,path,direction,tone="planned",traveler="party",until) =>
   ({type:"route",cue,paths:[path],approximate:true,arrow:true,direction,tone,traveler,travelMs:3650,until});
 export const original = (quote,until) =>
@@ -12,7 +14,7 @@ export const link = (id,label) => ({id,label:"接着看 · "+label});
 
 export function episode(places,frames,{eraLabel="东周 · 战国",shortLabels=false}={}) {
   const scene = {places};
-  return frames.map(({sites,spoken,actions,when,area,opening,sources,tradition=false,...frame},originalOrder)=>{
+  return frames.map(({sites,spoken,actions,when,area,opening,sources,tradition=false,eraLabel:shotEraLabel,...frame},originalOrder)=>{
     // Browsing and reduced-motion playback use the same phrasing anchors as recorded narration.
     const offsets = [];
     const time = spoken.reduce((at,{text})=>{
@@ -26,7 +28,7 @@ export function episode(places,frames,{eraLabel="东周 · 战国",shortLabels=f
     };
     return {
       ...frame,originalOrder,scene,spoken,time:time+900,sources,
-      orientation:{when,area,eraLabel:tradition?"神话与传说":frame.map==="today"?"今日寻迹":eraLabel},
+      orientation:{when,area,eraLabel:shotEraLabel ?? (tradition?"神话与传说":frame.map==="today"?"今日寻迹":eraLabel)},
       inlinePlayback:originalOrder===0,showStoryMarkers:false,cueWithinLine:true,shortSubtitles:true,
       speechPacing:"even",
       roomForEraRail:true,mobileLensAnchor:.41,lensPlaces:sites,

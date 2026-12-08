@@ -467,7 +467,7 @@
 - 219年 · 江陵｜[江陵易手后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-early-jiangling)
 - 223年 · 洛阳｜[曹彰没能回来](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-cao-zhi)
 - 234年 · 五丈原｜[诸葛亮到五丈原以后](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-ancient-wuzhangyuan)
-- 260年 · 洛阳｜[曹髦仍是皇帝](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-cao-mao)
+- 260年 · 汉魏洛阳故城｜[曹髦仍是皇帝](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-cao-mao)
 - 约263年 · 洛阳｜[嵇康](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-ji-kang)
 - 263年 · 成都｜[蜀汉｜诸葛亮身后如何守住巴蜀](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-expansion-shu-han-successors)
 - 264年 · 成都｜[城里蜀汉已降](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-jiang-wei)
@@ -625,7 +625,7 @@
 
 **故事支线**　6 篇
 
-- 405年 · 彭泽｜[陶渊明辞了官](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-tao-yuanming)
+- 405年 · 古彭泽（今湖口一带）｜[陶渊明辞了官](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-sent-tao-yuanming)
 - 417年 · 长安｜[刘裕离开长安前](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-civilian-jin-changan-fathers)
 - 436年 · 建康｜[渡船还未开](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-tan-daoji)
 - 约550年 · 北朝北方｜[木兰诗先写一家人看到了征发名册](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-folk-mulan-fubing)

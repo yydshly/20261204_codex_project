@@ -113,7 +113,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-ancient-wuzhangyuan", tones: ["admiration", "grief", "dilemma"], motifs: ["unfulfilled", "last-stand"],
     protagonists: [{ name: "诸葛亮", role: "将领", gender: "male", group: "蜀汉" }, { name: "司马懿", role: "将领", gender: "male", group: "曹魏" }, { name: "杨仪", role: "官员", gender: "male", group: "蜀汉" }],
-    visit: [{ name: "岐山五丈原一带", coords: [107.626, 34.318], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "ancientZhuge" }],
+    visit: [{ name: "岐山五丈原诸葛亮庙", coords: [107.623, 34.264], note: "今日诸葛亮庙所在一带，位于五丈原北端。", source: "ancientBaoji" }],
     question: "五丈原还来不及分出胜负，粮食和邻近农户怎么办？",
     stakes: "诸葛亮尝试屯田解决久驻，军士与渭滨居民相杂，人去世后蜀军还要撤回。",
     value: "长期军纪要落实到以什么供军、怎样对待民田和怎样让所部归去。几部传述保存了不同位置的观察。",
