@@ -63,6 +63,8 @@ const directedPhases={
   "tour-qin-liye":["opening","action","action","action","action","aftermath"],
   "emotion-treachery-zhao-gao":["opening","action","action","action","action","aftermath"],
   "chu-han-struggle":["opening","action","action","action","action","action","action","aftermath"],
+  "emotion-folk-tian-heng":["opening","action","action","action","action","action","aftermath"],
+  "emotion-v4-han-xin":["opening","action","action","action","action","action","aftermath"],
   "emotion-v4-boyi-shuqi":["opening","action","action","aftermath","aftermath"],
   "emotion-v4-zhou-zhaowang":["opening","action","action","aftermath","aftermath","aftermath"],
   "emotion-v4-yu-ding-soldiers":["opening","action","action","action","aftermath","aftermath"],

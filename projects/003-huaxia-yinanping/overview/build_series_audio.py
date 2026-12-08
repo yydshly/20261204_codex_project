@@ -221,7 +221,7 @@ def matches(frame, previous):
     ]
 
 
-def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False):
+def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False, rerecord=()):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
@@ -242,7 +242,7 @@ def chapter_track(chapter, recordings, build_dir, output, previous=None, episode
         plan = chapter["frames"]
         for index, frame in enumerate(plan):
             old = reused.get(frame_key(frame))
-            if old and matches(frame, old[1]):
+            if frame["key"] not in rerecord and old and matches(frame, old[1]):
                 chunk, metadata = old
             else:
                 chunk, metadata = assemble(frame, recordings, rng)
@@ -294,6 +294,7 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--chapter", help="Replace one existing overview chapter")
     scope.add_argument("--story", action="append", help="Replace a story. Repeat for stories in the same chapter")
+    parser.add_argument("--rerecord", action="store_true", help="Refresh the selected stories' voice even if the script has not changed")
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--batch", type=int, choices=range(2, 9), help="Group missing MiniMax cues per request")
     args = parser.parse_args()
@@ -303,6 +304,8 @@ def main():
         parser.error("--cached-only requires MiniMax episodes")
     if args.story and not args.episodes:
         parser.error("--story requires --episodes")
+    if args.rerecord and not args.story:
+        parser.error("--rerecord requires --story")
     if args.chapter and args.episodes:
         parser.error("Use --story to update an episode")
     if args.cached_only and (args.chapter or args.story):
@@ -338,8 +341,10 @@ def main():
         plan = cached_episode_plan(plan, args.cache)
         print(f"Complete cached stories: {len({frame['key'] for part in plan for frame in part['frames']})}", flush=True)
     previous_frames = {frame_key(frame): frame for part in previous_tracks.values() for frame in part["frames"]}
+    rerecord = set(args.story) if args.rerecord else set()
     order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"]
-                          if not matches(frame, previous_frames.get(frame_key(frame))) for line in frame["lines"])
+                          if frame["key"] in rerecord or not matches(frame, previous_frames.get(frame_key(frame)))
+                          for line in frame["lines"])
     print(f"Recording {len(order)} unique lines with {args.provider}", flush=True)
     with TemporaryDirectory(prefix="huaxia-series-voice-") as build_dir:
         stage = Path(build_dir)
@@ -352,7 +357,8 @@ def main():
             args.cache.mkdir(parents=True, exist_ok=True)
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
         rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output,
-                                                  previous_tracks.get(part["chapter"]), episodes=args.episodes)
+                                                  previous_tracks.get(part["chapter"]), episodes=args.episodes,
+                                                  rerecord=rerecord)
                    for part in plan}
         tracks = list((previous_tracks | rebuilt).values())
     manifest = {"provider": provider, "model": model, "voice": voice,

@@ -5,7 +5,7 @@
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
-| 秦汉 | 29 | 6 | 23 | 3 / 3 |
+| 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 3 | 14 | 3 / 3 |
 | 隋唐五代 | 26 | 7 | 19 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
@@ -13,15 +13,19 @@
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 66 | 186 | 35 / 35 |
+| 合计 | 252 | 68 | 184 | 35 / 35 |
 
 ## 本批完成
+
+- [韩信 · 从赵齐战场到长乐宫](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-han-xin) · 接田横篇，用 015 年例及封国约位分清汉初七个异姓王，再回看井陉、历下、临淄和潍水。分开讲陈县被捕降爵、代地起兵及长乐宫案，注明史书所载与后来的争议。七幕 MiniMax 旁白与田横篇同轨。
 
 - [项羽乌江 · 有船，为什么没渡](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xiang-yu-wujiang) · 从垓下突围写到渡淮、阴陵与东城，再讲亭长等船和项羽拒渡。乌江与东城的地望和史书记法并列，诗、戏曲和今天的霸王祠另用一幕。六幕 MiniMax 旁白接续楚汉篇。
 
 - [大泽乡起事 · 戍卒走向陈县](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=tour-dazexiang) · 秦末补讲。区分戍卒原定北上与起事后西进，交代蕲县、张楚、武臣北进和沛、吴两地各自起兵。并读《史记》与《徭律》，讲到吴广、陈胜、吕臣的后续。六幕 MiniMax 旁白同轨接续沙丘与楚汉篇。
 
 - [里耶秦简 · 一个秦县怎样办事](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=tour-qin-liye) · 秦汉段补讲。沿黑夫家书进入迁陵，六幕讲郡县定位、蛮强家的户籍、吾武和憗的垦地申请、久铁的口粮、启陵乡的公文及沙丘接续。洞庭郡标属县分布一带，乡里、田地和军营未按推测落点。六幕 MiniMax 旁白与前后两篇同轨。
+
+- [田横和岛上等消息的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-tian-heng) · 从汉初洛阳回看田氏在齐地的起落，讲到退居海岛、两次受召、尸乡和留岛人等来的死讯。并列即墨田横岛与连云港古郁洲两种地望。传命和赴召只画方向。七幕均有 MiniMax 旁白，与楚汉篇连续播放。
 
 - [从鸿门宴到汉王朝](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=chu-han-struggle) · 从子婴出降讲到刘项争关中，沿霸上、鸿门、汉中、陈仓、彭城、荥阳、垓下和定陶推进。分封用核心区域示意，楚汉相持与汉朝建立按疆域年例切换。八幕均有 MiniMax 旁白，与沙丘篇连续播放。
 
@@ -87,10 +91,8 @@
 下列篇目已有导览位置，按时代和记录的年份排列。
 
 <details>
-<summary>秦汉 · 23 篇</summary>
+<summary>秦汉 · 21 篇</summary>
 
-- [洛阳在前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-tian-heng)
-- [前线已经没有韩信](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-han-xin)
 - [文帝在宣室挪近坐席](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-jia-yi)
 - [缇萦随父到了长安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-tiying-petition)
 - [文帝在营门外勒住马](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhou-yafu)
