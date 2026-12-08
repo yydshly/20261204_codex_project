@@ -94,6 +94,7 @@
       "file": "hero/materials/figures-tang.webp",
       "transparent": true,
       "reference": "hero/materials/figures-song.webp",
+      "map_usage": "天宝奏报篇使用 hero/sources/roles-tang-r3.ora 的透明舞台层，重新裁成 ../../../docs/003-huaxia-yinanping/yinanping/assets/tour/portraits/tang-roles.webp。皮影是角色示意。",
       "prompt": "Chinese traditional dyed translucent leather shadow-puppetry and dry-brush ink on xuan paper, restrained cinnabar, stone blue, ochre and charcoal. No printed text, seals, logos, flags, badges, recognizable face, facial anatomy details or photograph. Authentic artwork style, no rendering mockup, no 3D.\nMatch the attached Song reference's carved perforated leather craft, black featureless profile and separate decorative arm and leg joints, but paint original Tang-era period silhouettes. STRICT EXACT 3 columns × 2 rows with large empty gutters. Top: general with Tang Mingguang armor silhouette with a pair of prominent round brass chest plates, regular Tang infantry with simple lamellar armor in ochre, Tang civil scholar with futou headwear in teal. Bottom: Tang woman with high waist ruqun and shawl, child plain ochre loose clothes without any insignia, mounted Tang courier. Every person strictly 90 degree right-facing side profile, solid completely featureless dark ink head (no flesh, eye, nose details apart from contour, no mouth). Feet and horse fully visible, genuine transparent RGBA, 3:2."
     },
     {

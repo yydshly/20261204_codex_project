@@ -7,3 +7,8 @@ export const mulanCharacterArt = {
   src:"assets/tour/portraits/mulan-roles.webp",cellSize:192,columns:3,
   roles:["weaver","soldier","father","mother","sister","brother"],
 };
+
+export const tangCharacterArt = {
+  src:"assets/tour/portraits/tang-roles.webp",cellSize:192,columns:3,
+  roles:["general","soldier","official","woman","child","messenger"],
+};

@@ -79,6 +79,7 @@ import {mulanEpisode,mulanId,mulanTitle} from "./mulan-episode.mjs";
 import {huluEpisode,huluId,huluTitle} from "./hulu-guang-episode.mjs";
 import {lanlingEpisode,lanlingId,lanlingTitle} from "./lanling-episode.mjs";
 import {wangBoEpisode,wangBoId,wangBoTitle} from "./wang-bo-episode.mjs";
+import {tianbaoReportsEpisode,tianbaoReportsId,tianbaoReportsTitle} from "./tianbao-reports-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -203,6 +204,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===huluId)return huluEpisode(story.quote);
   if(story.story_id===lanlingId)return lanlingEpisode(story.quote);
   if(story.story_id===wangBoId)return wangBoEpisode(story.quote);
+  if(story.story_id===tianbaoReportsId)return tianbaoReportsEpisode(story.quote);
   if(story.story_id===suiyangId)return suiyangEpisode();
   if(story.story_id===changshanId)return changshanEpisode();
   if(story.story_id===luoyangId)return luoyangEpisode();
@@ -327,6 +329,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,[tianHengId]:tianHengTitle,[hanXinId]:hanXinTitle,
         [jianglingId]:jianglingTitle,[caoZhiId]:caoZhiTitle,[wuzhangId]:wuzhangTitle,[caoMaoId]:caoMaoTitle,[shuSuccessorsId]:shuSuccessorsTitle,[jiangWeiId]:jiangWeiTitle,[yuGunId]:yuGunTitle,[liuKunId]:liuKunTitle,[feishuiId]:feishuiTitle,[taoId]:taoTitle,[tanId]:tanTitle,[mulanId]:mulanTitle,[huluId]:huluTitle,[lanlingId]:lanlingTitle,
         [wangBoId]:wangBoTitle,
+        [tianbaoReportsId]:tianbaoReportsTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

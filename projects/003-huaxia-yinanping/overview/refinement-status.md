@@ -15,15 +15,17 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 8 | 18 | 4 / 4 |
+| 隋唐五代 | 26 | 9 | 17 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 83 | 169 | 35 / 35 |
+| 合计 | 252 | 84 | 168 | 35 / 35 |
 
 ## 本批完成
+
+- [一束好禾与范阳的急报](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-li-yang) · 从王勃篇末的韩愈修阁记回拨到开元年间。对照好禾和房琯的水灾奏报，标出安禄山兼领的三镇、范阳使者往返、太原与东受降城两路报急，以及叛军南下和唐、燕已知城池的易手。交代杨国忠与常山守城人家的后续，再回拨到扬州接鉴真。九幕 MiniMax。同章连播与全图可听。[《资治通鉴》卷二百一十七](https://zh.wikisource.org/wiki/資治通鑑/卷217)
 
 - [王勃 · 从洪州去交趾](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-wang-bo) · 接兰陵王回看北周灭齐、隋渡江灭陈和唐建立，再讲王福畤受牵连远调、洪州饯宴与渡海记载。用韩愈修阁记收尾。七幕 MiniMax，与玄奘篇连续播放。 [《滕王阁序》](https://zh.wikisource.org/zh-hans/滕王阁序) [《新修滕王閣記》](https://zh.wikisource.org/wiki/新修滕王閣記)
 
@@ -143,9 +145,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 18 篇</summary>
+<summary>隋唐五代 · 17 篇</summary>
 
-- [送进宫的是一束好禾](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-li-yang)
 - [六次想过海](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-jianzhen)
 - [他们曾一起登吹台](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-libai-gaoshi)
 - [自家的茅屋被风掀开](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-du-fu)
