@@ -1137,6 +1137,41 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   }
 }
 
+{
+  const id="emotion-fl-jianzhen";
+  const previous="emotion-treachery-li-yang";
+  const frames=storyBranch(library,spine,id).frames;
+  const [invitation,first,stopped,drift,loss,departure,atSea,landing,precepts,memory]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  const tail=episodeAudio.shots.get(voiceKey(previous,storyBranch(library,spine,previous).frames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail.track===head.track && tail.start+tail.length===head.start,id);
+  assert(invitation.contextMap.references.some(site=>site.shape?.id==="Nara Japan" && site.shape.neighbor));
+  assert.equal(invitation.quote.text,catalog[id].quote.text);
+  assert(first.actions.every(action=>action.type!=="route" || !action.cue.includes("第一次")));
+  assert(stopped.actions.every(action=>action.traveler!=="boat"));
+  assert(drift.actions.some(action=>action.type==="bearing" && action.paths[0].join()==="openSeaNorth,openSeaSouth"));
+  assert(drift.actions.some(action=>action.place==="zhenzhou" && action.type==="city-control"));
+  assert(loss.actions.some(action=>action.name==="荣叡" && action.place==="duanzhou"));
+  assert(departure.actions.some(action=>action.name==="普照" && action.place==="huangsi"));
+  assert.deepEqual(atSea.actions.filter(action=>action.traveler==="boat").map(action=>action.paths[0].join()),
+    ["huangsi,okinawa","okinawa,yaku","yaku,satsuma"]);
+  assert(landing.actions.some(action=>action.name==="延庆" && action.place==="satsuma"));
+  assert(precepts.actions.some(action=>action.place==="toshodai" && action.type==="city-control"));
+  assert.equal(memory.map,"today");
+  assert(readFileSync(new URL(invitation.characterArt.src,site),"utf8").startsWith("<svg"));
+  for(const {order,shot} of frames){
+    const record=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until].filter(Boolean)) assert(record.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.paths) assert(action.approximate && action.arrow && action.paths.flat().every(site=>actionPlaceExists(shot,action,site)),action.direction);
+      if(action.traveler==="boat") assert(action.travelerCount===1 && action.water);
+      if(action.type==="character") assert((action.art || shot.characterArt).roles.includes(action.role),action.name);
+    }
+  }
+}
+
 const boyiId="emotion-v4-boyi-shuqi";
 const boyi=storyBranch(library,spine,boyiId).frames;
 assert.equal(spine.forStory.get(boyiId).id,biganId);
