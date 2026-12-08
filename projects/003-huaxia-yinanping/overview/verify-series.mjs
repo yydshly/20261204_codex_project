@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "tour-dazexiang":["opening","action","action","action","action","aftermath"],
   "tour-qin-liye":["opening","action","action","action","action","aftermath"],
   "emotion-treachery-zhao-gao":["opening","action","action","action","action","aftermath"],
   "chu-han-struggle":["opening","action","action","action","action","action","action","aftermath"],
@@ -134,7 +135,7 @@ const actual=series.units.filter(unit=>unit.kind==="story"&&!unit.story.suppleme
 assert.equal(actual.length,252);
 assert.deepEqual(actual.map(unit=>unit.key),stops.map(story=>story.story_id));
 const supplements=series.units.filter(unit=>unit.story?.supplemental);
-assert.deepEqual(supplements.map(unit=>unit.key),["tour-qin-liye"]);
+assert.deepEqual(supplements.map(unit=>unit.key),["tour-qin-liye","tour-dazexiang"]);
 assert.equal(series.byStory.size,Object.keys(catalog).length+supplements.length);
 assert.equal(actual.filter(unit=>unit.featureShots.length>1).length,32);
 assert.equal(series.chapters.filter(chapter=>chapter.eras).length,9);
