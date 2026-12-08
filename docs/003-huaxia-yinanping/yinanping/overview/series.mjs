@@ -49,7 +49,8 @@ import {lianpoEpisode,quYuanEpisode,baiQiEpisode,dujiangyanEpisode,jingKeEpisode
 import {wuZixuEpisode,wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangEpisode,shangYangId} from "./shang-yang-episode.mjs";
 import {liMuEpisode,liMuId} from "./li-mu-episode.mjs";
-import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs";
+import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=shaqiu";
+import {shaqiuEpisode,shaqiuId,shaqiuTitle} from "./shaqiu-episode.mjs";
 import {changshanId,suiyangId,changshanEpisode,suiyangEpisode} from "./anshi-cities-episode.mjs";
 import {xuanzangId,xuanzangEpisode} from "./xuanzang-episode.mjs";
 import {liuYuId,liuYuEpisode} from "./liu-yu-episode.mjs";
@@ -156,6 +157,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===shangYangId)return shangYangEpisode();
   if(story.story_id===liMuId)return liMuEpisode(story.quote);
   if(story.story_id===qinLetterId)return qinLetterEpisode();
+  if(story.story_id===shaqiuId)return shaqiuEpisode();
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
   if(story.story_id===gengGongId)return gengGongEpisode();
   if(story.story_id===jiKangId)return jiKangEpisode(story.quote);
@@ -269,7 +271,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
       const caseTitle={
         [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
-        [yurangId]:yurangTitle,
+        [yurangId]:yurangTitle,[shaqiuId]:shaqiuTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

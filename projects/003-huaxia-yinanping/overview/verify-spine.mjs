@@ -356,7 +356,7 @@ for(const [frames,timing] of [[liMuMain,audio],[liMuBranch,episodeAudio]]) {
 const qinLetterGroup=spine.forStory.get(qinLetterId);
 const qinLetterBranch=storyBranch(library,spine,qinLetterId).frames;
 const qinLetterMain=[...qinLetterGroup.entry.frames,...spine.units[qinLetterGroup.entry.index+1].frames,...qinLetterGroup.handoff.frames];
-assert.deepEqual(qinLetterMain.map(frame=>frame.shot),qinLetterBranch.map(frame=>frame.shot));
+assert.deepEqual(qinLetterMain.slice(0,-1).map(frame=>frame.shot),qinLetterBranch.slice(0,-1).map(frame=>frame.shot));
 assert.equal(spine.units[qinLetterGroup.handoff.index+1].group.id,"civilian-han-ganfu");
 const [qinOpening,letterSent,letterOptions,letterWaiting,letterFound,letterNext]=qinLetterBranch.map(frame=>frame.shot);
 assert.equal(qinOpening.contextMap.references.length,2);
@@ -371,7 +371,8 @@ assert.deepEqual(letterOptions.actions.filter(action=>action.type==="letter-plan
 assert(!letterOptions.actions.some(action=>action.type==="route")&&!letterWaiting.actions.some(action=>action.type==="route"));
 assert(letterWaiting.people.some(person=>person.name==="益"));
 assert.equal(letterFound.map,"today");
-assert.deepEqual([letterNext.map,letterNext.segment,letterNext.next_map],["qin",1,"western-han-founded"]);
+assert.deepEqual([letterNext.map,letterNext.segment,letterNext.relatedStories[0].id],["qin",1,"emotion-treachery-zhao-gao"]);
+assert.equal(qinLetterMain.at(-1).shot.next_map,"western-han-founded");
 for(const [frames,timing] of [[qinLetterMain,audio],[qinLetterBranch,episodeAudio]]){
   for(const frame of frames){
     const record=timing.shots.get(voiceKey(frame.unit.key,frame.order));
@@ -382,6 +383,27 @@ for(const [frames,timing] of [[qinLetterMain,audio],[qinLetterBranch,episodeAudi
       if(action.place)assert(frame.shot.scene.places[action.place],action.place);
       if(action.fallback)assert(action.fallback<record.length,action.cue);
     }
+  }
+}
+
+const shaqiuId="emotion-treachery-zhao-gao";
+const shaqiu=storyBranch(library,spine,shaqiuId).frames;
+const [empire,tourEnd,edict,shangjun,court,fall]=shaqiu.map(frame=>frame.shot);
+assert.deepEqual([empire.map,empire.segment,empire.nextSegment],["qin",1,2]);
+assert.deepEqual(tourEnd.actions.find(action=>action.traveler==="cart").paths,[["langya","shaqiu"]]);
+assert.deepEqual(edict.actions.find(action=>action.traveler==="letter").paths,[["shaqiu","shangjun"]]);
+assert.deepEqual(court.actions.find(action=>action.traveler==="cart").paths,[["shaqiu","jingxing","jiuyuan","xianyang"]]);
+assert(shangjun.caption.includes("不精确落点")&&court.spoken.some(line=>line.text.includes("《赵正书》")));
+assert.deepEqual([fall.next_map,fall.relatedStories[0].id],["chu-han-rivalry","chu-han-struggle"]);
+const letterEnd=episodeAudio.shots.get(voiceKey(qinLetterId,qinLetterBranch.at(-1).order));
+const shaqiuStart=episodeAudio.shots.get(voiceKey(shaqiuId,0));
+assert(letterEnd.track===shaqiuStart.track&&letterEnd.start+letterEnd.length===shaqiuStart.start);
+for(const frame of shaqiu){
+  const {shot}=frame;
+  const record=episodeAudio.shots.get(voiceKey(shaqiuId,frame.order));
+  assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+  for(const cue of [...shot.actions.map(action=>action.cue),shot.cutCue].filter(Boolean)){
+    assert(record.cues.some(line=>line.text.includes(cue)),cue);
   }
 }
 

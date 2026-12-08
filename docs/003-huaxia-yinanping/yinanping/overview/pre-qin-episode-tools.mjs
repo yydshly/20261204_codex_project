@@ -10,7 +10,7 @@ export const original = (quote,until) =>
   ({type:"float",voice:true,cueKind:"quote",cue:quote.text,beat:"quote",title:"原声",detail:quote.by,until});
 export const link = (id,label) => ({id,label:"接着看 · "+label});
 
-export function episode(places,frames) {
+export function episode(places,frames,{eraLabel="东周 · 战国",shortLabels=false}={}) {
   const scene = {places};
   return frames.map(({sites,spoken,actions,when,area,opening,sources,tradition=false,...frame},originalOrder)=>{
     // Browsing and reduced-motion playback use the same phrasing anchors as recorded narration.
@@ -26,17 +26,18 @@ export function episode(places,frames) {
     };
     return {
       ...frame,originalOrder,scene,spoken,time:time+900,sources,
-      orientation:{when,area,eraLabel:tradition?"神话与传说":frame.map==="today"?"今日寻迹":"东周 · 战国"},
+      orientation:{when,area,eraLabel:tradition?"神话与传说":frame.map==="today"?"今日寻迹":eraLabel},
       inlinePlayback:originalOrder===0,showStoryMarkers:false,cueWithinLine:true,shortSubtitles:true,
       speechPacing:"even",
       roomForEraRail:true,mobileLensAnchor:.41,lensPlaces:sites,
       evidenceLabel:tradition?"神话与传说 · 地图标文献或流传地":frame.evidenceLabel,
       mapGuide:{opening,places:sites.map(id=>{
         const {name,description,source}=places[id];
-        return {label:name,title:name,description,source};
+        return {label:shortLabels ? name.split(" · ",1)[0] : name,title:name,description,source};
       })},
       narration:spoken.filter(line=>line.kind!=="quote").map(({text})=>text).join(""),
-      stageBeats:actions.filter(action=>action.beat).map(({beat,title,detail})=>({beat,title,detail})),
+      stageBeats:actions.filter(action=>action.beat).map(({beat,title,detail,stageLabel,stageDetail})=>
+        ({beat,title:stageLabel ?? title,detail:stageDetail ?? detail})),
       actions:actions.map(action=>({...action,
         fallback:action.cue ? cueAt(action.cue):0,
         ...(action.until && {untilAt:cueAt(action.until)}),
