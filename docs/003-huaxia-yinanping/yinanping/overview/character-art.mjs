@@ -18,3 +18,9 @@ export const jianzhenCharacterArt = {
   roles:["teacher","student","courier","disciple"],
   caption:"人物图形示意",
 };
+
+export const tangPoetArt = {
+  src:"assets/tour/portraits/tang-poets.svg",cellSize:192,columns:4,
+  roles:["li-bai","du-fu","gao-shi","editor"],
+  caption:"人物图形示意",
+};

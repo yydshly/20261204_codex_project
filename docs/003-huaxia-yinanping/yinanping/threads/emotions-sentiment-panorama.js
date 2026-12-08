@@ -29,7 +29,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     sentWangBoHan: ["韩愈《新修滕王阁记》", "https://zh.wikisource.org/zh/新修滕王閣記"],
     sentWangBoArchive: ["《古今图书集成·考工典》第百卷·阁部艺文", "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/經濟彙編/考工典/第100卷"],
     sentTangDu: ["《李太白集注》卷三十五·引杜甫《遣怀》等", "https://zh.wikisource.org/zh-hans/李太白集注_(四庫全書本)/全覽2"],
-    sentTangGao: ["《旧唐书》卷一百四·高适传", "https://zh.wikisource.org/zh-hans/舊唐書/卷104#高適"],
+    sentTangGao: ["《旧唐书》卷一百一十一·高适传", "https://zh.wikisource.org/zh-hans/舊唐書/卷111#高适"],
     sentTangLi: ["《旧唐书》卷一百九十下·李白传", "https://zh.wikisource.org/zh-hans/舊唐書/卷190下#李白"],
     sentTangLiYB: ["李阳冰《唐李翰林草堂集序》·受托编集经过", "https://zh.wikisource.org/zh/唐李翰林草堂集序"],
     sentTangFilm: ["央广网对话《长安三万里》导演及制片人", "https://news.cnr.cn/bwdj/20230810/t20230810_526373654.shtml"],

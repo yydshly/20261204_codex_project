@@ -169,7 +169,9 @@
         supply:"tour-return-arrow",envoy:"tour-return-arrow",survivors:"tour-survivors-arrow",
         "cao-support":"tour-march-arrow","shu-move":"tour-shu-arrow","civilian":"tour-civilian-arrow",
         "pan-yellow":"tour-pan-yellow-arrow","pan-huai":"tour-pan-huai-arrow","pan-canal":"tour-pan-canal-arrow",
-        crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow",
+        "poet-li":"tour-poet-li-arrow","poet-du":"tour-poet-du-arrow","poet-gao":"tour-poet-gao-arrow",
+        "poet-yong":"tour-poet-yong-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -1857,14 +1859,15 @@
 
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null, steer = () => {}, interaction = {}) {
     ink.append(svgDefs);
-    for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow","tour-survivors-arrow","tour-pan-yellow-arrow","tour-pan-huai-arrow","tour-pan-canal-arrow","tour-shu-arrow","tour-civilian-arrow"]) {
+    for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow","tour-survivors-arrow","tour-pan-yellow-arrow","tour-pan-huai-arrow","tour-pan-canal-arrow","tour-shu-arrow","tour-civilian-arrow",
+      "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow"]) {
       const arrow = svg(svgDefs, "marker", {
         id, viewBox: "0 0 10 10", refX: 13, refY: 5,
         markerWidth: 4, markerHeight: 4, orient: "auto",
       });
       svg(arrow, "path", {d:"M0,0 L10,5 L0,10 Z",class:"tour-scene-arrowhead"});
     }
-    const land = svg(ink,"g"), lines = svg(ink,"g");
+    const land = svg(ink,"g"), lines = svg(ink,"g"), routeLabels = svg(ink,"g");
     const castLeaders = shot.characterArt && svg(ink,"g");
     const points = svg(ink,"g");
     const updates = [], sites = [], captions = [], timedPassages = [];
@@ -2101,9 +2104,8 @@
         });
       } else if (action.type === "route" || action.type === "break" || action.type === "bearing") {
         const routeLayer = action.until ? svg(lines,"g") : lines;
-        if (action.until) retirements.push({
-          node:routeLayer, at:schedule({cue:action.until,cueOffset:action.untilOffset,fallback:action.untilAt}),
-        });
+        const end = action.until ? schedule({cue:action.until,cueOffset:action.untilOffset,fallback:action.untilAt}) : null;
+        if (end != null) retirements.push({node:routeLayer,at:end});
         (action.paths || []).forEach((path, index) => {
           const geometry = path.map(id => scene.places[id].coords);
           if (action.type === "break") {
@@ -2116,13 +2118,14 @@
         for (const path of action.remaining || []) updates.push(line(routeLayer, path.map(id => scene.places[id].coords), action, signal, true));
         for (const id of action.rings || []) updates.push(encircle(routeLayer, scene.places[id].coords, action, signal));
         if (action.direction && action.paths?.length) {
-          let captionLayer = routeLayer;
+          const captionLayer = svg(routeLabels,"g");
+          if (end != null) retirements.push({node:captionLayer,at:end});
           if (action.tone === "custody") {
             if (custodyCaption) {
               custodyCaption.dataset.retired = "true";
               custodyCaption.style.display = "none";
             }
-            custodyCaption = captionLayer = svg(routeLayer,"g");
+            custodyCaption = captionLayer;
           }
           captions.push(routeDirection(captionLayer,action.paths[0].map(id=>scene.places[id].coords),action,signal));
         }
