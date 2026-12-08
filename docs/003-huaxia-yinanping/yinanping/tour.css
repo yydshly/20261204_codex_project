@@ -313,6 +313,7 @@
 }
 .tour-story-audio .tour-story-listen { background: var(--tour-forest); color: var(--tour-paper); }
 .tour-story-audio .tour-story-listen[aria-pressed="true"] { background: #efce8d; color: #44301a; }
+.tour-story-audio .tour-story-listen:disabled { background: #ecece2; color: #56655b; cursor: default; }
 .tour-story-audio-link { font-size: .82rem; }
 .tour-people { margin: 11px 0 9px; padding: 0 0 0 10px; border-left: 2px solid #b59161; list-style: none; }
 .tour-person + .tour-person { margin-top: 7px; }
@@ -608,6 +609,7 @@
 .tour-chain-row[data-state="upcoming"] .tour-chain-event { visibility: hidden; }
 .tour-tally-label { fill: #374c42; font: 700 12px var(--sans); }
 .tour-tally-count { fill: #334f45; font: 700 17px var(--serif); }
+.tour-tally-unit { fill: #536457; font: 650 11px var(--sans); }
 .tour-tally-person { fill: #4b6b59; stroke: #4b6b59; stroke-width: 1px; transition: fill .65s, stroke .65s; }
 .tour-tally-person[data-present="false"] { fill: #fbf4e7; stroke: #a79a82; }
 
@@ -744,6 +746,14 @@
 .tour-map-reference[data-tone="yue"] { color: #346d58; }
 .tour-spring-zone { opacity: .11; transition: opacity .52s ease, fill-opacity .52s ease; }
 .tour-spring-zone.is-mentioned { opacity: .30; }
+.tour-stage:has(.tour-map-context[data-early-polities]) .tour-basemap
+  :is(.territory-early-zone,.territory-zone-label) { visibility: hidden; }
+.tour-early-core { opacity: .39; stroke-width: 1; stroke-dasharray: 4 4; }
+.tour-early-core.is-mentioned { opacity: .62; }
+.tour-early-approximate { opacity: .31; stroke-width: 1.6; stroke-dasharray: 3 4; }
+.tour-early-approximate.is-mentioned { opacity: .52; }
+.tour-map-reference[data-kind="approximate"] { color: #56476b; }
+.tour-map-reference[data-kind="approximate"] .tour-reference-name { font-size: 14px; }
 .tour-polity-area { opacity: .48; fill-opacity: .78; stroke-width: 1.15; stroke-linejoin: round; }
 .tour-polity-area.is-mentioned { opacity: .72; }
 .tour-polity-area.is-principal { opacity: .70; }
@@ -780,6 +790,10 @@
   stroke-width: 3px;
 }
 .tour-map-reference[data-kind="polity"].is-mentioned .tour-reference-label rect { fill: #fff6e4; }
+@media (max-width: 599px) {
+  .tour-map-context[data-early-polities] [data-kind="polity"] .tour-reference-name { font-size: 16px; }
+  .tour-map-context[data-early-polities] [data-kind="polity"].is-mentioned .tour-reference-name { font-size: 18px; }
+}
 @media (min-width: 750px) {
   .tour-basemap .territory-polity-name { font-size: 23px; }
   .tour-basemap .territory-polity-name.tour-polity-label-compact { font-size: 17px; }

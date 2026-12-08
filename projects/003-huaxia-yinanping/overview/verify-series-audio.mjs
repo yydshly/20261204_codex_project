@@ -43,9 +43,22 @@ for(const track of timing.chapters.values()){
   for(const {key,shot} of track.frames){
     const id=voiceKey(key,shot);
     const frame=byKey.get(id);
-    const {cues,start,length}=timing.shots.get(id);
+    const {cues,start,length,pacing}=timing.shots.get(id);
     assert(frame&&frame.unit.chapter.id===track.chapter,id);
     assert.deepEqual(cues.map(({kind,text})=>({kind,text})),linesFor(frame),id);
+    if(episodes && track.chapter==="pre-qin" && frame===frame.unit.frames.at(-1)){
+      assert(length-cues.at(-1).end<=270,id+" 篇末留白过长");
+    }
+    if(frame.shot.speechPacing==="even"){
+      assert.equal(pacing,"even",id);
+      assert(cues[0].start<=90 && length-cues.at(-1).end<=250,id+" 幕首或幕末留白过长");
+      for(const [index,cue] of cues.entries()){
+        const before=cues[index-1];
+        if(!before)continue;
+        const quotation=cue.kind==="quote"||before.kind==="quote";
+        assert(cue.start-before.end<=(quotation?210:150),id+" 句间留白过长");
+      }
+    }
     if(frame.shot.phase==="aftermath" && frame===frame.unit.frames.at(-1)){
       assert(cues.some(cue=>cue.kind==="memory"),id);
     }

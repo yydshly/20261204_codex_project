@@ -1,3 +1,4 @@
+import {earlyPolities,highlightCore} from "./early-polities.mjs";
 import {place,words,at,label,focus,steer,route} from "./late-ming-frames.mjs";
 import {fangTerritories} from "./fang-territories.mjs";
 import {yuQianTerritories} from "./yu-qian-territories.mjs";
@@ -192,6 +193,15 @@ const huapingReturn = ["新华社 · 周云丽、周云翠与华坪女高","http
 const huangCareer = ["吉林大学 · 黄大年的任教、赴英和2009年回国","https://tzb.jlu.edu.cn/info/1033/5201.htm"];
 const huangLab = ["教育部 · 吉林大学团队接续黄大年的科研和教学","https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2023/2023_zt08/jldx/hfgj/202307/t20230717_1069303.html"];
 const stories = {
+  boyi:["emotion-v4-boyi-shuqi","伯夷与叔齐"],
+  zhaoWang:["emotion-v4-zhou-zhaowang","周昭王南征"],
+  yuDing:["emotion-v4-yu-ding-soldiers","禹鼎里的出征者"],
+  shaoGong:["emotion-v4-shao-gong","召公护太子"],
+  xianGao:["emotion-folk-xian-gao","弦高犒秦师"],
+  zhaoOrphan:["emotion-v4-zhao-orphan","赵氏孤儿 · 史书与戏台"],
+  qiLiangWife:["civilian-spring-qi-liang-wife","杞梁妻 · 从辞郊吊到孟姜女"],
+  confucius:["emotion-fl-confucius","孔子周游列国"],
+  yurang:["emotion-v3-yurang-houying","豫让、侯嬴与朱亥"],
   bigan:["emotion-exp-bigan-boyi","比干与商周易代"],
   wu:["emotion-hero-wu-zixu","伍子胥与吴越"],
   shang:["emotion-exp-shang-yang","商鞅在秦国"],
@@ -654,25 +664,29 @@ const sections = [
   {key:"summary-pre-qin",era:"pre-qin",frames:[
     shot({
       map:"late-shang",heading:"商周易代，从两座都邑看起",when:"晚商至西周初年",area:"安阳 · 丰镐",bounds:heartland,start:[111.7,35.1,1.16],
-      caption:"殷墟为晚商王都遗址 · 丰镐作周人都邑参照",
+      caption:"晚商与先周 · 色块标示核心范围",
+      ...earlyPolities("late-shang",{showGuzhu:true}),
       lines:[
         "今河南安阳的殷墟是晚商王都遗址。向西到今西安一带，找到周人的丰镐。周灭商后，旧臣也各有去处。",
         "比干是商王的臣子。《史记》记他进谏后被杀。",
       ],
-      actions:[named(["yin"],"安阳"),named(["fenghao"],"向西到",3600),
+      actions:[named(["yin"],"安阳"),highlightCore(["late-shang-core"],"安阳"),
+        named(["fenghao"],"向西到",3600),highlightCore(["early-zhou-core"],"向西到",3600),
         site("yin","person","比干 · 商臣","《史记》记比干进谏后被杀，图点用于指认殷都一带。","比干是商王",10500)],
-      sources:[yinxu,fenghao,shang],related:[stories.bigan],
+      sources:[yinxu,fenghao,shang],related:[stories.bigan,stories.boyi],
     }),
     shot({
       map:"zhou-west",heading:"从王都向东看，周人怎样治理各地",when:"西周 · 约前950年例",area:"丰镐 · 东方的齐、鲁",bounds:heartland,start:[111.7,35.1,1.16],
-      caption:"点位标诸侯国所在区域 · 各国边界从略",
+      caption:"西周王室与封国 · 色块标示核心范围",
+      ...earlyPolities("zhou-west"),
       lines:[
         "周立国后，王室以丰镐为中心，陆续把亲族和功臣封到各地，让他们在当地立国。这叫分封。",
         "顺黄河向东找，能看到齐和鲁所在的地方。周王有自己的都邑，诸侯也各自管着土地和人。到了东周，这些诸侯的力量越发重要。",
       ],
-      actions:[named(["fenghao"],"王室以丰镐为中心"),named(["qi","lu"],"齐和鲁所在的地方",10000),
+      actions:[named(["fenghao"],"王室以丰镐为中心"),highlightCore(["western-zhou-fenghao"],"王室以丰镐为中心"),
+        named(["qi","lu"],"齐和鲁所在的地方",10000),highlightCore(["western-zhou-lu"],"齐和鲁所在的地方",10000),
         slide("从王都向东找到齐、鲁所在地区。",[113.6,35.5,1.12],"顺黄河向东找",8500)],
-      sources:[zhou,enfeoffment],
+      sources:[zhou,enfeoffment],related:[stories.zhaoWang,stories.yuDing,stories.shaoGong],
     }),
     shot({
       map:"zhou",heading:"周王东迁，诸侯之间有了更多争斗",when:"东周 · 春秋",area:"丰镐 → 洛邑 · 吴越",bounds:heartland,start:[111.7,35.1,1.16],
@@ -686,7 +700,7 @@ const sections = [
         named(["luoyi"],"洛阳一带",3900),named(["wu","yue"],"东南的吴、越",6100),
         slide("移向东南，看吴国和越国的位置。",[118.0,33.1,1.8],"东南的吴、越",6100),
         site("wu","person","伍子胥 · 吴国臣子","吴越争衡时，他反复劝吴王提防越国。","吴国的伍子胥",9000),
-      ],sources:[zhou,wu],related:[stories.wu],
+      ],sources:[zhou,wu],related:[stories.xianGao,stories.zhaoOrphan,stories.qiLiangWife,stories.wu,stories.confucius],
     }),
     shot({
       map:"jin-before",next_map:"jin-after",cutCue:"原来一个晋国分成韩、赵、魏",cutAfter:7400,
@@ -699,7 +713,7 @@ const sections = [
       actions:[named(["jin"],"晋国的三个掌权家族",3000),named(["qin"],"秦在关中",12000),
         site("riverWest","pass","河西 · 秦魏相争之地","这里指黄河西岸，下一段汉朝的河西走廊在更偏西北的地方。","黄河西岸的河西",8000),
         site("qin","person","商鞅 · 在秦变法","秦孝公任用他推行新法。","秦孝公任用商鞅",10200)],
-      sources:[reform,qin],related:[stories.shang],
+      sources:[reform,qin],related:[stories.yurang,stories.shang],
     }),
   ]},
   {key:"summary-qin-han",era:"qin-han",frames:[

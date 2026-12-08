@@ -197,6 +197,7 @@ export function liMuEpisode(quote) {
     }),
     frame({
       phase:"aftermath",heading:"邯郸失守后，赵地的抵抗还延续了一程",
+      relatedStories:[{id:"jing-ke-qin",label:"沿时间线继续 · 荆轲与易水送别"}],
       when:"前228年 · 邯郸失守；前222年 · 秦取代",where:"邯郸 · 北走代地",
       initialTerritories:afterHan,
       caption:"虚线沿用旧赵轮廓 · 代地只标位置",
