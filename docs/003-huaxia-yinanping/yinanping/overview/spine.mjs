@@ -41,7 +41,7 @@ import {wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangId} from "./shang-yang-episode.mjs";
 import {liMuId} from "./li-mu-episode.mjs";
 import {qinLetterEpisode,qinLetterId} from "./qin-letter-episode.mjs?v=liye";
-import {suiyangId} from "./anshi-cities-episode.mjs";
+import {suiyangEpisode,suiyangId} from "./anshi-cities-episode.mjs";
 import {xuanzangId} from "./xuanzang-episode.mjs";
 import {liuYuId} from "./liu-yu-episode.mjs";
 import {zuTiId,zuTiEpisode} from "./zu-ti-episode.mjs";
@@ -168,7 +168,8 @@ export function buildSpine(library) {
       const hexi=group.id===yizhouId;
       const bigan=group.id===biganId;
       const fullEpisode=[wuZixuId,shangYangId,liMuId,qinLetterId,suWuLiLingId,gengGongId,jiKangId,zuTiId,liuYuId,xuanzangId,suiyangId,luoyangId,yangYeId,fanEstateId,yueWithdrawalId,yashanId,wenTianxiangId,yuQianId,panJixunId,suzhouFiveId,xuJingwenId,jiangyinId,daiMingshiId,guanChenId,linJueminId,songJiaorenId,palaceRelicsId,liandaId,lisbonMaruId,dachenId,dengJiaxianId,veteransReturnId,zhangGuimeiId].includes(group.story);
-      const overview=bigan||fullEpisode||hexi ? feature.frames[0].shot : overviewShot(group.maps,group,feature,group.narrative.lead,
+      const suiyangGuide=group.story===suiyangId ? suiyangEpisode({chronological:false}) : null;
+      const overview=bigan||fullEpisode||hexi ? suiyangGuide?.[0] ?? feature.frames[0].shot : overviewShot(group.maps,group,feature,group.narrative.lead,
         feature.featureShots[0].scene?.places);
       if(!bigan&&!fullEpisode&&!hexi)overview.people=openingPeople[group.id];
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
@@ -187,7 +188,7 @@ export function buildSpine(library) {
       const chronologicalEnd=feature.frames.at(-1).shot;
       const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) :
         group.story===jiKangId ? jiKangEpisode(feature.story.quote,{chronological:false}).at(-1) :
-        group.story===zuTiId ? zuTiEpisode().at(-1) : chronologicalEnd;
+        group.story===zuTiId ? zuTiEpisode().at(-1) : suiyangGuide?.at(-1) ?? chronologicalEnd;
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       const nextStories={

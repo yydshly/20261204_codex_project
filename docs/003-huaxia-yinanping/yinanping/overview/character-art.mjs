@@ -30,3 +30,9 @@ export const tangCommandersArt = {
   roles:["gao","feng","bian","li","geshu","emperor","an","cui","huoba"],
   caption:"唐代人物形制示意",
 };
+
+export const tangMaweiArt = {
+  src:"assets/tour/portraits/tang-mawei.svg",cellSize:192,columns:5,
+  roles:["emperor","prince","consort","guozhong","chen","gaolishi","elder","officer","poet"],
+  caption:"唐代人物形制示意",
+};

@@ -94,21 +94,24 @@ function frame({phase,heading,when,where,lead,spoken,view=broad,guidePlaces=orgG
   };
 }
 
-export function suiyangEpisode() {
+export function suiyangEpisode({chronological=true}={}) {
   return [
     frame({
-      phase:"opening",heading:"玄奘归来一百多年后，东北三镇握在同一人手里",
+      phase:"opening",heading:chronological?"从马嵬回看，叛军为什么能从东北打到中原":"玄奘归来一百多年后，东北三镇握在同一人手里",
       when:"安史之乱前 · 唐玄宗天宝年间",where:"长安 · 范阳 · 平卢 · 河东",eraLabel:"唐天宝",
       lead:"先认三座边镇的治所，再看一支军队能从哪里出发。",
       contextMap,initialTerritories:["tang"],caption:"754年例 · 唐朝与三处边镇治所",
       stageBeats:[beat("tang","长安","唐玄宗在位"),beat("commands","东北三镇","范阳、平卢、河东"),beat("tension","朝廷与边镇","兵权集中")],
       spoken:[
-        say("玄奘把经卷带回长安，一百多年后，唐朝到了玄宗的天宝年间。边境常年驻军，掌管一个军区的将领，叫节度使。","context"),
+        say(chronological
+          ?"马嵬那支队伍已经向西走了。我们往东看，睢阳的人还在等援兵。先把时间拨回开战之前。唐朝到了玄宗的天宝年间，边境常年驻军，掌管一个军区的将领，叫节度使。"
+          :"玄奘把经卷带回长安，一百多年后，唐朝到了玄宗的天宝年间。边境常年驻军，掌管一个军区的将领，叫节度使。","context"),
         say("往东北看，范阳治所在幽州，就是今天北京一带。平卢的治所在营州，今天辽宁朝阳附近。再向西，河东的治所是太原。安禄山一人兼领这三镇的兵。","context"),
         say("玄宗长期信任安禄山。安禄山和宰相杨国忠的矛盾却越来越深。朝廷的争执之外，关键是边镇已有常驻兵马，安禄山能够直接调动它们。","context"),
       ],
       actions:[
-        light(["changan"]),
+        light([chronological?"suiyang":"changan"]),
+        ...(chronological?[focus("suiyang","tang","fort","从马嵬往东看 · 睢阳","随后回拨战前，认识燕军从哪里来。",cue("睢阳的人还在等援兵",3250),"geography")]:[]),
         focus("changan","tang","official","天宝年间 · 长安朝廷","唐玄宗在位，东北边镇有常驻军",cue("唐朝到了玄宗的天宝年间",3460,3340),"envoy"),
         hint("由长安北望，依次认范阳、平卢和河东。",cue("往东北看",10924),[115.2,38.52,1.2]),
         light(["fanyang"],cue("范阳治所在幽州",12144,1220)),
@@ -340,20 +343,29 @@ export function suiyangEpisode() {
     }),
     frame({
       phase:"aftermath",heading:"有人从围城活了下来，后来的人还在问守城的代价",
-      when:"757年以后 · 幸存者与后世记述",where:"睢阳 · 常山 · 河西",view:[116.55,34.62,2.05],guidePlaces:reliefGuide,
+      when:"757年以后 · 幸存者与后世记述",where:chronological?"睢阳 · 临淮 · 宁陵":"睢阳 · 常山 · 河西",view:[116.55,34.62,2.05],guidePlaces:reliefGuide,
       lead:"从城破后的史书里，找幸存的人与没能留下姓名的人。",
-      stageBeats:[beat("survive","于嵩","围城中的幸存者"),beat("memory","韩愈","记下口述，也为许远申辩"),beat("hexi","接向河西","西边边镇也被战局牵动")],
+      stageBeats:[beat("survive","于嵩","围城中的幸存者"),beat("memory","韩愈","记下口述，也为许远申辩"),
+        chronological?beat("relief","南霁云","跟随求援的骑兵"):beat("hexi","接向河西","西边边镇也被战局牵动")],
+      ...(chronological?{relatedStories:[{id:"emotion-ed-nan-jiyun",label:"接着看 · 南霁云求援"}]}:{}),
       spoken:[
         say("围城里有人活了下来。韩愈记，张籍后来见过从围城中活下来的于嵩。于嵩说起与张巡相处、城里守军的情形。至于普通居民中谁逃出、谁留下，史书没有逐户交代。","memory"),
         say("几十年后，韩愈写《张中丞传后叙》，为许远申辩，也记下南霁云求援的故事。读这篇文章，可以知道有人怎样记住守将，也能继续追问粮尽时谁承担了代价。","memory"),
-        say("常山和睢阳打着仗，朝廷也要把西边的边兵调向内地。下一段我们从长安往河西走，看看远在伊州的人为什么会失去与长安的联系。","memory"),
+        say(chronological
+          ?"再把时间拨回城破之前。那时，睢阳派南霁云出去讨援兵。下一篇就跟着这名骑马的人，从睢阳到临淮，再回到城里，看看哪一路援兵肯走。"
+          :"常山和睢阳打着仗，朝廷也要把西边的边兵调向内地。下一段我们从长安往河西走，看看远在伊州的人为什么会失去与长安的联系。","memory"),
       ],
       actions:[
         light(["suiyang"]),
         focus("suiyang","survive","person","于嵩 · 围城幸存者","张籍后来见过他；韩愈转述",cue("于嵩",5420,5300),"message"),
         focus("suiyang","memory","book","韩愈 · 《张中丞传后叙》","为许远申辩，也转写求援见闻",cue("韩愈写《张中丞传后叙》",15344,1040),"message"),
-        hint("由睢阳拉回长安，下一段沿河西向西。",cue("把西边的边兵调向内地",31677,2380),broad),
-        focus("changan","hexi","official","长安与河西 · 下一段","边军东调，长安与西域之间的局势改变",cue("从长安往河西走",34597,5300),"envoy"),
+        ...(chronological ? [
+          hint("睢阳在北，临淮在东南，宁陵在睢阳以西。",cue("从睢阳到临淮",35000,2500),ask),
+          focus("suiyang","relief","soldier","南霁云求援 · 下一篇","回到城破之前，从睢阳出发。",cue("睢阳派南霁云出去讨援兵",29400,900),"envoy"),
+        ] : [
+          hint("由睢阳拉回长安，下一段沿河西向西。",cue("把西边的边兵调向内地",31677,2380),broad),
+          focus("changan","hexi","official","长安与河西 · 下一段","边军东调，长安与西域之间的局势改变",cue("从长安往河西走",34597,5300),"envoy"),
+        ]),
       ],
       people:[person("于嵩","生还的围城亲历者","张籍后来见到于嵩，向他问张巡、许远之事。韩愈在文章中转述这段口述。")],
       sources:[hanYu,biographies,atlas],
@@ -362,7 +374,7 @@ export function suiyangEpisode() {
 }
 
 export function changshanEpisode() {
-  const frames = suiyangEpisode().slice(0,5);
+  const frames = suiyangEpisode({chronological:false}).slice(0,5);
   frames[4] = {...frames[4],phase:"aftermath"};
   return frames;
 }

@@ -171,7 +171,8 @@
         "pan-yellow":"tour-pan-yellow-arrow","pan-huai":"tour-pan-huai-arrow","pan-canal":"tour-pan-canal-arrow",
         crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow",
         "poet-li":"tour-poet-li-arrow","poet-du":"tour-poet-du-arrow","poet-gao":"tour-poet-gao-arrow",
-        "poet-yong":"tour-poet-yong-arrow","tang-move":"tour-tang-move-arrow","tang-retreat":"tour-tang-retreat-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        "poet-yong":"tour-poet-yong-arrow","tang-move":"tour-tang-move-arrow","tang-retreat":"tour-tang-retreat-arrow",
+        "mawei-south":"tour-mawei-south-arrow","mawei-north":"tour-mawei-north-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -929,15 +930,21 @@
       cx:17+(index%13)*13.5,cy:46+Math.floor(index/13)*17,r:3.25,class:"tour-tally-person",
     }));
     if (perDot>1) svg(panel,"text",{class:"tour-tally-unit",x:14,y:70}).textContent="每点 "+perDot+" 人";
-    let site;
+    let site, reserved = [];
     const position = (project,available,canvasHeight,occupied,topInset,bottomInset) => {
       if (!site) return;
       const [x,y] = project(site.coords);
       const minTop = topInset ?? 40;
       const maxTop = Math.max(minTop,Math.min(canvasHeight-height-12,(bottomInset ?? canvasHeight)-height-12));
-      const candidates = [[x-width/2,y-height-20],[x+16,y-height/2],[x-width-16,y-height/2],[x-width/2,y+16]]
+      const positions = [[x-width/2,y-height-20],[x+16,y-height/2],[x-width-16,y-height/2],[x-width/2,y+16]];
+      if (reserved.length) positions.push([x-width/2,minTop]);
+      const candidates = positions
         .map(([left,top])=>[Math.max(8,Math.min(available-width-8,left)),Math.max(minTop,Math.min(maxTop,top))]);
-      const [left,top] = candidates.find(([l,t])=>!occupied.some(([ol,ot,or,ob])=>
+      const bounds = occupied.concat(reserved.map(({coords}) => {
+        const [cx,cy] = project(coords);
+        return [cx-13,cy-13,cx+13,cy+13];
+      }));
+      const [left,top] = candidates.find(([l,t])=>!bounds.some(([ol,ot,or,ob])=>
         l < or && l+width > ol && t < ob && t+height > ot)) || candidates[0];
       group.setAttribute("transform",`translate(${x} ${y})`);
       panel.setAttribute("transform",`translate(${left-x} ${top-y})`);
@@ -947,10 +954,11 @@
     };
     position.set = action => {
       site = scene.places[action.place];
+      reserved = (action.keepVisible || []).map(id => scene.places[id]);
       group.removeAttribute("display");
       group.dataset.count = action.count;
       label.textContent = action.label;
-      count.textContent = action.count+" 人";
+      count.textContent = (action.approximate ? "约" : "")+action.count.toLocaleString("zh-CN")+" 人";
       dots.forEach((dot,index)=>dot.dataset.present=String(index*perDot<action.count));
       animate(panel,[{opacity:.48},{opacity:1}],{duration:460,fill:"backwards"},signal);
     };
@@ -1941,7 +1949,8 @@
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null, steer = () => {}, interaction = {}) {
     ink.append(svgDefs);
     for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow","tour-survivors-arrow","tour-pan-yellow-arrow","tour-pan-huai-arrow","tour-pan-canal-arrow","tour-shu-arrow","tour-civilian-arrow",
-      "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow","tour-tang-move-arrow","tour-tang-retreat-arrow"]) {
+      "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow","tour-tang-move-arrow","tour-tang-retreat-arrow",
+      "tour-mawei-south-arrow","tour-mawei-north-arrow"]) {
       const arrow = svg(svgDefs, "marker", {
         id, viewBox: "0 0 10 10", refX: 13, refY: 5,
         markerWidth: 4, markerHeight: 4, orient: "auto",

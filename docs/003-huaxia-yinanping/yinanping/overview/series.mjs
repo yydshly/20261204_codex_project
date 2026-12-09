@@ -84,6 +84,8 @@ import {jianzhenEpisode,jianzhenId,jianzhenTitle} from "./jianzhen-episode.mjs";
 import {liangSongPoetsEpisode,liangSongPoetsId,liangSongPoetsTitle} from "./li-bai-gao-shi-episode.mjs";
 import {duFuEpisode,duFuId,duFuTitle} from "./du-fu-cottage-episode.mjs";
 import {gaoFengEpisode,gaoFengId,gaoFengTitle} from "./gao-feng-tongguan-episode.mjs";
+import {maweiEpisode,maweiId,maweiTitle} from "./mawei-episode.mjs";
+import {nanJiyunEpisode,nanJiyunId,nanJiyunTitle} from "./nan-jiyun-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -213,7 +215,9 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===liangSongPoetsId)return liangSongPoetsEpisode(story.quote);
   if(story.story_id===duFuId)return duFuEpisode(story.quote);
   if(story.story_id===gaoFengId)return gaoFengEpisode(story.quote);
+  if(story.story_id===maweiId)return maweiEpisode(story.quote);
   if(story.story_id===suiyangId)return suiyangEpisode();
+  if(story.story_id===nanJiyunId)return nanJiyunEpisode(story.quote);
   if(story.story_id===changshanId)return changshanEpisode();
   if(story.story_id===luoyangId)return luoyangEpisode();
   if(story.story_id===liYuId)return liYuEpisode(story.quote);
@@ -342,6 +346,8 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [liangSongPoetsId]:liangSongPoetsTitle,
         [duFuId]:duFuTitle,
         [gaoFengId]:gaoFengTitle,
+        [maweiId]:maweiTitle,
+        [nanJiyunId]:nanJiyunTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

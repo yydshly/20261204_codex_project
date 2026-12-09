@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384">
+  <defs>
+    <g id="robe" stroke="#43382f" stroke-width="2.8" stroke-linejoin="round">
+      <path fill="currentColor" d="M77 65q19 0 33 17l18 80q-45 12-85-2l9-37-12-11 18-34z"/>
+      <path fill="#c4ad78" d="m77 66 13 7-27 33-9-7z m18 13 13 12-24 27-9-8z"/>
+      <path fill="#514034" d="M77 66V55Q61 48 64 30 67 12 90 12c18 0 24 9 27 25l6 7-6 6v10l-20 4-1 7z"/>
+      <path fill="#d0b984" d="m49 126 3-8q26 9 67 1l2 9q-39 9-72-2z"/>
+      <path fill="#3c382d" d="m58 167 18 1-1 10H51Zm40 2 20-2 3 10-23 2z"/>
+    </g>
+    <path id="paper" fill="#e8d3a1" stroke="#554437" stroke-width="2.3" d="m101 105 32-9 6 23-30 9zm9 4 18-5m-17 12 20-6"/>
+  </defs>
+  <g>
+    <use href="#robe" color="#896331"/>
+    <path fill="#41362e" d="M52 32h12V7h35l13 21 21 7-28 3-19-8-24 9z"/>
+    <path fill="none" stroke="#dbc286" stroke-width="2.4" d="M56 148q20 9 57-1m-55 8q22 8 58-2"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#robe" color="#286a70"/>
+    <path fill="#414944" d="m58 32 8-21 21-7 19 9 11 17-21-3-28 10z"/>
+    <path fill="#d4c290" d="m102 115 18-11 8 22-15 5z"/>
+  </g>
+  <g transform="translate(384)">
+    <use href="#robe" color="#8e4c44"/>
+    <path fill="#433630" d="M61 35q-9-18 3-29 17-12 33 1l16 21-28-4-17 14z"/>
+    <path fill="none" stroke="#d6b97a" stroke-width="2.5" d="M55 19q13-14 31-9m-27 8 12-3 5 9m20 55q16 18 36 23m-21 0q13 21 24 24"/>
+    <path fill="#ddb87e" d="m113 31 7 4-3 11-3-1 2-8z"/>
+  </g>
+  <g transform="translate(576)">
+    <use href="#robe" color="#735044"/>
+    <path fill="#433631" d="M60 32 67 9l29-3 16 22 20 4-23 5-22-8-22 7-17-4z"/>
+    <use href="#paper"/>
+  </g>
+  <g transform="translate(768)">
+    <use href="#robe" color="#55635a"/>
+    <path fill="#60533b" stroke="#493d31" stroke-width="2.8" d="m55 37 6-16 12-10 10-3 7-6 9 7 15 9 8 19-25-7-22 8z"/>
+    <path fill="none" stroke="#d7ba7b" stroke-width="2.4" d="M64 105q21 8 43-2m-47 11q23 9 49-3m-51 11q26 6 54-4"/>
+  </g>
+  <g transform="translate(0 192)">
+    <use href="#robe" color="#776354"/>
+    <path fill="#453c36" d="M63 34q0-20 24-25l20 8 10 16-25-3-29 7z"/>
+    <path fill="#d9c49c" d="m105 102 27 11-5 10-24-7z"/>
+  </g>
+  <g transform="translate(192 192)">
+    <use href="#robe" color="#756f52"/>
+    <path fill="#635c49" d="M59 35q8-20 23-23l22 6 11 16-22-2-28 9z"/>
+    <path fill="none" stroke="#6a5131" stroke-width="3.5" d="M122 95q8-11 12-3v81"/>
+  </g>
+  <g transform="translate(384 192)">
+    <use href="#robe" color="#54646d"/>
+    <path fill="#4f493c" d="m60 32 7-20 20-6 17 7 14 19-28-4-22 9z"/>
+    <use href="#paper"/>
+  </g>
+  <g transform="translate(576 192)">
+    <use href="#robe" color="#505f56"/>
+    <path fill="#534638" d="m60 31 8-16 22-7 16 10 10 17-22-5-27 7z"/>
+    <path fill="#e6d8b0" stroke="#554437" stroke-width="2.4" d="M103 105q13 0 22 5 8-4 14-2v16q-10-1-14 1-10-5-22-4z"/>
+  </g>
+</svg>
