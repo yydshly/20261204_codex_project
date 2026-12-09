@@ -1698,3 +1698,33 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
 .tour-nearby-count { margin: .4rem 0; color: var(--tour-forest); font: .81rem var(--sans); }
 .tour-summary-narration p { margin: 0; }
 .tour-summary-narration p + p { margin-top: .55em; }
+
+.tour-illustration[data-illustration="movable-type"] .tour-illustration-paper { fill:#fff8e9; stroke:#8e7254; }
+.tour-illustration[data-illustration="movable-type"] .tour-illustration-title { fill:#5f3925; font-size:16px; }
+.tour-type-label, .tour-type-caption { fill:#503e32; font-size:12.5px; font-weight:650; }
+.tour-type-caption { fill:#6b422d; }
+.tour-type-tile, .tour-type-tile-fired { fill:#cc8760; stroke:#86563a; }
+.tour-type-tile-fired { fill:#986345; }
+.tour-type-tile-edge { fill:#774e38; }
+.tour-type-glyph { fill:#fff2dc; font:700 22px 'Noto Serif SC',serif; }
+.tour-type-printed { fill:#302820; font:700 24px 'Noto Serif SC',serif; }
+.tour-type-iron-edge { fill:#414a46; }
+.tour-type-iron { fill:#67726a; stroke:#414a46; }
+.tour-type-binder { fill:#d7a16c; }
+.tour-type-frame { fill:none; stroke:#3e4b46; stroke-width:4; }
+.tour-type-wood { fill:#d0a57b; stroke:#79573a; }
+.tour-type-drawer { fill:#e8c69c; stroke:#947353; }
+.tour-type-sheet { fill:#fffdf6; stroke:#a6957d; }
+.tour-type-heat, .tour-type-arrow, .tour-type-grain { fill:none; stroke:#995339; stroke-width:1.7; stroke-linecap:round; }
+.tour-type-heat { stroke:#a94a30; stroke-width:2.5; }
+.tour-type-level { fill:#e4ba8c; stroke:#755841; }
+.tour-type-brush { fill:#49382d; stroke:#49382d; stroke-width:3; stroke-linecap:round; }
+
+
+@media (max-width: 560px) {
+  .tour-stage[data-map-layout="bi-sheng"] #tour-map-note {
+    max-inline-size: calc(100% - 163px);
+    white-space: normal;
+  }
+  .tour-stage[data-map-layout="bi-sheng"] .tour-canvas:has(.tour-illustration[data-illustration="movable-type"]) .tour-era-rail { display: none; }
+}

@@ -413,6 +413,160 @@
     return inset;
   }
 
+  function movableTypeDemo(parent, step, signal) {
+    const captions = {
+      woodblock:["雕版 · 一页一块","要改一页，另刻一块"],
+      carve:["制字 · 在胶泥上刻反字","每块胶泥只刻一字"],
+      fire:["烧字 · 用火烧硬","一枚一枚，烧成可用的字模"],
+      copies:["备字 · 常用字做许多枚","《梦溪笔谈》记“之”“也”每字二十余枚"],
+      store:["收字 · 按韵放入木格","照读音分组，方便查找"],
+      new:["缺字 · 临时刻烧","木格里没有的字，可临时备一枚"],
+      base:["底板 · 调黏料","松脂、蜡、纸灰铺在铁板上"],
+      frame:["套框 · 铁框围住版面","铁框限定这一版的宽度和边缘"],
+      compose:["排字 · 按文稿拣字","每个反字独立入框"],
+      heat:["用火 · 烘软黏料","排版时烘软可校平；拆版时再次烘软"],
+      level:["校平 · 压齐字面","用平板按压，让字面齐平"],
+      set:["固版 · 冷却固定","每枚字的字面保持在同一高度"],
+      ink:["刷墨 · 只刷字面","墨色落在凸起的字上"],
+      cover:["覆纸 · 从纸背刷印","版上的反字依次沾到纸上"],
+      print:["揭纸 · 反字印成正字","左边看字模，右边看纸上的正字"],
+      alternate:["双板 · 左边刷印，右边排字","一块铁板印这一页，另一块排下一页"],
+      switch:["换板 · 接着印下一页","两块铁板轮流排字和刷印"],
+      release:["拆版 · 字模从铁板上落下","再次烘软黏料，拂下字模"],
+      rearrange:["再用 · 同一枚字换到另一页","字可以另排，字模还能接着用"],
+      whyClay:["材质 · 烧泥与木字","沈括记木纹不匀，沾水不平，易粘黏料"],
+    };
+    const [title,caption] = captions[step];
+    const inset = insetFrame(parent,title,"movable-type");
+    const {panel} = inset;
+    panel.dataset.typeStep = step;
+    panel.setAttribute("role","img");
+    panel.setAttribute("aria-label",title+"。"+caption+"。工序示意");
+    const text = (group,value,x,y,cls="label",attrs={}) =>
+      svg(group,"text",{class:"tour-type-"+cls,x,y,"text-anchor":"middle",...attrs}).textContent=value;
+    const rect = (group,x,y,width,height,cls) =>
+      svg(group,"rect",{class:"tour-type-"+cls,x,y,width,height,rx:2});
+    const move = (node,x,y,delay=0,duration=600) => animate(node,
+      [{translate:x+"px "+y+"px",opacity:.48},{translate:"0px 0px",opacity:1}],
+      {duration,delay,easing:"ease-out",fill:"backwards"},signal);
+    const tile = (group,glyph,x,y,{dark=false,sized=29}={}) => {
+      const block=svg(group,"g",{transform:"translate("+x+" "+y+")","data-letter":glyph});
+      rect(block,0,3,sized,sized,"tile-edge");
+      rect(block,0,0,sized,sized,dark?"tile-fired":"tile");
+      text(block,glyph,-sized/2,sized*.73,"glyph",{transform:"scale(-1 1)"});
+      return block;
+    };
+    const flames = (group,x,y) => {
+      const heat=svg(group,"g",{class:"tour-type-heat"});
+      for (const offset of [-22,0,22]) {
+        svg(heat,"path",{d:"M"+(x+offset)+" "+y+"q-7-6 0-13q7-6 1-11"});
+      }
+      animate(heat,[{opacity:.35},{opacity:1}],{duration:540,fill:"backwards"},signal);
+    };
+    const board = (group,x,y,{letters=true,framed=true,inked=false,drop=false,small=false}={}) => {
+      const width=small?108:140, height=small?44:53;
+      rect(group,x-2,y+6,width+4,height,"iron-edge");
+      rect(group,x-2,y,width+4,height,"iron");
+      rect(group,x+3,y+4,width-6,height-8,"binder");
+      if(framed) rect(group,x,y,width,height,"frame");
+      if(letters) {
+        const side=small?24:29;
+        ["水","山"].forEach((glyph,index)=>{
+          const active=tile(group,glyph,x+width/2-side-3+index*(side+6),y+(height-side)/2,{sized:side,dark:inked});
+          if(drop)move(active,(index?1:-1)*24,-20,index*105);
+        });
+      }
+    };
+    const print = (group,x,y,folded=false) => {
+      const paper=svg(group,"g");
+      rect(paper,x,y,110,48,"sheet");
+      if(!folded) {
+        text(paper,"山",x+38,y+32,"printed");
+        text(paper,"水",x+73,y+32,"printed");
+      }
+      return paper;
+    };
+    const cabinet = (group,x,y) => {
+      rect(group,x,y,134,64,"wood");
+      rect(group,x+5,y+5,60,54,"drawer");
+      rect(group,x+69,y+5,60,54,"drawer");
+      tile(group,"之",x+12,y+22,{sized:22,dark:true});
+      tile(group,"之",x+37,y+22,{sized:22,dark:true});
+      tile(group,"也",x+83,y+22,{sized:22,dark:true});
+      text(group,"分韵木格",x+67,y+77);
+    };
+    const arrow = (group,x,y) => svg(group,"path",{class:"tour-type-arrow",d:"M"+x+" "+y+"h22m-7-5l7 5-7 5"});
+    const art=svg(panel,"g",{"aria-hidden":"true"});
+
+    if (step==="woodblock") {
+      rect(art,30,52,134,60,"wood");
+      for (const y of [65,78,91]) svg(art,"path",{class:"tour-type-grain",d:"M41 "+y+"q38 -3 57 0t52 -1"});
+      text(art,"整页雕版",97,130);
+      arrow(art,170,81);
+      move(tile(art,"水",224,61,{sized:40}),-20,0);
+      move(tile(art,"山",277,61,{sized:40}),-22,0,110);
+      text(art,"拆成单字",270,130);
+    } else if (["carve","fire","new","copies"].includes(step)) {
+      const glyphs=step==="copies"?["之","之","之","也","也","也"]:step==="new"?["龘"]:["水","山"];
+      const pitch=step==="copies"?44:55;
+      glyphs.forEach((glyph,index)=>{
+        const x=180-(glyphs.length-1)*pitch/2+index*pitch;
+        const from=step==="fire"?11:-10;
+        move(tile(art,glyph,x-19,step==="fire"?49:57,{sized:38,dark:step==="fire"}),from,-6,65*index);
+      });
+      if(step==="fire" || step==="new") flames(art,180,120);
+      text(art,step==="copies"?"图中枚数只作示意":step==="fire"?"胶泥坯烧硬":"字面为反字",180,133);
+    } else if (step==="store" || step==="rearrange") {
+      cabinet(art,26,46);
+      arrow(art,175,75);
+      move(tile(art,step==="store"?"之":"水",231,63,{sized:37,dark:true}),step==="store"?48:-40,0);
+      text(art,step==="store"?"同韵归格":"换到下一版",265,122);
+    } else if (step==="whyClay") {
+      rect(art,61,55,72,45,"wood");
+      svg(art,"path",{class:"tour-type-grain",d:"M68 65q18 7 57 -1m-57 9q27 12 57 1m-57 9q25 8 57 0"});
+      text(art,"木字 · 易沾水、粘料",97,123);
+      tile(art,"水",240,55,{sized:44,dark:true});
+      text(art,"泥字 · 可加热拆下",264,123);
+    } else if (step==="alternate" || step==="switch") {
+      board(art,40,57,{small:true,inked:step==="alternate",drop:step==="switch"});
+      board(art,212,57,{small:true,inked:step==="switch",drop:step==="alternate"});
+      arrow(art,170,77);
+      text(art,step==="alternate"?"甲板 · 这页刷印":"甲板 · 排下一页",94,124);
+      text(art,step==="alternate"?"乙板 · 另排一页":"乙板 · 换上刷印",266,124);
+    } else if (step==="print") {
+      board(art,25,54,{small:true,inked:true});
+      text(art,"反字 · 铁版",79,124);
+      arrow(art,162,77);
+      move(print(art,215,51),-28,8,0,700);
+      text(art,"正字 · 印张",270,124);
+    } else if (step==="release") {
+      board(art,34,55,{letters:false,small:true});
+      flames(art,89,126);
+      arrow(art,166,79);
+      move(tile(art,"水",219,66,{dark:true}),-57,-9,50,715);
+      move(tile(art,"山",270,75,{dark:true}),-76,-23,145,715);
+    } else {
+      const x=110, y=step==="heat"?48:60;
+      board(art,x,y,{letters:!["base","frame"].includes(step),framed:step!=="base",drop:step==="compose",inked:step==="ink" || step==="cover"});
+      if(step==="heat") flames(art,180,127);
+      if(step==="level") move(rect(art,119,y-1,122,9,"level"),0,-20);
+      if(step==="ink") {
+        const brush=svg(art,"path",{class:"tour-type-brush",d:"M174 68l35-28m-30 25l-11 7-6 10 14-3 8-12"});
+        move(brush,-34,0);
+      }
+      if(step==="cover") move(print(art,125,60,true),0,-17);
+      if(step==="base" || step==="frame") text(art,step==="base"?"铁板　＋　黏料":"铁框放在铁板上",180,134);
+    }
+    text(panel,caption,12,147,"caption",{"text-anchor":"start"});
+    return {...inset,position:(_,width,height) => {
+      const size=Math.min(width<550?338:375,width-30);
+      panel.setAttribute("width",size);
+      panel.setAttribute("height",size*158/360);
+      panel.setAttribute("y",height<340?48:64);
+    }};
+  }
+
+
   function surveyDemo(parent, step, signal, clock) {
     const titles={
       carry:"飞行平台 · 搭载观测仪器",
@@ -2098,6 +2252,9 @@
       } else if (action.type === "journey-inset") {
         illustration?.panel.remove();
         illustration=overseasJourney(points,shot.insetAtlas,scene.places,action,signal,actionClock);
+      } else if (action.type === "movable-type") {
+        illustration?.panel.remove();
+        illustration=movableTypeDemo(points,action.step,signal);
       } else if (action.type === "survey-demo") {
         illustration?.panel.remove();
         illustration=surveyDemo(points,action.step,signal,actionClock);
@@ -2311,7 +2468,7 @@
     const position = (project,width,height,storyPoints,mapScale) => {
       updateStageRoute?.(project);
       for (const update of updates) update(project,width,height);
-      illustration?.position(project,width);
+      illustration?.position(project,width,height);
       const locations = sites.map(site => ({ ...site, xy: project(site.site.coords) }));
       const pad = storyPoints ? 8 : 5;
       const occupied = [...(storyPoints || []),...locations.map(({xy:[x,y]})=>[x-pad,y-pad,x+pad,y+pad])];

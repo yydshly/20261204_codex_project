@@ -3,6 +3,7 @@ export const fanEstateId = "emotion-middle-fan-estate";
 const rules = ["《范文正公集》所附《建立义庄规矩》· 初定章程与治平元年奏状","https://www.shidianguji.com/book/SBCK192/chapter/SBCK192_585"];
 const essay = ["钱公辅《义田记》· 置田、分米与掌管","https://www.shidianguji.com/book/SBCK192/chapter/SBCK192_603"];
 const record = ["《宋史》卷三一四 · 范仲淹、范纯仁传","https://zh.wikisource.org/wiki/宋史/卷314"];
+const dreamBrook = ["镇江日报 · 镇江梦溪园与《梦溪笔谈》","https://www.zgjssw.gov.cn/shixianchuanzhen/zhenjiang/202308/t20230830_8066358.shtml"];
 const local = ["苏州市地方志工作办公室 · 范庄前与义庄旧址","https://dfzb.suzhou.gov.cn/dfzb/jxgs/202606/d4f3a29db1354311876e3ed1c32a0552.shtml"];
 const gazetteer = ["苏州市方志馆 · 苏州义庄及范氏遗存","https://dfzb.suzhou.gov.cn/dfzb/szdq/202405/4dedac83796e451ca21c8d631c8e712e.shtml"];
 const stele = ["范氏义庄申严规式记 · 范之柔立石与义庄修复","https://www.shidianguji.com/book/SBCK192/chapter/SBCK192_605"];
@@ -98,21 +99,38 @@ function frame({phase,heading,when,area,lead,spoken,view=fromNorth,bounds=region
   };
 }
 
-export function fanEstateEpisode() {
+export function fanEstateEpisode({afterBiSheng=false}={}) {
+  const opening = afterBiSheng ? {
+    heading:"从润州到苏州，看看范家的义田",
+    when:"北宋 · 东京与江南",area:"润州 · 开封 · 苏州",
+    lead:"接上毕昇篇的润州，然后从北宋京城开封沿汴河、淮河和江南运河辨认苏州。",
+    start:"上一段在润州，沈括把毕昇做活字的办法记进了书里。接下来要去苏州。先把视线移回开封，再沿着连起京城与江南的水路，去看范仲淹怎样把田里收的米长期送给需要接济的人。",
+    startPlace:"jingkou",cue:"先把视线移回开封",
+    focus:focus("jingkou","bi-sheng-handoff","book","润州 · 今镇江","上一站，沈括在这里著述"),
+    guidance:"先看西北的开封，再沿水路往东南",
+    sources:[dreamBrook,canal,local,rules],
+  } : {
+    heading:"从澶州回开封，再沿运河到苏州",
+    when:"澶渊之盟以后 · 北宋东京与江南",area:"澶州 · 开封 · 淮河 · 苏州",
+    lead:"先找黄河边的开封，再顺汴河、淮河、江南运河看苏州。",
+    start:"上一段讲澶州罢兵。那时有边民逃回宋境，也有人等着回家。镜头从澶州向西南移到开封，看看北宋还有一处地方，怎么把米长期送到需要的人手里。",
+    startPlace:"chanzhou",cue:"从澶州向西南移到开封",
+    focus:focus("chanzhou","chanzhou-handoff","fort","澶州 · 前一篇的宋辽边地","罢兵后，安抚和返乡仍要继续"),
+    guidance:"向西南看开封。蓝线接着沿运河向江南。",
+    sources:[canal,local,rules],
+  };
   return [
     frame({
-      phase:"opening",heading:"从澶州回开封，再沿运河到苏州",
-      when:"澶渊之盟以后 · 北宋东京与江南",area:"澶州 · 开封 · 淮河 · 苏州",
-      lead:"先找黄河边的开封，再顺汴河、淮河、江南运河看苏州。",
+      phase:"opening",heading:opening.heading,when:opening.when,area:opening.area,lead:opening.lead,
       spoken:[
-        line("上一段讲澶州罢兵。那时有边民逃回宋境，也有人等着回家。镜头从澶州向西南移到开封，看看北宋还有一处地方，怎么把米长期送到需要的人手里。","context"),
+        line(opening.start,"context"),
         line("开封是北宋的都城，叫东京。沿汴河向东南，从泗州一带进淮河，再走淮扬水路，到扬州附近渡过长江。"),
         line("顺江南运河再往东南，太湖东面就是苏州。范仲淹的义庄就办在这里，用的是苏州本地的田租。"),
       ],
       actions:[
-        light(["chanzhou","kaifeng"]),
-        focus("chanzhou","chanzhou-handoff","fort","澶州 · 前一篇的宋辽边地","罢兵后，安抚和返乡仍要继续"),
-        steer("向西南看开封。蓝线接着沿运河向江南。",fromCapital,at("从澶州向西南移到开封",6200)),
+        light([opening.startPlace,"kaifeng"]),
+        opening.focus,
+        steer(opening.guidance,fromCapital,at(opening.cue,6200)),
         focus("kaifeng","capital","fort","东京 · 今开封","汴河由此向江淮，沟通北宋都城与南方",at("开封是北宋的都城",15500)),
         light(["sizhou","huaian","yangzhou"],at("沿汴河向东南",19500)),
         route(["kaifeng","suixian","songzhou","sizhou","huaian","yangzhou"],"envoy","汴河接淮河，再向扬州",at("沿汴河向东南",19500),
@@ -122,7 +140,7 @@ export function fanEstateEpisode() {
           {traveler:"boat",water:true,travelMs:4400}),
         focus("suzhou","suzhou","house","苏州 · 太湖东面的城","这座义庄从本地义田取得租米",at("就是苏州",31400)),
       ],
-      sources:[canal,local,rules],
+      sources:opening.sources,
     }),
     frame({
       phase:"action",heading:"范仲淹为什么把积下的钱换成田？",
