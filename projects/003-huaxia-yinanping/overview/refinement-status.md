@@ -15,15 +15,37 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 15 | 11 | 4 / 4 |
+| 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 90 | 162 | 35 / 35 |
+| 合计 | 252 | 101 | 151 | 35 / 35 |
 
 ## 本批完成
+
+- [金陵城失守以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-li-yu) · 从柴荣篇连播到金陵。七幕 MiniMax 讲宋与南唐、李煜北去、在汴京的生活和词中的故国。入宋线路标大致方向，死因分读墓志、史书和后出笔记。围城详篇仍可单独打开，篇末接杨业。[《长编纪事本末》](https://zh.wikisource.org/zh-hans/皇宋通鑑長編紀事本末/卷003) [徐铉墓志](https://www.shidianguji.com/book/SBCK186/chapter/1jidmhyr7q8eh) [方震华论文](https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fpdf%2F7907%2Fdownload)
+
+- [柴荣北进，守到哪里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-chai-rong) · 接敦煌女人社回到959年开封。先辨后周、辽、北汉及南唐，再沿沧州水道北上，标出关城逐处归附、固安方向止进、韩令坤与陈思让留戍、滨棣民夫筑城、柴宗训继位。八幕 MiniMax，篇末转向宋初金陵。[《资治通鉴》卷二九四](https://zh.wikisource.org/zh-hans/資治通鑑/卷294) [《旧五代史》卷一一九](https://zh.wikisource.org/zh-hans/舊五代史/卷119)
+
+- [敦煌女人社重立约定](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-dunhuang-womens-association) · 接建州转往959年沙州。人物标识和青色规约卡跟读功德进、侯富子的署押及助丧条款，赭色账簿卡另讲961年张友子家实际收到的粮、油、布和柴。可核的送赠者及物资合计分列。七幕 MiniMax，篇末回到开封接柴荣北进。[数字藏经洞 S.527](https://cave17.e-dunhuang.com/item/GBR.BL.S@527@WX.Chs.html) [郝春文研究](https://www.nopss.gov.cn/n1/2023/0605/c219544-40006485.html)
+
+- [建州居民先开路迎兵](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-five-jianzhou-945) · 接道真从敦煌转到东南，逐城标945年南唐、闽与福州局势。配合进军、泉州来援、围城、伐木开道及撤往泉州的动画，分别交代城中居民、董思安部众与南唐战后治理。九幕 MiniMax，篇末回到959年敦煌女人社。[《资治通鉴》卷二八四](https://zh.wikisource.org/zh-hant/資治通鑒_(胡三省音注)/卷284) [《资治通鉴》卷二八五](https://zh.wikisource.org/zh-hans/資治通鑑_(四庫全書本)/卷285)
+
+- [卷尾有人写下十九岁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-dunhuang-scribes) · 从莫高窟第61窟的题记进入，讲画工董保德、书手张富盈和道真。区分《佛名经》卷末的十九岁与934年的发愿文。配合残卷、三份经目和《目连缘起》书影，标出敦煌、北京、伦敦、巴黎的收藏去向。九幕 MiniMax，下一站福建建州。[国家图书馆 · 佛名经与三份经目](https://www.nlc.cn/nmcb/ztzl/2023sdfxz/dunhuang/20230113_214625.shtml) [数字藏经洞 · 目连缘起](https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@2193@WX.Chs.html)
+
+- [曹议金与沙州 · 往来写上了洞窟的墙](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-cao-yijin) · 从五代洛阳回望敦煌，区分914年恢复归义军、924年后唐册授以及与甘州回鹘、于阗往来。榆林窟第16窟看曹议金夫妇与曹元德，莫高窟第61窟看曹氏女眷和《五台山图》。七幕 MiniMax，篇末回到五代敦煌修经人。[敦煌研究院 · 榆林窟第16窟](https://www.dha.ac.cn/info/1426/3670.htm) [敦煌研究院 · 莫高窟第61窟](https://www.dha.ac.cn/info/1425/3588.htm)
+
+- [河陇老幼来到长安 · 延喜门前换衣冠](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-hehuang-elders) · 从张议潮篇回看849年。分开沙州祭祖、白居易《缚戎人》和延喜门朝见三种记载。标出三州七关改归唐、来朝的大致方向、复垦和家信过关的诏令。九幕 MiniMax，篇末转到唐廷东迁和五代洛阳。[《资治通鉴》卷二四八](https://zh.wikisource.org/wiki/資治通鑑/卷248) [《长安志》卷七](https://zh.wikisource.org/zh-hans/長安志_(四庫全書本)/卷07)
+
+- [张议潮与归义军 · 先把消息送出去](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-zhang-yichao) · 接柳州转到沙州，分开当地起事、天德军奏报、悟真赴京和张议潭呈图籍。逐组标十一州，单独演示861年凉州易手，交代张淮深接手和敦煌第156窟的出行图。九幕 MiniMax，篇末回到849年的河陇老幼。[《资治通鉴》卷二四九](https://zh.wikisource.org/wiki/資治通鑑/卷249) [敦煌研究院 · 莫高窟第156窟](https://www.dha.ac.cn/info/1425/3631.htm)
+
+- [柳宗元与刘禹锡 · 衡阳两次经过](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-liu-liu-farewell) · 接元白回到815年，区分播州原命、裴度陈情、衡阳分路。讲清卢氏、柳州以工抵债的百姓、赴衡阳报讣的使者，以及裴行立、卢遵、刘禹锡各自承接的事。八幕 MiniMax，播州标原命，行程只示方向，篇末转到沙州。[《柳子厚墓志铭》](https://zh.wikisource.org/zh-hans/柳子厚墓誌銘) [《祭柳员外文》](https://zh.wikisource.org/zh-hans/祭柳員外文)
+
+- [元稹与白居易 · 展卷如见故人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-bai-yuan) · 从安西、北庭回到唐都长安，区分元稹赴四川通州与白居易赴江西江州，按旁白显示两地往返的书信、熊孺登到九江、会稽编集五十卷和《梦微之》。九幕 MiniMax，虚线标任所或书信方向，篇末转入柳宗元与刘禹锡。[《与元九书》](https://zh.wikisource.org/wiki/與元九書) [《与元微之书》](https://zh.wikisource.org/wiki/與元微之書) [《白氏长庆集序》](https://zh.wikisource.org/wiki/白氏長慶集序)
+
+- [郭子仪随军收复两京 · 进城以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-medieval-two-capitals) · 接南霁云，回到757年长安收复之前。区分凤翔会师、香积寺北合击、出潼关和陕州新店之战。分别标出两京易手、回纥由城南绕行、长安百姓出迎与洛阳父老筹罗锦。九幕 MiniMax，战场只标约位与方位，篇末由长安转向河西与伊州。[《资治通鉴》卷二百二十](https://zh.wikisource.org/wiki/資治通鑑/卷220) [《旧唐书·回纥传》](https://www.shidianguji.com/book/LS0016/chapter/1kgiay4h463nk)
 
 - [南霁云 · 那顿饭吃不下](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun) · 接睢阳篇，从船工出身的南霁云讲到临淮不发兵、廉坦从宁陵出兵、夜里带兵回城。用标识区分燕军围城和唐军的出兵选择，用点阵显示约三千人出发、约一千人入城。韩愈追记、史书异文和南承嗣请刻碑分别呈现。七幕 MiniMax，篇末转入收复两京。[《资治通鉴》卷二百一十九](https://zh.wikisource.org/wiki/資治通鑑/卷219) [韩愈《张中丞传后叙》](https://zh.wikisource.org/wiki/張中丞傳後敘)
 
@@ -153,23 +175,6 @@
 - [鲍出兄弟外出找吃的](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-bao-chu-family)
 - [曹操送郭嘉](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhouyu-guojia)
 - [蔡琰回到故土以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-cai-wenji)
-
-</details>
-
-<details>
-<summary>隋唐五代 · 11 篇</summary>
-
-- [郭子仪随军收复两京](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-medieval-two-capitals)
-- [元稹把旧文留在白居易手边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-bai-yuan)
-- [柳宗元惦记刘禹锡的母亲](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-liu-liu-farewell)
-- [张议潮](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-zhang-yichao)
-- [谁换了衣冠](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-hehuang-elders)
-- [沙州的来往还有路](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-cao-yijin)
-- [卷尾有人写下十九岁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-dunhuang-scribes)
-- [建州居民先开路迎兵](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-five-jianzhou-945)
-- [敦煌女人社重立约定](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-dunhuang-womens-association)
-- [后周北进已取数处关城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-chai-rong)
-- [金陵城失守以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-li-yu)
 
 </details>
 

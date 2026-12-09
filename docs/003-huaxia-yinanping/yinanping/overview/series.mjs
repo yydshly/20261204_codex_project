@@ -86,6 +86,17 @@ import {duFuEpisode,duFuId,duFuTitle} from "./du-fu-cottage-episode.mjs";
 import {gaoFengEpisode,gaoFengId,gaoFengTitle} from "./gao-feng-tongguan-episode.mjs";
 import {maweiEpisode,maweiId,maweiTitle} from "./mawei-episode.mjs";
 import {nanJiyunEpisode,nanJiyunId,nanJiyunTitle} from "./nan-jiyun-episode.mjs";
+import {twoCapitalsEpisode,twoCapitalsId,twoCapitalsTitle} from "./two-capitals-episode.mjs";
+import {baiYuanEpisode,baiYuanId,baiYuanTitle} from "./bai-yuan-episode.mjs";
+import {liuLiuEpisode,liuLiuId,liuLiuTitle} from "./liu-liu-episode.mjs";
+import {zhangYichaoEpisode,zhangYichaoId,zhangYichaoTitle} from "./zhang-yichao-episode.mjs";
+import {hehuangEldersEpisode,hehuangEldersId,hehuangEldersTitle} from "./hehuang-elders-episode.mjs";
+import {caoYijinEpisode,caoYijinId,caoYijinTitle} from "./cao-yijin-episode.mjs";
+import {dunhuangScribesEpisode,dunhuangScribesId,dunhuangScribesTitle} from "./dunhuang-scribes-episode.mjs";
+import {jianzhou945Episode,jianzhou945Id,jianzhou945Title} from "./jianzhou-945-episode.mjs";
+import {dunhuangWomenEpisode,dunhuangWomenId,dunhuangWomenTitle} from "./dunhuang-women-episode.mjs";
+import {chaiRongEpisode,chaiRongId,chaiRongTitle} from "./chai-rong-episode.mjs";
+import {liYuAfterJinlingId,liYuAfterJinlingTitle,liYuAfterJinlingEpisode} from "./li-yu-after-jinling-episode.mjs";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={
@@ -221,6 +232,17 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===changshanId)return changshanEpisode();
   if(story.story_id===luoyangId)return luoyangEpisode();
   if(story.story_id===liYuId)return liYuEpisode(story.quote);
+  if(story.story_id===twoCapitalsId)return twoCapitalsEpisode();
+  if(story.story_id===baiYuanId)return baiYuanEpisode();
+  if(story.story_id===liuLiuId)return liuLiuEpisode();
+  if(story.story_id===zhangYichaoId)return zhangYichaoEpisode();
+  if(story.story_id===hehuangEldersId)return hehuangEldersEpisode();
+  if(story.story_id===caoYijinId)return caoYijinEpisode();
+  if(story.story_id===dunhuangScribesId)return dunhuangScribesEpisode();
+  if(story.story_id===jianzhou945Id)return jianzhou945Episode();
+  if(story.story_id===dunhuangWomenId)return dunhuangWomenEpisode();
+  if(story.story_id===chaiRongId)return chaiRongEpisode();
+  if(story.story_id===liYuAfterJinlingId)return liYuAfterJinlingEpisode(story.quote);
   if(story.story_id===yangYeId)return yangYeEpisode();
   if(story.story_id===chanzhouId)return chanzhouEpisode();
   if(story.story_id===fanEstateId)return fanEstateEpisode();
@@ -348,6 +370,17 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [gaoFengId]:gaoFengTitle,
         [maweiId]:maweiTitle,
         [nanJiyunId]:nanJiyunTitle,
+        [twoCapitalsId]:twoCapitalsTitle,
+        [baiYuanId]:baiYuanTitle,
+        [liuLiuId]:liuLiuTitle,
+        [zhangYichaoId]:zhangYichaoTitle,
+        [hehuangEldersId]:hehuangEldersTitle,
+        [caoYijinId]:caoYijinTitle,
+        [dunhuangScribesId]:dunhuangScribesTitle,
+        [jianzhou945Id]:jianzhou945Title,
+        [dunhuangWomenId]:dunhuangWomenTitle,
+        [chaiRongId]:chaiRongTitle,
+        [liYuAfterJinlingId]:liYuAfterJinlingTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];
       add({key:story.story_id,kind:"story",chapter,theme,story,previous,featureShots,caseTitle,dots:[...seen]},

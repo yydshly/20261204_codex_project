@@ -747,6 +747,14 @@
 .tour-stronghold-tether { fill: none; stroke: #8b6749; stroke-width: 1.2; stroke-dasharray: 2 3; }
 .tour-stronghold-corner,.tour-stronghold-breach { transition: opacity .55s ease; }
 .tour-stronghold-breach { fill: none; stroke: #923f31; stroke-width: 2; opacity: 0; }
+.tour-stronghold-approach-road,.tour-stronghold-approach-trees {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.tour-stronghold-approach-road { stroke: #8e682c; stroke-width: 4; stroke-dasharray: 1; opacity: 0; }
+.tour-stronghold-approach-trees { stroke: #4b6752; stroke-width: 1.8; }
+.tour-stronghold[data-state="road-open"] .tour-stronghold-approach-road { opacity: 1; }
+.tour-stronghold[data-state="road-open"] .tour-stronghold-approach-trees { opacity: .08; }
+.tour-stronghold[data-state="road-open"] .tour-stronghold-ring { opacity: 0; }
 .tour-stronghold[data-layout="walled-city"][data-state="ending"] :is(.tour-stronghold-corner,.tour-stronghold-ring) { opacity: .18; }
 .tour-stronghold[data-layout="walled-city"][data-state="ending"] .tour-stronghold-breach { opacity: .9; }
 @media (prefers-reduced-motion: reduce) {
@@ -1014,18 +1022,108 @@ marker[id^="tour-poet-"] .tour-scene-arrowhead { fill: var(--tour-route-ink); }
 .tour-stage[data-map-layout="suiyang-relief"] [data-faction="tang"] { --tour-side: #305e50; }
 .tour-stage[data-map-layout="suiyang-relief"] [data-faction="yan"] { --tour-side: #934834; }
 .tour-stage[data-map-layout="suiyang-relief"] .tour-direction-text { font-size: 14px; }
+.tour-stage[data-map-layout="two-capitals"] { --mulan-record: #426449; }
+.tour-stage[data-map-layout="two-capitals"] [data-faction="tang"] { --tour-side: #305e50; }
+.tour-stage[data-map-layout="two-capitals"] [data-faction="yan"] { --tour-side: #934834; }
+.tour-stage[data-map-layout="two-capitals"] [data-faction="uyghur"] { --tour-side: #2c5786; }
+.tour-stage[data-map-layout="two-capitals"] .tour-direction-text { font-size: 14px; }
+.tour-stage[data-map-layout="two-capitals"] .tour-map-beats { display: none; }
+.tour-scene-route[data-tone="capital-tang"] { stroke: #305e50; stroke-width: 3.9px; }
+.tour-scene-route[data-tone="capital-allies"] { stroke: #2c5786; stroke-width: 3.9px; }
+.tour-scene-route[data-tone="capital-yan"] { stroke: #934834; stroke-width: 3.9px; }
+:is(.tour-route-direction,.tour-route-traveler)[data-tone="capital-tang"] { color: #305e50; }
+:is(.tour-route-direction,.tour-route-traveler)[data-tone="capital-allies"] { color: #2c5786; }
+:is(.tour-route-direction,.tour-route-traveler)[data-tone="capital-yan"] { color: #934834; }
+#tour-capital-tang-arrow .tour-scene-arrowhead { fill: #305e50; }
+#tour-capital-allies-arrow .tour-scene-arrowhead { fill: #2c5786; }
+.tour-stage[data-map-layout="yuan-bai-letters"] { --mulan-record: #386352; }
+.tour-stage[data-map-layout="yuan-bai-letters"] [data-faction="bai"] { --tour-side: #215f70; }
+.tour-stage[data-map-layout="yuan-bai-letters"] [data-faction="yuan"] { --tour-side: #99492f; }
+.tour-stage[data-map-layout="yuan-bai-letters"] .tour-map-beats { display: none; }
+.tour-stage[data-map-layout="liu-liu-parting"] { --mulan-record: #386352; }
+.tour-stage[data-map-layout="liu-liu-parting"] [data-faction="zongyuan"] { --tour-side: #215f70; }
+.tour-stage[data-map-layout="liu-liu-parting"] [data-faction="yuxi"] { --tour-side: #99492f; }
+.tour-stage[data-map-layout="liu-liu-parting"] .tour-map-beats { display: none; }
+.tour-stage[data-map-layout="guiyi-crossing"] { --mulan-record: #6b5432; }
+.tour-stage[data-map-layout="guiyi-crossing"] [data-faction="tibet"] { --tour-side: #645280; }
+.tour-stage[data-map-layout="guiyi-crossing"] [data-faction="guiyi"] { --tour-side: #2b6658; }
+.tour-stage[data-map-layout="guiyi-crossing"] [data-faction="tang"] { --tour-side: #925037; }
+.tour-stage[data-map-layout="guiyi-crossing"] [data-faction="register"] { --tour-side: #755c31; }
+.tour-stage[data-map-layout="guiyi-crossing"] .tour-map-beats { display: none; }
+.tour-stage[data-map-layout="hehuang-elders"] { --mulan-record: #6b5432; }
+.tour-stage[data-map-layout="hehuang-elders"] [data-faction="tibet"] { --tour-side: #665383; }
+.tour-stage[data-map-layout="hehuang-elders"] [data-faction="tang"] { --tour-side: #326558; }
+.tour-stage[data-map-layout="hehuang-elders"] [data-faction="people"] { --tour-side: #96492e; }
+.tour-stage[data-map-layout="cao-sand-routes"] { --mulan-record: #6b5432; }
+.tour-stage[data-map-layout="cao-sand-routes"] [data-faction="guiyi"] { --tour-side: #94492f; }
+.tour-stage[data-map-layout="cao-sand-routes"] [data-faction="central"] { --tour-side: #345e5b; }
+.tour-stage[data-map-layout="cao-sand-routes"] [data-faction="ganzhou"] { --tour-side: #4d6854; }
+.tour-stage[data-map-layout="cao-sand-routes"] [data-faction="qocho"] { --tour-side: #6b567c; }
+.tour-stage[data-map-layout="cao-sand-routes"] [data-faction="khotan"] { --tour-side: #775a23; }
+.tour-stage:is([data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-map-beats { display: none; }
+.tour-stage[data-map-layout="cao-sand-routes"] .tour-map-reference[data-kind="polity"] .tour-reference-name {
+  fill: #31483e;
+}
+.tour-stage[data-map-layout="dunhuang-scribes"] {
+  --mulan-record: #685133;
+}
+.tour-stage[data-map-layout="dunhuang-scribes"] [data-faction="scribe"] {
+  --tour-side: #974e32;
+}
+.tour-stage[data-map-layout="dunhuang-scribes"] .tour-map-beats {
+  display: none;
+}
+.tour-case:has(#story-sui-tang-five-emotion-folk-dunhuang-scribes) .tour-case-title {
+  text-wrap: balance;
+}
+.tour-stage[data-map-layout="jianzhou-945"] {
+  --mulan-record: #72542e;
+}
+.tour-stage[data-map-layout="jianzhou-945"] [data-faction="nt"] { --tour-side: #a04a37; }
+.tour-stage[data-map-layout="jianzhou-945"] [data-faction="min"] { --tour-side: #355b62; }
+.tour-stage[data-map-layout="jianzhou-945"] [data-faction="local"] { --tour-side: #655975; }
+.tour-stage[data-map-layout="jianzhou-945"] [data-faction="people"] { --tour-side: #78602f; }
+.tour-stage[data-map-layout="jianzhou-945"] :is(.tour-route-direction,.tour-route-traveler)[data-tone="army"] {
+  color: #9a472e;
+}
+.tour-stage[data-map-layout="jianzhou-945"] .tour-map-beats,
+.tour-stage[data-map-layout="jianzhou-945"] .tour-map-context :is(.tour-reference-dot,.tour-reference-leader) {
+  display: none;
+}
+.tour-stage[data-map-layout="jianzhou-945"] .tour-map-context .tour-reference-name {
+  font-size: clamp(13px, 1.45vw, 21px);
+}
+.tour-case:has(#story-sui-tang-five-guard-five-jianzhou-945) .tour-case-title {
+  text-wrap: balance;
+}
 @media (max-width: 580px) {
-  .tour-stage[data-map-layout="suiyang-relief"] :is(.tour-era-period,.tour-map-beats) { display: none; }
-  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="suiyang-relief"] .tour-map-guide-line { display: none; }
-  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="suiyang-relief"] .tour-canvas { --tour-guided-subtitle-bottom: 78px; }
-  .tour-stage[data-map-layout="suiyang-relief"] .tour-canvas:has(.tour-locator:not([hidden])) :is(.tour-subtitle,.tour-float) {
+  .tour-stage:is([data-map-layout="dunhuang-scribes"],[data-map-layout="jianzhou-945"]) :is(.tour-era-period,.tour-map-guide-line) {
+    display: none;
+  }
+  .tour-stage:is([data-map-layout="dunhuang-scribes"],[data-map-layout="jianzhou-945"]) .tour-canvas {
+    --tour-guided-subtitle-bottom: 78px;
+  }
+  .tour-stage:is([data-map-layout="dunhuang-scribes"],[data-map-layout="jianzhou-945"]) .tour-canvas:has(.tour-locator:not([hidden])) :is(.tour-subtitle,.tour-float) {
+    max-width: calc(100% - 118px);
+    margin-inline: 0;
+    right: auto;
+    text-wrap: balance;
+  }
+  .tour-stage:is([data-map-layout="dunhuang-scribes"],[data-map-layout="jianzhou-945"]) .tour-subtitle { left: 9px; }
+  .tour-stage:is([data-map-layout="dunhuang-scribes"],[data-map-layout="jianzhou-945"]) .tour-float { left: calc(50% - 50px); }
+}
+@media (max-width: 580px) {
+  .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) :is(.tour-era-period,.tour-map-beats) { display: none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-map-guide-line { display: none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-canvas { --tour-guided-subtitle-bottom: 78px; }
+  .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-canvas:has(.tour-locator:not([hidden])) :is(.tour-subtitle,.tour-float) {
     right: auto;
     margin-inline: 0;
     max-width: calc(100% - 118px);
     text-wrap: balance;
   }
-  .tour-stage[data-map-layout="suiyang-relief"] .tour-canvas:has(.tour-locator:not([hidden])) .tour-subtitle { left: 9px; }
-  .tour-stage[data-map-layout="suiyang-relief"] .tour-canvas:has(.tour-locator:not([hidden])) .tour-float { left: calc(50% - 50px); }
+  .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-canvas:has(.tour-locator:not([hidden])) .tour-subtitle { left: 9px; }
+  .tour-stage:is([data-map-layout="suiyang-relief"],[data-map-layout="two-capitals"],[data-map-layout="yuan-bai-letters"],[data-map-layout="liu-liu-parting"],[data-map-layout="guiyi-crossing"],[data-map-layout="hehuang-elders"],[data-map-layout="cao-sand-routes"]) .tour-canvas:has(.tour-locator:not([hidden])) .tour-float { left: calc(50% - 50px); }
 }
 @media (max-width: 560px) {
   .tour-stage:is([data-map-layout="hulu-guang"],[data-map-layout="lanling"],[data-map-layout="wang-bo"],[data-map-layout="tianbao-reports"],[data-map-layout="jianzhen"],[data-map-layout="li-bai-gao-shi"],[data-map-layout="du-fu-cottage"],[data-map-layout="tongguan-command"],[data-map-layout="mawei-crossroads"]) .tour-era-rail .tour-era-period { display: none; }
@@ -1057,6 +1155,24 @@ marker[id^="tour-poet-"] .tour-scene-arrowhead { fill: var(--tour-route-ink); }
 .tour-story-strip { --strip-ink: var(--mulan-poem); pointer-events: none; }
 .tour-story-strip[data-kind="record"] { --strip-ink: var(--mulan-record); }
 .tour-story-strip-paper { fill: #fcf7eaf5; stroke: var(--strip-ink); stroke-width: 1.3; }
+.tour-story-strip[data-kind="charter"] { --strip-ink: #315f54; }
+.tour-story-strip[data-kind="charter"] .tour-story-strip-paper { fill: #f3f6ecf7; }
+.tour-story-strip[data-kind="ledger"] { --strip-ink: #874026; }
+.tour-story-strip[data-kind="ledger"] .tour-story-strip-paper { fill: #fff3e4f7; }
+.tour-story-strip[data-kind="dunhuang-review"] { --strip-ink: #6a5139; }
+.tour-story-strip[data-kind="northern-campaign"] { --strip-ink: #814b34; }
+.tour-story-strip[data-kind="li-yu-documents"] { --strip-ink: #634b57; }
+.tour-stage[data-map-layout="li-yu-after-jinling"] [data-faction="song"] { --tour-side: #41695a; }
+.tour-stage[data-map-layout="li-yu-after-jinling"] [data-faction="nt"] { --tour-side: #a05a3e; }
+.tour-stage[data-map-layout="li-yu-after-jinling"] [data-faction="wuyue"] { --tour-side: #547c8e; }
+.tour-stage[data-map-layout="li-yu-after-jinling"] [data-faction="memory"] { --tour-side: #784f62; }
+.tour-stage[data-map-layout="chai-rong"] [data-faction="zhou"] { --tour-side: #a05038; }
+.tour-stage[data-map-layout="chai-rong"] [data-faction="liao"] { --tour-side: #416985; }
+.tour-stage[data-map-layout="chai-rong"] [data-faction="han"] { --tour-side: #67527a; }
+.tour-stage[data-map-layout="chai-rong"] [data-faction="nt"] { --tour-side: #686944; }
+.tour-stage[data-map-layout="chai-rong"] [data-faction="neutral"] { --tour-side: #696456; }
+.tour-stage[data-map-layout="dunhuang-women"] [data-faction="reg"] { --tour-side: #365f57; }
+.tour-stage[data-map-layout="dunhuang-women"] [data-faction="gift"] { --tour-side: #8c492d; }
 .tour-story-strip-title { fill: var(--strip-ink); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
 .tour-story-strip-line { stroke: #8a8077; stroke-dasharray: 2 4; fill: none; }
 .tour-story-strip-progress { stroke: var(--strip-ink); stroke-width: 1.6; fill: none; }
