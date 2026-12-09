@@ -567,6 +567,49 @@
   }
 
 
+  function wangFuText(parent, {mode,lines,note}, signal) {
+    const headings = {
+      poem:"词句 · 《江城子》上片",
+      window:"词中梦境 · 小轩窗",
+      silence:"词中梦境 · 相顾无言",
+      moon:"词末想象 · 明月与短松",
+    };
+    const inset = insetFrame(parent,headings[mode],"wang-fu");
+    const {panel}=inset;
+    panel.dataset.wangFuMode=mode;
+    panel.setAttribute("role","img");
+    panel.setAttribute("aria-label",[headings[mode],...lines,note].join("。"));
+    const glyphs=svg(panel,"g",{"aria-hidden":"true",class:"tour-wang-fu-verses"});
+    lines.forEach((line,i)=>{
+      svg(glyphs,"text",{x:16,y:65+i*28,class:"tour-wang-fu-line"}).textContent=line;
+    });
+    svg(panel,"text",{x:16,y:136,class:"tour-wang-fu-note"}).textContent=note;
+    const art=svg(panel,"g",{class:"tour-wang-fu-art","aria-hidden":"true"});
+    if(mode==="window" || mode==="silence"){
+      svg(art,"rect",{x:251,y:36,width:90,height:95,rx:12,class:"tour-wang-fu-window-light"});
+      svg(art,"path",{d:"M255 128V39H337V128M255 70h82m-61-31v31m20-31v31m20-31v31",class:"tour-wang-fu-lattice"});
+      svg(art,"path",{d:"M305 101q-6-6-6-13a9 9 0 1 1 12 7l4 6q12 8 13 22h-39q2-15 16-22m-6-19a4 4 0 1 1 1-6",class:"tour-wang-fu-person"});
+      if(mode==="silence"){
+        svg(art,"path",{d:"M272 99q-8-4-8-11a9 9 0 1 1 14 6l-2 6q9 5 11 23h-31q1-17 16-24m-8-12q2-9 9-9",class:"tour-wang-fu-person"});
+      }
+    }else{
+      svg(art,"circle",{cx:303,cy:55,r:mode==="moon"?16:11,class:"tour-wang-fu-moon"});
+      svg(art,"path",{d:"M232 120q30-53 60-26 21-26 51 17v17H232z",class:"tour-wang-fu-hills"});
+      if(mode==="moon"){
+        svg(art,"path",{d:"M258 122v-29m-13 9 13-13 14 13m-9 8-5-8-10 9m63 11v-39m-18 15 18-20 18 20m-32 9 14-14 14 14",class:"tour-wang-fu-pines"});
+      }
+    }
+    animate(art,[{opacity:0,translate:"0 3px"},{opacity:1,translate:"0 0"}],{duration:760,easing:"ease-out",fill:"backwards"},signal);
+    animate(glyphs,[{opacity:0},{opacity:1}],{duration:560,easing:"ease-out",fill:"backwards"},signal);
+    return {...inset,position:(_,width,height) => {
+      const size=Math.min(width<550?336:380,width-26);
+      panel.setAttribute("width",size);
+      panel.setAttribute("height",size*158/360);
+      panel.setAttribute("y",height<340?49:65);
+    }};
+  }
+
+
   function surveyDemo(parent, step, signal, clock) {
     const titles={
       carry:"飞行平台 · 搭载观测仪器",
@@ -2252,6 +2295,9 @@
       } else if (action.type === "journey-inset") {
         illustration?.panel.remove();
         illustration=overseasJourney(points,shot.insetAtlas,scene.places,action,signal,actionClock);
+      } else if (action.type === "wang-fu-text") {
+        illustration?.panel.remove();
+        illustration=wangFuText(points,action,signal);
       } else if (action.type === "movable-type") {
         illustration?.panel.remove();
         illustration=movableTypeDemo(points,action.step,signal);

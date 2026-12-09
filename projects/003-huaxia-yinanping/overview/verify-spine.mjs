@@ -2571,11 +2571,53 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   }
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
+{
+  const id="emotion-v4-su-shi-wang-fu";
+  const next="su-shi-huangzhou-writing";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,6);
+  const [opening,life,burial,poem,dream,ending]=frames.map(({shot})=>shot);
+  assert(opening.actions.some(a=>a.paths?.[0].join("/")==="hangzhou/mizhou"));
+  assert(!opening.actions.some(a=>a.paths?.[0].join("/")==="capital/mizhou"));
+  assert(life.actions.some(a=>a.name==="王弗"&&a.place==="fengxiang"));
+  assert(burial.actions.some(a=>a.paths?.[0].join("/")==="capital/grave"));
+  assert(burial.spoken.some(line=>line.text.includes("城西究竟在哪里")));
+  assert(poem.actions.some(a=>a.type==="bearing"&&a.paths[0].join("/")==="mizhou/grave"&&!a.traveler&&!a.arrow));
+  assert.deepEqual(dream.lensPlaces,["mizhou"]);
+  assert(!dream.actions.some(a=>a.paths?.length));
+  assert.deepEqual(dream.actions.filter(a=>a.type==="wang-fu-text").map(a=>a.mode),["window","silence","moon"]);
+  assert(ending.actions.some(a=>a.paths?.[0].join("/")==="capital/huangzhou"));
+  assert.equal(ending.relatedStories[0].id,next);
+  const {tracks}=json("overview/episode-voice/manifest.json");
+  const track=tracks.find(t=>t.chapter==="song-liao-jin-yuan");
+  const sequence=[...new Set(track.frames.map(f=>f.key))];
+  const at=sequence.indexOf(id);
+  assert.deepEqual(sequence.slice(at-1,at+2),[zhengXiaId,id,next]);
+  for(const frame of frames){
+    const {shot}=frame;
+    const voice=episodeAudio.shots.get(voiceKey(id,frame.order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for(const action of shot.actions){
+      assert([...(action.paths||[]).flat(),...(action.place?[action.place]:[])].every(place=>actionPlaceExists(shot,action,place)));
+      if(action.cue)assert(voice.cues.some(({text})=>text.includes(action.cue)));
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length);
+      if(action.type==="wang-fu-text"){
+        assert(voice.cues.some(({kind,text})=>kind==="quote"&&text===action.cue));
+        assert(action.lines.every(line=>action.cue.includes(line)));
+      }
+    }
+  }
+  const nextFrames=storyBranch(library,spine,next).frames;
+  assert.equal(track.frames.filter(f=>f.key===next).length,nextFrames.length);
+  assert.match(load(opening.characterArt.src),/<svg\b/u);
+}
 const zhengMain=spine.units[fanGroup.handoff.index+1];
 const zhengBranch=storyBranch(library,spine,zhengXiaId).frames;
 assert.equal(zhengMain.key,zhengXiaId);
 assert(zhengMain.storyModule);
-assert.deepEqual(zhengMain.frames.slice(1).map(frame=>frame.shot),zhengBranch.slice(1).map(frame=>frame.shot));
+assert.deepEqual(zhengMain.frames.slice(1,-1).map(frame=>frame.shot),zhengBranch.slice(1,-1).map(frame=>frame.shot));
+assert(zhengMain.frames.at(-1).shot.spoken.at(-1).text.includes("再过半个世纪"));
+assert(zhengBranch.at(-1).shot.spoken.at(-1).text.includes("密州的一夜"));
 assert(zhengMain.frames[0].shot.spoken[0].text.startsWith("上一段在苏州"));
 assert(zhengBranch[0].shot.spoken[0].text.startsWith("上一段在汴京"));
 const [fromSuzhou,refugeeArrival,gateReport,delivery,reliefOrder,refugeeDeparture]=zhengMain.frames.map(frame=>frame.shot);

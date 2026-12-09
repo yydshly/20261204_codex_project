@@ -242,7 +242,8 @@ export function zhengXiaEpisode({afterDiQing=false}={}) {
       spoken:[
         line("郑侠继续上书，后来被迁到岭南的英州，就是今天广东英德一带。《宋史》写，当地人送孩子来跟他读书，又替他盖了住处。","resolution"),
         line("《流民图》的北宋原画如今已经佚失。文集还留着奏疏。我们还能读到安上门外那碗掺了麦麸的粥，以及一路找粮的人。","memory"),
-        line("先把视线留在开封。再过半个世纪，这座都城又会有一场大变，接下来要走南路的，是另一批人。","memory"),
+        line(afterDiQing ? "先把视线留在开封。同一时期，有另一位北宋官员也留下了一篇文字。下一站往东看，从密州的一夜说起。" :
+          "先把视线留在开封。再过半个世纪，这座都城又会有一场大变，接下来要走南路的，是另一批人。","memory"),
       ],
       actions:[
         light(["kaifeng","yingzhou"]),
@@ -251,7 +252,8 @@ export function zhengXiaEpisode({afterDiQing=false}={}) {
         steer("回到开封。留传下来的奏疏仍写得到安上门外的人。",[114.46,34.70,2.0],at("文集还留着奏疏",16500)),
         focus("kaifeng","surviving-record","book","开封 · 原画已佚，奏疏留存","卷轴图标表示文献留存",at("文集还留着奏疏",16500)),
       ],
-      relatedStories:[{id:"emotion-middle-fan-estate",label:"回读范氏义庄"}],
+      relatedStories:afterDiQing ? [{id:"emotion-v4-su-shi-wang-fu",label:"接着看 · 苏轼在密州悼念王弗"}] :
+        [{id:"emotion-middle-fan-estate",label:"回读范氏义庄"}],
       sources:[history,petition,painting],
     }),
   ];

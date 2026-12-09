@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-v4-su-shi-wang-fu":["opening","action","action","action","action","aftermath"],
   "emotion-exp-di-qing":["opening","action","action","action","action","action","action","aftermath","aftermath"],
   "emotion-ed-bi-sheng":["opening","action","action","action","action","action","aftermath"],
   "guard-medieval-two-capitals":["opening","action","action","action","action","action","action","aftermath","aftermath"],
