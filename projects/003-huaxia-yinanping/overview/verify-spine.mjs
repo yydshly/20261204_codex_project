@@ -2474,11 +2474,44 @@ for(const [frames,timing] of [[chanzhouMain.frames,audio],[chanzhouBranch,episod
     }
   }
 }
+{
+  const id="emotion-ed-bi-sheng";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,7);
+  const track=json("overview/episode-voice/manifest.json").tracks.find(t=>t.chapter==="song-liao-jin-yuan");
+  const sequence=[...new Set(track.frames.map(frame=>frame.key))];
+  const index=sequence.indexOf(id);
+  assert.deepEqual(sequence.slice(index-1,index+2),["guard-medieval-chanzhou",id,fanEstateId]);
+  assert.deepEqual(frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="movable-type").map(action=>action.step)),
+    ["woodblock","carve","fire","copies","store","new","base","frame","compose","heat","level","set",
+      "set","ink","cover","print","alternate","switch","heat","release","store","rearrange","whyClay"]);
+  const opening=frames[0].shot;
+  assert.match(opening.caption,/1100年例.*制字地点未详/u);
+  for(const {shape} of opening.contextMap.references){
+    assert(scope.window.TERRITORY_SHAPES[shape.year].some(({id})=>id===shape.id));
+  }
+  const workshop=frames.slice(1,-1).map(({shot})=>shot);
+  assert(workshop.every(shot=>shot.lensPlaces.length===0&&shot.actions.every(action=>!action.place)));
+  const ending=frames.at(-1).shot;
+  assert.equal(ending.relatedStories[0].id,fanEstateId);
+  assert.match(ending.scene.places.zhenjiang.description,/沈括晚年/u);
+  for(const frame of frames){
+    const {shot}=frame;
+    const record=episodeAudio.shots.get(voiceKey(id,frame.order));
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for(const action of shot.actions){
+      if(action.cue)assert(record.cues.some(({text})=>text.includes(action.cue)));
+      assert(cueStart(action,record.cues,shot.cueWithinLine)<record.length);
+    }
+  }
+}
 const fanGroup=spine.forStory.get(fanEstateId);
 assert.equal(spine.units[chanzhouMain.index+1],fanGroup.entry);
 const estateMain=[...fanGroup.entry.frames,...spine.units[fanGroup.entry.index+1].frames,...fanGroup.handoff.frames];
 const estateBranch=storyBranch(library,spine,fanEstateId).frames;
-assert.deepEqual(estateMain.map(frame=>frame.shot),estateBranch.map(frame=>frame.shot));
+assert.deepEqual(estateMain.slice(1).map(frame=>frame.shot),estateBranch.slice(1).map(frame=>frame.shot));
+assert(estateMain[0].shot.spoken[0].text.startsWith("上一段讲澶州罢兵"));
+assert(estateBranch[0].shot.spoken[0].text.startsWith("上一段在润州"));
 const [canalToSuzhou,estateOrigin,rents,eligible,reserve,estateRelief,petitions,repair]=estateMain.map(frame=>frame.shot);
 assert.deepEqual(canalToSuzhou.actions.filter(action=>action.traveler==="boat").map(action=>action.paths[0]),
   [["kaifeng","suixian","songzhou","sizhou","huaian","yangzhou"],["yangzhou","jingkou","changzhou","suzhou"]]);

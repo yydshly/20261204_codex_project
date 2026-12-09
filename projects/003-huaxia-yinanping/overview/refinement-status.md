@@ -16,14 +16,16 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
+| 宋辽金元 | 30 | 11 | 19 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 101 | 151 | 35 / 35 |
+| 合计 | 252 | 102 | 150 | 35 / 35 |
 
 ## 本批完成
+
+- [毕昇 · 一个字能用到下一页](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bi-sheng) · 接澶州辨认北宋、辽和西夏，疆域引用 015 的 1100 年例作区位参照。七幕 MiniMax，跟读演示刻反字、烧制、按韵收存、配黏料排版、覆纸刷印、双板轮用和拆版归字。制字地点未详，润州只标沈括著述地，连播到苏州范氏义庄。[《梦溪笔谈》卷十八](https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22) [国家古籍保护中心 · 活字印刷](https://www.nlc.cn/pcab/zlyj/zlyj_djsh/20190418_177776.shtml)
 
 - [金陵城失守以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-li-yu) · 从柴荣篇连播到金陵。七幕 MiniMax 讲宋与南唐、李煜北去、在汴京的生活和词中的故国。入宋线路标大致方向，死因分读墓志、史书和后出笔记。围城详篇仍可单独打开，篇末接杨业。[《长编纪事本末》](https://zh.wikisource.org/zh-hans/皇宋通鑑長編紀事本末/卷003) [徐铉墓志](https://www.shidianguji.com/book/SBCK186/chapter/1jidmhyr7q8eh) [方震华论文](https://ejournal.press.ntu.edu.tw/index.php?act=Article%2Fpdf%2F7907%2Fdownload)
 
@@ -179,9 +181,8 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 20 篇</summary>
+<summary>宋辽金元 · 19 篇</summary>
 
-- [毕昇把一个字做成一件可再用的东西](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bi-sheng)
 - [狄青不肯抹掉脸上的字](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-di-qing)
 - [十年后苏轼写窗前那个人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu)
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)

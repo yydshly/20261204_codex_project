@@ -7,7 +7,7 @@ import {luoyangId} from "./luoyang-episode.mjs";
 import {liYuId} from "./li-yu-episode.mjs";
 import {yangYeId} from "./yang-ye-episode.mjs";
 import {chanzhouId} from "./chanzhou-episode.mjs";
-import {fanEstateId} from "./fan-estate-episode.mjs";
+import {fanEstateEpisode,fanEstateId} from "./fan-estate-episode.mjs?v=bi-sheng-1";
 import {jingkangId,jingkangTitle,jingkangEpisode} from "./jingkang-episode.mjs";
 import {zongZeId,zongZeTitle} from "./zong-ze-episode.mjs";
 import {yueWithdrawalId} from "./yue-fei-withdrawal-episode.mjs";
@@ -169,7 +169,8 @@ export function buildSpine(library) {
       const bigan=group.id===biganId;
       const fullEpisode=[wuZixuId,shangYangId,liMuId,qinLetterId,suWuLiLingId,gengGongId,jiKangId,zuTiId,liuYuId,xuanzangId,suiyangId,luoyangId,yangYeId,fanEstateId,yueWithdrawalId,yashanId,wenTianxiangId,yuQianId,panJixunId,suzhouFiveId,xuJingwenId,jiangyinId,daiMingshiId,guanChenId,linJueminId,songJiaorenId,palaceRelicsId,liandaId,lisbonMaruId,dachenId,dengJiaxianId,veteransReturnId,zhangGuimeiId].includes(group.story);
       const suiyangGuide=group.story===suiyangId ? suiyangEpisode({chronological:false}) : null;
-      const overview=bigan||fullEpisode||hexi ? suiyangGuide?.[0] ?? feature.frames[0].shot : overviewShot(group.maps,group,feature,group.narrative.lead,
+      const chronologicalOpening=group.story===fanEstateId ? fanEstateEpisode()[0] : suiyangGuide?.[0] ?? feature.frames[0].shot;
+      const overview=bigan||fullEpisode||hexi ? chronologicalOpening : overviewShot(group.maps,group,feature,group.narrative.lead,
         feature.featureShots[0].scene?.places);
       if(!bigan&&!fullEpisode&&!hexi)overview.people=openingPeople[group.id];
       group.entry=add({key:group.id+"-map",kind:"guide",chapter,group,dots:pins},[overview]);
