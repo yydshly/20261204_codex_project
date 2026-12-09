@@ -16,15 +16,16 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 17 | 13 | 5 / 5 |
+| 宋辽金元 | 30 | 18 | 12 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 108 | 144 | 35 / 35 |
+| 合计 | 252 | 109 | 143 | 35 / 35 |
 
 ## 本批完成
 
+- [辛弃疾 · 起兵与《美芹十论》](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-xin-qiji) · 八幕 MiniMax。由岳王庙回到宋金对峙，分辨历城、东平府、建康、海州、淮河、江阴；奉表、北返、折返、归宋使用分段标识。擒张安国不标未经确认的金营和渡口，分开史传与洪迈的人数记载。《守淮》中的建议点与真实到访点分色，注明进呈年份异说，篇末以滁州招民和辛词收尾。[《宋史·辛弃疾传》](https://zh.wikisource.org/wiki/宋史/卷401) [洪迈《稼轩记》](https://zh.wikisource.org/wiki/稼軒記) [《美芹十论》](https://zh.wikisource.org/wiki/美芹十論)
 - [岳飞案 · 从张宪被告到三人复官](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-qin-hui) · 八幕 MiniMax。宋金和议底图切换与淮河、大散关标识接班师篇。岳飞入朝、张俊奏报、何铸初审、万俟卨接审、韩世忠追问分别呈现。临安只作城内约位，流徙线只示广南方向。岳飞、岳云与张宪的死讯和复官分人、分年显示。[《宋史·岳飞传》](https://zh.wikisource.org/wiki/宋史/卷365) [《宋宰辅编年录》卷十六](https://www.shidianguji.com/book/NGJ892411999008782121488/chapter/1luvgk0xom58m) [《鄂国金佗续编》卷十四](https://www.shidianguji.com/book/NGJ892411999028945160849/chapter/1lqde0od031v6)
 - [李清照与《金石录》 · 南渡时带走的书](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=li-qingzhao-jinshi) · 八幕 MiniMax，分开显示青州装运与留存、东海至建康的南渡方向、池阳分别、洪州寄藏散失和会稽失窃。片末展示《金石录》的目录与题跋，附馆藏书影和后序署年异说，再转向宗泽守开封。[《金石录后序》](https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)) [国家图书馆 · 宋元珍籍述要](https://www.nlc.cn/migrated/www.nlc.cn/newhxjy/wjsy/wjls/wjqcsy/wjd28q/d28qtzdt/201011/P020101124400116511323.pdf#page=1)
 - [八字军 · 从共城西山到顺昌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army) · 八幕 MiniMax，从黄州回到靖康后的开封和商丘。分示北渡、退入共城西山、乡兵来附、汴京交接、王彦赴扬州及刘锜所部到顺昌。查到姓名的乡兵、守将和有记载的军属、居民一并讲述。西山标区域约位，渡口与各支队伍路线为示意。末尾回看青州，接入李清照与《金石录》。[《宋史·王彦传》](https://zh.wikisource.org/zh-hans/宋史/卷368#王彦) [《宋史·刘锜传》](https://zh.wikisource.org/zh-hans/宋史/卷366#刘锜)
@@ -191,11 +192,10 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 13 篇</summary>
+<summary>宋辽金元 · 12 篇</summary>
 
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
 - [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
-- [辛弃疾把北方的见闻写成进言](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-xin-qiji)
 - [两位同窗没能在一起](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liang-zhu)
 - [园子已经换了主人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-lu-you-shen-garden)
 - [陆游在家里把诗留给孩子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-lu-you)

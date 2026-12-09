@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288">
+  <defs>
+    <path id="robe" d="M12 96q9-23 28-28l12-4 14 4q15 7 20 28z" stroke="#40372e" stroke-width="2"/>
+    <path id="profile" d="M42 34q13-9 25 5l1 9 6 5-6 5-3 9-9 4-10-6-6-13z" fill="#e2c79a" stroke="#47392f" stroke-width="2"/>
+    <path id="helmet" d="M35 44q-1-23 17-26 17-2 23 22l-9 4-7-5-10 3-7 14z" fill="#434740" stroke="#313630" stroke-width="1.5"/>
+    <path id="cap" d="M34 40l4-16q17-8 30 2l4 13zm4-6-22-5-1 5 22 5zm30 0 19-5 1 6-19 4z" fill="#3a3d37"/>
+    <path id="collar" d="M37 71l15 18 14-18" fill="none" stroke="#cfaf80" stroke-width="2.5"/>
+    <path id="mail" d="M31 80l11 14m25-14-12 14m-21-9h28" fill="none" stroke="#cbb082" stroke-width="2"/>
+    <path id="beard" d="M66 61l-1 11-8 7-7-9 1-6 10 2z" fill="#666055"/>
+  </defs>
+  <g>
+    <use href="#robe" fill="#566f60"/><use href="#profile"/>
+    <path d="M35 44q-3-14 8-22 14-9 25 0l4 15-10 4-14-3-5 11z" fill="#3d4541"/>
+    <path d="M39 31l29-3M42 74l22 17" stroke="#ba6b55" stroke-width="3" fill="none"/><use href="#collar"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#robe" fill="#805542"/><use href="#profile"/><use href="#helmet"/><use href="#beard"/><use href="#mail"/>
+    <path d="M37 36l33-5m-14-11v-9" stroke="#c5925c" stroke-width="2.4" fill="none"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#robe" fill="#5c566e"/><use href="#profile"/><use href="#helmet"/>
+    <path d="M66 62q-3 8-10 10m-21-31 36-4" stroke="#82745e" fill="none" stroke-width="2.5"/><use href="#mail"/>
+  </g>
+  <g transform="translate(0 96)">
+    <use href="#robe" fill="#6b674a"/><use href="#profile"/><use href="#helmet"/><use href="#collar"/>
+    <path d="M29 84l9-5 5 8-9 5zm3-1 5 2 3-4" fill="#d6b688" stroke="#534b35"/>
+  </g>
+  <g transform="translate(96 96)">
+    <use href="#robe" fill="#964c40"/><use href="#profile"/><use href="#cap"/><use href="#beard"/><use href="#collar"/>
+    <path d="M39 32l29-1m-41 57h43" fill="none" stroke="#c49c6c" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(192 96)">
+    <use href="#robe" fill="#4d6876"/><use href="#profile"/><use href="#helmet"/><use href="#mail"/>
+    <path d="M38 37l29-3m-5-13 5-10" fill="none" stroke="#aa8458" stroke-width="2.8"/>
+  </g>
+  <g transform="translate(0 192)">
+    <use href="#robe" fill="#8b6d49"/><use href="#profile"/>
+    <path d="M35 44q-5-13 10-21h17q10 5 10 14l-17 4-13-2-2 11z" fill="#4e5145"/>
+    <path d="M42 31l25-5" stroke="#bd9367" stroke-width="2"/><use href="#collar"/>
+  </g>
+</svg>

@@ -2761,6 +2761,38 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
 
+{
+  const id="emotion-hero-xin-qiji";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,8);
+  const [opening,rising,audience,news,capture,returning,essays,memory]=frames.map(({shot})=>shot);
+  assert.equal(opening.map,"huai");
+  assert(opening.initialTerritories.includes("jin")&&opening.initialTerritories.includes("song"));
+  assert(rising.spoken.some(line=>line.text.includes("总序里自己写的")));
+  assert.deepEqual(audience.actions.find(a=>a.type==="route").paths,[["dongping","jiankang"]]);
+  assert(audience.actions.some(a=>a.type==="character"&&a.name==="贾瑞"));
+  assert.deepEqual(news.actions.find(a=>a.type==="route").paths,[["jiankang","haizhou"]]);
+  assert(capture.actions.some(a=>a.type==="bearing"&&a.direction.includes("仅示方向")));
+  assert(!capture.actions.some(a=>a.type==="city-control"&&a.place==="northward"));
+  assert(capture.spoken.some(line=>line.text.includes("五十骑")&&line.text.includes("本传没有列人数")));
+  assert(returning.actions.some(a=>a.type==="route"&&a.paths[0].includes("easternHuai")));
+  assert(returning.actions.some(a=>a.type==="city-control"&&a.label.includes("渡处未详")));
+  assert.deepEqual(essays.actions.filter(a=>a.owner==="plan").map(a=>a.place),["shanyang","haoliang","xiangyang"]);
+  assert(essays.spoken.some(line=>line.text.includes("确切进呈年有异说")));
+  assert.equal(memory.actions.find(a=>a.type==="float").cue,memory.quote.text);
+  for (const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for (const action of shot.actions) {
+      assert([...(action.paths||[]).flat(),...(action.place?[action.place]:[])].every(place=>actionPlaceExists(shot,action,place)));
+      if(action.cue)assert(voice.cues.some(({text})=>text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role));
+    }
+  }
+  assert.match(load(opening.characterArt.src),/<svg\b/u);
+}
+
 const zhengMain=spine.units[fanGroup.handoff.index+1];
 const zhengBranch=storyBranch(library,spine,zhengXiaId).frames;
 assert.equal(zhengMain.key,zhengXiaId);
