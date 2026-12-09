@@ -1728,3 +1728,19 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
   }
   .tour-stage[data-map-layout="bi-sheng"] .tour-canvas:has(.tour-illustration[data-illustration="movable-type"]) .tour-era-rail { display: none; }
 }
+
+.tour-stage[data-map-layout="di-qing"] [data-faction="song"] { --tour-side: #31594f; }
+.tour-stage[data-map-layout="di-qing"] [data-faction="nong"] { --tour-side: #8d402c; }
+.tour-stage[data-map-layout="di-qing"] [data-faction="jiaozhi"] { --tour-side: #635487; }
+.tour-stage[data-map-layout="di-qing"] [data-faction="memory"] { --tour-side: #645165; }
+.tour-stage[data-map-layout="di-qing"] .tour-scene-route[data-tone="withdraw"] { stroke: #675268; stroke-width: 3px; }
+.tour-stage[data-map-layout="di-qing"] :is(.tour-route-direction,.tour-route-traveler)[data-tone="withdraw"] { color: #675268; }
+.tour-story-strip[data-kind="di-qing-record"] { --strip-ink: #365e54; }
+@media (max-width: 560px) {
+  .tour-stage[data-map-layout="di-qing"] .tour-era-rail .tour-era-period { display: none; }
+  .tour-stage[data-map-layout="di-qing"] .tour-canvas:has(.tour-city-control[data-city="guiren"]) :is(.tour-era-rail,.tour-map-beats) { display: none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="di-qing"] .tour-map-guide-line { display: none; }
+  .tour-stage[data-map-layout="di-qing"] #tour-map-note { max-inline-size: calc(100% - 162px); white-space: normal; }
+}
+
+.tour-stage[data-map-layout="di-qing"]:has(.tour-city-control[data-city="guiren"]) .tour-polity-area { fill-opacity: .21; }

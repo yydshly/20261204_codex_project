@@ -7,9 +7,10 @@ import {luoyangId,luoyangEpisode} from "./luoyang-episode.mjs";
 import {liYuId,liYuEpisode} from "./li-yu-episode.mjs";
 import {yangYeId,yangYeEpisode} from "./yang-ye-episode.mjs";
 import {chanzhouId,chanzhouEpisode} from "./chanzhou-episode.mjs";
+import {diQingEpisode,diQingId,diQingTitle} from "./di-qing-episode.mjs?v=3";
 import {biShengEpisode,biShengId,biShengTitle} from "./bi-sheng-episode.mjs";
 import {fanEstateId,fanEstateEpisode} from "./fan-estate-episode.mjs?v=bi-sheng-1";
-import {zhengXiaId,zhengXiaEpisode} from "./zheng-xia-episode.mjs";
+import {zhengXiaId,zhengXiaEpisode} from "./zheng-xia-episode.mjs?v=di-qing-1";
 import {zongZeId,zongZeEpisode} from "./zong-ze-episode.mjs";
 import {yueWithdrawalId,yueWithdrawalEpisode} from "./yue-fei-withdrawal-episode.mjs";
 import {diaoyuId,diaoyuEpisode} from "./diaoyucheng-episode.mjs";
@@ -248,7 +249,8 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===chanzhouId)return chanzhouEpisode();
   if(story.story_id===biShengId)return biShengEpisode(story.quote);
   if(story.story_id===fanEstateId)return fanEstateEpisode({afterBiSheng:true});
-  if(story.story_id===zhengXiaId)return zhengXiaEpisode();
+  if(story.story_id===diQingId)return diQingEpisode(story.quote);
+  if(story.story_id===zhengXiaId)return zhengXiaEpisode({afterDiQing:true});
   if(story.story_id===zongZeId)return zongZeEpisode(story.quote);
   if(story.story_id===yueWithdrawalId)return yueWithdrawalEpisode();
   if(story.story_id===diaoyuId)return diaoyuEpisode(story.quote);
@@ -383,6 +385,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [dunhuangWomenId]:dunhuangWomenTitle,
         [chaiRongId]:chaiRongTitle,
         [liYuAfterJinlingId]:liYuAfterJinlingTitle,
+        [diQingId]:diQingTitle,
         [biShengId]:biShengTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",
       }[story.story_id] || additionalPreQin[story.story_id]?.[0];

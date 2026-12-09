@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 192">
+  <defs>
+    <path id="face" d="M42 31q16-10 25 4l1 10 6 8-7 4-1 10-15 4-5-8-6-4z" fill="#ecd8b4" stroke="#302d25" stroke-width="2"/>
+    <path id="robe" d="M22 96l5-17 11-8 11-4 13 5 12 9 5 15z"/>
+    <path id="cap" d="M43 26q10-8 23 0l5 10-4 5H40l-2-7z"/>
+  </defs>
+  <g fill="#3c483d" stroke="#292f28" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M33 78l12 18m19-20-9 20M30 86h15m15 0h13" fill="none" stroke="#deb572"/>
+    <use href="#face"/>
+    <path d="M38 36q2-22 22-19 13 3 15 17l-4 5H46l-3 17-7-3z" fill="#49584e"/>
+    <path d="M55 18V9m-3 27h23" fill="none" stroke="#e2c384"/>
+    <path d="M65 65l-5 8-7-5" fill="#3f3329"/>
+  </g>
+  <g transform="translate(96)" fill="#873c31" stroke="#502924" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M40 73l17 23m-13-19 26 19" fill="none" stroke="#e0ab69" stroke-width="4"/>
+    <use href="#face"/>
+    <path d="M38 43q-2-19 13-24 17-5 23 6l-4 15H47l-4 14z"/>
+    <path d="M39 34q17-11 34-4M42 27q16-8 29-3" fill="none" stroke="#f2c181"/>
+    <path d="M40 40l-9 21 8-5 7-16z"/>
+  </g>
+  <g transform="translate(192)" fill="#45616a" stroke="#253f45" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M30 85h15m14 0h14m-42 7h16m13 0h14" fill="none" stroke="#a9c3be"/>
+    <use href="#face"/>
+    <path d="M36 42q0-16 8-20 12-11 22 2l7 15H48l-3 11-6 3z"/>
+    <path d="M47 35l22 3m-31 4 7-5" fill="none" stroke="#a9c3be"/>
+  </g>
+  <g transform="translate(288)" fill="#5e5368" stroke="#362d3c" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M41 74l18 22m13-15-15 15" fill="none" stroke="#c1a9c1"/>
+    <use href="#face"/>
+    <use href="#cap"/>
+    <path d="M41 33l-19-5 1 5 18 6m27-6 17-2-2 4-13 4z" fill="#433a4b"/>
+  </g>
+  <g transform="translate(0 96)" fill="#8c7146" stroke="#5d4b32" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M42 74l20 22m-6-13-9 13" fill="none" stroke="#dbc49a"/>
+    <use href="#face"/>
+    <path d="M42 29q12-11 24-5l3 11H42l-1 9-7 1 1-9z" fill="#6e593e"/>
+    <path d="M40 35l6-7 15-1" fill="none" stroke="#d8c199"/>
+  </g>
+  <g transform="translate(96 96)" fill="#a36931" stroke="#584028" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M38 76l22 15 11-10M35 86l27 9" fill="none" stroke="#e8c66d"/>
+    <use href="#face"/>
+    <path d="M41 27q14-10 28 0l4 13H40z" fill="#463526"/>
+    <path d="M38 32H17m52 0h18" fill="none" stroke="#584028" stroke-width="4"/>
+    <path d="M44 33h25" fill="none" stroke="#e6bd6d"/>
+  </g>
+  <g transform="translate(192 96)" fill="#3f6664" stroke="#2c4948" stroke-width="2">
+    <use href="#robe"/>
+    <path d="M38 76l23 20m4-15-13 15" fill="none" stroke="#b7cdb9"/>
+    <use href="#face"/>
+    <path d="M40 37q-2-16 9-19 14 1 20 12l2 8-9-3z" fill="#344945"/>
+    <path d="M41 26l-11-4 10 9-9 5" fill="none" stroke="#a3b7a2"/>
+  </g>
+</svg>

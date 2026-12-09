@@ -16,14 +16,16 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 11 | 19 | 5 / 5 |
+| 宋辽金元 | 30 | 12 | 18 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 102 | 150 | 35 / 35 |
+| 合计 | 252 | 103 | 149 | 35 / 35 |
 
 ## 本批完成
+
+- [狄青 · 过了昆仑关，出了汴京城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-di-qing) · 从苏州转向邕州，分辨北宋、广源州和交趾。九幕 MiniMax，分别标出邕州两次易手、广州撤围、宾州会兵、昆仑关至归仁铺、官军遣回俘掳者和出判陈州。广源州、归仁铺和行军路线按区域或方向示意。朝廷猜疑和实际任免分别交代，篇末接郑侠。[《宋史·狄青传》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_1029) [《宋史·广源州》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_2258)
 
 - [毕昇 · 一个字能用到下一页](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bi-sheng) · 接澶州辨认北宋、辽和西夏，疆域引用 015 的 1100 年例作区位参照。七幕 MiniMax，跟读演示刻反字、烧制、按韵收存、配黏料排版、覆纸刷印、双板轮用和拆版归字。制字地点未详，润州只标沈括著述地，连播到苏州范氏义庄。[《梦溪笔谈》卷十八](https://www.shidianguji.com/book/NGJ892411999017476224376/chapter/1lve4bf3kpq22) [国家古籍保护中心 · 活字印刷](https://www.nlc.cn/pcab/zlyj/zlyj_djsh/20190418_177776.shtml)
 
@@ -181,9 +183,8 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 19 篇</summary>
+<summary>宋辽金元 · 18 篇</summary>
 
-- [狄青不肯抹掉脸上的字](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-di-qing)
 - [十年后苏轼写窗前那个人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu)
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
 - [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
