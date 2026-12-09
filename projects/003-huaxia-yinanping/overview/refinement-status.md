@@ -16,16 +16,17 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 15 | 15 | 5 / 5 |
+| 宋辽金元 | 30 | 16 | 14 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 106 | 146 | 35 / 35 |
+| 合计 | 252 | 107 | 145 | 35 / 35 |
 
 ## 本批完成
 
-- [八字军 · 从共城西山到顺昌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army) · 八幕 MiniMax，从黄州回到靖康后的开封和商丘。分示北渡、退入共城西山、乡兵来附、汴京交接、王彦赴扬州及刘锜所部到顺昌。查到姓名的乡兵、守将和有记载的军属、居民一并讲述。西山标区域约位，渡口与各支队伍路线为示意。末尾回看青州，接入李清照的既有短讲。[《宋史·王彦传》](https://zh.wikisource.org/zh-hans/宋史/卷368#王彦) [《宋史·刘锜传》](https://zh.wikisource.org/zh-hans/宋史/卷366#刘锜)
+- [李清照与《金石录》 · 南渡时带走的书](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=li-qingzhao-jinshi) · 八幕 MiniMax，分开显示青州装运与留存、东海至建康的南渡方向、池阳分别、洪州寄藏散失和会稽失窃。片末展示《金石录》的目录与题跋，附馆藏书影和后序署年异说，再转向宗泽守开封。[《金石录后序》](https://zh.wikisource.org/zh-hans/金石錄後序_(李清照)) [国家图书馆 · 宋元珍籍述要](https://www.nlc.cn/migrated/www.nlc.cn/newhxjy/wjsy/wjls/wjqcsy/wjd28q/d28qtzdt/201011/P020101124400116511323.pdf#page=1)
+- [八字军 · 从共城西山到顺昌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army) · 八幕 MiniMax，从黄州回到靖康后的开封和商丘。分示北渡、退入共城西山、乡兵来附、汴京交接、王彦赴扬州及刘锜所部到顺昌。查到姓名的乡兵、守将和有记载的军属、居民一并讲述。西山标区域约位，渡口与各支队伍路线为示意。末尾回看青州，接入李清照与《金石录》。[《宋史·王彦传》](https://zh.wikisource.org/zh-hans/宋史/卷368#王彦) [《宋史·刘锜传》](https://zh.wikisource.org/zh-hans/宋史/卷366#刘锜)
 
 - [苏轼在黄州 · 从乌台诗案到江边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing) · 七幕 MiniMax，沿湖州、开封、黄州讲诗案和贬居。从苏轼的信看日用开支，从《东坡八首》序看马正卿请地和苏轼开荒，再读《寒食诗》与前后《赤壁赋》。定惠院、临皋亭、东坡标区域约位。黄州赤壁和蒲圻—乌林分开标示，后者是赤壁战址的常见地望之一。[《答秦太虚书》](https://www.shidianguji.com/book/HY0645/chapter/1koeuxc71d6oy) [《东坡八首》](https://www.shidianguji.com/mid-page/7525192130739830794) [《寒食诗》书迹](https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=14714)
 
@@ -189,11 +190,10 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 15 篇</summary>
+<summary>宋辽金元 · 14 篇</summary>
 
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
 - [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
-- [李清照与流离中的金石收藏](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=li-qingzhao-jinshi)
 - [韩世忠问凭什么服天下](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-qin-hui)
 - [辛弃疾把北方的见闻写成进言](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-xin-qiji)
 - [两位同窗没能在一起](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liang-zhu)
