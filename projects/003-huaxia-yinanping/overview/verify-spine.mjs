@@ -1242,6 +1242,41 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   }
 }
 
+{
+  const id="emotion-v4-gao-feng-tongguan";
+  const previous="emotion-exp-du-fu";
+  const frames=storyBranch(library,spine,id).frames;
+  const [west,reassignment,advance,luoyang,pass,court,memorial,command,ending]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-mawei");
+  const tail=episodeAudio.shots.get(voiceKey(previous,storyBranch(library,spine,previous).frames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail.track===head.track && tail.start+tail.length===head.start,id);
+  assert.deepEqual(west.contextMap.references.map(place=>place.shape.id),["Tang Dynasty","Tibetan Empire"]);
+  assert(reassignment.actions.some(action=>action.type==="bearing" && action.paths[0].join()==="beiting,dunhuang,liangzhou,huaqing"));
+  assert(advance.actions.some(action=>action.type==="city-control" && action.place==="heyang"));
+  assert(advance.actions.some(action=>action.paths?.[0].join()==="fanyang,lingchang,chenliu"));
+  assert.deepEqual(luoyang.actions.filter(action=>action.type==="city-control" && action.place==="luoyang").map(action=>action.owner),["tang","rebels"]);
+  assert(luoyang.actions.some(action=>action.paths?.[0].join()==="luoyang,shanzhou"));
+  assert(pass.actions.some(action=>action.tone==="tang-retreat" && action.paths[0].join()==="shanzhou,tongguan"));
+  assert(pass.actions.some(action=>action.type==="river-feature" && action.river==="Huang"));
+  assert.deepEqual(court.actions.filter(action=>action.type==="story-strip").map(action=>action.step),[0,1,2]);
+  assert.equal(memorial.quote.text,catalog[id].quote.text);
+  assert.deepEqual(command.actions.filter(action=>action.type==="character").map(action=>action.name),["李承光","哥舒翰","崔乾祐","火拔归仁"]);
+  assert.deepEqual(command.actions.filter(action=>action.type==="city-control" && action.place==="tongguan").map(action=>action.owner),["tang","rebels"]);
+  assert.equal(ending.relatedStories[0].id,"emotion-v4-mawei");
+  assert(readFileSync(new URL(west.characterArt.src,site),"utf8").startsWith("<svg"));
+  for(const {order,shot} of frames){
+    const record=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions) {
+      for(const cue of [action.cue,action.until].filter(Boolean)) assert(record.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.paths) assert(action.approximate && action.arrow && action.paths.flat().every(site=>actionPlaceExists(shot,action,site)),action.direction);
+      if(action.type==="character") assert(shot.characterArt.roles.includes(action.role),action.name);
+    }
+  }
+}
+
 const boyiId="emotion-v4-boyi-shuqi";
 const boyi=storyBranch(library,spine,boyiId).frames;
 assert.equal(spine.forStory.get(boyiId).id,biganId);

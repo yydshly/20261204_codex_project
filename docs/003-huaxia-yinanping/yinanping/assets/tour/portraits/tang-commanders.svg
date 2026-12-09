@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384">
+  <defs>
+    <g id="fig" stroke="#463a31" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#4d4338" d="M66 169h20l-1 8H59Zm37 0h20l-1 8h-18z"/>
+      <path fill="currentColor" d="M75 66q20 3 36 19l18 74q-40 13-85-1l6-29-10-11 20-40z"/>
+      <path fill="#ccb07d" d="m74 67 14 6-22 33-12-8z m17 19 13-9 9 20-27 33-12-4z"/>
+      <path fill="#44392f" d="M76 66V55Q61 46 65 29c2-12 12-18 26-18 17 0 25 9 27 25l7 8-7 6-1 11-20 3-1 7z"/>
+      <path fill="#c9ab73" d="m48 137 2-8q31 7 71 1l2 9q-41 6-75-2z"/>
+    </g>
+    <path id="mail" fill="none" stroke="#d6ba83" stroke-width="2" d="M63 104q23 8 44-1m-48 9q23 8 50-2m-56 11q24 6 58-3m-52-12v3m12-1v4m15-3v4m14-5v4m-35 6v4m14-2v4m14-4v3"/>
+  </defs>
+  <g>
+    <use href="#fig" color="#376b73"/>
+    <use href="#mail"/>
+    <path fill="#355052" stroke="#463a31" stroke-width="2.5" d="M56 35l9-21L84 8l6-6 7 6 17 9 10 18-25-5-23 7z"/>
+    <path fill="#b69866" d="M113 96q19-9 21 12l-2 14h-7v-8q-6-9-12-6z"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#fig" color="#52634f"/>
+    <path fill="#534a3e" d="m59 31 6-18L84 7l20 5 13 19-25-5-33 12-15-3z"/>
+    <path fill="#e3c790" stroke="#463a31" stroke-width="2.5" d="m108 104 29-12 7 18-30 13zm6 5 23-10"/>
+  </g>
+  <g transform="translate(384)">
+    <use href="#fig" color="#754e58"/>
+    <path fill="#493b38" d="m58 31 9-24 31 2 17 21-27-4-30 11-22-2z"/>
+    <path fill="#d9c294" stroke="#463a31" stroke-width="2.5" d="m102 100 37-5 4 22-36 5zm10 6 21-3m-20 9 21-3"/>
+  </g>
+  <g transform="translate(576)">
+    <use href="#fig" color="#80704e"/>
+    <use href="#mail"/>
+    <path fill="#635637" stroke="#463a31" stroke-width="2.5" d="m54 35 15-19 14-5 7-8 24 16 5 16-21-6-24 10z"/>
+    <path d="m117 111 21 20m-17-7 13-7" fill="none" stroke="#493c30" stroke-width="4"/>
+  </g>
+  <g transform="translate(768)">
+    <use href="#fig" color="#884e3b"/>
+    <use href="#mail"/>
+    <path fill="#6e4435" stroke="#463a31" stroke-width="2.5" d="M56 36l7-20 15-8 13-6 18 9 15 23-25-9-18 13z"/>
+    <path fill="none" stroke="#c9ab73" stroke-width="2.6" d="m62 28 23-12 15-2 14 12m-62 52-12 35"/>
+  </g>
+  <g transform="translate(0 192)">
+    <use href="#fig" color="#80602f"/>
+    <path fill="#4e4030" stroke="#463a31" stroke-width="2.5" d="M52 30h13V7h37l11 22 20 4-28 5-22-8-22 6z"/>
+    <path fill="none" stroke="#d5bd7c" stroke-width="3" d="M72 129q35 7 47-7m-67 18q31 6 66-5"/>
+  </g>
+  <g transform="translate(192 192)">
+    <use href="#fig" color="#794838"/>
+    <use href="#mail"/>
+    <path fill="#584435" stroke="#463a31" stroke-width="2.5" d="m54 37 10-22 20-5 6-6 19 12 13 19-24-5-21 10z"/>
+    <path fill="#bc9266" d="M101 106q17-5 28-3l4 17-27 3z"/>
+  </g>
+  <g transform="translate(384 192)">
+    <use href="#fig" color="#6f5741"/>
+    <use href="#mail"/>
+    <path fill="#4d4435" stroke="#463a31" stroke-width="2.5" d="m57 30 14-19 19-6 20 12 10 15-21-3-25 7z"/>
+    <path d="M118 115l14-19m-19 25 9 5" stroke="#463a31" stroke-width="3"/>
+  </g>
+  <g transform="translate(576 192)">
+    <use href="#fig" color="#586357"/>
+    <use href="#mail"/>
+    <path fill="#50574a" stroke="#463a31" stroke-width="2.5" d="m54 32 14-18L88 4l18 11 16 16-27-2-21 7z"/>
+    <path fill="#af8e5c" stroke="#493c32" stroke-width="2" d="m116 101 15-1 7 22-10 7z"/>
+  </g>
+</svg>
