@@ -23,6 +23,11 @@ MODEL = "speech-2.8-hd"
 VOICE = "Chinese (Mandarin)_Radio_Host"
 RATE = 32000
 PRONUNCIATION = {
+    "濠梁": "(hao2)(liang2)",
+    "符离": "(fu2)(li2)",
+    "贾瑞": "(jia3)(rui4)",
+    "平戎策": "(ping2)(rong2)(ce4)",
+    "鹧鸪天": "(zhe4)(gu1)(tian1)",
     "万俟卨": "(mo4)(qi2)(xie4)",
     "大散关": "(da4)(san4)(guan1)",
     "秦桧": "(qin2)(hui4)",

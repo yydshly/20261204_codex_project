@@ -1891,3 +1891,20 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="yue-cas
   .tour-stage[data-map-layout="yue-case"] .tour-canvas:has(.tour-story-strip[data-step]) .tour-era-rail { display:none; }
 }
 .tour-stage[data-map-layout="yue-case"] .tour-basemap .territory-polity-name[data-polity]:is([data-polity="Great Jin"],[data-polity="Southern Song"],[data-polity="Western Xia"]) { visibility:hidden; }
+
+.tour-stage[data-map-layout="xin-qiji"] [data-faction="song"] { --tour-side:#355e52; }
+.tour-stage[data-map-layout="xin-qiji"] [data-faction="jin"] { --tour-side:#8e503b; }
+.tour-stage[data-map-layout="xin-qiji"] [data-faction="frontier"] { --tour-side:#665b34; }
+.tour-stage[data-map-layout="xin-qiji"] [data-faction="plan"] { --tour-side:#4f4b79; }
+.tour-stage[data-map-layout="xin-qiji"] [data-faction="memory"] { --tour-side:#64526c; }
+.tour-stage[data-map-layout="xin-qiji"] .tour-map-note { max-inline-size:calc(100% - 164px); white-space:normal; }
+.tour-stage[data-map-layout="xin-qiji"] .tour-basemap .territory-polity-name[data-polity]:is([data-polity="Great Jin"],[data-polity="Southern Song"],[data-polity="Western Xia"]) { visibility:hidden; }
+.tour-story-strip[data-kind="xin-qiji-rising"] { --strip-ink:#365d52; }
+.tour-story-strip[data-kind="xin-qiji-crossroads"] { --strip-ink:#7a553a; }
+.tour-story-strip[data-kind="xin-qiji-capture"] { --strip-ink:#81493a; }
+.tour-story-strip[data-kind="xin-qiji-essays"] { --strip-ink:#4f4b79; }
+body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="xin-qiji"] .tour-map-beats { display:none; }
+@media (max-width:600px) {
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="xin-qiji"] .tour-map-guide-line { display:none; }
+  .tour-stage[data-map-layout="xin-qiji"] .tour-canvas:has(.tour-story-strip[data-step]) .tour-era-rail { display:none; }
+}
