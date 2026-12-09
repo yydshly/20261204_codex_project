@@ -79,9 +79,8 @@ function frame({phase,heading,when,area,lead,spoken,bounds=city,view=gateView,ma
   };
 }
 
-export function zhengXiaEpisode() {
-  return [
-    frame({
+export function zhengXiaEpisode({afterDiQing=false}={}) {
+  const fromEstate = frame({
       phase:"opening",heading:"从苏州回到开封，谁在城外找粮？",
       when:"1073—1074年 · 熙宁旱荒",area:"苏州 · 淮河 · 东京开封",
       bounds:corridor,view:fromSuzhou,caption:"苏州至开封 · 地图转场",
@@ -101,7 +100,21 @@ export function zhengXiaEpisode() {
         steer("欠收遇上米价上涨。郑侠还记下有人拆卖木瓦以应付催缴。",[114.84,34.50,2.2],at("粮价又涨得快",20500)),
       ],
       sources:[petition,history],
-    }),
+    });
+  const afterCourt = frame({
+    phase:"opening",heading:"还在汴京，城外有人找粮",
+    when:"1073—1074年 · 熙宁旱荒",area:"东京开封及周边",
+    bounds:region,view:[114.8,34.6,1.32],caption:"1074年 · 汴京与周边",
+    mapPlaces:[capital],lead:"接上狄青篇末的汴京，把视线从朝廷移到城外来寻粮的人。",
+    spoken:[
+      line("上一段在汴京，朝廷让人取来狄青的画像。现在还在这座城。时间往后推几年，我们看一看城外为什么来了那么多找粮的人。","context"),
+      ...fromEstate.spoken.slice(1),
+    ],
+    actions:[light(["kaifeng"]),...fromEstate.actions.slice(4)],
+    sources:fromEstate.sources,
+  });
+  return [
+    afterDiQing ? afterCourt : fromEstate,
     frame({
       phase:"action",heading:"逃荒的人从哪里来？",
       when:"1074年春 · 百姓经由开封逃荒",area:"开封东北来向 · 东京城外",

@@ -35,7 +35,7 @@ import {zhangGuimeiId} from "./zhang-guimei-episode.mjs";
 import {yingxiuId} from "./yingxiu-episode.mjs";
 import {huangDanianId} from "./huang-danian-episode.mjs";
 import {epilogueFrames} from "./epilogue.mjs";
-import {zhengXiaId} from "./zheng-xia-episode.mjs";
+import {zhengXiaEpisode,zhengXiaId} from "./zheng-xia-episode.mjs?v=di-qing-1";
 import {biganHandoff,biganId} from "./bigan-episode.mjs";
 import {wuZixuId} from "./wu-zixu-episode.mjs";
 import {shangYangId} from "./shang-yang-episode.mjs";
@@ -197,7 +197,8 @@ export function buildSpine(library) {
       }[group.story] || [];
       for(const nextStory of nextStories){
         const followup=library.byStory.get(nextStory);
-        add({...followup,kind:"feature",group,dots:nextDots,storyModule:true},followup.frames.map(frame=>frame.shot));
+        const shots=nextStory===zhengXiaId ? zhengXiaEpisode() : followup.frames.map(frame=>frame.shot);
+        add({...followup,kind:"feature",group,dots:nextDots,storyModule:true},shots);
       }
       seen.push(...pins);
     }
