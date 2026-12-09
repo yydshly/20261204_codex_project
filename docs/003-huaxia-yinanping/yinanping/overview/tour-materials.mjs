@@ -11,6 +11,15 @@ const linLetter = {
 
 export const materials = [
   {
+    beat:"huangzhou-cold-food-hand",place:"huangzhou",file:assets+"huangzhou-hanshi-handscroll.webp",
+    title:"苏轼《黄州寒食诗》手迹",buttonText:"查看《寒食诗》手迹",kind:"宋代书迹 · 手卷正文",
+    summary:"诗写于1082年，手卷书写日期未定。书影为苏轼正文，黄庭坚跋见馆藏全卷。图像转存为 WebP。",
+    credit:"苏轼书 · 台北故宫博物院藏 · 公共领域书影",
+    source:"https://commons.wikimedia.org/wiki/File:Su_Shi-_Huangzhou_hanshi_tie.jpg",
+    evidence:"https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=14714",
+    license:"https://creativecommons.org/publicdomain/mark/1.0/",
+  },
+  {
     beat:"dunhuang-mulian-scroll",place:"sanjie",file:assets+"dunhuang-mulian-p2193.webp",
     title:"敦煌写本《目连缘起》P.2193",buttonText:"看《目连缘起》",kind:"敦煌写本 · 页面局部",
     summary:"这件写本卷末有道真的题记。图为正面文字的一段，完整扫描件可在出处中查看。书影缩小并转存为 WebP。",

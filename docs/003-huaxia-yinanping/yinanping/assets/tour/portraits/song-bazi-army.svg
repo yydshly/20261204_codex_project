@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192">
+  <defs>
+    <path id="robe" d="M18 96l8-16 13-10 13-5 14 6 12 10 6 15z" stroke="#3a3227" stroke-width="2"/>
+    <path id="face" d="M43 32q15-10 24 5l1 9 6 7-7 5-2 9-12 3-9-8-5-8z" fill="#e2cba7" stroke="#483a2f" stroke-width="2"/>
+    <path id="officer" d="M38 37l3-11q14-11 26 2l4 10zm2-5-21-3-1 5 23 5m28-6 18-3v5l-17 4z" fill="#363932"/>
+    <path id="vest" d="M34 80l12 16m21-17L56 96m-22-9h30" fill="none" stroke="#d5b889" stroke-width="2"/>
+  </defs>
+  <g>
+    <use href="#robe" fill="#5d493f"/><use href="#face"/>
+    <path d="M34 44q-1-24 18-28 17-3 23 14l4 10-13 4-21-4-4 15z" fill="#464841"/>
+    <path d="M59 17v-7m-16 25 29 2" fill="none" stroke="#9e7850" stroke-width="2"/>
+    <use href="#vest"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#robe" fill="#6c624f"/><use href="#face"/><use href="#officer"/>
+    <path d="M45 74l19 18m10-10-8 12" fill="none" stroke="#ded1b0" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#robe" fill="#426457"/><use href="#face"/><use href="#officer"/>
+    <path d="M65 61l-1 12-9 11-9-9 6-11 8 1z" fill="#827b6b"/>
+    <path d="M33 79l13 10 8 7" fill="none" stroke="#d3c8a2" stroke-width="2"/>
+  </g>
+  <g transform="translate(0 96)">
+    <use href="#robe" fill="#31576a"/><use href="#face"/>
+    <path d="M36 44q-7-22 16-26 17-2 23 18l-5 6-17-4-10 5-4 11z" fill="#34444a"/>
+    <path d="M42 35l30 1m-14-20 4-7" fill="none" stroke="#cbbc98" stroke-width="2"/>
+    <use href="#vest"/>
+  </g>
+  <g transform="translate(96 96)">
+    <use href="#robe" fill="#6d5241"/><use href="#face"/><use href="#officer"/>
+    <path d="M65 61l-5 14-13-7 10-2z" fill="#554432"/>
+    <path d="M38 77l25 19m-8-10 11-9" fill="none" stroke="#e2b98f" stroke-width="2"/>
+  </g>
+  <g transform="translate(192 96)">
+    <use href="#robe" fill="#865542"/><use href="#face"/>
+    <path d="M38 44q-7-13 2-23 7-9 23-4l9 8 1 17-8-7-17 3-7 17z" fill="#403b32"/>
+    <path d="M38 29l27-7m-3 7 8 5" fill="none" stroke="#b68a64" stroke-width="2"/>
+    <use href="#vest"/>
+  </g>
+</svg>

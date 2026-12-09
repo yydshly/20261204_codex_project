@@ -16,16 +16,20 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 13 | 17 | 5 / 5 |
+| 宋辽金元 | 30 | 15 | 15 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 104 | 148 | 35 / 35 |
+| 合计 | 252 | 106 | 146 | 35 / 35 |
 
 ## 本批完成
 
-- [苏轼与王弗 · 密州的一夜](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu) · 接郑侠的开封，区分导览转场和苏轼由杭州调往密州。六幕 MiniMax，从青神、凤翔读墓志，标出京师去世和眉州彭山归葬，再在密州逐句呈现《江城子》的梦境。作词房舍和殡处未详。黄州原有短讲补录旁白，作为接播过渡。[《亡妻王氏墓志铭》](https://www.shidianguji.com/book/HY0645/chapter/1koeuwo5u3rjc) [《江城子》](https://zh.wikisource.org/wiki/江城子_(蘇軾)/乙卯正月二十日夜記夢)
+- [八字军 · 从共城西山到顺昌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army) · 八幕 MiniMax，从黄州回到靖康后的开封和商丘。分示北渡、退入共城西山、乡兵来附、汴京交接、王彦赴扬州及刘锜所部到顺昌。查到姓名的乡兵、守将和有记载的军属、居民一并讲述。西山标区域约位，渡口与各支队伍路线为示意。末尾回看青州，接入李清照的既有短讲。[《宋史·王彦传》](https://zh.wikisource.org/zh-hans/宋史/卷368#王彦) [《宋史·刘锜传》](https://zh.wikisource.org/zh-hans/宋史/卷366#刘锜)
+
+- [苏轼在黄州 · 从乌台诗案到江边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing) · 七幕 MiniMax，沿湖州、开封、黄州讲诗案和贬居。从苏轼的信看日用开支，从《东坡八首》序看马正卿请地和苏轼开荒，再读《寒食诗》与前后《赤壁赋》。定惠院、临皋亭、东坡标区域约位。黄州赤壁和蒲圻—乌林分开标示，后者是赤壁战址的常见地望之一。[《答秦太虚书》](https://www.shidianguji.com/book/HY0645/chapter/1koeuxc71d6oy) [《东坡八首》](https://www.shidianguji.com/mid-page/7525192130739830794) [《寒食诗》书迹](https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=14714)
+
+- [苏轼与王弗 · 密州的一夜](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu) · 接郑侠的开封，区分导览转场和苏轼由杭州调往密州。六幕 MiniMax，从青神、凤翔读墓志，标出京师去世和眉州彭山归葬，再在密州逐句呈现《江城子》的梦境。作词房舍和殡处未详。篇末沿湖州、开封引到黄州。[《亡妻王氏墓志铭》](https://www.shidianguji.com/book/HY0645/chapter/1koeuwo5u3rjc) [《江城子》](https://zh.wikisource.org/wiki/江城子_(蘇軾)/乙卯正月二十日夜記夢)
 
 - [狄青 · 过了昆仑关，出了汴京城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-di-qing) · 从苏州转向邕州，分辨北宋、广源州和交趾。九幕 MiniMax，分别标出邕州两次易手、广州撤围、宾州会兵、昆仑关至归仁铺、官军遣回俘掳者和出判陈州。广源州、归仁铺和行军路线按区域或方向示意。朝廷猜疑和实际任免分别交代，篇末接郑侠。[《宋史·狄青传》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_1029) [《宋史·广源州》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_2258)
 
@@ -185,7 +189,7 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 17 篇</summary>
+<summary>宋辽金元 · 15 篇</summary>
 
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
 - [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
