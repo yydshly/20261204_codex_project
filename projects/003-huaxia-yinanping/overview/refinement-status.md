@@ -15,15 +15,19 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 13 | 13 | 4 / 4 |
+| 隋唐五代 | 26 | 15 | 11 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 88 | 164 | 35 / 35 |
+| 合计 | 252 | 90 | 162 | 35 / 35 |
 
 ## 本批完成
+
+- [南霁云 · 那顿饭吃不下](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun) · 接睢阳篇，从船工出身的南霁云讲到临淮不发兵、廉坦从宁陵出兵、夜里带兵回城。用标识区分燕军围城和唐军的出兵选择，用点阵显示约三千人出发、约一千人入城。韩愈追记、史书异文和南承嗣请刻碑分别呈现。七幕 MiniMax，篇末转入收复两京。[《资治通鉴》卷二百一十九](https://zh.wikisource.org/wiki/資治通鑑/卷219) [韩愈《张中丞传后叙》](https://zh.wikisource.org/wiki/張中丞傳後敘)
+
+- [马嵬之变 · 一场停步，两条路](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei) · 接潼关失守，经长安、咸阳、金城到马嵬。讲咸阳送饭的百姓和郭从谨，分清军士的指控、杨国忠和杨贵妃的结局。马嵬分途后用棕线标玄宗入蜀，蓝线标李亨沿奉天一线北上至灵武。渡口与驿路细部未定。九幕 MiniMax，史书记载与《长恨歌》演绎单独交代，篇末回到睢阳。[《资治通鉴》卷二百一十八](https://zh.wikisource.org/wiki/資治通鑑/卷218) [白居易《长恨歌》](https://zh.wikisource.org/wiki/長恨歌)
 
 - [高仙芝与封常清 · 退到潼关之后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gao-feng-tongguan) · 接草堂篇末的潼关，从安西、北庭讲到两人先后入关中。标出范阳南下、汜水交战、封常清退陕郡、两军退守潼关，以及哥舒翰出关。用文书图分别展示封常清陈情、边令诚奏报和玄宗敕令。补上李承光暂领旧部与哥舒翰接守。九幕 MiniMax，军粮案依史书区分指控、答辩与士卒喊冤。[《旧唐书》卷一百四](https://zh.wikisource.org/wiki/舊唐書/卷104) [《资治通鉴》卷二百一十七](https://zh.wikisource.org/wiki/資治通鑑/卷217)
 
@@ -153,10 +157,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 13 篇</summary>
+<summary>隋唐五代 · 11 篇</summary>
 
-- [马嵬驿门外不肯上路的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei)
-- [席上饭菜已经端来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun)
 - [郭子仪随军收复两京](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-medieval-two-capitals)
 - [元稹把旧文留在白居易手边](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-bai-yuan)
 - [柳宗元惦记刘禹锡的母亲](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-liu-liu-farewell)
