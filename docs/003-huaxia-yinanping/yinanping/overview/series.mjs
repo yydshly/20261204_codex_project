@@ -7,6 +7,8 @@ import {luoyangId,luoyangEpisode} from "./luoyang-episode.mjs";
 import {liYuId,liYuEpisode} from "./li-yu-episode.mjs";
 import {yangYeId,yangYeEpisode} from "./yang-ye-episode.mjs";
 import {chanzhouId,chanzhouEpisode} from "./chanzhou-episode.mjs";
+import {baziEpisode,baziId,baziTitle} from "./bazi-army-episode.mjs?v=1";
+import {huangzhouEpisode,huangzhouId,huangzhouTitle} from "./huangzhou-episode.mjs?v=1";
 import {wangFuEpisode,wangFuId,wangFuTitle} from "./wang-fu-episode.mjs?v=2";
 import {diQingEpisode,diQingId,diQingTitle} from "./di-qing-episode.mjs?v=3";
 import {biShengEpisode,biShengId,biShengTitle} from "./bi-sheng-episode.mjs";
@@ -252,6 +254,8 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===fanEstateId)return fanEstateEpisode({afterBiSheng:true});
   if(story.story_id===diQingId)return diQingEpisode(story.quote);
   if(story.story_id===zhengXiaId)return zhengXiaEpisode({afterDiQing:true});
+  if(story.story_id===baziId)return baziEpisode(story.quote);
+  if(story.story_id===huangzhouId)return huangzhouEpisode();
   if(story.story_id===wangFuId)return wangFuEpisode(story.quote);
   if(story.story_id===zongZeId)return zongZeEpisode(story.quote);
   if(story.story_id===yueWithdrawalId)return yueWithdrawalEpisode();
@@ -388,6 +392,8 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [chaiRongId]:chaiRongTitle,
         [liYuAfterJinlingId]:liYuAfterJinlingTitle,
         [diQingId]:diQingTitle,
+        [baziId]:baziTitle,
+        [huangzhouId]:huangzhouTitle,
         [wangFuId]:wangFuTitle,
         [biShengId]:biShengTitle,
         [yingxiuId]:"汶川地震和映秀救援",[huangDanianId]:"黄大年回到地质宫",

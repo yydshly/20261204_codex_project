@@ -214,7 +214,7 @@
     const tether = svg(mark,"line",{class:"tour-direction-tether"});
     const chip = svg(mark,"g");
     const paper = svg(chip,"rect",{class:"tour-direction-paper",height:23,rx:3});
-    const icon = svg(chip,"path",{class:"tour-direction-icon",d:"M-5 0H6M2 -4L6 0L2 4"});
+    const icon = svg(chip,"path",{class:"tour-direction-icon",d:action.type==="bearing" && action.direction.includes("↔") ? "M-6 0H6M-2 -4L-6 0L-2 4M2 -4L6 0L2 4" : "M-5 0H6M2 -4L6 0L2 4"});
     const text = svg(chip,"text",{class:"tour-direction-text",x:27,y:16});
     text.textContent = action.direction;
     animate(chip,[{opacity:0},{opacity:1}],{duration:350,fill:"backwards"},signal);
@@ -609,6 +609,43 @@
     }};
   }
 
+
+  function huangzhouWork(parent, {mode,lines,note}, signal) {
+    const headings = {
+      snow:"雪堂 · 城东的新住处", rain:"《寒食诗》· 雨里的小屋",
+      hearth:"《寒食诗》· 破灶上的饭", river:"《前赤壁赋》· 七月泛舟",
+      rocks:"《后赤壁赋》· 十月水落", works:"从黄州留下的文字",
+    };
+    const drawings = {
+      snow:["M6 37 48 12 86 37M15 39v39h61V39M33 78V51h27v27","M22 62l5-5 6 5m30 0 5-6 5 6M16 33l11-6m31 1 10 6"],
+      rain:["M7 48l32-22 34 22M15 47v21h49V47M25 69h13V52h18v17","M5 10 0 20m22-14-7 14m35-14-7 14m32-12-7 14m17 15-7 14M3 78q9-6 18 0t18 0t18 0t18 0"],
+      hearth:["M15 52h51v25H15zM29 77V66q12-13 25 0v11M23 34h35l-7 16H30z","M32 29q-8-9 1-16m10 15q6-9-1-16m10 15q9-7 5-13M22 83l9-8m20 8-4-9m10 7 7-9"],
+      river:["M3 52q25-22 46-6 12-15 31-7M17 59q25 5 51 0l-13 11H29zM34 57l7-15h11l8 16","M4 81q9-4 18 0t18 0t18 0t18 0"],
+      rocks:["M2 49l8-18 13 8L41 5l18 23 7 24 17 7M2 74l13-11 12 3 17-11 15 5 12 9 15-1","M72 8a10 10 0 1 0 10 15A13 13 0 0 1 72 8zM3 83h78"],
+      works:["M42 32q-16-14-32-6v44q15-7 32 7 17-14 32-7V26q-16-8-32 6zM42 32v45","M17 37l16 5m-16 5 16 5m-16 5 16 5m18-20 15-5m-15 15 15-5m-15 15 15-5"],
+    };
+    const inset = insetFrame(parent,headings[mode],"huangzhou");
+    const {panel}=inset;
+    panel.dataset.work=mode;
+    panel.setAttribute("role","img");
+    panel.setAttribute("aria-label",[headings[mode],...lines,note].join("。"));
+    const text=svg(panel,"g",{"aria-hidden":"true"});
+    lines.forEach((line,index)=>{
+      svg(text,"text",{x:16,y:63+index*33,class:"tour-huangzhou-work-line"}).textContent=line;
+    });
+    svg(text,"text",{x:16,y:130,class:"tour-huangzhou-work-note"}).textContent=note;
+    const art=svg(panel,"g",{transform:"translate(254 37)",class:"tour-huangzhou-work-art","aria-hidden":"true"});
+    svg(art,"circle",{cx:44,cy:43,r:43});
+    drawings[mode].forEach((d,index)=>svg(art,"path",{d,class:index?"is-detail":"is-figure"}));
+    animate(art,[{opacity:0},{opacity:1}],{duration:660,easing:"ease-out",fill:"backwards"},signal);
+    animate(text,[{opacity:0,translate:"0 3px"},{opacity:1,translate:"0 0"}],{duration:460,easing:"ease-out",fill:"backwards"},signal);
+    return {...inset,position:(_,width,height)=>{
+      const size=Math.min(width<550?326:376,width-24);
+      panel.setAttribute("width",size);
+      panel.setAttribute("height",size*158/360);
+      panel.setAttribute("y",height<340?50:62);
+    }};
+  }
 
   function surveyDemo(parent, step, signal, clock) {
     const titles={
@@ -2298,6 +2335,9 @@
       } else if (action.type === "wang-fu-text") {
         illustration?.panel.remove();
         illustration=wangFuText(points,action,signal);
+      } else if (action.type === "huangzhou-work") {
+        illustration?.panel.remove();
+        illustration=huangzhouWork(points,action,signal);
       } else if (action.type === "movable-type") {
         illustration?.panel.remove();
         illustration=movableTypeDemo(points,action.step,signal);

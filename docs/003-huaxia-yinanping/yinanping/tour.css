@@ -1773,3 +1773,79 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
   .tour-stage[data-map-layout="wang-fu"] .tour-canvas:has(.tour-story-strip[data-kind="wang-fu-record"]) .tour-map-beats { display:none; }
   body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="wang-fu"] .tour-map-guide-line { display:none; }
 }
+
+.tour-stage[data-map-layout="huangzhou"] [data-faction="song"] { --tour-side:#315a50; }
+.tour-stage[data-map-layout="huangzhou"] [data-faction="memory"] { --tour-side:#925634; }
+.tour-stage[data-map-layout="huangzhou"] .tour-scene-route.is-bearing { stroke:#947052; stroke-width:3px; }
+.tour-story-strip[data-kind="huangzhou-expenses"],
+.tour-story-strip[data-kind="huangzhou-fields"] { --strip-ink:#4a6756; }
+.tour-illustration[data-illustration="huangzhou"] { --work-paper:#fff3db; --work-ink:#3a4a41; --work-detail:#855029; }
+.tour-illustration[data-work="rain"], .tour-illustration[data-work="river"], .tour-illustration[data-work="rocks"] {
+  --work-paper:#293d3e;
+  --work-ink:#f6e6c9;
+  --work-detail:#dbc18d;
+}
+.tour-illustration[data-illustration="huangzhou"] .tour-illustration-paper {
+  fill:var(--work-paper);
+  stroke:#9b896a;
+}
+.tour-illustration[data-illustration="huangzhou"] .tour-illustration-title { fill:var(--work-detail); font-size:15px; }
+.tour-huangzhou-work-line { fill:var(--work-ink); font:650 19px 'Noto Serif SC','Songti SC',serif; letter-spacing:.035em; }
+.tour-huangzhou-work-note { fill:var(--work-ink); font-size:12px; }
+.tour-huangzhou-work-art circle { fill:var(--work-detail); opacity:.14; }
+.tour-huangzhou-work-art path { fill:none; stroke:var(--work-ink); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+.tour-huangzhou-work-art .is-detail { stroke:var(--work-detail); stroke-width:1.7; }
+@media (max-width:600px) {
+  .tour-stage[data-map-layout="huangzhou"] #tour-map-note { max-inline-size:calc(100% - 166px); white-space:normal; }
+  .tour-stage[data-map-layout="huangzhou"] .tour-canvas:has(.tour-illustration[data-illustration="huangzhou"]) .tour-era-rail { display:none; }
+  .tour-stage[data-map-layout="huangzhou"] .tour-canvas:has(.tour-story-strip[data-kind^="huangzhou-"]) .tour-map-beats { display:none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="huangzhou"] .tour-map-guide-line { display:none; }
+}
+
+.tour-stage[data-map-layout="huangzhou"]:has(.tour-story-strip,.tour-illustration,[data-feature="upstreamRiver"]) .tour-polity-area {
+  fill-opacity:.26;
+}
+.tour-stage[data-map-layout="huangzhou"] .tour-river-guide { stroke:#376f85; stroke-width:2.7px; }
+.tour-stage[data-map-layout="huangzhou"] .tour-canvas:has(.tour-illustration[data-illustration="huangzhou"]) .tour-map-beats {
+  display:none;
+}
+@media (max-width:600px) {
+  .tour-stage[data-map-layout="huangzhou"] .tour-canvas:has(.tour-scene-route.is-bearing) .tour-era-rail { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tour-illustration[data-work="river"] .tour-huangzhou-work-art .is-figure {
+    animation:tour-huangzhou-water 2.8s ease-in-out 2 alternate;
+  }
+  .tour-illustration[data-work="rain"] .tour-huangzhou-work-art .is-detail,
+  .tour-illustration[data-work="hearth"] .tour-huangzhou-work-art .is-detail {
+    animation:tour-huangzhou-weather 1.8s ease-in-out 3 alternate;
+  }
+}
+@keyframes tour-huangzhou-water {
+  from { transform:translateY(0); }
+  to { transform:translateY(3px); }
+}
+@keyframes tour-huangzhou-weather {
+  from { opacity:.58; transform:translateY(-2px); }
+  to { opacity:1; transform:translateY(1px); }
+}
+
+.tour-stage[data-map-layout="bazi-army"] [data-faction="song"] { --tour-side:#315c50; }
+.tour-stage[data-map-layout="bazi-army"] [data-faction="jin"] { --tour-side:#875138; }
+.tour-stage[data-map-layout="bazi-army"] .tour-river-guide { stroke:#3b6d86; stroke-width:2.7px; }
+.tour-stage[data-map-layout="bazi-army"] .tour-scene-route[data-tone="retreat"] { stroke:#903e38; stroke-width:3.3px; }
+.tour-stage[data-map-layout="bazi-army"] .tour-map-note { max-inline-size:calc(100% - 165px); white-space:normal; }
+.tour-story-strip[data-kind="bazi-pledge"] { --strip-ink:#42635a; }
+@media (max-width:600px) {
+  .tour-stage[data-map-layout="bazi-army"] .tour-canvas:has(.tour-story-strip,.tour-stronghold,[data-feature="ying"]) .tour-map-beats { display:none; }
+  .tour-stage[data-map-layout="bazi-army"] .tour-canvas:has([data-feature="ying"],.tour-scene-route.is-water) .tour-era-rail { display:none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="bazi-army"] .tour-map-guide-line { display:none; }
+}
+
+.tour-stage[data-map-layout="bazi-army"]:has(.tour-stronghold) .tour-city-control[data-city="shunchang"] text {
+  visibility:hidden;
+}
+.tour-stage[data-map-layout="bazi-army"] .tour-stronghold[data-state="hold"] .tour-stronghold-ring {
+  opacity:0;
+  transition:opacity .6s ease;
+}
