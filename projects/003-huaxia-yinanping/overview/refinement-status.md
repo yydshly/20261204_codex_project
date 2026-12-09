@@ -15,15 +15,17 @@
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
-| 隋唐五代 | 26 | 12 | 14 | 4 / 4 |
+| 隋唐五代 | 26 | 13 | 13 | 4 / 4 |
 | 宋辽金元 | 30 | 10 | 20 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 87 | 165 | 35 / 35 |
+| 合计 | 252 | 88 | 164 | 35 / 35 |
 
 ## 本批完成
+
+- [高仙芝与封常清 · 退到潼关之后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gao-feng-tongguan) · 接草堂篇末的潼关，从安西、北庭讲到两人先后入关中。标出范阳南下、汜水交战、封常清退陕郡、两军退守潼关，以及哥舒翰出关。用文书图分别展示封常清陈情、边令诚奏报和玄宗敕令。补上李承光暂领旧部与哥舒翰接守。九幕 MiniMax，军粮案依史书区分指控、答辩与士卒喊冤。[《旧唐书》卷一百四](https://zh.wikisource.org/wiki/舊唐書/卷104) [《资治通鉴》卷二百一十七](https://zh.wikisource.org/wiki/資治通鑑/卷217)
 
 - [杜甫与成都草堂 · 给一家人找个住处](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-du-fu) · 接常山睢阳后的战局，经华州、秦州、同谷与剑门到成都。分开讲王十五司马送来营建费用和严武后来照应。茅屋随原诗依次呈现建屋、风卷茅草、屋漏夜雨，再读原声。晚年顺江出峡、走到湖湘，离蜀与严武去世先后、杜甫去世地点保留异说。九幕 MiniMax。[《杜诗详注》卷九](https://wk.100ke.info/zh-hans/杜詩詳註_(四庫全書本)/卷09) [成都杜甫草堂博物馆](https://www.cddfct.cn/)
 
@@ -151,9 +153,8 @@
 </details>
 
 <details>
-<summary>隋唐五代 · 14 篇</summary>
+<summary>隋唐五代 · 13 篇</summary>
 
-- [潼关军中宣敕时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gao-feng-tongguan)
 - [马嵬驿门外不肯上路的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-mawei)
 - [席上饭菜已经端来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nan-jiyun)
 - [郭子仪随军收复两京](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-medieval-two-capitals)

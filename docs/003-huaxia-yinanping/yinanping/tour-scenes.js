@@ -171,7 +171,7 @@
         "pan-yellow":"tour-pan-yellow-arrow","pan-huai":"tour-pan-huai-arrow","pan-canal":"tour-pan-canal-arrow",
         crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow",
         "poet-li":"tour-poet-li-arrow","poet-du":"tour-poet-du-arrow","poet-gao":"tour-poet-gao-arrow",
-        "poet-yong":"tour-poet-yong-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        "poet-yong":"tour-poet-yong-arrow","tang-move":"tour-tang-move-arrow","tang-retreat":"tour-tang-retreat-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -273,6 +273,7 @@
     star: "M0,-9L2,-2L9,0L2,2L0,9L-2,2L-9,0L-2,-2Z",
     person: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0 M-1,0L-5,5 M-1,0L4,5 M0,-4L5,-1",
     fort: "M-9,6V-3H-6V-7H-2V-3H2V-7H6V-3H9V6ZM-2,6V3A2,2 0 0 1 2,3V6",
+    bridge: "M-10 6h20M-10 0h6m8 0h6M-7 0v6m14-6v6M-2-4l-2 4 3 2-2 4M3-4 1 0l3 2-2 4",
     helmet: "M-8,1C-8,-6 -4,-9 0,-9S8,-6 8,1H-8ZM-7,1V7L-3,9V2M7,1V7L3,9V2M0,-9V-11",
     mask: "M-9,-7Q0,-10 9,-7L8,3Q4,9 0,10Q-4,9 -8,3ZM-6,-3H-2M2,-3H6M0,-3L-1,2H1M-3,5Q0,3 3,5",
     pass: "M-10,5L-5,-5L-1,2L4,-8L10,5 M-1,2V8",
@@ -1940,7 +1941,7 @@
   function render(scene, shot, story, atlas, signal, schedule = () => 0, clock = () => null, steer = () => {}, interaction = {}) {
     ink.append(svgDefs);
     for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow","tour-survivors-arrow","tour-pan-yellow-arrow","tour-pan-huai-arrow","tour-pan-canal-arrow","tour-shu-arrow","tour-civilian-arrow",
-      "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow"]) {
+      "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow","tour-tang-move-arrow","tour-tang-retreat-arrow"]) {
       const arrow = svg(svgDefs, "marker", {
         id, viewBox: "0 0 10 10", refX: 13, refY: 5,
         markerWidth: 4, markerHeight: 4, orient: "auto",

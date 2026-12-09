@@ -24,3 +24,9 @@ export const tangPoetArt = {
   roles:["li-bai","du-fu","gao-shi","editor","relative","governor"],
   caption:"人物图形示意",
 };
+
+export const tangCommandersArt = {
+  src:"assets/tour/portraits/tang-commanders.svg",cellSize:192,columns:5,
+  roles:["gao","feng","bian","li","geshu","emperor","an","cui","huoba"],
+  caption:"唐代人物形制示意",
+};
