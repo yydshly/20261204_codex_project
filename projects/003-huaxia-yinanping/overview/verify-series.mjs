@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-treachery-qin-hui":["opening","action","action","action","action","resolution","aftermath","aftermath"],
   "li-qingzhao-jinshi":["opening","action","action","action","action","action","action","aftermath"],
   "emotion-ed-bazi-army":["opening","action","action","action","action","action","action","aftermath"],
   "su-shi-huangzhou-writing":["opening","action","action","action","action","action","aftermath"],

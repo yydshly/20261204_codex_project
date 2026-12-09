@@ -23,6 +23,10 @@ MODEL = "speech-2.8-hd"
 VOICE = "Chinese (Mandarin)_Radio_Host"
 RATE = 32000
 PRONUNCIATION = {
+    "万俟卨": "(mo4)(qi2)(xie4)",
+    "大散关": "(da4)(san4)(guan1)",
+    "秦桧": "(qin2)(hui4)",
+    "栖霞岭": "(qi1)(xia2)(ling3)",
     "郦食其": "(li4)(yi4)(ji1)",
     "龙且": "(long2)(ju1)",
     "陈豨": "(chen2)(xi1)",

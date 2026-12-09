@@ -7,6 +7,7 @@ import {luoyangId,luoyangEpisode} from "./luoyang-episode.mjs";
 import {liYuId,liYuEpisode} from "./li-yu-episode.mjs";
 import {yangYeId,yangYeEpisode} from "./yang-ye-episode.mjs";
 import {chanzhouId,chanzhouEpisode} from "./chanzhou-episode.mjs";
+import {yueCaseEpisode,yueCaseId,yueCaseTitle} from "./yue-case-episode.mjs?v=2";
 import {liQingzhaoEpisode,liQingzhaoId,liQingzhaoTitle} from "./li-qingzhao-episode.mjs?v=1";
 import {baziEpisode,baziId,baziTitle} from "./bazi-army-episode.mjs?v=1";
 import {huangzhouEpisode,huangzhouId,huangzhouTitle} from "./huangzhou-episode.mjs?v=1";
@@ -260,6 +261,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===huangzhouId)return huangzhouEpisode();
   if(story.story_id===wangFuId)return wangFuEpisode(story.quote);
   if(story.story_id===zongZeId)return zongZeEpisode(story.quote);
+  if(story.story_id===yueCaseId)return yueCaseEpisode();
   if(story.story_id===yueWithdrawalId)return yueWithdrawalEpisode();
   if(story.story_id===diaoyuId)return diaoyuEpisode(story.quote);
   if(story.story_id===yashanId)return yashanEpisode();
@@ -395,6 +397,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [liYuAfterJinlingId]:liYuAfterJinlingTitle,
         [diQingId]:diQingTitle,
         [liQingzhaoId]:liQingzhaoTitle,
+        [yueCaseId]:yueCaseTitle,
         [baziId]:baziTitle,
         [huangzhouId]:huangzhouTitle,
         [wangFuId]:wangFuTitle,

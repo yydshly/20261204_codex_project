@@ -1875,3 +1875,19 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
   body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="jinshi"] .tour-map-guide-line { display:none; }
 }
 body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="jinshi"] .tour-map-beats { display:none; }
+
+.tour-stage[data-map-layout="yue-case"] [data-faction="song"] { --tour-side:#355e52; }
+.tour-stage[data-map-layout="yue-case"] [data-faction="jin"] { --tour-side:#8e503b; }
+.tour-stage[data-map-layout="yue-case"] [data-faction="frontier"] { --tour-side:#665b34; }
+.tour-stage[data-map-layout="yue-case"] [data-faction="memory"] { --tour-side:#64526c; }
+.tour-stage[data-map-layout="yue-case"] .tour-map-note { max-inline-size:calc(100% - 164px); white-space:normal; }
+.tour-story-strip[data-kind="yue-case-allegation"] { --strip-ink:#834c37; }
+.tour-story-strip[data-kind="yue-case-hearing"] { --strip-ink:#355b50; }
+.tour-story-strip[data-kind="yue-case-verdict"] { --strip-ink:#71463e; }
+.tour-story-strip[data-kind="yue-case-restoration"] { --strip-ink:#575477; }
+body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="yue-case"] .tour-map-beats { display:none; }
+@media (max-width:600px) {
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="yue-case"] .tour-map-guide-line { display:none; }
+  .tour-stage[data-map-layout="yue-case"] .tour-canvas:has(.tour-story-strip[data-step]) .tour-era-rail { display:none; }
+}
+.tour-stage[data-map-layout="yue-case"] .tour-basemap .territory-polity-name[data-polity]:is([data-polity="Great Jin"],[data-polity="Southern Song"],[data-polity="Western Xia"]) { visibility:hidden; }
