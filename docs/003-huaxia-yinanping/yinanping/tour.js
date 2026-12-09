@@ -96,6 +96,10 @@
     const next = library.nextStory.get(step.story.story_id);
     if (!next) return;
     const voiced = id => speech.episodeReady(library.byStory.get(id)?.frames);
+    if (ending.listenNext && ending.optionalFollowup === next.story_id &&
+      library.nextStory.get(next.story_id)?.story_id === ending.listenNext && voiced(ending.listenNext)) {
+      return ending.listenNext;
+    }
     if (voiced(next.story_id)) return next.story_id;
     if (ending.listenNext && voiced(ending.listenNext)) {
       const nextRecorded = library.ordered.slice(library.ordered.indexOf(next)).find(story =>
@@ -478,7 +482,7 @@
     const header = node("header", "tour-case-header");
     const context = node("div", "tour-case-context");
     const counter = node("span", "tour-case-count");
-    context.append(node("p", "", chapter.title + " / " + group.theme.title), counter);
+    context.append(node("p", "", chapter.title + " / " + (first.shot.caseContext || group.theme.title)), counter);
     const heading = node("div", "tour-case-heading");
     const title = node("h2", "tour-case-title", first.caseTitle || feature.shortName);
     title.id = first.sheet.id + "-title";
@@ -1865,7 +1869,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=suiyang-relief-1","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=li-yu-after-jinling-1","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
@@ -1927,11 +1931,11 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=ban-chao-return", "json"),
     request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=suiyang-relief-1"), import("./overview/spine.mjs?v=suiyang-relief-1"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=li-yu-after-jinling-1"), import("./overview/spine.mjs?v=hehuang-elders-1"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
     import("./overview/guide-speech.mjs?v=story-continuity"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
-    import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=dachen-episode"),
+    import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=dunhuang-scribes-1"),
     previewMode ? import("./overview/chronology-preview.mjs?v=chronology-modern") : null,
     previewMode ? import("./overview/catalog-layout.mjs") : null,
   ]).then(([definition, stories, catalog, screenplay, data, route, script, visuals, audio, mapCamera, literary, periods, {mapControls},

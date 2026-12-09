@@ -172,7 +172,9 @@
         crossing:"tour-pan-huai-arrow",drift:"tour-pan-yellow-arrow",
         "poet-li":"tour-poet-li-arrow","poet-du":"tour-poet-du-arrow","poet-gao":"tour-poet-gao-arrow",
         "poet-yong":"tour-poet-yong-arrow","tang-move":"tour-tang-move-arrow","tang-retreat":"tour-tang-retreat-arrow",
-        "mawei-south":"tour-mawei-south-arrow","mawei-north":"tour-mawei-north-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        "mawei-south":"tour-mawei-south-arrow","mawei-north":"tour-mawei-north-arrow",
+        "capital-tang":"tour-capital-tang-arrow","capital-allies":"tour-capital-allies-arrow",
+        "capital-yan":"tour-scene-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -285,7 +287,11 @@
     survey: "M-8,5H8M-7,2L-4,-3L0,0L4,-6L8,2M-1,8H1",
     stele: "M-8,8H8M-6,6V-5Q0,-11 6,-5V6ZM-2,-3H2M-2,0H2M-2,3H2",
     book: "M0,-4Q-5,-8 -10,-5V5Q-5,3 0,7Q5,3 10,5V-5Q5,-8 0,-4V7",
+    brush: "M3,-3L8,-9L10,-7L4,-1 M4,-1Q4,4 -7,8Q-8,2 -3,-1L3,-3",
+    patch: "M-8,-8H5L8,-5V7H-8ZM5,-8V-4H8 M-5,-3H1 M-5,0H3 M-5,3H1 M3,3L7,6",
     pen: "M-10 8H9M-7 4L4-8Q7-10 9-7L-3 4L-8 6Z M2-5L5-2",
+    clearing: "M-8 8V-6M-12 0L-8-5L-4 0M-12 4L-8 0L-4 4 M0 8L5 2H10 M3 0L1 4L-1 0Z",
+    rain: "M-10 0H8Q11 0 11-3Q10-6 6-6Q2-11-2-6Q-8-8-9-3Q-13-3-10 0Z M-7 4L-10 9M0 4L-3 9M7 4L4 9",
     custody: "M-8 8V-4Q0-11 8-4V8ZM-4-5V8M0-7V8M4-5V8M-8 2H8",
     shield: "M-7 -8H7V1Q7 6 0 9Q-7 6 -7 1ZM0 -5V5M-3 -1H3",
     grain: "M-4,-6H4L2,-2Q7,0 7,5Q0,9 -7,5Q-7,0 -2,-2ZM-3,-1H3",
@@ -391,16 +397,19 @@
     svg(panel,"rect",{class:"tour-illustration-sea",x:10,y:42,width:340,height:98,rx:3});
     svg(panel,"path",{class:"tour-illustration-land",d:atlas.land,"fill-rule":"evenodd"});
     const endpoints=[places[action.from],places[action.to]];
-    line(panel,endpoints.map(site=>site.coords),{
-      type:"route",tone:action.tone||"dispatch",arc:true,lift:27,compact:true,
-      approximate:true,arrow:true,traveler:action.traveler,travelMs:action.travelMs,
-    },signal,false,clock)(projection);
+    if (action.connect !== false) {
+      line(panel,endpoints.map(site=>site.coords),{
+        type:"route",tone:action.tone||"dispatch",arc:true,lift:27,compact:true,
+        approximate:true,arrow:true,traveler:action.traveler,travelMs:action.travelMs,
+      },signal,false,clock)(projection);
+    }
     for (const site of endpoints) {
       const [x,y]=projection(site.coords);
       svg(panel,"circle",{class:"tour-illustration-pin",cx:x,cy:y,r:3.7});
-      svg(panel,"text",{class:"tour-illustration-label",x,y:y+16,"text-anchor":x>280?"end":"start"}).textContent=site.name;
+      svg(panel,"text",{class:"tour-illustration-label",x,y:y+16,"text-anchor":x>280?"end":"start"}).textContent=
+        action.connect === false ? site.mapName || site.name : site.name;
     }
-    svg(panel,"text",{class:"tour-illustration-caption",x:12,y:151}).textContent="往返方向示意 · 底图 Natural Earth";
+    svg(panel,"text",{class:"tour-illustration-caption",x:12,y:151}).textContent=action.caption || "往返方向示意 · 底图 Natural Earth";
     return inset;
   }
 
@@ -514,13 +523,21 @@
         d:symbols[commander ? "official" : "soldier"],transform:`translate(${x} -9) scale(${commander ? 1.12 : .82})`});
     }
     svg(city,"path",{class:"tour-stronghold-grain",d:symbols.grain,transform:"translate(0 11) scale(.8)"});
+    let approachRoad, approachTrees;
+    if (action.approach) {
+      const approach = svg(group,"g",{class:"tour-stronghold-approach","aria-hidden":"true"});
+      approachRoad = svg(approach,"path",{class:"tour-stronghold-approach-road",pathLength:1,
+        d:"M-81 49L-60 44L-36 52L-17 39L-13 30"});
+      approachTrees = svg(approach,"path",{class:"tour-stronghold-approach-trees",
+        d:"M-64 54V35m-8 11 8-10 8 10m-7 5V38 M-41 57V41m-6 9 6-8 6 8"});
+    }
     const caption = svg(group,"text",{class:"tour-stronghold-caption",x:0,y:75,"text-anchor":"middle"});
     caption.textContent = action.caption || "伊州 · 唐军驻守";
     const overview = (action.layout === "mountain" || walled || layered) && ink.closest(".tour-stage")?.dataset.overview === "true";
     if (overview) caption.style.fontSize = "18px";
     const position = (project,width,height,occupied) => {
       const [x,y] = project(site.coords);
-      const scale = (width >= 600 ? 1.36 : 1) * (overview ? .64 : 1);
+      const scale = (width >= 600 ? 1.36 : action.approach ? .84 : 1) * (overview ? .64 : 1);
       const top = y - (walled || layered ? 52 * scale : 0);
       group.setAttribute("transform",`translate(${x} ${top}) scale(${scale})`);
       tether?.setAttribute("d",`M${x} ${y}V${top+38*scale}`);
@@ -530,6 +547,10 @@
       group.dataset.state = state;
       if (state === "siege" || state === "waterCut") animate(group.firstChild,[{strokeDashoffset:1,opacity:0},{strokeDashoffset:0,opacity:1}],
         {duration:870,fill:"backwards"},signal);
+      if (state === "road-open" && approachRoad) {
+        animate(approachTrees,[{opacity:1},{opacity:.08}],{duration:600,fill:"backwards"},signal);
+        animate(approachRoad,[{strokeDashoffset:1},{strokeDashoffset:0}],{delay:380,duration:1200,fill:"backwards"},signal);
+      }
       caption.textContent = label || {siege:"伊州 · 城外招降",hold:"袁光庭 · 拒降固守",exhausted:"伊州 · 粮尽兵竭",ending:"袁光庭死于伊州"}[state];
     };
     return position;
@@ -1828,6 +1849,9 @@
     let current = -1;
     const position = (_project,available,canvasHeight,occupied,topInset,bottomInset)=>{
       if (current < 0) return;
+      const hidden = available < (config.minWidth ?? 0);
+      strip.style.display = hidden ? "none" : "";
+      if (hidden) return;
       const width = Math.min(350,available-20);
       const left = Math.max(10,(available-width)/2);
       const minTop = Math.max(49,topInset ?? 0);
@@ -1950,7 +1974,7 @@
     ink.append(svgDefs);
     for (const id of ["tour-scene-arrow","tour-march-arrow","tour-return-arrow","tour-survivors-arrow","tour-pan-yellow-arrow","tour-pan-huai-arrow","tour-pan-canal-arrow","tour-shu-arrow","tour-civilian-arrow",
       "tour-poet-li-arrow","tour-poet-du-arrow","tour-poet-gao-arrow","tour-poet-yong-arrow","tour-tang-move-arrow","tour-tang-retreat-arrow",
-      "tour-mawei-south-arrow","tour-mawei-north-arrow"]) {
+      "tour-mawei-south-arrow","tour-mawei-north-arrow","tour-capital-tang-arrow","tour-capital-allies-arrow"]) {
       const arrow = svg(svgDefs, "marker", {
         id, viewBox: "0 0 10 10", refX: 13, refY: 5,
         markerWidth: 4, markerHeight: 4, orient: "auto",
@@ -2193,6 +2217,17 @@
         tally.set(action);
       } else if (action.type === "tally-clear") {
         tally?.clear();
+      } else if (action.type === "battle-direction") {
+        // Display offsets around the documented site show orientation only.
+        const layer = svg(lines,"g",{class:"tour-battle-direction","data-place":action.place});
+        if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
+        const draw = line(layer,action.vectors,{...action,type:"bearing"},signal,false,actionClock);
+        const anchor = scene.places[action.place].coords;
+        updates.push((project,width) => {
+          const [x,y] = project(anchor);
+          const scale = width < 500 ? .69 : 1;
+          draw(([dx,dy]) => [x+dx*scale,y+dy*scale]);
+        });
       } else if (action.type === "actor") {
         const layer = action.until ? svg(points,"g") : points;
         if (action.until) retirements.push({node:layer,at:schedule({cue:action.until,fallback:action.untilAt})});
@@ -2237,10 +2272,11 @@
         shade.hidden = false;
         animate(shade, [{ opacity: 0 }, { opacity: action.opacity }], { duration: 440 }, signal);
       } else if (action.type === "float") {
-        const text = action.voice ? story?.quote?.text : action.text;
+        const spokenQuote = shot.quote ?? story?.quote;
+        const text = action.voice ? spokenQuote?.text : action.text;
         if (!text) return;
         quote.textContent = action.voice ? "「" + text + "」" : text;
-        const attribution=action.attribution || (action.voice && story.quote.by);
+        const attribution=action.attribution || (action.voice && spokenQuote?.by);
         if (attribution) {
           const cite = document.createElement("cite");
           cite.textContent = attribution;

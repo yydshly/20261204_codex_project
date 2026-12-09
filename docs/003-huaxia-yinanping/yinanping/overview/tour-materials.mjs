@@ -11,6 +11,24 @@ const linLetter = {
 
 export const materials = [
   {
+    beat:"dunhuang-mulian-scroll",place:"sanjie",file:assets+"dunhuang-mulian-p2193.webp",
+    title:"敦煌写本《目连缘起》P.2193",buttonText:"看《目连缘起》",kind:"敦煌写本 · 页面局部",
+    summary:"这件写本卷末有道真的题记。图为正面文字的一段，完整扫描件可在出处中查看。书影缩小并转存为 WebP。",
+    credit:"法国国家图书馆藏 · Pelliot chinois 2193 · 公共领域",
+    source:"https://commons.wikimedia.org/wiki/File:Pelliot_chinois_2193_-_btv1b100994326_(02_of_13).jpg",
+    evidence:"https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@2193@WX.Chs.html",
+    license:"https://creativecommons.org/publicdomain/mark/1.0/",
+  },
+  {
+    beat:"cao-wutai-mural",place:"mogao",file:assets+"mogao-cave-61-wutai.webp",
+    title:"莫高窟第61窟《五台山图》",buttonText:"查看《五台山图》",kind:"五代壁画 · 西壁",
+    summary:"壁画位于敦煌，描绘太原经五台山至镇州的地理与沿途生活。原图缩小并转码。",
+    credit:"五代画工姓名不详 · 公共领域",
+    source:"https://commons.wikimedia.org/wiki/File:莫高窟五臺山圖.jpg",
+    evidence:"https://www.dha.ac.cn/info/1425/3588.htm",
+    license:"https://creativecommons.org/publicdomain/mark/1.0/",
+  },
+  {
     beat:"dachen-beach-archive",place:"shore",file:assets+"dachen-evacuation-80-g-654920.webp",
     title:"1955年2月 · 大陈岛岸等船",buttonText:"查看撤离照片",kind:"美国海军档案照片",
     summary:"大陈撤离期间，军民在岛岸等待上船，水边可以看到登陆艇。照片的存档说明没有精确到图上示意的滩头。照片缩小并转码。",

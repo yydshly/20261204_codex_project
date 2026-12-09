@@ -58,6 +58,17 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "guard-medieval-two-capitals":["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-sent-bai-yuan":["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-early-liu-liu-farewell":["opening","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-horizon-zhang-yichao":["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-fl-hehuang-elders":["opening","action","action","action","action","action","action","aftermath","aftermath"],
+  "emotion-fl-cao-yijin":["opening","action","action","action","action","action","aftermath"],
+  "emotion-folk-dunhuang-scribes":["opening","action","action","action","action","action","aftermath","aftermath","aftermath"],
+  "guard-five-jianzhou-945":["opening","action","action","action","action","action","aftermath","aftermath","aftermath"],
+  "civilian-dunhuang-womens-association":["opening","action","action","action","action","action","aftermath"],
+  "emotion-horizon-chai-rong":["opening","action","action","action","action","aftermath","aftermath","aftermath"],
+  "emotion-v4-li-yu":["opening","action","action","action","action","aftermath","aftermath"],
   "emotion-ed-nan-jiyun":["opening","action","action","action","action","aftermath","aftermath"],
   "emotion-v4-mawei":["opening","context","action","action","action","aftermath","aftermath","aftermath","aftermath"],
   "emotion-v4-gao-feng-tongguan":["opening","context","action","action","action","action","action","aftermath","aftermath"],
