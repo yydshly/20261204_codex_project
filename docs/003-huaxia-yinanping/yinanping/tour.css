@@ -1744,3 +1744,32 @@ body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="epilogu
 }
 
 .tour-stage[data-map-layout="di-qing"]:has(.tour-city-control[data-city="guiren"]) .tour-polity-area { fill-opacity: .21; }
+
+.tour-stage[data-map-layout="wang-fu"] [data-faction="song"] { --tour-side:#315a50; }
+.tour-stage[data-map-layout="wang-fu"] [data-faction="memory"] { --tour-side:#744c57; }
+.tour-stage[data-map-layout="wang-fu"] .tour-scene-route.is-bearing { stroke:#79545d; stroke-width:3.2px; }
+.tour-stage[data-map-layout="wang-fu"] .tour-scene-route[data-tone="memory"]:not(.is-bearing) { stroke:#79545d; stroke-width:3.2px; }
+.tour-story-strip[data-kind="wang-fu-record"] { --strip-ink:#744c57; }
+.tour-illustration[data-illustration="wang-fu"] { --poem-text:#f5e6c9; --poem-field:#243839; }
+.tour-illustration[data-wang-fu-mode="poem"] { --poem-text:#554032; --poem-field:#fff4df; }
+.tour-illustration[data-illustration="wang-fu"] .tour-illustration-paper { fill:var(--poem-field); stroke:#a58f6e; stroke-width:1.25; }
+.tour-illustration[data-illustration="wang-fu"] .tour-illustration-title {
+  x:16px;
+  y:25px;
+  fill:var(--poem-text);
+  font-size:14px;
+}
+.tour-wang-fu-line { fill:var(--poem-text); font:650 23px 'Noto Serif SC','Songti SC',serif; letter-spacing:.07em; }
+.tour-wang-fu-note { fill:var(--poem-text); opacity:.83; font-size:12.5px; }
+.tour-wang-fu-window-light { fill:#c6a36e; opacity:.82; }
+.tour-wang-fu-lattice { fill:none; stroke:#263838; stroke-width:3; }
+.tour-wang-fu-person { fill:#274140; stroke:#192b2b; stroke-width:1.2; }
+.tour-wang-fu-moon { fill:#ecd6a0; }
+.tour-wang-fu-hills { fill:#5b7770; }
+.tour-wang-fu-pines { fill:none; stroke:#213a37; stroke-width:2.6; stroke-linecap:round; }
+@media (max-width:560px) {
+  .tour-stage[data-map-layout="wang-fu"] #tour-map-note { max-inline-size:calc(100% - 162px); white-space:normal; }
+  .tour-stage[data-map-layout="wang-fu"] .tour-canvas:has(.tour-illustration[data-illustration="wang-fu"]) .tour-era-rail { display:none; }
+  .tour-stage[data-map-layout="wang-fu"] .tour-canvas:has(.tour-story-strip[data-kind="wang-fu-record"]) .tour-map-beats { display:none; }
+  body:has(#tour-listen[aria-pressed="true"]) .tour-stage[data-map-layout="wang-fu"] .tour-map-guide-line { display:none; }
+}

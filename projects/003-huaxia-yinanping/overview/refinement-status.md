@@ -16,14 +16,16 @@
 | 秦汉 | 29 | 8 | 21 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
-| 宋辽金元 | 30 | 12 | 18 | 5 / 5 |
+| 宋辽金元 | 30 | 13 | 17 | 5 / 5 |
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 103 | 149 | 35 / 35 |
+| 合计 | 252 | 104 | 148 | 35 / 35 |
 
 ## 本批完成
+
+- [苏轼与王弗 · 密州的一夜](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu) · 接郑侠的开封，区分导览转场和苏轼由杭州调往密州。六幕 MiniMax，从青神、凤翔读墓志，标出京师去世和眉州彭山归葬，再在密州逐句呈现《江城子》的梦境。作词房舍和殡处未详。黄州原有短讲补录旁白，作为接播过渡。[《亡妻王氏墓志铭》](https://www.shidianguji.com/book/HY0645/chapter/1koeuwo5u3rjc) [《江城子》](https://zh.wikisource.org/wiki/江城子_(蘇軾)/乙卯正月二十日夜記夢)
 
 - [狄青 · 过了昆仑关，出了汴京城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-di-qing) · 从苏州转向邕州，分辨北宋、广源州和交趾。九幕 MiniMax，分别标出邕州两次易手、广州撤围、宾州会兵、昆仑关至归仁铺、官军遣回俘掳者和出判陈州。广源州、归仁铺和行军路线按区域或方向示意。朝廷猜疑和实际任免分别交代，篇末接郑侠。[《宋史·狄青传》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_1029) [《宋史·广源州》](https://www.shidianguji.com/book/LS0020/chapter/LS0020_2258)
 
@@ -183,9 +185,8 @@
 </details>
 
 <details>
-<summary>宋辽金元 · 18 篇</summary>
+<summary>宋辽金元 · 17 篇</summary>
 
-- [十年后苏轼写窗前那个人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-su-shi-wang-fu)
 - [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
 - [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
 - [李清照与流离中的金石收藏](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=li-qingzhao-jinshi)
