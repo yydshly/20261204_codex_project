@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288">
+  <defs>
+    <path id="robe" d="M12 96q5-22 26-29l9-2 17 2q16 6 22 29z" stroke="#41382e" stroke-width="2"/>
+    <path id="profile" d="M42 34q13-8 25 4l1 10 6 5-6 4-3 10-9 4-10-6-6-13z" fill="#e5cb9d" stroke="#483a2f" stroke-width="2"/>
+    <path id="court-cap" d="M35 41l3-15q12-10 29 0l5 13zM18 30l21 2v5l-21-2zm49 1 20-4 2 5-21 5z" fill="#3e3c36"/>
+    <path id="helmet" d="M35 45q-1-24 18-26 16-2 23 22l-9 4-7-5-10 3-7 14z" fill="#464841" stroke="#383531" stroke-width="1.6"/>
+    <path id="mail" d="M31 80l12 15m22-16-9 16M32 86h33" fill="none" stroke="#c5a97b" stroke-width="2"/>
+    <path id="beard" d="M68 59l-1 9-8 12-9-7 2-9 9 1z" fill="#646257"/>
+    <path id="collar" d="M36 70l17 20 13-19" fill="none" stroke="#d4b784" stroke-width="2.5"/>
+    <path id="tablet" d="M29 95l2-16 8 1-1 15z" fill="#dcbd85" stroke="#4e4738" stroke-width="1.2"/>
+  </defs>
+  <g>
+    <use href="#robe" fill="#465e59"/><use href="#profile"/><use href="#helmet"/>
+    <path d="M38 40l33-3m-15-19 1-11" fill="none" stroke="#ad784b" stroke-width="3"/><use href="#mail"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#robe" fill="#926249"/><use href="#profile"/><use href="#helmet"/>
+    <path d="M49 22l3-11 12 4-7 6M38 41l30-2" fill="#9f643e" stroke="#aa7950" stroke-width="1.5"/><use href="#mail"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#robe" fill="#4b6474"/><use href="#profile"/><use href="#helmet"/>
+    <path d="M66 61l-3 10-11-4m-13-27 31-3M36 47l-2 13" fill="none" stroke="#76604b" stroke-width="3"/><use href="#mail"/>
+  </g>
+  <g transform="translate(0 96)">
+    <use href="#robe" fill="#43685d"/><use href="#profile"/><use href="#court-cap"/><use href="#collar"/><use href="#tablet"/>
+  </g>
+  <g transform="translate(96 96)">
+    <use href="#robe" fill="#76514b"/><use href="#profile"/><use href="#court-cap"/><use href="#beard"/><use href="#collar"/>
+  </g>
+  <g transform="translate(192 96)">
+    <use href="#robe" fill="#60516c"/><use href="#profile"/><use href="#court-cap"/>
+    <path d="M38 39q9-16 27-14M65 63l-7 9-7-7" fill="none" stroke="#716050" stroke-width="2"/><use href="#tablet"/>
+  </g>
+  <g transform="translate(0 192)">
+    <use href="#robe" fill="#685e42"/><use href="#profile"/><use href="#helmet"/><use href="#beard"/><use href="#mail"/>
+    <path d="M55 19q-4-10 7-13l-2 11" fill="#ac8050"/>
+  </g>
+  <g transform="translate(96 192)">
+    <use href="#robe" fill="#944f43"/><use href="#profile"/><use href="#court-cap"/><use href="#collar"/>
+    <path d="M40 33l29-1M28 89h42" fill="none" stroke="#ba8b5b" stroke-width="2"/>
+  </g>
+  <g transform="translate(192 192)">
+    <use href="#robe" fill="#566953"/><use href="#profile"/><use href="#court-cap"/><use href="#beard"/><use href="#tablet"/>
+    <path d="M37 75l21 19m12-17-9 17" fill="none" stroke="#9f8c60" stroke-width="2"/>
+  </g>
+</svg>

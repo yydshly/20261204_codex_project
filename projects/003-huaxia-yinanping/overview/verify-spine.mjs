@@ -2726,6 +2726,41 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
 
+{
+  const id="emotion-treachery-qin-hui";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,8);
+  const [opening,recall,accusation,hearing,question,verdict,pleas,restoration]=frames.map(({shot})=>shot);
+  assert.deepEqual([opening.map,opening.next_map],["linan-stabilized","huai"]);
+  assert(opening.actions.some(a=>a.place==="huai"&&a.label.includes("淮河中流")));
+  assert(opening.actions.some(a=>a.place==="dasanguan"&&a.label.includes("大散关")));
+  assert.deepEqual(recall.actions.find(a=>a.type==="route").paths,[["ezhou","linan"]]);
+  assert.deepEqual(accusation.actions.find(a=>a.type==="route").paths,[["zhenjiang","linan"]]);
+  assert(accusation.spoken.some(line=>line.text.includes("这是指控")));
+  assert.deepEqual(hearing.actions.filter(a=>a.type==="character").map(a=>a.name),["何铸","万俟卨"]);
+  assert(hearing.actions.some(a=>a.type==="story-strip"&&a.cue==="没找到旁证"));
+  assert.equal(question.actions.find(a=>a.type==="float").cue,question.quote.text);
+  assert(question.spoken.some(line=>line.text.includes("另看案牍")));
+  assert.deepEqual(verdict.storyStrip.steps.map(a=>a.name),["岳飞","岳云","张宪"]);
+  assert.deepEqual(pleas.actions.find(a=>a.type==="route").paths,[["linan","guangnan"]]);
+  assert(pleas.spoken.some(line=>line.text.includes("程宏图")));
+  assert.deepEqual(restoration.storyStrip.steps.map(a=>a.name),["1162年","1165年","今日岳王庙"]);
+  assert(restoration.actions.some(a=>a.type==="city-control"&&a.place==="tomb"));
+  assert(restoration.spoken.some(line=>line.text.includes("张敌万")));
+  assert.equal(restoration.relatedStories[0].id,"emotion-hero-xin-qiji");
+  for (const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for (const action of shot.actions) {
+      assert([...(action.paths||[]).flat(),...(action.place?[action.place]:[])].every(place=>actionPlaceExists(shot,action,place)));
+      if(action.cue)assert(voice.cues.some(({text})=>text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role));
+    }
+  }
+  assert.match(load(opening.characterArt.src),/<svg\b/u);
+}
+
 const zhengMain=spine.units[fanGroup.handoff.index+1];
 const zhengBranch=storyBranch(library,spine,zhengXiaId).frames;
 assert.equal(zhengMain.key,zhengXiaId);
