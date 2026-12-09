@@ -11,6 +11,15 @@ const linLetter = {
 
 export const materials = [
   {
+    beat:"jinshi-museum-edition",place:"linan",file:assets+"jinshi-weifang-edition.webp",
+    title:"《金石录》馆藏书影",buttonText:"看《金石录》书影",kind:"潍坊市博物馆藏本外观",
+    summary:"图为潍坊市博物馆收藏的一部《金石录》的外观，照片未注明该本版刻年代。南宋龙舒郡斋刻本的存世情况见国家图书馆版本说明。照片缩小并转存为 WebP。",
+    credit:"Ngguls 摄 · CC0 1.0",
+    source:"https://commons.wikimedia.org/wiki/File:金石录书影.jpg",
+    evidence:"https://www.nlc.cn/migrated/www.nlc.cn/newhxjy/wjsy/wjls/wjqcsy/wjd28q/d28qtzdt/201011/P020101124400116511323.pdf#page=1",
+    license:"https://creativecommons.org/publicdomain/zero/1.0/",
+  },
+  {
     beat:"huangzhou-cold-food-hand",place:"huangzhou",file:assets+"huangzhou-hanshi-handscroll.webp",
     title:"苏轼《黄州寒食诗》手迹",buttonText:"查看《寒食诗》手迹",kind:"宋代书迹 · 手卷正文",
     summary:"诗写于1082年，手卷书写日期未定。书影为苏轼正文，黄庭坚跋见馆藏全卷。图像转存为 WebP。",

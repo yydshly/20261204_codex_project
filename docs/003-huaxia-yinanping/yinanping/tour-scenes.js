@@ -647,6 +647,51 @@
     }};
   }
 
+  function jinshiFolio(parent, state, signal) {
+    const cards={
+      books:["青州 · 留下","大而重的印本","先减去不便装运的书","book"],
+      paintings:["青州 · 留下","多幅的画","最后又舍去寻常的画","scroll"],
+      bronzes:["青州 · 留下","无铭文的古器","随后也减去沉重的器物","ding"],
+      carts:["青州 · 载走","十五车书","十五车是书，另有挑出的画与古器","cart"],
+      rooms:["青州 · 待运","十余间屋的书物","锁在青州旧宅，原拟次年再搬","house"],
+      fire:["青州 · 失散","旧宅毁于兵火","这一批书物留在青州","fire"],
+      priorities:["池阳 · 临别交代","先舍行装和衣被","再舍书画、古器，宗器随身","chest"],
+      bedside:["浙东 · 仍在手中","床下的几只竹箱","李清照自己开合，藏着书画砚墨","chest"],
+      stolen:["会稽 · 失窃","五只竹箱","据后序，夜里有人凿墙搬走","boxes"],
+      recovered:["会稽 · 悬赏","十八轴","邻人送来的卷轴，以轴计数","scroll"],
+      fragments:["会稽 · 所剩","不成套的书册","书册和少数书帖仍被珍存","book"],
+      catalog:["《金石录》· 第一部分","十卷目录","按年代编排所见金石","catalog"],
+      annotations:["《金石录》· 第二部分","二十卷题跋","考订铜器铭文、碑刻与史事","stele"],
+      afterword:["李清照 · 写下后序","翻书如见故人","写共同校书，也写乱中聚散","pen"],
+    };
+    const figures={
+      scroll:"M4 25H58Q67 25 67 33v29Q67 71 58 71H4Q-1 71 0 65V34Q0 25 4 25Zm10 13h35m-35 10h24m-24 10h40M4 24v48m60-48v48",
+      fire:"M3 66l16-15 15 15m-26-2v12h24V64M44 70q-20-14 0-36q-1 15 8 17q8-11 5-24q24 22 15 36q-8 16-28 7z",
+      boxes:"M0 33h21v14H0zM27 33h21v14H27zM54 33h21v14H54zM13 55h21v14H13zM41 55h21v14H41z",
+      catalog:"M4 24h62v48H4zm11 10h43m-43 9h43m-43 9h43m-43 9h43m-44-36v46",
+    };
+    const [title, headline, note, icon]=cards[state];
+    const inset=insetFrame(parent,title,"jinshi");
+    const {panel}=inset;
+    panel.dataset.folio=state;
+    panel.setAttribute("role","img");
+    panel.setAttribute("aria-label",[title,headline,note].join("。"));
+    svg(panel,"path",{d:"M14 36H345M14 118H345",class:"tour-jinshi-rule"});
+    svg(panel,"text",{x:16,y:88,class:"tour-jinshi-headline"}).textContent=headline;
+    svg(panel,"text",{x:16,y:139,class:"tour-jinshi-detail"}).textContent=note;
+    const art=svg(panel,"g",{class:"tour-jinshi-art","aria-hidden":"true",transform:"translate(254 42)"});
+    svg(art,"rect",{width:85,height:69,rx:4});
+    svg(art,"path",{d:figures[icon] || symbols[icon],
+      transform:figures[icon] ? "translate(9 -11) scale(.87)" : "translate(43 35) scale(2.55)"});
+    animate(art,[{opacity:0},{opacity:1}],{duration:560,easing:"ease-out",fill:"backwards"},signal);
+    return {...inset,position:(_,width,height)=>{
+      const size=Math.min(width<550 ? 322 : 372,width-24);
+      panel.setAttribute("width",size);
+      panel.setAttribute("height",size*158/360);
+      panel.setAttribute("y",height<340 ? 50 : 65);
+    }};
+  }
+
   function surveyDemo(parent, step, signal, clock) {
     const titles={
       carry:"飞行平台 · 搭载观测仪器",
@@ -2338,6 +2383,9 @@
       } else if (action.type === "huangzhou-work") {
         illustration?.panel.remove();
         illustration=huangzhouWork(points,action,signal);
+      } else if (action.type === "jinshi-folio") {
+        illustration?.panel.remove();
+        illustration=action.state==="close" ? null : jinshiFolio(points,action.state,signal);
       } else if (action.type === "movable-type") {
         illustration?.panel.remove();
         illustration=movableTypeDemo(points,action.step,signal);
