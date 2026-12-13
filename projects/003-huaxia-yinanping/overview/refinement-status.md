@@ -13,7 +13,7 @@
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
-| 秦汉 | 29 | 8 | 21 | 3 / 3 |
+| 秦汉 | 29 | 9 | 20 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
 | 宋辽金元 | 30 | 18 | 12 | 5 / 5 |
@@ -21,9 +21,11 @@
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 31 | 0 | 4 / 4 |
-| 合计 | 252 | 134 | 118 | 35 / 35 |
+| 合计 | 252 | 135 | 117 | 35 / 35 |
 
 ## 本批完成
+
+- [贾谊与宣室召见 · 从长沙回到长安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-jia-yi) · 七幕 MiniMax。接韩信，沿洛阳、长安、临湘和梁国讲举荐、外任、奉召、宣室前席及后续议政。地图示往返方向，湘江渡口和宣室坐席不作确址；李商隐诗与汉代史传分开。韩信篇末重录过渡句。 [《史记·屈原贾生列传》](https://zh.wikisource.org/zh-hans/史記三家注/卷084) [《汉书·贾谊传》](https://zh.wikisource.org/zh-hans/漢書/卷048)
 
 - [孙志刚 · 从广州街头到一份新办法](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-sun-zhigang-2003) · 八幕 MiniMax。从杭州转场，回看武汉、深圳与广州，按黄村街派出所、区待遣所、市中转站和江村救治站显示转送顺序。两个中间机构只入流程图，黄村、江村按区域约位。分开讲家属带材料追问、记者查访、两类案件判决与旧办法废止，篇末转到华坪。 [《南方都市报》原报道](https://news.sina.com.cn/c/2003-04-25/104099767s.shtml) [王雷采访手记](https://news.sina.com.cn/c/2003-12-22/14192438967.shtml) [新华社终审报道](https://news.sina.com.cn/c/2003-06-28/0906283735s.shtml) [国务院令第381号](https://www.shanghai.gov.cn/nw10539/20200813/0001-10539_714.html)
 
@@ -169,9 +171,8 @@
 下列篇目已有导览位置，按时代和记录的年份排列。
 
 <details>
-<summary>秦汉 · 21 篇</summary>
+<summary>秦汉 · 20 篇</summary>
 
-- [文帝在宣室挪近坐席](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-jia-yi)
 - [缇萦随父到了长安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-tiying-petition)
 - [文帝在营门外勒住马](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhou-yafu)
 - [朝廷采纳了晁错的削藩意见](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-chao-cuo)

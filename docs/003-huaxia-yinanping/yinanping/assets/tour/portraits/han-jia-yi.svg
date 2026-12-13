@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192">
+  <defs>
+    <circle id="ring" cx="48" cy="48" r="41" fill="#eae4d1" stroke="#a19677" stroke-width="2"/>
+    <path id="robe" d="M17 79q4-17 21-23h20q17 7 21 23Z" fill="currentColor"/>
+    <path id="face" d="M35 34q2-12 14-12t13 12v12q-2 13-13 14-11-1-14-14Z" fill="#ceae84"/>
+    <path id="lapel" d="m34 57 15 12 13-12m-13 12 1 10" fill="none" stroke="#e7d3ad" stroke-width="1.8"/>
+    <path id="plain" d="M33 32l2-10 11-5 11 2 6 10-14-3-15 8Z" fill="currentColor"/>
+    <path id="court" d="M33 31l4-14h20l7 13-14-3-17 7Z" fill="currentColor"/>
+  </defs>
+  <g><use href="#ring"/><use href="#robe" color="#557970"/><use href="#face"/><use href="#plain" color="#393f3a"/><use href="#lapel"/></g>
+  <g transform="translate(96)"><use href="#ring"/><use href="#robe" color="#834e43"/><use href="#face"/>
+    <path d="M30 24l7-9h28l5 8H31Zm8 0v10m6-10v13m8-13v13m8-13v10" stroke="#54423c" stroke-width="2" fill="#54423c"/>
+    <use href="#lapel"/></g>
+  <g transform="translate(192)"><use href="#ring"/><use href="#robe" color="#7c7555"/><use href="#face"/>
+    <use href="#court" color="#414944"/><path d="M45 56l5 9 6-11" fill="#4d514b"/><use href="#lapel"/></g>
+  <g transform="translate(0 96)"><use href="#ring"/><use href="#robe" color="#655963"/><use href="#face"/>
+    <use href="#court" color="#3e4441"/><path d="M43 55l7 10 6-10" fill="#4e483f"/><use href="#lapel"/></g>
+  <g transform="translate(96 96)"><use href="#ring"/><use href="#robe" color="#8f6952"/><use href="#face"/>
+    <use href="#court" color="#574a40"/><path d="M45 56l4 10 6-9" fill="#5d5046"/><use href="#lapel"/></g>
+  <g transform="translate(192 96)"><use href="#ring"/><use href="#robe" color="#7b674e"/><use href="#face"/><use href="#plain" color="#4f5242"/><use href="#lapel"/></g>
+</svg>

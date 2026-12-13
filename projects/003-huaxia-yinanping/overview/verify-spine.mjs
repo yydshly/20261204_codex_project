@@ -200,6 +200,53 @@ const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>sectio
   assert.equal(episodeAudio.shots.get(voiceKey(nextId,0)).start,prior.start+prior.length);
 }
 
+{
+  const id="emotion-exp-jia-yi";
+  const previousId="emotion-v4-han-xin";
+  const nextId="emotion-early-tiying-petition";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,departure,xiang,returning,meeting,outcome,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.byStory.get(previousId).frames.at(-1).shot.listenNext,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.deepEqual(departure.actions.find(action=>action.type==="route").paths[0],["changan","linxiang"]);
+  assert.deepEqual(returning.actions.find(action=>action.type==="route").paths[0],["linxiang","changan"]);
+  assert.equal(places.xiang.precision,"region");
+  assert.match(places.xiang.description,/只指湘江/);
+  assert.equal(places.weiyang.precision,"region");
+  assert(xiang.actions.some(action=>action.state==="xiang"&&action.place==="xiang"));
+  assert(meeting.actions.some(action=>action.state==="seats"&&action.cue==="文帝把自己的坐席往前挪"));
+  assert(meeting.actions.some(action=>action.state==="poem"&&action.cue==="唐代李商隐后来写"));
+  assert.equal(outcome.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-jia-yi-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  assert(prior.cues.some(cue=>cue.text.includes("先听洛阳来的贾谊")));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="jia-yi-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourJiaYiStage.cards));
+}
+
 const preQin = spine.units.find(unit=>unit.key==="pre-qin").frames[0].shot;
 assert.equal(preQin.showStoryMarkers,false);
 assert.deepEqual(preQin.mapStages.map(stage=>stage.beat),["late-shang","eastern-zhou","warring"]);
