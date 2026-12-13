@@ -572,6 +572,7 @@
     "huang-xuhua-visual":["huang-xuhua",window.tourHuangXuhuaStage.cards,window.tourHuangXuhuaStage.draw],
     "nan-rendong-visual":["nan-rendong",window.tourNanRendongStage.cards,window.tourNanRendongStage.draw],
     "wang-wei-visual":["wang-wei",window.tourWangWeiStage.cards,window.tourWangWeiStage.draw],
+    "jia-yi-visual":["jia-yi",window.tourJiaYiStage.cards,window.tourJiaYiStage.draw],
     "sun-zhigang-visual":["sun-zhigang",window.tourSunZhigangStage.cards,window.tourSunZhigangStage.draw],
   };
 
@@ -1617,7 +1618,7 @@
         const pairedReports=geCheng && ["sun","cao","dispersal"].includes(state);
         const courtFull=compactCourt && parent.closest(".tour-stage")?.dataset.overview==="true";
         const narrowApproaches=theme==="chongzhen" && state==="missing";
-        const compactPanel = theme==="liang-city" || theme==="shangganling" || theme==="tang-feifan" || theme==="duguima" || theme==="canal-forest" || theme==="yu-min" || theme==="jiao-yulou" || theme==="yu-you-ren" || theme==="yuan-longping" || theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" ? 265 : theme==="yang-qiu" ? 280 : theme==="taierzhuang" || theme==="nanqiao" || theme==="jingyu" || theme==="zizhong" || theme==="langya" || theme==="henan-famine" || theme==="zuo-quan" || theme==="jizhong" || theme==="dai-anlan" || theme==="chang-shuhong" || theme==="wen-yiduo" || theme==="liu-hulan" || theme==="dong-cart" || theme==="jiang-letter" || theme==="abing-record" || theme==="qian-letter" || theme==="tomb-keepers" ? 267 : narrowApproaches ? 242 : haiCareer || courtFull || pairedReports ? 248 : taizhouRoute ? 263 : gallery ? 300 :
+        const compactPanel = theme==="liang-city" || theme==="shangganling" || theme==="tang-feifan" || theme==="duguima" || theme==="canal-forest" || theme==="yu-min" || theme==="jiao-yulou" || theme==="yu-you-ren" || theme==="yuan-longping" || theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi" ? 265 : theme==="yang-qiu" ? 280 : theme==="taierzhuang" || theme==="nanqiao" || theme==="jingyu" || theme==="zizhong" || theme==="langya" || theme==="henan-famine" || theme==="zuo-quan" || theme==="jizhong" || theme==="dai-anlan" || theme==="chang-shuhong" || theme==="wen-yiduo" || theme==="liu-hulan" || theme==="dong-cart" || theme==="jiang-letter" || theme==="abing-record" || theme==="qian-letter" || theme==="tomb-keepers" ? 267 : narrowApproaches ? 242 : haiCareer || courtFull || pairedReports ? 248 : taizhouRoute ? 263 : gallery ? 300 :
           stableLayout || /^(bayan|zheng-sixiao|xie-fangde|dou-e|deng-letter)$/.test(theme) ? 284 : 326;
         const panelLimit=width<480 ? compactPanel : taizhouRoute ? 320 : xiangji || taizhou ? 390 : 350;
         const size=Math.min(width-20,panelLimit,Math.max(188,(height-160)*2.6));
@@ -1650,7 +1651,7 @@
             }
           }
         }
-        if ((theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang") && width<480 && protectedPins.length) {
+        if ((theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi") && width<480 && protectedPins.length) {
           const w=Math.min(size,188);
           const h=w*panelHeight/340;
           const limit=width-w-10;

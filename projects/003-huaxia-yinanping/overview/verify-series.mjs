@@ -58,6 +58,7 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-exp-jia-yi":["opening","action","action","action","action","resolution","aftermath"],
   "emotion-modern-sun-zhigang-2003":["opening","action","action","action","action","resolution","aftermath","aftermath"],
   "emotion-modern-wang-wei":["opening","action","action","resolution","aftermath","aftermath","aftermath"],
   "emotion-exp-nan-rendong":["opening","opening","action","action","resolution","aftermath","aftermath"],

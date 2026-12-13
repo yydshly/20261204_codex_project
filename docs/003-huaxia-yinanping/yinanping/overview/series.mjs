@@ -89,7 +89,8 @@ import {dazeEpisode,dazeId,dazeStory,dazeTitle} from "./dazexiang-episode.mjs";
 import {chuHanEpisode,chuHanId,chuHanTitle} from "./chu-han-episode.mjs?v=wujiang";
 import {wujiangEpisode,wujiangId,wujiangTitle} from "./wujiang-episode.mjs";
 import {tianHengEpisode,tianHengId,tianHengTitle} from "./tian-heng-episode.mjs?v=han-xin";
-import {hanXinEpisode,hanXinId,hanXinTitle} from "./han-xin-episode.mjs";
+import {hanXinEpisode,hanXinId,hanXinTitle} from "./han-xin-episode.mjs?v=jia-yi-2";
+import {jiaYiEpisode,jiaYiId,jiaYiTitle} from "./jia-yi-episode.mjs?v=2";
 import {changshanId,suiyangId,changshanEpisode,suiyangEpisode} from "./anshi-cities-episode.mjs";
 import {xuanzangId,xuanzangEpisode} from "./xuanzang-episode.mjs";
 import {liuYuId,liuYuEpisode} from "./liu-yu-episode.mjs";
@@ -236,6 +237,7 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===wujiangId)return wujiangEpisode(story.quote);
   if(story.story_id===tianHengId)return tianHengEpisode(story.quote);
   if(story.story_id===hanXinId)return hanXinEpisode(story.quote);
+  if(story.story_id===jiaYiId)return jiaYiEpisode(story.quote);
   if(story.story_id===suWuLiLingId)return suWuLiLingEpisode();
   if(story.story_id===gengGongId)return gengGongEpisode();
   if(story.story_id===jiKangId)return jiKangEpisode(story.quote);
@@ -426,7 +428,7 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [boyiId]:boyiTitle,[zhaoWangId]:zhaoWangTitle,[yuDingId]:yuDingTitle,[shaoGongId]:shaoGongTitle,
         [xianGaoId]:xianGaoTitle,[zhaoOrphanId]:zhaoOrphanTitle,[qiLiangWifeId]:qiLiangWifeTitle,[confuciusId]:confuciusTitle,
         [yurangId]:yurangTitle,[liyeId]:liyeTitle,[shaqiuId]:shaqiuTitle,[dazeId]:dazeTitle,
-        [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,[tianHengId]:tianHengTitle,[hanXinId]:hanXinTitle,
+        [chuHanId]:chuHanTitle,[wujiangId]:wujiangTitle,[tianHengId]:tianHengTitle,[hanXinId]:hanXinTitle,[jiaYiId]:jiaYiTitle,
         [jianglingId]:jianglingTitle,[caoZhiId]:caoZhiTitle,[wuzhangId]:wuzhangTitle,[caoMaoId]:caoMaoTitle,[shuSuccessorsId]:shuSuccessorsTitle,[jiangWeiId]:jiangWeiTitle,[yuGunId]:yuGunTitle,[liuKunId]:liuKunTitle,[feishuiId]:feishuiTitle,[taoId]:taoTitle,[tanId]:tanTitle,[mulanId]:mulanTitle,[huluId]:huluTitle,[lanlingId]:lanlingTitle,
         [wangBoId]:wangBoTitle,
         [tianbaoReportsId]:tianbaoReportsTitle,

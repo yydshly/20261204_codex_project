@@ -261,10 +261,12 @@ export function hanXinEpisode(quote) {
       when:"前196年及后世 · 史书和案情",area:"长安 · 代地 · 比对史传",sites:["palace","dai"],
       opening:"放回全局，看代地确有叛乱，再看长安城里留下了哪些记载。",
       caption:"史书记事与后世考辨 · 不绘未知密谋路径",
+      listenNext:"emotion-exp-jia-yi",
       spoken:[
         say("《史记》的本纪直接把这件事记为韩信谋反。本传和后来的《汉书》又写了密谋与告发。刘邦从前线回来，得知韩信已死，传记说他又高兴又怜惜。","memory"),
         say("陈豨在代地起兵，韩信和族人被处置，这些事都有记载。至于韩信实际有没有参与密谋，今天能见到的是史书转述，没有案卷可复核，有研究据此提出疑问。","memory"),
         say("班固把韩信和彭越、英布等人放在同一篇列传。回看开场那张地图，一些曾跟刘邦打天下的人，在天下打定以后，已经换了位置。","resolution"),
+        say("接过一些封国的是刘家的亲族。到了文帝时，有人开始担心，几个大封国会不会越来越难管。下一篇，先听洛阳来的贾谊怎样说。","question"),
       ],
       actions:[
         point("记为韩信谋反","palace"),
@@ -273,6 +275,7 @@ export function hanXinEpisode(quote) {
         tag("陈豨在代地起兵","dai","soldier","代地 · 陈豨确有起兵记录","《高祖本纪》另记战事","army","代地","陈豨起兵"),
         tag("没有案卷可复核","palace","book","长安 · 韩信共谋仍有讨论","现存传记无法独立复核细节","memory","长乐宫案","谋反有异说"),
       ],
+      relatedStories:[link("emotion-exp-jia-yi","贾谊与宣室召见"),link("emotion-horizon-chao-cuo","晁错与七国之乱")],
       sources:[biography,annals,han,inquiry],
     },
   ],{eraLabel:"西汉初年",shortLabels:true});
