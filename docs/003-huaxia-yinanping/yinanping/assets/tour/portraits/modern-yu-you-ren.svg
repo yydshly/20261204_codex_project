@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 96">
+  <defs>
+    <g id="ground"><rect width="96" height="96" fill="#e8dec5"/><path d="M0 78Q29 60 59 72T96 65V96H0Z" fill="#cfd4bd"/></g>
+    <path id="face" d="M27 43Q25 30 37 24Q52 16 65 30L68 41L76 49L69 53L68 59Q63 66 54 64L51 75L39 71L41 63Q30 58 27 43Z"/>
+    <path id="body" d="M12 96V90Q18 77 39 70L55 73Q76 77 85 96Z"/>
+  </defs>
+  <g stroke="#4f4839" stroke-width="1.35" stroke-linejoin="round">
+    <use href="#ground" stroke="none"/>
+    <use href="#body" fill="#65584c"/>
+    <use href="#face" fill="#be9b75"/>
+    <path d="M21 41Q18 30 27 20Q49 9 63 21L72 35L63 35L44 30L32 38L28 48Z" fill="#403a34"/>
+    <path d="M35 74l14 12 13-9m-13 10v9" fill="none" stroke="#b59d78"/>
+  </g>
+  <g transform="translate(96)" stroke="#4f4839" stroke-width="1.35" stroke-linejoin="round">
+    <use href="#ground" stroke="none"/>
+    <use href="#body" fill="#505f58"/>
+    <use href="#face" fill="#be9b75"/>
+    <path d="M19 38Q21 25 28 21Q48 13 62 21L70 35L63 34L42 31L32 38L24 46Z" fill="#494641"/>
+    <path d="M39 54Q46 60 60 56L69 57Q66 65 64 69L68 86Q48 81 44 71Z" fill="#d6cfac"/>
+    <path d="M29 79l13 5m-5 6l6 6" fill="none" stroke="#b4a27c"/>
+  </g>
+</svg>

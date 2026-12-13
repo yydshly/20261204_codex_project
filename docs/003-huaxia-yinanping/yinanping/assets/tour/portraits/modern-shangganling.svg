@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>上甘岭坑道卫生员与战友角色示意</title>
+  <defs>
+    <circle id="round" cx="48" cy="48" r="43" fill="#f3e9d2" stroke="#b29b70" stroke-width="2"/>
+    <path id="face" d="M33 32q3-14 15-14t15 14l-1 14q-3 12-14 12t-14-12Z" fill="#bd8f66"/>
+    <path id="coat" d="M18 75q7-15 20-20h20q14 5 20 20-30 25-60 0Z" fill="currentColor"/>
+    <path id="collar" d="m38 58 10 10 10-10m-10 10v18" fill="none" stroke="#dfcba5" stroke-width="2"/>
+    <path id="cap" d="M29 33q-2-13 14-17 17-4 23 10l-2 7-18-4Z" fill="currentColor"/>
+    <g id="bag">
+      <path d="M31 61l33 17" stroke="#dcc49c" stroke-width="2.4"/>
+      <path d="M56 70h17v13H56Z" fill="#e1c88e" stroke="#796c50"/>
+    </g>
+  </defs>
+  <g color="#325f4e">
+    <use href="#round"/><path d="M30 35q-4 25 4 28l7-12-1-19ZM62 34q7 23 1 29l-8-11 1-17Z" fill="#35483e"/>
+    <use href="#face"/><use href="#cap"/><use href="#coat"/><use href="#collar"/><use href="#bag"/>
+  </g>
+  <g transform="translate(96)" color="#64654c">
+    <use href="#round"/><use href="#face"/><use href="#cap"/><use href="#coat"/><use href="#collar"/><use href="#bag"/>
+  </g>
+  <g transform="translate(192)" color="#785b45">
+    <use href="#round"/><use href="#face"/><use href="#coat"/><use href="#collar"/>
+    <path d="M31 33q6-21 24-15 10 3 11 15l-2 9-32 1Z" fill="#efd9aa" stroke="#9a8157"/>
+    <path d="M33 39l30-4" stroke="#c6ac78" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(288)" color="#436358">
+    <use href="#round"/><path d="M31 34q0-17 17-17t18 17v17l-8 6H35l-4-6Z" fill="#4f4e40"/>
+    <use href="#face"/><use href="#cap"/><use href="#coat"/><use href="#collar"/>
+    <path d="M59 68h14v14H59Z" fill="#e7d6ae" stroke="#796c50"/>
+  </g>
+</svg>

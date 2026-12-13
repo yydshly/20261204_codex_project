@@ -77,7 +77,14 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onNex
     const step = steps[index];
     const row = recording(step);
     const limit = row.track.start + row.start;
+    const previous = elapsed;
     elapsed = Math.max(0, time - limit);
+    // Story actions accumulate as the narration advances. Rebuild this frame
+    // on a backward seek, without queueing the next story a second time.
+    if (step.onBranch && time >= limit && previous != null && previous - elapsed > 120) {
+      previousCue = undefined;
+      onFrame(step);
+    }
     if (step.shot.shortSubtitles && !subtitles.has(row)) subtitles.set(row, subtitlePhrases(row.cues));
     const cue = (subtitles.get(row) || row.cues).find(item => elapsed >= item.start && elapsed < item.end);
     if (previousCue !== cue) {

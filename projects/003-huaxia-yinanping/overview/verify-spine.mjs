@@ -42,7 +42,7 @@ import {palaceRelicsId} from "../../../docs/003-huaxia-yinanping/yinanping/overv
 import {liandaId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lianda-episode.mjs";
 import {lisbonMaruId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lisbon-maru-episode.mjs";
 import {dachenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/dachen-episode.mjs";
-import {dengJiaxianId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/deng-jiaxian-episode.mjs";
+import {dengJiaxianId,dengJiaxianEpisode} from "../../../docs/003-huaxia-yinanping/yinanping/overview/deng-jiaxian-episode.mjs";
 import {veteransReturnId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/veterans-return-episode.mjs";
 import {zhangGuimeiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zhang-guimei-episode.mjs";
 import {yingxiuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yingxiu-episode.mjs";
@@ -104,6 +104,102 @@ for(const [,path] of load("tour.html").matchAll(/<script defer src="(\.\.\/geogr
   runInNewContext(load(path),scope,{filename:path});
 }
 const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>section.cues).map(cue=>[cue.id,cue]));
+{
+  const id="emotion-modern-wang-wei";
+  const previousId="emotion-exp-nan-rendong";
+  const nextId="emotion-modern-sun-zhigang-2003";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,incident,search,resolution,memorial,letters,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.deepEqual(places.waters.coords,story.event_place.coords);
+  assert.equal(places.waters.precision,"region");
+  assert.equal(places.xincun.precision,"region");
+  assert(incident.actions.some(action=>action.state==="accounts"));
+  assert(incident.actions.some(action=>action.name==="赵宇"));
+  assert(!incident.actions.some(action=>action.type==="route"),"事故画面只标海域");
+  assert.deepEqual(search.actions.find(action=>action.type==="route").paths[0],["waters","xincun"]);
+  assert(search.actions.some(action=>action.name==="黎亚喜" && action.place==="xincun"));
+  assert(resolution.actions.some(action=>action.state==="days" && action.cue==="持续了十四天"));
+  assert(memorial.actions.some(action=>action.state==="flowers" && action.place==="hangzhou"));
+  assert.equal(letters.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-wang-wei-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="wang-wei-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourWangWeiStage.cards));
+}
+
+{
+  const id="emotion-modern-sun-zhigang-2003";
+  const previousId="emotion-modern-wang-wei";
+  const nextId="emotion-folk-zhang-guimei";
+  const {frames}=library.byStory.get(id);
+  const [opening,police,transfer,family,news,trial,law,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.deepEqual(opening.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),
+    [["hangzhou","guangzhou"],["wuhan","shenzhen"],["shenzhen","guangzhou"]]);
+  assert(police.actions.some(action=>action.state==="error"&&action.place==="huangcun"));
+  assert.equal(places.huangcun.precision,"region");
+  assert.equal(places.jiangcun.precision,"region");
+  assert.deepEqual(transfer.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[["huangcun","jiangcun"]]);
+  assert.deepEqual(transfer.actions.filter(action=>action.state?.startsWith("chain-")).map(action=>action.state),
+    ["chain-origin","chain-district","chain-city","chain-clinic"]);
+  assert(family.actions.some(action=>action.state==="forensic"&&action.cue==="鉴定指向外伤所致的休克"));
+  assert(news.actions.some(action=>action.state==="newspaper"&&action.cue==="报纸刊登了"));
+  assert.deepEqual(trial.actions.filter(action=>action.state).map(action=>action.state),["finding","injury-trial","duty-trial","appeal"]);
+  assert.deepEqual(law.actions.filter(action=>action.state).map(action=>action.state),["review","decree","change","support","departure"]);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-sun-zhigang-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="sun-zhigang-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen],Object.keys(stage.window.tourSunZhigangStage.cards));
+  assert.equal(episodeAudio.shots.get(voiceKey(nextId,0)).start,prior.start+prior.length);
+}
+
 const preQin = spine.units.find(unit=>unit.key==="pre-qin").frames[0].shot;
 assert.equal(preQin.showStoryMarkers,false);
 assert.deepEqual(preQin.mapStages.map(stage=>stage.beat),["late-shang","eastern-zhou","warring"]);
@@ -3623,11 +3719,12 @@ for(const [id,next,phases] of [
   const main=[...group.entry.frames,...unit.frames,...group.handoff.frames];
   const branch=storyBranch(library,spine,dengJiaxianId).frames;
   assert.equal(main.length,7);
-  assert.deepEqual(main.map(({shot})=>shot.spoken),branch.map(({shot})=>shot.spoken));
+  assert.deepEqual(main.slice(0,-1).map(({shot})=>shot.spoken),branch.slice(0,-1).map(({shot})=>shot.spoken));
+  assert.deepEqual(main.at(-1).shot.spoken.slice(0,-1),branch.at(-1).shot.spoken.slice(0,-1));
   assert.equal(spine.units[group.entry.index-1].key,"emotion-ed-abing-link");
   assert.equal(spine.units[group.handoff.index+1].key,"emotion-v4-tangshan-earthquake-map");
   const [opening,home,west,correspondence,tutoring,hospital,memory]=branch.map(({shot})=>shot);
-  assert(opening.actions.some(action=>action.beat==="deng-from-dachen"));
+  assert(opening.actions.some(action=>action.beat==="deng-1958-beijing"));
   assert(opening.actions.some(action=>action.beat==="deng-confidential-assignment-1958"));
   assert(home.spoken.some(line=>line.text.includes("起初仍在北京")));
   assert(home.people.some(person=>person.name==="许鹿希"));

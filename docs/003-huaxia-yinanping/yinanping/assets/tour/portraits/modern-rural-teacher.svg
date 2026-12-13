@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192">
+  <defs>
+    <circle id="ring" cx="48" cy="48" r="42" fill="#ede8d4" stroke="#9a9779" stroke-width="2"/>
+    <path id="shirt" d="M17 79c4-13 14-23 26-24h10c12 1 21 11 26 24Z" fill="currentColor"/>
+    <path id="face" d="M35 37c1-9 6-14 13-14s13 6 14 14v8c-2 8-7 14-14 14s-12-6-13-14Z" fill="#cfb695"/>
+    <path id="collar" d="m37 58 11 11 11-11m-11 11v10" fill="none" stroke="#e0ceb2" stroke-width="1.8"/>
+    <path id="short" d="M33 39l-1-10 6-9 15-3 9 5 3 16-7-8-7-3-16 4Z" fill="#465046"/>
+    <path id="braid" d="M32 33c-3-7 3-15 11-17 13-3 21 5 23 16l-4 12c2 10 7 14 2 23l-5 5-3-5 1-7-4-19 6-12-5-4-18 8-3 11-3 17-5 8-5-2 4-10 2-16Z" fill="#434d42"/>
+  </defs>
+  <g>
+    <use href="#ring"/><use href="#shirt" color="#566f59"/><use href="#face"/><use href="#braid"/><use href="#collar"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#ring"/><use href="#shirt" color="#5a747d"/><use href="#face"/><use href="#short"/><use href="#collar"/>
+    <path d="M31 63l3 13m27-14-3 14" fill="none" stroke="#a6b5a2" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#ring"/><use href="#shirt" color="#8c6552"/><use href="#face"/>
+    <path d="M32 35c-3-8 4-18 16-18 12 0 18 8 17 16l-3 10 11 13-2 6-9-4-5-16 2-13-17-3-7 8-4 18-9 7-3-5 9-10Z" fill="#474a3f"/>
+    <use href="#collar"/>
+  </g>
+  <g transform="translate(0 96)">
+    <use href="#ring"/><use href="#shirt" color="#a2805c"/><use href="#face"/>
+    <path d="M32 37l-1-8c2-10 12-14 21-13 10 1 17 8 15 20l-5 13c0 7-5 12-9 13l5-16 3-15-9-4-17 7-3 14 6 11c-10-3-11-8-11-13Z" fill="#5a5041"/>
+    <use href="#collar"/>
+  </g>
+  <g transform="translate(96 96)">
+    <use href="#ring"/><use href="#shirt" color="#597470"/><use href="#face"/><use href="#short"/><use href="#collar"/>
+    <path d="M34 40h11v7H34Zm16 0h12v7H50Zm-5 2h5" fill="none" stroke="#526250" stroke-width="1.5"/>
+  </g>
+</svg>

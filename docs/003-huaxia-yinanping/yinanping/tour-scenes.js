@@ -158,6 +158,47 @@
     };
   }
 
+  // The basemap splits the main stem at Wuhan and labels the upper reaches Chang Jiang.
+  // Join only touching ends, leaving the underlying geography and branch streams intact.
+  function riverPath(rivers, name) {
+    const parts = rivers.filter(r=>r.name===name || (name==="Yangtze" && r.name==="Chang Jiang"))
+      .map(r=>r.path).sort((a,b)=>b.length-a.length);
+    if (!parts.length || name!=="Yangtze") return parts[0];
+    const main = parts.shift().slice();
+    const near = ([x,y],[u,v])=>Math.hypot(x-u,y-v)<.015;
+    for (;;) {
+      const i = parts.findIndex(path=>near(main.at(-1),path[0])||near(main.at(-1),path.at(-1))
+        || near(main[0],path[0])||near(main[0],path.at(-1)));
+      if (i<0) return main;
+      const part = parts.splice(i,1)[0].slice();
+      if (near(main.at(-1),part[0])||near(main.at(-1),part.at(-1))) {
+        if (!near(main.at(-1),part[0])) part.reverse();
+        main.push(...part.slice(1));
+      } else {
+        if (!near(main[0],part.at(-1))) part.reverse();
+        main.unshift(...part.slice(0,-1));
+      }
+    }
+  }
+
+  function routeGeometry(scene, path, riverTrack) {
+    const nodes=path.map(id=>scene.places[id].coords);
+    if (!riverTrack) return nodes;
+    // Follow the basemap's modern river as a direction guide between the recorded places.
+    const river=riverPath(window.GEO_BASE?.rivers || [],riverTrack);
+    if (!river?.length) return nodes;
+    const nearest=([x,y])=>river.reduce((best,[lon,lat],index)=>{
+      const distance=(lon-x)**2+(lat-y)**2;
+      return distance<best.distance ? {distance,index} : best;
+    },{distance:Infinity,index:0}).index;
+    return nodes.slice(1).reduce((route,end,index)=>{
+      const from=nearest(nodes[index]);
+      const to=nearest(end);
+      const leg=river.slice(Math.min(from,to),Math.max(from,to)+1);
+      return route.concat(from>to ? leg.reverse() : leg,[end]);
+    },[nodes[0]]);
+  }
+
   function line(group, points, action, signal, remaining = false, clock = () => null) {
     const dashed = action.approximate || remaining;
     const line = svg(group, "path", {
@@ -174,7 +215,22 @@
         "poet-yong":"tour-poet-yong-arrow","tang-move":"tour-tang-move-arrow","tang-retreat":"tour-tang-retreat-arrow",
         "mawei-south":"tour-mawei-south-arrow","mawei-north":"tour-mawei-north-arrow",
         "capital-tang":"tour-capital-tang-arrow","capital-allies":"tour-capital-allies-arrow",
-        "capital-yan":"tour-scene-arrow"}[action.tone] || "tour-scene-arrow") + ")");
+        "chang-west":"tour-pan-yellow-arrow","chang-east":"tour-return-arrow",
+        "dai-rail":"tour-pan-huai-arrow","dai-supply":"tour-return-arrow","dai-in":"tour-return-arrow",
+        "dai-enemy":"tour-pan-yellow-arrow","dai-withdraw":"tour-pan-huai-arrow",
+        "dai-return":"tour-pan-huai-arrow","dai-civil":"tour-pan-yellow-arrow",
+        "zuoquan-move":"tour-return-arrow","zuoquan-out":"tour-pan-huai-arrow",
+        "henan-escape":"tour-return-arrow","henan-relief":"tour-pan-yellow-arrow",
+        "langya-civilian":"tour-return-arrow","langya-ridge":"tour-scene-arrow",
+        "zizhong-cross":"tour-pan-huai-arrow","zizhong-water":"tour-pan-huai-arrow",
+        "jingyu-move":"tour-return-arrow","jingyu-split":"tour-pan-huai-arrow",
+        "nanqiao-road":"tour-return-arrow","nanqiao-rail":"tour-pan-huai-arrow","nanqiao-home":"tour-civilian-arrow",
+        "taier-guard":"tour-return-arrow","taier-look":"tour-pan-huai-arrow","taier-attack":"tour-scene-arrow",
+        "lu-cargo":"tour-pan-huai-arrow","lu-people":"tour-return-arrow","lu-back":"tour-civilian-arrow",
+        "chen-air":"tour-return-arrow","chen-raid":"tour-scene-arrow","chen-look":"tour-pan-huai-arrow",
+        "eight-return":"tour-return-arrow","eight-look":"tour-pan-huai-arrow",
+        "teng-guard":"tour-return-arrow","teng-look":"tour-pan-huai-arrow","teng-wire":"tour-pan-huai-arrow",
+        "teng-memory":"tour-civilian-arrow","capital-yan":"tour-scene-arrow"}[action.tone] || "tour-scene-arrow") + ")");
     let maskLine;
     const revealDuration = 820;
     const elapsed = Math.max(0, clock() ?? 0);
@@ -197,9 +253,27 @@
         { opacity: action.fragment ? .43 : 0, strokeDasharray: "2 14" },
       ], { duration: 1050, delay:action.delay || 0, easing:"ease-out", fill:"backwards" }, signal);
     }
-    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action, signal, clock);
+    // A long, sparsely labelled road can have several place cues within one audio line.
+    // Reproject their distance fractions with the path so zooming cannot detach the vehicle.
+    const waypoints = action.arrivals?.map(stop=>({...stop, fraction:0}));
+    if (action.traveler && !motion.matches && !remaining) travelers(group, line, action, signal, clock, waypoints);
     return project => {
       const coords = points.map(project);
+      if (waypoints?.length) {
+        const distances=[0];
+        for(let i=1;i<coords.length;i++){
+          const [x,y]=coords[i], [px,py]=coords[i-1];
+          distances.push(distances[i-1]+Math.hypot(x-px,y-py));
+        }
+        for (const stop of waypoints) stop.fraction=distances[stop.index]/(distances.at(-1)||1);
+      } else if (action.channelClearance && coords.length>2) {
+        // A port is a city anchor, often slightly off the river. The last sub-pixel
+        // bend onto the anchor should not turn the arrow back down the channel.
+        const [tx,ty]=coords.at(-1);
+        let i=coords.length-2;
+        while(i>0 && Math.hypot(coords[i][0]-tx,coords[i][1]-ty)<action.channelClearance)i--;
+        coords.splice(i+1,coords.length-2-i);
+      }
       const [[x, y], [endX, endY]] = coords;
       const d = action.arc
         ? "M" + x + "," + y + " Q" + (x + endX) / 2 + "," + (Math.min(y, endY) - (action.lift || Math.min(54, Math.abs(x - endX) / 5))) + " " + endX + "," + endY
@@ -224,7 +298,11 @@
       const [startX,startY] = points[0];
       const [lastX,lastY] = points.at(-1);
       const legAngle = Math.atan2(lastY-startY,lastX-startX)*180/Math.PI;
-      const possible = points.slice(1).flatMap(([x,y],i)=>{
+      const possible = action.riverTrack && points.length>3
+        ? [.5,.35,.65,.2,.8].map(t=>{
+          const i=Math.round(t*(points.length-1)), [x,y]=points[i], [a,b]=points[i-1];
+          return {x,y,angle:Math.atan2(y-b,x-a)*180/Math.PI};
+        }) : points.slice(1).flatMap(([x,y],i)=>{
         const [fromX,fromY] = points[i];
         const dx=x-fromX,dy=y-fromY;
         return (action.priorityLabel ? [.5,.28,.72,.93,.07] : [.5,.28,.72]).map(t=>({x:fromX+t*dx,y:fromY+t*dy,angle:Math.atan2(dy,dx)*180/Math.PI}));
@@ -265,7 +343,10 @@
   }
 
   const symbols = {
+    butterflies: "M-6 -1q-6-8-6-2q0 4 6 3q-4 5-1 6q2 0 2-5q3 4 4 0q0-2-4-2q4-4 2-6q-3-1-3 6zm11-6q-5-4-5 0q1 2 5 1q-2 4 1 4q2 0 1-4q4 2 5-1q0-4-5-1q-2-1-2 1z",
+    "paired-birds": "M-12-1q4-5 9 1q3-5 7-6q-4 4-4 8q-4 1-7 5l1-4q-4-1-6-4zm11 3q4-3 7 1q2-3 6-3q-3 3-2 5q-4 1-6 3l1-3q-3-1-6-3z",
     oar: "M-8 8L3 -3M0 -6L7 -10L10 -7L6 0ZM-10 0q3 2 6 0m-8 4q3 2 6 0",
+    wheelbarrow: "M-11-4H2L6 1H-8ZM6 1l6-4M-6 5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0",
     cart: "M-11 4H9L7-3H-8L-11 4ZM-7 5a2 2 0 1 0 .01 0m10 0a2 2 0 1 0 .01 0M7-3l5-3M-5-4l2-4h5l2 4",
     tablet: "M-5,-10h10l2,2v16l-2,2h-10l-2,-2v-16zM-3,-5h5m-5,5h6m-6,5h4",
     ding: "M-9,-4H9L7,3Q0,7 -7,3ZM-6,-4V-9H-3V-4 M3,-4V-9H6V-4 M-5,4L-6,9 M0,5V10 M5,4L6,9",
@@ -312,29 +393,34 @@
     jug: "M-4,-7H4 M-3,-6V-3Q-8,2 -6,7H6Q8,2 3,-3V-6 M5,-1Q11,-1 8,5",
     car: "M-11,4V0L-7,-2L-4,-6H4L8,-2L11,0V4ZM-6,5a2,2 0 1,0 .01,0M6,5a2,2 0 1,0 .01,0M-7,-2H8",
     plane: "M0,-11L2,-8V-2L11,3V5L2,2V7L5,9V11L0,9L-5,11V9L-2,7V2L-11,5V3L-2,-2V-8Z",
+    truck: "M-11 3V-5H3V3M3 3V-2H8L11 1V4H-11M-7 5a2 2 0 1 0 .01 0m14 0a2 2 0 1 0 .01 0",
     rail: "M-11,4H11 M-8,3V-3H-2V-8H5V3H9 M-5,4a2,2 0 1,0 .01,0 M5,4a2,2 0 1,0 .01,0",
     hammer: "M-10 7L1 -4 M-7 9L4 -2 M-4 -6L0 -10L10 0L6 4Z",
     flute: "M-9 6L6 -9L9 -6L-6 9ZM-4 2l.4 .4m4-5 .4 .4m4-5 .4 .4",
     music: "M-10,4Q0,8 10,4L8,-2H-8Z M-5,0H5 M-6,2H6 M-7,4H7",
     soldier: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M0,-4L6,-2 M6,-10V6",
     official: "M-6 -6H6M-3 -6V-9H3V-6M-2 -5V-3Q0 -1 2 -3V-5M-3 0-7 6H7L3 0ZM0 0V6",
+    camel: "M-14 1l3-6 3 1q3-5 7-2q3-3 7 2h4l2-5 4-1 2 3-4 2-2 6-4 1 1 6M-8 1l-2 7m6-7 1 7m7-7 1 7m-13-9q8 2 16 0",
+    willow: "M-2 9Q2 3 0-3M0-1Q-9-8-12 2v4M0-1Q7-11 11-3l1 9M0-3Q-4-13-10-7l-2 4M0-3Q7-13 12-7l2 4M-2 2q-5-4-6 5m11-6q4-3 5 5",
     resident: "M0,-9a2.4,2.4 0 1,0 .01,0 M0,-5L-1,0L-5,6 M-1,0L4,5 M-1,-4L-5,-2 M-8,-5H-4V1H-8Z",
     swaddle: "M-8 3Q-6-5 1-5Q6-7 9-3Q11 1 5 5Q-1 9-8 3ZM3-3a1.3 1.3 0 1 0 .01 0M-5 2l5 2m-3-6l7 4",
     "carry-child": "M-3-9a2.1 2.1 0 1 0 .01 0 M-3-5l-1 6-4 6m4-6 4 6M-3-4Q0 1 6-1M1-2q2-5 6-4t0 4Q5 0 1-2Z",
     "carry-elder": "M4-8a2 2 0 1 0 .01 0M3-5L1 1l-5 6m5-6 5 6M3-4l4 4m-4-4-5 2M-6-8a1.7 1.7 0 1 0 .01 0M-10-5h9l-2 7h-5zm1 3h7",
     "guardian-child": "M-5-9a2 2 0 1 0 .01 0M-5-5l-1 6-4 6m4-6 4 6M-5-4l5 4 3-1M5-4a1.6 1.6 0 1 0 .01 0M5-1v4l-3 4m3-4 3 4",
+    horse: "M-12 3l3-5 10 1 4-6 4-1 3 5-5 1-4 5H-8l-2 5m13-5 3 5M-7-2v-4h6v5m-8-1-4 2",
     rider: "M-11,4L-9,-2L1,-1L5,-7L9,-5L7,1L4,3L6,8 M-6,3L-7,8 M-3,-4L-2,-8L1,-9 M-2,-8L3,-4",
     direction: "M-5,-4L1,0L-5,4 M0,-4L6,0L0,4",
   };
 
-  function travelers(group, route, action, signal, clock) {
+  function travelers(group, route, action, signal, clock, waypoints) {
     const kind = action.traveler;
     const shapes = {refugees:["cart","resident","person"],party:["resident","person"],family:["person","resident","resident"],column:["soldier","resident"],garrison:["soldier","soldier","soldier"],escort:["soldier","person","soldier"],cargo:["chest"],supply:["letter","grain","resident"]}[kind] || [kind];
     const count = action.travelerCount ?? (kind === "boat" ? 3 : shapes.length);
     const figures = Array.from({ length: count }, (_, index) => {
       const symbol = shapes[index % shapes.length];
       const item = svg(group, "g", {class:"tour-route-traveler","data-travel":kind,"data-symbol":symbol,"data-tone":action.tone});
-      svg(item, "path", {d:symbols[symbol],"stroke-linecap":"round","stroke-linejoin":"round"});
+      if (kind==="truck" && action.tone==="nanqiao-road") window.tourNanqiaoStage.truck(item,svg);
+      else svg(item, "path", {d:symbols[symbol],"stroke-linecap":"round","stroke-linejoin":"round"});
       return item;
     });
     const start = performance.now();
@@ -342,7 +428,19 @@
     function follow(now) {
       if (signal.aborted) return;
       const elapsed = Math.max(0, clock() ?? now - start);
-      const progress = Math.min(1, elapsed / (action.travelMs || (kind === "letter" ? 2050 : 3200)));
+      let progress = Math.min(1, elapsed / (action.travelMs || (kind === "letter" ? 2050 : 3200)));
+      if (waypoints?.length) {
+        let previous = {at:0,fraction:0};
+        progress=1;
+        for (const stop of waypoints) {
+          if (elapsed<stop.at) {
+            const t=(elapsed-previous.at)/(stop.at-previous.at);
+            progress=previous.fraction+(stop.fraction-previous.fraction)*t;
+            break;
+          }
+          previous=stop;
+        }
+      }
       const geometry = route.getAttribute("d");
       if (geometry) {
         if (geometry !== path) {
@@ -373,41 +471,53 @@
     signal.addEventListener("abort", () => cancelAnimationFrame(handle), { once: true });
   }
 
-  function insetFrame(parent, title, type) {
+  function insetFrame(parent, title, type, expanded = false) {
     const panel = svg(parent,"svg",{
-      class:"tour-illustration","data-illustration":type,viewBox:"0 0 360 158",x:12,y:49,
+      class:"tour-illustration","data-illustration":type,viewBox:"0 0 360 158",x:12,y:expanded ? 57 : 49,
       width:360,height:158,
     });
     svg(panel,"rect",{class:"tour-illustration-paper",x:1,y:1,width:358,height:156,rx:6});
     svg(panel,"text",{class:"tour-illustration-title",x:12,y:23}).textContent=title;
     const position = (_,width) => {
-      const size=Math.min(432,width-(width<=550?124:26));
+      const size=expanded ? Math.min(598,width-26) : Math.min(432,width-(width<=550?124:26));
       panel.setAttribute("width",size);
       panel.setAttribute("height",size*158/360);
     };
     return {panel,position};
   }
 
-  function overseasJourney(parent, atlas, places, action, signal, clock) {
-    const inset=insetFrame(parent,action.title,"overseas");
+  function overseasJourney(parent, atlas, places, action, signal, clock, characterArt) {
+    const inset=insetFrame(parent,action.title,"overseas",action.expanded);
     const {panel}=inset;
     panel.dataset.journey=action.from+"/"+action.to;
     const [west,south,east,north]=atlas.bounds;
-    const projection=([lon,lat])=>[10+(lon-west)*340/(east-west),140-(lat-south)*98/(north-south)];
+    const projection=([longitude,lat])=>{
+      const lon=atlas.wrapLongitude && longitude<west ? longitude+360 : longitude;
+      return [10+(lon-west)*340/(east-west),140-(lat-south)*98/(north-south)];
+    };
     svg(panel,"rect",{class:"tour-illustration-sea",x:10,y:42,width:340,height:98,rx:3});
     svg(panel,"path",{class:"tour-illustration-land",d:atlas.land,"fill-rule":"evenodd"});
     const endpoints=[places[action.from],places[action.to]];
     if (action.connect !== false) {
-      line(panel,endpoints.map(site=>site.coords),{
-        type:"route",tone:action.tone||"dispatch",arc:true,lift:27,compact:true,
-        approximate:true,arrow:true,traveler:action.traveler,travelMs:action.travelMs,
+      const track = action.points?.map(point=>Array.isArray(point) ? point : places[point].coords) ?? endpoints.map(site=>site.coords);
+      line(panel,track,{
+        type:"route",tone:action.tone||"dispatch",arc:!action.points,lift:27,compact:true,
+        approximate:true,arrow:true,traveler:action.traveler,travelerCount:action.travelerCount,travelMs:action.travelMs,
       },signal,false,clock)(projection);
     }
-    for (const site of endpoints) {
+    const labels = action.labels?.map(label=>({...label, site:places[label.place]})) ?? endpoints.map(site=>({site}));
+    for (const {site,name,dx=0,dy=16,anchor,place} of labels) {
       const [x,y]=projection(site.coords);
       svg(panel,"circle",{class:"tour-illustration-pin",cx:x,cy:y,r:3.7});
-      svg(panel,"text",{class:"tour-illustration-label",x,y:y+16,"text-anchor":x>280?"end":"start"}).textContent=
-        action.connect === false ? site.mapName || site.name : site.name;
+      svg(panel,"text",{class:"tour-illustration-label","data-stop":place,x:x+dx,y:y+dy,"text-anchor":anchor??(x>280?"end":"start")}).textContent=
+        name ?? (action.connect === false ? site.mapName || site.name : site.name);
+    }
+    if (action.person && characterArt?.roles.includes(action.person.role)) {
+      const {name,place,role} = action.person;
+      const [x,y] = projection(places[place].coords);
+      const badge = svg(panel,"g",{"data-inset-person":name});
+      svg(badge,"title").textContent = name + " · " + characterArt.caption;
+      portraitCell(badge,characterArt,role,x-14,y-38,28).setAttribute("href",characterArt.src);
     }
     svg(panel,"text",{class:"tour-illustration-caption",x:12,y:151}).textContent=action.caption || "往返方向示意 · 底图 Natural Earth";
     return inset;
@@ -1104,6 +1214,10 @@
       if (action.tone === "tradition") {
         animate(tether,[{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],
           {duration:400,easing:"ease-out"},signal);
+      }
+      if (action.tone === "performance") {
+        animate(icon,[{opacity:0,translate:"0 5px"},{opacity:1,translate:"0 -3px"},{opacity:1,translate:"0 0"}],
+          {duration:760,easing:"ease-out",fill:"backwards"},signal);
       }
       animate(card,[{opacity:.45,translate:"0 4px"},{opacity:1,translate:"0 0"}],{duration:300},signal);
     };
@@ -2048,53 +2162,6 @@
     return position;
   }
 
-  function riverSection(layer, site, signal) {
-    const group = svg(layer,"g",{class:"tour-river-section",role:"img"});
-    svg(group,"rect",{class:"tour-river-section-paper",width:324,height:137,rx:6});
-    const title=svg(group,"text",{x:13,y:21,class:"tour-river-section-title"});
-    const detail=svg(group,"text",{x:13,y:124,class:"tour-river-section-caption"});
-    const path=(className,d)=>svg(group,"path",{class:className,d});
-    path("tour-river-section-earth","M18 90H100L126 106H198L224 90H306");
-    path("tour-river-section-water","M110 91H214L198 105H126Z");
-    path("tour-river-section-flood","M54 64H270V90H224L198 105H126L100 90H54Z");
-    path("tour-river-section-near","M95 90l8-21 10 21m98 0 10-21 8 21");
-    path("tour-river-section-far","M39 90l10-45 12 45m202 0 12-45 10 45");
-    path("tour-river-section-level","M112 96h100");
-    path("tour-river-section-level tour-river-section-high-level","M57 64H267");
-    const words = [
-      [49,38,"遥堤","far"],[103,56,"缕堤","near"],[162,85,"黄河主槽","main"],[221,56,"缕堤","near"],[275,38,"遥堤","far"],
-    ];
-    for (const [x,y,text,kind] of words) {
-      svg(group,"text",{x,y,"text-anchor":"middle","data-bank":kind}).textContent=text;
-    }
-    const copy={
-      near:["平水时 · 缕堤把水收在主槽","目标是借较急的水流冲刷泥沙。"],
-      far:["近堤之外 · 再筑遥堤","两层堤之间给涨水留出余地。"],
-      high:["水超过近堤 · 遥堤挡外溢","示意水位变化，未按工程尺度绘制。"],
-    };
-    const position=(project,width,height,occupied,topInset,bottomInset)=>{
-      if (ink.closest(".tour-stage")?.dataset.overview==="true") return;
-      const [x,y]=project(site.coords);
-      const scale=Math.min(1,(width-25)/324);
-      const w=324*scale,h=137*scale;
-      const top=Math.min(height-h-20,Math.max(76,topInset ?? 62));
-      const bottom=Math.max(top,(bottomInset ?? height-108)-h-12);
-      const left=Math.max(14,Math.min(width-w-11,x-w*.55));
-      const upper=Math.max(top,Math.min(bottom,y-h-34));
-      group.setAttribute("transform",`translate(${left} ${upper}) scale(${scale})`);
-      occupied.push([left-4,upper-4,left+w+4,upper+h+4]);
-    };
-    position.state=state=>{
-      const [heading,caption]=copy[state];
-      title.textContent=heading;
-      detail.textContent=caption;
-      group.dataset.state=state;
-      group.setAttribute("aria-label",heading+"。"+caption);
-      animate(group,[{opacity:.36},{opacity:1}],{duration:460,fill:"backwards"},signal);
-    };
-    return position;
-  }
-
   function storyStrip(parent, config, art, signal) {
     const height = 112;
     const strip = svg(parent,"g",{class:"tour-story-strip","data-kind":config.kind,
@@ -2162,13 +2229,18 @@
     return position;
   }
 
-  function character(parent, leaders, site, action, art, signal) {
+  function portraitCell(parent,art,role,x,y,width) {
     const size = art.cellSize;
-    const cell = art.roles.indexOf(action.role);
+    const cell = art.roles.indexOf(role);
     const rows = Math.ceil(art.roles.length / art.columns);
     const left = (cell % art.columns) * size;
     const top = Math.floor(cell / art.columns) * size;
-    const width = 126, height = 44;
+    const crop = svg(parent,"svg",{x,y,width,height:width,viewBox:[left,top,size,size].join(" "),overflow:"hidden"});
+    return svg(crop,"image",{width:art.columns*size,height:rows*size});
+  }
+
+  function character(parent, leaders, site, action, art, signal) {
+    const width = action.cardWidth ?? 126, height = 44;
     const mark = svg(parent,"g",{
       class:"tour-character","data-person":action.name,"data-role":action.role,
       "data-place":action.place,visibility:"hidden",
@@ -2179,8 +2251,7 @@
     const card = svg(mark,"g");
     const paper = svg(card,"rect",{class:"tour-character-paper",width,height,rx:4});
     svg(card,"circle",{class:"tour-character-ground",cx:24,cy:22,r:17});
-    const crop = svg(card,"svg",{x:5,y:3,width:38,height:38,viewBox:[left,top,size,size].join(" "),overflow:"hidden"});
-    const portrait = svg(crop,"image",{width:art.columns*size,height:rows*size});
+    const portrait = portraitCell(card,art,action.role,5,3,38);
     const name = svg(card,"text",{class:"tour-character-name",x:47,y:19});
     name.textContent = action.name;
     svg(card,"text",{class:"tour-character-detail",x:47,y:34}).textContent = action.detail;
@@ -2263,9 +2334,18 @@
     const land = svg(ink,"g"), lines = svg(ink,"g"), routeLabels = svg(ink,"g");
     const castLeaders = shot.characterArt && svg(ink,"g");
     const points = svg(ink,"g");
-    const updates = [], sites = [], captions = [], timedPassages = [];
-    for (const coordinates of shot.waterways || []) {
-      updates.push(riverFeature(land,{coordinates,place:"chengdu-waterways"},signal));
+    const updates = [], sites = [], captions = [], timedPassages = [], channels = [];
+    if (shot.localRelief) {
+      const {file,bounds:[west,south,east,north]} = shot.localRelief;
+      const relief = svg(land,"image",{href:file,class:"tour-local-relief",preserveAspectRatio:"none","aria-hidden":"true"});
+      updates.push(project => {
+        const [x,y] = project([west,north]);
+        const [right,bottom] = project([east,south]);
+        relief.setAttribute("x",x);
+        relief.setAttribute("y",y);
+        relief.setAttribute("width",Math.max(0,right-x));
+        relief.setAttribute("height",Math.max(0,bottom-y));
+      });
     }
     if (shot.waterDetail) {
       const {rings,landRings,citySchematic}=shot.waterDetail;
@@ -2283,6 +2363,21 @@
         for (const shape of shapes) shape.setAttribute("transform",matrix);
       });
     }
+    for (const coordinates of shot.waterways || []) {
+      updates.push(riverFeature(land,{coordinates,place:"chengdu-waterways"},signal));
+    }
+    const planParts = new Map();
+    if (shot.cityPlan) {
+      const plan=svg(land,"g",{class:"tour-city-plan","aria-hidden":"true"});
+      for (const {part,outline,paths=[outline],open,hidden} of shot.cityPlan) {
+        const shape=svg(plan,"path",{"data-part":part,...(hidden && {"data-look":"hidden"})});
+        planParts.set(part,shape);
+        updates.push(project=>{
+          const d=paths.map(line=>line.map(point=>project(point).join(",")).join("L")+(open?"":"Z"));
+          shape.setAttribute("d","M"+d.join("M"));
+        });
+      }
+    }
     const castLayer = shot.characterArt && svg(ink,"g",{class:"tour-character-layer"});
     const characters = new Map();
     const marked = new Set();
@@ -2291,7 +2386,7 @@
     const withdrawals = [];
     const transfers = [];
     let activeCity;
-    let focus, shelter, choices, mapViewport, illustration, cottage;
+    let focus, shelter, choices, mapViewport, illustration, cottage, literaryStage;
     const mapStages = shot.mapStages;
     const stageRoute = mapStages && svg(lines,"g");
     let stageRouteCoords, updateStageRoute;
@@ -2358,12 +2453,17 @@
         return elapsed == null ? null : elapsed - time;
       };
       if (action.view) {
-        steer(action.view);
+        steer(action.compactView && ink.clientWidth < 500 ? action.compactView : action.view);
         geographic?.show([]);
       }
       if (action.guidance) guideLine?.(action.guidance);
       if (action.type === "visit-pins") {
         interaction.visitPins?.();
+      } else if (action.type === "city-plan-state") {
+        for (const [part,look] of Object.entries(action.parts)) {
+          const shape=planParts.get(part);
+          if (shape) shape.dataset.look=look;
+        }
       } else if (action.type === "map-stage") {
         if (!chosenStage) showStage(action);
       } else if (action.type === "orientation") {
@@ -2376,7 +2476,10 @@
         strip?.set(action);
       } else if (action.type === "journey-inset") {
         illustration?.panel.remove();
-        illustration=overseasJourney(points,shot.insetAtlas,scene.places,action,signal,actionClock);
+        illustration=overseasJourney(points,action.atlas ?? shot.insetAtlas,scene.places,action,signal,actionClock,shot.characterArt);
+      } else if (action.type === "journey-inset-close") {
+        illustration?.panel.remove();
+        illustration=null;
       } else if (action.type === "wang-fu-text") {
         illustration?.panel.remove();
         illustration=wangFuText(points,action,signal);
@@ -2386,6 +2489,12 @@
       } else if (action.type === "jinshi-folio") {
         illustration?.panel.remove();
         illustration=action.state==="close" ? null : jinshiFolio(points,action.state,signal);
+      } else if (["liang-zhu-visual","shen-garden-visual","shi-er-visual","yu-jie-visual","bayan-visual","zheng-sixiao-visual","xie-fangde-visual","zhao-mengfu-visual","dou-e-visual","deng-letter-visual","anqing-visual","land-deed-visual","beijing-defense-visual","longchang-visual","xiangji-visual","yang-jisheng-visual","taizhou-visual","hai-rui-visual","zhang-juzheng-visual","ge-cheng-visual","xu-guangqi-visual","liaodong-refugees-visual","qin-liangyu-visual","zhou-shunchang-visual","xiong-tingbi-visual","zuo-guangdou-visual","ningyuan-visual","she-guardian-visual","song-yingxing-visual","lu-xiangsheng-visual","wu-youxing-visual","chongzhen-visual","yangzhou-visual","jiading-visual","gu-yanwu-visual","xia-wanchun-visual","li-dingguo-visual","zeelandia-visual","huang-zongxi-visual","liu-rushi-visual","zhang-huangyan-visual","nalan-lushi-visual","cao-xueqin-visual","chen-yun-visual","xie-hailu-visual","lin-zexu-visual","zhenjiang-refugee-visual","wei-yuan-visual","wu-xun-visual","yuanmingyuan-visual","shi-dakai-visual","guo-songtao-visual","zuogong-willow-visual","western-campaign-visual","iron-tears-visual","chinese-exclusion-visual","zhennan-visual","zuo-baogui-visual","deng-shichang-visual","taiwan-1895-visual","dasheng-visual","weihai-visual","tan-sitong-visual","guangxu-visual","jingzhang-visual","qiu-jin-visual","qiaopi-visual","wu-liande-visual","angel-island-visual","shen-shou-visual","wang-guowei-visual","ji-hongchang-visual","fang-zhimin-visual","zhao-yiman-visual","burma-road-visual","sichuan-army-visual","sihang-visual","album-visual","tengxian-visual","eight-women-visual","chen-huaimin-visual","lu-zuofu-visual","taierzhuang-visual","nanqiao-visual","jingyu-visual","zizhong-visual","langya-visual","henan-famine-visual","zuo-quan-visual","jizhong-visual","dai-anlan-visual","chang-shuhong-visual","wen-yiduo-visual","liu-hulan-visual","dong-cart-visual","jiang-letter-visual","abing-visual","qian-letter-visual","tomb-keepers-visual","yang-qiu-visual","liang-city-visual","shangganling-visual","tang-feifan-visual","duguima-visual","canal-forest-visual","yu-min-visual","jiao-yulou-visual","yu-you-ren-visual","yuan-longping-visual","third-front-visual","guo-yonghuai-visual","tangshan-earthquake-visual","liu-gaokao-visual","chen-typesetting-visual","rural-teacher-visual","wang-shunyou-visual","kaishan-island-visual","huang-xuhua-visual","nan-rendong-visual","wang-wei-visual","sun-zhigang-visual"].includes(action.type)) {
+        literaryStage?.remove();
+        literaryStage=action.state==="close" ? null : window.drawTourLiteraryStage({parent:points,visual:action,site:scene.places[action.place],
+          svg,animate,signal,clock:actionClock,quote:shot.quote?.text,
+          clearPoints:action.avoidPlaces?.map(key=>scene.places[key].coords)});
+        literaryStage?.advance();
       } else if (action.type === "movable-type") {
         illustration?.panel.remove();
         illustration=movableTypeDemo(points,action.step,signal);
@@ -2401,8 +2510,10 @@
         if (action.until) retirements.push({node:person.mark,at:schedule({cue:action.until,fallback:action.untilAt})});
       } else if (action.type === "river-feature") {
         updates.push(riverFeature(land,action,signal));
-        marked.add(action.place);
-        sites.push(place(points,scene.places[action.place],{...action,symbol:"label"},0,signal));
+        if (action.label !== false) {
+          marked.add(action.place);
+          sites.push(place(points,scene.places[action.place],{...action,symbol:"label"},0,signal));
+        }
       } else if (action.type === "landmark-outline") {
         const outline = svg(land,"path",{class:"tour-landmark-outline","aria-hidden":"true"});
         updates.push(project => {
@@ -2460,8 +2571,9 @@
         const began=performance.now();
         textile.set(action.step,()=>actionClock() ?? performance.now()-began);
       } else if (action.type === "river-works") {
-        riverWorks ??= riverSection(points,scene.places[action.place],signal);
-        riverWorks.state(action.state);
+        riverWorks ??= window.createTourPanRiverStage(points,{svg,motion});
+        const began=performance.now();
+        riverWorks.state(action.state,scene.places[action.place],()=>actionClock() ?? performance.now()-began);
       } else if (action.type === "letter-plan") {
         choices ??= letterPlan(points,scene.places[action.place],signal);
         choices.set(action.state);
@@ -2532,8 +2644,20 @@
         const routeLayer = action.until ? svg(lines,"g") : lines;
         const end = action.until ? schedule({cue:action.until,cueOffset:action.untilOffset,fallback:action.untilAt}) : null;
         if (end != null) retirements.push({node:routeLayer,at:end});
+        let directionPath;
         (action.paths || []).forEach((path, index) => {
-          const geometry = path.map(id => scene.places[id].coords);
+          const geometry = routeGeometry(scene,path,action.riverTrack);
+          if (index===0) directionPath=geometry;
+          if (action.via && !index && interaction.narrated) {
+            const arrivals = path.flatMap((id,index)=>{
+              const cue=action.via[id];
+              return cue ? [{index,at:schedule({cue})-time+320}] : [];
+            });
+            if (arrivals.at(-1)?.index===path.length-1 && arrivals.every((stop,i)=>stop.at>(arrivals[i-1]?.at ?? 0))) {
+              action={...action,arrivals};
+            }
+          }
+          if (action.channelClearance) channels.push({routeLayer,geometry,padding:action.channelClearance,continuous:!!action.via});
           if (action.type === "break") {
             for (let i = 1; i < geometry.length; i++) {
               updates.push(line(routeLayer, geometry.slice(i-1,i+1), {...action, delay:(i-1)*240}, signal));
@@ -2553,7 +2677,7 @@
             }
             custodyCaption = captionLayer;
           }
-          captions.push(routeDirection(captionLayer,action.paths[0].map(id=>scene.places[id].coords),action,signal));
+          captions.push(routeDirection(captionLayer,directionPath,action,signal));
         }
       } else if (action.type === "note") {
         note.textContent = action.text;
@@ -2629,9 +2753,11 @@
         }
       }
       for (const fleet of fleets.values()) fleet(project,labelArea,height,occupied);
+      const literaryTop=Math.max(topInset ?? 0,note.hidden ? 0 : note.offsetTop+note.offsetHeight+7);
+      literaryStage?.position(project,labelArea,height,occupied,literaryTop,bottomInset);
       strip?.(project,labelArea,height,occupied,topInset,bottomInset);
       textile?.(project,labelArea,height,occupied,topInset,bottomInset);
-      riverWorks?.(project,labelArea,height,occupied,topInset,bottomInset);
+      riverWorks?.(project,labelArea,height,occupied,literaryTop,bottomInset);
       farms?.(project,labelArea,height,occupied,topInset,bottomInset);
       if (!shot.prioritizeCityLabels) palace?.(project,labelArea,height,occupied,topInset,bottomInset);
       focus?.(project,labelArea,height,occupied,topInset,bottomInset);
@@ -2639,6 +2765,25 @@
       choices?.(project,labelArea,height,occupied,topInset,bottomInset);
       tally?.(project,labelArea,height,occupied,topInset,bottomInset);
       chain?.(project,labelArea,height,occupied,topInset,bottomInset);
+      // Keep ship, port labels and portraits separate, even on the short return leg.
+      for (const {routeLayer,geometry,padding,continuous} of channels) {
+        if (routeLayer.dataset.retired==="true") continue;
+        let last;
+        for(const point of geometry) {
+          const [x,y]=project(point);
+          if(last && Math.hypot(x-last[0],y-last[1])<6) continue;
+          if (last && continuous) {
+            // Protect the entire lane occupied by a lorry, including between distant towns.
+            const steps=Math.min(100,Math.ceil(Math.hypot(x-last[0],y-last[1])/padding));
+            for(let i=1;i<steps;i++){
+              const a=last[0]+(x-last[0])*i/steps,b=last[1]+(y-last[1])*i/steps;
+              occupied.push([a-padding,b-14,a+padding,b+9]);
+            }
+          }
+          last=[x,y];
+          occupied.push([x-padding,y-padding-2,x+padding,y+padding-5]);
+        }
+      }
       const placeLabel = ({mark,label,leader,site,extent,area,xy:[x,y]}) => {
         mark.setAttribute("transform", "translate(" + x + " " + y + ")");
         if (area) {
@@ -2676,7 +2821,9 @@
     position.advance = time => {
       const before = next;
       while (next < pending.length && pending[next].time <= time) apply(pending[next++]);
+      literaryStage?.advance();
       textile?.advance();
+      riverWorks?.advance();
       for (const advance of timedPassages) advance();
       let retired = false;
       for (const item of retirements) {
@@ -2687,13 +2834,15 @@
           else {
             item.node.dataset.retired = "true";
             item.node.style.opacity = 0;
-            animate(item.node,[{opacity:1},{opacity:0}],{duration:350},signal);
+            // Seeking across several cues must not flash all expired routes at once.
+            const remaining = 350 - Math.max(0, time - item.at);
+            if (remaining > 0) animate(item.node,[{opacity:remaining/350},{opacity:0}],{duration:remaining},signal);
           }
         }
       }
       return before !== next || retired;
     };
-    position.pending = () => next < pending.length || retirements.some(item=>!item.done) || textile?.pending();
+    position.pending = () => next < pending.length || retirements.some(item=>!item.done) || literaryStage?.pending() || textile?.pending() || riverWorks?.pending();
     position.syncViewport = (view,preview) => {
       mapViewport = view;
       const map = comparison.hidden ? null : comparison.querySelector(".territory-embed-live");

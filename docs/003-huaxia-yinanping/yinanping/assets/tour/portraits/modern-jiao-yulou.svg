@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 192">
+  <defs>
+    <g id="base"><rect width="96" height="96" fill="#e7dec6"/><path d="M0 77Q32 66 57 74T96 63V96H0Z" fill="#d3d5bf"/></g>
+    <path id="profile" d="M25 49Q20 30 38 23Q57 18 66 31L69 44L76 53L68 57L68 62Q64 69 54 66L52 78L39 71L41 62Q31 61 25 49Z"/>
+    <path id="coat" d="M12 96V88Q15 77 39 69L54 73Q80 75 85 96Z"/>
+  </defs>
+  <g transform="translate(0 0)">
+    <use href="#base"/>
+    <g transform="translate(0 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#4e6558"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M23 46Q16 30 27 23Q46 10 65 23L75 37L63 36L40 31L29 44Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(96 0)">
+    <use href="#base"/>
+    <g transform="translate(2 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#755940"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M23 44Q19 27 31 22Q56 15 68 31L73 38L53 33L36 41Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(192 0)">
+    <use href="#base"/>
+    <g transform="translate(-2 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#7d6649"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M20 41L25 29Q48 17 66 24L74 37L65 39L37 31L27 45Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(288 0)">
+    <use href="#base"/>
+    <g transform="translate(0 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#4a5966"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M21 47Q16 30 30 23Q53 10 68 29L71 38L61 33L36 39Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(0 96)">
+    <use href="#base"/>
+    <g transform="translate(2 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#7c5245"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M22 45L23 31Q45 16 61 21L73 36L64 37L44 28L34 43Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(96 96)">
+    <use href="#base"/>
+    <g transform="translate(0 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#755748"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M22 48Q14 38 23 26Q37 13 56 16Q70 20 72 42L65 36L43 27L35 43L27 59L17 64Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+  <g transform="translate(192 96)">
+    <use href="#base"/>
+    <g transform="translate(0 0)" stroke="#524b3e" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#coat" fill="#637348"/>
+      <use href="#profile" fill="#be9c75"/>
+      <path d="M20 47Q17 34 26 25Q44 11 62 20L74 36L67 38L45 31L32 43Z" fill="#4e483b"/>
+      <path d="M35 76l15 11 11-12m-11 12v9" fill="none" stroke="#c9b796"/>
+    </g>
+  </g>
+</svg>

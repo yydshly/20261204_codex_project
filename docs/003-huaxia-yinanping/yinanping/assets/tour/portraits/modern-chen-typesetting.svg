@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 96">
+  <defs>
+    <circle id="rim" cx="48" cy="48" r="42" fill="#eae5d2" stroke="#8b8b75" stroke-width="2"/>
+    <path id="shirt" d="M17 78c6-14 15-22 27-23h8c12 1 22 9 27 23Z" fill="currentColor"/>
+    <path id="face" d="M35 37c1-8 6-14 13-14s13 6 14 14v8c-2 8-7 14-14 14s-12-6-13-14Z" fill="#cfb894"/>
+    <path id="collar" d="m38 57 10 12 10-12m-10 12v9" fill="none" stroke="#dfd0af" stroke-width="2"/>
+  </defs>
+  <g>
+    <use href="#rim"/>
+    <use href="#shirt" color="#536d60"/>
+    <path d="M32 46c-5-5-7-20 1-24 3-6 11-8 19-6 11 1 15 10 13 20l-2 13c3 5 3 11-4 13l-6-21Z" fill="#3e4943"/>
+    <use href="#face"/>
+    <path d="M33 39c-3-8 0-16 8-20 11-4 22 0 23 10l-2 8c-3-5-5-10-10-10-6 3-13 6-19 5Z" fill="#3e4943"/>
+    <use href="#collar"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#rim"/>
+    <use href="#shirt" color="#786d55"/>
+    <use href="#face"/>
+    <path d="M33 35c-4-11 7-19 16-18 11 0 16 7 15 18l-5-4-2-7c-7 4-14 5-22 5Z" fill="#424940"/>
+    <path d="M34 39h12v7H34Zm16 0h12v7H50Zm-4 2h4" fill="none" stroke="#515b50" stroke-width="1.6"/>
+    <use href="#collar"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#rim"/>
+    <use href="#shirt" color="#63777a"/>
+    <use href="#face"/>
+    <path d="M33 38v-9l6-9 17-2 8 9-1 11-6-8c-9 0-16 2-24 8Z" fill="#52564b"/>
+    <use href="#collar"/>
+  </g>
+</svg>

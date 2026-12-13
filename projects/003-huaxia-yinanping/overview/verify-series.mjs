@@ -58,6 +58,31 @@ const {scenes}=json("data/tour/tour-scenes.json");
 const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
+  "emotion-modern-sun-zhigang-2003":["opening","action","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-modern-wang-wei":["opening","action","action","resolution","aftermath","aftermath","aftermath"],
+  "emotion-exp-nan-rendong":["opening","opening","action","action","resolution","aftermath","aftermath"],
+  "emotion-modern-huang-xuhua":["opening","action","action","resolution","aftermath","aftermath","aftermath"],
+  "civilian-modern-kaishan-island":["opening","opening","action","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-folk-wang-shunyou":["opening","opening","action","action","resolution","aftermath","aftermath","aftermath"],
+  "emotion-sent-rural-teacher":["opening","opening","action","action","resolution","action","aftermath","aftermath"],
+  "emotion-modern-chen-typesetting":["opening","opening","action","action","resolution","action","aftermath","aftermath"],
+  "emotion-modern-liu-gaokao":["opening","opening","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-v4-tangshan-earthquake":["opening","opening","action","action","action","resolution","aftermath","aftermath","aftermath","aftermath"],
+  "emotion-modern-guo-yonghuai":["opening","opening","action","action","action","action","resolution","aftermath"],
+  "emotion-sent-third-front":["opening","opening","opening","action","action","action","action","resolution","aftermath"],
+  "emotion-ed-yuan-longping":["opening","opening","action","action","action","action","action","action","resolution","aftermath"],
+  "emotion-v4-yu-you-ren":["opening","opening","action","action","action","action","resolution","aftermath"],
+  "emotion-exp-jiao-yulou":["opening","opening","action","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-modern-yu-min":["opening","action","action","action","action","resolution","action","aftermath"],
+  "emotion-ed-saihanba-hongqi":["opening","action","action","resolution","resolution","action","action","action","action","aftermath"],
+  "civilian-modern-duguima":["opening","opening","action","action","resolution","resolution","aftermath"],
+  "emotion-ed-abing":["opening","opening","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-exp-qian-xuesen":["opening","opening","action","action","action","resolution","resolution","aftermath","aftermath"],
+  "emotion-folk-tomb-keepers":["opening","opening","action","action","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-modern-yang-qiu":["opening","opening","action","action","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-v4-liang-city-wall":["opening","opening","action","action","resolution","action","action","aftermath","aftermath"],
+  "guard-modern-shangganling":["opening","opening","action","action","action","resolution","resolution","aftermath","aftermath"],
+  "emotion-v3-tang-feifan":["opening","opening","action","action","resolution","aftermath","aftermath","aftermath","aftermath"],
   "emotion-hero-xin-qiji":["opening","action","action","action","action","resolution","aftermath","aftermath"],
   "emotion-treachery-qin-hui":["opening","action","action","action","action","resolution","aftermath","aftermath"],
   "li-qingzhao-jinshi":["opening","action","action","action","action","action","action","aftermath"],
@@ -211,7 +236,7 @@ for(const unit of [...actual,...supplements]) {
     assert(last.outcome&&last.memory,unit.key);
   }
   if(featureShots.length===1)assert.equal(featureShots[0].map,unit.story.map_id,unit.key);
-  if(unit.story.event_place.off_map)assert(unit.frames.every(frame=>!frame.shot.camera.center),unit.key);
+  if(unit.story.event_place.off_map)assert(unit.frames.every(frame=>!frame.shot.camera?.center),unit.key);
 }
 for(const [i,frame] of series.frames.entries()){
   assert(cues.has(frame.shot.map),frame.shot.map);

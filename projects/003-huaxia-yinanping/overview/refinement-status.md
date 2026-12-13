@@ -20,10 +20,14 @@
 | 明 | 25 | 5 | 20 | 4 / 4 |
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
-| 当代 | 31 | 6 | 25 | 4 / 4 |
-| 合计 | 252 | 109 | 143 | 35 / 35 |
+| 当代 | 31 | 31 | 0 | 4 / 4 |
+| 合计 | 252 | 134 | 118 | 35 / 35 |
 
 ## 本批完成
+
+- [孙志刚 · 从广州街头到一份新办法](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-sun-zhigang-2003) · 八幕 MiniMax。从杭州转场，回看武汉、深圳与广州，按黄村街派出所、区待遣所、市中转站和江村救治站显示转送顺序。两个中间机构只入流程图，黄村、江村按区域约位。分开讲家属带材料追问、记者查访、两类案件判决与旧办法废止，篇末转到华坪。 [《南方都市报》原报道](https://news.sina.com.cn/c/2003-04-25/104099767s.shtml) [王雷采访手记](https://news.sina.com.cn/c/2003-12-22/14192438967.shtml) [新华社终审报道](https://news.sina.com.cn/c/2003-06-28/0906283735s.shtml) [国务院令第381号](https://www.shanghai.gov.cn/nw10539/20200813/0001-10539_714.html)
+
+- [王伟与海上搜寻 · 等他回来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-wang-wei) · 七幕 MiniMax。从大窝凼到海南陵水，保留赵宇同批出任务、阮国琴等候、黎亚喜乘渔船搜寻及十四天后海空搜救结束的记录。区分中美双方公开说法；事发海域与民船返岸方向为示意。由陵水、湖州和杭州纪念转到海口新书与阮国琴的纪念信，篇末接广州。 [外交部通报](https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/bmz_679954/1206_680528/fyrygth_680536/200104/t20010403_9361182.shtml) [央视 · 搜救结束](https://news.cctv.cn/news/special/zt1/crash/4579.html) [阮国琴 · 《人民日报》](https://paper.people.com.cn/rmrb/pc/content/202604/03/content_30149132.html)
 
 - [辛弃疾 · 起兵与《美芹十论》](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-xin-qiji) · 八幕 MiniMax。由岳王庙回到宋金对峙，分辨历城、东平府、建康、海州、淮河、江阴；奉表、北返、折返、归宋使用分段标识。擒张安国不标未经确认的金营和渡口，分开史传与洪迈的人数记载。《守淮》中的建议点与真实到访点分色，注明进呈年份异说，篇末以滁州招民和辛词收尾。[《宋史·辛弃疾传》](https://zh.wikisource.org/wiki/宋史/卷401) [洪迈《稼轩记》](https://zh.wikisource.org/wiki/稼軒記) [《美芹十论》](https://zh.wikisource.org/wiki/美芹十論)
 - [岳飞案 · 从张宪被告到三人复官](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-qin-hui) · 八幕 MiniMax。宋金和议底图切换与淮河、大散关标识接班师篇。岳飞入朝、张俊奏报、何铸初审、万俟卨接审、韩世忠追问分别呈现。临安只作城内约位，流徙线只示广南方向。岳飞、岳云与张宪的死讯和复官分人、分年显示。[《宋史·岳飞传》](https://zh.wikisource.org/wiki/宋史/卷365) [《宋宰辅编年录》卷十六](https://www.shidianguji.com/book/NGJ892411999008782121488/chapter/1luvgk0xom58m) [《鄂国金佗续编》卷十四](https://www.shidianguji.com/book/NGJ892411999028945160849/chapter/1lqde0od031v6)
@@ -311,36 +315,5 @@
 - [村里的锣响了](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liu-hulan)
 - [董力生推过一辆独轮车](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-wheelbarrow)
 - [狱中写信托付孩子的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jiang-zhuyun)
-
-</details>
-
-<details>
-<summary>当代 · 25 篇</summary>
-
-- [阿炳先借了乐器](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-abing)
-- [钱学森写给旧识的信](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-qian-xuesen)
-- [有人守着不写名字的墓](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-tomb-keepers)
-- [杨根思和邱少云的战友分别怎样讲起那场告别](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-yang-qiu)
-- [图纸上可以绕开旧城](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liang-city-wall)
-- [上甘岭坑道里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-modern-shangganling)
-- [汤飞凡和同事找到沙眼病原](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v3-tang-feifan)
-- [都贵玛在保育院照顾二十八个孩子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-modern-duguima)
-- [林县把渠水引到村口](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-saihanba-hongqi)
-- [于敏原来最爱基础理论](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-yu-min)
-- [焦裕禄在医院等一把麦穗](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-jiao-yulou)
-- [于右任](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-yu-you-ren)
-- [安江的试验稻没长出想要的样子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-yuan-longping)
-- [先在山里安一处床](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-third-front)
-- [同一个公文包](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-guo-yonghuai)
-- [唐山活下来的人先找邻居](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-tangshan-earthquake)
-- [刘海峰在山里反复读一本书](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-liu-gaokao)
-- [样张终于排出来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-chen-typesetting)
-- [村里联名请支月英来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-rural-teacher)
-- [王顺友走完最后一班马班](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-wang-shunyou)
-- [开山岛上有王继才、王仕花](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-modern-kaishan-island)
-- [黄旭华](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-huang-xuhua)
-- [大窝凼的望远镜终于落成](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-nan-rendong)
-- [王伟没有返航](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-wang-wei)
-- [孙志刚到广州上班](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-modern-sun-zhigang-2003)
 
 </details>

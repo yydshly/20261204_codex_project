@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <circle id="base" cx="48" cy="48" r="43" fill="#f6ecd7" stroke="#a69067" stroke-width="2"/>
+    <path id="face" d="M33 31q3-15 15-15t15 15l-2 16q-3 12-13 12t-13-12Z" fill="#bc8e65"/>
+    <path id="coat" d="M18 75q6-15 21-20h18q15 5 21 20-30 25-60 0Z" fill="currentColor"/>
+    <path id="cap" d="M28 34q0-11 12-17 16-8 26 7l1 8-15-3-24 6Z" fill="currentColor"/>
+    <path id="collar" d="M37 58l11 11 11-11m-11 11v18m11-10h10" fill="none" stroke="#e7d2a8" stroke-width="2"/>
+    <g id="paper">
+      <path d="M61 66h13v16H61Z" fill="#ecd7a7"/>
+      <path d="M63 70h9m-9 4h9m-9 4h7" stroke="#755638" stroke-width=".8"/>
+    </g>
+  </defs>
+  <g transform="translate(0)" color="#596447">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#cap" color="#576248"/><use href="#collar"/>
+    <path d="M31 72l12-11" stroke="#ddb27c" stroke-width="3"/>
+  </g>
+  <g transform="translate(96)" color="#74654d">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#cap" color="#665744"/><use href="#collar"/>
+    <path d="M34 69h10l-5 9Z" fill="#e1c291"/>
+  </g>
+  <g transform="translate(192)" color="#657b7b">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#collar"/>
+    <path d="M33 33q-6-16 17-18 15 1 14 18l-12-8-16 6Z" fill="#56564b"/>
+  </g>
+  <g transform="translate(288)" color="#885443">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#cap" color="#686849"/><use href="#collar"/>
+    <path d="M38 61q5 7 10 8l-11 10" stroke="#edce9f" stroke-width="3" fill="none"/>
+  </g>
+  <g transform="translate(384)" color="#4d635a">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#cap" color="#465d52"/><use href="#collar"/>
+    <use href="#paper"/>
+  </g>
+  <g transform="translate(480)" color="#796956">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#cap" color="#6d624d"/><use href="#collar"/>
+    <path d="M51 71l18-8m-20 13 19-7" stroke="#ead5ad" stroke-width="2"/>
+  </g>
+  <g transform="translate(576)" color="#73574d">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#collar"/>
+    <path d="M34 31q-1-17 15-15 14 1 16 15l-14-9-16 8Z" fill="#51463e"/>
+  </g>
+  <g transform="translate(672)" color="#506878">
+    <use href="#base"/><use href="#coat"/><use href="#face"/><use href="#collar"/>
+    <path d="M34 34q-6-16 10-19 19-3 20 16l-13-9-15 10Z" fill="#3a3830"/><use href="#paper"/>
+  </g>
+</svg>

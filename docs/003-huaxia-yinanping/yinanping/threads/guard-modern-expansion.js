@@ -41,6 +41,7 @@ window.HUAXIA_THREADS.push({
     mHungnamLog: ["美国陆军特种作战史办公室 · 兴南撤离，援引第十军报告", "https://arsof-history.org/articles/v7n1_hungnam_page_1.html"],
     mHungnamSettlement: ["韩国巨济市 · 关于兴南难民定居的历史档案", "https://tour.geoje.go.kr/board/view.geoje?boardId=BBS_0000028&dataSid=305987341&menuCd=DOM_000008902003004000&paging=ok&startPage=1270"],
     mHungnamVoices: ["韩国国立民俗博物馆 · 《从兴南到巨济》展览及难民口述", "https://www.nfm.go.kr/user/museumbbs/home/3/1274/selectMuseumBbsView.do?museumBbsIdx=10167&page=5&row=12"],
+    mShangganlingGeography: ["退役军人事务部 · 上甘岭战役与上甘岭、五圣山及金化的方位", "https://www.mva.gov.cn/sy/zt/kmyc70zn/zygs/202009/t20200929_42460.html"],
     mShangganlingMedical: ["国防部 · 上甘岭战役、卫生员王清珍与坑道后勤", "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4843738.html"],
     mShangganlingObject: ["辽宁省文旅厅 · 抗美援朝纪念馆馆藏文物名录，崔建功望远镜", "https://whly.ln.gov.cn/whly/zwgk/tzgg/2025021816133758254/2025021816131242414.pdf#page=25"],
     mYemenInterview: ["外交部 · 驻也门大使田琦2015年3月30日谈撤离", "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_677124/1206x2_677144/201503/t20150330_8005977.shtml"],

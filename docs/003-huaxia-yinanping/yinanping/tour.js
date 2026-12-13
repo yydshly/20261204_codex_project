@@ -173,11 +173,30 @@
   function openMaterial(card) {
     if (speech?.active()) speech.pause();
     const figure = node("figure","tour-material-figure");
-    figure.append(materialPhoto(card));
+    const image = materialPhoto(card);
+    if (card.readFromRight || card.zoomable) {
+      const pane = node("div","tour-manuscript");
+      pane.tabIndex = 0;
+      pane.setAttribute("role","region");
+      pane.setAttribute("aria-label",card.title+(card.readFromRight ? "，从右向左阅读" : "，从上向下阅读"));
+      pane.append(image);
+      const zoom = button("按原尺寸阅读",() => {
+        const expanded = pane.classList.toggle("expanded");
+        zoom.setAttribute("aria-pressed",String(expanded));
+        zoom.textContent = expanded ? "适应窗口" : "按原尺寸阅读";
+        if (expanded && card.readFromRight) pane.scrollLeft = pane.scrollWidth;
+      });
+      zoom.setAttribute("aria-pressed","false");
+      figure.append(pane,zoom);
+    } else {
+      figure.append(image);
+    }
     const caption = node("figcaption");
     caption.append(node("strong","",card.kind),node("p","",card.summary),node("small","",card.credit));
     const sources = node("p","tour-material-sources");
-    for (const [title,url] of [["图像出处与授权",card.source],["许可条款",card.license],["文物或地点依据",card.evidence]]) {
+    const sourceLabel = card.license ? "图像出处与授权" : "图像出处";
+    for (const [title,url] of [[sourceLabel,card.source],["许可条款",card.license],["文物或地点依据",card.evidence]]) {
+      if (!url) continue;
       const source = link(title + " ↗",url);
       source.target = "_blank";
       source.rel = "noopener noreferrer";
@@ -1084,8 +1103,9 @@
   }
 
   function regionalCamera(config, signal) {
+    const start = overlay.clientWidth < 500 && config.compactStart ? config.compactStart : config.start;
     if (regionalView?.id !== config.id || regionalView.bounds !== config.bounds) {
-      regionalView = {id:config.id, bounds:config.bounds, view:config.start};
+      regionalView = {id:config.id, bounds:config.bounds, view:start};
     }
     const state = regionalView;
     let flight;
@@ -1101,7 +1121,7 @@
       if (state.view.every((value, i) => Math.abs(value - to[i]) < .001)) return;
       flight = {from:state.view, to, painted:now, elapsed:0};
     }
-    steer(config.start, performance.now());
+    steer(start, performance.now());
     return {
       steer,
       advance(now) {
@@ -1249,6 +1269,7 @@
     stage.dataset.physicalMap = String(Boolean(shot.physical_map && (!overview || (!shot.mapStages && shot.contextMap?.replaceTerritories))));
     stage.dataset.overview = String(overview);
     stage.dataset.mapLayout = shot.mapLayout || "";
+    stage.toggleAttribute("data-historical-coast",Boolean(shot.historicalCoast && !overview));
     stage.toggleAttribute("data-summary-catalog",Boolean(shot.catalogMap));
     locator.setAttribute("aria-pressed",String(overview));
     locator.disabled = !chapter.eras;
@@ -1869,7 +1890,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=xin-qiji-2","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=modern-release-1","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
@@ -1929,13 +1950,13 @@
   }
 
   Promise.all([
-    request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=ban-chao-return", "json"),
-    request("overview/catalog.json", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=xin-qiji-2"), import("./overview/spine.mjs?v=wang-fu-1"), import("./overview/spine-script.mjs"),
+    request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=modern-release-1", "json"),
+    request("overview/catalog.json?v=modern-release-1", "json"), request("data/tour/tour-scenes.json", "json"),
+    import("./overview/series.mjs?v=modern-release-1"), import("./overview/spine.mjs?v=duguima-1"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
-    import("./overview/guide-speech.mjs?v=story-continuity"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
+    import("./overview/guide-speech.mjs?v=story-rewind-1"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
-    import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=jinshi-1"),
+    import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=jiang-letter-1"),
     previewMode ? import("./overview/chronology-preview.mjs?v=chronology-modern") : null,
     previewMode ? import("./overview/catalog-layout.mjs") : null,
   ]).then(([definition, stories, catalog, screenplay, data, route, script, visuals, audio, mapCamera, literary, periods, {mapControls},

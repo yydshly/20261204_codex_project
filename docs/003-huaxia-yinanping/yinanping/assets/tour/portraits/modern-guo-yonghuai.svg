@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 192">
+  <defs>
+    <g id="rim"><circle cx="48" cy="48" r="42" fill="#eee6d5" stroke="#a39477" stroke-width="2"/></g>
+    <path id="head" d="M34 39c0-9 6-17 14-17s14 8 14 17c0 12-7 20-14 20s-14-8-14-20Z" fill="#d2b693"/>
+    <path id="shirt" d="M18 78c4-13 15-23 24-24h12c12 2 20 11 24 24Z" fill="currentColor"/>
+    <path id="collar" d="m38 57 10 12 10-12" fill="none" stroke="#ddceb0" stroke-width="2"/>
+  </defs>
+  <g><use href="#rim"/><use href="#shirt" color="#526474"/><use href="#head"/><path d="M32 38v-8l8-11 19 2 6 16-10-7-16 1Z" fill="#6e7369"/><path d="M36 39h25m-22 0v6h8v-6m4 0v6h8v-6" fill="none" stroke="#555a54" stroke-width="1.6"/><use href="#collar"/></g>
+  <g transform="translate(96)"><use href="#rim"/><use href="#shirt" color="#85594e"/><path d="M30 44c-1 13 3 17 10 19l2-21Z" fill="#4c4941"/><use href="#head"/><path d="M31 43 31 33q3-15 18-15 17 1 17 21l-14-11-12 8Z" fill="#4c4941"/><use href="#collar"/></g>
+  <g transform="translate(192)"><use href="#rim"/><use href="#shirt" color="#69624e"/><use href="#head"/><path d="M32 36c0-14 9-20 19-19 8 0 13 6 15 16l-10-5-10 3-10 1Z" fill="#3f4b49"/><use href="#collar"/></g>
+  <g transform="translate(288)"><use href="#rim"/><use href="#shirt" color="#5e7063"/><use href="#head"/><path d="M31 38l3-13 16-7 15 7 2 10-10 4Z" fill="#485c4c"/><path d="M35 39h23l9-4m-29 23 10 10 9-10" fill="none" stroke="#a7ac92" stroke-width="2"/></g>
+  <g transform="translate(0 96)"><use href="#rim"/><use href="#shirt" color="#84735b"/><use href="#head"/><path d="M32 42v-8c0-10 6-16 17-16 10 1 16 8 17 15l-13-5-13 3-5 11Z" fill="#413f37"/><use href="#collar"/></g>
+  <g transform="translate(96 96)"><use href="#rim"/><use href="#shirt" color="#6d6752"/><use href="#head"/><path d="M31 35v-6q6-10 19-10 12 0 16 10l5 7Z" fill="#595b4e"/><use href="#collar"/></g>
+  <g transform="translate(192 96)"><use href="#rim"/><use href="#shirt" color="#8e6d55"/><path d="M33 40c0 12-8 15-7 21l7 1 8-16Z" fill="#54453c"/><use href="#head"/><path d="M32 41v-8c0-9 7-14 17-14 10 1 17 7 17 17-8-1-13-5-18-10-5 7-9 11-16 15Z" fill="#54453c"/><use href="#collar"/></g>
+</svg>

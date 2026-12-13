@@ -29,7 +29,7 @@ import {palaceRelicsId} from "./palace-relics-episode.mjs";
 import {liandaId} from "./lianda-episode.mjs";
 import {lisbonMaruId} from "./lisbon-maru-episode.mjs";
 import {dachenId} from "./dachen-episode.mjs";
-import {dengJiaxianId} from "./deng-jiaxian-episode.mjs";
+import {dengJiaxianId,dengJiaxianEpisode} from "./deng-jiaxian-episode.mjs";
 import {veteransReturnId} from "./veterans-return-episode.mjs";
 import {zhangGuimeiId} from "./zhang-guimei-episode.mjs";
 import {yingxiuId} from "./yingxiu-episode.mjs";
@@ -189,7 +189,8 @@ export function buildSpine(library) {
       const chronologicalEnd=feature.frames.at(-1).shot;
       const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) :
         group.story===jiKangId ? jiKangEpisode(feature.story.quote,{chronological:false}).at(-1) :
-        group.story===zuTiId ? zuTiEpisode().at(-1) : suiyangGuide?.at(-1) ?? chronologicalEnd;
+        group.story===zuTiId ? zuTiEpisode().at(-1) :
+        group.story===dengJiaxianId ? dengJiaxianEpisode(feature.story.quote,{chronological:false}).at(-1) : suiyangGuide?.at(-1) ?? chronologicalEnd;
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
       const nextStories={

@@ -17,7 +17,6 @@ const remembrance = ["国家国防科技工业局转新华社 · 许鹿希采访
 
 const scene = {places:{
   dachen:place("浙江大陈",121.8861,28.4458),
-  keelung:place("基隆港",121.746,25.147),
   beijing:place("北京",116.407,39.904),
   kunming:place("昆明 · 西南联大",102.699,25.066),
   home:{...place("北京 · 邓家城区约位",116.333,39.981),precision:"region"},
@@ -60,23 +59,22 @@ function frame({phase="action",caption="现代地理底图 · 地点与历史时
   };
 }
 
-export function dengJiaxianEpisode(quote) {
+export function dengJiaxianEpisode(quote,{chronological=true}={}) {
   return [
     frame({
-      phase:"opening",heading:"从海边转进北京，他接到一项新任务",
-      when:"1955年大陈撤离之后 · 1958年北京",area:"大陈外海 · 基隆 · 北京",
-      bounds:easternChina,view:[117.05,29.5,1.015],
-      lead:"从大陈和基隆向北移到北京。这是两篇故事之间的地图转场。",
-      mapPlaces:[coast,office],
+      phase:"opening",heading:"一九五八年的北京，他接到一项新任务",
+      when:"1958年 · 北京",area:"北京 / 昆明",
+      bounds:easternChina,view:[115.7,37.48,1.14],
+      lead:"先在北京认人，再把地图向西南转到他求学的昆明。",
+      mapPlaces:[office],
       spoken:[
-        words("上一程，从大陈坐船的人在台湾各地安家。现在把视线从海边转向北京。那里有一位年轻的物理学家，也要换一种过日子的方式。","context"),
+        words("先看一九五八年的北京。有位年轻的物理学家在这里做研究。接下来，他的工作和家人的生活都要变了。","context"),
         words("他叫邓稼先，在昆明的西南联大念过物理，后来到美国求学。一九五零年获得博士学位后，他很快回国，在中国科学院做物理研究。"),
         words("五十年代，朝鲜战争和随之而来的核威胁，让中国决定开展自己的核武器研究。筹建的机构需要懂理论物理的人。一九五八年八月，邓稼先被调去带理论研究组。原来的工作可以公开发表，新任务从一开始就得保密。"),
       ],
       actions:[
-        label(["dachen","keelung","beijing"]),
-        focus("dachen","deng-from-dachen","boat","从大陈迁居接到北京","地图转场，跨过三个年头",at("从大陈坐船的人",600),"navy"),
-        steer("沿东部向北找到北京。前一篇的航线到这里收束。",[115.55,35.16,1.08],at("把视线从海边转向北京",5800)),
+        label(["beijing"]),
+        focus("beijing","deng-1958-beijing","person","1958年 · 北京","他在这里做物理研究",at("先看一九五八年的北京",0),"geography"),
         focus("beijing","deng-beijing-physicist","person","邓稼先 · 在北京做物理研究","1950年从美国留学归来",at("他叫邓稼先",10300),"geography"),
         label(["kunming"]),
         steer("稍向西南找到昆明。西南联大是他读物理的地方。",[109.5,31.05,1.02],at("在昆明的西南联大念过物理",11600)),
@@ -193,14 +191,14 @@ export function dengJiaxianEpisode(quote) {
     }),
     frame({
       phase:"aftermath",heading:"同事写他怎么带人，家人查访他走过的路",
-      when:"1986年以后 · 书信、传记与纪念",area:"北京 · 回到海峡的下一条线索",
+      when:"1986年以后 · 书信、传记与纪念",area:chronological?"北京 · 回到六十年代初的下一篇":"北京 · 回到海峡的下一条线索",
       bounds:easternChina,view:[115.7,36.15,1.08],
-      lead:"从北京的病房走到留下手稿和回忆的人，再将视野转回海峡。",
-      mapPlaces:[sickroom,museum,coast],
+      lead:chronological?"在北京记下手稿与回忆，下一篇回到六十年代初，循上海北上的方向找到四子王旗。":"从北京的病房走到留下手稿和回忆的人，再将视野转回海峡。",
+      mapPlaces:chronological?[sickroom,museum]:[sickroom,museum,coast],
       spoken:[
         words("他去世后，杨振宁给许鹿希写信，回想两人的多年交往。于敏、胡仁宇和胡思得后来也公开撰文。胡思得记得的，是他怎样手把手带年轻人读文献、学会提出问题。","memory"),
         words("许鹿希去访谈他原来的同事，查资料。女儿邓志典、儿子邓志平和亲属葛康同也参与整理，一九九八年出版了《邓稼先传》。一九九九年，邓稼先被追授两弹一星功勋奖章。后来还有他留下的手稿，许鹿希把其中一部分捐给了清华。"),
-        words("从调动那一晚，只能说工作要换了，到后来母子一起整理回忆，一家人用了许多年，才把那些经历一段一段拼起来。下一段再把地图转回海峡，看看还有哪些人，后来终于等到回乡的消息。"),
+        words("从调动那一晚，只能说工作要换了，到后来母子一起整理回忆，一家人用了许多年，才把那些经历一段一段拼起来。"+(chronological?"下一篇，时间拨回六十年代初。有一批孩子要从上海坐火车往北走，草原上有人在等他们。":"下一段再把地图转回海峡，看看还有哪些人，后来终于等到回乡的消息。")),
       ],
       actions:[
         label(["beijing"]),
@@ -208,10 +206,14 @@ export function dengJiaxianEpisode(quote) {
         focus("beijing","deng-family-publishes-biography","book","1998年 · 家人整理《邓稼先传》","许鹿希与儿女、亲属一起查访和整理",at("一九九八年出版了",25200),"civilian"),
         focus("beijing","deng-awarded-1999","official","1999年 · 追授功勋奖章","两弹一星功勋奖章",at("邓稼先被追授",31000),"geography"),
         focus("archive","deng-family-preserves-manuscripts","book","清华 · 捐赠手稿与档案","百年展展出捐赠手稿、学籍和工作档案",at("许鹿希把其中一部分捐给了清华",36200),"civilian"),
-        steer("将视野从北京移回东南沿海和台湾海峡。",[117.2,29.1,1.03],at("下一段再把地图转回海峡",49300)),
+        chronological ?
+          steer("从北京移向上海，接下一篇。",[118.4,33.6,1.03],at("从上海坐火车往北走",49300)) :
+          steer("将视野从北京移回东南沿海和台湾海峡。",[117.2,29.1,1.03],at("下一段再把地图转回海峡",49300)),
       ],
       people:[xu,children,yang,hu,yu],
-      related:[{id:"civilian-modern-dachen",label:"前一程 · 大陈迁居"},{id:"emotion-v4-veterans-return",label:"接续线索 · 两岸老兵返乡"}],
+      relatedStories:[{id:"emotion-v3-tang-feifan",label:"前一程 · 汤飞凡与沙眼病原"},chronological ?
+        {id:"civilian-modern-duguima",label:"接着看 · 都贵玛和二十八个孩子"} :
+        {id:"emotion-v4-veterans-return",label:"接续线索 · 两岸老兵返乡"}],
       sources:[friendship,remembrance,lastLetters,biography,exhibition],
     }),
   ];

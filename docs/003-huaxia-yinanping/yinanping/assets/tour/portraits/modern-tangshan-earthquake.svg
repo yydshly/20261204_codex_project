@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 288">
+  <defs>
+    <g id="rim"><circle cx="48" cy="48" r="42" fill="#eee6d5" stroke="#a39477" stroke-width="2"/></g>
+    <path id="head" d="M34 39c0-9 6-17 14-17s14 8 14 17c0 12-7 20-14 20s-14-8-14-20Z" fill="#d2b693"/>
+    <path id="shirt" d="M18 78c4-13 15-23 24-24h12c12 2 20 11 24 24Z" fill="currentColor"/>
+    <path id="cap" d="M30 36l3-10 14-8 18 6 3 12Z" fill="currentColor"/>
+    <path id="hair" d="M31 41v-8q2-15 18-15 17 0 17 19l-14-9-13 6Z" fill="currentColor"/>
+    <path id="long" d="M33 34q-6 7-7 24h11l6-13Zm21 5 4 18h11l-7-22Z" fill="currentColor"/>
+    <path id="collar" d="m38 57 10 11 10-11" fill="none" stroke="#d5c7a8" stroke-width="2.2"/>
+    <path id="lapels" d="m36 58 8 8-2 13h12l-2-13 7-8" fill="#e7d9bd"/>
+  </defs>
+  <g transform="translate(0 0)"><use href="#rim"/><use href="#shirt" color="#677c68"/><use href="#head"/><use href="#hair" color="#4f4a40"/><use href="#collar"/></g>
+  <g transform="translate(96 0)"><use href="#rim"/><use href="#shirt" color="#895c48"/><use href="#head"/><use href="#cap" color="#5f6250"/><use href="#collar"/></g>
+  <g transform="translate(192 0)"><use href="#rim"/><use href="#shirt" color="#8a6d56"/><use href="#long" color="#4b493d"/><use href="#head"/><use href="#hair" color="#4b493d"/><use href="#collar"/></g>
+  <g transform="translate(288 0)"><use href="#rim"/><use href="#shirt" color="#666f55"/><use href="#head"/><use href="#cap" color="#455345"/><use href="#collar"/></g>
+  <g transform="translate(0 96)"><use href="#rim"/><use href="#shirt" color="#65798a"/><use href="#head"/><use href="#hair" color="#494d46"/><use href="#lapels"/></g>
+  <g transform="translate(96 96)"><use href="#rim"/><use href="#shirt" color="#929985"/><use href="#long" color="#526266"/><use href="#head"/><use href="#long" color="#526266"/><use href="#lapels"/></g>
+  <g transform="translate(192 96)"><use href="#rim"/><use href="#shirt" color="#9b745c"/><use href="#long" color="#50483d"/><use href="#head"/><use href="#hair" color="#50483d"/><use href="#collar"/></g>
+  <g transform="translate(288 96)"><use href="#rim"/><use href="#shirt" color="#65715b"/><use href="#head"/><use href="#cap" color="#5a6050"/><use href="#collar"/></g>
+  <g transform="translate(0 192)"><use href="#rim"/><use href="#shirt" color="#7f5851"/><use href="#long" color="#56524a"/><use href="#head"/><use href="#hair" color="#56524a"/><use href="#lapels"/></g>
+  <g transform="translate(96 192)"><use href="#rim"/><use href="#shirt" color="#606f71"/><use href="#head"/><use href="#cap" color="#696150"/><use href="#collar"/></g>
+  <g transform="translate(192 192)"><use href="#rim"/><use href="#shirt" color="#917259"/><use href="#head"/><use href="#hair" color="#655d4a"/><use href="#collar"/></g>
+</svg>

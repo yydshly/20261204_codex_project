@@ -9,6 +9,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     branchWuReport: ["Wellcome Collection · 1911年奉天万国鼠疫研究会报告原刊", "https://wellcomecollection.org/works/f5rfkfp4"],
     branchWuSociety: ["上海市医学会 · 伍连德传略，引其自传中1914年商议办学会的回忆", "https://www.shsma.org.cn/web/humanity?news_id=41537&type=people_detail"],
     branchWuMuseum: ["哈尔滨医科大学 · 原防疫事务总处旧址纪念馆的筹建", "https://www.hrbmu.edu.cn/info/1461/10389.htm"],
+    branchTangTongren: ["《医学与哲学》· 同仁医院在崇文门内东交民巷东口","https://yizhe.dmu.edu.cn/data/article/yxyzx/preview/pdf/2018-6A-22.pdf#page=3"],
     branchTangResearch: ["中国科学院院士文库 · 汤飞凡档案与《沙眼病原研究》著录", "https://yswk.csdl.ac.cn/ys_detail?casid=1957C04"],
     branchTangNews: ["《人民日报》1956年8月3日第7版 · 学术会议消息", "https://cn.govopendata.com/renminribao/1956/08/03/7/"],
     branchTangCriticism: ["《人民日报》1958年9月22日第7版 · 当时报刊对批判会议的报道", "https://cn.govopendata.com/renminribao/1958/09/22/7/"],
@@ -72,7 +73,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     },
     {
       id: "emotion-v3-tang-feifan", era: "modern", year: 1955, guard: false,
-      date: "1955—1958年 · 沙眼研究公开至汤飞凡去世",
+      date: "1955—1958年 · 沙眼研究取得突破至汤飞凡去世",
       title: "汤飞凡和同事找到沙眼病原，两年后他成了公开批判的对象",
       brief: "病人求诊、眼科判断与实验室合作积累起来，团队报告找到沙眼病原。两年后，同一份报纸已经出现对汤飞凡的公开批判，汤于1958年9月去世。",
       people: ["汤飞凡", "张晓楼", "李一飞", "黄元桐", "同仁医院就诊者"], places: ["北京", "北京同仁医院"],
@@ -85,7 +86,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "论文署名、院士档案与纪念邮票", text: "1992年的纪念邮票把他的名字交给公众，论文署名让读者还能找到其他参加研究的人。并读署名和当年新闻，可保留团队的工作与个人遭遇。", sources: ["branchTangResearch", "branchTangMemory", "branchTangCriticism"] },
       emotion: {
         protagonists: [{ name: "汤飞凡", role: "医者", gender: "male", group: "中华人民共和国" }, { name: "张晓楼", role: "医者", gender: "male", group: "中华人民共和国" }],
-        visit: [{ name: "北京同仁医院一带", coords: [116.418, 39.905], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "branchTangResearch" }],
+        visit: [{ name: "北京同仁医院一带", coords: [116.411, 39.901], note: "崇文门同仁医院院区约位，原门诊与实验用房确址未详。", source: "branchTangTongren" }],
         rehabilitated: { year: 1979, deathYear: 1958, by: "卫生部", what: "据传记记载，举行追悼会、恢复名誉", source: "v4TangMemoir" },
         tones: ["admiration", "anger", "grief"], motifs: ["unfulfilled", "unsung-devotion"],
         question: "已经把研究交给同行检验的人，为什么还会在公开批判中失去说话的机会？",

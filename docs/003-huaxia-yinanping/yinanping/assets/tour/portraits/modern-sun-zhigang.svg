@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192">
+  <defs>
+    <circle id="ring" cx="48" cy="48" r="42" fill="#ede7d5" stroke="#a49a81" stroke-width="2"/>
+    <path id="chest" d="M18 80c4-14 15-23 26-23h8c12 0 22 9 26 23Z" fill="currentColor"/>
+    <path id="face" d="M35 35q1-12 13-12t13 12v11q-2 14-13 15-11-1-13-15Z" fill="#d1b598"/>
+    <path id="hair" d="M33 38l1-11 7-7 12-1 10 5 1 12-8-7-14 1Z" fill="currentColor"/>
+    <path id="collar" d="m36 60 12 10 12-10m-12 10v10" fill="none" stroke="#e7dbbf" stroke-width="2"/>
+    <path id="badge" d="M59 66h10v8H59Z" fill="#e3d3aa"/>
+  </defs>
+  <g><use href="#ring"/><use href="#chest" color="#8d634f"/><use href="#face"/>
+    <use href="#hair" color="#41524a"/><use href="#collar"/><path d="M31 63l9 17" stroke="#434f48" stroke-width="3"/></g>
+  <g transform="translate(96)"><use href="#ring"/><use href="#chest" color="#577b71"/><use href="#face"/>
+    <use href="#hair" color="#455752"/><use href="#collar"/><use href="#badge"/></g>
+  <g transform="translate(192)"><use href="#ring"/><use href="#chest" color="#766958"/><use href="#face"/>
+    <path d="M31 33l5-9 12-5 13 4 5 10-17-2-18 6Z" fill="#6f6e5e"/><use href="#collar"/></g>
+  <g transform="translate(0 96)"><use href="#ring"/><use href="#chest" color="#46666a"/><use href="#face"/>
+    <use href="#hair" color="#454d49"/><use href="#collar"/><use href="#badge"/></g>
+  <g transform="translate(96 96)"><use href="#ring"/><use href="#chest" color="#696750"/><use href="#face"/>
+    <use href="#hair" color="#5a534b"/><use href="#collar"/><use href="#badge"/></g>
+</svg>

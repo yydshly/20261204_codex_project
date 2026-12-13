@@ -55,6 +55,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     folkSchoolReturn: ["华坪女高返乡毕业生与张桂梅访谈 · 周云丽及周云翠的经历", "https://w.yp.gov.cn/contents/2025/12/23/receive-4fb9841b-6111-4d96-bac9-1e61344d6936.html"],
     folkSchoolCohort: ["全国政协网站 · 首批94名学生与张桂梅的校园日常", "https://www.cppcc.gov.cn/zxww/2022/10/10/ARTI1665387492712152.shtml"],
     folkTombHuang: ["退役军人事务部转载央视 · 黄富财三代守护与张忠认亲访问", "https://www.mva.gov.cn/xinwen/mtbd/202504/t20250407_488239.html"],
+    folkTombChen: ["新华社 · 陈美善陪父亲赴沈阳认亲", "https://cpc.people.com.cn/n1/2022/0401/c443592-32390204.html"],
     folkTombDNA: ["退役军人事务部 · 2019年许玉忠等烈士身份确认与亲属回忆", "https://www.mva.gov.cn/xinwen/mtbd/201910/t20191015_32579.html"],
     folkTombHelp: ["退役军人事务部 · 烈士寻亲的档案、家属与跨地核查", "https://www.mva.gov.cn/xinwen/mtbd/202109/t20210928_51444.html"],
     folkTombVolunteer: ["辽宁省政府转载辽宁日报 · 常俊杰等志愿者寻访烈士家属", "https://www.ln.gov.cn/web/ywdt/jrln/wzxx2018/2026040908544313775/index.shtml"],
@@ -250,13 +251,13 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       civilian: { name: "守墓人黄富财一家与奔走寻亲的志愿者", text: "黄富财一家三代记住藏有遗骸的地点。另有常俊杰等志愿者对照家属和档案留下的线索。", sources: ["folkTombHuang", "folkTombVolunteer"] },
       sections: [
         { title: "长辈记住的是一处地，后辈照着去找", text: "江西吉安六渡村，黄富财一家守过一座没有标明姓名的墓地。这户人从1931年起把地点和守护之约从祖母传给父亲，再告诉黄富财。有些年无人到墓前认亲，一家人知道的是安葬在哪里、清明该往哪边走。等到有关部门寻找黄公略遗骸，需要的正是墓址这样具体的旧线索。村民从长辈那里记住的地方，后来成了寻访的线索。", sources: ["folkTombHuang"] },
-        { title: "遗属等过家书，也在多年后重新听到名字", text: "另一段寻找与1950年牺牲的陈曾吉有关。家书曾从海南寄来，弟弟陈虎山后来听长辈说哥哥已经牺牲，家人却没能很快找到安葬处。2019年一批在韩志愿军烈士遗骸身份获确认，陈虎山从家乡赶到沈阳认亲。军事医学研究团队把部分遗骸和亲属样本比对，并结合军队档案与其他材料。当日接到鉴定证书的还有许玉忠亲属，家里世代讲着的人终于能和归来的棺椁相认。", sources: ["folkTombDNA", "folkTombHelp"] },
+        { title: "遗属等过家书，也在多年后重新听到名字", text: "另一段寻找与1950年牺牲的陈曾吉有关。家书曾从海南寄来，弟弟陈虎山后来听长辈说哥哥已经牺牲，家人却没能很快找到安葬处。2019年一批在韩志愿军烈士遗骸身份获确认，陈美善陪父亲陈虎山到沈阳认亲。军事医学研究团队把部分遗骸和亲属样本比对，并结合军队档案与其他材料。当日接到鉴定证书的还有许玉忠亲属，家里世代讲着的人终于能和归来的棺椁相认。", sources: ["folkTombDNA", "folkTombChen", "folkTombHelp"] },
         { title: "消息送到村里，找人工作还得一件件继续", text: "黄富财一家等来的回音，是黄公略的外孙张忠与他取得联系。2025年，二人与家人一起祭扫。守过墓的人和来认亲的人，终于在同一处地方站到了一起。还有许多安葬地和亲属无法接上的案件。辽宁朝阳的常俊杰等志愿者从地方名单找人、联系烈属，再请有关方面确认。有的人拿着旧档案一趟趟问，有的人等着送来地址。改过的县名、当年的姓名出处和搬过一次的墓地，都会让这段路重新绕远。", sources: ["folkTombHuang", "folkTombVolunteer", "folkTombHelp"] },
       ],
       memory: { label: "村民家属访问、亲缘鉴定证书和志愿寻亲记录", text: "黄富财一家守墓与在韩志愿军遗骸比对是不同地点和不同年代的案例。可分别追到当时家属的声音。", sources: ["folkTombHuang", "folkTombDNA", "folkTombVolunteer"] },
       emotion: {
         protagonists: [{ name: "黄富财", role: "农民", gender: "male", group: "中华人民共和国" }, { name: "张忠", role: "平民", gender: "male", group: "中华人民共和国" }],
-        visit: [{ name: "吉安东固一带", coords: [115.326, 26.810], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "folkTombHuang" }],
+        visit: [{ name: "吉安东固革命烈士陵园一带", coords: [115.392, 26.726], note: "按东固畲族乡集镇作区域约位。黄公略2024年迁葬于此，六渡村旧墓不标确址。", source: "folkTombHuang" }],
         tones: ["grief", "relief", "admiration"], motifs: ["unsung-devotion", "ordinary-courage"], question: "碑上还没名字时，为什么有人仍把给它扫墓当成家里要做的事？", stakes: "守墓者知道一个地点却未必知全名，遗属知道名字却未必找到墓。需要不同的人把两头的证据接起来。", value: "留一处坟墓，记一个旧称，核一份档案，都可能在多年以后让一家人知道亲人去了哪里。", memory: "访谈保留黄公略家属对守墓者的感谢，2019年仪式有公示认亲案例。", debate: "寻亲找到家属、确认墓地和完成遗骸身份鉴定是不同环节，口述与名单需经权责机构核对。",
         quote: { text: "我们家对黄富财家的感激之情一直没有断。", by: "黄公略外孙张忠在2025年央视采访中说", source: "folkTombHuang" },
         legacy: { honors: "2019年，退役军人事务部为归来烈士亲属颁发亲缘鉴定证书。继而按确认身份者的姓名安排认亲与纪念。", laterVoices: "陈虎山口述兄长陈曾吉最后一次寄信的地点。黄公略外孙张忠访见黄富财后，把感谢一家守护的心意向记者说明。", impact: "收殓者口传的旧位置、家属保存的姓名和专业部门逐案核验，让一些长期无名或无人相认的墓回到可查的个人生平。", appraisal: "公开认亲工作把郑重辨认每个姓名作为对逝者的尊重。家属则把多代守护视为一段无法用墓址本身表达的情义。", actions: "黄富财接续父辈照看墓地，给寻找者提供线索。常俊杰等志愿者持续联系家属、核清异地旧名和安葬线索，再交有关部门确认，专业人员则结合档案开展身份鉴定。", sources: ["folkTombHuang", "folkTombDNA", "folkTombHelp", "folkTombVolunteer"] },
