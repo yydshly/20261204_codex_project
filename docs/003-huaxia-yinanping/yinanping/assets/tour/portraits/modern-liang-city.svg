@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96">
+  <title>建筑学者与城市规划师的角色示意</title>
+  <defs>
+    <circle id="paper" cx="48" cy="48" r="43" fill="#f1e7ca" stroke="#a38c66" stroke-width="2"/>
+    <path id="face" d="M32 32q2-14 16-14 15 0 17 14l-3 15q-3 12-14 12t-13-12Z" fill="#c09065"/>
+    <path id="coat" d="M17 74q5-13 21-18h20q16 4 21 18-30 25-62 0Z" fill="currentColor"/>
+    <path id="collar" d="m38 57 10 11 10-11m-10 11v17" stroke="#dcc7a1" stroke-width="2" fill="none"/>
+  </defs>
+  <g color="#465f53">
+    <use href="#paper"/><use href="#face"/>
+    <path d="M31 34q-3-21 15-21 10-1 19 10l-4 10-7-9-11 5Z" fill="#414b45"/>
+    <path d="M34 37h11v7H34Zm16 0h11v7H50ZM45 40h5" fill="none" stroke="#292e29" stroke-width="1.5"/>
+    <use href="#coat"/><use href="#collar"/>
+    <path d="m65 63 12 4v13l-12-4Z" fill="#d8c79d"/>
+  </g>
+  <g transform="translate(96)" color="#565746">
+    <use href="#paper"/><use href="#face"/>
+    <path d="M32 35q-3-19 14-22 12-2 19 11l-3 10-5-10-14 1Z" fill="#383c35"/>
+    <use href="#coat"/><use href="#collar"/>
+    <path d="M60 72 79 62v14L60 86Z" fill="#e0ccaa" stroke="#79664c"/>
+    <path d="m63 76 12-7m-12 11 12-7" stroke="#967457" fill="none"/>
+  </g>
+</svg>

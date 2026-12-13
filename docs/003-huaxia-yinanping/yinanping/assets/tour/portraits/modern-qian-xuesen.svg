@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <defs>
+    <circle id="back" cx="48" cy="48" r="43" fill="#f6ecd8" stroke="#a58b5d" stroke-width="2"/>
+    <path id="coat" d="M18 75q5-14 21-20h18q16 6 21 20-30 27-60 0Z" fill="currentColor"/>
+    <path id="face" d="M33 34q0-16 15-16t15 16l-2 13q-3 12-13 12T35 47Z" fill="#be8d64"/>
+    <path id="shirt" d="M38 57l10 12 10-12 4 17-14 15-13-15Z" fill="#f9eacb"/>
+  </defs>
+  <g color="#344c5b">
+    <use href="#back"/><use href="#coat"/><use href="#shirt"/><use href="#face"/>
+    <path d="M33 35q-6-15 3-20 13-8 26 0 7 5 1 18l-8-9-17 2Z" fill="#323332"/>
+    <path d="M45 71l3-4 4 4-4 16Z" fill="#9c543d"/>
+    <path d="M59 72h12v6H59Z" fill="#d7c4a1"/>
+  </g>
+  <g transform="translate(96)" color="#80523e">
+    <use href="#back"/><use href="#coat"/><use href="#face"/>
+    <path d="M30 46q-5-13 2-25 8-13 24-8 14 3 14 17l-10-5-15 6-8 1-2 13Z" fill="#343130"/>
+    <path d="M61 40q10-3 9 5-1 8-9 4" fill="#343130"/>
+    <path d="M37 56q12 13 28 4l-9 12 4 11" fill="none" stroke="#f4dba9" stroke-width="3"/>
+  </g>
+  <g transform="translate(192)" color="#4e6655">
+    <use href="#back"/><use href="#coat"/><use href="#shirt"/><use href="#face"/>
+    <path d="M34 35q-8-14 2-19 14-9 27 1l1 13-11-8-14 6Z" fill="#404039"/>
+    <path d="M35 37h26m-26 0v6h10v-6m6 0v6h10v-6m-13 30v19" fill="none" stroke="#333933" stroke-width="1.65"/>
+  </g>
+  <g transform="translate(288)" color="#7a6a52">
+    <use href="#back"/><use href="#coat"/><use href="#face"/>
+    <path d="M31 28q-1-15 17-16 12 2 16 16l-11-7-14 7Z" fill="#453f35"/>
+    <path d="M40 59l10 10 6-10m1 14 13-2 6 10-14 4Z" fill="#ead7af"/>
+  </g>
+</svg>

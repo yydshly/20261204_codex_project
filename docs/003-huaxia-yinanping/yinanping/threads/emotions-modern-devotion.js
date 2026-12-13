@@ -48,7 +48,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "战友回忆、追认与连队传承", text: "开篇以可查采访与部队记录为据。两人牺牲的不同时间和场合分别注明。", sources: ["emDevYang", "emDevQiu", "emDevQiuHonors"] },
       emotion: {
         protagonists: [{ name: "杨根思", role: "士卒", gender: "male", group: "中华人民共和国" }, { name: "邱少云", role: "士卒", gender: "male", group: "中华人民共和国" }],
-        visit: [{ name: "杨根思烈士陵园（泰兴一带）", coords: [120.060, 32.184], note: "泰兴纪念杨根思的地区参照，战场在朝鲜。", source: "emDevYang" }],
+        visit: [{ name: "泰兴杨根思烈士陵园", coords: [120.012, 32.254], note: "根思乡纪念设施，位置据 OpenStreetMap way 305585131；两人在沈阳安葬，战场在朝鲜。", source: "emDevYang" }],
         month: 11, day: 29,
         tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
         legacy: {

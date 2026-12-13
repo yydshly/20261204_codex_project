@@ -515,7 +515,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "杨贵的编志回忆、年代资料和林场职工的记述", text: "红旗渠有开工、总干渠通水、配套竣工几个时间点。塞罕坝早期苗木照片和职工回忆说明首次造林的困难。", sources: ["edCanalYang", "edCanalDated", "edForestCrew"] },
       emotion: {
         protagonists: [{ name: "杨贵", role: "官员", gender: "male", group: "中华人民共和国" }, { name: "陈彦娴", role: "工匠", gender: "female", group: "中华人民共和国" }, { name: "林县民工", role: "工匠", gender: "unknown", group: "中华人民共和国" }, { name: "塞罕坝造林工人", role: "工匠", gender: "unknown", group: "中华人民共和国" }],
-        visit: [{ name: "林州红旗渠渠首一带", coords: [113.738, 36.542], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "edCanalYang" }],
+        visit: [{ name: "林州红旗渠分水岭", coords: [113.809, 36.232], note: "总干渠通水典礼举行处，取分水苑纪念馆一带。渠首在山西省平顺县。", source: "edCanalDated" }],
         tones: ["admiration", "relief", "dilemma"], motifs: ["ordinary-courage", "unsung-devotion"],
         question: "现在顺渠用水和走进树林时，能不能想起当年那一季种下却没能活的树？",
         stakes: "长期缺水、季节严寒和人手有限分别逼着两地想新的办法，也决定了工程完工后仍需照常管理。",

@@ -330,7 +330,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-modern-shangganling", tones: ["admiration", "grief"], motifs: ["last-stand", "unsung-devotion"],
     protagonists: [{ name: "崔建功", role: "将领", gender: "male", group: "中华人民共和国" }, { name: "王清珍", role: "医者", gender: "female", group: "中华人民共和国" }, { name: "黄继光", role: "士卒", gender: "male", group: "中华人民共和国" }],
-    visit: [{ name: "上甘岭战区（今朝鲜一带）", coords: [127.545, 38.327], note: "朝鲜半岛中部战区约位，战地旧称以资料为准。", source: "mShangganlingMedical", overseas: true }],
+    visit: [{ name: "上甘岭战区（今朝鲜一带）", coords: [127.475, 38.330], note: "以五圣山南麓上甘岭地名作战区约位，坑道确址未详。", source: "mShangganlingGeography", overseas: true }],
     question: "坑道被封锁时，受伤的人究竟由谁照料？",
     stakes: "水和食物短缺，卫生员王清珍在坑道里照顾重伤员。后方还必须持续运送物资。",
     value: "意志与体力都要靠供给和照护维持。记得被看到的英雄，也可顺着喂水、送药找到在阵地上接力的人。",

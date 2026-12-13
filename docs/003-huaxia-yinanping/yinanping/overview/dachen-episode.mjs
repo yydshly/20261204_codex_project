@@ -261,7 +261,7 @@ export function dachenEpisode() {
       spoken:[
         words("宜兰头城的王先生后来跟商船到了美国，在餐厅学刀工。孩子留在台湾工作，他也回到台湾。这段经历，是他自己讲给访谈者的。","memory"),
         words("在花莲大陈一村，人们把从故乡带来的信仰接了下去。农历十月办阮弼真君祭，故事馆也把留下来的生活物件和这些迁居经历收在一起。"),
-        words("一九五五年的船把人送到了新地方。后来住到哪里、靠什么过日子、回哪一间屋子，每家都有自己的答案。下一篇把地图从海边转向内地，去看一群连工作地点也不能告诉亲人的人。","resolution"),
+        words("一九五五年的船把人送到了新地方。后来住到哪里、靠什么过日子、回哪一间屋子，每家都有自己的答案。下一篇把地图从海峡转到北京，去看同一时期的医生怎么追查一种常见的眼病。","resolution"),
       ],
       actions:[
         label(["lower","keelung","toucheng","hualien"]),
@@ -273,7 +273,7 @@ export function dachenEpisode() {
         focus("lower","dachen-remembering-home","tablet","浙江大陈 · 原乡","故乡留在村名、祭典和讲述里",at("每家都有自己的答案",43700),"geography"),
       ],
       people:[wang,zheng],
-      related:[{id:"emotion-folk-lisbon-maru",label:"前一程 · 东极渔民救人"},{id:"emotion-modern-deng-jiaxian",label:"接续故事 · 邓稼先"}],
+      related:[{id:"emotion-folk-lisbon-maru",label:"前一程 · 东极渔民救人"},{id:"emotion-v3-tang-feifan",label:"接续故事 · 汤飞凡与沙眼病原"}],
       sources:[touchengOral,storyHall,ritual,hualienOral,villages],
     }),
   ];

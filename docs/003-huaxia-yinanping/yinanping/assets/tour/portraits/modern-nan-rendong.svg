@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192">
+  <defs>
+    <circle id="ring" cx="48" cy="48" r="42" fill="#eae7d3" stroke="#8b9e82" stroke-width="2"/>
+    <path id="top" d="M17 79c4-14 14-23 26-24h10c12 1 21 10 26 24Z" fill="currentColor"/>
+    <path id="head" d="M35 37c1-9 6-14 13-14s13 6 14 14v8c-2 8-7 14-14 14s-12-6-13-14Z" fill="#d0b99b"/>
+    <path id="hair" d="M34 39l-1-10 6-8 13-3 11 5 3 14-6-5-9-4-11 5Z" fill="currentColor"/>
+    <path id="cap" d="M32 37l3-12 11-7 12 3 6 9 7 5-10 3-7-4-16 4Z" fill="currentColor"/>
+    <path id="collar" d="m37 58 11 11 11-11m-11 11v10" fill="none" stroke="#e5d8b8" stroke-width="1.8"/>
+    <path id="glasses" d="M35 40h12v7H36Zm14 0h12l-1 7H49Zm-2 2h2" fill="none" stroke="#55584b" stroke-width="1.15"/>
+  </defs>
+  <g><use href="#ring"/><use href="#top" color="#637b67"/><use href="#head"/>
+    <use href="#hair" color="#606d63"/><use href="#collar"/><use href="#glasses"/></g>
+  <g transform="translate(96)"><use href="#ring"/><use href="#top" color="#687c8e"/><use href="#head"/>
+    <use href="#cap" color="#536977"/><use href="#collar"/></g>
+  <g transform="translate(192)"><use href="#ring"/><use href="#top" color="#8c6251"/><use href="#head"/>
+    <use href="#cap" color="#746151"/><use href="#collar"/></g>
+  <g transform="translate(0 96)"><use href="#ring"/><use href="#top" color="#9c7756"/><use href="#head"/>
+    <use href="#hair" color="#535c52"/><use href="#collar"/></g>
+  <g transform="translate(96 96)"><use href="#ring"/><use href="#top" color="#52788b"/><use href="#head"/>
+    <use href="#hair" color="#53605a"/><use href="#collar"/><use href="#glasses"/></g>
+  <g transform="translate(192 96)"><use href="#ring"/><use href="#top" color="#767b5c"/><use href="#head"/>
+    <use href="#hair" color="#61675b"/><use href="#collar"/></g>
+</svg>

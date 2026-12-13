@@ -5480,11 +5480,11 @@
     "event_place": {
       "name": "吉安东固",
       "coords": [
-        115.326,
-        26.81
+        115.392,
+        26.726
       ],
       "precision": "region",
-      "basis": "退役军人事务部转载央视 · 黄富财三代守护与张忠认亲访问（folkTombHuang）。以篇目对应地点的现有坐标定位。",
+      "basis": "央视 · 黄富财三代守护与张忠认亲访问（folkTombHuang）。按 Mapcarta 所示东固畲族乡集镇作区域定位，六渡村后山旧墓不标确址。",
       "off_map": false
     },
     "stop": false,
@@ -5503,11 +5503,11 @@
     "event_place": {
       "name": "朝鲜小高岭一带",
       "coords": [
-        127.32,
-        40.45
+        127.28,
+        40.374
       ],
       "precision": "region",
-      "basis": "中国军网 · 杨根思战友及老班长家人回忆（emDevYang）。以长津湖战区表示小高岭附近，另一事在391高地",
+      "basis": "中国军网 · 杨根思战友及老班长家人回忆（emDevYang）。以长津湖南端、下碣隅里东南一带作区域约位，另一事在平康前线391高地。",
       "off_map": false
     },
     "stop": false,
@@ -5549,11 +5549,11 @@
     "event_place": {
       "name": "上甘岭战区",
       "coords": [
-        127.545,
-        38.327
+        127.475,
+        38.33
       ],
       "precision": "region",
-      "basis": "国防部 · 上甘岭战役、卫生员王清珍与坑道后勤（mShangganlingMedical）。以篇目对应地点的现有坐标定位。",
+      "basis": "退役军人事务部 · 上甘岭位于五圣山南麓（mShangganlingGeography）。与 Mapcarta / OpenStreetMap 上甘岭地名交叉核对，标战区约位。",
       "off_map": false
     },
     "stop": false,
@@ -5608,9 +5608,9 @@
     "map_id": "postwar-islands-ports",
     "map_year": 1950,
     "year": 1955,
-    "date": "1955—1958年 · 沙眼研究公开至汤飞凡去世",
+    "date": "1955—1958年 · 沙眼研究取得突破至汤飞凡去世",
     "approximate": false,
-    "intro": "1955年，北京：汤飞凡和同事的沙眼研究公开",
+    "intro": "1955年，北京：汤飞凡和同事找到沙眼病原",
     "event_place": {
       "name": "北京",
       "coords": [
@@ -5684,11 +5684,11 @@
     "event_place": {
       "name": "林县",
       "coords": [
-        113.738,
-        36.542
+        113.82,
+        36.06
       ],
       "precision": "region",
-      "basis": "杨贵《红旗渠建设的回顾》 · 应林县编志所写的亲历记（edCanalYang）。以篇目对应地点的现有坐标定位。",
+      "basis": "杨贵《红旗渠建设的回顾》（edCanalYang）。以今林州市区标林县，专篇另标渠首、青年洞与分水岭。",
       "off_map": false
     },
     "stop": false,

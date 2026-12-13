@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>汤飞凡篇人物角色示意</title>
+  <defs>
+    <circle id="tile" cx="48" cy="48" r="43" fill="#f1e7cc" stroke="#aa936c" stroke-width="2"/>
+    <path id="face" d="M32 34q2-16 16-16t16 16l-2 14q-3 11-14 11t-14-11Z" fill="#c39570"/>
+    <path id="jacket" d="M18 75q7-14 21-19h18q16 5 21 19-30 24-60 0Z" fill="currentColor"/>
+    <path id="fold" d="m38 58 10 10 10-10m-10 10v18" stroke="#ccb78e" stroke-width="2" fill="none"/>
+    <path id="glasses" d="M33 37h13v8H33Zm17 0h12v8H50ZM46 40h4" stroke="#303b34" fill="none" stroke-width="1.6"/>
+  </defs>
+  <g color="#436558">
+    <use href="#tile"/><use href="#face"/>
+    <path d="M31 34q-3-21 14-21 12-2 20 10l-3 10-11-11-13 9Z" fill="#434c43"/>
+    <use href="#glasses"/><use href="#jacket"/><use href="#fold"/>
+    <path d="m63 65 13 3v12l-13-4Z" fill="#e5cf9f"/>
+  </g>
+  <g transform="translate(96)" color="#e3dac0">
+    <use href="#tile"/><use href="#face"/>
+    <path d="M31 36q-4-16 10-21 19-5 24 14l-1 7-11-11-18 5Z" fill="#474f45"/>
+    <use href="#jacket"/><use href="#fold"/>
+    <path d="M63 70h11m-5.5-5.5v11" stroke="#55736a" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)" color="#887054">
+    <use href="#tile"/><use href="#face"/><use href="#jacket"/><use href="#fold"/>
+    <path d="M31 36q-2-23 17-22 16 1 18 16l-11-2-6-6-13 8Z" fill="#514638"/>
+    <path d="m63 68 12-5v15l-12 5Z" fill="#e9cf9f"/>
+  </g>
+  <g transform="translate(288)" color="#496859">
+    <use href="#tile"/><use href="#face"/>
+    <path d="M30 37q-3-18 11-22 16-5 24 8l-1 9-4 2-9-9-16 6-1 6Z" fill="#444944"/>
+    <use href="#glasses"/><use href="#jacket"/><use href="#fold"/>
+    <path d="M62 68h12v16H62z" fill="#eadcba"/>
+  </g>
+</svg>
