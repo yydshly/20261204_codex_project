@@ -300,8 +300,8 @@ export function songJiaorenEpisode(quote) {
         ...(quote?[{type:"float",voice:true,...at(quote.text,20600)}]:[]),
       ],
       people:[song,yu],sources:[park,tomb,elegy],
-      relatedStories:[{id:"emotion-hero-lin-juemin",label:"前一篇 · 林觉民与《与妻书》"},
-        {id:"emotion-horizon-palace-relics",label:"接续故事 · 故宫文物南迁"}],
+      relatedStories:[{id:"emotion-v4-angel-island",label:"前一篇 · 天使岛"},
+        {id:"emotion-republic-shen-embroidery",label:"接着看 · 沈寿和《雪宧绣谱》"}],
     }),
   ];
 }

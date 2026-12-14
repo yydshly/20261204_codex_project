@@ -130,10 +130,10 @@ export function palaceRelicsEpisode(quote) {
       phase:"opening",heading:"北平为什么开始给文物装箱？",
       when:"1925—1933年 · 开院、华北告急",area:"北平 · 山海关 · 沈阳",
       bounds:north,view:[118.58,40.04,1.04],caption:"1936年例 · 先看九一八后东北格局",
-      lead:"从宋教仁北上未到的北京进入北平故宫。再往东北看沈阳，看山海关怎样把战事带到华北近旁。",
+      lead:"回到北平故宫。再往东北看沈阳，看山海关怎样把战事带到华北近旁。",
       mapPlaces:[dp,qm],
       spoken:[
-        words("上一次，宋教仁原想坐火车去北京。二十年后，北京已叫北平，故宫博物院也已开院。此时有一批东西要反过来从这里上火车，往南走。","context"),
+        words("回到北京的城里。到了一九三三年，这座城已叫北平，故宫博物院也已开院。此时有一批文物要从城里上火车，往南走。","context"),
         words("一九三一年九一八事变后，日军占领东北多地。一九三三年，日军又攻占山海关，华北告急。故宫理事会此前已在准备装箱，准备选一部分藏品往南搬，留一部分由人继续看守。"),
         words("有人担心路上损坏、也有人反对搬走。后来在二月，首批箱件还是在夜里出了宫门。"),
       ],
@@ -344,7 +344,7 @@ export function palaceRelicsEpisode(quote) {
       spoken:[
         words("留在南京的文物，后来在一九五零年、一九五三年和一九五八年分批运回北京。也有一部分继续留在南京。北返文书仍用早先的箱号给货物分类。","memory"),
         words("运到台湾的文物，一九五零年集中进台中雾峰的北沟库房，重新点查。到一九六五年，再运进台北外双溪的新馆。那志良在台湾继续做保管工作，后来把当年的经过写进书。"),
-        words("今天，旧库房、清册和名册还能对着看。沿着一只箱子的路，也能找到当时替它写箱号、修箱子、在下一站等着接手的人。把地图拨回抗战初年，还有一群师生也要往西南走。"),
+        words("今天，旧库房、清册和名册还能对着看。沿着一只箱子的路，也能找到当时替它写箱号、修箱子、在下一站等着接手的人。把时间拨回一九三三年。北平的文物开始南运，城的西北边，另一批人在张家口集结。"),
       ],
       actions:[
         label(["palace","nanjing","beikou","taipei"]),
@@ -359,7 +359,7 @@ export function palaceRelicsEpisode(quote) {
         steer("拉回大图。北京、南京和台湾分藏的去向都能找到。",[117.52,31.78,1.03],at("今天，旧库房",47000)),
       ],
       people:[na,ma,zhuang],sources:[northReturn,taiwan,beikou,naMemoir,memory],
-      relatedStories:[{id:"emotion-v4-song-jiaoren",label:"前一篇 · 宋教仁与民初国会"},
+      relatedStories:[{id:"emotion-exp-ji-hongchang",label:"下一篇 · 吉鸿昌与察哈尔抗日同盟军"},
         {id:"emotion-v3-xinan-lianda",label:"接续故事 · 西南联大的迁校路"}],
     }),
   ];

@@ -1890,7 +1890,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=003-rollout-4","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=003-rollout-5","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
@@ -1952,7 +1952,7 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=sihang-1", "json"),
     request("overview/catalog.json?v=sihang-1", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=003-rollout-4"), import("./overview/spine.mjs?v=duguima-1"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=003-rollout-5"), import("./overview/spine.mjs?v=duguima-1"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
     import("./overview/guide-speech.mjs?v=story-rewind-1"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),

@@ -736,11 +736,3 @@ materials.push({
   credit:"维基共享资源所收公版图版，源自 Women of China，制作为 WebP。",
   license:"https://creativecommons.org/publicdomain/mark/1.0/",
 });
-
-// Material cards enter the guide alongside their corresponding scenes.
-{
-  const forthcoming = new Set(["henan-luoyang-engine", "langya-newspaper", "zizhong-feng-letter", "zizhong-yichang-farewell", "jingyu-diary", "jingyu-harmonica", "nanqiao-call", "nanqiao-letter", "taier-bridge", "taier-rubble", "minsheng-transfer", "chen-pages", "wusihun-names", "teng-telegrams", "nanjing-petition", "sihang-scout", "sihang-warehouse", "sichuan-army-flag", "sichuan-army-flag", "sichuan-army-portraits", "angel-island-lee-letter", "angel-island-wall", "shen-shou-portrait", "shen-shou-flower-bird", "shen-shou-manual", "wang-guowei-letter", "wang-guowei-stele", "ji-hongchang-letter", "fang-qingpin", "fang-lovely-china", "zhao-yiman-ning-er", "burma-road-petition", "burma-road-casualties", "chang-mogao-1908", "chang-mogao-cliff", "chang-mogao-285", "chang-mogao-45", "wen-yiduo-hall", "wen-yiduo-portrait", "jiang-zhuyun-letter"]);
-  for (let i = materials.length - 1; i >= 0; i--) {
-    if (forthcoming.has(materials[i].beat)) materials.splice(i, 1);
-  }
-}

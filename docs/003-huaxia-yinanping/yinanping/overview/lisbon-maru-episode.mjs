@@ -99,7 +99,7 @@ function frame({phase="action",map="wartime-control",segment=1,caption="1944年�
   };
 }
 
-export function lisbonMaruEpisode(quote) {
+export function lisbonMaruEpisode(quote,{chronological=true}={}) {
   return [
     frame({
       phase:"opening",heading:"从昆明转向东海，一艘船在香港启航",
@@ -273,7 +273,8 @@ export function lisbonMaruEpisode(quote) {
       spoken:[
         words("到一九四八年，东极乡整理救护名册。除了救起多少人，上面还留有一部分渔民的名字。后来舟山的口述调查，又去找当年没登进名册的人和他们的家属。","memory"),
         words("林阿根讲过那天的救援，英方幸存者也把记忆讲给家人。今天再到青浜，有了营救纪念碑；向东极外海看，沉船残骸也已经被找到。"),
-        words("这里先把渔船和岛民记在地图上。下一篇仍看海上，只是时间已经到了战后。有人要坐船离开大陈岛，到台湾重新安家。"),
+        words(chronological ? "这里先把渔船和岛民记在地图上。下一篇，把时间拨回一九四二年春，往西南到缅甸，看远征军为什么到了同古。" :
+          "这里先把渔船和岛民记在地图上。下一篇仍看海上，只是时间已经到了战后。有人要坐船离开大陈岛，到台湾重新安家。"),
       ],
       actions:[
         label(["zhoushan","miaozihu","qingbang","wreck"]),
@@ -283,8 +284,9 @@ export function lisbonMaruEpisode(quote) {
         focus("wreck","modern-survey-found-lisbon-maru","wreck","外海 · 里斯本丸残骸","声呐扫测找到海底船体，现代纪念者也来到这片海",at("沉船残骸也已经被找到",31300),"navy"),
       ],
       people:[lin,care],sources:[archive,oralCollection,oral,monument,shipwreck],
-      related:[{id:"emotion-v3-xinan-lianda",label:"回看 · 西南联大的迁校路"},
-        {id:"civilian-modern-dachen",label:"接续故事 · 大陈迁居"}],
+      relatedStories:[{id:"emotion-v3-xinan-lianda",label:"回看 · 西南联大的迁校路"},
+        chronological ? {id:"expedition-burma",label:"接续故事 · 戴安澜与远征军"} :
+          {id:"civilian-modern-dachen",label:"接续故事 · 大陈迁居"}],
     }),
   ];
 }

@@ -2302,7 +2302,7 @@
 
 **这一站的问题**　战事逼近北平，故宫里的东西要怎样一箱箱带走？
 
-上一次，宋教仁原想坐火车去北京。二十年后，北京已叫北平，故宫博物院也已开院。此时有一批东西要反过来从这里上火车，往南走。一九三一年九一八事变后，日军占领东北多地。一九三三年，日军又攻占山海关，华北告急。故宫理事会此前已在准备装箱，准备选一部分藏品往南搬，留一部分由人继续看守。有人担心路上损坏、也有人反对搬走。后来在二月，首批箱件还是在夜里出了宫门。
+回到北京的城里。到了一九三三年，这座城已叫北平，故宫博物院也已开院。此时有一批文物要从城里上火车，往南走。一九三一年九一八事变后，日军占领东北多地。一九三三年，日军又攻占山海关，华北告急。故宫理事会此前已在准备装箱，准备选一部分藏品往南搬，留一部分由人继续看守。有人担心路上损坏、也有人反对搬走。后来在二月，首批箱件还是在夜里出了宫门。
 - **马衡**（故宫博物院院长）安排清点存沪及留平藏品，在战时督办存藏与转运。
   [郑欣淼《故宫博物院理事会与故宫文物南迁研究》](https://www.dpm.org.cn/Uploads/File/2021/11/08/u6188ecfa19fcc.pdf)
   [台北故宫博物院 · 开院与文物迁运历史图像展](https://theme.npm.edu.tw/exh105/PhotoRetrospective/en/page-8.html)
@@ -2367,7 +2367,7 @@
      [故宫博物院 · 文物运台三批箱数、经手人和存放地](https://www.dpm.org.cn/topic/move_south/transport_taiwan.html)
      [台北故宫博物院《北沟传奇》· 库房与两院联合点查](https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4200#page=1)
 
-**转入下一篇**　留在南京的文物，后来在一九五零年、一九五三年和一九五八年分批运回北京。也有一部分继续留在南京。北返文书仍用早先的箱号给货物分类。运到台湾的文物，一九五零年集中进台中雾峰的北沟库房，重新点查。到一九六五年，再运进台北外双溪的新馆。那志良在台湾继续做保管工作，后来把当年的经过写进书。今天，旧库房、清册和名册还能对着看。沿着一只箱子的路，也能找到当时替它写箱号、修箱子、在下一站等着接手的人。把地图拨回抗战初年，还有一群师生也要往西南走。
+**转入下一篇**　留在南京的文物，后来在一九五零年、一九五三年和一九五八年分批运回北京。也有一部分继续留在南京。北返文书仍用早先的箱号给货物分类。运到台湾的文物，一九五零年集中进台中雾峰的北沟库房，重新点查。到一九六五年，再运进台北外双溪的新馆。那志良在台湾继续做保管工作，后来把当年的经过写进书。今天，旧库房、清册和名册还能对着看。沿着一只箱子的路，也能找到当时替它写箱号、修箱子、在下一站等着接手的人。把时间拨回一九三三年。北平的文物开始南运，城的西北边，另一批人在张家口集结。
   [故宫博物院 · 文物北返与南京库存档案](https://www.dpm.org.cn/topic/move_south/return_north.html)
   [故宫博物院 · 文物运台三批箱数、经手人和存放地](https://www.dpm.org.cn/topic/move_south/transport_taiwan.html)
   [台北故宫博物院《北沟传奇》· 库房与两院联合点查](https://www.npm.edu.tw/NewChineseArtDownload.ashx?bid=4200#page=1)
@@ -2462,7 +2462,7 @@
 **故事支线**　14 篇
 
 - 1937年 · 腾冲一带｜[腾冲民工联名催伙食](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-ed-burma-road)
-- 1937年 · 安县｜[王建堂出川](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-horizon-sichuan-army)
+- 1937年 · 安县旧县城（今安昌）｜[王建堂出川](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-horizon-sichuan-army)
 - 1937年 · 北平南苑｜[南苑撤离的队伍里](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-emotion-v4-tong-zhao-nanyuan)
 - 1937年 · 上海四行仓库｜[四行仓库](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-guard-modern-sihang)
 - 1938年 · 南京｜[罗瑾加洗的十六张照片](../../../docs/003-huaxia-yinanping/yinanping/index.html#emotion-story-civilian-republic-nanjing-evidence-album)

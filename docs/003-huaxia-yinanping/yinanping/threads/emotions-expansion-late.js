@@ -18,7 +18,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     lateExpZuoStele: ["山东省地方志·平邑左宝贵衣冠冢与华表铭文", "https://shandong-chorography.org/database/a/section/70/article/436/"],
     lateExpZuoMuseum: ["《故宫博物院院刊》·回族爱国将领左宝贵", "https://www.dpm.org.cn/Uploads/pdf/1574/T00059_00.pdf#page=1"],
     lateExpJiLetter: ["《人民日报》海外版与中央档案馆国家档案局·吉鸿昌绝笔家书影像及释文", "https://paper.people.com.cn/rmrbhwb/pc/attachement/202512/26/b412b553-96bf-405f-81f0-074680ce66ef.pdf#page=1"],
-    lateExpJiMuseum: ["中国人民大学家书博物馆·吉鸿昌给胡红霞的短札与营救经过", "https://jiashu.ruc.edu.cn/jsbl/aqjs/720a36998f474f8d9281b123139616d1.htm"],
+    lateExpJiMuseum: ["中国人民大学家书博物馆·吉鸿昌给胡红霞的短札与营救经过", "http://jiashu.ruc.edu.cn/jsbl/aqjs/720a36998f474f8d9281b123139616d1.htm"],
     lateExpJiPoem: ["龙华烈士陵园藏·钱壮弘1996年书吉鸿昌就义诗", "https://www.slmmm.cn/collection/poetry/detail/3e8cfeb553664a868506de3a98e957ed.html"],
     lateExpFangHand: ["国家博物馆藏·方志敏《清贫》《可爱的中国》手稿", "https://www.chnmuseum.cn/zp/zpml/gmww/202112/t20211207_252708.shtml"],
     lateExpFangText: ["方志敏《清贫》·1935年5月26日，长沙理工大学所载释文", "https://www.csust.edu.cn/__local/4/99/C8/6F8FF8227524A8B000243E23C4D_6D2E4AE9_ECBC2.pdf#page=141"],
@@ -200,7 +200,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         value: "把临终的家书与营救过程并读，能同时看到奔走者的努力和收信人往后要承担的日常。",
         memory: "原声采用绝笔家书的释文，诗歌题写作为后世纪念另列一份。",
         debate: "就义诗的流传有后人的转述和题刻。档案公开的家书可以直接比对笔迹，刑场地面的具体情形仍依回忆版本。",
-        quote: { text: "家中余产不可分给别人，留作教养亲子女专用。", by: "吉鸿昌致胡红霞绝笔家书·1934年11月24日", source: "lateExpJiLetter" },
+        quote: { text: "家中余产不可分给别人，留作教养子女等用。", by: "吉鸿昌致胡红霞绝笔家书·1934年11月24日", source: "lateExpJiLetter" },
         legacy: {
           impact: "家书和就义诗分别保存家人要承担的日常与抗日未竟的心情，两类材料由档案机构和纪念场所传到后人手里。",
           appraisal: "中国人民大学家书博物馆把吉鸿昌短札与胡红霞的奔走相联系，从收信人出发看家书里学费、奉养等具体嘱托。",

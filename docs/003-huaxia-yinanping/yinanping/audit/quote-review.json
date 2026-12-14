@@ -161,10 +161,10 @@
     "note": "馆藏释文保留涂去一字的信息，页面原声按涂改后文字及现代句读。"
   },
   "emotion-folk-she-guardian": {
-    "quote": "有明袁大将军之墓",
-    "url": "https://wwj.beijing.gov.cn/bjww/362771/362779/dlpqgzdwwbhdw/523490/index.html",
+    "quote": "有明袁大将军墓",
+    "url": "https://commons.wikimedia.org/wiki/File:Yuan_chonghuan-2.jpg",
     "mark": "variant",
-    "actual": "有明袁大將軍之墓",
-    "note": "北京市文物局著录道光十一年墓碑。"
+    "actual": "有明袁大將軍墓",
+    "note": "核读碑照正中七字。北京市文物局文字著录多一“之”字，依碑面订正。"
   }
 }

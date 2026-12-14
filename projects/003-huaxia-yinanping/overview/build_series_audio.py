@@ -180,8 +180,11 @@ def assemble(frame, recordings, rng):
     sentence_pause = 145 if even else 360
     pieces = []
     for line in frame["lines"]:
-        if line["kind"] == "quote" and (not even or pieces):
-            start += 60 if even else 230
+        if line["kind"] == "quote":
+            if not even:
+                start += 230
+            elif pieces and pieces[-1][0]["kind"] != "quote":
+                start += 60
         spoken = recordings[(line["text"], pace(line))]
         if even:
             spoken = even_out_pauses(spoken)
@@ -221,18 +224,72 @@ def matches(frame, previous):
     ]
 
 
-def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False, rerecord=()):
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def recover_episode_level(chunk, frame):
+    """Restore quiet, previously MP3-only speech once, without retiming any cues."""
+    samples = np.frombuffer(chunk, dtype="<i2").astype(np.float32) / 32768
+    # Measure only the narrated intervals. Keep one gain for the entire shot,
+    # including its pauses, so a quiet syllable is never separately boosted.
+    levels = []
+    for cue in frame["cues"]:
+        voice = samples[at(cue["start"]):at(cue["end"])]
+        if voice.size:
+            levels.append(float(np.sqrt(np.mean(voice ** 2))))
+    level = float(np.median(levels)) if levels else 0
+    if not .001 <= level < .074:
+        return chunk
+    samples *= min(.086 / level, 32)
+    # A few peaks may have survived much louder than the rest of an old take.
+    hot = np.abs(samples) > .76
+    peaks = samples[hot]
+    samples[hot] = np.sign(peaks) * (.76 + .17 * np.tanh((np.abs(peaks) - .76) / .17))
+    return np.rint(samples * 32767).astype("<i2").tobytes()
+
+
+def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False, rerecord=(), cache=None):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
             "-ac", "1", "-i", "-", "-codec:a", "libmp3lame", "-b:a", "64k", str(target)]
     frames = []
+    # Re-encoding an MP3 on every append progressively lowers the old voices.
+    # Retain one lossless, pre-encoder master per chapter in the local cache.
+    master = None
+    if cache is not None and episodes:
+        master = cache / "episode-masters" / (chapter["chapter"] + ".flac")
+        master.parent.mkdir(parents=True, exist_ok=True)
+        signature = master.with_suffix(".json")
+        staged = build_dir / master.name
+        args.extend(["-c:a", "flac", "-compression_level", "2", str(staged)])
     reused = {}
+    lossless = False
     if previous:
+        if master and master.is_file() and signature.is_file():
+            try:
+                saved = json.loads(signature.read_text(encoding="utf-8"))
+                lossless = saved["file"] == previous["file"] and saved["sha256"] == file_digest(master)
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+        source = master if lossless else output / previous["file"]
         samples = subprocess.check_output(
-            ["ffmpeg", "-v", "error", "-i", str(output / previous["file"]),
+            ["ffmpeg", "-v", "error", "-i", str(source),
              "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-"]
         )
+        # MP3 decoder padding varies. Only adjust silence after the final cue.
+        expected = at(previous["duration"]) * 2
+        if len(samples) != expected:
+            last = previous["frames"][-1]
+            tail = last["length"] - last["cues"][-1]["end"]
+            if lossless or abs(len(samples) - expected) > at(min(tail, 75)) * 2:
+                raise ValueError(f"Unexpected chapter length: {source.name}")
+            samples = samples[:expected].ljust(expected, b"\0")
         elapsed = 0
         for frame in previous["frames"]:
             end = elapsed + frame["length"]
@@ -244,6 +301,8 @@ def chapter_track(chapter, recordings, build_dir, output, previous=None, episode
             old = reused.get(frame_key(frame))
             if frame["key"] not in rerecord and old and matches(frame, old[1]):
                 chunk, metadata = old
+                if master and not lossless:
+                    chunk = recover_episode_level(chunk, metadata)
             else:
                 chunk, metadata = assemble(frame, recordings, rng)
             if episodes and (index == len(plan) - 1 or plan[index + 1]["key"] != frame["key"]):
@@ -262,6 +321,12 @@ def chapter_track(chapter, recordings, build_dir, output, previous=None, episode
     path = output / (chapter["chapter"] + "-" + fingerprint + ".mp3")
     if not path.exists():
         shutil.copy2(target, path)
+    if master:
+        pending = master.with_suffix(".flac.partial")
+        shutil.copyfile(staged, pending)
+        stamp = {"file": path.name, "sha256": file_digest(pending)}
+        pending.replace(master)
+        signature.write_text(json.dumps(stamp), encoding="utf-8")
     duration = sum(frame["length"] for frame in frames)
     print(f"{chapter['chapter']}: {duration / 1000:.2f}s, {len(frames)} frames", flush=True)
     return {"chapter": chapter["chapter"], "file": path.name, "duration": duration, "frames": frames}
@@ -358,7 +423,7 @@ def main():
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
         rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output,
                                                   previous_tracks.get(part["chapter"]), episodes=args.episodes,
-                                                  rerecord=rerecord)
+                                                  rerecord=rerecord, cache=args.cache)
                    for part in plan}
         tracks = list((previous_tracks | rebuilt).values())
     manifest = {"provider": provider, "model": model, "voice": voice,

@@ -42,6 +42,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     folkLisbonFilm: ["方励在《人民日报》撰写的《里斯本丸》采访与创作回忆", "https://paper.people.com.cn/rmrb/pad/content/202507/11/content_30086860.html"],
     folkCartMuseum: ["中国国家博物馆藏 · 董力生推过的独轮车", "https://www.chnmuseum.cn/zp/zpml/gmww/202209/t20220907_257291.shtml"],
     folkCartRecords: ["江苏省档案馆、淮海战役纪念馆等 · 支前档案公开材料", "https://www.dajs.gov.cn/attach/0/73df62aec5664c068b590caf9873176f.pdf#page=1"],
+    folkCartLocal: ["赣榆区人民政府 · 城头镇中青墩村、董力生故居和赣榆人民支前纪念馆", "https://www.ganyu.gov.cn/gyqzf/gzdt/content/015a4dd1-c5ba-498a-b11b-79f2cb773037.html"],
     folkCartPlace: ["江苏省妇联 · 董力生支前、学开拖拉机及家乡展陈", "https://www.jswomen.com.cn/cmsshow/info?classid=175&id=I22070709061858204064"],
     folkCartOpera: ["连云港市政府 · 现代京剧《董力生的小推车》采风与剧本研讨", "https://www.lyg.gov.cn/zglygzfmhwz/xqdt/content/a4cc4ca0-b615-4f75-83ef-40e1880d9465.html"],
     folkCartAward: ["全国妇联书记处书记王健讲话 · 回顾董力生支前经历", "https://cpc.people.com.cn/n1/2019/1205/c430913-31492433.html"],
@@ -239,10 +240,10 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "董力生独轮车、支前档案及家人口述", text: "国博馆藏确认用车人，江苏档案资料补充组织与供给，赣榆剧组访亲属是后来的采录。", sources: ["folkCartMuseum", "folkCartRecords", "folkCartOpera"] },
       emotion: {
         protagonists: [{ name: "董力生", role: "农民", gender: "female", group: "民国" }, { name: "赣榆支前民工", role: "工匠", gender: "unknown", group: "民国" }],
-        visit: [{ name: "连云港赣榆城头镇一带", coords: [118.909, 34.856], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "folkCartPlace" }],
+        visit: [{ name: "赣榆人民支前纪念馆与董力生故居", coords: [118.988, 34.884], note: "位于城头镇中青墩村。坐标取董青墩村域，馆与故居在村内。", source: "folkCartLocal" }],
         tones: ["admiration", "relief"], motifs: ["ordinary-courage", "unsung-devotion"], question: "战报会记下胜负，一辆小车能给推车的人留下什么？", stakes: "物资和转运离不开许多无名民工。董力生的实物使其中一段路能与具体人物相对照。", value: "看见民工的劳动，才能理解战役怎样依靠许多个家庭的相互照看。", memory: "赣榆以口述和实物记下董力生作为女民工和劳动者的经历。", debate: "小推车推出胜利是流传甚广的概括，各版本和署名的首次场合仍应以具体记录区分。支前人车数字依原有统计口径阅读。",
         quote: { text: "好好干活，踏实做人。", by: "赣榆京剧剧本调研报道所记董力生常说的话", source: "folkCartOpera" },
-        legacy: { honors: "董力生因参加支前被评为支前模范。江苏省妇联资料还记载她获得全国劳动模范等荣誉。", laterVoices: "肖华称许她作为女民工的担当，朱德和康克清为她题词。全国妇联王健后来在论坛上从馆藏小车讲起她的劳动。", impact: "独轮车的馆藏记录为支前者保存了可追的姓名，家乡收录她战后生产的经历又让这个人的故事延续下去。", appraisal: "博物馆把一辆车放在支前运输的集体工作里呈现。地方妇联的讲述把支前女民工和后来的农业劳动者放回同一份生平。", actions: "董力生在战后学习机械化农业。赣榆的编剧和演员又到村里访亲属、收集旧材料，继续把女民工的工作写入地方戏剧。", sources: ["folkCartMuseum", "folkCartRecords", "folkCartPlace", "folkCartOpera", "folkCartAward"] },
+        legacy: { honors: "董力生因参加支前被评为支前模范。江苏省妇联资料还记载她获得全国劳动模范等荣誉。", laterVoices: "肖华称许她作为女民工的担当，朱德和康克清为她题词。全国妇联王健后来在论坛上从馆藏小车讲起她的劳动。", impact: "独轮车的馆藏记录为支前者保存了可追的姓名，家乡收录她战后生产的经历又让这个人的故事延续下去。", appraisal: "博物馆把一辆车放在支前运输的集体工作里呈现。地方妇联的讲述把支前女民工和后来的农业劳动者放回同一份生平。", actions: "董力生在战后学习机械化农业。赣榆的编剧和演员又到村里访亲属、收集旧材料，继续把女民工的工作写入地方戏剧。", sources: ["folkCartMuseum", "folkCartRecords", "folkCartPlace", "folkCartOpera", "folkCartAward", "folkCartLocal"] },
         echoes: ["guard-modern-huaihai", "emotion-ed-burma-road", "emotion-sent-third-front"], keywords: ["淮海战役", "董力生", "支前民工", "小推车", "独轮车", "赣榆", "拖拉机"] },
     },
     {

@@ -35,7 +35,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     emHorZhangDunhuang: ["敦煌研究院 · 张议潮与第156窟《张议潮统军出行图》", "https://www.dha.ac.cn/info/1158/2750.htm"],
     emHorZhangChron: ["《资治通鉴》卷二四九 · 张义潮以河西图籍来献", "https://zh.wikisource.org/zh-hans/資治通鑑/卷249"],
     emHorZhangLate: ["《甘肃史志》2019年第4期 · 张议潮入朝及敦煌文书记载", "https://www.gsdfszw.org.cn/gssz_64/szxq/201912/P020191231380167568005.pdf#page=16"],
-    emHorSichuan: ["新华社 · 建川博物馆的川军抗战展及王者成送旗记载", "https://www1.xinhuanet.com/politics/20250606/0ca96fe591ec4d9ba67b525e40f85cad/c.html"],
+    emHorSichuan: ["新华社 · 建川博物馆的川军抗战展及王者成送旗记载", "https://www.xinhuanet.com/20250606/02b2aceadd6346afa06dc1ae7a19e7a3/c.html"],
     emHorSichuanClone: ["四川省地方志工作办公室 · 王氏家人谈原旗流失与纪念馆复制", "https://m.thepaper.cn/newsDetail_forward_8174302"],
     emHorSichuanDescendant: ["四川经济日报 · 王烈勋带复原旗到川军抗日阵亡将士纪念碑", "https://www.scjjrb.com/2025/09/03/wap_99443622.html"],
     emHorSichuanFlag: ["四川建川博物馆 · 王建堂出川经历与复原旗题记", "https://www.jc-museum.cn/news/531.html"],
@@ -280,7 +280,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "当事者回忆、家人讲述与展陈", text: "原旗的物理去向与复制展品的馆藏要分别记录。它被继续制作与展示，本身也是记忆史。", sources: ["emHorSichuanClone", "emHorSichuan"] },
       emotion: {
         protagonists: [{ name: "王者成", role: "平民", gender: "male", group: "民国" }, { name: "王建堂", role: "士卒", gender: "male", group: "民国" }],
-        visit: [{ name: "绵阳安州一带", coords: [104.566, 31.534], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "emHorSichuan" }],
+        visit: [{ name: "四川大邑建川博物馆川军抗战馆", coords: [103.618, 30.502], note: "安仁馆区约位，馆内展示复原旗。", source: "emHorSichuan" }],
         tones: ["admiration", "longing", "grief"], motifs: ["last-stand", "home-and-country"],
         legacy: {
           impact: "王氏送旗后来成为讲述川军出川的一段地方记忆。战场去向、四川出兵与家中留下的人，都能从同一面旗的故事问起。",
@@ -290,7 +290,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
         },
         question: "父亲不能同去，送出旗后家里还要等多久？", stakes: "旗能表达嘱托，战争会让承担危险与在家等待成为两种不同的生活。",
         value: "记住具名的人家，也可追同批出川士卒及亲友怎样相互照应。", memory: "据家族回忆为后来复制物，展品和原旗需要分辨。",
-        quote: { text: "我不愿你在我近前尽孝；只愿你在民族上尽忠。", by: "王者成赠旗题字，据建川博物馆所载复原版本", source: "emHorSichuanFlag" },
+        quote: { text: "我不愿你在我近前尽孝，只愿你在民族分上尽忠。", by: "王者成赠旗题字，据新华社刊出复原旗照片", source: "emHorSichuan" },
         debate: "原件在战争中失去。复原旗取当事人回忆，家属、纪念馆及展品转录有“在民族上”和“在民族分上”等异文。1937年是送别与组织队伍的年份，家属记1938年春编入部队后东出四川。",
         echoes: ["civilian-qin-family-letter", "guard-modern-taierzhuang"], keywords: ["川军", "死字旗", "王者成", "王建堂"] },
     },
