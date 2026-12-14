@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <g id="face" stroke="#483e35" stroke-width="1.5">
+      <circle cx="48" cy="48" r="44" fill="#faf0dc" stroke="#93764f"/>
+      <path d="M17 76Q20 61 39 57H57Q76 61 79 76Q48 101 17 76Z" fill="currentColor"/>
+      <path d="M42 50v10l6 7 7-7V50" fill="#c88e62"/>
+      <path d="M34 25Q46 14 58 24Q67 32 64 44Q61 56 48 59Q35 57 31 44Q28 31 34 25Z" fill="#e5b78a"/>
+      <path d="M32 39Q22 15 45 15Q65 11 66 39L58 28Q48 34 36 31Z" fill="#363732"/>
+    </g>
+    <path id="cap" d="M26 31Q27 13 46 12Q69 13 70 31L62 35H25Z" fill="currentColor" stroke="#463b31" stroke-width="2"/>
+    <path id="collar" d="M37 59l11 9 11-9-3 15-8-5-8 5z" fill="#eee4cb" stroke="#755942"/>
+    <path id="brow" d="M32 37h13v8H32zM51 37h13v8H51zM45 40h6" stroke="#534035" stroke-width="1.7" fill="none"/>
+    <path id="book" d="M31 72l17 4 17-4v11l-17 4-17-4z" fill="#fff3d8" stroke="#805d43"/>
+  </defs>
+  <g color="#334f43"><use href="#face"/><use href="#brow"/><use href="#collar"/><path d="M59 70l11-18" stroke="#a47647" stroke-width="3"/></g>
+  <g transform="translate(96)" color="#815744"><use href="#face"/><use href="#cap"/><use href="#collar"/><circle cx="60" cy="77" r="6" fill="#c19057" stroke="#594631"/></g>
+  <g transform="translate(192)" color="#566772"><use href="#face"/><use href="#brow"/><use href="#book"/><use href="#collar"/></g>
+  <g transform="translate(288)" color="#974e41"><use href="#face" transform="translate(6 11) scale(.88)"/><path d="M29 49Q23 23 42 22Q57 15 66 35L65 46Q55 42 43 31L35 39V53L28 60Z" fill="#42382f"/><use href="#book"/></g>
+  <g transform="translate(384)" color="#68516d"><use href="#face"/><use href="#brow"/><use href="#collar"/></g>
+  <g transform="translate(480)" color="#5b685c"><use href="#face"/><use href="#collar"/><path d="M32 79l33-14" stroke="#c1975f" stroke-width="5"/></g>
+  <g transform="translate(576)" color="#465d6f"><use href="#face"/><path d="M31 44Q24 18 44 16Q66 9 67 40L61 52Q57 33 46 27Q37 34 34 43Z" fill="#383732"/><use href="#book"/></g>
+  <g transform="translate(672)" color="#806746"><use href="#face"/><use href="#cap"/><path d="M29 65L64 82" stroke="#b98f5b" stroke-width="5"/></g>
+</svg>

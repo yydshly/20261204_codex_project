@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>辽东与东江镇人物身份示意</title>
+  <defs>
+    <circle id="frame" cx="48" cy="48" r="39" fill="#eadfc6" stroke="#aa9b83"/>
+    <path id="face" d="M36 35q4-13 15-12l13 11-3 13-7 10H43l-7-12z" fill="#c9aa86"/>
+    <path id="coat" d="M18 77q6-18 22-23l9-5 12 5q18 6 20 23-11 10-32 10T18 77z"/>
+    <path id="armor" d="M37 62l12 10 13-10m-12 10v14m-28-18 14 3m30 0 11-3" fill="none"/>
+  </defs>
+  <g stroke="#4d4638" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <use href="#frame"/>
+      <use href="#coat" fill="#8d5d49"/>
+      <use href="#face"/>
+      <path d="M31 38l4-16 13-9 15 9 4 16-10-5-10-7-9 8z" fill="#4e5d54"/>
+      <path d="M42 51q8 9 15-1-1 14-8 19-6-4-7-18z" fill="#4d4638"/>
+      <use href="#armor"/>
+    </g>
+    <g transform="translate(96)">
+      <use href="#frame"/>
+      <use href="#coat" fill="#6c697d"/>
+      <use href="#face"/>
+      <path d="M31 34l7-8 3-12h17l5 12 7 8-10 2-10-5-11 5z" fill="#494746"/>
+      <path d="M41 50l8 9 7-8m-20 11 14 14 13-14m-24-19 5-1m10 0 5 1" fill="none"/>
+    </g>
+    <g transform="translate(192)">
+      <use href="#frame"/>
+      <use href="#coat" fill="#778475"/>
+      <use href="#face"/>
+      <path d="M30 35q2-15 16-18 13 1 19 14l-6 4-11-6-12 6zM64 30l6 6-6 1 4 8-8-6" fill="#65574a"/>
+      <path d="M34 64l16 10 14-13m-14 13v12m-12-43 5-1m11 0 5 1" fill="none"/>
+    </g>
+    <g transform="translate(288)">
+      <use href="#frame"/>
+      <use href="#coat" fill="#968362"/>
+      <use href="#face"/>
+      <path d="M30 35q2-20 19-22 17 2 20 22l-8 4-12-8-11 7z" fill="#656754"/>
+      <use href="#armor"/>
+    </g>
+  </g>
+</svg>

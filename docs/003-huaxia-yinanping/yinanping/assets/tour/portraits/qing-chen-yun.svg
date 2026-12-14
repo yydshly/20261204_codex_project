@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <style>
+    .ink{fill:#283a36}.thread{fill:#9e5747}.jade{fill:#456b61}.sienna{fill:#795943}.pale{fill:#eadcc0}
+    .line{fill:none;stroke:#e7cda7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <g>
+    <path class="ink" d="M21 53q6-8 8-14-5-15 7-22l8-3q7-10 16-4 6 4 3 10 9 6 9 15l-3 6 7 5-8 6-4 9-12 4-16-9-6-2z"/>
+    <path class="thread" d="M17 86V76l22-16 14 9 11-8 16 12v13z"/>
+    <path class="line" d="M40 28l17-6M39 65l15 11 11-11m-10 12 7 9m5-6 6-3"/>
+  </g>
+  <g transform="translate(96)">
+    <path class="ink" d="M23 34l9-8 5-11 20 1 9 11 9 6-3 6-10-1 1 12-7 11-12 2-13-12-3-12z"/>
+    <path class="jade" d="M15 87V75l24-15 12 9 12-9 18 13v14z"/>
+    <path class="pale" d="m57 77 12-5 7 10-15 5z"/>
+    <path class="line" d="m40 65 11 10 12-10"/>
+  </g>
+  <g transform="translate(192)">
+    <path class="ink" d="M21 35q1-16 15-19 7-12 28-7l5 6-7 5q8 6 8 15l7 10-9 3-2 8-11 7-15-3-10-11-2-11z"/>
+    <path class="jade" d="M14 87V77l26-17 10 9 13-11 21 16v13z"/>
+    <path class="line" d="M36 22q8-5 19-5m-15 47 10 11 17-12m-5 16 7 4"/>
+  </g>
+  <g transform="translate(288)">
+    <path class="ink" d="M22 51l6-12q-4-15 4-20l11-5q2-8 10-6l7 8 8 9 1 12 7 10-9 3-3 12-14 2-10-6-9-1-8 4z"/>
+    <path class="sienna" d="M15 87V77l25-17 12 8 11-7 18 14v12z"/>
+    <path class="line" d="M30 25q9-6 21-7m-14 7 10-3m-5 43 11 10 12-10"/>
+  </g>
+</svg>

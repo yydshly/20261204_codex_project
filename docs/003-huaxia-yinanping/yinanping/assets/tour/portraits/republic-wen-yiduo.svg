@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <g id="face" stroke="#483e35" stroke-width="1.5">
+      <circle cx="48" cy="48" r="44" fill="#faf0dc" stroke="#93764f"/>
+      <path d="M17 76Q20 61 39 57H57Q76 61 79 76Q48 101 17 76Z" fill="currentColor"/>
+      <path d="M42 50v10l6 7 7-7V50" fill="#c88e62"/>
+      <path d="M34 25Q46 14 58 24Q67 32 64 44Q61 56 48 59Q35 57 31 44Q28 31 34 25Z" fill="#e5b78a"/>
+      <path d="M32 39Q22 15 45 15Q65 11 66 39L58 28Q48 34 36 31Z" fill="#363732"/>
+    </g>
+    <path id="cap" d="M26 31Q27 13 46 12Q69 13 70 31L62 35H25Z" fill="currentColor" stroke="#463b31" stroke-width="2"/>
+    <path id="collar" d="M37 59l11 9 11-9-3 15-8-5-8 5z" fill="#eee4cb" stroke="#755942"/>
+    <path id="brow" d="M32 37h13v8H32zM51 37h13v8H51zM45 40h6" stroke="#534035" stroke-width="1.7" fill="none"/>
+    <path id="book" d="M31 72l17 4 17-4v11l-17 4-17-4z" fill="#fff3d8" stroke="#805d43"/>
+  </defs>
+  <g color="#495348"><use href="#face"/><use href="#brow"/><use href="#collar"/><path d="M36 45Q48 52 60 45L57 55Q48 65 39 55Z" fill="#393730"/></g>
+  <g transform="translate(96)" color="#715a48"><use href="#face"/><use href="#collar"/><use href="#book"/></g>
+  <g transform="translate(192)" color="#5d5271"><use href="#face"/><path d="M32 52Q23 39 32 22Q43 10 57 19Q70 26 67 43L64 58L57 58L58 37Q52 34 44 25Q38 36 34 38L38 57Z" fill="#39332f"/><path d="M37 61q11 11 22 0" stroke="#e0c294" stroke-width="3" fill="none"/></g>
+  <g transform="translate(288)" color="#416779"><use href="#face" transform="translate(5 5) scale(.9)"/><path d="M29 54Q21 40 30 26Q43 13 57 24L63 37Q50 33 41 26Q34 34 34 54Z" fill="#41382c"/><use href="#book"/></g>
+  <g transform="translate(384)" color="#806748"><use href="#face"/><use href="#brow"/><use href="#book"/><path d="M54 81l14-18" stroke="#614b36" stroke-width="2"/></g>
+  <g transform="translate(480)" color="#526689"><use href="#face" transform="translate(5 5) scale(.9)"/><use href="#collar"/><path d="M27 68l33 14" stroke="#be935c" stroke-width="4"/></g>
+  <g transform="translate(576)" color="#49655d"><use href="#face"/><use href="#cap"/><use href="#book"/></g>
+  <g transform="translate(672)" color="#754b3f"><use href="#face"/><use href="#collar"/><path d="M38 73h23v9H38Z" fill="#d2a36f" stroke="#614b3a"/></g>
+</svg>

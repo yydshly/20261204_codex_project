@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <g id="portrait" stroke="#483e35" stroke-width="1.5">
+      <circle cx="48" cy="48" r="44" fill="#faf0dc" stroke="#926f4a"/>
+      <path d="M17 76Q20 61 39 57H57Q76 61 79 76Q48 101 17 76Z" fill="currentColor"/>
+      <path d="M42 50v10l6 7 7-7V50" fill="#ce9060"/>
+      <path d="M34 25Q46 14 58 24Q67 32 64 44Q61 56 48 59Q35 57 31 44Q28 31 34 25Z" fill="#e7b785"/>
+      <path d="M32 39Q22 15 45 15Q65 11 66 39L58 28Q48 34 36 31Z" fill="#303633"/>
+    </g>
+    <path id="cap" d="M27 32Q25 13 46 11Q70 12 70 31L63 35H25Z" fill="currentColor" stroke="#453e36" stroke-width="2"/>
+    <path id="collar" d="M37 59L48 68 59 59 56 74 48 69 40 74Z" fill="#ebe2cd" stroke="#715941"/>
+    <path id="envelope" d="M33 65h30v18H33ZM33 65l15 11 15-11" stroke="#76583a" stroke-width="1.5" fill="#fff6dc"/>
+  </defs>
+  <g color="#31574f"><use href="#portrait"/><use href="#cap"/><use href="#collar"/><use href="#envelope"/></g>
+  <g transform="translate(96)" color="#904932"><use href="#portrait"/><path d="M31 43Q21 19 39 17Q65 8 66 36Q55 34 47 25Q42 35 31 43ZM29 47Q23 58 32 64L37 51" fill="#443a31"/><use href="#collar"/></g>
+  <g transform="translate(192)" color="#a4603b"><use href="#portrait" transform="translate(7 14) scale(.85)"/><path d="M27 45Q28 32 37 36Q47 25 57 35Q66 33 68 47Q45 39 27 45Z" fill="#887041" stroke="#5c4833"/></g>
+  <g transform="translate(288)" color="#34566d"><use href="#portrait"/><use href="#cap"/><path d="M29 60L61 86" stroke="#9e8057" stroke-width="5"/><use href="#collar"/></g>
+  <g transform="translate(384)" color="#6a6146"><use href="#portrait"/><use href="#cap"/><path d="M27 65L64 81M65 64L32 82" stroke="#a28a60" stroke-width="3"/></g>
+  <g transform="translate(480)" color="#775437"><use href="#portrait"/><path d="M19 36L48 16 78 36Q48 42 19 36Z" fill="#b29458" stroke="#584734" stroke-width="2"/><path d="M18 68Q43 50 75 65" fill="none" stroke="#c39854" stroke-width="5"/></g>
+  <g transform="translate(576)" color="#55716c"><use href="#portrait"/><path d="M30 34L67 26M27 43L67 34" stroke="#f6e9cd" stroke-width="7"/><use href="#collar"/></g>
+  <g transform="translate(672)" color="#654c6f"><use href="#portrait"/><use href="#collar"/><path d="M30 68h24l10 6v14l-16-5-18 2Z M54 68v16" fill="#f8e7c9" stroke="#775b47" stroke-width="1.4"/></g>
+</svg>

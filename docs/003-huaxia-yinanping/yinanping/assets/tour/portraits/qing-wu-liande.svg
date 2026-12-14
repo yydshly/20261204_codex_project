@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="96" viewBox="0 0 480 96">
+  <defs>
+    <g id="disc"><circle cx="48" cy="48" r="42" fill="#e7d9ba" stroke="#8b755b" stroke-width="2"/></g>
+    <path id="face" d="M36 41c0-9 5-15 14-15 7 0 11 5 11 13l4 6-5 4c0 4-4 8-9 9l2 8-11 2-5-13c-2-4-4-10-1-14z" fill="#c59772"/>
+    <path id="coat" d="M15 75c6-9 17-14 29-15l7 7 8-7c9 1 17 7 22 14a40 40 0 0 1-66 1z"/>
+    <path id="seam" d="m43 61 8 8-3 16m3-16 8-8" fill="none" stroke="#debd94" stroke-width="2"/>
+  </defs>
+  <g>
+    <use href="#disc"/><use href="#coat" fill="#40645c"/><use href="#face"/>
+    <path fill="#333c37" d="M30 32c0-12 9-18 21-17 11 1 16 7 15 13l-4 4-20-4-4 14-5-3z"/>
+    <path fill="none" stroke="#443a31" stroke-width="1.6" d="M45 42h8l4-1h6m-3 0-1 5h-5l-1-4"/>
+    <path fill="#554237" d="M50 51h9l-2 3h-7z"/><use href="#seam"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#disc"/><use href="#coat" fill="#40566b"/><use href="#face"/>
+    <path fill="#28343b" d="M24 31h43l2-5-11-3-6-8H43l-7 8-12 3zm10 1 4 13 5-11 18-2z"/>
+    <use href="#seam"/><path fill="#f2ddaf" stroke="#716445" d="m20 68 13-5 10 10-15 7z"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#disc"/><use href="#coat" fill="#735749"/><use href="#face"/>
+    <path fill="#3e3630" d="M27 32h39l3-5-11-2-3-9H42l-8 9-8 2z"/>
+    <use href="#seam"/><path fill="#eee1ba" stroke="#6b5542" d="m64 66 12-1 4 12-13 1z"/>
+  </g>
+  <g transform="translate(288)">
+    <use href="#disc"/><use href="#coat" fill="#7f7770"/><use href="#face"/>
+    <path fill="#e4d7c5" stroke="#786254" d="M27 23c6-6 12-9 24-8 8 0 16 6 16 11l-5 7-20-4-4 18-7-4zM52 44l10-1-3 12-10-1z"/>
+    <use href="#seam"/>
+  </g>
+  <g transform="translate(384)">
+    <use href="#disc"/><use href="#coat" fill="#655966"/><use href="#face"/>
+    <path fill="#52413c" d="M33 39c-5-9 1-18 7-21 8-4 20-2 23 6l-2 7-13-1-8 13-5 1zM52 49c6 1 8 1 10-1-1 5-5 5-10 4z"/>
+    <use href="#seam"/>
+  </g>
+</svg>

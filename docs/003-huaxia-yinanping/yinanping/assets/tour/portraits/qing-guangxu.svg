@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="192" viewBox="0 0 384 192">
+  <title>光绪与京师大学堂导览人物身份示意</title>
+  <defs>
+    <path id="head" d="M32 37q0-22 17-23 20-1 20 20l-1 7 6 8-6 3q-2 10-13 14l-1 10H38l3-15q-8-7-9-24Z"/>
+    <path id="robe" d="M36 65q11 8 21 0l14 10q10 6 15 21H12q4-18 15-26Z"/>
+    <path id="court-hat" d="M26 36h48L63 24l-12-3-12 3Z"/>
+    <path id="collar" d="M35 67l13 14 11-14M48 81v15" fill="none" stroke="#d1b283" stroke-width="2.6"/>
+  </defs>
+  <g>
+    <rect width="96" height="96" rx="9" fill="#eee1bd"/>
+    <use href="#head" fill="#9b7459"/><use href="#robe" fill="#a47b40"/>
+    <use href="#court-hat" fill="#8c4038"/><use href="#collar"/>
+    <path d="M26 36h48" stroke="#443a35" stroke-width="4"/>
+    <circle cx="51" cy="19" r="4" fill="#b16043"/>
+  </g>
+  <g transform="translate(96)">
+    <rect width="96" height="96" rx="9" fill="#e9dce0"/>
+    <use href="#head" fill="#9d755e"/><use href="#robe" fill="#744252"/><use href="#collar"/>
+    <path d="M23 32l-2-14 16 4 14-12 12 11 15 1 2 13-12 9-13-16-22 11-4 8Z" fill="#42323b"/>
+    <path d="M25 30l49-5" stroke="#b68f60" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)">
+    <rect width="96" height="96" rx="9" fill="#e7e4d5"/>
+    <use href="#head" fill="#947257"/><use href="#robe" fill="#505746"/>
+    <use href="#court-hat" fill="#523843"/><use href="#collar"/>
+    <path d="M27 35h45M49 19h5" stroke="#733a39" stroke-width="3"/>
+    <path d="M68 51q-2 16-15 34l-9-11q7-8 9-21Z" fill="#706c64"/>
+  </g>
+  <g transform="translate(288)">
+    <rect width="96" height="96" rx="9" fill="#dce5e5"/>
+    <use href="#head" fill="#8f6d52"/><use href="#robe" fill="#416170"/>
+    <path d="M28 37q4-18 15-20h14q11 3 15 17L31 41Z" fill="#303a42"/>
+    <use href="#collar"/><path d="M65 51q-3 13-9 16l-5-8Z" fill="#31383a"/>
+  </g>
+  <g transform="translate(0 96)">
+    <rect width="96" height="96" rx="9" fill="#e3e4d4"/>
+    <use href="#head" fill="#94745a"/><use href="#robe" fill="#356657"/>
+    <use href="#court-hat" fill="#6a3c3e"/><use href="#collar"/>
+    <path d="M29 35h43M55 54l13-4-3 9-8 7Z" fill="#665249" stroke="#4b3e39" stroke-width="2"/>
+  </g>
+  <g transform="translate(96 96)">
+    <rect width="96" height="96" rx="9" fill="#e6dfd0"/>
+    <use href="#head" fill="#94745d"/><use href="#robe" fill="#514e62"/><use href="#collar"/>
+    <path d="M29 38q-1-19 19-22 13-3 22 16l-3 5-15-11-18 16Z" fill="#4b4647"/>
+    <path d="M61 55q-3 9-9 14l-6-6 7-8Z" fill="#65584f"/>
+    <path d="M23 86l16-6 8 16H22Z" fill="#c8b38a"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="96" viewBox="0 0 480 96" aria-label="晚清官员、水师及家人的身份示意">
+  <defs>
+    <path id="face" fill="#dbb18a" stroke="#33483e" stroke-width="2" d="M35 31l25 1 0 12 6 6-8 3-3 11-13 1-5-10z"/>
+    <path id="gown" d="M17 82q4-21 21-27l9 9 9-9q17 5 23 27z"/>
+    <path id="hat" fill="#354940" stroke="#2c3c35" stroke-width="2" d="M27 34l10-14h19l10 16z"/>
+  </defs>
+  <g fill="#eae1c8">
+    <circle cx="48" cy="48" r="43"/><circle cx="144" cy="48" r="43"/><circle cx="240" cy="48" r="43"/>
+    <circle cx="336" cy="48" r="43"/><circle cx="432" cy="48" r="43"/>
+  </g>
+  <g>
+    <use href="#gown" fill="#466c60"/><use href="#face"/><use href="#hat"/>
+    <path d="M44 20l4-6 5 6z" fill="#954833"/>
+    <path d="M34 73h29m-21-8 11 18" stroke="#d7b97e" stroke-width="2"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#gown" fill="#89624c"/><use href="#face"/><use href="#hat"/>
+    <path d="M36 68l17 4 4 12M46 36v-6" fill="none" stroke="#dac091" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#gown" fill="#526271"/><use href="#face"/>
+    <path d="M25 35q4-18 22-20t21 20zm2 0 5 12 5-10m26-1 2 11 5-12" fill="#435c63" stroke="#263b39" stroke-width="2"/>
+    <path d="M34 66l6 18m22-19-8 19" stroke="#d4b67b" stroke-width="2"/>
+  </g>
+  <g transform="translate(288)">
+    <use href="#gown" fill="#425463"/><use href="#face"/>
+    <path d="M26 38q3-9 18-19l9 4 9-6 6 19z" fill="#303a42" stroke="#243239" stroke-width="2"/>
+    <path d="M39 70l10 14 10-16" fill="none" stroke="#efe5ce" stroke-width="3"/>
+  </g>
+  <g transform="translate(384)">
+    <use href="#gown" fill="#8f6954"/><use href="#face"/>
+    <path d="M26 37q-3-13 13-18 1-10 13-9 11 2 6 11 11 4 9 16l-13-4-10 8-8 13-7-6z" fill="#354940"/>
+    <path d="M28 73l22 10 13-14" fill="none" stroke="#dfbf8c" stroke-width="2"/>
+  </g>
+</svg>

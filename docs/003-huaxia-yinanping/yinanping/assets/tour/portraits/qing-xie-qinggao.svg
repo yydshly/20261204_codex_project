@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="96" viewBox="0 0 288 96" aria-label="清代水手和读书人的身份示意">
+  <g fill="#eae1c8">
+    <circle cx="48" cy="48" r="43"/><circle cx="144" cy="48" r="43"/><circle cx="240" cy="48" r="43"/>
+  </g>
+  <g stroke="#2c3e38" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="#53796c" d="M19 76q5-19 19-22l9 7 9-7q14 2 22 22l2 7H17z"/>
+    <path fill="#e0b48c" d="M36 30q-3 16 4 24l4 8 10-2 3-10 6-5-4-5 1-11z"/>
+    <path fill="#334941" d="M30 33q-1-14 14-16 12-2 22 9l-6 7q-12-7-30 0z"/>
+    <path fill="none" d="M33 29q13-5 24-1m-17 29 8 7-9 15m15-21-4 8 10 11"/>
+    <path fill="#ae6f52" d="M117 80q2-18 19-26l8 6 9-6q16 5 22 26z"/>
+    <path fill="#e0b48c" d="M132 28q-2 14 2 22l7 9 10-1 4-8 5-4-4-7 1-11z"/>
+    <path fill="#334941" d="M127 30q0-13 8-17 13-4 20 6l5 13z"/>
+    <path fill="#eae1c8" d="M137 60l7 12 8-12 5 16h-24z"/>
+    <path fill="#78806a" d="M213 80q5-21 20-25l8 6 8-6q15 5 21 25z"/>
+    <path fill="#e0b48c" d="M229 26q-3 12 1 22l7 7 2 7 10-3 2-9 6-3-4-8v-12z"/>
+    <path fill="#4c5642" d="M222 30q3-19 15-18 12 0 20 15l-4 4z"/>
+    <path fill="none" d="M226 26q14-5 29 1m-22 31 8 10-7 10m16-20-8 11 9 8"/>
+  </g>
+</svg>

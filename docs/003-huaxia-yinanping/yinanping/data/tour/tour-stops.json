@@ -928,16 +928,16 @@
     "map_year": -202,
     "year": -61,
     "date": "西汉前1世纪起的出土文书 · 居延与敦煌悬泉置",
-    "approximate": true,
-    "intro": "约前61年，居延：军吏元托朋友代买鞋",
+    "approximate": false,
+    "intro": "前61年，悬泉置：驿站登记常惠部属的接待开销",
     "event_place": {
-      "name": "居延",
+      "name": "悬泉置",
       "coords": [
-        101.066,
-        41.96
+        95.329,
+        40.265
       ],
-      "precision": "region",
-      "basis": "中研院史语所历史文物陈列馆·居延汉简馆藏及廪名籍（sentJuyanMuseum）。以篇目对应地点的现有坐标定位。",
+      "precision": "site",
+      "basis": "《长罗侯过悬泉置册用簿》（sentJuyanDated）。以敦煌悬泉置驿站遗址定位。",
       "off_map": false
     },
     "stop": false,
@@ -952,15 +952,15 @@
     "year": -36,
     "date": "前36年 · 建昭三年，兼记此后处分",
     "approximate": false,
-    "intro": "前36年，汉长安：朝廷评议陈汤擅发兵的战功",
+    "intro": "前36年，康居：甘延寿、陈汤率军攻破郅支城",
     "event_place": {
-      "name": "汉长安",
+      "name": "康居",
       "coords": [
-        108.89,
-        34.31
+        71.366,
+        42.9
       ],
-      "precision": "city",
-      "basis": "《汉书》卷七十 · 陈汤传（emHeroChen）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "《汉书》记郅支城在康居都赖水畔（emHeroChen）。按《大唐西域记校注》联系塔拉斯河，图点取今塔拉兹一带，城址未详。",
       "off_map": false
     },
     "stop": false,
@@ -1025,11 +1025,11 @@
     "event_place": {
       "name": "武陵壶头",
       "coords": [
-        110.393,
-        28.495
+        110.8,
+        28.74
       ],
       "precision": "region",
-      "basis": "《后汉书》卷二十四 · 马援列传（expMa）。以篇目对应地点的现有坐标定位。",
+      "basis": "《后汉书·马援传》（expMa）及《沅陵县志》所述沅陵东部清浪滩传统地望。定位为区域示意，壶头另有澧水天门山说。",
       "off_map": false
     },
     "stop": false,
@@ -1133,37 +1133,37 @@
     "year": 100,
     "date": "东汉永元十二至十四年（100—102年）",
     "approximate": false,
-    "intro": "100年，西域都护辖地：班超上书请求返回汉地",
+    "intro": "100年，龟兹一带：班超上书请求返回汉地",
     "event_place": {
-      "name": "西域都护辖地",
+      "name": "龟兹一带",
       "coords": [
-        83.25,
-        41.78
+        82.96,
+        41.72
       ],
       "precision": "region",
-      "basis": "《后汉书》卷四十七 · 班超、班勇与梁慬（garrisonHanBan）。西域以龟兹附近示意，始末参考正文",
+      "basis": "《后汉书》卷四十七 · 班超、班勇与梁慬（garrisonHanBan）。以今库车及周边指龟兹，未定它乾城确址。",
       "off_map": false
     },
     "stop": false,
     "dynamic_type": "route",
     "route": {
       "start": {
-        "name": "西域龟兹一带",
+        "name": "龟兹一带",
         "coords": [
-          83.25,
-          41.78
+          82.96,
+          41.72
         ],
         "off_map": false
       },
       "end": {
         "name": "洛阳",
         "coords": [
-          112.57,
-          34.72
+          112.62,
+          34.73
         ],
         "off_map": false
       },
-      "basis": "据本篇正文列出的行程节点，供以后展示。"
+      "basis": "只示龟兹至洛阳的归向，逐段行程没有明确记载。"
     },
     "order": 47
   },

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>清末台湾乡勇与乡民角色示意</title>
+  <defs>
+    <path id="head" d="M32 33c0-15 7-22 19-22 11 0 18 8 18 18l-1 10 5 8h-6c-1 10-7 14-14 15l-2 8-15-4 3-15c-4-5-7-12-7-18Z"/>
+    <path id="body" d="M35 63c7 5 14 5 20 2l11 6c7 4 11 13 12 25H14c2-14 8-23 14-27Z"/>
+  </defs>
+  <g>
+    <rect width="96" height="96" rx="10" fill="#e3e6d8"/>
+    <use href="#head" fill="#796953"/>
+    <use href="#body" fill="#346857"/>
+    <path d="M31 31c-1-14 6-21 19-21 13 0 21 7 21 21H31Z" fill="#273e38"/>
+    <path d="M36 33h30m-28 33 12 16 11-13" fill="none" stroke="#d2b779" stroke-width="3"/>
+  </g>
+  <g transform="translate(96)">
+    <rect width="96" height="96" rx="10" fill="#e9ddcb"/>
+    <use href="#head" fill="#7f6551"/>
+    <use href="#body" fill="#894e36"/>
+    <path d="M30 35c1-15 8-23 20-23 13 0 21 7 22 19l-42 4Z" fill="#493a31"/>
+    <path d="M31 29l40-4 2 8-41 4Zm22 39 6 4-19 24h-10Z" fill="#bea876"/>
+  </g>
+  <g transform="translate(192)">
+    <rect width="96" height="96" rx="10" fill="#e7dec9"/>
+    <use href="#head" fill="#6e6151"/>
+    <use href="#body" fill="#4f5960"/>
+    <path d="M18 38h64L62 13H42Z" fill="#8c7347" stroke="#5f543c" stroke-width="2"/>
+    <path d="M26 38h52m-43 30 12 16 12-15" fill="none" stroke="#c7a46c" stroke-width="3"/>
+  </g>
+  <g transform="translate(288)">
+    <rect width="96" height="96" rx="10" fill="#e2e5de"/>
+    <use href="#head" fill="#816c53"/>
+    <use href="#body" fill="#496c78"/>
+    <path d="M32 34c0-14 8-21 19-21 12 0 19 7 21 19l-36 4-5 14-7-12 8-4Z" fill="#405762"/>
+    <path d="M39 68l8 15 9-16" fill="none" stroke="#d8c7a2" stroke-width="3"/>
+  </g>
+</svg>

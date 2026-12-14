@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>大生纱厂导览人物角色示意</title>
+  <defs>
+    <path id="head" d="M33 34q0-22 18-23 18 0 17 20l-1 7 6 8-6 2q-1 12-13 15l-2 9-15-5 3-16q-8-7-7-17Z"/>
+    <path id="coat" d="M34 64q12 10 22 0l12 8q11 6 12 24H13q2-19 15-26Z"/>
+  </defs>
+  <g>
+    <rect width="96" height="96" rx="9" fill="#e6e7d9"/>
+    <use href="#head" fill="#826b54"/>
+    <use href="#coat" fill="#3c6255"/>
+    <path d="M30 32q2-21 20-21t20 21Z" fill="#2e433b"/>
+    <path d="M65 46q-3 12-10 20l-6-13 6-6Z" fill="#564b3d"/>
+    <path d="M35 66l13 19 10-17m-10 14v14" fill="none" stroke="#d2b686" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(96)">
+    <rect width="96" height="96" rx="9" fill="#ede3d3"/>
+    <use href="#head" fill="#826b54"/>
+    <use href="#coat" fill="#745059"/>
+    <path d="M27 32h47l-8-14q-15-8-31 0Z" fill="#34343a"/>
+    <path d="M27 33h47m-37 34 13 17 8-15" fill="none" stroke="#bfaa7b" stroke-width="2.8"/>
+  </g>
+  <g transform="translate(192)">
+    <rect width="96" height="96" rx="9" fill="#e1e6df"/>
+    <use href="#head" fill="#876d54"/>
+    <use href="#coat" fill="#496d7c"/>
+    <path d="M29 34q2-21 17-21 14-3 24 16L32 43Z" fill="#345565"/>
+    <path d="M25 78l18-7 19 25H35Z" fill="#b79a71"/>
+    <path d="M68 31l-38 11" stroke="#d4c4a3" stroke-width="2"/>
+  </g>
+  <g transform="translate(288)">
+    <rect width="96" height="96" rx="9" fill="#e7e5d8"/>
+    <use href="#head" fill="#816a53"/>
+    <use href="#coat" fill="#605d47"/>
+    <path d="M30 34q1-16 13-21 17-6 27 17l-37 8Z" fill="#393a34"/>
+    <path d="M46 72l23 3-1 20-22-4Z" fill="#d7c299" stroke="#9c7d59" stroke-width="2"/>
+  </g>
+</svg>

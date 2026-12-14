@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>明代秦良玉篇人物身份示意</title>
+  <defs>
+    <circle id="rim" cx="48" cy="48" r="39" fill="#ecdfc6" stroke="#aa9c84"/>
+    <path id="face" d="M35 34q4-14 16-12l12 12-2 13-7 10H42l-7-12z" fill="#c9aa86"/>
+    <path id="coat" d="M16 77q6-18 23-23l9-4 13 4q17 7 20 23-12 10-33 10T16 77z"/>
+    <path id="layer" d="M35 62l14 12 13-12m-13 12v12m-27-18 12 4m32 0 10-4" fill="none"/>
+  </defs>
+  <g stroke="#4b453a" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <use href="#rim"/>
+      <use href="#coat" fill="#9c6552"/>
+      <use href="#face"/>
+      <path d="M29 34l7-11 5-10h15l6 10 7 11-10 4-11-7-11 7z" fill="#576964"/>
+      <path d="M36 44l6-1m11 0 6 1m-18 7q7 4 14 0" fill="none"/>
+      <use href="#layer" stroke="#e4c390"/>
+    </g>
+    <g transform="translate(96)">
+      <use href="#rim"/>
+      <use href="#coat" fill="#718477"/>
+      <use href="#face"/>
+      <path d="M30 37q0-17 18-23 15 3 21 23l-11-2-11-6-10 9z" fill="#606847"/>
+      <path d="M40 51q8 4 15-1l2 5-8 15-9-14z" fill="#56463c"/>
+      <use href="#layer"/>
+    </g>
+    <g transform="translate(192)">
+      <use href="#rim"/>
+      <use href="#coat" fill="#8a7961"/>
+      <use href="#face"/>
+      <path d="M30 33q2-15 18-17 13 1 19 16l-8 6-11-8-10 7z" fill="#6d7870"/>
+      <path d="M41 53l7 7 7-7m-14-9 4-1m8 0 4 1" fill="none"/>
+      <use href="#layer"/>
+    </g>
+    <g transform="translate(288)">
+      <use href="#rim"/>
+      <use href="#coat" fill="#676c86"/>
+      <use href="#face"/>
+      <path d="M26 34l10-9 3-12h18l6 13 10 8-11 3-12-6-11 6z" fill="#524d4b"/>
+      <path d="M42 52l8 14 8-14m-23 11 14 15 15-16m-23-19 5-1m9 0 5 1" fill="none"/>
+    </g>
+  </g>
+</svg>

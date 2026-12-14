@@ -8,7 +8,7 @@ const site = ["新疆文物考古研究所 · 新疆奇台石城子遗址","http
 const location = ["《Antiquity》· 新疆石城子遗址考古","https://www.cambridge.org/core/journals/antiquity/article/military-garrison-or-cultural-mixing-pot-renewed-investigations-at-shichengzi-a-han-dynasty-settlement-in-xinjiang/768EDC15498EF33739C911502FD0649A"];
 const yumen = ["丝路遗产 · 玉门关遗址","https://www.silkroads.org.cn/portal.php?aid=1273&mod=topic&topicid=26"];
 
-const scene = {places:{
+export const gengFrontierPlaces = {
   luoyang:{name:"洛阳 · 东汉都城",coords:[112.62,34.73],labelSide:"left"},
   han:{name:"东汉",coords:[105.6,33.1]},
   north:{name:"北匈奴 · 北方草原",coords:[97,48.6],labelSide:"left"},
@@ -23,7 +23,8 @@ const scene = {places:{
   jiuquan:{name:"酒泉",coords:[98.51,39.74]},
   zhangye:{name:"张掖",coords:[100.46,38.93]},
   shanshan:{name:"鄯善 · 区域示意",coords:[89.1,38.95],labelSide:"left",precision:"region"},
-}};
+};
+const scene = {places:gengFrontierPlaces};
 const bounds = [78,26,119,55];
 const wide = [100.7,37.9,1.04];
 const west = [92.0,42.0,1.62];

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="192" viewBox="0 0 384 192">
+  <title>威海卫海防与民众的角色示意</title>
+  <defs>
+    <path id="head" d="M33 34q0-22 18-23 18 0 17 20l-1 7 6 8-6 2q-1 12-13 15l-2 9-15-5 3-16q-8-7-7-17Z"/>
+    <path id="coat" d="M34 64q12 10 22 0l12 8q11 6 12 24H13q2-19 15-26Z"/>
+    <path id="qing-hat" d="M27 32h47L63 16q-13-4-26 0Z"/>
+    <path id="collar" d="M35 66l13 19 10-17m-10 14v14"/>
+  </defs>
+  <g fill="#806b53">
+    <rect width="96" height="96" rx="9" fill="#e4e6da"/>
+    <use href="#head"/><use href="#coat" fill="#355e53"/><use href="#qing-hat" fill="#303a33"/>
+    <use href="#collar" stroke="#d4b17a" stroke-width="2.5" fill="none"/>
+    <path d="M63 47q-2 13-10 21l-6-14 5-7Z" fill="#514337"/>
+  </g>
+  <g transform="translate(96)" fill="#856b53">
+    <rect width="96" height="96" rx="9" fill="#e5e4dc"/>
+    <use href="#head"/><use href="#coat" fill="#506c7d"/>
+    <use href="#qing-hat" fill="#384a52"/><use href="#collar" stroke="#d2bd97" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(192)" fill="#806750">
+    <rect width="96" height="96" rx="9" fill="#dee6e1"/>
+    <use href="#head"/><use href="#coat" fill="#3b7380"/>
+    <path d="M25 37h52L62 20H39Z" fill="#468492" stroke="#2f5560"/>
+    <path d="M37 67l12 13 10-13" stroke="#d4bc87" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(288)" fill="#846751">
+    <rect width="96" height="96" rx="9" fill="#e9e0cf"/>
+    <use href="#head"/><use href="#coat" fill="#775844"/>
+    <use href="#qing-hat" fill="#5a4635"/><path d="M28 33h43" stroke="#af916f" stroke-width="3"/>
+  </g>
+  <g transform="translate(0 96)" fill="#887052">
+    <rect width="96" height="96" rx="9" fill="#e8dfd6"/>
+    <use href="#head"/><use href="#coat" fill="#755263"/>
+    <use href="#qing-hat" fill="#51424d"/><use href="#collar" stroke="#c9b48d" stroke-width="2.5" fill="none"/>
+  </g>
+  <g transform="translate(96 96)" fill="#876f55">
+    <rect width="96" height="96" rx="9" fill="#eae5d4"/>
+    <use href="#head"/><use href="#coat" fill="#71674c"/>
+    <path d="M29 38q-1-14 14-22 17-6 26 14L31 50Z" fill="#675c42"/>
+    <use href="#collar" stroke="#d6be8b" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="translate(192 96)" fill="#8e7259">
+    <rect width="96" height="96" rx="9" fill="#eeded2"/>
+    <use href="#head"/><use href="#coat" fill="#7d4941"/>
+    <path d="M28 35v-9l14-12h19l9 18 8 2-13 6Z" fill="#414647"/>
+    <path d="M31 34h40m-41 42 15 3m14-7 13 3" stroke="#baa377" stroke-width="2.5" fill="none"/>
+  </g>
+</svg>

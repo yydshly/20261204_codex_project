@@ -752,7 +752,7 @@ const suWuGroup=spine.forStory.get(suWuLiLingId);
 const suWuBranch=storyBranch(library,spine,suWuLiLingId).frames;
 const suWuMain=[...suWuGroup.entry.frames,...spine.units[suWuGroup.entry.index+1].frames,...suWuGroup.handoff.frames];
 assert.equal(suWuGroup.id,"civilian-han-ganfu");
-assert.deepEqual(suWuMain.map(frame=>frame.shot),suWuBranch.map(frame=>frame.shot));
+assert.deepEqual(suWuMain.slice(0,-1).map(frame=>frame.shot),suWuBranch.slice(0,-1).map(frame=>frame.shot));
 assert.equal(spine.units[suWuGroup.handoff.index+1].group.id,"emotion-early-li-shan-care");
 const [hanFrontier,suWuSent,liLingSent,meeting,changHui,returnPaths,hanNext]=suWuBranch.map(frame=>frame.shot);
 assert.deepEqual(hanFrontier.contextMap.references.map(site=>site.shape),
@@ -769,7 +769,9 @@ assert(changHui.people.some(person=>person.name==="常惠")&&!changHui.actions.s
 assert.deepEqual(returnPaths.actions.filter(action=>action.paths).map(action=>action.paths[0]),
   [["court","changan"],["changan","court"]]);
 assert(returnPaths.actions.some(action=>action.beat==="stayed"&&action.title.includes("前74年")));
-assert.equal(hanNext.nextTheme.id,"emotion-early-li-shan-care");
+assert.equal(suWuMain.at(-1).shot.nextTheme.id,"emotion-early-li-shan-care");
+assert.equal(hanNext.relatedStories[0].id,"sima-qian-shiji");
+assert(hanNext.spoken.at(-1).text.includes("史官司马迁"));
 for(const [frames,timing] of [[suWuMain,audio],[suWuBranch,episodeAudio]]){
   for(const frame of frames){
     const {actions,stageBeats,spoken,scene,heading}=frame.shot;
