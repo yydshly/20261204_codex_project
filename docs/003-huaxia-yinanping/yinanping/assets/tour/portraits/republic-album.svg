@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 96" width="384" height="96">
+  <defs>
+    <g id="base" stroke="#594b39" stroke-width="2">
+      <circle cx="48" cy="48" r="43" stroke="#98866a" fill="#ede2ca"/>
+      <path d="M41 54v10l8 7 8-7-2-11z" fill="#bc9c77"/>
+      <path d="M32 34Q32 16 49 17Q68 20 64 42L60 54 49 61 40 57 34 47Z" fill="#d8b88e"/>
+    </g>
+    <g id="jacket">
+      <path d="M17 79Q18 66 37 60L49 69 59 60Q79 63 80 79L71 86H24Z"/>
+      <path d="M36 59l12 8-5 6-10-10 3-4m23 0-11 8 6 6 9-10-4-4" fill="#f2e9d4"/>
+      <path d="M48 68v18"/>
+    </g>
+    <path id="album" fill="#9d6040" d="M56 61h24v19H56zm4 1v17m4-14h12"/>
+    <g id="camera">
+      <path d="M31 72h34v16H31zM37 72l3-5h13l3 5" fill="#514b42"/>
+      <circle cx="48" cy="80" r="7" fill="#c9bd9e"/>
+      <circle cx="48" cy="80" r="4" fill="#324d51"/>
+    </g>
+  </defs>
+  <g stroke="#423d33" stroke-width="1.9" stroke-linejoin="round">
+    <g>
+      <use href="#base"/><use href="#jacket" fill="#935435"/>
+      <path d="M33 45Q21 29 37 18C43 12 61 12 67 26L65 40 59 29Q48 37 36 32Z" fill="#3e3932"/>
+      <path d="M19 66l15-4 6 24h-9Z" fill="#b59c70"/><use href="#album"/>
+    </g>
+    <g transform="translate(96)">
+      <use href="#base"/><use href="#jacket" fill="#3a6a67"/>
+      <path d="M30 40L29 23Q45 11 62 20L67 27 65 43 60 31 37 28Z" fill="#4c4336"/>
+      <path d="M33 61l13 5h6l11-6-1 11H34Z" fill="#365653"/>
+      <path d="M41 70v16M43 75h8m-8 6h8" stroke="#ccc0a1"/>
+      <use href="#album" transform="rotate(-9 72 68)"/>
+    </g>
+    <g transform="translate(192)">
+      <use href="#base"/><use href="#jacket" fill="#915d40"/>
+      <path d="M29 41L26 32Q33 14 50 16Q67 15 72 33L60 30 34 36Z" fill="#766951"/>
+      <path d="M35 32L63 29 77 34 59 36Z" fill="#504c41"/>
+      <path d="M31 61L39 75M63 61L57 74" fill="none"/>
+      <use href="#camera"/>
+    </g>
+    <g transform="translate(288)">
+      <use href="#base"/><use href="#jacket" fill="#376669"/>
+      <path d="M28 43Q25 20 44 17Q67 15 66 41L60 29Q48 25 34 34L33 45Z" fill="#c6c4b4"/>
+      <path d="M29 38H66M36 38Q39 49 47 39M51 39Q60 49 62 38" fill="none"/>
+      <path d="M44 70l5-4 5 4-4 4 2 12h-7l2-12Z" fill="#b29458"/>
+    </g>
+  </g>
+</svg>

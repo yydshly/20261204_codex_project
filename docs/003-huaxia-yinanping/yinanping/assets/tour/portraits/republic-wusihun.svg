@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="96" viewBox="0 0 576 96">
+  <defs>
+    <g id="person" stroke="#403e31" stroke-linejoin="round" stroke-width="1.7">
+      <circle cx="48" cy="48" r="44" fill="#ede4cf" stroke="#baa57b"/>
+      <path fill="currentColor" d="M14 76Q19 63 38 60H58Q78 63 82 76L65 87H31Z"/>
+      <path fill="#c29e76" d="M31 31Q34 55 44 62H52Q61 58 65 31Z"/>
+      <path fill="#453c31" d="M29 36Q28 20 47 18Q66 19 67 36L62 51L56 32Q48 39 34 39L35 54Z"/>
+      <path fill="#e2d0a4" d="M35 62L41 75L48 70L56 75L61 62L48 68Z"/>
+    </g>
+    <path id="hat" d="M27 34L33 20Q48 14 63 20L69 34L58 38H35Z" fill="currentColor" stroke="#473e31" stroke-width="1.8"/>
+  </defs>
+  <use href="#person" color="#51594a"/><use href="#hat" color="#525a47"/>
+  <path d="M30 32H66L54 41H36Z" fill="#383f35"/>
+  <g transform="translate(96)">
+    <use href="#person" color="#325766"/>
+    <path fill="#312e2c" d="M29 39Q24 60 34 65L39 56L34 42ZM63 39L60 56L64 64L71 49Z"/>
+    <path d="M46 73L61 69L76 73V86L61 82L46 86Z" fill="#f6e9c5" stroke="#77624a"/>
+    <path d="M61 69V82" stroke="#77624a"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#person" color="#345a44"/><use href="#hat" color="#57725a"/>
+    <path d="M32 32H66M23 68L50 87" stroke="#bf9966" stroke-width="5"/>
+  </g>
+  <g transform="translate(288)">
+    <use href="#person" color="#88523f"/>
+    <path d="M29 35Q25 15 48 15Q71 15 67 35L49 28Z" fill="#946450" stroke="#593f37"/>
+    <path d="M25 73q28 16 49-2m-39-7 21 22" fill="none" stroke="#edcf93" stroke-dasharray="4 3" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(384)">
+    <use href="#person" color="#657558"/>
+    <path d="M32 49L31 58L37 64L34 72M62 49L65 56L60 64L62 71" fill="none" stroke="#453c31" stroke-width="5"/>
+    <use href="#hat" color="#69755a"/>
+  </g>
+  <g transform="translate(480)">
+    <use href="#person" color="#7f6341"/>
+    <path d="M31 31L38 20L49 18L62 23L67 35L58 32L49 25L37 31Z" fill="#999383"/>
+    <path fill="none" d="M26 66L45 87M67 66L51 87" stroke="#554336" stroke-width="4"/>
+  </g>
+</svg>

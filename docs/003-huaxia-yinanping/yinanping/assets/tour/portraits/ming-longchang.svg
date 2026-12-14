@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="96" viewBox="0 0 288 96">
+  <title>王守仁、明朝宦官与龙场居民的身份示意</title>
+  <g fill="none" stroke="#4a463b" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <circle cx="48" cy="48" r="39" fill="#e7dfc8" stroke="#a99a7c"/>
+      <path d="M14 80q4-18 21-24l12-5 13 4q15 5 22 24-33 16-68 1" fill="#648074"/>
+      <path d="M36 36q1-11 15-13l11 13v12l-8 14-10 2-9-12z" fill="#cdab89"/>
+      <path d="M28 34l8-7 2-12h18l8 14 8 7H30z" fill="#424c45"/>
+      <path d="M32 60l18 17 15-14M39 46h6m8 0h5m-14 9h8m-6 6 2 5"/>
+    </g>
+    <g transform="translate(96)">
+      <circle cx="48" cy="48" r="39" fill="#eee0c6" stroke="#aa9874"/>
+      <path d="M15 79q6-17 18-23l15-4 16 4q14 7 17 23-33 16-66 0" fill="#875e52"/>
+      <path d="M34 35l17-13 11 13-1 16-8 12-10-1-9-10z" fill="#cea88a"/>
+      <path d="M31 36q1-12 9-19h17l7 13 9-1v5L60 38H33z" fill="#4a413f"/>
+      <path d="M28 63l18 16 18-17m-23-16h5m7 0h5m-14 10h9"/>
+    </g>
+    <g transform="translate(192)">
+      <circle cx="48" cy="48" r="39" fill="#e5dfc4" stroke="#ab9b72"/>
+      <path d="M14 80q4-19 19-23l16-6 15 5q12 5 18 23-33 16-68 1" fill="#837a55"/>
+      <path d="M35 35l18-10 8 10-1 17-7 11H42l-8-10z" fill="#c9a680"/>
+      <path d="M28 38l5-15 15-6 14 7 6 13q-18-6-40 1z" fill="#655e42"/>
+      <path d="M35 62l13 12 17-12M30 70l18 13 19-13m-27-24h5m10 0h5m-16 10h8"/>
+    </g>
+  </g>
+</svg>

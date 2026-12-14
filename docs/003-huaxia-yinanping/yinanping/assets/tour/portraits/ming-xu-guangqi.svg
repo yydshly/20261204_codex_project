@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="96" viewBox="0 0 288 96">
+  <title>晚明徐光启篇人物身份示意</title>
+  <g stroke="#45493d" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <circle cx="48" cy="48" r="39" fill="#eadfc6" stroke="#a99b82"/>
+      <path d="M16 77q6-18 23-23l8-5 14 6q16 6 20 22-14 9-33 9T16 77z" fill="#65796f"/>
+      <path d="M36 31q3-12 17-11l10 17-8 18H44L34 42z" fill="#c9ab88"/>
+      <path d="M29 35l7-9 4-12h18l5 13 7 8-10 2-9-7-10 7z" fill="#453f3a"/>
+      <path d="M40 50q9 14 16 0-2 14-8 17-6-4-8-17z" fill="#574639"/>
+      <path d="M35 62l14 20 16-21m-26-17 5-1m11 0 5 1" fill="none"/>
+    </g>
+    <g transform="translate(96)">
+      <circle cx="48" cy="48" r="39" fill="#eadfc6" stroke="#a99b82"/>
+      <path d="M16 77q6-17 24-22l10-5 12 6q15 6 18 21-9 9-32 9-21 0-32-9z" fill="#4c635d"/>
+      <path d="M37 32q2-12 14-12l12 13-2 13-7 10H42l-7-12z" fill="#d2ab88"/>
+      <path d="M30 35l8-9 2-10 13-3 11 11 6 11-10 2-9-7-10 7z" fill="#3b4c47"/>
+      <path d="M40 44l6 5h7l7-5q0 16-10 23-7-7-10-23z" fill="#5c493a"/>
+      <path d="M31 65l19 17 16-16m-27-26 5-1m10 0 5 1" fill="none"/>
+    </g>
+    <g transform="translate(192)">
+      <circle cx="48" cy="48" r="39" fill="#eadfc6" stroke="#a99b82"/>
+      <path d="M17 76q7-18 23-22l9-5 12 7q14 6 18 20-11 10-31 10T17 76z" fill="#866b58"/>
+      <path d="M36 31q3-12 17-11l10 16-2 10-8 10H43L34 42z" fill="#c9ab88"/>
+      <path d="M31 34l7-9 3-12h17l5 13 6 9-10 2-9-7-10 7z" fill="#4b4740"/>
+      <path d="M40 50l8 10 8-10m-22 12 15 17 16-17m-27-22 5-1m11 0 5 1" fill="none"/>
+    </g>
+  </g>
+</svg>

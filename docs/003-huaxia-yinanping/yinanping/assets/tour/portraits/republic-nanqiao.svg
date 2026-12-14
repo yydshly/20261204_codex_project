@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <g id="head" stroke="#453e36" stroke-width="1.6">
+      <circle cx="48" cy="48" r="44" fill="#faf0dc" stroke="#926f4a"/>
+      <path d="M18 76Q20 60 38 58L48 66 58 58Q76 60 78 76Q48 101 18 76Z" fill="currentColor"/>
+      <path d="M42 51V60L48 69 55 60V51" fill="#ce9060"/>
+      <ellipse cx="48" cy="38" rx="17" ry="21" fill="#e7b785"/>
+      <path d="M31 41Q22 14 46 15Q69 12 65 43L60 28Q48 34 36 31Z" fill="#303633"/>
+      <path d="M36 59L48 69 60 59 57 74 48 69 39 74Z" fill="#fdf5e2"/>
+    </g>
+    <path id="cap" d="M26 32Q28 10 48 12Q70 12 71 32L63 36H26Z" fill="currentColor" stroke="#453e36" stroke-width="2"/>
+  </defs>
+  <g color="#323f45"><use href="#head"/><path d="M32 32Q32 14 49 15Q63 15 64 32L59 22Q45 16 36 26L35 31Z" fill="#d6c5aa"/><path d="M41 72L48 80 55 72 49 68Z" fill="#79371d"/></g>
+  <g transform="translate(96)" color="#984734"><use href="#head"/><path d="M30 33Q23 47 25 59L37 57 32 38M63 29L60 58 72 58Q71 38 63 29" fill="#313535"/><path d="M50 81L54 65 75 70 71 83Z" fill="#fcf1d3" stroke="#613916"/></g>
+  <g transform="translate(192)" color="#225c54"><use href="#head"/><use href="#cap"/><path d="M33 81Q48 52 63 81M48 70V84M35 77H61" stroke="#23302f" fill="none" stroke-width="4"/></g>
+  <g transform="translate(288)" color="#2c5870"><use href="#head"/><use href="#cap"/><path d="M60 83L75 55M75 55L72 47M75 55L83 51" stroke="#272f38" fill="none" stroke-width="6"/></g>
+  <g transform="translate(384)" color="#89a7aa"><use href="#head"/><path d="M33 30L27 14H69L64 30Z" stroke="#463e34" fill="#fff7dc"/><path d="M48 16V27M43 21H53" stroke="#226052" stroke-width="4"/></g>
+  <g transform="translate(480)" color="#91512a"><use href="#head"/><path d="M14 33L48 10 82 33Z" stroke="#463e34" stroke-width="2" fill="#dcb465"/></g>
+  <g transform="translate(576)" color="#385242"><use href="#head"/><use href="#cap" color="#986039"/><path d="M20 72L54 84" stroke="#d8b27e" stroke-width="6"/></g>
+  <g transform="translate(672)" color="#785034"><use href="#head"/><path d="M30 41Q18 18 44 14L49 20 35 29 35 42ZM61 45L59 28 50 20 54 14Q74 17 66 44Z" fill="#d4cdbd"/></g>
+</svg>

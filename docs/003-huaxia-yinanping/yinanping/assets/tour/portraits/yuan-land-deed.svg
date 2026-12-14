@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96">
+  <title>元末河西寨两位住户的身份示意</title>
+  <g stroke="#43453a" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <circle cx="48" cy="48" r="39" fill="#e9dbc1" stroke="#b29d72"/>
+      <path d="M16 79q3-18 17-23l12-4 15 3q16 5 20 24-33 14-64 0" fill="#757d64"/>
+      <path d="M35 34q5-13 20-9l6 11-1 17-8 9-9 0-8-11z" fill="#cba985"/>
+      <path d="M25 38q3-8 11-11l1-7 17-5 9 8 5 14q-19-8-43 1z" fill="#514937"/>
+      <path d="M34 58l14 10 16-10m-31 7 14 10 18-13m-23-15h4m9 0h4m-13 8h7" fill="none"/>
+    </g>
+    <g transform="translate(96)">
+      <circle cx="48" cy="48" r="39" fill="#e7dcc4" stroke="#b29d72"/>
+      <path d="M14 79q7-18 19-23l14-5 15 4q15 4 20 24-34 14-68 0" fill="#806754"/>
+      <path d="M36 34q5-11 15-10l9 11v16l-7 11-10 1-7-10z" fill="#c9a682"/>
+      <path d="M22 35l13-7 9-13h10l10 14 8 6-20 2z" fill="#5e5942"/>
+      <path d="M32 60l15 13 16-13M31 68l13 13 20-14m-23-19h4m9 0h4m-12 9h7" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -13,7 +13,7 @@
 | 时代 | 故事总数 | 已精修 | 待精修 | 主题代表已精修 |
 | --- | ---: | ---: | ---: | ---: |
 | 先秦 | 21 | 21 | 0 | 4 / 4 |
-| 秦汉 | 29 | 9 | 20 | 3 / 3 |
+| 秦汉 | 29 | 29 | 0 | 3 / 3 |
 | 魏晋南北朝 | 17 | 17 | 0 | 3 / 3 |
 | 隋唐五代 | 26 | 26 | 0 | 4 / 4 |
 | 宋辽金元 | 30 | 18 | 12 | 5 / 5 |
@@ -21,7 +21,7 @@
 | 清 | 40 | 4 | 36 | 4 / 4 |
 | 民国 | 33 | 4 | 29 | 4 / 4 |
 | 当代 | 31 | 31 | 0 | 4 / 4 |
-| 合计 | 252 | 135 | 117 | 35 / 35 |
+| 合计 | 252 | 155 | 97 | 35 / 35 |
 
 ## 本批完成
 
@@ -165,156 +165,3 @@
 - [徐霞客与静闻](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ming-xu-jingwen) · 湘江渡舟和衣粥、南宁诀别、携骨赴滇、鸡足山安葬。
 
 35 篇主题代表已精修。
-
-## 其他待精修故事
-
-下列篇目已有导览位置，按时代和记录的年份排列。
-
-<details>
-<summary>秦汉 · 20 篇</summary>
-
-- [缇萦随父到了长安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-tiying-petition)
-- [文帝在营门外勒住马](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhou-yafu)
-- [朝廷采纳了晁错的削藩意见](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-chao-cuo)
-- [张骞出使的人群里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-han-ganfu)
-- [奉命看火灾的汲黯](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-ji-an)
-- [卫青取河套之后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-wei-qing)
-- [霍去病走出河西以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-ancient-huo-qu-bing)
-- [李广最后一次出塞](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-li-guang)
-- [司马迁写出《史记》](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=sima-qian-shiji)
-- [去敦煌屯戍前](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-juyan-clerks)
-- [陈汤带着战报回来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-chen-tang)
-- [第一次可以请行](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-wang-zhaojun)
-- [李善抱着还在襁褓里的李续离开了家](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-li-shan-care)
-- [马援一次次请战](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-ma-yuan)
-- [孟光备饭时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-meng-guang-home)
-- [城里怕来的又是追兵](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-fan-qiang)
-- [班超上书求归](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=garrison-ban-chao-return)
-- [鲍出兄弟外出找吃的](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-early-bao-chu-family)
-- [曹操送郭嘉](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zhouyu-guojia)
-- [蔡琰回到故土以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-cai-wenji)
-
-</details>
-
-<details>
-<summary>宋辽金元 · 12 篇</summary>
-
-- [贬居黄州的苏轼重写赤壁](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=su-shi-huangzhou-writing)
-- [王彦在共城西山聚起的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-bazi-army)
-- [两位同窗没能在一起](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liang-zhu)
-- [园子已经换了主人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-lu-you-shen-garden)
-- [陆游在家里把诗留给孩子](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-lu-you)
-- [山城里既住守军](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-yu-jie)
-- [伯颜渡江到临安](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-yuan-linan)
-- [书在井里等了多久](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zheng-sixiao)
-- [宋亡十年](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xie-fangde)
-- [自己能去济南](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhao-mengfu)
-- [案子在舞台上终于翻过来](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-dou-e)
-- [天热了还没有薄衣](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-middle-deng-letter)
-- [安庆一面屯守、一面施粥](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-yuan-anqing)
-- [王清甫典出祖田](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-yuan-wang-qingfu)
-
-</details>
-
-<details>
-<summary>明 · 20 篇</summary>
-
-- [土木堡败后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-middle-yu-qian-beijing)
-- [龙场有人来问病](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-wang-yangming)
-- [一扇门记着母亲的声音](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-gui-youguang)
-- [遗嘱交给儿子时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-yang-jisheng)
-- [戚继光从义乌招来的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-taizhou)
-- [海瑞备下棺材上疏](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-hai-rui)
-- [张居正留下在运转的改革](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-zhang-juzheng)
-- [苏州机房关了门](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-ge-cheng)
-- [徐光启反复改了译稿](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-xu-guangqi)
-- [辽沈失守后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-late-liaodong-refugees)
-- [秦良玉还得带兵](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-qin-liangyu)
-- [苏州有人凑路费送被捕的官员](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-treachery-late-ming)
-- [等待朝廷准其收葬时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-xiong-tingbi)
-- [关在里面的人想叫学生快走](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zuo-shi)
-- [宁远胜了](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-ningyuan)
-- [佘家守墓](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-she-guardian)
-- [宋应星把种粮、纺布和做器物的人请进书里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-song-yingxing)
-- [五十里外等不来援军](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-lu-xiangsheng)
-- [吴有性为什么写下《温疫论》](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-ming-wu-youxing)
-- [北京城外的援军没到](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-chongzhen)
-
-</details>
-
-<details>
-<summary>清 · 36 篇</summary>
-
-- [扬州城门被打开以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=city-yangzhou)
-- [嘉定百姓曾把煮饭当成犒劳](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-jiading-1645)
-- [家里一句嘱咐难以放下](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-gu-yanwu)
-- [夏完淳在狱中分托两位母亲](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-xia-wanchun)
-- [李定国打下桂林以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-li-dingguo)
-- [郑成功渡海后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-zeelandia)
-- [黄宗羲在火后找出残稿](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-huang-zongxi)
-- [书楼烧过一次](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liu-rushi)
-- [已遣散旧部的张煌言](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhang-huangyan)
-- [忌日反复来了](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-nalan-lushi)
-- [写书的人走了](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-cao-xueqin)
-- [陈芸的针线供弟弟读书](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-qing-chen-yun)
-- [水手谢清高失明后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-qing-xie-hailu)
-- [虎门的钦差最后要往伊犁去](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-lin-zexu)
-- [镇江人举家逃难](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-late-zhenjiang-1842)
-- [林则徐留下的译稿交到魏源手里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-wei-yuan)
-- [武七没上过学](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-wu-xun)
-- [园子烧了以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-yuanmingyuan)
-- [到达大渡河南岸的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-shi-dakai)
-- [郭嵩焘还在英国看学校](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-guo-songtao)
-- [部队走过以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-zuogong-willow)
-- [左宗棠西征时](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-western-campaign)
-- [苏州人刊了《铁泪图》](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-late-qing-iron-tears)
-- [出海做工的华人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-chinese-exclusion)
-- [冯子材守镇南关](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-zhennan)
-- [左宝贵守着平壤玄武门](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zuo-baogui)
-- [邓世昌](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-deng-shichang)
-- [吴汤兴、徐骧走到各自的前线](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-taiwan-1895)
-- [张謇想用开厂挣来的钱](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-zhang-jian)
-- [威海卫失守前后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-mq-liugongdao)
-- [谭嗣同留下变法文章](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-tan-sitong)
-- [瀛台合上了门](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-guangxu)
-- [京张铁路验收以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-zhan-tianyou)
-- [秋瑾还在办让女子有话可说的报](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-qiu-jin)
-- [海那一边赚到的钱](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-qiaopi)
-- [伍连德到了哈尔滨](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v3-wu-liande)
-
-</details>
-
-<details>
-<summary>民国 · 29 篇</summary>
-
-- [等候入境的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-angel-island)
-- [沈寿病中讲一针一线](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-republic-shen-embroidery)
-- [王国维留书托人处理藏书](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-wang-guowei)
-- [吉鸿昌已走不出监狱](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-ji-hongchang)
-- [两名士兵从方志敏身上搜到一只表、一支笔](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-fang-zhimin)
-- [赵一曼](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-zhao-yiman)
-- [腾冲民工联名催伙食](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-burma-road)
-- [王建堂出川](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-sichuan-army)
-- [南苑撤离的队伍里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-tong-zhao-nanyuan)
-- [四行仓库](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-modern-sihang)
-- [罗瑾加洗的十六张照片](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-republic-nanjing-evidence-album)
-- [滕县城墙已破](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-wang-mingzhang)
-- [战报只有几行](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-eight-women)
-- [陈怀民起飞前给父母留下话](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-chen-huaimin)
-- [宜昌码头挤满了人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-sent-lu-zuofu)
-- [台儿庄守住以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=guard-modern-taierzhuang)
-- [登船时填的是技工登记](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-ed-nanqiao-drivers)
-- [杨靖宇最后随身带着一本笔记](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-hero-yang-jingyu)
-- [军令写在前面](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-zhang-zizhong)
-- [两人被当地人救下](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-langyashan)
-- [河南荒年里](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=civilian-republic-henan-famine-railway)
-- [左权想听女儿叫爸爸](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-exp-zuo-quan)
-- [玉米收了以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-fl-jizhong-tunnels)
-- [戴安澜的同古家书与远征军的归途](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=expedition-burma)
-- [常书鸿到了敦煌之后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-horizon-chang-shuhong)
-- [讲演结束以后](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-wen-yiduo)
-- [村里的锣响了](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-liu-hulan)
-- [董力生推过一辆独轮车](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-folk-wheelbarrow)
-- [狱中写信托付孩子的人](http://127.0.0.1:8775/003-huaxia-yinanping/yinanping/tour.html?story=emotion-v4-jiang-zhuyun)
-
-</details>

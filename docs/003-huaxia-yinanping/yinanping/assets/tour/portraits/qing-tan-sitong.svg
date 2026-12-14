@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="192" viewBox="0 0 384 192">
+  <title>谭嗣同篇人物缩略图，除公版旧照裁切外均为身份示意</title>
+  <defs>
+    <path id="face" d="M32 36q0-22 18-24 17-1 19 22l-1 7 7 9-6 3q-1 11-13 15v8H39l2-14q-9-7-9-26Z"/>
+    <path id="robe" d="M37 65q10 8 20 0 21 9 28 31H10q4-21 27-31Z"/>
+    <path id="cap" d="M28 36q1-18 14-20h15q13 2 15 18L31 41Z"/>
+    <path id="trim" d="M35 68l13 15 11-15m-11 15v13" fill="none" stroke="#c8ac79" stroke-width="2.5"/>
+    <path id="court-cap" d="M26 36h49L63 24 53 20v-4h-5v4L37 24Z"/>
+  </defs>
+  <g>
+    <rect width="96" height="96" rx="9" fill="#ebe3d0"/>
+    <image x="12" y="0" width="72" height="96" href="data:image/webp;base64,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"/>
+  </g>
+  <g transform="translate(96)">
+    <rect width="96" height="96" rx="9" fill="#dce5e6"/>
+    <use href="#face" fill="#806250"/><use href="#robe" fill="#385971"/>
+    <use href="#cap" fill="#30323b"/><use href="#trim"/>
+    <path d="M65 52q-2 10-8 20l-4-6 4-11Z" fill="#3d3735"/>
+    <path d="M19 82h19l9 9-25 3Z" fill="#b29261"/>
+  </g>
+  <g transform="translate(192)">
+    <rect width="96" height="96" rx="9" fill="#e6e2cf"/>
+    <use href="#face" fill="#886f58"/><use href="#robe" fill="#6b6049"/>
+    <use href="#cap" fill="#4d423b"/><use href="#trim"/>
+    <path d="M67 51q-2 14-15 29l-7-6 8-20Z" fill="#514841"/>
+    <path d="M22 77l14 4-3 14H20Z" fill="#c9af83"/>
+  </g>
+  <g transform="translate(288)">
+    <rect width="96" height="96" rx="9" fill="#e4ded5"/>
+    <use href="#face" fill="#8c6b54"/><use href="#robe" fill="#605363"/>
+    <use href="#cap" fill="#3b3941"/><use href="#trim"/>
+    <path d="M59 79l17 4-1 13H54Z" fill="#dccfac" stroke="#8d7053" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(0 96)">
+    <rect width="96" height="96" rx="9" fill="#ece0be"/>
+    <use href="#face" fill="#8c6c53"/><use href="#robe" fill="#a07b42"/>
+    <use href="#court-cap" fill="#763931"/><use href="#trim"/>
+    <circle cx="50.5" cy="15" r="4" fill="#a1493d"/>
+    <path d="M28 36h46" fill="none" stroke="#493b35" stroke-width="4"/>
+  </g>
+  <g transform="translate(96 96)">
+    <rect width="96" height="96" rx="9" fill="#e7dce0"/>
+    <use href="#face" fill="#876853"/><use href="#robe" fill="#714650"/><use href="#trim"/>
+    <path d="M23 33q-7-12 4-15l13 3 12-10 11 10 14 1 3 13-10 9-14-16-22 10-4 9Z" fill="#423238"/>
+    <path d="M26 31l48-5" stroke="#c8955e" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <title>北京内外城、宫城和中南海方位示意</title>
+  <desc>据北京市公布的北京中轴线保护管理规划简绘，线条取地理约位。</desc>
+  <g stroke-linejoin="round">
+    <polygon points="200.0,70.0 1050.0,70.0 1050.0,550.0 200.0,550.0" fill="#e4dcca" fill-opacity=".7" stroke="#897c69" stroke-width="5"/>
+    <polygon points="200.0,550.0 160.0,600.0 130.0,680.0 180.0,770.0 240.0,860.0 990.0,860.0 1070.0,740.0 1120.0,650.0 1070.0,570.0 1050.0,550.0" fill="#e9e2d0" fill-opacity=".7" stroke="#897c69" stroke-width="5"/>
+    <polygon points="520.0,310.0 500.0,330.0 490.0,360.0 500.0,380.0 520.0,390.0 510.0,420.0 510.0,450.0 520.0,470.0 520.0,510.0 500.0,525.0 470.0,520.0 470.0,490.0 480.0,470.0 470.0,440.0 490.0,420.0 480.0,390.0 470.0,360.0 490.0,320.0" fill="#9fbcc5" fill-opacity=".7" stroke="#638e9d" stroke-width="4"/>
+    <polygon points="560.0,340.0 650.0,340.0 650.0,430.0 560.0,430.0" fill="#dbc6a7" fill-opacity=".7" stroke="#946b50" stroke-width="5"/>
+    <polyline points="600.0,110.0 606.0,330.0 614.0,560.0 620.0,840.0" fill="none" stroke="#aa8f6d" stroke-width="4" stroke-dasharray="9 8"/>
+  </g>
+</svg>

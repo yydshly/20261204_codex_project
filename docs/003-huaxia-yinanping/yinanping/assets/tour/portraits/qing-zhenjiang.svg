@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96" aria-label="晚清守城者、居民和家人的身份示意">
+  <defs>
+    <path id="face" fill="#ddb18a" stroke="#34463e" stroke-width="2" d="M35 31l25 1v13l6 5-7 3-4 12h-13l-6-11z"/>
+    <path id="robe" stroke="#34463e" stroke-width="2" d="M17 82q4-21 21-27l9 9 9-9q17 5 23 27z"/>
+  </defs>
+  <g fill="#eae1c8">
+    <circle cx="48" cy="48" r="43"/><circle cx="144" cy="48" r="43"/><circle cx="240" cy="48" r="43"/><circle cx="336" cy="48" r="43"/>
+  </g>
+  <g>
+    <use href="#robe" fill="#53776c"/><use href="#face"/>
+    <path d="M29 36l5-18q14-5 26 2l5 16z" fill="#35473e"/>
+    <path d="M38 69l10 14 11-14" fill="none" stroke="#f1e3bf" stroke-width="2"/>
+  </g>
+  <g transform="translate(96)">
+    <use href="#robe" fill="#465e6b"/><use href="#face"/>
+    <path d="M27 36l12-18h18l12 18zm17-18 4-7 4 7z" fill="#334951" stroke="#564a38" stroke-width="2.1"/>
+    <path d="M34 68h26v12H34zm4 0v12m8-12v12m8-12v12" fill="#c6a875" stroke="#564a38" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(192)">
+    <use href="#robe" fill="#9b6662"/><use href="#face"/>
+    <path d="M25 42q-1-17 13-22 4-10 14-10 8 0 8 10 9 5 10 18l-11-4-9 9-9-1-5 10z" fill="#374941"/>
+    <path d="M30 73l20 9 13-15" fill="none" stroke="#e5c68f" stroke-width="2"/>
+  </g>
+  <g transform="translate(288)">
+    <use href="#robe" fill="#aca471"/><use href="#face"/>
+    <path d="M23 34l17-17h15l21 17-19 4H35z" fill="#bda27b" stroke="#594d3b" stroke-width="2"/>
+    <path d="M23 34h53m-43 36 16 9 15-6" stroke="#594d3b" stroke-width="2" fill="none"/>
+  </g>
+</svg>

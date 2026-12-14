@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96" aria-label="晚清管带、帮带大副、轮机人员、提督的角色剪影">
+  <defs>
+    <path id="robe" d="M16 82q6-20 21-25l11 7 11-7q16 5 21 25z"/>
+    <path id="face" d="M34 32l25 1v12l6 5-6 3-4 11H42l-6-10z" fill="#d3a781"/>
+    <path id="hat" d="M26 37l14-19h16l14 19-16 3h-15z"/>
+  </defs>
+  <g stroke="#374943" stroke-width="2" stroke-linejoin="round">
+    <g>
+      <circle cx="48" cy="48" r="43" fill="#e7e3c8" stroke="none"/>
+      <use href="#robe" fill="#32625a"/><use href="#face"/><use href="#hat" fill="#3b514e"/>
+      <path d="M42 18l6-8 6 8M38 67l11 10 12-10" fill="none" stroke="#ae7a52"/>
+    </g>
+    <g transform="translate(96)">
+      <circle cx="48" cy="48" r="43" fill="#ede4d4" stroke="none"/>
+      <use href="#robe" fill="#475d74"/><use href="#face"/><use href="#hat" fill="#59677a"/>
+      <path d="M31 34l30-5m-25 40 14 9 12-7" fill="none" stroke="#c3a877"/>
+    </g>
+    <g transform="translate(192)">
+      <circle cx="48" cy="48" r="43" fill="#e5ded4" stroke="none"/>
+      <use href="#robe" fill="#6a7769"/><use href="#face"/>
+      <path d="M30 37q1-16 18-20 12 4 18 20-17-4-36 0" fill="#555746"/>
+      <path d="M47 65l3 16m-17-8 8 3" fill="none" stroke="#c0ad91"/>
+    </g>
+    <g transform="translate(288)">
+      <circle cx="48" cy="48" r="43" fill="#eee3d0" stroke="none"/>
+      <use href="#robe" fill="#77634f"/><use href="#face"/><use href="#hat" fill="#594b46"/>
+      <path d="M39 18l9-9 9 9" fill="#8e503c"/>
+      <path d="M37 68h23v13H37zm3 10 14-6m-9 9 11-5" fill="#bc9e70"/>
+    </g>
+  </g>
+</svg>

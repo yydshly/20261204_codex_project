@@ -11,10 +11,10 @@ import {fanEstateEpisode,fanEstateId} from "./fan-estate-episode.mjs?v=bi-sheng-
 import {jingkangId,jingkangTitle,jingkangEpisode} from "./jingkang-episode.mjs";
 import {zongZeId,zongZeTitle} from "./zong-ze-episode.mjs";
 import {yueWithdrawalId} from "./yue-fei-withdrawal-episode.mjs";
-import {diaoyuId,diaoyuTitle} from "./diaoyucheng-episode.mjs";
-import {yashanId} from "./yashan-episode.mjs";
-import {wenTianxiangId} from "./wen-tianxiang-episode.mjs";
-import {huangDaopoId} from "./huang-daopo-episode.mjs";
+import {diaoyuEpisode,diaoyuId,diaoyuTitle} from "./diaoyucheng-episode.mjs?v=4";
+import {yashanId,yashanEpisode} from "./yashan-episode.mjs?v=linan-1";
+import {wenTianxiangId,wenTianxiangEpisode} from "./wen-tianxiang-episode.mjs?v=heart-1";
+import {huangDaopoId,huangDaopoEpisode} from "./huang-daopo-episode.mjs?v=quehua-1";
 import {fangXiaoruId,fangTitle} from "./fang-xiaoru-episode.mjs";
 import {yuQianId} from "./yu-qian-episode.mjs";
 import {panJixunId} from "./pan-jixun-episode.mjs";
@@ -22,14 +22,14 @@ import {suzhouFiveId} from "./suzhou-five-episode.mjs";
 import {xuJingwenId} from "./xu-jingwen-episode.mjs";
 import {jiangyinId} from "./jiangyin-episode.mjs";
 import {daiMingshiId} from "./dai-mingshi-episode.mjs";
-import {guanChenId} from "./guan-chen-episode.mjs";
+import {guanChenId,guanChenEpisode} from "./guan-chen-episode.mjs";
 import {linJueminId} from "./lin-juemin-episode.mjs";
 import {songJiaorenId} from "./song-jiaoren-episode.mjs";
 import {palaceRelicsId} from "./palace-relics-episode.mjs";
-import {liandaId} from "./lianda-episode.mjs";
-import {lisbonMaruId} from "./lisbon-maru-episode.mjs";
+import {liandaId,liandaEpisode} from "./lianda-episode.mjs";
+import {lisbonMaruId,lisbonMaruEpisode} from "./lisbon-maru-episode.mjs?v=dai-anlan-3";
 import {dachenId} from "./dachen-episode.mjs";
-import {dengJiaxianId,dengJiaxianEpisode} from "./deng-jiaxian-episode.mjs";
+import {dengJiaxianId,dengJiaxianEpisode} from "./deng-jiaxian-episode.mjs?v=duguima-1";
 import {veteransReturnId} from "./veterans-return-episode.mjs";
 import {zhangGuimeiId} from "./zhang-guimei-episode.mjs";
 import {yingxiuId} from "./yingxiu-episode.mjs";
@@ -47,7 +47,7 @@ import {liuYuId} from "./liu-yu-episode.mjs";
 import {zuTiId,zuTiEpisode} from "./zu-ti-episode.mjs";
 import {jiKangEpisode,jiKangId} from "./ji-kang-episode.mjs";
 import {gengGongId} from "./geng-gong-episode.mjs";
-import {suWuLiLingId} from "./su-wu-li-ling-episode.mjs";
+import {suWuLiLingEpisode,suWuLiLingId} from "./su-wu-li-ling-episode.mjs?v=sima-qian";
 import {peoplePlacements} from "./spine-people.mjs";
 import {preQinOpening} from "./pre-qin-opening.mjs";
 import {preQinTraditions,traditionsKey} from "./pre-qin-traditions.mjs";
@@ -158,7 +158,7 @@ export function buildSpine(library) {
       if(group.id==="emotion-fl-yu-jie"){
         const fortress=library.byStory.get(diaoyuId);
         group.preludes=[add({...fortress,kind:"feature",group,dots:pins,storyModule:true,caseTitle:diaoyuTitle},
-          fortress.frames.map(frame=>frame.shot))];
+          diaoyuEpisode(fortress.story.quote))];
       }
       if(group.id===fangXiaoruId){
         const predecessor=library.byStory.get(fangXiaoruId);
@@ -169,7 +169,8 @@ export function buildSpine(library) {
       const bigan=group.id===biganId;
       const fullEpisode=[wuZixuId,shangYangId,liMuId,qinLetterId,suWuLiLingId,gengGongId,jiKangId,zuTiId,liuYuId,xuanzangId,suiyangId,luoyangId,yangYeId,fanEstateId,yueWithdrawalId,yashanId,wenTianxiangId,yuQianId,panJixunId,suzhouFiveId,xuJingwenId,jiangyinId,daiMingshiId,guanChenId,linJueminId,songJiaorenId,palaceRelicsId,liandaId,lisbonMaruId,dachenId,dengJiaxianId,veteransReturnId,zhangGuimeiId].includes(group.story);
       const suiyangGuide=group.story===suiyangId ? suiyangEpisode({chronological:false}) : null;
-      const chronologicalOpening=group.story===fanEstateId ? fanEstateEpisode()[0] : suiyangGuide?.[0] ?? feature.frames[0].shot;
+      const chronologicalOpening=group.story===fanEstateId ? fanEstateEpisode()[0] :
+        group.story===yashanId ? yashanEpisode()[0] : suiyangGuide?.[0] ?? feature.frames[0].shot;
       const overview=bigan||fullEpisode||hexi ? chronologicalOpening : overviewShot(group.maps,group,feature,group.narrative.lead,
         feature.featureShots[0].scene?.places);
       if(!bigan&&!fullEpisode&&!hexi)overview.people=openingPeople[group.id];
@@ -187,9 +188,14 @@ export function buildSpine(library) {
         people:handoffPeople[feature.key],
         time:READ(group.narrative.outcome+memory+group.link,8500,17500)};
       const chronologicalEnd=feature.frames.at(-1).shot;
-      const guideEnd=group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) :
+      const guideEnd=group.story===lisbonMaruId ? lisbonMaruEpisode(feature.story.quote,{chronological:false}).at(-1) :
+        group.story===liandaId ? liandaEpisode(feature.story.quote,{chronological:false}).at(-1) :
+        group.story===qinLetterId ? qinLetterEpisode({chronological:false}).at(-1) :
+        group.story===suWuLiLingId ? suWuLiLingEpisode({chronological:false}).at(-1) :
         group.story===jiKangId ? jiKangEpisode(feature.story.quote,{chronological:false}).at(-1) :
         group.story===zuTiId ? zuTiEpisode().at(-1) :
+        group.story===wenTianxiangId ? wenTianxiangEpisode(feature.story.quote).at(-1) :
+        group.story===guanChenId ? guanChenEpisode(feature.story.quote,{chronological:false}).at(-1) :
         group.story===dengJiaxianId ? dengJiaxianEpisode(feature.story.quote,{chronological:false}).at(-1) : suiyangGuide?.at(-1) ?? chronologicalEnd;
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
@@ -198,7 +204,8 @@ export function buildSpine(library) {
       }[group.story] || [];
       for(const nextStory of nextStories){
         const followup=library.byStory.get(nextStory);
-        const shots=nextStory===zhengXiaId ? zhengXiaEpisode() : followup.frames.map(frame=>frame.shot);
+        const shots=nextStory===zhengXiaId ? zhengXiaEpisode() :
+          nextStory===huangDaopoId ? huangDaopoEpisode(followup.story.quote) : followup.frames.map(frame=>frame.shot);
         add({...followup,kind:"feature",group,dots:nextDots,storyModule:true},shots);
       }
       seen.push(...pins);

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <title>京张铁路工程人物 · 身份示意</title>
+  <defs>
+    <path id="face" d="M32 36q0-19 13-23 20-4 24 20l-1 8 7 9-6 2q-2 10-13 15v7H39l1-14q-8-7-8-24Z"/>
+    <path id="coat" d="M36 65q11 9 21 0 22 12 26 31H12q7-22 24-31Z"/>
+    <path id="hat" d="M28 37q1-18 17-23 20-2 26 20l-20-6-22 15Z"/>
+  </defs>
+  <g>
+    <rect width="96" height="96" rx="9" fill="#e1e8df"/>
+    <use href="#face" fill="#886954"/><use href="#coat" fill="#3f6355"/><use href="#hat" fill="#2c3832"/>
+    <path d="M37 67l12 14 12-14m-12 14v15" fill="none" stroke="#c6a281" stroke-width="2.5"/>
+    <path d="M58 52l10-1-4 7-9 7-1-6Z" fill="#423933"/>
+    <path d="M26 79l6-4 13 5-5 12Z" fill="#c6ab7d"/>
+  </g>
+  <g transform="translate(96)">
+    <rect width="96" height="96" rx="9" fill="#ebe1d5"/>
+    <use href="#face" fill="#916e55"/><use href="#coat" fill="#665060"/>
+    <path d="M26 37h49L63 25l-10-5-16 5Z" fill="#6c3e3d"/>
+    <path d="M28 37h45m-22-16v-5" stroke="#423539" stroke-width="3"/>
+    <path d="M65 51q-1 14-13 25l-5-8 6-13Z" fill="#49413d"/>
+  </g>
+  <g transform="translate(192)">
+    <rect width="96" height="96" rx="9" fill="#e1e6e5"/>
+    <use href="#face" fill="#927258"/><use href="#coat" fill="#496879"/><use href="#hat" fill="#3a505b"/>
+    <path d="M26 94l9-23m0 0 10 23m-10-23 18-7" stroke="#cfaf78" stroke-width="2.8" fill="none"/>
+  </g>
+  <g transform="translate(288)">
+    <rect width="96" height="96" rx="9" fill="#e8e3cd"/>
+    <use href="#face" fill="#947054"/><use href="#coat" fill="#726649"/>
+    <path d="M27 39l7-15 20-6 15 10 1 9-20-5-20 13Z" fill="#4b4439"/>
+    <path d="M62 93l22-35m-5-2 11 7" stroke="#a48c63" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+</svg>

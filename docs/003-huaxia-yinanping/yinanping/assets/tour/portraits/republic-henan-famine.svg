@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="96" viewBox="0 0 768 96">
+  <defs>
+    <g id="head" stroke="#453e36" stroke-width="1.6">
+      <circle cx="48" cy="48" r="44" fill="#faf0dc" stroke="#926f4a"/>
+      <path d="M18 76Q20 60 38 58L48 66 58 58Q76 60 78 76Q48 101 18 76Z" fill="currentColor"/>
+      <path d="M42 51V60L48 69 55 60V51" fill="#ce9060"/>
+      <ellipse cx="48" cy="38" rx="17" ry="21" fill="#e7b785"/>
+      <path d="M31 41Q22 14 46 15Q69 12 65 43L60 28Q48 34 36 31Z" fill="#303633"/>
+      <path d="M36 59L48 69 60 59 57 74 48 69 39 74Z" fill="#fdf5e2"/>
+    </g>
+    <path id="cap" d="M26 32Q28 10 48 12Q70 12 71 32L63 36H26Z" fill="currentColor" stroke="#453e36" stroke-width="2"/>
+  </defs>
+  <g color="#886047"><use href="#head"/><path d="M24 44Q19 11 48 12Q76 12 67 48L63 60L43 68L24 64L31 51L35 43L35 31L53 27L64 42" fill="#8e7659" stroke="#604835"/><path d="M33 67L54 84" fill="none" stroke="#d8b98f" stroke-width="5"/></g>
+  <g transform="translate(96)" color="#566866"><use href="#head" transform="translate(7 9) scale(.85)"/><path d="M26 69Q50 59 70 72L68 83H29Z" fill="#c5ae85" stroke="#7b654c"/></g>
+  <g transform="translate(192)" color="#4c606c"><use href="#head"/><use href="#cap" color="#59626d"/><path d="M36 67L62 83" fill="none" stroke="#b39968" stroke-width="5"/></g>
+  <g transform="translate(288)" color="#506a5d"><use href="#head"/><rect x="47" y="64" width="26" height="17" rx="3" fill="#e8dbb8" stroke="#684c32"/><path d="M52 69h14m-14 4h11" stroke="#574d41" fill="none"/></g>
+  <g transform="translate(384)" color="#544d40"><use href="#head"/><path d="M25 35H71L65 15H33Z" fill="#5a5d52"/><rect x="54" y="64" width="18" height="18" rx="1" fill="#f1e0b6" stroke="#887047"/></g>
+  <g transform="translate(480)" color="#a04d4a"><use href="#head"/><path d="M31 35Q22 15 48 12Q74 12 65 37L59 25Q46 35 33 30ZM63 45Q71 51 66 60L59 54Z" fill="#333534"/><path d="M40 74L49 80L57 73" stroke="#ccaf79" stroke-width="3" fill="none"/></g>
+  <g transform="translate(576)" color="#426458"><use href="#head"/><path d="M29 36Q28 16 48 16Q70 16 68 36L59 30Q46 32 29 36Z" fill="#726049"/><path d="M40 73h17" fill="none" stroke="#c0aa85" stroke-width="4"/></g>
+  <g transform="translate(672)" color="#697759"><use href="#head"/><path d="M20 36L76 36L64 24Q50 12 34 24Z" fill="#b49c68" stroke="#665437"/><path d="M29 34H68" fill="none" stroke="#dfcba6" stroke-width="2"/></g>
+</svg>

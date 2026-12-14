@@ -548,6 +548,24 @@
     "beijing-defense-visual":["beijing-defense",beijingCards],
     "longchang-visual":["longchang",longchangCards],
     "xiangji-visual":["xiangji",xiangjiCards],
+    "yang-jisheng-visual":["yang-jisheng",window.tourYangJishengStage.cards],
+    "taizhou-visual":["taizhou-defense",window.tourTaizhouStage.cards],
+    "hai-rui-visual":["hai-rui",window.tourHaiRuiStage.cards],
+    "qin-liangyu-visual":["qin-liangyu",window.tourQinLiangyuStage.cards],
+    "zhou-shunchang-visual":["zhou-shunchang",window.tourZhouShunchangStage.cards,window.tourZhouShunchangStage.draw],
+    "xiong-tingbi-visual":["xiong-tingbi",window.tourXiongTingbiStage.cards,window.tourXiongTingbiStage.draw],
+    "chen-yun-visual":["chen-yun",window.tourChenYunStage.cards,window.tourChenYunStage.draw],
+    "xie-hailu-visual":["xie-hailu",window.tourXieHailuStage.cards,window.tourXieHailuStage.draw],
+    "lin-zexu-visual":["lin-zexu",window.tourLinZexuStage.cards,window.tourLinZexuStage.draw],
+    "zhennan-visual":["zhennan",window.tourZhennanStage.cards,window.tourZhennanStage.draw],
+    "zuo-baogui-visual":["zuo-baogui",window.tourZuoBaoguiStage.cards,window.tourZuoBaoguiStage.draw],
+    "jingzhang-visual":["jingzhang",window.tourJingzhangStage.cards,window.tourJingzhangStage.draw],
+    "qiu-jin-visual":["qiu-jin",window.tourQiuJinStage.cards,window.tourQiuJinStage.draw],
+    "qiaopi-visual":["qiaopi",window.tourQiaopiStage.cards,window.tourQiaopiStage.draw],
+    "wu-liande-visual":["wu-liande",window.tourWuLiandeStage.cards,window.tourWuLiandeStage.draw],
+    "burma-road-visual":["burma-road",window.tourBurmaRoadStage.cards,window.tourBurmaRoadStage.draw],
+    "sichuan-army-visual":["sichuan-army",window.tourSichuanArmyStage.cards,window.tourSichuanArmyStage.draw],
+    "jiang-letter-visual":["jiang-letter",window.tourJiangLetterStage.cards,window.tourJiangLetterStage.draw],
     "abing-visual":["abing-record",window.tourAbingStage.cards,window.tourAbingStage.draw],
     "qian-letter-visual":["qian-letter",window.tourQianLetterStage.cards,window.tourQianLetterStage.draw],
     "tomb-keepers-visual":["tomb-keepers",window.tourTombKeepersStage.cards,window.tourTombKeepersStage.draw],
@@ -572,8 +590,73 @@
     "huang-xuhua-visual":["huang-xuhua",window.tourHuangXuhuaStage.cards,window.tourHuangXuhuaStage.draw],
     "nan-rendong-visual":["nan-rendong",window.tourNanRendongStage.cards,window.tourNanRendongStage.draw],
     "wang-wei-visual":["wang-wei",window.tourWangWeiStage.cards,window.tourWangWeiStage.draw],
+    "nanyuan-visual":["nanyuan",window.tourNanyuanStage.cards,window.tourNanyuanStage.draw],
+    "tiying-visual":["tiying",window.tourTiyingStage.cards,window.tourTiyingStage.draw],
     "jia-yi-visual":["jia-yi",window.tourJiaYiStage.cards,window.tourJiaYiStage.draw],
     "sun-zhigang-visual":["sun-zhigang",window.tourSunZhigangStage.cards,window.tourSunZhigangStage.draw],
+    "dong-cart-visual":["dong-cart",window.tourDongCartStage.cards,window.tourDongCartStage.draw],
+    "liu-hulan-visual":["liu-hulan",window.tourLiuHulanStage.cards,window.tourLiuHulanStage.draw],
+    "wen-yiduo-visual":["wen-yiduo",window.tourWenYiduoStage.cards,window.tourWenYiduoStage.draw],
+    "chang-shuhong-visual":["chang-shuhong",window.tourChangShuhongStage.cards,window.tourChangShuhongStage.draw],
+    "dai-anlan-visual":["dai-anlan",window.tourDaiAnlanStage.cards,window.tourDaiAnlanStage.draw],
+    "jizhong-visual":["jizhong",window.tourJizhongStage.cards,window.tourJizhongStage.draw],
+    "zuo-quan-visual":["zuo-quan",window.tourZuoQuanStage.cards,window.tourZuoQuanStage.draw],
+    "henan-famine-visual":["henan-famine",window.tourHenanFamineStage.cards,window.tourHenanFamineStage.draw],
+    "langya-visual":["langya",window.tourLangyaStage.cards,window.tourLangyaStage.draw],
+    "zizhong-visual":["zizhong",window.tourZizhongStage.cards,window.tourZizhongStage.draw],
+    "jingyu-visual":["jingyu",window.tourJingyuStage.cards,window.tourJingyuStage.draw],
+    "nanqiao-visual":["nanqiao",window.tourNanqiaoStage.cards,window.tourNanqiaoStage.draw],
+    "taierzhuang-visual":["taierzhuang",window.tourTaierzhuangStage.cards,window.tourTaierzhuangStage.draw],
+    "lu-zuofu-visual":["lu-zuofu",window.tourLuZuofuStage.cards,window.tourLuZuofuStage.draw],
+    "chen-huaimin-visual":["chen-huaimin",window.tourChenHuaiminStage.cards,window.tourChenHuaiminStage.draw],
+    "eight-women-visual":["eight-women",window.tourEightWomenStage.cards,window.tourEightWomenStage.draw],
+    "tengxian-visual":["tengxian",window.tourTengxianStage.cards,window.tourTengxianStage.draw],
+    "album-visual":["nanjing-album",window.tourAlbumStage.cards,window.tourAlbumStage.draw],
+    "sihang-visual":["sihang",window.tourSihangStage.cards,window.tourSihangStage.draw],
+    "zhao-yiman-visual":["zhao-yiman",window.tourZhaoYimanStage.cards,window.tourZhaoYimanStage.draw],
+    "fang-zhimin-visual":["fang-zhimin",window.tourFangZhiminStage.cards,window.tourFangZhiminStage.draw],
+    "ji-hongchang-visual":["ji-hongchang",window.tourJiHongchangStage.cards,window.tourJiHongchangStage.draw],
+    "wang-guowei-visual":["wang-guowei",window.tourWangGuoweiStage.cards,window.tourWangGuoweiStage.draw],
+    "shen-shou-visual":["shen-shou",window.tourShenShouStage.cards,window.tourShenShouStage.draw],
+    "angel-island-visual":["angel-island",window.tourAngelIslandStage.cards,window.tourAngelIslandStage.draw],
+    "guangxu-visual":["guangxu",window.tourGuangxuStage.cards,window.tourGuangxuStage.draw],
+    "tan-sitong-visual":["tan-sitong",window.tourTanSitongStage.cards,window.tourTanSitongStage.draw],
+    "weihai-visual":["weihai",window.tourWeihaiStage.cards,window.tourWeihaiStage.draw],
+    "dasheng-visual":["dasheng",window.tourDashengStage.cards,window.tourDashengStage.draw],
+    "taiwan-1895-visual":["taiwan-1895",window.tourTaiwan1895Stage.cards,window.tourTaiwan1895Stage.draw],
+    "deng-shichang-visual":["deng-shichang",window.tourDengShichangStage.cards,window.tourDengShichangStage.draw],
+    "chinese-exclusion-visual":["chinese-exclusion",window.tourChineseExclusionStage.cards,window.tourChineseExclusionStage.draw],
+    "iron-tears-visual":["iron-tears",window.tourIronTearsStage.cards,window.tourIronTearsStage.draw],
+    "western-campaign-visual":["western-campaign",window.tourWesternCampaignStage.cards,window.tourWesternCampaignStage.draw],
+    "zuogong-willow-visual":["zuogong-willow",window.tourZuogongWillowStage.cards,window.tourZuogongWillowStage.draw],
+    "guo-songtao-visual":["guo-songtao",window.tourGuoSongtaoStage.cards,window.tourGuoSongtaoStage.draw],
+    "shi-dakai-visual":["shi-dakai",window.tourShiDakaiStage.cards,window.tourShiDakaiStage.draw],
+    "yuanmingyuan-visual":["yuanmingyuan",window.tourYuanmingyuanStage.cards,window.tourYuanmingyuanStage.draw],
+    "wu-xun-visual":["wu-xun",window.tourWuXunStage.cards,window.tourWuXunStage.draw],
+    "wei-yuan-visual":["wei-yuan",window.tourWeiYuanStage.cards,window.tourWeiYuanStage.draw],
+    "zhenjiang-refugee-visual":["zhenjiang-refugees",window.tourZhenjiangRefugeesStage.cards,window.tourZhenjiangRefugeesStage.draw],
+    "cao-xueqin-visual":["cao-xueqin",window.tourCaoXueqinStage.cards,window.tourCaoXueqinStage.draw],
+    "nalan-lushi-visual":["nalan-lushi",window.tourNalanLushiStage.cards,window.tourNalanLushiStage.draw],
+    "zhang-huangyan-visual":["zhang-huangyan",window.tourZhangHuangyanStage.cards,window.tourZhangHuangyanStage.draw],
+    "liu-rushi-visual":["liu-rushi",window.tourLiuRushiStage.cards,window.tourLiuRushiStage.draw],
+    "huang-zongxi-visual":["huang-zongxi",window.tourHuangZongxiStage.cards,window.tourHuangZongxiStage.draw],
+    "zeelandia-visual":["zeelandia",window.tourZeelandiaStage.cards,window.tourZeelandiaStage.draw],
+    "li-dingguo-visual":["li-dingguo",window.tourLiDingguoStage.cards,window.tourLiDingguoStage.draw],
+    "xia-wanchun-visual":["xia-wanchun",window.tourXiaWanchunStage.cards,window.tourXiaWanchunStage.draw],
+    "gu-yanwu-visual":["gu-yanwu",window.tourGuYanwuStage.cards,window.tourGuYanwuStage.draw],
+    "jiading-visual":["jiading",window.tourJiadingStage.cards,window.tourJiadingStage.draw],
+    "yangzhou-visual":["yangzhou",window.tourYangzhouStage.cards,window.tourYangzhouStage.draw],
+    "chongzhen-visual":["chongzhen",window.tourChongzhenStage.cards,window.tourChongzhenStage.draw],
+    "wu-youxing-visual":["wu-youxing",window.tourWuYouxingStage.cards,window.tourWuYouxingStage.draw],
+    "lu-xiangsheng-visual":["lu-xiangsheng",window.tourLuXiangshengStage.cards,window.tourLuXiangshengStage.draw],
+    "song-yingxing-visual":["song-yingxing",window.tourSongYingxingStage.cards,window.tourSongYingxingStage.draw],
+    "she-guardian-visual":["she-guardian",window.tourSheGuardianStage.cards,window.tourSheGuardianStage.draw],
+    "ningyuan-visual":["ningyuan",window.tourNingyuanStage.cards,window.tourNingyuanStage.draw],
+    "zuo-guangdou-visual":["zuo-guangdou",window.tourZuoGuangdouStage.cards,window.tourZuoGuangdouStage.draw],
+    "liaodong-refugees-visual":["liaodong-refugees",window.tourLiaodongRefugeesStage.cards],
+    "xu-guangqi-visual":["xu-guangqi",window.tourXuGuangqiStage.cards],
+    "ge-cheng-visual":["ge-cheng",window.tourGeChengStage.cards],
+    "zhang-juzheng-visual":["zhang-juzheng",window.tourZhangJuzhengStage.cards],
   };
 
   window.drawTourLiteraryStage = ({parent,visual,site,svg,animate,signal,clock,quote,clearPoints=[]}) => {
@@ -1618,7 +1701,7 @@
         const pairedReports=geCheng && ["sun","cao","dispersal"].includes(state);
         const courtFull=compactCourt && parent.closest(".tour-stage")?.dataset.overview==="true";
         const narrowApproaches=theme==="chongzhen" && state==="missing";
-        const compactPanel = theme==="liang-city" || theme==="shangganling" || theme==="tang-feifan" || theme==="duguima" || theme==="canal-forest" || theme==="yu-min" || theme==="jiao-yulou" || theme==="yu-you-ren" || theme==="yuan-longping" || theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi" ? 265 : theme==="yang-qiu" ? 280 : theme==="taierzhuang" || theme==="nanqiao" || theme==="jingyu" || theme==="zizhong" || theme==="langya" || theme==="henan-famine" || theme==="zuo-quan" || theme==="jizhong" || theme==="dai-anlan" || theme==="chang-shuhong" || theme==="wen-yiduo" || theme==="liu-hulan" || theme==="dong-cart" || theme==="jiang-letter" || theme==="abing-record" || theme==="qian-letter" || theme==="tomb-keepers" ? 267 : narrowApproaches ? 242 : haiCareer || courtFull || pairedReports ? 248 : taizhouRoute ? 263 : gallery ? 300 :
+        const compactPanel = theme==="liang-city" || theme==="shangganling" || theme==="tang-feifan" || theme==="duguima" || theme==="canal-forest" || theme==="yu-min" || theme==="jiao-yulou" || theme==="yu-you-ren" || theme==="yuan-longping" || theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi" || theme==="tiying" || theme==="nanyuan" ? 265 : theme==="yang-qiu" ? 280 : theme==="taierzhuang" || theme==="nanqiao" || theme==="jingyu" || theme==="zizhong" || theme==="langya" || theme==="henan-famine" || theme==="zuo-quan" || theme==="jizhong" || theme==="dai-anlan" || theme==="chang-shuhong" || theme==="wen-yiduo" || theme==="liu-hulan" || theme==="dong-cart" || theme==="jiang-letter" || theme==="abing-record" || theme==="qian-letter" || theme==="tomb-keepers" ? 267 : narrowApproaches ? 242 : haiCareer || courtFull || pairedReports ? 248 : taizhouRoute ? 263 : gallery ? 300 :
           stableLayout || /^(bayan|zheng-sixiao|xie-fangde|dou-e|deng-letter)$/.test(theme) ? 284 : 326;
         const panelLimit=width<480 ? compactPanel : taizhouRoute ? 320 : xiangji || taizhou ? 390 : 350;
         const size=Math.min(width-20,panelLimit,Math.max(188,(height-160)*2.6));
@@ -1651,7 +1734,7 @@
             }
           }
         }
-        if ((theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi") && width<480 && protectedPins.length) {
+        if ((theme==="third-front" || theme==="guo-yonghuai" || theme==="tangshan-earthquake" || theme==="liu-gaokao" || theme==="chen-typesetting" || theme==="rural-teacher" || theme==="wang-shunyou" || theme==="kaishan-island" || theme==="huang-xuhua" || theme==="nan-rendong" || theme==="wang-wei" || theme==="sun-zhigang" || theme==="jia-yi" || theme==="tiying" || theme==="nanyuan") && width<480 && protectedPins.length) {
           const w=Math.min(size,188);
           const h=w*panelHeight/340;
           const limit=width-w-10;

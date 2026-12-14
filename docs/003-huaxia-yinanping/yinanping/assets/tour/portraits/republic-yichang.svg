@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="96" viewBox="0 0 576 96">
+  <defs>
+    <g id="base" stroke="#463e34" stroke-width="1.7">
+      <circle cx="48" cy="48" r="44" fill="#f8ecd4" stroke="#b9a070"/>
+      <path d="M14 76Q23 59 39 60H56Q74 60 82 76L65 87H31Z" fill="currentColor"/>
+      <path d="M29 34Q35 59 43 63H53Q61 59 67 34Z" fill="#dfb995"/>
+    </g>
+    <path id="hair" fill="#40372f" d="M28 45Q18 15 47 15Q76 13 67 47L61 32L54 27Q48 33 34 33Z"/>
+    <path id="collar" fill="#fff4dc" d="M32 62L43 67L48 76L55 65L64 62L59 74L48 79L38 74Z"/>
+  </defs>
+  <g color="#324952">
+    <use href="#base"/><use href="#hair"/>
+    <path d="M33 62L48 83L63 62L49 65Z" fill="#f0eddd"/>
+    <path d="M44 67H52L49 71L53 80L48 84L43 80L47 71Z" fill="#8b4430"/>
+    <path d="M32 62L24 70L33 72L30 77L46 86M64 62L72 70L63 72L66 77L50 86" stroke="#b7c3b9" fill="none" stroke-width="2"/>
+    <g stroke="#373a36" stroke-width="2.8" fill="#eddbbc">
+      <circle cx="39" cy="42" r="7"/><circle cx="57" cy="42" r="7"/><path d="M46 41H50"/>
+    </g>
+  </g>
+  <g transform="translate(96)" color="#516858">
+    <use href="#base"/><use href="#hair"/><use href="#collar"/>
+    <path d="M53 65H78V88H53Z" fill="#c8955c" stroke="#543f2a" stroke-width="2"/>
+    <path d="M58 65V88M62 71H74M62 76H74" stroke="#f6e4c4" stroke-width="2"/>
+  </g>
+  <g transform="translate(192)" color="#244e65">
+    <use href="#base"/>
+    <path d="M20 20Q48 5 76 20L66 33H30Z" fill="#fff6dd" stroke="#20405b" stroke-width="2"/>
+    <path d="M26 26H70V33Q48 42 26 33Z" fill="#1d435d"/>
+    <path d="M29 62L48 81L67 62M25 66L48 87L71 66" fill="none" stroke="#fbf5e5" stroke-width="3"/>
+  </g>
+  <g transform="translate(288)" color="#945638">
+    <use href="#base"/><use href="#hair"/>
+    <path d="M24 25Q48 18 70 26V33Q49 25 24 34Z M29 62L38 61L43 87H31ZM55 61L65 62L62 79L53 83Z" fill="#faf0d0"/>
+  </g>
+  <g transform="translate(384)" color="#915f32">
+    <circle cx="48" cy="48" r="44" fill="#f8ecd4" stroke="#b9a070" stroke-width="2"/>
+    <g transform="translate(2 6) scale(.73)"><use href="#base"/><use href="#hair"/><use href="#collar"/></g>
+    <g transform="translate(34 27) scale(.6)" color="#416554"><use href="#base"/><use href="#hair"/><use href="#collar"/></g>
+  </g>
+  <g transform="translate(480)" color="#597576">
+    <use href="#base"/>
+    <path d="M23 23Q44 5 70 21L69 31L55 36H29ZM29 30L26 44L32 39M68 30L67 44L62 38" fill="#354b51"/>
+    <path d="M26 29L69 26" stroke="#e1cfa0" stroke-width="3"/>
+    <path d="M48 86V66M30 61L48 66L65 61M55 74H70" stroke="#fbecd1" stroke-width="3" fill="none"/>
+  </g>
+</svg>

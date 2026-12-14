@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="96" viewBox="0 0 576 96">
+  <defs>
+    <g id="base" stroke="#393c33" stroke-width="1.8" stroke-linejoin="round">
+      <circle cx="48" cy="48" r="44" fill="#f3e8cf" stroke="#b79e72"/>
+      <path d="M14 76Q21 59 38 60H58Q74 60 82 76L65 87H31Z" fill="currentColor"/>
+      <path d="M29 34Q36 60 43 63H53Q61 59 67 34Z" fill="#d9b28b"/>
+    </g>
+    <path id="hair" fill="#3a3930" d="M27 43Q19 16 48 16Q78 16 67 47L60 34L39 30L31 50Z"/>
+    <g id="family">
+      <use href="#base"/>
+      <path d="M30 56Q19 52 23 30Q26 13 49 12Q71 15 72 35Q79 54 64 59L56 57L64 44L58 29Q51 38 32 36L40 58Z" fill="#433b31"/>
+      <path d="M35 62L52 75L64 61L59 61L52 67L43 61" fill="#f9efd4"/>
+    </g>
+  </defs>
+  <g color="#644537">
+    <use href="#base"/>
+    <path fill="#624735" stroke="#352c24" stroke-width="2" d="M22 42Q21 11 48 10Q75 12 74 45L65 55L59 37H36L31 56Z"/>
+    <path d="M22 28H73" stroke="#c59b6c" stroke-width="6"/>
+    <g fill="#406670" stroke="#f5e5c1" stroke-width="3"><rect x="25" y="21" width="20" height="14" rx="6"/><rect x="50" y="21" width="20" height="14" rx="6"/></g>
+    <path d="M29 60L49 65L65 56L68 65L57 69L69 79L52 77L46 70L29 69Z" fill="#ebd6ac"/>
+  </g>
+  <g transform="translate(96 0)" color="#44655a">
+    <use href="#base"/><use href="#hair"/>
+    <path d="M23 31Q20 13 45 13H56Q74 15 71 31L62 36H33Z" fill="#386059" stroke="#302d24" stroke-width="2"/>
+    <path d="M30 31H68L54 38L36 37ZM36 61L48 68L59 61V70L48 75L36 70Z" fill="#ded5b2"/>
+  </g>
+  <g transform="translate(192 0)" color="#704f54">
+    <circle cx="31" cy="18" r="11" fill="#605343"/><use href="#family"/>
+    <path d="M25 36Q32 17 49 16M70 40Q70 22 54 17" fill="none" stroke="#d4c5ad" stroke-width="5"/>
+    <path d="M34 69H48M32 79H46" stroke="#f0d6b9" stroke-width="2"/>
+  </g>
+  <g transform="translate(288 0)" color="#246961">
+    <use href="#family"/>
+    <path d="M49 76H76V91H49Z" fill="#fff6dc" stroke="#785d40" stroke-width="1.4"/>
+    <path d="M49 76L62 84L76 76" fill="none" stroke="#945539" stroke-width="2"/>
+  </g>
+  <g transform="translate(384 0)" color="#455767">
+    <use href="#base"/><use href="#hair"/>
+    <path fill="#f7e6ce" d="M28 62L41 81L48 70L55 81L66 62L48 67Z"/>
+    <path d="M28 39H67M48 69V86" stroke="#33332c" stroke-width="2"/>
+    <g fill="#868679" stroke="#33332c" stroke-width="2"><circle cx="39" cy="40" r="7"/><circle cx="57" cy="40" r="7"/></g>
+  </g>
+  <g transform="translate(480 0)" color="#775435">
+    <use href="#family"/>
+    <path d="M24 42Q18 17 46 15Q79 14 71 42L53 28Q44 36 24 42" fill="#6f6a5d"/>
+    <path d="M25 69L48 75L70 63L74 72L49 84L23 76Z" fill="#a69a74"/>
+  </g>
+</svg>

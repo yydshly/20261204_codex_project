@@ -75,7 +75,7 @@ function frame({phase,heading,when,where,lead,spoken,view=wide,...visual}) {
   };
 }
 
-export function suWuLiLingEpisode() {
+export function suWuLiLingEpisode({chronological=true}={}) {
   return [
     frame({
       phase:"opening",heading:"长安在南，匈奴在北，往西是河西走廊",
@@ -233,23 +233,32 @@ export function suWuLiLingEpisode() {
     }),
     frame({
       phase:"aftermath",heading:"两条归路，一个接上了，一个停在塞外",
-      when:"从西汉转到东汉 · 往西域继续走",where:"长安 · 汉塞 · 匈奴境内",view:returnView,
+      when:chronological?"从前81年回看前99年 · 兵败消息传回长安":"从西汉转到东汉 · 往西域继续走",
+      where:"长安 · 汉塞 · 匈奴境内",view:returnView,
       caption:"两人的归宿 · 塞内与塞外",
-      lead:"从两个人的归路，接到另一支守军等待援兵的故事。",
-      stageBeats:[tab("different","两种结局","归汉与留在匈奴"),tab("next","下一篇","疏勒守军等接应")],
+      lead:chronological?"从两个人的归路回到长安，看李陵兵败的消息怎样牵连司马迁。":"从两个人的归路，接到另一支守军等待援兵的故事。",
+      stageBeats:[tab("different","两种结局","归汉与留在匈奴"),tab("next","下一篇",chronological?"司马迁为何获罪":"疏勒守军等接应")],
       spoken:[
         say("把镜头拉远。苏武能回来，是常惠把消息传出来，汉使交涉以后单于放他走。李陵兵败投降，家人被诛。后来汉廷来招，他选择留下。","resolution"),
-        say("这两条路都留下了旁人的身影。常惠回来了，李陵军中也有少数士卒走回汉塞。接下来去东汉的西域，看疏勒的守军怎样等来接应。","memory"),
+        say(chronological
+          ?"这两条路都留下了旁人的身影。常惠回来了，李陵军中也有少数士卒走回汉塞。下一篇，把时间拨回李陵兵败的时候。消息传到长安，也改变了史官司马迁的命运。"
+          :"这两条路都留下了旁人的身影。常惠回来了，李陵军中也有少数士卒走回汉塞。接下来去东汉的西域，看疏勒的守军怎样等来接应。","memory"),
       ],
       actions:[
         light(["suWuReturn"],{tone:"envoy"}),
         light(["liLingEnd"],{tone:"army"},"region"),
         route(["court","changan"],"envoy",null,at("苏武能回来",1500,1380),{beat:"different",steady:true}),
 
-        light(corridorStops,at("接下来去东汉的西域",21048,6920)),
-        hint("下一篇，从河西继续向西看疏勒。",{beat:"next",...at("接下来去东汉的西域",21048,6920)},corridor),
+        ...(chronological ? [
+          focus("changan","next","letter","兵败消息传回长安","下一篇 · 司马迁为李陵说话",at("消息传到长安",22900,10800),"ink"),
+          hint("把时间拨回前99年，跟着兵败消息回到长安。",at("消息传到长安",22900,10800),returnView),
+        ] : [
+          light(corridorStops,at("接下来去东汉的西域",21048,6920)),
+          hint("下一篇，从河西继续向西看疏勒。",{beat:"next",...at("接下来去东汉的西域",21048,6920)},corridor),
+        ]),
       ],
-      nextTheme:{id:"emotion-early-li-shan-care",label:"接着看疏勒守军"},
+      ...(chronological ? {relatedStories:[{id:"sima-qian-shiji",label:"接着看 · 司马迁与《史记》"}]} :
+        {nextTheme:{id:"emotion-early-li-shan-care",label:"接着看疏勒守军"}}),
       sources:[biography,juyan],
     }),
   ].map((shot,originalOrder)=>({...shot,originalOrder}));
