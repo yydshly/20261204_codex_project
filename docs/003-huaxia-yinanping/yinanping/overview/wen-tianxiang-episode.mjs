@@ -48,6 +48,7 @@ const scene = {places:{
   shrine:place("文天祥祠 · 北京府学胡同",116.410,39.939),
   wupomemory:place("方饭亭 · 海丰五坡岭",115.34,22.99),
   wuni:place("乌泥泾 · 今上海徐汇一带",121.43,31.13),
+  suzhou:place("苏州 · 郑思肖生活处",120.622,31.313),
 }};
 
 const coast = [110.9,20.3,118.75,25.7];
@@ -89,7 +90,8 @@ function frame({phase,heading,when,area,lead,spoken,map="dadu",edition,bounds=co
     narration:spoken.map(item=>item.text).join(""),time:spoken.reduce((ms,item)=>ms+item.text.length*240+420,1200),...visual};
 }
 
-export function wenTianxiangEpisode(quote) {
+export function wenTianxiangEpisode(quote,{afterward="huang-daopo"}={}) {
+  const toZheng=afterward==="zheng-sixiao";
   return [
     frame({
       phase:"opening",heading:"崖山之前，文天祥已被元军抓住",
@@ -296,7 +298,8 @@ export function wenTianxiangEpisode(quote) {
         line("当年病留金陵的邓光荐，后来写过文天祥的传记。元代刘岳申也为他立传，明代人王逊把这篇传刻在石上，今天在北京文天祥祠还能看到。","resolution"),
         line("北京的祠堂始建于明代。院里还有仿文徵明所书《正气歌》的刻石。府学小学师生曾来此纪念，学生们唱起《正气歌》。","memory"),
         line("再把地图拉回广东。明代海丰地方士人倡议在五坡岭建祠，旁边立了方饭亭，纪念殉难的将士。北京的碑刻留下了他的名字，海丰的亭子也让人想起那些和他走到一起的人。"),
-        line("同一个改朝换代的年月里，还有人在江南乡里教人纺线织布。下一站到松江乌泥泾，看黄道婆怎样把手艺留下来。"),
+        line(toZheng ? "碑和亭留住了他的名字。同一个改朝换代的年月里，苏州还有一位画兰的人，他叫郑思肖。下一站到苏州，看他的画，也看一部署着他名字的书。" :
+          "同一个改朝换代的年月里，还有人在江南乡里教人纺线织布。下一站到松江乌泥泾，看黄道婆怎样把手艺留下来。"),
       ],
       actions:[
         light(["shrine"]),
@@ -307,12 +310,19 @@ export function wenTianxiangEpisode(quote) {
         steer("向南回到海丰。从五坡岭被俘，接到后世在这里留下的亭和碑。",[115.23,23.31,1.4],at("再把地图拉回广东",27100)),
         light(["wupomemory"],at("旁边立了方饭亭",33700)),
         focus("wupomemory","fangfan-memory","stele","海丰五坡岭 · 表忠祠与方饭亭","方饭亭纪念在抗元中殉难的将士",at("旁边立了方饭亭",33700)),
-        steer("从战事留下的祠亭，转向江南留下的纺织手艺。",[120.76,30.75,1.38],at("下一站到松江乌泥泾",52300)),
-        light(["wuni"],at("松江乌泥泾",53100)),
-        focus("wuni","after-wen","loom","下一站 · 松江乌泥泾","看黄道婆怎样让手艺留在乡间",at("松江乌泥泾",53100)),
+        ...(toZheng ? [
+          steer("从祠亭转向江南 · 苏州留下了郑思肖的故事",[120.02,31.15,1.21],at("苏州还有一位画兰的人",48600)),
+          light(["suzhou"],at("下一站到苏州",53100)),
+          focus("suzhou","after-wen-zheng","pen","下一站 · 苏州郑思肖","一卷墨兰与一部署名的《心史》",at("下一站到苏州",53100)),
+        ] : [
+          steer("从战事留下的祠亭，转向江南留下的纺织手艺。",[120.76,30.75,1.38],at("下一站到松江乌泥泾",52300)),
+          light(["wuni"],at("松江乌泥泾",53100)),
+          focus("wuni","after-wen","loom","下一站 · 松江乌泥泾","看黄道婆怎样让手艺留在乡间",at("松江乌泥泾",53100)),
+        ]),
       ],
       people:[deng,person("刘岳申","元代文人","为文天祥撰《文丞相传》，明人王逊将传记刻在石碑上。")],
-      relatedStories:[{id:"emotion-ed-huang-daopo",label:"接读黄道婆"}],
+      relatedStories:[toZheng ? {id:"emotion-v4-zheng-sixiao",label:"接读郑思肖"} :
+        {id:"emotion-ed-huang-daopo",label:"接读黄道婆"}],
       sources:[journey,shrine,school,fangfan],
     }),
   ];

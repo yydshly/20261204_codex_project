@@ -117,7 +117,7 @@ function frame({phase,heading,when,area,lead,spoken,map="mongol-rise",bounds=sic
     time:spoken.reduce((ms,item)=>ms+item.text.length*240+420,1200),...visual};
 }
 
-export function diaoyuEpisode(quote) {
+export function diaoyuEpisode(quote,{afterYuJie=false}={}) {
   return [
     frame({
       phase:"opening",heading:"从宋金界线向北看，草原上出现了新的力量",
@@ -125,9 +125,11 @@ export function diaoyuEpisode(quote) {
       map:"huai",next_map:"mongol-rise",cutCue:"一千二百零六年",cutAfter:10300,
       bounds:wide,view:[114.3,32.2,1.32],mapPlaces:[guide("huai","淮河","绍兴和议东段以淮河中流划界。"),bian],
       caption:"1142年例 · 淮河北金、南宋",afterCaption:"1206年例 · 草原与周边诸国",
-      lead:"先认岳飞篇末的淮河，再顺地图往北找蒙古草原和金中都。",
+      lead:afterYuJie?"从合州拉远，回到宋金划界的淮河，再往北看蒙古兴起。":
+        "先认岳飞篇末的淮河，再顺地图往北找蒙古草原和金中都。",
       spoken:[
-        line("岳飞篇结束时，我们看到了宋金和议的界线。淮河以北有金，江南是南宋。再过几十年，金的北面出现了一个更强的对手。","context"),
+        line(afterYuJie?"余玠篇里，合州已经搬上了钓鱼山。蒙哥为什么会来围城？把地图拉远，先回到宋金隔淮河对峙时。金在淮河北面，南宋在南面。":
+          "岳飞篇结束时，我们看到了宋金和议的界线。淮河以北有金，江南是南宋。再过几十年，金的北面出现了一个更强的对手。","context"),
         line("一千二百零六年，铁木真统一蒙古诸部，建立大蒙古国。他就是成吉思汗。往草原南边看，有金和西夏，南宋还在更南边。"),
         line("蒙古军从北面攻金，一千二百一十五年拿下金中都，也就是今天北京一带。金朝的朝廷已往南迁到汴京，就是岳飞篇里的开封。"),
       ],
@@ -368,15 +370,17 @@ export function diaoyuEpisode(quote) {
     }),
     frame({
       phase:"aftermath",heading:"城门打开了，军民接下来怎样生活？",
-      when:"1279年以后 · 从合州回望崖山",area:"合州旧城 · 钓鱼城 · 广东崖山",
+      when:afterYuJie?"1279年开城 · 回看1273年襄樊失守":"1279年以后 · 从合州回望崖山",
+      area:afterYuJie?"合州旧城 · 钓鱼城 · 襄樊":"合州旧城 · 钓鱼城 · 广东崖山",
       map:"yuan-established",bounds:south,view:[107.15,27.9,2.12],mapPlaces:[fish,old],physical_map:true,
       caption:"州治迁回旧城 · 各家去向未详",
-      lead:"合州留下城墙、官署和人们的记忆。篇末把地图向东南移到崖山。",
+      lead:afterYuJie?"合州留下城墙、官署和人们的记忆。篇末回拨到襄樊失守。":"合州留下城墙、官署和人们的记忆。篇末把地图向东南移到崖山。",
       memory:"《元史》记李德辉安集其民，合州人给他画像纪念。王立后来仍任合州安抚使。城墙、池井和官署遗址仍在，军民个人姓名和去向少有记载。",
       spoken:[
         line("开城以后，《元史》说李德辉安顿居民，重新安排官吏。王立仍曾在合州任职。史书记的是一城人的保全，没有逐个写下守兵和居民后来住在哪里。","resolution"),
         line("《元史》还记合州人画下李德辉的像来纪念他。州治后来迁回旧城一带。今天上钓鱼山，仍能见到当年守城留下的城墙、池井和衙署遗址。","memory"),
-        line("合州开城时，南宋余部还在海上。把目光向东南移，广东崖山在海口。就在合州开城后的次月，那里发生了南宋的最后一场战事。"),
+        line(afterYuJie ? "合州开城时，临安已经降元三年了。下一篇把时间拨回一二七三年，从襄樊失守讲到临安降元。" :
+          "合州开城时，南宋余部还在海上。把目光向东南移，广东崖山在海口。就在合州开城后的次月，那里发生了南宋的最后一场战事。"),
       ],
       actions:[
         light(["diaoyu"]),
@@ -385,12 +389,18 @@ export function diaoyuEpisode(quote) {
         route(["diaoyu","oldTown"],"supply","州治迁回旧城",at("州治后来迁回旧城一带",21000),{traveler:"party",travelMs:3600}),
         light(["oldTown"],at("州治后来迁回旧城一带",21000)),
         focus("diaoyu","memory-ruins","fort","钓鱼山 · 城垣、池井与衙署","考古区分山上州城、官署与防御遗存",at("仍能见到当年守城留下的城墙",27000)),
-        light(["yashan"],at("广东崖山在海口",37000)),
-        steer("从川东拉远，顺地图往东南看海口。下一篇看崖山。",[113.75,22.05,1.23],at("把目光向东南移",35200)),
-        focus("yashan","yashan-handoff","boat","下一篇 · 广东崖山","合州开城后的次月，宋军最后在这里作战",at("广东崖山在海口",37000)),
+        ...(afterYuJie ? [
+          light(["linan"],at("临安已经降元",33300)),
+          steer("把年份往前拨 · 从襄樊沿汉水往下看",[112.45,31.5,1.24],at("下一篇把时间拨回",37100)),
+          focus("xiangyang","bayan-handoff","fort","1273年 · 襄樊失守","下一篇从汉水讲到临安",at("从襄樊失守",40000)),
+        ] : [
+          light(["yashan"],at("广东崖山在海口",37000)),
+          steer("从川东拉远，顺地图往东南看海口。下一篇看崖山。",[113.75,22.05,1.23],at("把目光向东南移",35200)),
+          focus("yashan","yashan-handoff","boat","下一篇 · 广东崖山","合州开城后的次月，宋军最后在这里作战",at("广东崖山在海口",37000)),
+        ]),
       ],
-      relatedStories:[{id:"guard-medieval-yashan",label:"接读崖山"}],
-      sources:[li,inquiry,excavation,memory,end],
+      relatedStories:[afterYuJie ? {id:"guard-yuan-linan",label:"接读伯颜渡江到临安"} : {id:"guard-medieval-yashan",label:"接读崖山"}],
+      sources:[li,inquiry,excavation,memory,afterYuJie ? linan : end],
     }),
   ];
 }

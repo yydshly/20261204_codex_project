@@ -16,6 +16,7 @@ const pupils = ["上海市徐汇区 · 华泾镇乌泥泾手工棉纺技艺学�
 const place = (name,lon,lat) => ({name,coords:[lon,lat]});
 const scene = {places:{
   dadu:place("大都 · 今北京",116.39,39.91),
+  wuxing:place("吴兴 · 今浙江湖州",120.10,30.87),
   songjiang:place("松江府治 · 今松江城区",121.24,31.00),
   wuni:place("乌泥泾 · 今上海徐汇华泾一带",121.462,31.128),
   yazhou:place("崖州 · 今三亚崖城一带",109.16,18.14),
@@ -60,22 +61,25 @@ function frame({phase,heading,when,area,lead,spoken,bounds=delta,view=village,ca
     narration:spoken.map(item=>item.text).join(""),time:spoken.reduce((ms,item)=>ms+item.text.length*240+420,1200),...visual};
 }
 
-export function huangDaopoEpisode(quote) {
+export function huangDaopoEpisode(quote,{fromJiangnan=false}={}) {
   return [
     frame({
-      phase:"opening",heading:"从大都往南，找到一位靠织布过日子的人",
-      when:"元成宗元贞年间 · 1295—1297年",area:"元大都 · 松江府 · 海南崖州",
-      bounds:wide,view:[116.6,29.0,1.02],physical_map:false,
+      phase:"opening",heading:fromJiangnan?"在江南找到靠织布过日子的人":"从大都往南，找到一位靠织布过日子的人",
+      when:"元成宗元贞年间 · 1295—1297年",area:fromJiangnan?"松江府 · 海南崖州":"元大都 · 松江府 · 海南崖州",
+      bounds:wide,view:fromJiangnan?[120.05,29.2,1.08]:[116.6,29.0,1.02],physical_map:false,
       caption:"1300年例 · 古地名与今地参照",mapPlaces:[songjiang,wuni,yazhou],
       lead:"松江府在长江入海一带，崖州在海南岛的南边。先在同一张图上找到两处。",
       spoken:[
-        line("上一回，文天祥的故事停在元大都和后人留下的碑。现在往南，看到长江入海的地方。元朝在这里设松江府，府城往东的乌泥泾，大约就是今天上海徐汇的华泾一带。","context"),
+        line(fromJiangnan ? "接着看宋元之交的江南。沿长江往东，找到入海的地方。元朝在这里设松江府，府城往东的乌泥泾，大约就是今天上海徐汇的华泾一带。" :
+          "上一回，文天祥的故事停在元大都和后人留下的碑。现在往南，看到长江入海的地方。元朝在这里设松江府，府城往东的乌泥泾，大约就是今天上海徐汇的华泾一带。","context"),
         line("再往南看，越过东南沿海，到海南岛南边的崖州，也就是今天三亚崖城一带。《元史》把当时管辖那一带的地方列为吉阳军。王逢和陶宗仪都用崖州这个地名。"),
         line("王逢说，黄道婆是乌泥泾人，年轻时流落崖州。为什么离乡、在那儿住了多久，早期记载说不清。两地之间确实有一趟归程，回来的时间，王逢记作元贞年间。"),
       ],
       actions:[
-        light(["dadu"]),
-        focus("dadu","start-after-wen","stele","元大都 · 接上文天祥","时间移到元贞年间，镜头顺着沿海往南"),
+        ...(fromJiangnan ? [] : [
+          light(["dadu"]),
+          focus("dadu","start-after-wen","stele","元大都 · 接上文天祥","时间移到元贞年间，镜头顺着沿海往南"),
+        ]),
         light(["songjiang","wuni"],at("元朝在这里设松江府",6500),{symbol:"label"}),
         focus("wuni","locate-wuni","house","松江乌泥泾 · 今上海华泾一带","在松江府治以东，靠近长江入海一带",at("府城往东的乌泥泾",9300)),
         light(["yazhou"],at("海南岛南边的崖州",17400),{symbol:"label"}),
@@ -220,14 +224,18 @@ export function huangDaopoEpisode(quote) {
         line("今天在上海华泾，还能找到黄道婆纪念馆。对这里的人来说，记她还有一种做法，就是把棉线穿好，把布继续织出来。","resolution"),
         line("乌泥泾手工棉纺织技艺传承人康新琴，小时候跟母亲学纺纱，后来在活动上给人示范。现在华泾还有人学怎样给织机排好经线，再接着学织布。","memory"),
         line("从崖州到松江，王逢记下了她搭海船回乡。回到乌泥泾以后，她教会了别家的妇女，织物出了村，这门手艺也就留在了一户户人家的日子里。"),
+        ...(fromJiangnan ? [line("接下来回到元代的江南。往西南到吴兴，看赵孟頫怎样把济南的山水画给周密。")] : []),
       ],
       actions:[
         light(["localMemorial"]),
         focus("localMemorial","visit-huang","stele","华泾 · 黄道婆纪念馆","在乌泥泾今地一带，可以看到当地对她的纪念",at("黄道婆纪念馆",4600)),
         focus("localMemorial","kang-teaches","person","康新琴 · 从母亲学纺纱","国家级非遗传承人，后来为公众示范纺织",at("康新琴，小时候跟母亲学纺纱",15100)),
         focus("localMemorial","loom-continues","loom","今天的华泾 · 整经与织布","社区仍组织学习怎样排经线、用织机",at("现在华泾还有人学",22500)),
+        ...(fromJiangnan ? [light(["wuxing"],at("往西南到吴兴",49500)),
+          focus("wuxing","after-huang-zhao","pen","下一站 · 吴兴","看赵孟頫画给周密的两座山",at("往西南到吴兴",49500))] : []),
       ],
       people:[person("康新琴","乌泥泾手工棉纺织技艺代表性传承人","幼时随母亲学纺纱，掌握多道工序，后来在公开活动示范。")],
+      ...(fromJiangnan ? {relatedStories:[{id:"emotion-v4-zhao-mengfu",label:"接读赵孟頫与《鹊华秋色》"}]} : {}),
       sources:[museum,artisan,pupils,craft],
     }),
   ];
