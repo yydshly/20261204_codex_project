@@ -302,8 +302,8 @@ export function chaiRongEpisode() {
         pin("幽州仍在辽手里","you","liao","幽州 · 仍归辽"),
         look("向东南",[116.36,33.76,1.14],"向东南 · 长江边的金陵，下一站是南唐"),
         pin("长江边的金陵","jinling","nt","金陵 · 南唐都城"),
-      ],listenNext:shortHandoff,optionalFollowup:next,
-      relatedStories:[link(shortHandoff,"金陵城失守以后"),{id:next,label:"细看 · 金陵围城与出降"}],
+      ],listenNext:next,
+      relatedStories:[link(next,"金陵围城与李煜出降"),{id:shortHandoff,label:"接着看 · 金陵城失守以后"}],
       sources:[newHistory,songHistory,liaoHistory],
     },
   ],{eraLabel:"五代 · 后周与辽",shortLabels:true});

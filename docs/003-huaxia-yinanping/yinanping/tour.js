@@ -14,8 +14,27 @@
     });
   }
 
+  function nextRecordedStory(library, id, voiced) {
+    const next = library.nextStory.get(id);
+    if (!next || !voiced(id)) return;
+    if (voiced(next.story_id)) return next.story_id;
+
+    const story = library.byStory.get(id);
+    const ending = story.frames.at(-1).shot;
+    if (ending.listenNext && voiced(ending.listenNext)) {
+      const nextRecorded = library.ordered.slice(library.ordered.indexOf(next)).find(entry =>
+        entry.chapter_id === story.chapter.id && voiced(entry.story_id));
+      if (nextRecorded?.story_id === ending.listenNext) return ending.listenNext;
+    }
+    if (next.chapter_id !== story.chapter.id) {
+      // A partially recorded edition may name another voiced story in the next era.
+      return ending.relatedStories?.find(({id}) =>
+        library.byStory.get(id)?.chapter.id === next.chapter_id && voiced(id))?.id;
+    }
+  }
+
   if (typeof module === "object" && module.exports) {
-    module.exports = { buildTour };
+    module.exports = { buildTour, nextRecordedStory };
     return;
   }
 
@@ -26,8 +45,11 @@
   }
 
   const previewMode = query.get("mode") === "overview";
+  const playAll = !previewMode && query.get("play") === "all";
+  const playAllLabel = "从头连播252篇";
   let quickMode = previewMode && query.get("pace") === "quick";
-  const quickOpenings = [];
+  const quickPlayback = [];
+  const quickChapterSteps = new Map();
   let quickSteps = [];
   document.body.toggleAttribute("data-overview-guide",previewMode);
   const ns = "http://www.w3.org/2000/svg";
@@ -69,6 +91,11 @@
   let regionalView, viewportControls, mapReference, materialFor, activeMaterial;
   const desktopLayout = matchMedia("(min-width: 850px)");
   const listen = get("tour-listen");
+  const playbackMenu = get("tour-playback-menu");
+  const playbackSummary = playbackMenu.querySelector("summary");
+  const startAll = get("tour-start-all");
+  startAll.hidden = previewMode;
+  get("tour-start-all-link").hidden = !previewMode;
   const previousFrame = get("tour-prev-frame");
   const nextFrame = get("tour-next-frame");
   const depth = get("tour-depth");
@@ -90,27 +117,10 @@
   }
 
   function nextVoicedStory(step) {
-    if (!step.onBranch || !speech?.episodeReady(library.byStory.get(step.story.story_id)?.frames)) return;
-    const ending = step.case.steps.at(-1).shot;
-    if (!previewMode && ending.continueTo) return;
-    const next = library.nextStory.get(step.story.story_id);
-    if (!next) return;
-    const voiced = id => speech.episodeReady(library.byStory.get(id)?.frames);
-    if (ending.listenNext && ending.optionalFollowup === next.story_id &&
-      library.nextStory.get(next.story_id)?.story_id === ending.listenNext && voiced(ending.listenNext)) {
-      return ending.listenNext;
-    }
-    if (voiced(next.story_id)) return next.story_id;
-    if (ending.listenNext && voiced(ending.listenNext)) {
-      const nextRecorded = library.ordered.slice(library.ordered.indexOf(next)).find(story =>
-        story.chapter_id === step.chapter.id && voiced(story.story_id));
-      if (nextRecorded?.story_id === ending.listenNext) return ending.listenNext;
-    }
-    if (next.chapter_id !== step.chapter.id) {
-      // A recorded handoff can name a follow-up in the next era when its first story has no full track.
-      return ending.relatedStories?.find(({id}) =>
-        library.byStory.get(id)?.chapter.id === next.chapter_id && voiced(id))?.id;
-    }
+    if (!step.onBranch || !speech) return;
+    if (!previewMode && step.case.steps.at(-1).shot.continueTo) return;
+    return nextRecordedStory(library, step.story.story_id,
+      id => speech.episodeReady(library.byStory.get(id)?.frames));
   }
 
   function queueNextStory(step) {
@@ -378,14 +388,8 @@
         node("p", "tour-line", shot.narration));
       if (intro) {
         sheet.append(node("p", "tour-intro-scope",
-          "主导览沿 " + spine.groups.length + " 个主题讲述代表故事。全部 " + chapter.entries.length +
-          " 篇都能从地图地点或故事目录打开。"));
-        controls.append(link("看全史地图概览 →","tour.html?mode=overview"),
-          button("从先秦读起", () => jump(chapterSteps.get("pre-qin"))));
-        const serial = button("连续播放导览", playContinuously);
-        serial.id = "tour-play-series";
-        serial.disabled = true;
-        controls.append(serial);
+          "在底部「播放方式」选择逐篇连播、完整概览或速览，也可以从「故事目录」选篇。"));
+        controls.append(button("从先秦读起", () => jump(chapterSteps.get("pre-qin"))));
         sheet.insertBefore(controls, sheet.querySelector(".tour-line"));
       } else controls.append(button("按主题回看", revisit));
     }
@@ -441,7 +445,7 @@
         playContinuously();
       });
       begin.id = "tour-play-series";
-      const quick = button("播放各时代开篇",()=>{
+      const quick = button("播放历史主线速览",()=>{
         setOverviewDepth(true,false);
         playContinuously();
       });
@@ -571,7 +575,7 @@
     return overview;
   }
 
-  function createReading(chapters, openings, frames) {
+  function createReading(chapters, openings, frames, quickFrames) {
     mainReading = node("div", "tour-document");
     branchReading = node("div", "tour-branch");
     branchReading.hidden = true;
@@ -597,7 +601,7 @@
       if (!chapterSteps.has(chapter.id)) return;
       const item = node("li");
       const label = previewMode && chapter.id === "epilogue" ? "故事总览" : shortLabels[i];
-      const control = button(label, () => jump(chapterSteps.get(chapter.id)));
+      const control = button(label, () => jump(visibleChapterStep(chapter.id)));
       control.title = chapter.title;
       control.dataset.chapter = chapter.id;
       item.append(control);
@@ -614,26 +618,36 @@
       eraControls.set(chapter.id, {label:chapter.title,control:eraButton,period});
     });
     if (previewMode) {
-      quickOpenings.push(...chapters.filter(chapter=>chapter.eras).map(chapter=>chapterSteps.get(chapter.id)).filter(Boolean));
-      quickSteps = [steps[0],...quickOpenings,steps.at(-1)];
+      const fragment = document.createDocumentFragment();
+      quickPlayback.push(...appendReading(quickFrames,fragment));
+      steps.at(-1).sheet.before(fragment);
+      for (const step of quickPlayback) {
+        if (!quickChapterSteps.has(step.chapter.id)) quickChapterSteps.set(step.chapter.id,step);
+      }
+      quickSteps = [steps[0],...quickPlayback,steps.at(-1)];
       setOverviewDepth(quickMode,false);
     }
+  }
+
+  function visibleChapterStep(chapterId) {
+    return (quickMode && quickChapterSteps.get(chapterId)) || chapterSteps.get(chapterId);
   }
 
   function setOverviewDepth(quick,align = true) {
     if (!previewMode) return;
     if (speech?.active()) speech.pause();
     quickMode = quick;
-    const included = new Set(quickSteps);
-    for (const step of steps) step.sheet.hidden = quick && !included.has(step);
+    document.body.toggleAttribute("data-quick-guide",quick);
+    for (const step of steps.slice(1,-1)) step.sheet.hidden = quick;
+    for (const step of quickPlayback) step.sheet.hidden = !quick;
     depth.textContent = quick ? "完整概览" : "速览";
     depth.setAttribute("aria-pressed",String(quick));
-    depth.setAttribute("aria-label",quick ? "切换至完整概览" : "切换至各时代开篇速览");
+    depth.setAttribute("aria-label",quick ? "切换至完整概览" : "切换至历史主线速览");
     const url = new URL(location.href);
     if (quick) url.searchParams.set("pace","quick");
     else url.searchParams.delete("pace");
     if (url.href!==location.href) history.replaceState(history.state,"",url);
-    if (align && current && !branch) reveal(quick && current.sheet.hidden ? chapterSteps.get(current.chapter.id) : current,false,true);
+    if (align && current && !branch) reveal(current.sheet.hidden ? visibleChapterStep(current.chapter.id) : current,false,true);
     updateFrameButtons();
   }
 
@@ -1529,7 +1543,7 @@
     if (!modal.open) modal.showModal();
   }
 
-  function contents(chapter, group, nearby) {
+  function contents(chapter, group, nearby, resumeStory = Boolean(current?.onBranch && speech?.active())) {
     const search = node("input", "tour-search");
     search.type = "search";
     search.placeholder = "搜索故事、人物、地点或名著";
@@ -1583,8 +1597,12 @@
         const workMatch = term && work?.includes(term);
         const entry = button("", () => {
           const step = themeSteps.get(topic.id);
-          if (step && topic.story === story.story_id && !group && !workMatch) jump(step);
-          else openStory(story.story_id);
+          if (previewMode && !resumeStory && step && topic.story === story.story_id && !group && !workMatch) {
+            jump(step);
+            return;
+          }
+          const entry = openStory(story.story_id);
+          if (resumeStory && entry && speech.recording(entry)) toggleSpeech(entry);
         });
         const highlighted = featured.includes(story);
         entry.append(node(highlighted ? "strong" : "span","",story.shortName));
@@ -1622,9 +1640,10 @@
     search.addEventListener("input", update);
     update();
     const catalogControl = node("div", "tour-catalog-actions");
-    if (nearby || group) catalogControl.append(button("查看全部故事", () => contents(chapter)));
+    if (nearby || group) catalogControl.append(button("查看全部故事", () => contents(chapter, undefined, undefined, resumeStory)));
     else {
-      const play = button(previewMode ? "播放全史概览" : "连续播放导览", playContinuously);
+      const play = previewMode ? button(quickMode ? "播放历史主线速览" : "播放全史概览", playContinuously) :
+        button(playAllLabel, playFromFirstStory);
       play.disabled = !speech;
       catalogControl.append(play, link("逐篇有声版 ↗", "tour-paper.html?mode=stories"), link("纸本预览 ↗", "tour-paper.html"));
     }
@@ -1649,7 +1668,7 @@
 
   function jump(step) {
     if (!step) return;
-    if (quickMode && !step.onBranch && step.sheet.hidden) step = chapterSteps.get(step.chapter.id);
+    if (!step.onBranch && step.sheet.hidden) step = visibleChapterStep(step.chapter.id);
     if (modal.open) modal.close();
     if (branch) leaveStory(step);
     else move(step);
@@ -1675,13 +1694,14 @@
     if (modal.open) modal.close();
     if (branch && current?.story?.story_id === id) {
       stopPreview();
-      return;
+      return current;
     }
     const back = current || themeSteps.get(group.id) || steps[0];
     if (previewMode && !branch) speech?.remember(back);
     mountStory({...prepareStory(id), back, scrollY:current ? window.scrollY : null, parent:branch});
     const entry = branch.steps.find(step => step.shot.originalOrder === shotNumber - 1) || branch.steps[0];
     move(entry);
+    return entry;
   }
 
   function leaveStory(destination, continuous = false) {
@@ -1691,7 +1711,7 @@
     branchReading.replaceChildren(...(branch ? [branch.article] : []));
     branchReading.hidden = !branch;
     mainReading.hidden = Boolean(branch);
-    const returnStep = destination || (back.sheet.hidden ? chapterSteps.get(back.chapter.id) : back);
+    const returnStep = destination || (back.sheet.hidden ? visibleChapterStep(back.chapter.id) : back);
     if (continuous) reveal(returnStep);
     else move(returnStep);
     if (!destination && returnStep===back && scrollY!==null && !previewMode) window.scrollTo({top:scrollY,behavior:"instant"});
@@ -1716,8 +1736,17 @@
     if (branch) leaveStory(steps[0]);
     hint.hidden = true;
     audioStatus.hidden = true;
-    const list = quickMode ? quickOpenings : steps;
+    const list = quickMode ? quickPlayback : steps;
     speech.start(list,list[0]);
+  }
+
+  function playFromFirstStory() {
+    if (!speech) return;
+    if (branch) leaveStory(steps[0]);
+    const first = openStory(library.ordered[0].story_id);
+    hint.hidden = true;
+    audioStatus.hidden = true;
+    speech.start(storySteps(first), first);
   }
 
   allStories.addEventListener("click", () => {
@@ -1769,11 +1798,29 @@
     event.preventDefault();
     modal.close();
   });
+  playbackMenu.addEventListener("click", event => {
+    if (event.target.closest("#tour-start-all")) {
+      playbackMenu.open = false;
+      playbackSummary.focus({preventScroll:true});
+      playFromFirstStory();
+    }
+    const overview = event.target.closest("[data-overview-pace]");
+    if (overview && previewMode && speech && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      playbackMenu.open = false;
+      playbackSummary.focus({preventScroll:true});
+      setOverviewDepth(overview.dataset.overviewPace === "quick",false);
+      playContinuously();
+    }
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       if (modal.open) {
         event.preventDefault();
         modal.close();
+      } else if (playbackMenu.open) {
+        playbackMenu.open = false;
+        playbackSummary.focus({preventScroll:true});
       } else if (!popover.hidden) get("tour-close").click();
       else if (mapOptions.open) {
         mapOptions.open = false;
@@ -1782,7 +1829,8 @@
       return;
     }
     if (!previewMode || !current || modal.open || event.defaultPrevented || event.altKey || event.ctrlKey ||
-        event.metaKey || event.shiftKey || event.target.closest?.("input,select,textarea,[contenteditable],.tour-map-layers")) return;
+        event.metaKey || event.shiftKey ||
+        event.target.closest?.("input,select,textarea,[contenteditable],.tour-map-layers,.tour-playback-menu")) return;
     if (event.key === " " && !event.target.closest?.("button,a,summary")) {
       if (!listen.disabled && !event.repeat) toggleSpeech();
       event.preventDefault();
@@ -1792,8 +1840,11 @@
       if (!event.repeat) turnFrame(event.key==="ArrowLeft" || event.key==="ArrowUp" ? -1 : 1);
     }
   });
+  const soundOptions = volume.closest("details");
   document.addEventListener("click",event => {
-    if (mapOptions.open && !mapOptions.contains(event.target)) mapOptions.open = false;
+    for (const options of [mapOptions, playbackMenu, soundOptions]) {
+      if (options.open && !options.contains(event.target)) options.open = false;
+    }
   });
   get("tour-contents").addEventListener("click", () => contents());
   get("tour-dialog-close").addEventListener("click", () => modal.close());
@@ -1808,8 +1859,8 @@
     audioStatus.hidden = true;
     const selectedCue = start.selectedCue;
     delete start.selectedCue;
-    if (quickMode && start===steps[0]) start = quickOpenings[0];
-    const list = start.onBranch ? storySteps(start) : quickMode ? (start===steps.at(-1) ? [start] : quickOpenings) : steps;
+    if (quickMode && start===steps[0]) start = quickPlayback[0];
+    const list = start.onBranch ? storySteps(start) : quickMode ? (start===steps.at(-1) ? [start] : quickPlayback) : steps;
     speech.start(list,start,true,selectedCue);
   }
 
@@ -1870,7 +1921,7 @@
     listen.disabled = !playing && !available;
     listen.textContent = loading ? "加载声音…" : playing ? (current.onBranch ? "暂停讲解" : "暂停连播") :
       !available ? "本镜配音待补" : current.onBranch ? (next ? "连续听故事" : original ? "播放已有旁白" : "播放本故事") :
-      continuing ? "继续连播" : "连续播放";
+      continuing ? "继续连播" : !previewMode && current === steps[0] ? "播放概述" : "连续播放";
     listen.setAttribute("aria-pressed", String(playing));
     listen.toggleAttribute("data-loading", loading);
     for (const player of reading.querySelectorAll(".tour-story-listen")) {
@@ -1889,10 +1940,11 @@
 
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
-    if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=003-rollout-5","json")))
-      .then(([main, branches, complete, preview]) => {
-        speech = create({main,branches,complete,preview}, {
+    if (previewMode) folders.push("preview-voice","quick-voice");
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v="+
+      (folder==="quick-voice" ? "quick-chronology-1" : "003-rollout-5"),"json")))
+      .then(([main, branches, complete, preview, quick]) => {
+        speech = create({main,branches,complete,preview,quick}, {
           media,
           onFrame: step => {
             if (branch && !step.onBranch) {
@@ -1909,7 +1961,7 @@
           },
           onNext: queueNextStory,
           onComplete: list => {
-            if (list===quickOpenings && quickMode && !branch) reveal(quickSteps.at(-1),false,true);
+            if (list===quickPlayback && quickMode && !branch) reveal(quickSteps.at(-1),false,true);
           },
           onCue: cue => {
             subtitle.textContent = cue ? (cue.kind === "quote" ? "「" + cue.text + "」" : cue.text) : "";
@@ -1931,18 +1983,23 @@
             audioStatus.hidden = false;
           },
         });
-        get("tour-play-series").disabled = false;
+        startAll.disabled = false;
         if (preview) {
-          const quickDuration = quickOpenings.reduce((sum,step)=>sum+speech.recording(step).length,0);
+          get("tour-play-series").disabled = false;
+          const quickDuration = quickPlayback.reduce((sum,step)=>sum+speech.recording(step).length,0);
           const seconds = Math.round(quickDuration/1000);
-          const quick = get("tour-play-quick");
-          quick.textContent = "速览 · "+Math.floor(seconds/60)+"分"+(seconds%60)+"秒";
-          quick.disabled = false;
+          const quickButton = get("tour-play-quick");
+          quickButton.textContent = "主线速览 · "+Math.floor(seconds/60)+"分"+(seconds%60)+"秒";
+          quickButton.disabled = false;
           get("tour-summary-scope").append(" · 完整概览约 "+Math.round(preview.duration/60000)+" 分钟");
         }
         get("tour-sound-status").hidden = true;
         if (current?.case?.steps[0].shot.audioPreview) speech.warm(current).catch(() => {});
         updateListen();
+        if (playAll && !modal.open && current?.onBranch && current.caseIndex === 0 &&
+            current.story.story_id === library.ordered[0]?.story_id && speech.recording(current)) {
+          toggleSpeech(current);
+        }
       }).catch(() => {
         listen.textContent = "讲解音频未载入";
         get("tour-sound-status").textContent = "旁白暂时未载入";
@@ -1952,12 +2009,12 @@
   Promise.all([
     request("data/tour/tour-chapters.json", "json"), request("data/tour/tour-stops.json?v=sihang-1", "json"),
     request("overview/catalog.json?v=sihang-1", "json"), request("data/tour/tour-scenes.json", "json"),
-    import("./overview/series.mjs?v=003-rollout-5"), import("./overview/spine.mjs?v=duguima-1"), import("./overview/spine-script.mjs"),
+    import("./overview/series.mjs?v=full-episodes-1"), import("./overview/spine.mjs?v=duguima-1"), import("./overview/spine-script.mjs"),
     import("./overview/spine-visuals.mjs?v=tour-epilogue"),
-    import("./overview/guide-speech.mjs?v=story-rewind-1"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
+    import("./overview/guide-speech.mjs?v=quick-chronology-1"), import("./overview/spine-camera.mjs?v=tour-epilogue"),
     import("./overview/literary-references.mjs?v=4"), import("./overview/tour-period.mjs?v=wu-zixu"), import("./overview/map-controls.mjs"),
     import("./overview/tour-map-reference.mjs?v=overview-labels"),import("./overview/tour-materials.mjs?v=jiang-letter-1"),
-    previewMode ? import("./overview/chronology-preview.mjs?v=chronology-modern") : null,
+    previewMode ? import("./overview/chronology-preview.mjs?v=quick-chronology-1") : null,
     previewMode ? import("./overview/catalog-layout.mjs") : null,
   ]).then(([definition, stories, catalog, screenplay, data, route, script, visuals, audio, mapCamera, literary, periods, {mapControls},
     {referenceMap}, materials, preview, mapCatalog]) => {
@@ -1995,7 +2052,9 @@
       const archive = Object.entries(catalog).map(([record, entry]) => ({record, ...entry}));
       const chapters = buildTour(definition, stories, archive);
       chapters.forEach(chapter => chapterIndex.set(chapter.id, chapter));
-      createReading(chapters,script.openings,preview ? preview.chronologyPreview(library.chapters) : spine.frames);
+      const overviewFrames = preview?.chronologyPreview(library.chapters);
+      createReading(chapters,script.openings,overviewFrames || spine.frames,
+        preview?.chronologyQuickPreview(library.chapters,overviewFrames));
       addEventListener("scroll", queueSelection, {passive:true});
       addEventListener("resize", queueSelection);
       hint.hidden = true;
@@ -2012,10 +2071,10 @@
         entry.target.parentElement.style.setProperty("--tour-guide-clearance", clearance + "px");
       }).observe(mapGuide);
       document.fonts?.addEventListener("loadingdone", requestPosition);
-      const story = query.get("story");
+      const story = playAll ? library.ordered[0]?.story_id : query.get("story");
       const theme = themeSteps.get(query.get("theme"));
-      const era = chapterSteps.get(query.get("era"));
-      const hashStep = () => steps.find(step => step.sheet.id === location.hash.slice(1));
+      const era = visibleChapterStep(query.get("era"));
+      const hashStep = () => [...steps,...quickPlayback].find(step => step.sheet.id === location.hash.slice(1));
       const hash = hashStep();
       addEventListener("hashchange", () => jump(hashStep()));
       if (story && spine.forStory.has(story)) openStory(story, Number(query.get("shot")) || undefined);

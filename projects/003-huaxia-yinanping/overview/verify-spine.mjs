@@ -1,5 +1,6 @@
-import {chronologyPreview} from "../../../docs/003-huaxia-yinanping/yinanping/overview/chronology-preview.mjs";
+import {chronologyPreview,chronologyQuickPreview} from "../../../docs/003-huaxia-yinanping/yinanping/overview/chronology-preview.mjs";
 import assert from "node:assert/strict";
+import tour from "../../../docs/003-huaxia-yinanping/yinanping/tour.js";
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {runInNewContext} from "node:vm";
@@ -88,6 +89,32 @@ const spine=buildSpine(library);
 const manifest=json("overview/spine-voice/manifest.json");
 const audio=voiceTiming(manifest,"spine-voice");
 const episodeAudio=voiceTiming(json("overview/episode-voice/manifest.json"),"episode-voice");
+{
+  const voiced = id => library.byStory.get(id)?.frames.every(({shot,order}) =>
+    (shot.mainVoice ? audio : episodeAudio).shots.has(voiceKey(id,order)));
+  const ordered = library.ordered.map(story=>story.story_id);
+  const played = [];
+  const seen = new Set();
+  let id = ordered[0];
+  while (id) {
+    assert(!seen.has(id),"连播故事重复 "+id);
+    assert(voiced(id),"连播故事缺少完整配音 "+id);
+    seen.add(id);
+    played.push(id);
+    const ending = library.byStory.get(id).frames.at(-1).shot;
+    if (ending.continueTo) {
+      assert.equal(id,ordered.at(-1),"连播提前返回主线 "+id);
+      assert.equal(ending.continueTo,"epilogue");
+      break;
+    }
+    id = tour.nextRecordedStory(library,id,voiced);
+  }
+  assert.deepEqual(played,ordered,"逐篇连播须按目录完整播放");
+  assert.equal(played.filter(id=>!library.byStory.get(id).story.supplemental).length,252);
+  const chai = "emotion-horizon-chai-rong", detail = "emotion-sent-li-yu";
+  assert.equal(tour.nextRecordedStory(library,chai,voiced),detail);
+  assert.equal(tour.nextRecordedStory(library,detail,voiced),"emotion-v4-li-yu");
+}
 const filenames=manifest.tracks.map(track=>track.file);
 for (const item of materials) {
   const matches=({shot})=>{
@@ -4746,9 +4773,8 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   assert(garrison.actions.some(({paths})=>paths?.[0].join()==="di,yijin"));
   assert(returnHome.actions.some(({paths})=>paths?.[0].join()==="waqiao,bian"));
   assert(returnHome.actions.some(({name,role})=>name==="柴宗训" && role==="child"));
-  assert.equal(closing.optionalFollowup,next);
-  assert.equal(closing.listenNext,"emotion-v4-li-yu");
-  assert.deepEqual(closing.relatedStories.map(({id})=>id),[closing.listenNext,next]);
+  assert.equal(closing.listenNext,next);
+  assert.deepEqual(closing.relatedStories.map(({id})=>id),[next,"emotion-v4-li-yu"]);
   for(const {shot,order} of frames){
     const record=episodeAudio.shots.get(voiceKey(id,order));
     assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
@@ -4769,18 +4795,24 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
 {
   const id="emotion-v4-li-yu";
   const prior="emotion-horizon-chai-rong";
-  const alternate="emotion-sent-li-yu";
+  const detail="emotion-sent-li-yu";
   const next="guard-medieval-yang-ye";
   const frames=storyBranch(library,spine,id).frames;
   const [opening,fall,northward,life,writing,death,closing]=frames.map(({shot})=>shot);
   const priorEnd=storyBranch(library,spine,prior).frames.at(-1);
-  const tail=episodeAudio.shots.get(voiceKey(prior,priorEnd.order));
-  const head=episodeAudio.shots.get(voiceKey(id,0));
-  assert.equal(priorEnd.shot.listenNext,id);
-  assert.equal(library.nextStory.get(prior).story_id,alternate);
-  assert.equal(library.nextStory.get(alternate).story_id,id);
+  const detailEnd=storyBranch(library,spine,detail).frames.at(-1);
+  const handoffs=[
+    [voiceKey(prior,priorEnd.order),voiceKey(detail,0)],
+    [voiceKey(detail,detailEnd.order),voiceKey(id,0)],
+  ];
+  assert.equal(priorEnd.shot.listenNext,detail);
+  assert.equal(library.nextStory.get(prior).story_id,detail);
+  assert.equal(library.nextStory.get(detail).story_id,id);
   assert.equal(library.nextStory.get(id).story_id,next);
-  assert(tail.track===head.track && tail.start+tail.length<head.start,id);
+  for (const [before,after] of handoffs) {
+    const tail=episodeAudio.shots.get(before), head=episodeAudio.shots.get(after);
+    assert(tail.track===head.track && tail.start+tail.length===head.start,after);
+  }
   assert.deepEqual(opening.contextMap.references.map(({name})=>name),["北宋","南唐","吴越"]);
   assert(fall.actions.some(({type,places:visible})=>type==="territory-context" && visible.includes("former") && !visible.includes("nt")));
   assert(fall.actions.some(({place,owner})=>place==="jinling" && owner==="song"));
@@ -9688,6 +9720,60 @@ assert(eras.every(chapter=>openings[chapter.id].preview?.trim()),"九个时代�
     }
   }
   console.log("全史概览样板校验通过："+frames.length+" 幕，"+(preview.duration/1000).toFixed(1)+" 秒。");
+
+  const quickFrames=chronologyQuickPreview(library.chapters,frames);
+  const quickManifest=json("overview/quick-voice/manifest.json");
+  const quickTiming=voiceTiming(quickManifest,"quick-voice");
+  assert.equal(quickManifest.provider,preview.provider);
+  assert.equal(quickManifest.voice,preview.voice);
+  assert.equal(quickTiming.chapters.size,1);
+  assert.equal(quickTiming.shots.size,quickFrames.length);
+  assert.deepEqual(readdirSync(new URL("overview/quick-voice/",site)).filter(name=>name.endsWith(".mp3")),
+    quickManifest.tracks.map(({file})=>file));
+  const track=quickManifest.tracks[0];
+  const fingerprint=createHash("sha256").update(readFileSync(new URL("overview/quick-voice/"+track.file,site))).digest("hex").slice(0,12);
+  assert(track.file.endsWith("-"+fingerprint+".mp3"),track.file);
+  assert.deepEqual([...new Set(quickFrames.map(({unit})=>unit.chapter.id))],
+    library.chapters.filter(chapter=>chapter.eras).map(chapter=>chapter.id));
+  const milestones={
+    "pre-qin":["late-shang","zhou-west","zhou","jin-after"],
+    "qin-han":["qin","chu-han-rivalry","western-han-founded","eastern-han-founded","three-kingdoms"],
+    "wei-jin":["three-kingdoms","western-jin","yongjia","jiankang","northern-zhou-qi","sui"],
+    "sui-tang-five":["sui","tang-established","tang-west","tang-retreat","five-dynasties","yanyun-transfer","song-before"],
+    "song-liao-jin-yuan":["yanyun","kaifeng","jingkang","huai","mongol-rise","yuan-linan","dadu"],
+    ming:["dadu","ming-beijing","later-jin-established","qing-established","qing-entry"],
+    qing:["qing-south","nerchinsk","ili","amur","northwest","taiwan","wuchang-turn"],
+    republic:["republic-formed","wartime-control","postwar-surrender","civil-war-advance","strait"],
+    modern:["strait","postwar-islands-ports","today","estuary-hong-kong","estuary"],
+  };
+  for (const [era,maps] of Object.entries(milestones)) {
+    const sequence=quickFrames.filter(({unit})=>unit.chapter.id===era).flatMap(({shot})=>[shot.map,shot.next_map]);
+    let position=-1;
+    for (const map of maps) {
+      position=sequence.indexOf(map,position+1);
+      assert(position>=0,era+" 速览缺少或跳过 "+map);
+    }
+  }
+  assert(quickFrames.some(({shot})=>shot.contextMap?.principal==="qinBattle" && shot.heading.includes("前秦")));
+  let elapsed=0;
+  for(const {unit,order,shot,recordedAs} of quickFrames) {
+    const audio=quickTiming.shots.get(voiceKey(unit.key,order));
+    assert.equal(audio.start,elapsed,shot.heading);
+    elapsed+=audio.length;
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    if (recordedAs) assert.deepEqual(audio.cues,timing.shots.get(voiceKey(recordedAs.key,recordedAs.shot)).cues);
+    for (const id of [shot.map,shot.next_map].filter(Boolean)) assert(cues.has(id),id);
+    if (shot.next_map) assert(audio.cues.some(({text})=>text.includes(shot.cutCue)),shot.heading);
+    for (const action of shot.actions) {
+      for (const id of [action.place,action.from,action.to,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)) {
+        assert(actionPlaceExists(shot,action,id),shot.heading+" "+id);
+      }
+      if(action.cue) assert(audio.cues.some(({text})=>text.includes(action.cue)),shot.heading+" "+action.cue);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,shot.heading);
+    }
+    for(const [id] of shot.related || []) assert(library.byStory.has(id),id);
+  }
+  console.log("历史主线速览校验通过："+quickFrames.length+" 幕，"+(elapsed/1000).toFixed(1)+" 秒，九个时代和图音提示完整。");
 }
 
 const guide=["# 华夏意难平 · 地图主线讲述稿","","**序章**","",spine.frames[0].shot.narration,"",

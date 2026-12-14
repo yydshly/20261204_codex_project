@@ -365,9 +365,12 @@ for(const [i,frame] of series.frames.entries()){
 assert.equal(series.units[0].dots.length,252);
 assert(series.units.at(-1).dots.length>=252);
 const homepage=read("index.html");
-assert(homepage.includes('href="tour.html?mode=overview">全史地图概览'));
-assert(homepage.includes('href="tour.html?mode=overview&amp;pace=quick">各时代开篇速览'));
-assert(homepage.includes('href="tour.html">逐篇地图导览'));
+assert(homepage.includes('href="tour.html">地图导览'));
+const tourPage=read("tour.html");
+const playbackMenu=tourPage.match(/<details id="tour-playback-menu"[^>]*>([\s\S]*?)<\/details>/u)?.[1];
+assert(playbackMenu?.includes('href="tour.html?mode=overview" data-overview-pace="full">全史地图概览'));
+assert(playbackMenu?.includes('href="tour.html?mode=overview&amp;pace=quick" data-overview-pace="quick">历史主线速览'));
+assert(playbackMenu?.includes('id="tour-start-all" type="button" disabled>从头连播252篇'));
 assert(read("tour-paper.html").includes('href="?mode=stories"'));
 assert(read("overview/series-player.mjs").includes('pilot.href="tour-song.html"'));
 assert(read("tour-song.html").includes('src="overview/player.mjs"'));

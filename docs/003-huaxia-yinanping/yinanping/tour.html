@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="../geography/atlas.css">
   <link rel="stylesheet" href="../geography/territory-map.css">
-  <link rel="stylesheet" href="tour.css?v=003-rollout-5">
+  <link rel="stylesheet" href="tour.css?v=quick-chronology-1">
   <script defer src="../geography/basemap.js"></script>
   <script defer src="../geography/territory-shapes.js"></script>
   <script defer src="../geography/territory-neighbor-shapes.js?v=3"></script>
@@ -155,7 +155,7 @@
   <script defer src="tour-literary-stage.js?v=003-rollout-5"></script>
   <script defer src="tour-pan-river-stage.js?v=3"></script>
   <script defer src="tour-scenes.js?v=003-rollout-5"></script>
-  <script defer src="tour.js?v=003-rollout-5"></script>
+  <script defer src="tour.js?v=quick-chronology-1"></script>
 </head>
 <body class="tour-page">
   <a href="#tour-reading" class="skip">跳到讲解</a>
@@ -261,6 +261,15 @@
     <div class="tour-timeline-row">
       <div id="tour-current" class="tour-current"></div>
       <div class="tour-playback-controls">
+        <details id="tour-playback-menu" class="tour-playback-menu">
+          <summary>播放方式</summary>
+          <div class="tour-playback-menu-panel">
+            <button id="tour-start-all" type="button" disabled>从头连播252篇</button>
+            <a id="tour-start-all-link" href="tour.html?play=all" hidden>从头连播252篇</a>
+            <a href="tour.html?mode=overview" data-overview-pace="full">全史地图概览</a>
+            <a href="tour.html?mode=overview&amp;pace=quick" data-overview-pace="quick">历史主线速览</a>
+          </div>
+        </details>
         <button id="tour-prev-frame" class="tour-frame-nav" type="button" aria-label="上一幕" title="上一幕（← 或 ↑）" disabled hidden>‹ <span>上一幕</span></button>
         <button id="tour-next-frame" class="tour-frame-nav" type="button" aria-label="下一幕" title="下一幕（→ 或 ↓）" disabled hidden><span>下一幕</span> ›</button>
         <button id="tour-listen" type="button" aria-pressed="false" disabled>连续播放</button>
