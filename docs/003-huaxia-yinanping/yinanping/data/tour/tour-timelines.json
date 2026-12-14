@@ -256,7 +256,7 @@
       ]
     },
     "emotion-folk-she-guardian": {
-      "duration": 67824,
+      "duration": 68009,
       "events": [
         {
           "kind": "title",
@@ -307,7 +307,7 @@
         {
           "kind": "shot",
           "start": 40103,
-          "end": 51292,
+          "end": 51477,
           "index": 2,
           "speech": 300,
           "tracks": [
@@ -316,15 +316,15 @@
               "end": 1200
             },
             {
-              "start": 6389,
-              "end": 7189
+              "start": 6574,
+              "end": 7374
             }
           ]
         },
         {
           "kind": "shot",
-          "start": 51292,
-          "end": 58417,
+          "start": 51477,
+          "end": 58602,
           "index": 3,
           "speech": 300,
           "tracks": [
@@ -340,8 +340,8 @@
         },
         {
           "kind": "shot",
-          "start": 58417,
-          "end": 64824,
+          "start": 58602,
+          "end": 65009,
           "index": 4,
           "speech": 300,
           "tracks": [
@@ -353,8 +353,8 @@
         },
         {
           "kind": "outro",
-          "start": 64824,
-          "end": 67824
+          "start": 65009,
+          "end": 68009
         }
       ]
     }
