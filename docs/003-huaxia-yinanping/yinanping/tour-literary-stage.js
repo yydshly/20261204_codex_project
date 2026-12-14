@@ -532,6 +532,39 @@
   }
 
   const galleryStates=new Set(["unroll","quePainting","huaPainting","peopleOnPaper","keptPainting"]);
+  const assetRoot = new URL(".",document.currentScript.src);
+  function loadGlobal(src,name) {
+    let pending;
+    return () => {
+      if (window[name]) return;
+      if (!pending) pending = new Promise((resolve,reject)=>{
+        const script = document.createElement("script");
+        script.src = new URL(src,assetRoot);
+        script.onload = () => window[name] ? resolve() : reject(new Error("缺少地图资源 "+name));
+        script.onerror = () => {
+          script.remove();
+          reject(new Error("地图资源未载入 "+src));
+        };
+        document.head.append(script);
+      }).catch(error => {
+        pending = null;
+        throw error;
+      });
+      return pending;
+    };
+  }
+
+  function lazyStage(theme,src,name,ownDrawing=false) {
+    return {
+      load:loadGlobal(src,name),
+      drawing() {
+        const asset = window[name];
+        return [theme,asset.cards,ownDrawing ? asset.draw : undefined];
+      },
+    };
+  }
+
+  const loadNeighborAtlas = loadGlobal("../geography/territory-neighbor-shapes.js?v=3","TERRITORY_NEIGHBOR_ATLAS");
   const themes={
     "liang-zhu-visual":["liang-zhu",cards],
     "shen-garden-visual":["shen-garden",gardenCards],
@@ -548,120 +581,135 @@
     "beijing-defense-visual":["beijing-defense",beijingCards],
     "longchang-visual":["longchang",longchangCards],
     "xiangji-visual":["xiangji",xiangjiCards],
-    "yang-jisheng-visual":["yang-jisheng",window.tourYangJishengStage.cards],
-    "taizhou-visual":["taizhou-defense",window.tourTaizhouStage.cards],
-    "hai-rui-visual":["hai-rui",window.tourHaiRuiStage.cards],
-    "qin-liangyu-visual":["qin-liangyu",window.tourQinLiangyuStage.cards],
-    "zhou-shunchang-visual":["zhou-shunchang",window.tourZhouShunchangStage.cards,window.tourZhouShunchangStage.draw],
-    "xiong-tingbi-visual":["xiong-tingbi",window.tourXiongTingbiStage.cards,window.tourXiongTingbiStage.draw],
-    "chen-yun-visual":["chen-yun",window.tourChenYunStage.cards,window.tourChenYunStage.draw],
-    "xie-hailu-visual":["xie-hailu",window.tourXieHailuStage.cards,window.tourXieHailuStage.draw],
-    "lin-zexu-visual":["lin-zexu",window.tourLinZexuStage.cards,window.tourLinZexuStage.draw],
-    "zhennan-visual":["zhennan",window.tourZhennanStage.cards,window.tourZhennanStage.draw],
-    "zuo-baogui-visual":["zuo-baogui",window.tourZuoBaoguiStage.cards,window.tourZuoBaoguiStage.draw],
-    "jingzhang-visual":["jingzhang",window.tourJingzhangStage.cards,window.tourJingzhangStage.draw],
-    "qiu-jin-visual":["qiu-jin",window.tourQiuJinStage.cards,window.tourQiuJinStage.draw],
-    "qiaopi-visual":["qiaopi",window.tourQiaopiStage.cards,window.tourQiaopiStage.draw],
-    "wu-liande-visual":["wu-liande",window.tourWuLiandeStage.cards,window.tourWuLiandeStage.draw],
-    "burma-road-visual":["burma-road",window.tourBurmaRoadStage.cards,window.tourBurmaRoadStage.draw],
-    "sichuan-army-visual":["sichuan-army",window.tourSichuanArmyStage.cards,window.tourSichuanArmyStage.draw],
-    "jiang-letter-visual":["jiang-letter",window.tourJiangLetterStage.cards,window.tourJiangLetterStage.draw],
-    "abing-visual":["abing-record",window.tourAbingStage.cards,window.tourAbingStage.draw],
-    "qian-letter-visual":["qian-letter",window.tourQianLetterStage.cards,window.tourQianLetterStage.draw],
-    "tomb-keepers-visual":["tomb-keepers",window.tourTombKeepersStage.cards,window.tourTombKeepersStage.draw],
-    "yang-qiu-visual":["yang-qiu",window.tourYangQiuStage.cards,window.tourYangQiuStage.draw],
-    "liang-city-visual":["liang-city",window.tourLiangCityStage.cards,window.tourLiangCityStage.draw],
-    "shangganling-visual":["shangganling",window.tourShangganlingStage.cards,window.tourShangganlingStage.draw],
-    "tang-feifan-visual":["tang-feifan",window.tourTangFeifanStage.cards,window.tourTangFeifanStage.draw],
-    "duguima-visual":["duguima",window.tourDuguimaStage.cards,window.tourDuguimaStage.draw],
-    "canal-forest-visual":["canal-forest",window.tourCanalForestStage.cards,window.tourCanalForestStage.draw],
-    "yu-min-visual":["yu-min",window.tourYuMinStage.cards,window.tourYuMinStage.draw],
-    "jiao-yulou-visual":["jiao-yulou",window.tourJiaoYulouStage.cards,window.tourJiaoYulouStage.draw],
-    "yu-you-ren-visual":["yu-you-ren",window.tourYuYouRenStage.cards,window.tourYuYouRenStage.draw],
-    "yuan-longping-visual":["yuan-longping",window.tourYuanLongpingStage.cards,window.tourYuanLongpingStage.draw],
-    "third-front-visual":["third-front",window.tourThirdFrontStage.cards,window.tourThirdFrontStage.draw],
-    "guo-yonghuai-visual":["guo-yonghuai",window.tourGuoYonghuaiStage.cards,window.tourGuoYonghuaiStage.draw],
-    "tangshan-earthquake-visual":["tangshan-earthquake",window.tourTangshanEarthquakeStage.cards,window.tourTangshanEarthquakeStage.draw],
-    "liu-gaokao-visual":["liu-gaokao",window.tourLiuGaokaoStage.cards,window.tourLiuGaokaoStage.draw],
-    "chen-typesetting-visual":["chen-typesetting",window.tourChenTypesettingStage.cards,window.tourChenTypesettingStage.draw],
-    "rural-teacher-visual":["rural-teacher",window.tourRuralTeacherStage.cards,window.tourRuralTeacherStage.draw],
-    "wang-shunyou-visual":["wang-shunyou",window.tourWangShunyouStage.cards,window.tourWangShunyouStage.draw],
-    "kaishan-island-visual":["kaishan-island",window.tourKaishanIslandStage.cards,window.tourKaishanIslandStage.draw],
-    "huang-xuhua-visual":["huang-xuhua",window.tourHuangXuhuaStage.cards,window.tourHuangXuhuaStage.draw],
-    "nan-rendong-visual":["nan-rendong",window.tourNanRendongStage.cards,window.tourNanRendongStage.draw],
-    "wang-wei-visual":["wang-wei",window.tourWangWeiStage.cards,window.tourWangWeiStage.draw],
-    "nanyuan-visual":["nanyuan",window.tourNanyuanStage.cards,window.tourNanyuanStage.draw],
-    "tiying-visual":["tiying",window.tourTiyingStage.cards,window.tourTiyingStage.draw],
-    "jia-yi-visual":["jia-yi",window.tourJiaYiStage.cards,window.tourJiaYiStage.draw],
-    "sun-zhigang-visual":["sun-zhigang",window.tourSunZhigangStage.cards,window.tourSunZhigangStage.draw],
-    "dong-cart-visual":["dong-cart",window.tourDongCartStage.cards,window.tourDongCartStage.draw],
-    "liu-hulan-visual":["liu-hulan",window.tourLiuHulanStage.cards,window.tourLiuHulanStage.draw],
-    "wen-yiduo-visual":["wen-yiduo",window.tourWenYiduoStage.cards,window.tourWenYiduoStage.draw],
-    "chang-shuhong-visual":["chang-shuhong",window.tourChangShuhongStage.cards,window.tourChangShuhongStage.draw],
-    "dai-anlan-visual":["dai-anlan",window.tourDaiAnlanStage.cards,window.tourDaiAnlanStage.draw],
-    "jizhong-visual":["jizhong",window.tourJizhongStage.cards,window.tourJizhongStage.draw],
-    "zuo-quan-visual":["zuo-quan",window.tourZuoQuanStage.cards,window.tourZuoQuanStage.draw],
-    "henan-famine-visual":["henan-famine",window.tourHenanFamineStage.cards,window.tourHenanFamineStage.draw],
-    "langya-visual":["langya",window.tourLangyaStage.cards,window.tourLangyaStage.draw],
-    "zizhong-visual":["zizhong",window.tourZizhongStage.cards,window.tourZizhongStage.draw],
-    "jingyu-visual":["jingyu",window.tourJingyuStage.cards,window.tourJingyuStage.draw],
-    "nanqiao-visual":["nanqiao",window.tourNanqiaoStage.cards,window.tourNanqiaoStage.draw],
-    "taierzhuang-visual":["taierzhuang",window.tourTaierzhuangStage.cards,window.tourTaierzhuangStage.draw],
-    "lu-zuofu-visual":["lu-zuofu",window.tourLuZuofuStage.cards,window.tourLuZuofuStage.draw],
-    "chen-huaimin-visual":["chen-huaimin",window.tourChenHuaiminStage.cards,window.tourChenHuaiminStage.draw],
-    "eight-women-visual":["eight-women",window.tourEightWomenStage.cards,window.tourEightWomenStage.draw],
-    "tengxian-visual":["tengxian",window.tourTengxianStage.cards,window.tourTengxianStage.draw],
-    "album-visual":["nanjing-album",window.tourAlbumStage.cards,window.tourAlbumStage.draw],
-    "sihang-visual":["sihang",window.tourSihangStage.cards,window.tourSihangStage.draw],
-    "zhao-yiman-visual":["zhao-yiman",window.tourZhaoYimanStage.cards,window.tourZhaoYimanStage.draw],
-    "fang-zhimin-visual":["fang-zhimin",window.tourFangZhiminStage.cards,window.tourFangZhiminStage.draw],
-    "ji-hongchang-visual":["ji-hongchang",window.tourJiHongchangStage.cards,window.tourJiHongchangStage.draw],
-    "wang-guowei-visual":["wang-guowei",window.tourWangGuoweiStage.cards,window.tourWangGuoweiStage.draw],
-    "shen-shou-visual":["shen-shou",window.tourShenShouStage.cards,window.tourShenShouStage.draw],
-    "angel-island-visual":["angel-island",window.tourAngelIslandStage.cards,window.tourAngelIslandStage.draw],
-    "guangxu-visual":["guangxu",window.tourGuangxuStage.cards,window.tourGuangxuStage.draw],
-    "tan-sitong-visual":["tan-sitong",window.tourTanSitongStage.cards,window.tourTanSitongStage.draw],
-    "weihai-visual":["weihai",window.tourWeihaiStage.cards,window.tourWeihaiStage.draw],
-    "dasheng-visual":["dasheng",window.tourDashengStage.cards,window.tourDashengStage.draw],
-    "taiwan-1895-visual":["taiwan-1895",window.tourTaiwan1895Stage.cards,window.tourTaiwan1895Stage.draw],
-    "deng-shichang-visual":["deng-shichang",window.tourDengShichangStage.cards,window.tourDengShichangStage.draw],
-    "chinese-exclusion-visual":["chinese-exclusion",window.tourChineseExclusionStage.cards,window.tourChineseExclusionStage.draw],
-    "iron-tears-visual":["iron-tears",window.tourIronTearsStage.cards,window.tourIronTearsStage.draw],
-    "western-campaign-visual":["western-campaign",window.tourWesternCampaignStage.cards,window.tourWesternCampaignStage.draw],
-    "zuogong-willow-visual":["zuogong-willow",window.tourZuogongWillowStage.cards,window.tourZuogongWillowStage.draw],
-    "guo-songtao-visual":["guo-songtao",window.tourGuoSongtaoStage.cards,window.tourGuoSongtaoStage.draw],
-    "shi-dakai-visual":["shi-dakai",window.tourShiDakaiStage.cards,window.tourShiDakaiStage.draw],
-    "yuanmingyuan-visual":["yuanmingyuan",window.tourYuanmingyuanStage.cards,window.tourYuanmingyuanStage.draw],
-    "wu-xun-visual":["wu-xun",window.tourWuXunStage.cards,window.tourWuXunStage.draw],
-    "wei-yuan-visual":["wei-yuan",window.tourWeiYuanStage.cards,window.tourWeiYuanStage.draw],
-    "zhenjiang-refugee-visual":["zhenjiang-refugees",window.tourZhenjiangRefugeesStage.cards,window.tourZhenjiangRefugeesStage.draw],
-    "cao-xueqin-visual":["cao-xueqin",window.tourCaoXueqinStage.cards,window.tourCaoXueqinStage.draw],
-    "nalan-lushi-visual":["nalan-lushi",window.tourNalanLushiStage.cards,window.tourNalanLushiStage.draw],
-    "zhang-huangyan-visual":["zhang-huangyan",window.tourZhangHuangyanStage.cards,window.tourZhangHuangyanStage.draw],
-    "liu-rushi-visual":["liu-rushi",window.tourLiuRushiStage.cards,window.tourLiuRushiStage.draw],
-    "huang-zongxi-visual":["huang-zongxi",window.tourHuangZongxiStage.cards,window.tourHuangZongxiStage.draw],
-    "zeelandia-visual":["zeelandia",window.tourZeelandiaStage.cards,window.tourZeelandiaStage.draw],
-    "li-dingguo-visual":["li-dingguo",window.tourLiDingguoStage.cards,window.tourLiDingguoStage.draw],
-    "xia-wanchun-visual":["xia-wanchun",window.tourXiaWanchunStage.cards,window.tourXiaWanchunStage.draw],
-    "gu-yanwu-visual":["gu-yanwu",window.tourGuYanwuStage.cards,window.tourGuYanwuStage.draw],
-    "jiading-visual":["jiading",window.tourJiadingStage.cards,window.tourJiadingStage.draw],
-    "yangzhou-visual":["yangzhou",window.tourYangzhouStage.cards,window.tourYangzhouStage.draw],
-    "chongzhen-visual":["chongzhen",window.tourChongzhenStage.cards,window.tourChongzhenStage.draw],
-    "wu-youxing-visual":["wu-youxing",window.tourWuYouxingStage.cards,window.tourWuYouxingStage.draw],
-    "lu-xiangsheng-visual":["lu-xiangsheng",window.tourLuXiangshengStage.cards,window.tourLuXiangshengStage.draw],
-    "song-yingxing-visual":["song-yingxing",window.tourSongYingxingStage.cards,window.tourSongYingxingStage.draw],
-    "she-guardian-visual":["she-guardian",window.tourSheGuardianStage.cards,window.tourSheGuardianStage.draw],
-    "ningyuan-visual":["ningyuan",window.tourNingyuanStage.cards,window.tourNingyuanStage.draw],
-    "zuo-guangdou-visual":["zuo-guangdou",window.tourZuoGuangdouStage.cards,window.tourZuoGuangdouStage.draw],
-    "liaodong-refugees-visual":["liaodong-refugees",window.tourLiaodongRefugeesStage.cards],
-    "xu-guangqi-visual":["xu-guangqi",window.tourXuGuangqiStage.cards],
-    "ge-cheng-visual":["ge-cheng",window.tourGeChengStage.cards],
-    "zhang-juzheng-visual":["zhang-juzheng",window.tourZhangJuzhengStage.cards],
+    "yang-jisheng-visual":lazyStage("yang-jisheng","tour-yang-jisheng-stage.js?v=2","tourYangJishengStage"),
+    "taizhou-visual":lazyStage("taizhou-defense","tour-taizhou-stage.js?v=1","tourTaizhouStage"),
+    "hai-rui-visual":lazyStage("hai-rui","tour-hai-rui-stage.js?v=2","tourHaiRuiStage"),
+    "qin-liangyu-visual":lazyStage("qin-liangyu","tour-qin-liangyu-stage.js?v=1","tourQinLiangyuStage"),
+    "zhou-shunchang-visual":lazyStage("zhou-shunchang","tour-zhou-shunchang-stage.js?v=1","tourZhouShunchangStage",true),
+    "xiong-tingbi-visual":lazyStage("xiong-tingbi","tour-xiong-tingbi-stage.js?v=1","tourXiongTingbiStage",true),
+    "chen-yun-visual":lazyStage("chen-yun","tour-chen-yun-stage.js?v=chen-yun-1","tourChenYunStage",true),
+    "xie-hailu-visual":lazyStage("xie-hailu","tour-xie-hailu-stage.js?v=xie-hailu-1","tourXieHailuStage",true),
+    "lin-zexu-visual":lazyStage("lin-zexu","tour-lin-zexu-stage.js?v=lin-zexu-1","tourLinZexuStage",true),
+    "zhennan-visual":lazyStage("zhennan","tour-zhennan-stage.js?v=zhennan-1","tourZhennanStage",true),
+    "zuo-baogui-visual":lazyStage("zuo-baogui","tour-zuo-baogui-stage.js?v=1","tourZuoBaoguiStage",true),
+    "jingzhang-visual":lazyStage("jingzhang","tour-jingzhang-stage.js?v=1","tourJingzhangStage",true),
+    "qiu-jin-visual":lazyStage("qiu-jin","tour-qiu-jin-stage.js?v=1","tourQiuJinStage",true),
+    "qiaopi-visual":lazyStage("qiaopi","tour-qiaopi-stage.js?v=1","tourQiaopiStage",true),
+    "wu-liande-visual":lazyStage("wu-liande","tour-wu-liande-stage.js?v=1","tourWuLiandeStage",true),
+    "burma-road-visual":lazyStage("burma-road","tour-burma-road-stage.js?v=1","tourBurmaRoadStage",true),
+    "sichuan-army-visual":lazyStage("sichuan-army","tour-sichuan-army-stage.js?v=1","tourSichuanArmyStage",true),
+    "jiang-letter-visual":lazyStage("jiang-letter","tour-jiang-letter-stage.js?v=1","tourJiangLetterStage",true),
+    "abing-visual":lazyStage("abing-record","tour-abing-stage.js?v=3","tourAbingStage",true),
+    "qian-letter-visual":lazyStage("qian-letter","tour-qian-letter-stage.js?v=2","tourQianLetterStage",true),
+    "tomb-keepers-visual":lazyStage("tomb-keepers","tour-tomb-keepers-stage.js?v=2","tourTombKeepersStage",true),
+    "yang-qiu-visual":lazyStage("yang-qiu","tour-yang-qiu-stage.js?v=1","tourYangQiuStage",true),
+    "liang-city-visual":lazyStage("liang-city","tour-liang-city-stage.js?v=1","tourLiangCityStage",true),
+    "shangganling-visual":lazyStage("shangganling","tour-shangganling-stage.js?v=1","tourShangganlingStage",true),
+    "tang-feifan-visual":lazyStage("tang-feifan","tour-tang-feifan-stage.js?v=1","tourTangFeifanStage",true),
+    "duguima-visual":lazyStage("duguima","tour-duguima-stage.js?v=3","tourDuguimaStage",true),
+    "canal-forest-visual":lazyStage("canal-forest","tour-canal-forest-stage.js?v=1","tourCanalForestStage",true),
+    "yu-min-visual":lazyStage("yu-min","tour-yu-min-stage.js?v=2","tourYuMinStage",true),
+    "jiao-yulou-visual":lazyStage("jiao-yulou","tour-jiao-yulou-stage.js?v=2","tourJiaoYulouStage",true),
+    "yu-you-ren-visual":lazyStage("yu-you-ren","tour-yu-you-ren-stage.js?v=1","tourYuYouRenStage",true),
+    "yuan-longping-visual":lazyStage("yuan-longping","tour-yuan-longping-stage.js?v=3","tourYuanLongpingStage",true),
+    "third-front-visual":lazyStage("third-front","tour-third-front-stage.js?v=1","tourThirdFrontStage",true),
+    "guo-yonghuai-visual":lazyStage("guo-yonghuai","tour-guo-yonghuai-stage.js?v=1","tourGuoYonghuaiStage",true),
+    "tangshan-earthquake-visual":lazyStage("tangshan-earthquake","tour-tangshan-earthquake-stage.js?v=1","tourTangshanEarthquakeStage",true),
+    "liu-gaokao-visual":lazyStage("liu-gaokao","tour-liu-gaokao-stage.js?v=2","tourLiuGaokaoStage",true),
+    "chen-typesetting-visual":lazyStage("chen-typesetting","tour-chen-typesetting-stage.js?v=2","tourChenTypesettingStage",true),
+    "rural-teacher-visual":lazyStage("rural-teacher","tour-rural-teacher-stage.js?v=2","tourRuralTeacherStage",true),
+    "wang-shunyou-visual":lazyStage("wang-shunyou","tour-wang-shunyou-stage.js?v=1","tourWangShunyouStage",true),
+    "kaishan-island-visual":lazyStage("kaishan-island","tour-kaishan-island-stage.js?v=1","tourKaishanIslandStage",true),
+    "huang-xuhua-visual":lazyStage("huang-xuhua","tour-huang-xuhua-stage.js?v=1","tourHuangXuhuaStage",true),
+    "nan-rendong-visual":lazyStage("nan-rendong","tour-nan-rendong-stage.js?v=1","tourNanRendongStage",true),
+    "wang-wei-visual":lazyStage("wang-wei","tour-wang-wei-stage.js?v=1","tourWangWeiStage",true),
+    "nanyuan-visual":lazyStage("nanyuan","tour-nanyuan-stage.js?v=1","tourNanyuanStage",true),
+    "tiying-visual":lazyStage("tiying","tour-tiying-stage.js?v=1","tourTiyingStage",true),
+    "jia-yi-visual":lazyStage("jia-yi","tour-jia-yi-stage.js?v=1","tourJiaYiStage",true),
+    "sun-zhigang-visual":lazyStage("sun-zhigang","tour-sun-zhigang-stage.js?v=2","tourSunZhigangStage",true),
+    "dong-cart-visual":lazyStage("dong-cart","tour-dong-cart-stage.js?v=2","tourDongCartStage",true),
+    "liu-hulan-visual":lazyStage("liu-hulan","tour-liu-hulan-stage.js?v=3","tourLiuHulanStage",true),
+    "wen-yiduo-visual":lazyStage("wen-yiduo","tour-wen-yiduo-stage.js?v=2","tourWenYiduoStage",true),
+    "chang-shuhong-visual":lazyStage("chang-shuhong","tour-chang-shuhong-stage.js?v=3","tourChangShuhongStage",true),
+    "dai-anlan-visual":lazyStage("dai-anlan","tour-dai-anlan-stage.js?v=1","tourDaiAnlanStage",true),
+    "jizhong-visual":lazyStage("jizhong","tour-jizhong-stage.js?v=2","tourJizhongStage",true),
+    "zuo-quan-visual":lazyStage("zuo-quan","tour-zuo-quan-stage.js?v=4","tourZuoQuanStage",true),
+    "henan-famine-visual":lazyStage("henan-famine","tour-henan-famine-stage.js?v=1","tourHenanFamineStage",true),
+    "langya-visual":lazyStage("langya","tour-langya-stage.js?v=1","tourLangyaStage",true),
+    "zizhong-visual":lazyStage("zizhong","tour-zizhong-stage.js?v=2","tourZizhongStage",true),
+    "jingyu-visual":lazyStage("jingyu","tour-jingyu-stage.js?v=2","tourJingyuStage",true),
+    "nanqiao-visual":lazyStage("nanqiao","tour-nanqiao-stage.js?v=1","tourNanqiaoStage",true),
+    "taierzhuang-visual":lazyStage("taierzhuang","tour-taierzhuang-stage.js?v=1","tourTaierzhuangStage",true),
+    "lu-zuofu-visual":lazyStage("lu-zuofu","tour-lu-zuofu-stage.js?v=1","tourLuZuofuStage",true),
+    "chen-huaimin-visual":lazyStage("chen-huaimin","tour-chen-huaimin-stage.js?v=1","tourChenHuaiminStage",true),
+    "eight-women-visual":lazyStage("eight-women","tour-eight-women-stage.js?v=1","tourEightWomenStage",true),
+    "tengxian-visual":lazyStage("tengxian","tour-tengxian-stage.js?v=1","tourTengxianStage",true),
+    "album-visual":lazyStage("nanjing-album","tour-album-stage.js?v=1","tourAlbumStage",true),
+    "sihang-visual":lazyStage("sihang","tour-sihang-stage.js?v=1","tourSihangStage",true),
+    "zhao-yiman-visual":lazyStage("zhao-yiman","tour-zhao-yiman-stage.js?v=1","tourZhaoYimanStage",true),
+    "fang-zhimin-visual":lazyStage("fang-zhimin","tour-fang-zhimin-stage.js?v=1","tourFangZhiminStage",true),
+    "ji-hongchang-visual":lazyStage("ji-hongchang","tour-ji-hongchang-stage.js?v=1","tourJiHongchangStage",true),
+    "wang-guowei-visual":lazyStage("wang-guowei","tour-wang-guowei-stage.js?v=1","tourWangGuoweiStage",true),
+    "shen-shou-visual":lazyStage("shen-shou","tour-shen-shou-stage.js?v=1","tourShenShouStage",true),
+    "angel-island-visual":lazyStage("angel-island","tour-angel-island-stage.js?v=1","tourAngelIslandStage",true),
+    "guangxu-visual":lazyStage("guangxu","tour-guangxu-stage.js?v=1","tourGuangxuStage",true),
+    "tan-sitong-visual":lazyStage("tan-sitong","tour-tan-sitong-stage.js?v=1","tourTanSitongStage",true),
+    "weihai-visual":lazyStage("weihai","tour-weihai-stage.js?v=1","tourWeihaiStage",true),
+    "dasheng-visual":lazyStage("dasheng","tour-dasheng-stage.js?v=1","tourDashengStage",true),
+    "taiwan-1895-visual":lazyStage("taiwan-1895","tour-taiwan-1895-stage.js?v=1","tourTaiwan1895Stage",true),
+    "deng-shichang-visual":lazyStage("deng-shichang","tour-deng-shichang-stage.js?v=1","tourDengShichangStage",true),
+    "chinese-exclusion-visual":lazyStage("chinese-exclusion","tour-chinese-exclusion-stage.js?v=exclusion-1","tourChineseExclusionStage",true),
+    "iron-tears-visual":lazyStage("iron-tears","tour-iron-tears-stage.js?v=iron-tears-1","tourIronTearsStage",true),
+    "western-campaign-visual":lazyStage("western-campaign","tour-western-campaign-stage.js?v=western-campaign-1","tourWesternCampaignStage",true),
+    "zuogong-willow-visual":lazyStage("zuogong-willow","tour-zuogong-willow-stage.js?v=western-campaign-1","tourZuogongWillowStage",true),
+    "guo-songtao-visual":lazyStage("guo-songtao","tour-guo-songtao-stage.js?v=western-campaign-1","tourGuoSongtaoStage",true),
+    "shi-dakai-visual":lazyStage("shi-dakai","tour-shi-dakai-stage.js?v=western-campaign-1","tourShiDakaiStage",true),
+    "yuanmingyuan-visual":lazyStage("yuanmingyuan","tour-yuanmingyuan-stage.js?v=western-campaign-1","tourYuanmingyuanStage",true),
+    "wu-xun-visual":lazyStage("wu-xun","tour-wu-xun-stage.js?v=western-campaign-1","tourWuXunStage",true),
+    "wei-yuan-visual":lazyStage("wei-yuan","tour-wei-yuan-stage.js?v=western-campaign-1","tourWeiYuanStage",true),
+    "zhenjiang-refugee-visual":lazyStage("zhenjiang-refugees","tour-zhenjiang-refugees-stage.js?v=western-campaign-1","tourZhenjiangRefugeesStage",true),
+    "cao-xueqin-visual":lazyStage("cao-xueqin","tour-cao-xueqin-stage.js?v=cao-xueqin-1","tourCaoXueqinStage",true),
+    "nalan-lushi-visual":lazyStage("nalan-lushi","tour-nalan-lushi-stage.js?v=nalan-lushi-1","tourNalanLushiStage",true),
+    "zhang-huangyan-visual":lazyStage("zhang-huangyan","tour-zhang-huangyan-stage.js?v=zhang-huangyan-1","tourZhangHuangyanStage",true),
+    "liu-rushi-visual":lazyStage("liu-rushi","tour-liu-rushi-stage.js?v=liu-rushi-2","tourLiuRushiStage",true),
+    "huang-zongxi-visual":lazyStage("huang-zongxi","tour-huang-zongxi-stage.js?v=huang-zongxi-3","tourHuangZongxiStage",true),
+    "zeelandia-visual":lazyStage("zeelandia","tour-zeelandia-stage.js?v=zeelandia-2","tourZeelandiaStage",true),
+    "li-dingguo-visual":lazyStage("li-dingguo","tour-li-dingguo-stage.js?v=1","tourLiDingguoStage",true),
+    "xia-wanchun-visual":lazyStage("xia-wanchun","tour-xia-wanchun-stage.js?v=1","tourXiaWanchunStage",true),
+    "gu-yanwu-visual":lazyStage("gu-yanwu","tour-gu-yanwu-stage.js?v=1","tourGuYanwuStage",true),
+    "jiading-visual":lazyStage("jiading","tour-jiading-stage.js?v=1","tourJiadingStage",true),
+    "yangzhou-visual":lazyStage("yangzhou","tour-yangzhou-stage.js?v=1","tourYangzhouStage",true),
+    "chongzhen-visual":lazyStage("chongzhen","tour-chongzhen-stage.js?v=1","tourChongzhenStage",true),
+    "wu-youxing-visual":lazyStage("wu-youxing","tour-wu-youxing-stage.js?v=2","tourWuYouxingStage",true),
+    "lu-xiangsheng-visual":lazyStage("lu-xiangsheng","tour-lu-xiangsheng-stage.js?v=1","tourLuXiangshengStage",true),
+    "song-yingxing-visual":lazyStage("song-yingxing","tour-song-yingxing-stage.js?v=2","tourSongYingxingStage",true),
+    "she-guardian-visual":lazyStage("she-guardian","tour-she-guardian-stage.js?v=3","tourSheGuardianStage",true),
+    "ningyuan-visual":lazyStage("ningyuan","tour-ningyuan-stage.js?v=1","tourNingyuanStage",true),
+    "zuo-guangdou-visual":lazyStage("zuo-guangdou","tour-zuo-guangdou-stage.js?v=1","tourZuoGuangdouStage",true),
+    "liaodong-refugees-visual":lazyStage("liaodong-refugees","tour-liaodong-refugees-stage.js?v=1","tourLiaodongRefugeesStage"),
+    "xu-guangqi-visual":lazyStage("xu-guangqi","tour-xu-guangqi-stage.js?v=2","tourXuGuangqiStage"),
+    "ge-cheng-visual":lazyStage("ge-cheng","tour-ge-cheng-stage.js?v=1","tourGeChengStage"),
+    "zhang-juzheng-visual":lazyStage("zhang-juzheng","tour-zhang-juzheng-stage.js?v=2","tourZhangJuzhengStage"),
+  };
+
+  window.prepareTourSceneAssets = shot => {
+    const assets = new Set((shot.actions || []).flatMap(action => [
+      action.state === "close" ? null : themes[action.type],
+      action.tone === "nanqiao-road" ? themes["nanqiao-visual"] : null,
+    ].filter(asset => asset?.load)));
+    const waiting = [...assets].map(asset => asset.load()).filter(Boolean);
+    if ([shot.contextMap,shot.fullMapContext?.contextMap].some(config=>config?.references?.some(
+      site=>site.shape?.neighbor || site.earlierShape?.neighbor))) {
+      const loading = loadNeighborAtlas();
+      if (loading) waiting.push(loading);
+    }
+    if (waiting.length) return Promise.all(waiting);
   };
 
   window.drawTourLiteraryStage = ({parent,visual,site,svg,animate,signal,clock,quote,clearPoints=[]}) => {
     const {state}=visual;
-    const [theme,panels,drawLateMingCase]=themes[visual.type];
+    const entry=themes[visual.type];
+    const [theme,panels,drawLateMingCase]=entry.drawing ? entry.drawing() : entry;
     const [kind,tag,firstLine,secondLine]=panels[state];
     const showingQuote=firstLine===undefined;
     const text=showingQuote ? visual.text ?? quote : "";

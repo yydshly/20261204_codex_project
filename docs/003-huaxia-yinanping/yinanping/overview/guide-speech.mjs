@@ -1,4 +1,4 @@
-import {voicePlayer} from "./series-audio.mjs?v=tour-sound";
+import {voicePlayer} from "./series-audio.mjs?v=tour-range-1";
 import {voiceKey, voiceTiming} from "./series-voice.mjs";
 
 function subtitlePhrases(cues) {
@@ -24,7 +24,7 @@ export function guideSpeech({main, branches, complete, preview, quick}, {onFrame
   const episodes = voiceTiming(complete, "episode-voice");
   const summary = preview && voiceTiming(preview,"preview-voice");
   const highlights = quick && voiceTiming(quick,"quick-voice");
-  const player = voicePlayer(finish, fail, media);
+  const player = voicePlayer(finish, fail, media, {stream:true});
   const subtitles = new WeakMap();
   const bookmarks = new WeakMap();
   let steps = [], index = -1, running = false, loading = false, handle = 0, version = 0;

@@ -222,6 +222,10 @@
   min-height: clamp(205px, 29svh, 280px);
   background: var(--tour-case-muted);
 }
+.tour-document .tour-step {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 270px;
+}
 .tour-case > .tour-step[data-active="true"] {
   background: var(--tour-paper);
   box-shadow: inset 3px 0 #a95d3e;
