@@ -6,6 +6,17 @@ const { buildTour } = require("./tour.js");
 const load = name => JSON.parse(fs.readFileSync(path.join(__dirname, "data", "tour", name), "utf8"));
 
 async function verify() {
+  const html = fs.readFileSync(path.join(__dirname,"tour.html"),"utf8");
+  const stage = fs.readFileSync(path.join(__dirname,"tour-literary-stage.js"),"utf8");
+  const lazyStages = [...stage.matchAll(/lazyStage\("[^"]+","([^"]+)","([^"]+)"/gu)];
+  assert(lazyStages.length > 0);
+  for (const [,url,exportName] of lazyStages) {
+    const file = fs.readFileSync(path.join(__dirname,url.split("?")[0]),"utf8");
+    assert(file.includes("window."+exportName), exportName);
+    assert(!html.includes('src="'+url+'"'), url+" must load on demand");
+  }
+  assert(!html.includes('src="../geography/territory-neighbor-shapes.js'),"neighbor geometries must load on demand");
+
   const { stories } = await import("./audit/audit-data.mjs");
   const { tourPeriod } = await import("./overview/tour-period.mjs");
   const { catalogLayout } = await import("./overview/catalog-layout.mjs");

@@ -132,6 +132,7 @@ export function referenceMap({layer,locator,stage,legend,modernOutline,avoidAtla
       }
       const namedDots = [...group.querySelectorAll(".territory-embed-live :is(.territory-place-dot,.territory-detail-point path)")]
         .map(boxFor).filter(Boolean);
+      const placements = [];
       for (const [element,box] of historical.map(element=>[element,boxFor(element)])) {
         if (!box) continue;
         const polity = element.matches(".territory-polity-name");
@@ -146,16 +147,20 @@ export function referenceMap({layer,locator,stage,legend,modernOutline,avoidAtla
           !occupied.some(other=>intersects(proposed,other)) &&
           (polity || !namedDots.some(other=>intersects(proposed,other))));
         if (!placement) {
-          element.classList.add("tour-label-collision");
+          placements.push({element,hidden:true});
           continue;
         }
         const {dx,dy,box:placed} = placement;
         if (dx || dy) {
           const transform = element.getScreenCTM();
-          if (transform?.a && transform.d) element.style.translate = (dx/transform.a)+"px "+(dy/transform.d)+"px";
+          if (transform?.a && transform.d) placements.push({element,translate:(dx/transform.a)+"px "+(dy/transform.d)+"px"});
         }
         occupied.push(placed);
         shownNames.push({name,box:placed});
+      }
+      for (const {element,hidden,translate} of placements) {
+        if (hidden) element.classList.add("tour-label-collision");
+        if (translate) element.style.translate = translate;
       }
     } else {
       for (const element of historical) {
