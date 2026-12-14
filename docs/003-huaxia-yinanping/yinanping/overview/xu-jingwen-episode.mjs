@@ -9,7 +9,7 @@ const nanningStudy = ["广西日报 · 徐霞客在南宁，取回静闻遗骨",
 const yunnan = ["《徐霞客游记》四库全书本卷八上 · 入鸡足山与悉檀寺","https://zh.wikisource.org/wiki/徐霞客遊記_(四庫全書本)/卷08上"];
 const burial = ["宾川县融媒体中心 · 鸡足山静闻墓塔与墓记","https://www.bcrmtzx.com/folder50/folder57/2023-08-17/enzZ2OLPDNQLpdSR.html"];
 const record = ["《徐霞客游记》卷十三 · 唐元鹤与《瘗骨记》","https://www.shidianguji.com/zh/book/NGJ892411999011061119035/chapter/1luzf04qc7fv3"];
-const city = guide("jiangyin","江阴","徐霞客是江阴人。苏州篇之后，从他的故乡转向西南。",departure);
+const city = guide("jiangyin","江阴","徐霞客是江阴人。由长江南岸的故乡转向西南。",departure);
 const crossing = guide("xintang","湘江新塘一带","日记记三人从衡州南下时在新塘泊舟。只定位到衡阳以南的江段，船位和渡口不详。",chu);
 const nanning = guide("nanning","南宁旧城一带","静闻留居崇善寺并在此病逝。地图落在旧城区域，寺址精确坐标未详。",nanningStudy);
 const mountain = guide("jizu","宾川鸡足山","静闻遗骨送到鸡足山。悉檀寺、文笔山的行动共用山区约位。",burial);
@@ -46,13 +46,13 @@ export function xuJingwenEpisode(quote) {
       lead:"北面是江阴，随后向西南转入湘江一带。第一段连线只交代这趟远行的方向。",
       mapPlaces:[city,crossing],
       spoken:[
-        words("上一回在苏州，五个名字留在山塘的墓碑上。这回向北到长江边的江阴。明末，徐霞客从这一带出发远游西南。他一路看山和河，把见闻记在日记里。","context"),
+        words("先在江南找到苏州，再向西北看长江边的江阴。明末，徐霞客从这一带出发远游西南。他一路看山和河，把见闻记在日记里。","context"),
         words("同行的有僧人静闻，还有帮着料理行李的顾仆。静闻想去云南鸡足山，送去自己抄写的经卷。要往西南走，他们时而走山路，时而在水边找船。"),
         words("镜头向西南移。来到湖南衡州以后，三人沿湘江南下。崇祯十年，他们曾在一个叫新塘的地方泊船。这一夜，路上的事变了。"),
       ],
       actions:[
         label(["suzhou","jiangyin"]),
-        route(["suzhou","jiangyin"],"civilian","从上一篇向北 · 苏州到江阴",at("向北到长江边的江阴",3800),{traveler:"direction"}),
+        route(["suzhou","jiangyin"],"civilian","江南地望 · 苏州向西北看江阴",at("再向西北看长江边的江阴",3800),{traveler:"direction"}),
         focus("jiangyin","xu-sets-off","book","江阴 · 徐霞客的故乡","静闻与顾仆同行往西南",at("徐霞客从这一带出发",7000),"civilian"),
         route(["jiangyin","hengzhou"],"civilian","江南往湖南 · 行程节点",at("要往西南走",22400),{traveler:"party",travelMs:5800}),
         steer("从江阴向西南看衡州。鸡足山在更西面，之后再到。",[114.12,28.6,1.06],at("镜头向西南移",29500)),
@@ -136,14 +136,14 @@ export function xuJingwenEpisode(quote) {
       phase:"aftermath",heading:"山里有墓塔，日记里有一路帮忙的人",
       when:"1639年前后及后来",area:"鸡足山 · 晚明江南",
       bounds:[99.30,24.92,103.2,27.02],view:[101.03,26.04,1.09],
-      caption:"墓塔取鸡足山区位 · 篇末接江阴守城",
-      lead:"在鸡足山看安葬与后来留下的记载。江阴守城在明亡后单独展开。",
-      mapPlaces:[mountain],relatedStories:[{id:"emotion-exp-jiangyin",label:"接读江阴守城"}],
+      caption:"墓塔取鸡足山区位 · 篇末接宋应星",
+      lead:"在鸡足山看安葬与后来留下的记载，再把镜头拉回晚明江西。",
+      mapPlaces:[mountain],relatedStories:[{id:"emotion-sent-song-yingxing",label:"接读宋应星与《天工开物》"},{id:"emotion-exp-jiangyin",label:"接读江阴守城"}],
       spoken:[
         words("静闻的遗骨最终在鸡足山安葬。唐元鹤写了一篇记文，徐霞客还在日记里记下反复修改的经过。今天山里能寻到后来重建的静闻墓塔。","memory"),
         ...(quote?[words(quote.text,"quote")]:[]),
         words("日记里留下的还有两件很小的事，一条让给顾仆的裤子，一碗先给别人的粥。后来人能从这些行动里看到静闻，也能看到船客、乡人和山里的僧人。"),
-        words("这段路在鸡足山走完。再过几年，北京失守。下一段回到长江边的江阴，看看一座县城怎么把留下来的人组织起来。"),
+        words("这段路在鸡足山走完。日记留住了路上的人，也留住了他们做过的事。把镜头从云南山里拉远，明末还有别的人在把亲眼所见写下来。"),
       ],
       actions:[
         label(["jizu"]),

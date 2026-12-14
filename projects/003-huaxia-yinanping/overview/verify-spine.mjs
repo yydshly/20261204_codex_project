@@ -3570,6 +3570,7 @@ for(const [frames,timing] of [[fangFeature.frames,audio],[fangBranch,episodeAudi
   const main=[...group.entry.frames,...unit.frames,...group.handoff.frames];
   const branch=storyBranch(library,spine,panJixunId).frames;
   assert.equal(unit.key,panJixunId);
+  assert.equal(library.nextStory.get("guard-mq-taizhou").story_id,panJixunId);
   assert.equal(spine.units[group.entry.index-1],spine.forStory.get(yuQianId).handoff);
   assert.equal(spine.units[group.handoff.index+2].key,"civilian-ming-suzhou-five");
   assert.equal(main.length,9);
@@ -3579,13 +3580,18 @@ for(const [frames,timing] of [[fangFeature.frames,audio],[fangBranch,episodeAudi
   assert.equal(tracks["pan-huai"].at(-1),"qingkou");
   assert(tracks["pan-yellow"].includes("qingkou")&&tracks["pan-canal"].includes("qingkou"));
   assert(!tracks["pan-canal"].includes("xiazhen"),"1565年前不能走新河");
+  assert(map.spoken[0].text.includes("戚继光")&&map.spoken[0].text.includes("沛县"));
+  assert.deepEqual(map.actions.filter(action=>action.type==="river-works").map(action=>action.state),["shared","silt","flood"]);
   assert.deepEqual(newCanal.actions.find(action=>action.direction?.includes("南阳新河")).paths,[["nanyang","xiazhen","liucheng"]]);
+  assert.deepEqual(newCanal.actions.filter(action=>action.type==="river-works").map(action=>action.state),["newChannel","clear","newTraffic"]);
   assert(sunkBoats.actions.some(action=>action.beat==="boats-lost"));
   assert(twoFloods.actions.some(action=>action.paths?.[0].includes("northSpill")));
-  assert.deepEqual(dikes.actions.filter(action=>action.type==="river-works").map(action=>action.state),["near","far","high"]);
+  assert.deepEqual(dikes.actions.filter(action=>action.type==="river-works").map(action=>action.state),["spread","scour","near","far","high"]);
   assert(confluence.actions.some(action=>action.tone==="pan-dyke"));
   assert(confluence.actions.some(action=>action.beat==="workers-at-gate"));
+  assert.deepEqual(confluence.actions.filter(action=>action.type==="river-works").map(action=>action.state),["storage","flush","gate","open","clear"]);
   assert(laterFloods.actions.some(action=>action.beat==="sizhou-inundation"));
+  assert(laterFloods.actions.some(action=>action.state==="backwater"));
   assert(record.spoken.some(cue=>cue.kind==="quote"&&cue.text===unit.story.quote.text));
   assert(end.relatedStories.some(story=>story.id==="civilian-ming-suzhou-five"));
   for(const [frames,timing] of [[main,audio],[branch,episodeAudio]]){

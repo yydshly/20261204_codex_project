@@ -1222,7 +1222,7 @@
         "5":{"type":"time","span":"390 年","ticks":[{"label":"1630","event":"袁崇焕遇害","position":0},{"label":"1831","event":"道光十一年 · 立碑","position":51.54},{"label":"2020","event":"佘幼芝去世","position":100}]}
       },
       "places": {
-        "east": {"name":"北京东花市","coords":[116.442,39.892]},
+        "east": {"name":"北京东花市","coords":[116.43173,39.8936]},
         "liaodong": {"name":"辽东（示意）","coords":[122.1,40.6]},
         "dongguan": {"name":"东莞","coords":[113.75,23.05]}
       },
@@ -1239,7 +1239,7 @@
         },
         {
           "map": "qing-before",
-          "camera": {"center":[116.442,39.892],"zoom":8},
+          "camera": {"center":[116.43173,39.8936],"zoom":8},
           "narration": "佘家后代相传，一位佘义士收葬了他，此后一家人世代守墓。",
           "actions": [
             {"type":"light","places":["east"]}
@@ -1247,7 +1247,7 @@
         },
         {
           "map": "qing",
-          "camera": {"center":[116.442,39.892],"zoom":8},
+          "camera": {"center":[116.43173,39.8936],"zoom":8},
           "narration": "朝代换了，城变了，墓一直在院子里。道光年间，墓前立了碑。",
           "actions": [
             {"type":"light","places":["east"]},
@@ -1267,7 +1267,7 @@
         },
         {
           "map": "today",
-          "camera": {"center":[116.442,39.892],"zoom":8},
+          "camera": {"center":[116.43173,39.8936],"zoom":8},
           "narration": "2020年佘幼芝去世，女儿把母亲做过的事继续讲给后来的人。",
           "actions": [
             {"type":"light","places":["east"]}

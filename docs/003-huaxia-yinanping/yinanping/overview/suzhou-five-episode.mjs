@@ -11,8 +11,8 @@ const city = guide("suzhou","苏州府城","周顺昌退居本乡，请命和拘
 const capital = guide("beijing","北京","周顺昌被押至京师，朱祖文也到了这里。精确的送药位置不明。",mingHistory);
 const tomb = guide("tomb","山塘街五人墓","五人合葬在虎丘山塘一带魏忠贤废祠的旧址。",shantang);
 const scene = {places:{
-  qingkou:place("清口 · 今淮安马头一带",118.97,33.63),
   yangzhou:place("扬州",119.42,32.40),
+  zhenjiang:place("镇江 · 长江南岸",119.45,32.21),
   suzhou:place("苏州府城",120.62,31.31),
   beijing:place("北京",116.40,39.92),
   tigerHill:place("虎丘",120.576,31.341),
@@ -39,18 +39,18 @@ const overviewCaption = "晚明疆域取时期样本 · 路线仅表方向";
 export function suzhouFiveEpisode(quote) {
   return [
     frame({
-      phase:"opening",heading:"修河之后，从清口向南去苏州",
-      when:"天启六年 · 1626年",area:"淮安清口 · 扬州 · 苏州 · 北京",
+      phase:"opening",heading:"从扬州往东南，到苏州看五个人",
+      when:"天启六年 · 1626年",area:"扬州 · 镇江 · 苏州 · 北京",
       bounds:[111.9,29.4,128.7,44.9],view:[119.3,36.6,.91],regionalTerritories:true,caption:overviewCaption,
-      lead:"先沿江南运河找苏州，再看北京与苏州的相对位置。辽东单独标出后金。",
+      lead:"先从扬州过江看镇江，再向东南找苏州，并看苏州和北京的相对位置。",
       mapPlaces:[city,capital],
       spoken:[
-        words("上一回看了淮安清口怎样疏通运河。沿水路再向南，经扬州，就到苏州。时间往后移到明天启六年。北京仍是明朝的京师，东北辽东已经有后金。今天这件事，从苏州城里讲起。","context"),
+        words("回到明朝天启六年。从长江北岸的扬州往南看镇江，再沿江南运河方向找苏州。北京仍是明朝的京师，东北辽东已经有后金。这件事，从苏州城里讲起。","context"),
         words("官差从京师来到苏州，要带走一位退居乡里的官员。这个人叫周顺昌。他为什么被追捕，又为什么有当地人愿意走到官差面前？"),
       ],
       actions:[
-        label(["qingkou","yangzhou","suzhou","beijing"]),
-        route(["qingkou","yangzhou","suzhou"],"pan-canal","沿运河南看苏州",at("沿水路再向南",3700),{traveler:"boat"}),
+        label(["yangzhou","zhenjiang","suzhou","beijing"]),
+        route(["yangzhou","zhenjiang","suzhou"],"pan-canal","扬州 → 镇江 → 苏州 · 大致方位",at("往南看镇江",4600),{traveler:"boat"}),
         focus("beijing","capital-of-ming","official","北京 · 明朝京师","苏州在北京东南",at("北京仍是明朝的京师",11300)),
         focus("jin1626","liaodong-later-jin","fort","辽东 · 后金","交代晚明格局，故事接着回到苏州",at("东北辽东已经有后金",15300)),
         steer("顺着逮捕文书，视线从北京回到苏州。",[119.51,34.72,1.04],at("官差从京师来到苏州",22400)),
@@ -130,13 +130,13 @@ export function suzhouFiveEpisode(quote) {
       bounds:suzhou,view:[120.595,31.326,1.10],caption:"山塘五人墓可寻访 · 城中到墓地仅表方向",
       lead:"五人墓在古城西北的山塘街。打开地名可以看方志与地方记录。",
       mapPlaces:[city,tomb],
-      relatedStories:[{id:"emotion-ming-xu-jingwen",label:"接读徐霞客与静闻"}],
+      relatedStories:[{id:"guard-mq-ningyuan",label:"接读宁远与觉华岛"},{id:"emotion-ming-xu-jingwen",label:"接读徐霞客与静闻"}],
       spoken:[
         words("把地图拉回苏州。魏忠贤倒台后，地方人士请用他生祠的废址安葬五人。古城向西北，去虎丘的山塘街，就是今天还能找到五人墓的地方。","memory"),
         words("张溥写下《五人墓碑记》，把五个人的姓名和苏州人的请命留在同一篇文章里。"),
         ...(quote?[words(quote.text,"quote")]:[]),
         words("苏州地方志还记下一段乡人口述，车渡浜旧祠中的马夫形象相传是周文元。墓碑、史传和地方口述，各自保留了这件事的一部分。"),
-        words("从苏州再往北到江阴。到明末，那里有一位出远门的人，叫徐霞客。他会在日记里记下，途中谁从船上伸手帮过他。"),
+        words("这座墓碑记下的，有车夫，也有市民。五个人的名字留在苏州，晚明的故事还在继续。"),
       ],
       actions:[
         label(["suzhou","tigerHill"]),
