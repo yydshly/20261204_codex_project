@@ -59,6 +59,18 @@ const chapterData=json("data/tour/tour-chapters.json");
 const catalog=json("overview/catalog.json");
 const directedPhases={
   "emotion-early-tiying-petition":["opening","action","action","action","resolution","aftermath","aftermath"],
+  "emotion-fl-yu-jie":["opening","action","action","action","action","resolution","aftermath"],
+  "guard-yuan-linan":["opening","action","action","action","action","resolution","aftermath"],
+  "emotion-v4-zheng-sixiao":["opening","action","action","resolution","aftermath"],
+  "emotion-v4-xie-fangde":["opening","action","action","action","resolution","aftermath"],
+  "emotion-v4-zhao-mengfu":["opening","action","action","action","resolution","aftermath"],
+  "emotion-v4-dou-e":["opening","action","action","action","resolution","aftermath"],
+  "emotion-middle-deng-letter":["opening","action","action","action","resolution","aftermath"],
+  "guard-yuan-anqing":["opening","action","action","action","action","action","resolution","aftermath"],
+  "civilian-yuan-wang-qingfu":["opening","action","action","resolution","resolution","aftermath"],
+  "emotion-exp-lu-you":["opening","action","action","resolution","aftermath","aftermath"],
+  "emotion-v4-lu-you-shen-garden":["opening","action","action","resolution","aftermath"],
+  "emotion-v4-liang-zhu":["opening","action","action","action","action","aftermath"],
   "emotion-horizon-chao-cuo":["opening","action","action","action","action","action","aftermath"],
   "emotion-exp-zhou-yafu":["opening","action","action","action","action","action","aftermath","aftermath"],
   "civilian-han-ganfu":["opening","action","action","action","action","aftermath","aftermath"],

@@ -1,3 +1,7 @@
+import {yuJieEpisode,yuJieId,yuJieTitle} from "./yu-jie-episode.mjs?v=3";
+import {shiErEpisode,shiErId,shiErTitle} from "./shi-er-episode.mjs?v=3";
+import {shenGardenEpisode,shenGardenId,shenGardenTitle} from "./shen-garden-episode.mjs?v=3";
+import {liangZhuEpisode,liangZhuId,liangZhuTitle} from "./liang-zhu-episode.mjs?v=7";
 import {xinQijiEpisode,xinQijiId,xinQijiTitle} from "./xin-qiji-episode.mjs?v=2";
 import {yueCaseEpisode,yueCaseId,yueCaseTitle} from "./yue-case-episode.mjs?v=2";
 import {liQingzhaoEpisode,liQingzhaoId,liQingzhaoTitle} from "./li-qingzhao-episode.mjs?v=1";
@@ -20,10 +24,18 @@ import {fanEstateId,fanEstateEpisode} from "./fan-estate-episode.mjs?v=bi-sheng-
 import {zhengXiaId,zhengXiaEpisode} from "./zheng-xia-episode.mjs?v=wang-fu-1";
 import {zongZeId,zongZeEpisode} from "./zong-ze-episode.mjs";
 import {yueWithdrawalId,yueWithdrawalEpisode} from "./yue-fei-withdrawal-episode.mjs";
-import {diaoyuId,diaoyuEpisode} from "./diaoyucheng-episode.mjs";
-import {yashanId,yashanEpisode} from "./yashan-episode.mjs";
-import {wenTianxiangId,wenTianxiangEpisode} from "./wen-tianxiang-episode.mjs";
-import {huangDaopoId,huangDaopoEpisode} from "./huang-daopo-episode.mjs";
+import {diaoyuId,diaoyuEpisode} from "./diaoyucheng-episode.mjs?v=4";
+import {bayanId,bayanEpisode,bayanTitle} from "./bayan-episode.mjs?v=4";
+import {yashanId,yashanEpisode} from "./yashan-episode.mjs?v=linan-1";
+import {wenTianxiangId,wenTianxiangEpisode} from "./wen-tianxiang-episode.mjs?v=heart-1";
+import {zhengSixiaoId,zhengSixiaoEpisode,zhengSixiaoTitle} from "./zheng-sixiao-episode.mjs?v=3";
+import {xieFangdeId,xieFangdeEpisode,xieFangdeTitle} from "./xie-fangde-episode.mjs?v=2";
+import {huangDaopoId,huangDaopoEpisode} from "./huang-daopo-episode.mjs?v=quehua-1";
+import {zhaoMengfuId,zhaoMengfuEpisode,zhaoMengfuTitle} from "./zhao-mengfu-episode.mjs?v=3";
+import {douEId,douEEpisode,douETitle} from "./dou-e-episode.mjs?v=3";
+import {dengLetterId,dengLetterEpisode,dengLetterTitle} from "./deng-letter-episode.mjs?v=3";
+import {anqingId,anqingEpisode,anqingTitle} from "./anqing-episode.mjs?v=1";
+import {wangDeedId,wangDeedEpisode,wangDeedTitle} from "./wang-deed-episode.mjs?v=1";
 import {fangXiaoruId,fangXiaoruEpisode} from "./fang-xiaoru-episode.mjs";
 import {yuQianId,yuQianEpisode} from "./yu-qian-episode.mjs";
 import {panJixunId,panJixunEpisode} from "./pan-jixun-episode.mjs";
@@ -329,13 +341,25 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===huangzhouId)return huangzhouEpisode();
   if(story.story_id===wangFuId)return wangFuEpisode(story.quote);
   if(story.story_id===zongZeId)return zongZeEpisode(story.quote);
+  if(story.story_id===yuJieId)return yuJieEpisode();
+  if(story.story_id===shiErId)return shiErEpisode();
+  if(story.story_id===shenGardenId)return shenGardenEpisode();
+  if(story.story_id===liangZhuId)return liangZhuEpisode();
   if(story.story_id===xinQijiId)return xinQijiEpisode();
   if(story.story_id===yueCaseId)return yueCaseEpisode();
   if(story.story_id===yueWithdrawalId)return yueWithdrawalEpisode();
   if(story.story_id===diaoyuId)return diaoyuEpisode(story.quote,{afterYuJie:true});
+  if(story.story_id===bayanId)return bayanEpisode();
   if(story.story_id===yashanId)return yashanEpisode({afterLinan:true});
   if(story.story_id===wenTianxiangId)return wenTianxiangEpisode(story.quote,{afterward:"zheng-sixiao"});
+  if(story.story_id===zhengSixiaoId)return zhengSixiaoEpisode(story.quote);
+  if(story.story_id===xieFangdeId)return xieFangdeEpisode(story.quote);
   if(story.story_id===huangDaopoId)return huangDaopoEpisode(story.quote,{fromJiangnan:true});
+  if(story.story_id===zhaoMengfuId)return zhaoMengfuEpisode(story.quote);
+  if(story.story_id===douEId)return douEEpisode(story.quote);
+  if(story.story_id===dengLetterId)return dengLetterEpisode();
+  if(story.story_id===anqingId)return anqingEpisode();
+  if(story.story_id===wangDeedId)return wangDeedEpisode();
   if(story.story_id===fangXiaoruId)return fangXiaoruEpisode(story.quote);
   if(story.story_id===yuQianId)return yuQianEpisode(story.quote);
   if(story.story_id===panJixunId)return panJixunEpisode(story.quote);
@@ -521,6 +545,18 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [liQingzhaoId]:liQingzhaoTitle,
         [yueCaseId]:yueCaseTitle,
         [xinQijiId]:xinQijiTitle,
+        [liangZhuId]:liangZhuTitle,
+        [shenGardenId]:shenGardenTitle,
+        [shiErId]:shiErTitle,
+        [yuJieId]:yuJieTitle,
+        [bayanId]:bayanTitle,
+        [zhengSixiaoId]:zhengSixiaoTitle,
+        [xieFangdeId]:xieFangdeTitle,
+        [zhaoMengfuId]:zhaoMengfuTitle,
+        [douEId]:douETitle,
+        [dengLetterId]:dengLetterTitle,
+        [anqingId]:anqingTitle,
+        [wangDeedId]:wangDeedTitle,
         [abingId]:abingTitle,
         [qianXuesenId]:qianXuesenTitle,
         [tombKeepersId]:tombKeepersTitle,

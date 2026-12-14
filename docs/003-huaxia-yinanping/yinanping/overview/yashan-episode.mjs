@@ -89,23 +89,28 @@ function frame({phase,heading,when,area,lead,spoken,map="yuan-established",editi
     time:spoken.reduce((ms,item)=>ms+item.text.length*240+420,1200),...visual};
 }
 
-export function yashanEpisode() {
+export function yashanEpisode({afterLinan=false}={}) {
   return [
     frame({
-      phase:"opening",heading:"从合州回拨三年，宋都先降了元",
-      when:"1279年合州开城 → 1276年临安降元",area:"合州 · 长江下游 · 临安",
-      view:[110.7,27.2,1.11],mapPlaces:[guide("diaoyu","合州","王立在1279年开城。这里回拨到更早的临安降元。",end),hang],
+      phase:"opening",heading:afterLinan?"临安降元以后，谁跟两王南下":"从合州回拨三年，宋都先降了元",
+      when:afterLinan?"1276年 · 临安降元与两王南下":"1279年合州开城 → 1276年临安降元",
+      area:afterLinan?"临安 · 东南沿海":"合州 · 长江下游 · 临安",
+      view:afterLinan?[117.81,28.25,1.15]:[110.7,27.2,1.11],
+      mapPlaces:afterLinan?[hang]:[guide("diaoyu","合州","王立在1279年开城。这里回拨到更早的临安降元。",end),hang],
       caption:"1272年例参照 · 降元与撤离按节点提示",
       lead:"沿长江向东，找到临安。先理清留在临安的是谁，已经离开的又是谁。",
       spoken:[
-        line("上一篇，王立在合州打开了城门。回拨三年，到一千二百七十六年的临安。此前元军已取襄阳，顺长江往东，伯颜率军逼近宋都。","context"),
+        line(afterLinan ? "上一篇讲到一千二百七十六年的临安。元军进城了，南宋余部还在东南沿海。接下来，看护送两王的人怎样继续往南。" :
+          "上一篇，王立在合州打开了城门。回拨三年，到一千二百七十六年的临安。此前元军已取襄阳，顺长江往东，伯颜率军逼近宋都。","context"),
         line("谢太皇太后和幼帝赵显所在的临安朝廷递了降表。元军后来进城，收取官府的文书、印信。赵显和一部分宫廷人员被带往北方。"),
         line("但在城降前，赵显的两个兄弟已获准离开。哥哥叫赵昰，弟弟叫赵昺。接下来要跟的，是这两个孩子和护送他们的人。"),
       ],
       actions:[
-        light(["diaoyu"]),
-        steer("回拨到1276年。顺长江往东找临安，底图仍用进军前的年例参照。",[117.81,28.25,1.15],at("到一千二百七十六年的临安",4300)),
-        light(["linan"],at("到一千二百七十六年的临安",4300)),
+        ...(afterLinan ? [light(["linan"])] : [
+          light(["diaoyu"]),
+          steer("回拨到1276年。顺长江往东找临安，底图仍用进军前的年例参照。",[117.81,28.25,1.15],at("到一千二百七十六年的临安",4300)),
+          light(["linan"],at("到一千二百七十六年的临安",4300)),
+        ]),
         focus("linan","linan-surrender","tablet","1276年 · 临安朝廷递降表","谢太皇太后与宋恭帝赵显仍在城中",at("临安朝廷递了降表",16100),"message"),
         {type:"recede",polity:"Southern Song",...at("元军后来进城",20300)},
         focus("linan","two-princes-leave","person","赵昰、赵昺 · 降城前已离开","赵显留在临安；两位兄弟由臣僚护送南下",at("赵显的两个兄弟已获准离开",28500)),
