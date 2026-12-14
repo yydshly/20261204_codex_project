@@ -61,7 +61,31 @@ import {songYingxingId,songYingxingTitle,songYingxingEpisode} from "./song-yingx
 import {luXiangshengId,luXiangshengTitle,luXiangshengEpisode} from "./lu-xiangsheng-episode.mjs?v=1";
 import {wuYouxingId,wuYouxingTitle,wuYouxingEpisode} from "./wu-youxing-episode.mjs?v=3";
 import {chongzhenId,chongzhenTitle,chongzhenEpisode} from "./chongzhen-episode.mjs?v=4";
-import {jiangyinId,jiangyinEpisode} from "./jiangyin-episode.mjs";
+import {yangzhouId,yangzhouTitle,yangzhouEpisode} from "./yangzhou-episode.mjs";
+import {jiadingId,jiadingTitle,jiadingEpisode} from "./jiading-episode.mjs";
+import {jiangyinId,jiangyinEpisode} from "./jiangyin-episode.mjs?v=gu-yanwu-1";
+import {guYanwuId,guYanwuTitle,guYanwuEpisode} from "./gu-yanwu-episode.mjs";
+import {xiaWanchunId,xiaWanchunTitle,xiaWanchunEpisode} from "./xia-wanchun-episode.mjs";
+import {liDingguoId,liDingguoTitle,liDingguoEpisode} from "./li-dingguo-episode.mjs";
+import {chenYunId,chenYunTitle,chenYunEpisode} from "./chen-yun-episode.mjs";
+import {xieQinggaoId,xieQinggaoTitle,xieQinggaoEpisode} from "./xie-qinggao-episode.mjs";
+import {linZexuId,linZexuTitle,linZexuEpisode} from "./lin-zexu-episode.mjs";
+import {yuanmingyuanId,yuanmingyuanTitle,yuanmingyuanEpisode} from "./yuanmingyuan-episode.mjs";
+import {shiDakaiId,shiDakaiTitle,shiDakaiEpisode} from "./shi-dakai-episode.mjs";
+import {guoSongtaoId,guoSongtaoTitle,guoSongtaoEpisode} from "./guo-songtao-episode.mjs";
+import {zuogongWillowId,zuogongWillowTitle,zuogongWillowEpisode} from "./zuogong-willow-episode.mjs";
+import {westernCampaignId,westernCampaignTitle,westernCampaignEpisode} from "./western-campaign-episode.mjs";
+import {ironTearsId,ironTearsTitle,ironTearsEpisode} from "./iron-tears-episode.mjs";
+import {chineseExclusionId,chineseExclusionTitle,chineseExclusionEpisode} from "./chinese-exclusion-episode.mjs";
+import {zhennanId,zhennanTitle,zhennanEpisode} from "./zhennan-episode.mjs";
+import {zuoBaoguiId,zuoBaoguiTitle,zuoBaoguiEpisode} from "./zuo-baogui-episode.mjs";
+import {liugongdaoId,liugongdaoTitle,liugongdaoEpisode} from "./liugongdao-episode.mjs";
+import {tanSitongId,tanSitongTitle,tanSitongEpisode} from "./tan-sitong-episode.mjs";
+import {guangxuId,guangxuTitle,guangxuEpisode} from "./guangxu-episode.mjs";
+import {zhanTianyouId,zhanTianyouTitle,zhanTianyouEpisode} from "./zhan-tianyou-episode.mjs";
+import {qiuJinId,qiuJinTitle,qiuJinEpisode} from "./qiu-jin-episode.mjs";
+import {qiaopiId,qiaopiTitle,qiaopiEpisode} from "./qiaopi-episode.mjs";
+import {wuLiandeId,wuLiandeTitle,wuLiandeEpisode} from "./wu-liande-episode.mjs";
 import {abingId,abingTitle,abingEpisode} from "./abing-episode.mjs?v=2";
 import {qianXuesenId,qianXuesenTitle,qianXuesenEpisode} from "./qian-xuesen-episode.mjs?v=4";
 import {tombKeepersId,tombKeepersTitle,tombKeepersEpisode} from "./tomb-keepers-episode.mjs?v=3";
@@ -87,6 +111,18 @@ import {sunZhigangId,sunZhigangTitle,sunZhigangEpisode} from "./sun-zhigang-epis
 import {nanRendongId,nanRendongTitle,nanRendongEpisode} from "./nan-rendong-episode.mjs?v=1";
 import {huangXuhuaId,huangXuhuaTitle,huangXuhuaEpisode} from "./huang-xuhua-episode.mjs?v=1";
 import {kaishanIslandId,kaishanIslandTitle,kaishanIslandEpisode} from "./kaishan-island-episode.mjs?v=1";
+import {zhangJianId,zhangJianTitle,zhangJianEpisode} from "./zhang-jian-episode.mjs";
+import {taiwan1895Id,taiwan1895Title,taiwan1895Episode} from "./taiwan-1895-episode.mjs";
+import {dengShichangId,dengShichangTitle,dengShichangEpisode} from "./deng-shichang-episode.mjs";
+import {wuXunId,wuXunTitle,wuXunEpisode} from "./wu-xun-episode.mjs";
+import {weiYuanId,weiYuanTitle,weiYuanEpisode} from "./wei-yuan-episode.mjs";
+import {zhenjiangRefugeesId,zhenjiangRefugeesTitle,zhenjiangRefugeesEpisode} from "./zhenjiang-refugees-episode.mjs";
+import {caoXueqinId,caoXueqinTitle,caoXueqinEpisode} from "./cao-xueqin-episode.mjs";
+import {nalanLushiId,nalanLushiTitle,nalanLushiEpisode} from "./nalan-lushi-episode.mjs";
+import {zhangHuangyanId,zhangHuangyanTitle,zhangHuangyanEpisode} from "./zhang-huangyan-episode.mjs";
+import {liuRushiId,liuRushiTitle,liuRushiEpisode} from "./liu-rushi-episode.mjs";
+import {huangZongxiId,huangZongxiTitle,huangZongxiEpisode} from "./huang-zongxi-episode.mjs";
+import {zeelandiaId,zeelandiaTitle,zeelandiaEpisode} from "./zeelandia-episode.mjs";
 import {daiMingshiId,daiMingshiEpisode} from "./dai-mingshi-episode.mjs";
 import {guanChenId,guanChenEpisode} from "./guan-chen-episode.mjs";
 import {linJueminId,linJueminEpisode} from "./lin-juemin-episode.mjs";
@@ -405,7 +441,31 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===luXiangshengId)return luXiangshengEpisode(story.quote);
   if(story.story_id===wuYouxingId)return wuYouxingEpisode(story.quote);
   if(story.story_id===chongzhenId)return chongzhenEpisode(story.quote);
+  if(story.story_id===yangzhouId)return yangzhouEpisode();
+  if(story.story_id===jiadingId)return jiadingEpisode(story.quote);
   if(story.story_id===jiangyinId)return jiangyinEpisode(story.quote);
+  if(story.story_id===guYanwuId)return guYanwuEpisode(story.quote);
+  if(story.story_id===xiaWanchunId)return xiaWanchunEpisode(story.quote);
+  if(story.story_id===liDingguoId)return liDingguoEpisode(story.quote);
+  if(story.story_id===chenYunId)return chenYunEpisode();
+  if(story.story_id===xieQinggaoId)return xieQinggaoEpisode();
+  if(story.story_id===linZexuId)return linZexuEpisode();
+  if(story.story_id===yuanmingyuanId)return yuanmingyuanEpisode(story.quote);
+  if(story.story_id===shiDakaiId)return shiDakaiEpisode();
+  if(story.story_id===guoSongtaoId)return guoSongtaoEpisode(story.quote);
+  if(story.story_id===zuogongWillowId)return zuogongWillowEpisode(story.quote);
+  if(story.story_id===westernCampaignId)return westernCampaignEpisode();
+  if(story.story_id===ironTearsId)return ironTearsEpisode();
+  if(story.story_id===chineseExclusionId)return chineseExclusionEpisode();
+  if(story.story_id===zhennanId)return zhennanEpisode();
+  if(story.story_id===zuoBaoguiId)return zuoBaoguiEpisode(story.quote);
+  if(story.story_id===liugongdaoId)return liugongdaoEpisode();
+  if(story.story_id===tanSitongId)return tanSitongEpisode(story.quote);
+  if(story.story_id===guangxuId)return guangxuEpisode(story.quote);
+  if(story.story_id===zhanTianyouId)return zhanTianyouEpisode(story.quote);
+  if(story.story_id===qiuJinId)return qiuJinEpisode(story.quote);
+  if(story.story_id===qiaopiId)return qiaopiEpisode(story.quote);
+  if(story.story_id===wuLiandeId)return wuLiandeEpisode(story.quote);
   if(story.story_id===abingId)return abingEpisode();
   if(story.story_id===qianXuesenId)return qianXuesenEpisode(story.quote);
   if(story.story_id===tombKeepersId)return tombKeepersEpisode(story.quote);
@@ -431,6 +491,18 @@ function episodeShots(story, featureShots, hasScreenplay) {
   if(story.story_id===nanRendongId)return nanRendongEpisode(story.quote);
   if(story.story_id===huangXuhuaId)return huangXuhuaEpisode(story.quote);
   if(story.story_id===kaishanIslandId)return kaishanIslandEpisode();
+  if(story.story_id===zhangJianId)return zhangJianEpisode(story.quote);
+  if(story.story_id===taiwan1895Id)return taiwan1895Episode(story.quote);
+  if(story.story_id===dengShichangId)return dengShichangEpisode(story.quote);
+  if(story.story_id===wuXunId)return wuXunEpisode(story.quote);
+  if(story.story_id===weiYuanId)return weiYuanEpisode(story.quote);
+  if(story.story_id===zhenjiangRefugeesId)return zhenjiangRefugeesEpisode();
+  if(story.story_id===caoXueqinId)return caoXueqinEpisode(story.quote);
+  if(story.story_id===nalanLushiId)return nalanLushiEpisode(story.quote);
+  if(story.story_id===zhangHuangyanId)return zhangHuangyanEpisode();
+  if(story.story_id===liuRushiId)return liuRushiEpisode(story.quote);
+  if(story.story_id===huangZongxiId)return huangZongxiEpisode(story.quote);
+  if(story.story_id===zeelandiaId)return zeelandiaEpisode();
   if(story.story_id===daiMingshiId)return daiMingshiEpisode(story.quote);
   if(story.story_id===guanChenId)return guanChenEpisode(story.quote);
   if(story.story_id===linJueminId)return linJueminEpisode(story.quote);
@@ -618,6 +690,38 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [luXiangshengId]:luXiangshengTitle,
         [wuYouxingId]:wuYouxingTitle,
         [chongzhenId]:chongzhenTitle,
+        [yangzhouId]:yangzhouTitle,
+        [jiadingId]:jiadingTitle,
+        [guYanwuId]:guYanwuTitle,
+        [xiaWanchunId]:xiaWanchunTitle,
+        [liDingguoId]:liDingguoTitle,
+        [zeelandiaId]:zeelandiaTitle,
+        [huangZongxiId]:huangZongxiTitle,
+        [chenYunId]:chenYunTitle,
+        [xieQinggaoId]:xieQinggaoTitle,
+        [linZexuId]:linZexuTitle,
+        [zhenjiangRefugeesId]:zhenjiangRefugeesTitle,
+        [weiYuanId]:weiYuanTitle,
+        [wuXunId]:wuXunTitle,
+        [yuanmingyuanId]:yuanmingyuanTitle,
+        [shiDakaiId]:shiDakaiTitle,
+        [guoSongtaoId]:guoSongtaoTitle,
+        [zuogongWillowId]:zuogongWillowTitle,
+        [westernCampaignId]:westernCampaignTitle,
+        [ironTearsId]:ironTearsTitle,
+        [chineseExclusionId]:chineseExclusionTitle,
+        [zhennanId]:zhennanTitle,
+        [zuoBaoguiId]:zuoBaoguiTitle,
+        [dengShichangId]:dengShichangTitle,
+        [taiwan1895Id]:taiwan1895Title,
+        [zhangJianId]:zhangJianTitle,
+        [liugongdaoId]:liugongdaoTitle,
+        [tanSitongId]:tanSitongTitle,
+        [guangxuId]:guangxuTitle,
+        [zhanTianyouId]:zhanTianyouTitle,
+        [qiuJinId]:qiuJinTitle,
+        [qiaopiId]:qiaopiTitle,
+        [wuLiandeId]:wuLiandeTitle,
         [abingId]:abingTitle,
         [qianXuesenId]:qianXuesenTitle,
         [tombKeepersId]:tombKeepersTitle,
@@ -643,6 +747,10 @@ export function buildSeries(definition,stops,scenes,catalog,voice,{episodes=true
         [nanRendongId]:nanRendongTitle,
         [huangXuhuaId]:huangXuhuaTitle,
         [kaishanIslandId]:kaishanIslandTitle,
+        [caoXueqinId]:caoXueqinTitle,
+        [nalanLushiId]:nalanLushiTitle,
+        [zhangHuangyanId]:zhangHuangyanTitle,
+        [liuRushiId]:liuRushiTitle,
         [baziId]:baziTitle,
         [huangzhouId]:huangzhouTitle,
         [wangFuId]:wangFuTitle,

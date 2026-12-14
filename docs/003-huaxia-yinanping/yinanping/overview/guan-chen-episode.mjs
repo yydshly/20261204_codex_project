@@ -102,7 +102,7 @@ function frame({phase="action",heading,when,area,lead,spoken,caption=qingNote,
   };
 }
 
-export function guanChenEpisode(quote) {
+export function guanChenEpisode(quote,{chronological=true}={}) {
   return [
     frame({
       phase:"opening",heading:"从广州沿珠江出海，先经过虎门",
@@ -323,7 +323,9 @@ export function guanChenEpisode(quote) {
       spoken:[
         words("战事仍沿长江往上游走。吴淞失守后，英军攻下镇江。八月二十九日，清廷与英国在南京签约，割让香港岛，答应赔款、开放五处通商口岸。","resolution"),
         words("《清史稿》记，后来关天培有了专祠，陈化成在吴淞和故乡也有祠。沙角还有乡亲合葬守军的节兵义坟。","memory"),
-        words("时间继续往后，地图回到广州和香港。那里后来有一个从香港赴广州的年轻人。登程以前，他先给家里写了信。"),
+        words(chronological
+          ? "下一篇把时间拨回英军溯江的那年夏天，沿长江再到镇江。法芝瑞就在那座城里，他写下了一家人怎么离家，船又是怎么在大水里找路的。"
+          : "时间继续往后，地图回到广州和香港。那里后来有一个从香港赴广州的年轻人。登程以前，他先给家里写了信。"),
       ],
       actions:[
         label(["wusong","zhenjiang","nanjing"]),
@@ -334,14 +336,22 @@ export function guanChenEpisode(quote) {
         focus("wusong","wusong-shrine-memory","stele","吴淞 · 陈化成祠","守台、战后收殓与立祠分别见史传",at("陈化成在吴淞和故乡也有祠",26600),"civilian"),
         steer("由吴淞沿海岸往南，回到沙角留下的守军墓。",[114.02,22.75,3.16],at("沙角还有乡亲合葬守军",31000)),
         focus("baicaoshan","humen-graves-memory","stele","沙角 · 节兵义坟","当地乡亲收拢守军遗骨后合葬",at("沙角还有乡亲合葬守军",31000),"civilian"),
+        ...(chronological ? [
+          steer("沿长江回到镇江，接城中人的记述。",[119.65,31.9,3.16],at("沿长江再到镇江",41600)),
+          clear(at("沿长江再到镇江",41600)),
+          focus("zhenjiang","next-zhenjiang-refugees","person","镇江 · 下一篇，举家逃难","法芝瑞记家人出城与村民为船指路",at("法芝瑞就在那座城里",43100),"civilian"),
+          {...label(["wusong","zhenjiang"]),...at("沿长江再到镇江",41600)},
+        ] : [
         steer("沿东南海岸向南，回到珠江口的广州和香港。",[114.02,22.75,3.16],at("地图回到广州和香港",41600)),
         clear(at("地图回到广州和香港",41600)),
         focus("hongkong","treaty-hongkong-island","book","香港岛 · 《南京条约》所涉","同珠江口、虎门分开标记",at("地图回到广州和香港",41600)),
         {...label(["guangzhou","hongkong"]),...at("地图回到广州和香港",41600)},
+        ]),
       ],
       people:[guan,chen],sources:[accounts,graves,gravesList,treaty],
       relatedStories:[{id:"emotion-exp-lin-zexu",label:"同一战事 · 林则徐与虎门销烟"},
-        {id:"emotion-hero-lin-juemin",label:"接续故事 · 林觉民和《与妻书》"}],
+        chronological ? {id:"civilian-late-zhenjiang-1842",label:"接续故事 · 镇江人举家逃难"} :
+          {id:"emotion-hero-lin-juemin",label:"接续故事 · 林觉民和《与妻书》"}],
     }),
   ];
 }

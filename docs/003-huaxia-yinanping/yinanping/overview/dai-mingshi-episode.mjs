@@ -238,7 +238,7 @@ export function daiMingshiEpisode(quote) {
       spoken:[
         words("官府曾下令查毁书版和印本。还有一些旧刻、抄本和宗谱把文章留了下来。道光年间，桐城人戴钧衡找到吴氏、许氏所藏的本子，又拿旧刻对照，重新编成一部集子。","memory"),
         words("看书影，这是后来印的《戴南山集》，中国国家图书馆留有扫描。它让我们看见，眼前这一册书经过了别人的保存和重编。方苞惦念的那一叠手稿，最终去向仍没有确切记载。"),
-        words("写到这里，清初的旧书案告一段落。沿时间线往后一百多年，镜头会移到珠江口和吴淞，同样从地方上那些亲历者的去向讲起。"),
+        words("写到这里，清初的旧书案告一段落。戴名世没能看到后人为他重编文集。散出去的抄本，后来还有人愿意找，愿意读。"),
       ],
       actions:[
         label(["tongcheng"]),
@@ -248,7 +248,8 @@ export function daiMingshiEpisode(quote) {
         {...scheme(3,"tongcheng",copyHistory,at("看书影",24700)),beat:"dai-surviving-edition"},
       ],
       relatedStories:[{id:"emotion-v4-huang-zongxi",label:"延伸 · 也在记录明清易代的黄宗羲"},
-        {id:"emotion-hero-guan-chen",label:"下一篇 · 关天培与陈化成"}],
+        {id:"emotion-v4-cao-xueqin",label:"沿时间线 · 曹雪芹与《红楼梦》"},
+        {id:"emotion-hero-guan-chen",label:"全史概览接读 · 关天培与陈化成"}],
       people:[person("戴钧衡","道光年间的桐城编书人","寻找吴氏与许氏藏本，同早期刻本互校，重新编集。")],
       sources:[editions,rediscovery,family,
         ["中国国家图书馆藏《戴南山集》民国印本","https://commons.wikimedia.org/wiki/File:NLC416-14jh001744-65361_戴南山集.pdf"]],

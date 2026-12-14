@@ -232,11 +232,12 @@ export function jiangyinEpisode(quote) {
       lead:"招回流亡者、安葬遗骨、把记载传下去，分别是不同人接着做的事。",
       mapPlaces:[oldCity,burial,school],
       relatedStories:[{id:"emotion-ed-jiading-1645",label:"同年 · 嘉定居民的遭遇"},
-        {id:"emotion-v4-dai-mingshi",label:"下一篇 · 戴名世与《南山集》"}],
+        {id:"emotion-fl-gu-yanwu",label:"同年 · 顾炎武与王氏避兵"},
+        {id:"emotion-v4-dai-mingshi",label:"后来 · 戴名世与《南山集》"}],
       spoken:[
         words("《江阴县志》记城破后，新任县丞卞化龙招集流亡者，收葬城里城外的遗骸。随后，还有僧人印白把未葬的遗骨收在祝塘。这里照县志写作印白。两种记载没有交代他与印月的关系。","memory"),
         words("多年以后，江阴知县沈清世请把阎应元列进悯忠寺的祭祀。地方志和不同传本继续写这座城，里面既有守城首领，也有分粮、渡江和收葬的人。"),
-        words("明末的事留下了许多写法。下一篇把地图移到安徽桐城，看戴名世怎样搜集旧事，以及为什么一本书会牵连到刻书和作序的人。"),
+        words("江阴的旧事留下了县志和守城记。换到长江下游的其他地方，有人把家里的遭际写进书信，也有人把散落的旧闻编成书。接下来再看，这些事是怎么留下来的。"),
       ],
       actions:[
         label(["jiangyin","zhutang"]),
