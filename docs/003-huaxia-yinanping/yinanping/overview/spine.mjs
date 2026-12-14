@@ -105,6 +105,16 @@ function split(library) {
   return {groups,forStory};
 }
 
+const followupsByStory = {
+  [luoyangId]:[liYuId],[yangYeId]:[chanzhouId],[fanEstateId]:[zhengXiaId],
+  [wenTianxiangId]:[huangDaopoId],[zhangGuimeiId]:[yingxiuId,huangDanianId],
+};
+
+export function spineEpisodeIds() {
+  return [...Object.values(moments).map(moment=>moment.story),zongZeId,diaoyuId,fangXiaoruId,
+    ...Object.values(followupsByStory).flat()];
+}
+
 export function buildSpine(library) {
   const {groups,forStory}=split(library);
   const units=[],frames=[];
@@ -199,9 +209,7 @@ export function buildSpine(library) {
         group.story===dengJiaxianId ? dengJiaxianEpisode(feature.story.quote,{chronological:false}).at(-1) : suiyangGuide?.at(-1) ?? chronologicalEnd;
       group.handoff=add({key:group.id+"-link",kind:"handoff",chapter,group,dots:pins},bigan?[biganHandoff()]:fullEpisode?[guideEnd]:hexi?
         hexiHandoff({...handoff,memory:undefined,mapGuide:undefined,physical_map:false},feature.frames[0].shot.scene):[handoff]);
-      const nextStories={
-        [luoyangId]:[liYuId],[yangYeId]:[chanzhouId],[fanEstateId]:[zhengXiaId],[wenTianxiangId]:[huangDaopoId],[zhangGuimeiId]:[yingxiuId,huangDanianId],
-      }[group.story] || [];
+      const nextStories=followupsByStory[group.story] || [];
       for(const nextStory of nextStories){
         const followup=library.byStory.get(nextStory);
         const shots=nextStory===zhengXiaId ? zhengXiaEpisode() :
