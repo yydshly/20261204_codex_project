@@ -24,6 +24,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     flWillowPrint: ["甘肃省档案馆 · 影印《点石斋画报·甘棠遗泽》", "https://www.cngsda.net/shjj/3686.jhtml"],
     flWillowSurvey: ["国家林草局 · 泾川县为左公柳等古树普查挂牌", "https://www.forestry.gov.cn/c/www/dfdt/590638.jhtml"],
     flWomenDiary: ["周保中1938年11月4日日记 · 河海大学乌斯浑河专题引文", "https://www.hhu.edu.cn/2021/1125/c13914a231773/page.htm"],
+    flWomenSite: ["哈尔滨工程大学 · 林口县刁翎镇三家子村西北八女投江遗址纪念馆", "https://jiwei.hrbeu.edu.cn/4700/list.htm"],
     flWomenMuseum: ["纪念馆陈列及林口县访谈 · 《人民日报》实地采访", "https://paper.people.com.cn/rmrb/pad/content/202507/20/content_30088872.html"],
     flWomenSurvey: ["纪录片《胜利》撰稿人实地采访及1982年调查记载", "https://omeka.minjian-danganguan.org/files/original/c636ec00ad151125c9a178ff35bdbc3f798fdce8.pdf#page=37"],
     flWomenMonument: ["黑龙江省外办图册 · 牡丹江群雕和八女投江纪念馆", "https://fao.hlj.gov.cn/fao/c111834/202206/30672974/files/206c9110bd75c8a2e771b5434ffd70e9.pdf#page=7"],
@@ -36,7 +37,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     flConfuciusChronology: ["《孔子故里库》· 周游列国，山东省情资料库", "https://shandong-chorography.org/database/a/section/71/article/26/"],
     flConfuciusQufu: ["联合国教科文组织 · 曲阜孔庙、孔林和孔府的保护档案", "https://whc.unesco.org/document/162555#page=10"],
     flZhaojunHan: ["《汉书》卷九四下 · 匈奴传下", "https://zh.wikisource.org/zh-hans/漢書/卷094下"],
-    flZhaojunLaterHan: ["《后汉书·南匈奴列传》· 昭君请行与上书求归", "https://www.qj.hk/mobile/jingdian/book/57/2432.html"],
+    flZhaojunLaterHan: ["《后汉书·南匈奴列传》· 昭君请行与上书求归（日本国立公文书馆藏本影印）", "https://upload.wikimedia.org/wikipedia/commons/6/61/NAJDA-279-0077_後漢書29.pdf#page=32"],
     flZhaojunPoem: ["杜甫《咏怀古迹五首》其三", "https://zh.wikisource.org/zh-hans/詠懷古跡五首"],
     flZhaojunAnecdote: ["《西京杂记》卷二 · 宫人画像故事", "https://www.shidianguji.com/zh/book/NGJ892412000001023165498/chapter/1lvsf53ehymnm"],
     flZhaojunMuseum: ["昭君博物院展陈及青冢 · 《内蒙古日报》实地采访", "https://szb.northnews.cn/nmgrb/html/2025-05/13/content_51873_256956.htm"],
@@ -227,7 +228,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     {
       id: "emotion-fl-eight-women", era: "republic", year: 1938, date: "1938年10月 · 乌斯浑河畔抗联八名女战士殉难", guard: false,
       title: "战报只有几行，后来人把八个名字一个个找回来",
-      brief: "冷云等八名女战士在乌斯浑河畔牺牲。周保中在日记留下当月战报，后来地方研究者逐个追索她们的姓名和来处。",
+      brief: "冷云等八名女战士在乌斯浑河畔牺牲。周保中在11月4日的日记里记下战报，后来地方研究者逐个追索她们的姓名和来处。",
       people: ["冷云", "杨贵珍", "胡秀芝", "安顺福", "李凤善", "郭桂琴", "黄桂清", "王惠民", "周保中"], places: ["乌斯浑河", "三家子一带", "林口", "牡丹江"], viewpoints: ["战前做被服和团务的女战士", "归队后报告的人", "到旧地调查的人"],
       sections: [
         { title: "在到达河边以前，她们各有分工", text: "1938年，日伪军不断围攻东北抗日联军，抗联第五军的远征队伍要在行进中保持给养，也常有伤亡。到秋天，原来人数更多的妇女团只余下很少的成员。冷云负责妇女团的政治工作，杨贵珍、胡秀芝任班长，安顺福办过被服厂。军服、伤员和照料同伴都得有人承当。这些事让今天还能看见八人平日为部队做什么，也看见她们如何与其他战士一起生活。", sources: ["flWomenSurvey", "flWomenMuseum"] },
@@ -237,7 +238,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "周保中日记、地方调查及林口碑记", text: "战时日记是早期记载。八人名单与出生资料另由地方调查及纪念馆补全，日记转录中的人名存在异文。", sources: ["flWomenDiary", "flWomenSurvey", "flWomenMuseum"] },
       emotion: {
         protagonists: [{ name: "冷云", role: "士卒", gender: "female", group: "民国" }, { name: "胡秀芝", role: "士卒", gender: "female", group: "民国" }, { name: "安顺福", role: "士卒", gender: "female", group: "朝鲜族" }],
-        visit: [{ name: "林口乌斯浑河一带", coords: [130.269, 45.279], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "flWomenSurvey" }],
+        visit: [{ name: "林口乌斯浑河一带", coords: [129.815, 45.832], note: "刁翎镇三家子村西北，八女投江遗址附近河段，区域约位。", source: "flWomenSite" }],
         tones: ["grief", "admiration", "anger"], motifs: ["last-stand", "ordinary-courage"], question: "隔着一份匆忙写下的战报，怎样才能重新认识这八个人？", stakes: "她们同受围攻的部队一道撤离，八个人没有走出战场。", value: "同袍情分在平日照料和危急时承担中形成。纪念也能从认真辨明每个人的姓名做起。", memory: "地方调查、纪念碑、群雕及展厅帮助八名战士的姓名与各自经历一同保存。", debate: "日记记录转来的战报，人物全表与具体经历需参照后来的访谈和档案。", quote: { text: "乌斯浑河畔牡丹江岸，将来应有烈女标芳。", by: "周保中1938年11月4日日记，按河海大学转载标点", source: "flWomenDiary" },
         legacy: { impact: "八人的事迹被军中记下，女战士在抗联中的行动和日常分工也进入后来的东北抗战记忆。", appraisal: "周保中在战时便写下应当纪念她们。后来的陈列将感念落实到各人的姓名及军中岗位。", actions: "林口地方史工作者和东北烈士纪念馆找访旧地，林口建碑。牡丹江后来塑群像、设纪念馆、展出日记复制件。", sources: ["flWomenDiary", "flWomenSurvey", "flWomenMuseum", "flWomenMonument"] },
         echoes: ["emotion-fl-jizhong-tunnels", "emotion-fl-yu-jie"], keywords: ["东北抗联", "八女投江", "冷云", "安顺福", "乌斯浑河", "周保中日记"] },
@@ -256,7 +257,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "冉庄保护名录、受访家庭与导演回忆", text: "遗址保护记录、家属记忆和影片分属不同材料。导演回忆提供了银幕情节取材于多村的线索。", sources: ["flTunnelsHeritage", "flTunnelsFamily", "flTunnelsFilm"] },
       emotion: {
         protagonists: [{ name: "冉庄民兵", role: "士卒", gender: "unknown", group: "民国" }, { name: "冉庄村民", role: "农民", gender: "unknown", group: "民国" }],
-        visit: [{ name: "冉庄地道战遗址一带", coords: [115.368, 38.711], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "flTunnelsHeritage" }],
+        visit: [{ name: "冉庄地道战遗址一带", coords: [115.366, 38.671], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "flTunnelsHeritage" }],
         tones: ["grief", "admiration", "relief"], motifs: ["home-and-country", "ordinary-courage"], question: "战事没有离开村子时，一户人和一村人怎样彼此照应？", stakes: "乡亲要在躲避扫荡、种地和给守村民兵提供日常照料之间安顿一家人的生活。", value: "村民一起面对迫近家门的威胁。记住村子，也要记住烈士家里有人曾等他归来。", memory: "民兵留下的物件、纪念馆讲解、亲属口述与群体性的电影记忆并存。", debate: "银幕角色由多个村庄的材料改编，具体家史据受访者各自的叙述来读。", quote: { text: "英勇杀敌　战斗模范", by: "清苑县人民武装委员会授冉庄民兵锦旗，据纪念馆采访记述", source: "flTunnelsInterview" },
         legacy: { impact: "冉庄民兵与各户居民的战时经历，经遗址和家属讲述成为冀中抗战的地方记忆。", appraisal: "乡亲向记者讲起自己家里等人回来的事。任旭东则把生活在平原村庄的农民和民兵写入了电影。", actions: "国务院公布保护冉庄遗址。摄制组访问农民与参战者，村中老民兵和家属后来也向来访者讲述当地人的遭遇。", sources: ["flTunnelsHeritage", "flTunnelsFilm", "flTunnelsFamily"] },
         echoes: ["emotion-fl-eight-women", "emotion-fl-yu-jie"], keywords: ["冀中平原", "冉庄", "高平村", "民兵", "家属口述", "地道战", "国保遗址"] },

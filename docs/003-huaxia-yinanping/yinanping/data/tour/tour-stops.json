@@ -4658,7 +4658,7 @@
     "map_id": "republic-formed",
     "map_year": 1912,
     "year": 1927,
-    "date": "1927年6月2日 · 旧历五月初二，北京颐和园",
+    "date": "1927年6月2日 · 旧历五月初三，北京颐和园",
     "approximate": false,
     "intro": "1927年，北京颐和园：王国维留下遗书后在昆明湖自沉",
     "event_place": {
@@ -4818,15 +4818,15 @@
     "year": 1937,
     "date": "1937年 · 川军出川及送别的后世复原",
     "approximate": false,
-    "intro": "1937年，安县：王建堂随川军出川抗战",
+    "intro": "1937年，安县旧县城（今安昌）：王建堂收到父亲赠旗",
     "event_place": {
-      "name": "安县",
+      "name": "安县旧县城（今安昌）",
       "coords": [
-        104.566,
-        31.534
+        104.41,
+        31.64
       ],
       "precision": "city",
-      "basis": "新华社 · 建川博物馆的川军抗战展及王者成送旗记载（emHorSichuan）。以篇目对应地点的现有坐标定位。",
+      "basis": "据四川省地方志工作办公室刊载的王氏家属记述（emHorSichuanClone），送别会在安县大安游艺场。此处取旧县城安昌一带，非会场精确坐标。",
       "off_map": false
     },
     "stop": false,
@@ -4868,11 +4868,11 @@
     "event_place": {
       "name": "上海四行仓库",
       "coords": [
-        121.473,
-        31.243
+        121.467,
+        31.242
       ],
       "precision": "site",
-      "basis": "上海市政府 · 四行仓库抗战纪念馆、遗址与纪念广场（mSihangMemory）。以篇目对应地点的现有坐标定位。",
+      "basis": "上海市政府 · 四行仓库抗战纪念馆、遗址与纪念广场（mSihangMemory）；按 OpenStreetMap 光复路仓库现址定位。",
       "off_map": false
     },
     "stop": true,
@@ -4938,11 +4938,11 @@
     "event_place": {
       "name": "乌斯浑河",
       "coords": [
-        130.269,
-        45.279
+        129.815,
+        45.832
       ],
       "precision": "region",
-      "basis": "周保中1938年11月4日日记 · 河海大学乌斯浑河专题引文（flWomenDiary）。以篇目对应地点的现有坐标定位。",
+      "basis": "林口县刁翎镇三家子村西北河段约位（flWomenSite），参照《乌斯浑河纪事》（flWomenDiary）。今水系参照 OpenFreeMap / © OpenStreetMap 贡献者，非精确渡口。",
       "off_map": false
     },
     "stop": false,
@@ -5249,11 +5249,11 @@
     "event_place": {
       "name": "冉庄",
       "coords": [
-        115.368,
-        38.711
+        115.366,
+        38.671
       ],
       "precision": "site",
-      "basis": "河北省文物局 · 冉庄地道战遗址的年代和国保记录（flTunnelsHeritage）。以篇目对应地点的现有坐标定位。",
+      "basis": "河北省文物局 · 冉庄地道战遗址的年代和国保记录（flTunnelsHeritage）。以冉庄村与纪念馆所在区域定位。",
       "off_map": false
     },
     "stop": false,
@@ -5342,11 +5342,11 @@
     "event_place": {
       "name": "昆明至公堂",
       "coords": [
-        102.706,
-        25.06
+        102.7021,
+        25.0565
       ],
       "precision": "site",
-      "basis": "云南大学 · 至公堂讲演采访与《学生报》刊行记录（v4WenSpeak）。以篇目对应地点的现有坐标定位。",
+      "basis": "云南大学 · 至公堂讲演采访与《学生报》刊行记录（v4WenSpeak）。以东陆校区贡院至公堂位置参照。",
       "off_map": false
     },
     "stop": false,
@@ -5365,11 +5365,11 @@
     "event_place": {
       "name": "文水云周西村",
       "coords": [
-        112.137,
-        37.468
+        112.1946,
+        37.3966
       ],
-      "precision": "site",
-      "basis": "《吕梁市人民政府公报》· 刘胡兰就义处保护范围（v4HuLanSite）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "《吕梁市人民政府公报》· 刘胡兰就义处保护范围（v4HuLanSite）。村点取 OpenStreetMap 节点 14209396548。",
       "off_map": false
     },
     "stop": false,
@@ -5388,11 +5388,11 @@
     "event_place": {
       "name": "赣榆一带",
       "coords": [
-        118.909,
-        34.856
+        118.98785,
+        34.88448
       ],
       "precision": "region",
-      "basis": "中国国家博物馆藏 · 董力生推过的独轮车（folkCartMuseum）。以篇目对应地点的现有坐标定位。",
+      "basis": "赣榆区人民政府 · 中青墩村故居和支前纪念馆（folkCartLocal）。取 OpenStreetMap 董青墩聚落点约位。",
       "off_map": false
     },
     "stop": false,
@@ -5411,11 +5411,11 @@
     "event_place": {
       "name": "歌乐山电台岚垭",
       "coords": [
-        106.426,
-        29.58
+        106.419,
+        29.582
       ],
-      "precision": "site",
-      "basis": "重庆市档案馆 · 江竹筠学籍及革命经历（v4JiangArchive）。以篇目对应地点的现有坐标定位。",
+      "precision": "region",
+      "basis": "检察机关 · 电台岚垭烈士殉难处与旧址保护（v4JiangPlace）。用歌乐山区域作约位。",
       "off_map": false
     },
     "stop": false,

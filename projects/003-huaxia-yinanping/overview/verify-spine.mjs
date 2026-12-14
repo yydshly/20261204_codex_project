@@ -42,7 +42,7 @@ import {palaceRelicsId} from "../../../docs/003-huaxia-yinanping/yinanping/overv
 import {liandaId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lianda-episode.mjs";
 import {lisbonMaruId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/lisbon-maru-episode.mjs";
 import {dachenId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/dachen-episode.mjs";
-import {dengJiaxianId,dengJiaxianEpisode} from "../../../docs/003-huaxia-yinanping/yinanping/overview/deng-jiaxian-episode.mjs";
+import {dengJiaxianId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/deng-jiaxian-episode.mjs";
 import {veteransReturnId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/veterans-return-episode.mjs";
 import {zhangGuimeiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zhang-guimei-episode.mjs";
 import {yingxiuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yingxiu-episode.mjs";
@@ -50,6 +50,15 @@ import {huangDanianId} from "../../../docs/003-huaxia-yinanping/yinanping/overvi
 import {jingkangId,jingkangTitle} from "../../../docs/003-huaxia-yinanping/yinanping/overview/jingkang-episode.mjs";
 import {liuYuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/liu-yu-episode.mjs";
 import {zuTiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/zu-ti-episode.mjs";
+import {jiKangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/ji-kang-episode.mjs";
+import {gengGongId,fanQiangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/geng-gong-episode.mjs";
+import {banChaoId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/ban-chao-episode.mjs";
+import {baoChuId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/bao-chu-episode.mjs";
+import {guoZhouId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/guo-jia-zhou-yu-episode.mjs";
+import {caiYanId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/cai-yan-episode.mjs";
+import {jianglingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/jiangling-episode.mjs";
+import {caoZhiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/cao-zhi-episode.mjs";
+import {wuzhangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/wuzhangyuan-episode.mjs";
 import {yuGunId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/yu-gun-episode.mjs";
 import {liuKunId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/liu-kun-episode.mjs";
 import {feishuiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/feishui-episode.mjs";
@@ -58,8 +67,7 @@ import {tanId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/tan-d
 import {mulanId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/mulan-episode.mjs";
 import {jiangWeiId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/jiang-wei-episode.mjs";
 import {shuSuccessorsId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/shu-successors-episode.mjs";
-import {jiKangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/ji-kang-episode.mjs";
-import {gengGongId,fanQiangId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/geng-gong-episode.mjs";
+import {caoMaoId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/cao-mao-episode.mjs";
 import {suWuLiLingId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/su-wu-li-ling-episode.mjs";
 import {qinLetterId} from "../../../docs/003-huaxia-yinanping/yinanping/overview/qin-letter-episode.mjs";
 import {peoplePlacements} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-people.mjs";
@@ -82,7 +90,10 @@ const audio=voiceTiming(manifest,"spine-voice");
 const episodeAudio=voiceTiming(json("overview/episode-voice/manifest.json"),"episode-voice");
 const filenames=manifest.tracks.map(track=>track.file);
 for (const item of materials) {
-  const matches=({shot})=>materialFor(shot)?.beat===item.beat;
+  const matches=({shot})=>{
+    const card=materialFor(shot);
+    return card?.beat===item.beat && card.place===item.place;
+  };
   const overviewFrame=spine.frames.find(matches);
   const frame=overviewFrame ?? library.frames.find(matches);
   assert(frame,item.title);
@@ -104,6 +115,1993 @@ for(const [,path] of load("tour.html").matchAll(/<script defer src="(\.\.\/geogr
   runInNewContext(load(path),scope,{filename:path});
 }
 const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>section.cues).map(cue=>[cue.id,cue]));
+{
+  const id="civilian-republic-nanjing-evidence-album";
+  const before=library.byStory.get("guard-modern-sihang").frames.at(-1);
+  const frames=library.byStory.get(id).frames;
+  const [intro,studio,hide,find,submit,trial,life,reunion,end]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-exp-wang-mingzhang");
+  assert.equal(end.relatedStories[0].id,library.nextStory.get(id).story_id);
+  assert.deepEqual(intro.scene.places.nanjing.coords,before.shot.scene.places.nanjing.coords);
+  const last=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  assert.equal(last.start+last.length,episodeAudio.shots.get(voiceKey(id,0)).start);
+  const routes=shot=>shot.actions.filter(a=>a.type==="route").flatMap(a=>a.paths);
+  const states=shot=>shot.actions.filter(a=>a.type==="album-visual").map(a=>a.state);
+  assert.deepEqual(routes(intro),[["shanghai","nanjing"]]);
+  assert.deepEqual(routes(hide),[["studio","temple"]]);
+  assert.deepEqual(routes(find),[]);
+  assert.deepEqual(routes(end),[["nanjing","teng"]]);
+  assert.deepEqual(states(studio),["film","rolls","prints","cover"]);
+  assert.deepEqual(states(find),["found","gap","hide","case"]);
+  assert.equal(materialFor(submit).beat,"nanjing-petition");
+  assert.deepEqual(states(trial),["forward","dossier","trial","verdict"]);
+  assert.deepEqual(life.lensPlaces,["archive","datian"]);
+  assert.deepEqual(reunion.lensPlaces,["memorial","archive"]);
+  const stage={window:{}};
+  runInNewContext(load("tour-album-stage.js"),stage);
+  for(const {shot,order} of frames){
+    const speech=episodeAudio.shots.get(voiceKey(id,order)).cues;
+    assert.deepEqual(speech.map(({text})=>text),shot.spoken.map(({text})=>text));
+    for(const action of shot.actions){
+      if(action.cue)assert(speech.some(c=>c.text.includes(action.cue)),action.cue);
+      if(action.type==="album-visual")assert(stage.window.tourAlbumStage.cards[action.state],action.state);
+      if(action.type==="character"){
+        assert(shot.characterArt.roles.includes(action.role));
+        assert(action.detail.length<=7,action.detail);
+      }
+    }
+  }
+}
+{
+  const id="emotion-exp-wang-mingzhang";
+  const before=library.byStory.get("civilian-republic-nanjing-evidence-album").frames.at(-1);
+  const {frames,story}=library.byStory.get(id);
+  const [intro,north,recall,train,wires,aid,breach,rescue,home,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.deepEqual(intro.scene.places.teng.coords,before.shot.scene.places.teng.coords);
+  assert.equal(end.relatedStories[0].id,"emotion-fl-eight-women");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.deepEqual(intro.cityPlan.map(line=>line.part),["jinpu","longhai"]);
+  const routes=shot=>shot.actions.filter(a=>a.type==="route").flatMap(a=>a.paths);
+  const states=shot=>shot.actions.filter(a=>a.type==="tengxian-visual").map(a=>a.state);
+  assert.deepEqual(routes(north),[["yan","zou"],["zou","jie"],["zou","bend","east"]]);
+  assert.deepEqual(routes(recall),[["sha","teng"]]);
+  assert.deepEqual(routes(train),[["lin","guan","teng"]]);
+  assert.deepEqual(routes(wires),Array(3).fill(["teng","lin"]));
+  assert.deepEqual(states(wires),["sheet","wire1","wire2","wire3","resolve"]);
+  assert.equal(materialFor(wires).beat,"teng-telegrams");
+  assert.equal(wires.spoken.find(c=>c.kind==="quote").text,story.quote.text);
+  assert.equal(wires.actions.find(a=>a.state==="wire2").text,story.quote.text);
+  assert.deepEqual(states(aid),["advance","gather","blocked","held"]);
+  // Neither the exact point of relief being stopped nor an arrival at the station is documented.
+  assert.deepEqual(routes(aid),[]);
+  assert.deepEqual(routes(breach),[]);
+  assert.deepEqual(states(rescue),["homes","brothers","survivor","recover"]);
+  assert.deepEqual(routes(home),[["teng","wuhan"],["wuhan","xindu"]]);
+  const stage={window:{}};
+  runInNewContext(load("tour-tengxian-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>states(shot)),Object.keys(stage.window.tourTengxianStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flat()])assert(shot.scene.places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(shot.scene.places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+{
+  const id="emotion-fl-eight-women";
+  const before=library.byStory.get("emotion-exp-wang-mingzhang").frames.at(-1);
+  const {frames,story}=library.byStory.get(id);
+  const [entry,route,first,second,crossing,cover,film,visits,memory,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(end.relatedStories[0].id,"emotion-hero-chen-huaimin");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=entry.scene.places;
+  assert.deepEqual(places.river.coords,before.shot.scene.places.river.coords);
+  assert.deepEqual(places.river.coords,story.event_place.coords);
+  assert.deepEqual(places.river.coords,catalog[id].visit[0].coords);
+  assert(places.river.coords[0]<places.village.coords[0]&&places.river.coords[1]>places.village.coords[1]);
+  const [tributary,main]=crossing.cityPlan;
+  assert.deepEqual(tributary.outline.at(-1),places.join.coords);
+  assert(main.outline.some(point=>point===places.join.coords));
+  assert(tributary.outline.includes(places.river.coords));
+  assert.equal(entry.spoken.find(c=>c.kind==="quote").text,story.quote.text);
+  assert.equal(entry.actions.find(a=>a.state==="entry").text,story.quote.text);
+  const routes=shot=>shot.actions.filter(a=>a.type==="route").flatMap(a=>a.paths);
+  assert.deepEqual(routes(route),[["linkou","river"],["hailin","river"]]);
+  // Only the separate schematic depicts the crossing plan and the retreat.
+  assert.deepEqual(routes(crossing),[]);
+  assert.deepEqual(routes(cover),[]);
+  assert.deepEqual(routes(memory),[["river","city"]]);
+  assert.deepEqual(routes(end),[["river","wuhan"]]);
+  const stage={window:{}};
+  runInNewContext(load("tour-eight-women-stage.js"),stage);
+  const {cards,members}=stage.window.tourEightWomenStage;
+  const names=["冷云","胡秀芝","杨贵珍","安顺福","郭桂琴","黄桂清","李凤善","王惠民"];
+  const cast=[first,second].flatMap(shot=>shot.actions.filter(a=>a.type==="character"));
+  assert.deepEqual(cast.map(a=>a.name),names);
+  assert.deepEqual(Array.from(members,([key,name])=>name),names);
+  for(const [state,name] of members){
+    const shot=[first,second].find(shot=>shot.actions.some(a=>a.state===state&&a.cue===name));
+    assert(shot,name);
+    assert.equal(materialFor(shot).beat,"wusihun-names");
+  }
+  const states=shot=>shot.actions.filter(a=>a.type==="eight-women-visual").map(a=>a.state);
+  assert.deepEqual(states(cover),["bank","withdraw","chase","cover","escape","rescue","stranded","silence","remember"]);
+  assert.deepEqual(states(film),["film","fiction","gallery","research"]);
+  assert.deepEqual(states(visits),["report","found","known","brother","father","daughter"]);
+  assert.deepEqual(new Set(frames.flatMap(({shot})=>states(shot))),new Set(Object.keys(cards)));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flat()])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+{
+  const id="emotion-hero-chen-huaimin";
+  const before=library.byStory.get("emotion-fl-eight-women").frames.at(-1);
+  const {frames,story}=library.byStory.get(id);
+  const [opening,towns,training,family,diary,flight,dispatch,sister,letter,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,10);
+  assert.equal(before.shot.relatedStories[0].id,id);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(end.relatedStories[0].id,"emotion-sent-lu-zuofu");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=opening.scene.places;
+  assert.deepEqual(places.wuhan.coords,before.shot.scene.places.wuhan.coords);
+  const [yangtze,han]=towns.cityPlan;
+  assert(yangtze.outline.includes(han.outline.at(-1)));
+  assert(places.hankou.coords[1]>places.hanyang.coords[1]);
+  assert(places.wuchang.coords[0]>places.hankou.coords[0]);
+  const visual=shot=>shot.actions.filter(a=>a.type==="chen-huaimin-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  for(const shot of [opening,end])assert.equal(routes(shot)[0].riverTrack,"Yangtze");
+  assert.deepEqual(routes(flight).map(a=>a.paths[0]),[
+    ["border","wuhan"],["hankou","huanggang"],["xiaogan","huanggang"],["nanchang","huanggang"],
+  ]);
+  assert(routes(flight).every(a=>a.approximate&&a.traveler==="plane"&&a.until));
+  assert.deepEqual(routes(letter),[],"寻人地不等于战时邮路");
+  assert.deepEqual(routes(dispatch),[],"不复原陈怀民个人航迹");
+  assert.equal(diary.spoken.find(c=>c.kind==="quote").text,story.quote.text);
+  assert.equal(visual(diary).find(a=>a.state==="diary").text,story.quote.text);
+  for(const shot of [diary,letter])assert.equal(materialFor(shot).beat,"chen-pages");
+  assert.deepEqual(visual(dispatch).map(a=>a.state),["watch","dispatch","missing","record","loss","wait","tribute"]);
+  assert.deepEqual(visual(letter).map(a=>a.state),["letter","peace","refuse","paper","again","tokyo","thanks"]);
+  assert.deepEqual([training,family,sister].map(shot=>shot.actions.find(a=>a.type==="character").name),["陈天民","陈怀民","陈天乐"]);
+  const stage={window:{}};
+  runInNewContext(load("tour-chen-huaimin-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourChenHuaiminStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+{
+  const id="emotion-sent-lu-zuofu";
+  const before=library.byStory.get("emotion-hero-chen-huaimin").frames.at(-1);
+  const {frames,story}=library.byStory.get(id);
+  const [intro,port,plan,transfer,short,dock,passengers,tally,boarding,voyage,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,11);
+  assert.equal(before.shot.relatedStories[0].id,id);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(end.relatedStories[0].id,"emotion-v3-xinan-lianda");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  for(const name of ["wuhan","yichang"])assert.deepEqual(places[name].coords,before.shot.scene.places[name].coords);
+  const visual=shot=>shot.actions.filter(a=>a.type==="lu-zuofu-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  const journeys=shot=>routes(shot).map(a=>a.paths[0]);
+  assert.deepEqual(journeys(intro),[["wuhan","yichang"],["yichang","chongqing"],["wuhan","yichang"]]);
+  assert.deepEqual(journeys(transfer),[["yichang","chongqing"],["chongqing","yichang"],["yichang","chongqing"],["yichang","wan"],["wan","chongqing"]]);
+  assert.deepEqual(journeys(short),[["yichang","badong"],["badong","yichang"]]);
+  assert.deepEqual(journeys(voyage),[["yichang","wan"]],"口述不补途中停靠地");
+  assert.deepEqual([port,plan,dock,passengers,tally,boarding,end].flatMap(journeys),[]);
+  assert.equal(visual(plan).find(a=>a.state==="motto").text,story.quote.text);
+  for(const shot of [plan,transfer,short])assert.equal(materialFor(shot).beat,"minsheng-transfer");
+  assert.deepEqual(visual(dock).map(a=>a.state),["shift","open","carry","barge","alongside","lift","lights","workers"]);
+  assert.deepEqual(visual(boarding).map(a=>a.state),["trainee","steamer","tender","before","quiet"]);
+  const geo={window:{}};
+  runInNewContext(load("../geography/basemap.js"),geo);
+  const scenes=load("tour-scenes.js");
+  const routeGeometry=runInNewContext(scenes.slice(scenes.indexOf("function riverPath("),scenes.indexOf("function line(group, points"))+"\nrouteGeometry",geo);
+  const original=JSON.stringify(geo.window.GEO_BASE.rivers);
+  for(const {shot} of frames)for(const route of routes(shot)){
+    assert(route.water && route.riverTrack==="Yangtze" && route.traveler==="transport");
+    const points=routeGeometry(shot.scene,route.paths[0],route.riverTrack);
+    assert(points.length>=6,route.direction+" missing bends");
+    assert(points.slice(1).every(([x,y],i)=>Math.hypot(x-points[i][0],y-points[i][1])<.4),route.direction+" river gap");
+  }
+  assert.equal(JSON.stringify(geo.window.GEO_BASE.rivers),original);
+  const stage={window:{}};
+  runInNewContext(load("tour-lu-zuofu-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourLuZuofuStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+  const next=episodeAudio.shots.get(voiceKey(end.relatedStories[0].id,0));
+  assert.equal(next.start,previous.start+previous.length);
+}
+{
+  const id="guard-modern-taierzhuang";
+  const before=library.byStory.get(liandaId).frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,12);
+  assert.equal(library.nextStory.get(liandaId).story_id,id);
+  assert(before.shot.related.some(link=>link.id===id));
+  const [intro,hub,canal,east,,rules,bearer,win,cut,retreat,rubble,end]=frames.map(({shot})=>shot);
+  assert.equal(end.relatedStories[0].id,"emotion-ed-nanqiao-drivers");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  assert.deepEqual(places.kunming.coords,before.shot.scene.places.kunming.coords);
+  const visual=shot=>shot.actions.filter(a=>a.type==="taierzhuang-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  const journeys=shot=>routes(shot).map(a=>a.paths[0].join("/"));
+  assert.deepEqual(hub.cityPlan.map(a=>a.part),["jinpu","longhai"]);
+  assert.deepEqual(canal.cityPlan.map(a=>a.part),["jinpu","longhai","branch","canal"]);
+  assert.deepEqual(journeys(canal),["lin/zao/yi/town","town/zhao","zhao/xuzhou"]);
+  assert.deepEqual(journeys(east),["ju/linyi","lin/linyi","teng/lin/zao/yi/town"]);
+  assert.deepEqual(journeys(win),["town/yi/zao"]);
+  assert.deepEqual(journeys(cut),["teng/lin/xuzhou","huai/xuzhou"]);
+  assert.deepEqual(journeys(retreat),["xuzhou/southwest"]);
+  assert.deepEqual([intro,rules,bearer,rubble,end].flatMap(journeys),[]);
+  assert.equal(materialFor(bearer).beat,"taier-bridge");
+  assert.equal(materialFor(rubble).beat,"taier-rubble");
+  assert.equal(visual(end).at(-2).state,"lamp");
+  assert.equal(new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state))).size,68);
+  const stage={window:{}};
+  runInNewContext(load("tour-taierzhuang-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourTaierzhuangStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+{
+  const id="emotion-ed-nanqiao-drivers";
+  const before=library.byStory.get("guard-modern-taierzhuang").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,12);
+  assert.equal(library.nextStory.get("guard-modern-taierzhuang").story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,supply,call,letter,journey,road,work,nurse,bridges,loss,records,end]=frames.map(({shot})=>shot);
+  assert.equal(end.relatedStories[0].id,"emotion-hero-yang-jingyu");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  assert.deepEqual(places.xuzhou.coords,before.shot.scene.places.xuzhou.coords);
+  assert(Math.hypot(...places.kunming.coords.map((v,i)=>v-before.shot.scene.places.kunming.coords[i]))<.03,"昆明市区和上篇联大旧址相邻");
+  const visual=shot=>shot.actions.filter(a=>a.type==="nanqiao-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  const journeys=shot=>routes(shot).map(a=>a.paths[0].join("/"));
+  assert.deepEqual(journeys(supply),["yangon/mandalay/lashio","lashio/wanting/mangshi/longling/huitong/baosh/gongguo/xiaguan/lufeng/kunming"]);
+  assert.deepEqual(journeys(journey),["singapore/vietnam/kunming"]);
+  assert.deepEqual(journeys(road),["lashio/wanting/mangshi","mangshi/longling/huitong/baosh","baosh/gongguo/xiaguan/lufeng/kunming"]);
+  assert(routes(road).every(a=>a.traveler==="truck" && a.approximate));
+  for(const {shot} of frames){
+    for(const leg of routes(shot)){
+      const text=shot.spoken.map(line=>line.text).join("");
+      let index=text.indexOf(leg.cue);
+      for(const city of leg.paths[0].filter(id=>leg.via[id])){
+        const next=text.indexOf(leg.via[city]);
+        assert(next>index,city+" 应随旁白依次到达");
+        index=next;
+      }
+      assert(leg.via[leg.paths[0].at(-1)]);
+    }
+  }
+  assert.deepEqual([intro,work,nurse,bridges,loss,records,end].flatMap(journeys),[]);
+  assert.equal(materialFor(call).beat,"nanqiao-call");
+  assert.equal(materialFor(letter).beat,"nanqiao-letter");
+  assert.equal(call.spoken.find(s=>s.kind==="quote").text,visual(call).find(a=>a.state==="pledge").text);
+  assert.equal(visual(bridges).find(a=>a.state==="floating").place,"gongguo");
+  assert.equal(visual(bridges).find(a=>a.state==="broken").place,"huitong");
+  assert.equal(visual(loss).find(a=>a.state==="loss").cue,"一九四四年");
+  assert.equal(new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state))).size,62);
+  const stage={window:{}};
+  runInNewContext(load("tour-nanqiao-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourNanqiaoStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+
+{
+  const id="emotion-hero-yang-jingyu";
+  const before=library.byStory.get("emotion-ed-nanqiao-drivers").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,12);
+  assert.equal(library.nextStory.get("emotion-ed-nanqiao-drivers").story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,context,ridge,winter,divide,soup,coat,wounded,last,notes,song,end]=frames.map(({shot})=>shot);
+  assert.equal(end.relatedStories[0].id,"emotion-v4-zhang-zizhong");
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  for(const city of ["wanting","mengjiang"])assert.deepEqual(places[city].coords,before.shot.scene.places[city].coords);
+  assert.equal(context.map,"wartime-control");
+  assert.equal(context.physical_map,false);
+  const visual=shot=>shot.actions.filter(a=>a.type==="jingyu-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  const journey=shot=>routes(shot).map(a=>a.paths[0].join("/"));
+  assert.deepEqual([ridge,winter,divide].flatMap(journey),["huanren/jian","jian/mengjiang","huadian/naerhong","mengjiang/huadian"]);
+  for(const shot of [ridge,winter,divide])for(const leg of routes(shot)){
+    const spoken=shot.spoken.map(s=>s.text).join("");
+    assert(leg.approximate && spoken.indexOf(leg.via[leg.paths[0].at(-1)])>spoken.indexOf(leg.cue));
+  }
+  assert.deepEqual([intro,context,soup,coat,wounded,last,notes,song,end].flatMap(journey),[]);
+  assert.deepEqual(visual(wounded).map(a=>a.state),["small","injured","forage","loss","guards","alone","ridge","arrival"]);
+  assert(places.southwest.coords.every((coord,i)=>coord<places.mengjiang.coords[i]));
+  assert(places.dadonggou.coords[0]>places.mengjiang.coords[0] && places.dadonggou.coords[1]<places.mengjiang.coords[1]);
+  assert.equal(materialFor(notes).beat,"jingyu-diary");
+  assert.equal(materialFor(song).beat,"jingyu-harmonica");
+  assert.equal(visual(song).at(-1).text,song.spoken.find(s=>s.kind==="quote").text);
+  const stage={window:{}};
+  runInNewContext(load("tour-jingyu-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourJingyuStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.via)for(const cue of Object.values(action.via))assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-zhang-zizhong";
+  const before=library.byStory.get("emotion-hero-yang-jingyu").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get("emotion-hero-yang-jingyu").story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,context,address,letter,crossing,last,rescue,journey,end]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  for(const city of ["mengjiang","yicheng"])assert.deepEqual(places[city].coords,before.shot.scene.places[city].coords);
+  assert(places.yicheng.coords[0]<places.west.coords[0]);
+  assert(places.west.coords[0]<places.river.coords[0] && places.river.coords[0]<places.east.coords[0]);
+  assert(places.nangua.coords[0]>places.yicheng.coords[0] && places.nangua.coords[1]>places.yicheng.coords[1]);
+  const visual=shot=>shot.actions.filter(a=>a.type==="zizhong-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  assert.deepEqual(routes(crossing)[0].paths,[["west","east"]]);
+  assert(crossing.actions.some(a=>a.type==="river-feature" && a.place==="river"));
+  assert.equal(routes(journey)[0].riverTrack,"Yangtze");
+  assert.deepEqual([intro,context,address,letter,last,rescue,end].flatMap(routes),[]);
+  assert.equal(materialFor(letter).beat,"zizhong-feng-letter");
+  assert.equal(materialFor(journey).beat,"zizhong-yichang-farewell");
+  for(const shot of [address,letter]){
+    assert.equal(visual(shot).at(-1).text,shot.spoken.find(s=>s.kind==="quote").text);
+  }
+  const stage={window:{}};
+  runInNewContext(load("tour-zizhong-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourZizhongStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until,...Object.values(action.via ?? {})])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-langyashan";
+  const before=library.byStory.get("emotion-v4-zhang-zizhong").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get("emotion-v4-zhang-zizhong").story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,context,exit,roster,ridge,last,rescue,records,film,end]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  for(const city of ["nangua","langya"])assert.deepEqual(places[city].coords,before.shot.scene.places[city].coords);
+  assert(places.langya.coords.every((coord,index)=>coord<places.yi.coords[index]));
+  assert(places.outer.coords.every((coord,index)=>coord>places.langya.coords[index]));
+  const visual=shot=>shot.actions.filter(a=>a.type==="langya-visual");
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  assert.deepEqual(routes(exit)[0].paths,[["langya","outer"]]);
+  assert.deepEqual(routes(ridge)[0].paths,[["langya","summit"]]);
+  assert.deepEqual([intro,context,roster,last,rescue,records,film,end].flatMap(routes),[]);
+  assert.deepEqual(roster.actions.filter(a=>a.type==="character").map(a=>a.name),
+    ["马宝玉","葛振林","胡德林","胡福才","宋学义"]);
+  assert.deepEqual(visual(last).map(a=>a.state),["last","silence","loss","hurt"]);
+  assert.equal(materialFor(records).beat,"langya-newspaper");
+  const stage={window:{}};
+  runInNewContext(load("tour-langya-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourLangyaStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until,...Object.values(action.via ?? {})])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route")assert(action.approximate);
+    }
+  }
+}
+
+{
+  const id="civilian-republic-henan-famine-railway";
+  const before=library.byStory.get("emotion-v4-langyashan").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get("emotion-v4-langyashan").story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,drought,war,west,station,ride,arrival,aid,east,end]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  assert.deepEqual(places.luoyang.coords,before.shot.scene.places.luoyang.coords);
+  assert.deepEqual(places.langya.coords,before.shot.scene.places.langya.coords);
+  const visual=shot=>shot.actions.filter(a=>a.type==="henan-famine-visual");
+  const journeys=shot=>shot.actions.filter(a=>a.type==="route");
+  assert.deepEqual(journeys(west)[0].paths,[["luoyang","sanmen","lingbao","tongguan","xian","baoji"]]);
+  assert.deepEqual(journeys(ride)[0].paths,[["lingbao","tongguan","xian"]]);
+  assert.deepEqual(journeys(arrival)[0].paths,[["xian","baoji"]]);
+  assert.deepEqual(journeys(east)[0].paths,[journeys(west)[0].paths[0].slice(0,-1).reverse()]);
+  assert(journeys(west)[0].paths[0].every((id,index,ids)=>index===0||places[id].coords[0]<places[ids[index-1]].coords[0]));
+  assert.deepEqual([intro,drought,war,station,aid,end].flatMap(journeys),[]);
+  assert.equal(materialFor(station).beat,"henan-luoyang-engine");
+  const stage={window:{}};
+  runInNewContext(load("tour-henan-famine-stage.js"),stage);
+  assert.deepEqual(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)),Object.keys(stage.window.tourHenanFamineStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(c=>c.text));
+    for(const place of [...shot.lensPlaces,...journeys(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until,...Object.values(action.via ?? {})])if(cue)assert(voice.cues.some(c=>c.text.includes(cue)),cue);
+      if(action.place)assert(places[action.place],action.place);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route")assert(action.approximate && action.traveler==="rail");
+    }
+  }
+}
+
+{
+  const id="emotion-exp-zuo-quan";
+  const before=library.byStory.get("civilian-republic-henan-famine-railway").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  assert.equal(frames.length,11);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,,,,,move,breakout,,rescue,,end]=frames.map(({shot})=>shot);
+  const places=intro.scene.places;
+  assert.deepEqual(places.matian.coords,before.shot.scene.places.matian.coords);
+  assert.deepEqual(places.luoyang.coords,before.shot.scene.places.luoyang.coords);
+  assert(places.matian.coords[1]>places.luoyang.coords[1]);
+  assert(places.shiziling.coords[0]>places.matian.coords[0]);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  assert.deepEqual(routes(move)[0].paths,[["matian","shiziling"]]);
+  assert.deepEqual(routes(breakout)[0].paths,[["shiziling","outside"]]);
+  assert.equal(frames.flatMap(({shot})=>routes(shot)).length,2);
+  assert(rescue.actions.some(action=>action.name==="李才清"&&action.place==="zhuang"));
+  const quotes=frames.flatMap(({shot})=>shot.spoken.filter(line=>line.kind==="quote"));
+  assert.deepEqual(quotes.map(line=>line.text),[story.quote.text]);
+  const stage={window:{}};
+  runInNewContext(load("tour-zuo-quan-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="zuo-quan-visual"));
+  assert.deepEqual([...new Set(panels.map(action=>action.state))],Object.keys(stage.window.tourZuoQuanStage.cards));
+  assert.equal(panels.find(action=>action.state==="quote").text,story.quote.text);
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(action=>action.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&action.direction.includes("示意"));
+    }
+  }
+}
+
+{
+  const id="emotion-fl-jizhong-tunnels";
+  const before=library.byStory.get("emotion-exp-zuo-quan").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  const [opening,rail,crops,build,shelter,care,family,heritage,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=opening.scene.places;
+  assert.deepEqual(places.ranzhuang.coords,before.shot.scene.places.ranzhuang.coords);
+  assert.deepEqual(places.shiziling.coords,before.shot.scene.places.shiziling.coords);
+  assert(places.ranzhuang.coords[0]>places.shiziling.coords[0]&&places.ranzhuang.coords[1]>places.shiziling.coords[1]);
+  assert.deepEqual(rail.cityPlan[0].outline,["baoding","dingxian","shimen"].map(key=>places[key].coords));
+  const visuals=shot=>shot.actions.filter(action=>action.type==="jizhong-visual");
+  assert.deepEqual(visuals(crops).map(action=>action.state),["crops","harvest","witness"]);
+  assert.deepEqual(visuals(shelter).map(action=>action.state),["bell","surface","shelter"]);
+  for(const action of [...visuals(build),...visuals(shelter).slice(1),visuals(care).at(-1)]){
+    assert.equal(action.panelHeight,192);
+    assert.equal(action.place,"ranzhuang");
+  }
+  assert(family.actions.some(action=>action.name==="李新婷"));
+  assert(visuals(heritage).some(action=>action.state==="film"));
+  const stage={window:{}};
+  runInNewContext(load("tour-jizhong-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>visuals(shot));
+  assert.deepEqual([...new Set(panels.map(action=>action.state))],Object.keys(stage.window.tourJizhongStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const place of shot.lensPlaces)assert(places[place],place);
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+{
+  const id="expedition-burma";
+  const before=library.byStory.get("emotion-folk-lisbon-maru").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  const [intro,supply,join,,letter,friends,cityExit,northExit,evacuation,loss,home,end]=frames.map(({shot})=>shot);
+  assert.equal(frames.length,12);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  assert(before.shot.spoken.at(-1).text.includes("缅甸"));
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  assert.deepEqual(places.dongji.coords,before.shot.scene.places.qingbang.coords);
+  assert.deepEqual(places.toungoo.coords,[96.435,18.942]);
+  const paths=shot=>shot.actions.filter(a=>a.type==="route");
+  assert.deepEqual(paths(supply).map(route=>route.paths[0]),[
+    ["rangoon","toungoo","mandalay","lashio"],["lashio","wanting","kunming"],
+  ]);
+  assert.deepEqual(paths(join).map(route=>route.paths[0]),[
+    ["wanting","lashio","mandalay","toungoo"],["rangoon","toungoo"],
+  ]);
+  assert.deepEqual(paths(cityExit)[0].paths,[["toungoo","east"]]);
+  assert.deepEqual(paths(northExit)[0].paths,[["taunggyi","north"]]);
+  assert.deepEqual(paths(evacuation)[0].paths,[["maymyo","india"]]);
+  assert.deepEqual(paths(home)[0].paths,[["north","tengchong","yunlong"]]);
+  assert.equal(places.north.precision,"region");
+  assert(loss.actions.some(a=>a.place==="north"&&a.state==="where"));
+
+  const state={window:{}};
+  runInNewContext(load("tour-dai-anlan-stage.js"),state);
+  const panels=shot=>shot.actions.filter(a=>a.type==="dai-anlan-visual");
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>panels(shot).map(a=>a.state)))],
+    Object.keys(state.window.tourDaiAnlanStage.cards));
+  for(const shot of [letter,friends]){
+    const quote=shot.spoken.find(line=>line.kind==="quote");
+    assert(panels(shot).some(a=>a.cue===quote.text&&a.text===quote.text));
+  }
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  assert.deepEqual(previous.cues.map(c=>c.text),before.shot.spoken.map(line=>line.text));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(c=>c.text),shot.spoken.map(line=>line.text));
+    for(const place of [...shot.lensPlaces,...paths(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const cue of [action.cue,action.until,...Object.values(action.via??{})])if(cue){
+        assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      }
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-horizon-chang-shuhong";
+  const before=library.byStory.get("expedition-burma").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  assert.equal(frames.length,11);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert(before.shot.relatedStories.some(link=>link.id===id));
+  const [intro,album,journey,cliff,institute,clear,copy,statues,exhibit,conservation,end]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const places=intro.scene.places;
+  assert.deepEqual(places.wuhu.coords,before.shot.scene.places.wuhu.coords);
+  assert.deepEqual(places.mogao.coords,before.shot.scene.places.mogao.coords);
+  assert(places.mogao.coords[0]>places.dunhuang.coords[0] && places.mogao.coords[1]<places.dunhuang.coords[1]);
+  const routes=shot=>shot.actions.filter(a=>a.type==="route");
+  assert.deepEqual(routes(journey).map(a=>a.paths[0]),[["lanzhou","anxi"],["anxi","dunhuang","mogao"]]);
+  assert.deepEqual(routes(exhibit)[0].paths,[["mogao","lanzhou"]]);
+  for(const [shot,key] of [[album,"1908"],[cliff,"cliff"],[copy,"285"],[statues,"45"]]){
+    const material=materialFor(shot);
+    assert.equal(material.beat,"chang-mogao-"+key);
+    assert(material.source && material.license && material.zoomable);
+  }
+  const visual=shot=>shot.actions.filter(a=>a.type==="chang-shuhong-visual");
+  assert(institute.spoken.some(line=>line.text.includes("一九四四年")));
+  assert.deepEqual(visual(clear).map(a=>a.state),["sand-clear","barrier","inventory","notebook"]);
+  assert.equal(visual(exhibit).find(a=>a.state==="quote").text,story.quote.text);
+  assert.deepEqual(conservation.actions.filter(a=>a.type==="character").map(a=>a.name),["李云鹤","樊锦诗"]);
+  const stage={window:{}};
+  runInNewContext(load("tour-chang-shuhong-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)))],Object.keys(stage.window.tourChangShuhongStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const place of [...shot.lensPlaces,...routes(shot).flatMap(a=>a.paths.flat())])assert(places[place],place);
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const cue of [action.cue,action.until,...Object.values(action.via??{})])if(cue){
+        assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      }
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+
+{
+  const id="emotion-v4-wen-yiduo";
+  const before=library.byStory.get("emotion-horizon-chang-shuhong").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  const places=frames[0].shot.scene.places;
+  for(const key of ["mogao","kunming"])assert.deepEqual(places[key].coords,before.shot.scene.places[key].coords);
+  const [intro,context,attack,meeting,speech,notes,loss,paper,memory,end]=frames.map(frame=>frame.shot);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert(places.xicang.coords[0]<places.cuihu.coords[0] && places.gongtang.coords[1]>places.cuihu.coords[1]);
+  assert(attack.spoken.some(line=>line.text.includes("十二日清晨")));
+  for(const [shot,key] of [[meeting,"hall"],[speech,"portrait"],[memory,"hall"]]){
+    const material=materialFor(shot);
+    assert.equal(material.beat,"wen-yiduo-"+key);
+    assert(material.source && material.license && material.zoomable);
+  }
+  const visual=shot=>shot.actions.filter(a=>a.type==="wen-yiduo-visual");
+  assert.deepEqual(visual(notes).map(a=>a.state),["notes","pass","editor","type"]);
+  assert.equal(visual(paper).find(a=>a.state==="headline").text,story.quote.text);
+  assert.equal(visual(speech).find(a=>a.state==="question").text,speech.spoken.find(line=>line.kind==="quote").text);
+  const connection=loss.actions.find(a=>a.type==="route");
+  assert.deepEqual(connection.paths,[["gongtang","xicang"]]);
+  assert.equal(connection.arrow,false);
+  assert(loss.cityPlan[0].paths.every(ring=>ring.length>4));
+  const stage={window:{}};
+  runInNewContext(load("tour-wen-yiduo-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)))],Object.keys(stage.window.tourWenYiduoStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+
+{
+  const id="emotion-v4-liu-hulan";
+  const before=library.byStory.get("emotion-v4-wen-yiduo").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(frames.length,9);
+  const [intro,childhood,county,arrest,gather,account,news,museum,end]=frames.map(frame=>frame.shot);
+  const places=intro.scene.places;
+  assert.deepEqual(places.village.coords,before.shot.scene.places.wenshui.coords);
+  assert(places.hills.coords[0]<places.wenshui.coords[0] && places.wenshui.coords[0]<places.village.coords[0]);
+  assert(places.daxing.coords[0]<places.village.coords[0] && places.daxing.coords[1]>places.village.coords[1]);
+  assert(places.fen.coords[0]>places.village.coords[0] && places.temple.coords[1]<places.village.coords[1]);
+  assert.equal(arrest.cityPlan[0].part,"fen");
+  assert(arrest.cityPlan[0].outline.length>20);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const route=shot=>shot.actions.find(action=>action.type==="route"&&action.paths);
+  assert.deepEqual(route(county).paths,[["village","hills"]]);
+  assert.deepEqual(route(arrest).paths,[["daxing","village"]]);
+  assert.deepEqual(route(gather).paths,[["village","temple"]]);
+  const visual=shot=>shot.actions.filter(action=>action.type==="liu-hulan-visual");
+  assert.deepEqual(visual(gather).map(a=>a.state),["neighbor","gong","gather","ring","cloth","tin","kept"]);
+  assert.equal(visual(account).find(a=>a.state==="quote").text,account.spoken.find(line=>line.kind==="quote").text);
+  assert(account.spoken.some(line=>line.text.includes("石三槐、石六儿、张年成、石世辉、刘树山和陈树荣")));
+  const stage={window:{}};
+  runInNewContext(load("tour-liu-hulan-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)))],Object.keys(stage.window.tourLiuHulanStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route"&&action.paths)assert(action.approximate&&action.arrow);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+
+{
+  const id="emotion-folk-wheelbarrow";
+  const before=library.byStory.get("emotion-v4-liu-hulan").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(frames.length,10);
+  const [intro,home,stretcher,war,cargo,relay,returning,farm,memory,end]=frames.map(frame=>frame.shot);
+  const places=intro.scene.places;
+  assert.deepEqual(places.chengtou.coords,before.shot.scene.places.ganyu.coords);
+  assert(places.xuzhou.coords[0]<places.chengtou.coords[0] && places.chengtou.coords[0]<places.coast.coords[0]);
+  assert(places.nianzhuang.coords[0]>places.xuzhou.coords[0] && places.shuangdui.coords[1]<places.xuzhou.coords[1]);
+  assert.deepEqual(war.actions.filter(a=>a.type==="route").map(a=>a.paths[0]),[
+    ["xuzhou","haizhou"],["lincheng","xuzhou","suxian"],
+  ]);
+  const west=cargo.actions.find(a=>a.type==="route");
+  assert.deepEqual(west.paths,[["chengtou","xuzhou"]]);
+  assert(west.approximate && west.traveler==="wheelbarrow");
+  assert(relay.actions.some(a=>a.type==="character" && a.name==="朱永兰"));
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const visual=shot=>shot.actions.filter(a=>a.type==="dong-cart-visual");
+  assert.deepEqual(visual(cargo).map(a=>a.state),["structure","grain","depot","reload","attribution"]);
+  assert.deepEqual(visual(farm).map(a=>a.state),["tractor","students"]);
+  const stage={window:{}};
+  runInNewContext(load("tour-dong-cart-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)))],Object.keys(stage.window.tourDongCartStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const key of action.paths?.flat()||[])assert(places[key],key);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="route")assert(action.approximate);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+
+{
+  const id="emotion-v4-jiang-zhuyun";
+  const before=library.byStory.get("emotion-folk-wheelbarrow").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(frames.length,10);
+  const [intro,school,family,transfer,writing,carry,loss,after,museum,end]=frames.map(frame=>frame.shot);
+  const places=intro.scene.places;
+  for(const [a,b] of [["ganyu","chengtou"],["lan","gele"]])assert.deepEqual(places[a].coords,before.shot.scene.places[b].coords);
+  assert(places.wanxian.coords[0]>places.chongqing.coords[0] && places.prison.coords[0]<places.chongqing.coords[0]);
+  const boat=transfer.actions.find(a=>a.type==="route");
+  assert.deepEqual(boat.paths,[["wanxian","chongqing"]]);
+  assert.equal(boat.riverTrack,"Yangtze");
+  assert.equal(boat.traveler,"boat");
+  assert(loss.actions.some(a=>a.place==="lan" && a.symbol==="region"));
+  assert(!loss.actions.some(a=>a.type==="route"));
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  for(const shot of [writing,museum]){
+    const material=materialFor(shot);
+    assert.equal(material.beat,"jiang-zhuyun-letter");
+    assert(material.source && material.license && material.zoomable);
+  }
+  const visual=shot=>shot.actions.filter(a=>a.type==="jiang-letter-visual");
+  assert.equal(visual(writing).find(a=>a.state==="quote").text,story.quote.text);
+  assert.equal(writing.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert(visual(carry).some(a=>a.state==="family-chain"));
+  const stage={window:{}};
+  runInNewContext(load("tour-jiang-letter-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(a=>a.state)))],Object.keys(stage.window.tourJiangLetterStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      for(const key of action.paths?.flat()||[])assert(places[key],key);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="route")assert(action.approximate);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+{
+  const id="emotion-ed-abing";
+  const before=library.byStory.get("emotion-v4-jiang-zhuyun").frames.at(-1);
+  const {frames}=library.byStory.get(id);
+  const [intro,life,loans,recording,tracks,loss,archive,end]=frames.map(frame=>frame.shot);
+  assert.equal(frames.length,8);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.deepEqual(intro.scene.places.wuxi.coords,before.shot.scene.places.wuxi.coords);
+  assert.equal(life.scene.places.home.precision,"site");
+  assert(life.scene.places.huishan.coords[0]<life.scene.places.home.coords[0]);
+  assert.equal(recording.scene.places.wuxi.precision,"region");
+  assert(!recording.lensPlaces.includes("home"));
+  assert(frames.every(({shot})=>shot.actions.every(action=>action.type!=="route")));
+  const visual=shot=>shot.actions.filter(action=>action.type==="abing-visual");
+  assert.deepEqual(visual(loans).map(action=>action.state),["erhu-loan","pipa-loan","practice"]);
+  assert.deepEqual(visual(recording).map(action=>action.state),["listener","record","playback"]);
+  assert.deepEqual(visual(tracks).map(action=>action.state),["erhu-tracks","pipa-tracks"]);
+  assert.deepEqual(visual(archive).map(action=>action.state),["records","score","digital"]);
+  assert(end.sources.some(([,url])=>url==="https://lib.zgysyjy.org.cn/ting_detail/598530.html"));
+  const stage={window:{}};
+  runInNewContext(load("tour-abing-stage.js"),stage);
+  const cards=stage.window.tourAbingStage.cards;
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(action=>action.state)))],Object.keys(cards));
+  for(const [key,names] of Object.entries({
+    "erhu-tracks":["二泉映月","听松","寒春风曲"],
+    "pipa-tracks":["大浪淘沙","龙船","昭君出塞"],
+  })){
+    assert.deepEqual([cards[key][2],...cards[key][3].split("|")],names);
+  }
+  let previous;
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    if(previous)assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(shot.scene.places[action.place],action.place);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      if(action.until)assert(action.untilAt>action.fallback,action.cue);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+    }
+  }
+}
+
+{
+  const id="emotion-exp-qian-xuesen";
+  const before=library.byStory.get("emotion-ed-abing").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  const [intro,limited,book,letter,relay,talks,ship,work,end]=frames.map(frame=>frame.shot);
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(frames.length,9);
+  assert(story.event_place.off_map);
+  assert.deepEqual(intro.scene.places.wuxi.coords,before.shot.scene.places.wuxi.coords);
+  const visual=shot=>shot.actions.filter(action=>action.type==="qian-letter-visual"&&action.state!=="close");
+  const journeys=shot=>shot.actions.filter(action=>action.type==="journey-inset");
+  assert(journeys(intro).every(action=>!action.connect));
+  assert.deepEqual(visual(limited).map(action=>action.state),["held","restricted"]);
+  assert.equal(visual(letter).find(a=>a.state==="letter-quote").text,story.quote.text);
+  assert.equal(letter.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert.deepEqual(journeys(relay).map(({from,to})=>[from,to]),[
+    ["pasadena","belgium"],["belgium","shanghai"],["shanghai","beijing"],
+  ]);
+  assert(journeys(relay).every(action=>action.caption.includes("未标具体邮路")&&action.traveler==="letter"));
+  const notice=visual(talks).find(action=>action.state==="permit");
+  const evidence=visual(talks).find(action=>action.state==="talks");
+  assert.equal(notice.cue,"八月四日");
+  assert(evidence.fallback>notice.fallback);
+  const crossing=journeys(ship).find(action=>action.traveler==="boat");
+  assert.deepEqual([crossing.from,crossing.to],["port","hongkong"]);
+  const border=ship.actions.find(action=>action.type==="route");
+  assert.deepEqual(border.paths,[["hongkong","luohu"]]);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  const stage={window:{}};
+  runInNewContext(load("tour-qian-letter-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(action=>action.state)))],Object.keys(stage.window.tourQianLetterStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(shot.scene.places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+    for(const action of journeys(shot)){
+      const {atlas,from,to,labels,person}=action;
+      const [w,s,e,n]=atlas.bounds;
+      for(const id of new Set([from,to,...labels.map(label=>label.place),...(person?[person.place]:[])])){
+        const [lon,lat]=shot.scene.places[id].coords;
+        const lng=atlas.wrapLongitude&&lon<w?lon+360:lon;
+        assert(lng>=w&&lng<=e&&lat>=s&&lat<=n,id+" 超出对应跨洋小图");
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-folk-tomb-keepers";
+  const before=library.byStory.get("emotion-exp-qian-xuesen").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  const [intro,burial,care,search,identified,letter,seal,recognition,volunteers,end]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.equal(frames.length,10);
+  assert.deepEqual(places.donggu.coords,story.event_place.coords);
+  assert.deepEqual(places.donggu.coords,before.shot.scene.places.donggu.coords);
+  assert(places.donggu.coords[1]>places.liudu.coords[1]);
+  assert.equal(places.liudu.precision,"region");
+  assert.equal(places.eastCemetery.precision,"region");
+  assert.equal(places.shenyang.precision,"site");
+  const visual=shot=>shot.actions.filter(action=>action.type==="tomb-keepers-visual");
+  assert(visual(care).some(action=>action.state==="generations"));
+  assert.deepEqual(visual(identified).map(action=>action.state),["verify-huang","burial","flowers","thanks"]);
+  assert.equal(visual(identified).at(-1).text,story.quote.text);
+  assert.equal(identified.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert.deepEqual(letter.actions.find(action=>action.type==="route").paths,[["hainan","yanji"]]);
+  assert.deepEqual(visual(seal).map(action=>action.state),["return","seal","samples","match"]);
+  assert(visual(recognition).some(action=>action.state==="name-wall"));
+  assert.deepEqual(volunteers.actions.find(action=>action.type==="route").paths,[["fuxin","liuzhou"]]);
+  const stage={window:{}};
+  runInNewContext(load("tour-tomb-keepers-stage.js"),stage);
+  assert.deepEqual([...new Set(frames.flatMap(({shot})=>visual(shot).map(action=>action.state)))],Object.keys(stage.window.tourTombKeepersStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route"){
+        assert(action.approximate);
+        assert(action.paths.flat().every(id=>places[id]),action.paths);
+      }
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+  }
+}
+
+{
+  const id="emotion-modern-yang-qiu";
+  const before=library.byStory.get("emotion-folk-tomb-keepers").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  const [intro,yang,aid,loss,taixing,transition,qiu,evening,memory,end]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.equal(frames.length,10);
+  assert.deepEqual(places.shenyang.coords,before.shot.scene.places.shenyang.coords);
+  assert.deepEqual(places.yangHill.coords,story.event_place.coords);
+  assert(places.yangHill.coords[1]>places.qiuHill.coords[1]);
+  assert(places.yangHill.coords[1]<places.hagaru.coords[1]);
+  assert(places.yangHill.coords[0]>places.hagaru.coords[0]);
+  assert.equal(places.yangHill.precision,"region");
+  assert.equal(places.qiuHill.precision,"region");
+  assert.equal(places.taixing.precision,"site");
+  assert(yang.lensPlaces.includes("yangHill")&&!yang.lensPlaces.includes("qiuHill"));
+  const {part,paths:[water]}=yang.cityPlan[0];
+  assert.equal(part,"changjin-water");
+  assert(water.length>25);
+  assert.deepEqual(water[0],water.at(-1));
+  assert(water.every(([lon,lat])=>lon>127.1&&lon<127.3&&lat>40.4&&lat<40.6));
+  assert(qiu.lensPlaces.includes("qiuHill")&&!qiu.lensPlaces.includes("yangHill"));
+  assert.deepEqual(transition.actions.find(action=>action.type==="route").paths,[["lake","qiuHill"]]);
+  assert.deepEqual(qiu.actions.filter(action=>action.type==="character").map(action=>action.name),
+    ["邱少云","李元兴","李士虎","马遂群"]);
+  assert(aid.actions.some(action=>action.name==="王贯一"));
+  assert(loss.actions.some(action=>action.name==="杨德盛"));
+  const shelf=new Set(end.sources.map(([,url])=>url));
+  assert(shelf.has("https://www.chnmuseum.cn/sp/gbzp/xhsww/202109/t20210906_251159.shtml"));
+  const stage={window:{}};
+  runInNewContext(load("tour-yang-qiu-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="yang-qiu-visual"));
+  assert.deepEqual([...new Set(panels.map(({state})=>state))],Object.keys(stage.window.tourYangQiuStage.cards));
+  let previous=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,previous.start+previous.length);
+    previous=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route"){
+        assert(action.approximate&&action.direction.includes("导览视线"));
+        assert(action.paths.flat().every(id=>places[id]),action.paths);
+      }
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-liang-city-wall";
+  const previous=library.byStory.get("emotion-modern-yang-qiu").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  assert.equal(library.nextStory.get(previous.unit.key).story_id,id);
+  assert.equal(frames.length,9);
+  const [intro,layout,site,park,decision,outer,inner,ruins,end]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.deepEqual(places.beijing.coords,story.event_place.coords);
+  assert.deepEqual(places.peninsula.coords,previous.shot.scene.places.qiuHill.coords);
+  assert.deepEqual(places.museum.coords,previous.shot.scene.places.beijing.coords);
+  assert(places.xizhi.coords[0]<places.palace.coords[0]&&places.dongzhi.coords[0]>places.palace.coords[0]);
+  assert(places.yongding.coords[1]<places.qianmen.coords[1]&&places.qianmen.coords[1]<places.palace.coords[1]);
+  assert(places.gongzhufen.coords[0]<places.west.coords[0]&&places.west.coords[0]<places.yuetan.coords[0]);
+  assert.deepEqual(site.actions.filter(action=>action.type==="character").map(action=>action.name),["梁思成","陈占祥"]);
+  for(const [shot,part,look] of [[layout,"inner","solid"],[layout,"outer","solid"],[site,"westProposal","proposal"],
+    [park,"walk","park"],[decision,"center","center"],[decision,"westProposal","trace"],[outer,"outer","lost"],
+    [inner,"southWork","work"],[inner,"inner","lost"],[ruins,"survivors","surviving"]]){
+    assert(shot.actions.some(action=>action.parts?.[part]===look),part+" "+look);
+  }
+  assert.deepEqual(ruins.actions.filter(action=>action.owner==="liang-city-rebuilt").map(action=>action.place),["yongding"]);
+  const stage={window:{}};
+  runInNewContext(load("tour-liang-city-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="liang-city-visual"));
+  assert.deepEqual([...new Set(panels.map(({state})=>state))],Object.keys(stage.window.tourLiangCityStage.cards));
+  let voiceBefore=episodeAudio.shots.get(voiceKey(previous.unit.key,previous.order));
+  for(const {order,shot} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,voiceBefore.start+voiceBefore.length);
+    voiceBefore=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    const parts=new Set(shot.cityPlan?.map(feature=>feature.part));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      for(const part of Object.keys(action.parts ?? {}))assert(parts.has(part),part);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+  }
+}
+
+{
+  const id="guard-modern-shangganling";
+  const before=library.byStory.get("emotion-v4-liang-city-wall").frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  const [intro,terrain,rescue,station,care,night,battle,memory,end]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,end.relatedStories[0].id);
+  assert.equal(frames.length,9);
+  assert.deepEqual(places.beijing.coords,before.shot.scene.places.beijing.coords);
+  assert.deepEqual(places.shanggan.coords,story.event_place.coords);
+  assert.equal(places.shanggan.precision,"region");
+  assert(places.wusheng.coords[1]>places.shanggan.coords[1]&&places.shanggan.coords[1]>places.kimhwa.coords[1]);
+  assert(places.westRidge.coords[0]<places.shanggan.coords[0]&&places.eastRidge.coords[0]>places.shanggan.coords[0]);
+  assert(terrain.lensPlaces.includes("westRidge")&&terrain.lensPlaces.includes("eastRidge"));
+  assert.deepEqual(intro.actions.find(action=>action.type==="route").paths,[["beijing","shanggan"]]);
+  assert(rescue.actions.some(action=>action.name==="于明汉"));
+  assert(station.actions.some(action=>action.name==="王清珍"));
+  assert(care.actions.some(action=>action.name==="曹忠林"));
+  assert(night.actions.some(action=>action.name==="护士长"));
+  assert(battle.actions.some(action=>action.state==="campaign"));
+  assert(memory.actions.some(action=>action.state==="two-songs"));
+  const stage={window:{}};
+  runInNewContext(load("tour-shangganling-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="shangganling-visual"));
+  assert.deepEqual([...new Set(panels.map(({state})=>state))],Object.keys(stage.window.tourShangganlingStage.cards));
+  for(const section of ["carry","night-route","station","routine","night-duty","loss","relay"]){
+    const panel=panels.find(action=>action.state===section);
+    assert.equal(panel.panelHeight,184);
+    assert.equal(panel.locate,false);
+  }
+  let priorVoice=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,priorVoice.start+priorVoice.length);
+    priorVoice=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="route"){
+        assert.equal(shot,intro);
+        assert(action.approximate&&action.direction.includes("导览视线"));
+      }
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+  }
+}
+
+{
+  const id="emotion-v3-tang-feifan";
+  const before=library.byStory.get(dachenId).frames.at(-1);
+  const {story,frames}=library.byStory.get(id);
+  const [intro,clinic,teams,research,publication,loss,field,publicHealth,end]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,dengJiaxianId);
+  assert.equal(end.relatedStories[0].id,dengJiaxianId);
+  assert.equal(frames.length,9);
+  assert.deepEqual(places.beijing.coords,story.event_place.coords);
+  assert(places.tongren.coords[0]>places.qianmen.coords[0]);
+  assert(places.daxing.coords[1]<places.institute.coords[1]&&places.institute.coords[1]<places.tongren.coords[1]);
+  assert(clinic.cityPlan.some(part=>part.part==="former-wall"));
+  assert(teams.actions.some(action=>action.name==="张晓楼"&&action.place==="tongren"));
+  assert(teams.actions.some(action=>action.name==="汤飞凡"&&action.place==="institute"));
+  assert(teams.actions.some(action=>action.name==="黄元桐"));
+  assert(research.spoken.some(line=>line.text.includes("一百零一个典型病例")));
+  assert(publication.sources.some(([,url])=>url==="https://pubmed.ncbi.nlm.nih.gov/13461224/"));
+  assert(publication.actions.some(action=>action.state==="journal-1957"));
+  assert(loss.actions.some(action=>action.state==="news-1958"));
+  assert(field.actions.some(action=>action.paths?.[0].join("/")==="tongren/daxing"));
+  assert(publicHealth.actions.some(action=>action.name==="王宁利"));
+  const stage={window:{}};
+  runInNewContext(load("tour-tang-feifan-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="tang-feifan-visual"));
+  assert.deepEqual([...new Set(panels.map(({state})=>state))],Object.keys(stage.window.tourTangFeifanStage.cards));
+  let voiceBefore=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,voiceBefore.start+voiceBefore.length);
+    voiceBefore=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      for(const cue of [action.cue,action.until])if(cue)assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+    }
+  }
+  assert.equal(episodeAudio.shots.get(voiceKey(dengJiaxianId,0)).start,voiceBefore.start+voiceBefore.length);
+}
+
+{
+  const id="civilian-modern-duguima";
+  const {frames}=library.byStory.get(id);
+  const previous=library.byStory.get(dengJiaxianId).frames.at(-1);
+  const [arrival,choice,care,homes,visits,medicine,ending]=frames.map(({shot})=>shot);
+  const {places}=arrival.scene;
+  assert.equal(library.nextStory.get(dengJiaxianId).story_id,id);
+  assert(previous.shot.spoken.at(-1).text.includes("从上海坐火车往北走"));
+  assert.equal(previous.shot.relatedStories.at(-1).id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-ed-saihanba-hongqi");
+  assert.equal(ending.relatedStories[0].id,"emotion-ed-saihanba-hongqi");
+  assert(places.hohhot.coords[1]<places.wulanhua.coords[1]&&places.wulanhua.coords[1]<places.grassland.coords[1]);
+  assert(arrival.actions.some(action=>action.paths?.[0].join("/")==="shanghai/wulanhua"&&action.approximate&&action.traveler==="rail"));
+  assert(choice.actions.some(action=>action.name==="都贵玛"&&action.place==="wulanhua"));
+  assert(care.actions.some(action=>action.paths?.[0].join("/")==="wulanhua/grassland"&&action.approximate));
+  assert(care.actions.some(action=>action.state==="night"&&action.cue==="床围着自己摆成一圈"));
+  assert(homes.actions.some(action=>action.name==="扎拉木吉"&&action.role==="child"));
+  assert(visits.actions.some(action=>action.name==="孙保卫"&&action.place==="wulanhua"));
+  assert(visits.actions.some(action=>action.name==="扎拉木吉"&&action.role==="zala"));
+  assert(medicine.actions.some(action=>action.state==="kit-pass"&&action.cue==="旧药箱交给"));
+  const stage={window:{}};
+  runInNewContext(load("tour-duguima-stage.js"),stage);
+  const panels=frames.flatMap(({shot})=>shot.actions.filter(action=>action.type==="duguima-visual"));
+  assert.deepEqual(panels.map(action=>action.state),Object.keys(stage.window.tourDuguimaStage.cards));
+  let prior=episodeAudio.shots.get(voiceKey(dengJiaxianId,previous.order));
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      for(const cue of [action.cue,action.until].filter(Boolean)) assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+}
+
+{
+  const id="emotion-ed-saihanba-hongqi";
+  const {story,frames}=library.byStory.get(id);
+  const before=library.byStory.get("civilian-modern-duguima").frames.at(-1);
+  const [dry,source,work,flow,management,shift,loss,trial,nursery,watch]=frames.map(({shot})=>shot);
+  const {places}=dry.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-modern-yu-min");
+  assert.equal(watch.relatedStories[0].id,"emotion-modern-yu-min");
+  assert.deepEqual(story.event_place.coords,places.lin.coords);
+  assert(places.head.coords[0]<places.wang.coords[0]&&places.wang.coords[0]<places.cave.coords[0]);
+  assert(places.cave.coords[1]>places.divider.coords[1]&&places.divider.coords[1]>places.hejian.coords[1]);
+  assert(places.saihanba.coords[1]>places.chengde.coords[1]&&places.chengde.coords[1]>places.lin.coords[1]);
+  assert(source.actions.some(action=>action.river==="Zhang"));
+  assert(work.actions.some(action=>action.name==="吴祖太"));
+  assert(work.actions.some(action=>action.name==="李茂德"));
+  const routes=flow.actions.filter(action=>action.type==="route"&&action.water);
+  assert.deepEqual(routes.map(action=>action.paths[0]),[
+    ["head","wang","cave","bend","divider"],["divider","hejian"],["divider","hengshui"],["third","donggang"],
+  ]);
+  assert(routes.every(action=>action.traveler==="water"));
+  assert(management.actions.some(action=>action.name==="张学义"));
+  assert(shift.spoken[0].text.includes("把时间拨回一九六二年"));
+  assert(loss.spoken.some(line=>line.text.includes("不到百分之五")&&line.text.includes("不到百分之八")));
+  assert(trial.actions.some(action=>action.state==="trial-rate"));
+  assert(nursery.actions.some(action=>action.name==="陈彦娴"));
+  assert(watch.actions.some(action=>action.name==="刘军"));
+  assert(watch.actions.some(action=>action.name==="王娟"));
+  const stage={window:{}};
+  runInNewContext(load("tour-canal-forest-stage.js"),stage);
+  const cards=stage.window.tourCanalForestStage.cards;
+  const initial=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  let prior=initial;
+  const seen=[];
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="canal-forest-visual"){
+        assert.equal(cards[action.state][0],order<5?"canal":"forest");
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen.sort(),Object.keys(cards).sort());
+}
+
+{
+  const id="emotion-modern-yu-min";
+  const {frames}=library.byStory.get(id);
+  const before=library.byStory.get("emotion-ed-saihanba-hongqi").frames.at(-1);
+  const [opening,talk,teams,southbound,room,report,family,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-exp-jiao-yulou");
+  assert.equal(ending.relatedStories[0].id,"emotion-exp-jiao-yulou");
+  assert(places.saihanba.coords[1]>places.beijing.coords[1]&&places.beijing.coords[1]>places.shanghai.coords[1]);
+  assert(places.jiading.name.includes("约域"));
+  assert(places.home.description.includes("只标城市"));
+  assert(talk.actions.some(action=>action.name==="钱三强"));
+  assert(teams.actions.some(action=>action.state==="discussion"));
+  assert(southbound.actions.some(action=>action.name==="孙和生"));
+  assert(southbound.actions.some(action=>action.name==="蔡少辉"));
+  assert(room.actions.some(action=>action.state==="recheck"));
+  assert.deepEqual(report.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["shanghai","beijing"],["beijing","shanghai"],
+  ]);
+  assert(family.actions.some(action=>action.name==="孙玉芹"));
+  assert(family.actions.some(action=>action.state==="kitchen"));
+  const stage={window:{}};
+  runInNewContext(load("tour-yu-min-stage.js"),stage);
+  const cards=stage.window.tourYuMinStage.cards;
+  let prior=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="yu-min-visual"){
+        assert((action.avoidPlaces??[]).every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen.sort(),Object.keys(cards).sort());
+}
+
+{
+  const id="emotion-exp-jiao-yulou";
+  const {frames}=library.byStory.get(id);
+  const before=library.byStory.get("emotion-modern-yu-min").frames.at(-1);
+  const [opening,river,survey,sand,drain,salt,hospital,continueWork,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-yu-you-ren");
+  assert.equal(ending.relatedStories[0].id,"emotion-v4-yu-you-ren");
+  assert.deepEqual(river.actions.find(action=>action.river==="Huang").bounds,[114.42,34.83,115.15,35.25]);
+  assert.deepEqual(river.actions.find(action=>action.tone==="jiao-old-river").paths[0],["bend","lankao","minquan","oldEast"]);
+  assert(places.zhaoduo.coords[0]>places.lankao.coords[0]&&places.qinzhai.coords[1]>places.lankao.coords[1]);
+  assert(places.zhengzhou.coords[0]<places.lankao.coords[0]);
+  assert(survey.spoken.some(line=>line.text.includes("一百二十人")));
+  assert(sand.actions.some(action=>action.name==="魏铎彬"));
+  assert(drain.actions.some(action=>action.state==="drain"));
+  assert(salt.actions.some(action=>action.name==="秦家安"));
+  assert(hospital.actions.some(action=>action.name==="张钦礼"));
+  assert(continueWork.actions.some(action=>action.name==="姬素花"));
+  assert(continueWork.actions.some(action=>action.name==="游文超"));
+  assert(continueWork.actions.some(action=>action.name==="刘俊生"));
+  const stage={window:{}};
+  runInNewContext(load("tour-jiao-yulou-stage.js"),stage);
+  const cards=stage.window.tourJiaoYulouStage.cards;
+  let prior=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="jiao-yulou-visual"){
+        assert((action.avoidPlaces??[]).every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(cards).sort());
+}
+
+{
+  const id="emotion-v4-yu-you-ren";
+  const {frames}=library.byStory.get(id);
+  const before=library.byStory.get("emotion-exp-jiao-yulou").frames.at(-1);
+  const [opening,early,departure,separation,diary,poem,tomb,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-ed-yuan-longping");
+  assert.equal(ending.relatedStories[0].id,"emotion-ed-yuan-longping");
+  assert(places.sanyuan.coords[0]<places.taipei.coords[0]&&places.sanyuan.coords[1]>places.taipei.coords[1]);
+  assert.equal(places.datun.precision,"site");
+  assert.deepEqual(places.datun.coords,[121.515064,25.183581]);
+  assert(places.datun.coords[1]>places.taipei.coords[1]);
+  assert.equal(departure.map,"strait");
+  assert(departure.actions.some(action=>action.traveler==="plane"&&action.paths[0].join(",")==="chongqing,taipei"));
+  assert(separation.actions.some(action=>action.state==="blocked"));
+  assert(diary.actions.some(action=>action.state==="reorder"));
+  assert(poem.actions.some(action=>action.type==="bearing"&&!action.traveler&&action.paths[0].join(",")==="taipei,sanyuan"));
+  assert(tomb.actions.some(action=>action.type==="bearing"&&action.paths[0].join(",")==="datun,northwest"));
+  assert(ending.actions.some(action=>action.state==="exhibit"&&action.place==="xian"));
+  const shortVerses=poem.spoken.filter(line=>line.kind==="quote").map(line=>line.text);
+  assert.equal(shortVerses.length,2);
+  assert(shortVerses.join("").length<=40);
+  assert.deepEqual(poem.actions.filter(action=>action.lines).map(action=>action.lines),[shortVerses.slice(0,1),shortVerses]);
+  const stage={window:{}};
+  runInNewContext(load("tour-yu-you-ren-stage.js"),stage);
+  const cards=stage.window.tourYuYouRenStage.cards;
+  let prior=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(["route","bearing"].includes(action.type))assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="yu-you-ren-visual"){
+        assert((action.avoidPlaces??[]).every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(cards).sort());
+}
+
+{
+  const id="emotion-ed-yuan-longping";
+  const {frames}=library.byStory.get(id);
+  const before=library.byStory.get("emotion-v4-yu-you-ren").frames.at(-1);
+  const [opening,replant,search,assistants,south,wild,telegram,network,trial,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(before.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-sent-third-front");
+  assert.equal(ending.relatedStories[0].id,"emotion-sent-third-front");
+  assert(places.xian.coords[1]>places.anjiang.coords[1]&&places.anjiang.coords[1]>places.nanhong.coords[1]);
+  assert(replant.actions.some(action=>action.state==="different-plants"));
+  assert(search.actions.some(action=>action.name==="邓哲（邓则）"));
+  assert(search.actions.some(action=>action.state==="six"));
+  assert(assistants.actions.some(action=>action.name==="李必湖"));
+  assert(assistants.actions.some(action=>action.name==="尹华奇"));
+  assert(south.actions.some(action=>action.name==="冯克珊"));
+  assert(wild.actions.some(action=>action.state==="same-root"));
+  assert.deepEqual(telegram.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["nanhong","beijing"],["beijing","nanhong"],
+  ]);
+  assert(network.actions.some(action=>action.name==="颜龙安"));
+  assert(network.actions.some(action=>action.state==="three-lines"&&action.place==="suzhou"));
+  assert(trial.actions.some(action=>action.state==="rollout"));
+  assert(ending.actions.some(action=>action.name==="李建武"));
+  const stage={window:{}};
+  runInNewContext(load("tour-yuan-longping-stage.js"),stage);
+  const cards=stage.window.tourYuanLongpingStage.cards;
+  let prior=episodeAudio.shots.get(voiceKey(before.unit.key,before.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="yuan-longping-visual"){
+        assert((action.avoidPlaces??[]).every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(cards).sort());
+}
+
+{
+  const id="emotion-sent-third-front";
+  const {frames}=library.byStory.get(id);
+  const previous=library.byStory.get("emotion-ed-yuan-longping").frames.at(-1);
+  const [opening,context,selection,workers,trucks,housing,construction,production,memory]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previous.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-modern-guo-yonghuai");
+  assert.equal(memory.relatedStories[0].id,"emotion-modern-guo-yonghuai");
+  assert(places.panzhihua.coords[0]<places.anjiang.coords[0]);
+  assert(places.chengdu.coords[1]>places.panzhihua.coords[1]&&places.kunming.coords[1]<places.panzhihua.coords[1]);
+  assert(context.actions.some(action=>action.place==="jiuquan"));
+  assert(selection.actions.some(action=>action.river==="Jinsha"));
+  assert(workers.actions.some(action=>action.name==="赵忠玉"));
+  assert.deepEqual(trucks.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["chengdu","panzhihua"],["kunming","panzhihua"],
+  ]);
+  assert(trucks.actions.filter(action=>action.type==="route").every(action=>action.traveler==="truck"));
+  assert(housing.actions.some(action=>action.name==="黄凌云"));
+  assert(construction.actions.some(action=>action.name==="蒋明麟"));
+  assert.deepEqual(production.actions.filter(action=>action.state).map(action=>action.state),["iron","july","rail","steel","rolling"]);
+  assert(memory.actions.some(action=>action.name==="林维辅"));
+  const stage={window:{}};
+  runInNewContext(load("tour-third-front-stage.js"),stage);
+  let prior=episodeAudio.shots.get(voiceKey(previous.unit.key,previous.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.role);
+      if(action.type==="third-front-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(stage.window.tourThirdFrontStage.cards).sort());
+}
+
+{
+  const id="emotion-modern-guo-yonghuai";
+  const {frames,story}=library.byStory.get(id);
+  const previous=library.byStory.get("emotion-sent-third-front").frames.at(-1);
+  const [opening,us,returning,teaching,letters,flight,accident,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previous.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-tangshan-earthquake");
+  assert.equal(ending.relatedStories[0].id,"emotion-v4-tangshan-earthquake");
+  assert(places.panzhihua.coords[0]<places.beijing.coords[0]&&places.institute.coords[0]<places.tangshan.coords[0]);
+  assert(us.actions.some(action=>action.to==="ithaca"&&action.person?.name==="郭永怀"));
+  assert(returning.insetAtlas.wrapLongitude&&returning.actions.some(action=>action.from==="westcoast"&&action.to==="hongkong"));
+  assert(returning.actions.some(action=>action.type==="route"&&action.paths[0].join()==="hongkong,shenzhen"));
+  assert(teaching.actions.some(action=>action.name==="温功碧"));
+  assert.equal(letters.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert(letters.actions.some(action=>action.name==="郭芹"));
+  assert.deepEqual(flight.actions.filter(action=>action.type==="character").map(action=>action.name),["郭永怀","牟方东"]);
+  const plane=flight.actions.find(action=>action.traveler==="plane");
+  assert(plane.approximate&&plane.paths[0].join()==="lanzhou,nearBeijing");
+  assert.equal(places.nearBeijing.precision,"region");
+  assert.deepEqual(accident.actions.filter(action=>action.state).map(action=>action.state),["date","names","case","papers","record"]);
+  assert(ending.actions.some(action=>action.state==="memorial"));
+  const stage={window:{}};
+  runInNewContext(load("tour-guo-yonghuai-stage.js"),stage);
+  let prior=episodeAudio.shots.get(voiceKey(previous.unit.key,previous.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="journey-inset"){
+        assert(places[action.from]&&places[action.to]&&shot.insetAtlas);
+        assert(action.labels.every(label=>places[label.place]));
+      }
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="guo-yonghuai-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(stage.window.tourGuoYonghuaiStage.cards).sort());
+}
+
+{
+  const id="emotion-v4-tangshan-earthquake";
+  const {frames,story}=library.byStory.get(id);
+  const previous=library.byStory.get("emotion-modern-guo-yonghuai").frames.at(-1);
+  const [opening,quake,neighbors,rescuers,medical,transfer,letter,rebuild,memorial,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previous.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-modern-liu-gaokao");
+  assert.equal(ending.relatedStories[0].id,"emotion-modern-liu-gaokao");
+  assert.deepEqual(places.epicenter.coords,[118+11/60,39+38/60]);
+  assert.notDeepEqual(places.epicenter.coords,places.walls.coords);
+  assert.equal(quake.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert(neighbors.actions.some(action=>action.name==="郭建平"));
+  assert(rescuers.actions.some(action=>action.traveler==="truck"&&
+    action.paths[0].join()==="qinhuangdao,funing,changli,luan,guye,xinhua"));
+  assert(medical.actions.some(action=>action.traveler==="rail"&&action.paths[0].join()==="qingdao,jinan,fengrun"));
+  assert(transfer.actions.some(action=>action.traveler==="rail"&&action.tone==="tang-evac"&&
+    action.paths[0].join()==="fengrun,cangzhou,weifang,yantai,qingdao"));
+  assert(letter.actions.some(action=>action.traveler==="letter"&&action.paths[0].join()==="qingdao,yinchuan"));
+  assert(rebuild.actions.some(action=>action.state==="apartments"));
+  assert(memorial.actions.some(action=>action.name==="彭丛宾"));
+  const stage={window:{}};
+  runInNewContext(load("tour-tangshan-earthquake-stage.js"),stage);
+  let prior=episodeAudio.shots.get(voiceKey(previous.unit.key,previous.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="tangshan-earthquake-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(stage.window.tourTangshanEarthquakeStage.cards).sort());
+}
+
+{
+  const id="emotion-modern-liu-gaokao";
+  const {frames}=library.byStory.get(id);
+  const previous=library.byStory.get("emotion-v4-tangshan-earthquake").frames.at(-1);
+  const [opening,field,notice,preparing,exam,admission,campus,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previous.unit.key).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-modern-chen-typesetting");
+  assert.equal(ending.relatedStories[0].id,"emotion-modern-chen-typesetting");
+  assert(places.tangshan.coords[1]>places.longyan.coords[1]&&places.tongbo.coords[1]>places.longyan.coords[1]);
+  assert(field.actions.some(action=>action.state==="six"&&action.cue==="反复读了六遍"));
+  assert(notice.actions.some(action=>action.state==="newspaper"&&action.place==="beijing"));
+  assert(preparing.actions.some(action=>action.state==="art"));
+  assert(exam.actions.some(action=>action.name==="刘海平"));
+  assert.deepEqual(admission.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["longyan","fuzhou"],["longyan","xiamen"],
+  ]);
+  assert(admission.spoken.some(line=>line.text.includes("厦门大学汉语言文学")));
+  assert(admission.spoken.some(line=>line.text.includes("专业却是历史")));
+  assert(campus.actions.some(action=>action.name==="刘海平"&&action.place==="longyan"));
+  const stage={window:{}};
+  runInNewContext(load("tour-liu-gaokao-stage.js"),stage);
+  let prior=episodeAudio.shots.get(voiceKey(previous.unit.key,previous.order));
+  const seen=new Set();
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    prior=voice;
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate&&action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="liu-gaokao-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.add(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(stage.window.tourLiuGaokaoStage.cards).sort());
+}
+
+
+{
+  const id="emotion-modern-chen-typesetting";
+  const previousId="emotion-modern-liu-gaokao";
+  const nextId="emotion-sent-rural-teacher";
+  const {frames}=library.byStory.get(id);
+  const [opening,people,glyphs,trial,sample,press,collection,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert(places.xiamen.coords[1]<places.pku.coords[1] && places.fengxin.coords[1]<places.museum.coords[1]);
+  assert.deepEqual(people.actions.filter(action=>action.type==="character").map(action=>action.name),["陈堃銶","王选"]);
+  assert(glyphs.actions.some(action=>action.state==="outline" && action.cue==="记录字的轮廓"));
+  assert(trial.actions.some(action=>action.state==="codes" && action.cue==="编码和坐标"));
+  assert(sample.actions.some(action=>action.state==="sample" && action.cue==="报头是《汉字信息处理》"));
+  assert.deepEqual(press.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["pku","xinhua"],["pku","daily"],
+  ]);
+  assert(press.actions.some(action=>action.name==="秦振山" && action.place==="daily"));
+  assert(collection.actions.some(action=>action.state==="museum" && action.place==="museum"));
+
+  const stage={window:{}};
+  runInNewContext(load("tour-chen-typesetting-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(voice.start,prior.start+prior.length);
+    assert.deepEqual(voice.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=voice;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="chen-typesetting-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(voice.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourChenTypesettingStage.cards));
+}
+
+
+{
+  const id="emotion-sent-rural-teacher";
+  const previousId="emotion-modern-chen-typesetting";
+  const nextId="emotion-folk-wang-shunyou";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,arrival,school,students,transfer,baiyang,following,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.equal(places.zaoxia.precision,"region");
+  assert.match(places.zaoxia.description,/未作确址/);
+  assert(places.beijing.coords[1]>places.zaoxia.coords[1] && places.muli.coords[0]<places.zaoxia.coords[0]);
+  assert.deepEqual(arrival.actions.filter(action=>action.type==="rural-teacher-visual").map(action=>action.state),[
+    "bus","ascent","walk","stone","stay",
+  ]);
+  assert(school.actions.some(action=>action.state==="carry"));
+  assert.deepEqual(students.actions.filter(action=>action.type==="character").map(action=>action.name),["小强","小红"]);
+  assert(transfer.spoken.some(line=>line.text.includes("泥洋小学撤销") && line.text.includes("联名信")));
+  assert(transfer.actions.some(action=>action.state==="baiyang" && action.place==="zaoxia"));
+  assert(baiyang.actions.some(action=>action.name==="李霞"));
+  assert(following.actions.some(action=>action.name==="胡祖涛"));
+  assert.equal(ending.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-rural-teacher-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="rural-teacher-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourRuralTeacherStage.cards));
+}
+
+
+{
+  const id="emotion-folk-wang-shunyou";
+  const previousId="emotion-sent-rural-teacher";
+  const nextId="civilian-modern-kaishan-island";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,round,snow,daily,letters,change,later,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert(places.fengxin.coords[0]>places.muli.coords[0] && places.island.coords[0]>places.muli.coords[0]);
+  assert.deepEqual(round.actions.filter(action=>action.traveler==="horse").map(action=>action.paths[0]),[
+    ["muli","baidiao"],["baidiao","sanjueya"],["sanjueya","luobo"],
+  ]);
+  assert.deepEqual(round.actions.filter(action=>action.tone==="mail-past").map(action=>action.paths[0]),[
+    ["muli","baidiao"],["baidiao","sanjueya"],
+  ]);
+  assert(snow.actions.some(action=>action.state==="snow" && action.cue==="雪埋到他的膝盖"));
+  assert(daily.actions.some(action=>action.type==="route" && action.paths[0].join("/")==="baidiao/muli"));
+  assert(letters.spoken.some(line=>line.text.includes("海旭燕") && line.text.includes("益争拉初")));
+  assert(change.actions.some(action=>action.state==="road" && action.place==="sanjueya"));
+  assert(later.actions.some(action=>action.name==="何勇" && action.place==="donglonggou"));
+  assert(later.actions.some(action=>action.type==="route" && action.traveler==="truck"));
+  assert.equal(ending.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-wang-shunyou-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="wang-shunyou-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourWangShunyouStage.cards));
+}
+
+{
+  const id="civilian-modern-kaishan-island";
+  const previousId="emotion-folk-wang-shunyou";
+  const nextId="emotion-v4-veterans-return";
+  const {frames}=library.byStory.get(id);
+  const [opening,arrival,daily,supply,outbound,watch,relief,electricity,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert(places.port.coords[0]>places.muli.coords[0] && places.island.coords[0]>places.port.coords[0]);
+  assert.deepEqual(places.island.coords,[119.872,34.530]);
+  assert.deepEqual(arrival.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["port","island"],["port","island"],
+  ]);
+  assert.deepEqual(outbound.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["port","island"],["island","port"],
+  ]);
+  assert(supply.actions.some(action=>action.name==="王苏" && action.place==="port"));
+  assert(daily.actions.some(action=>action.state==="cistern"));
+  assert(watch.actions.some(action=>action.state==="log"));
+  assert(relief.actions.some(action=>action.name==="颜兵" && action.place==="island"));
+  assert(electricity.actions.some(action=>action.state==="desalinate"));
+
+  const stage={window:{}};
+  runInNewContext(load("tour-kaishan-island-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="kaishan-island-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourKaishanIslandStage.cards));
+}
+
+{
+  const id="emotion-modern-huang-xuhua";
+  const nextId="emotion-exp-nan-rendong";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,letters,magazine,home,sea,legacy,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(veteransReturnId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.equal(magazine.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert(places.tianqian.coords[0]>places.zhaoqing.coords[0]);
+  assert.equal(places.tianqian.precision,"region");
+  assert.equal(places.sea.precision,"region");
+  for(const [shot,from,to] of [
+    [opening,"shanghai","beijing"],[letters,"tianqian","beijing"],
+    [home,"tianqian","zhaoqing"],[ending,"tianqian","pingtang"],
+  ])assert.deepEqual(shot.actions.find(action=>action.type==="route").paths[0],[from,to]);
+  assert(!sea.actions.some(action=>action.type==="route"),"海试只显示海域");
+  assert(magazine.actions.some(action=>action.state==="accounts"));
+  assert(home.actions.some(action=>action.state==="dates"));
+  assert(legacy.actions.some(action=>action.name==="宋思蒙"));
+
+  const stage={window:{}};
+  runInNewContext(load("tour-huang-xuhua-stage.js"),stage);
+  const previous=library.byStory.get(veteransReturnId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(veteransReturnId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="huang-xuhua-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourHuangXuhuaStage.cards));
+}
+
+{
+  const id="emotion-exp-nan-rendong";
+  const previousId="emotion-modern-huang-xuhua";
+  const nextId="emotion-modern-wang-wei";
+  const {frames,story}=library.byStory.get(id);
+  const [opening,survey,walk,relocation,construction,commission,ending]=frames.map(frame=>frame.shot);
+  const {places}=opening.scene;
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.deepEqual(places.fast.coords,story.event_place.coords);
+  assert.equal(places.fast.precision,"site");
+  assert(places.county.coords[0]>places.fast.coords[0] && places.kedu.coords[1]>places.fast.coords[1]);
+  assert.deepEqual(relocation.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["fast","kedu"],["kedu","fast"],
+  ]);
+  assert(walk.actions.some(action=>action.name==="杨朝明") && walk.actions.some(action=>action.name==="杨天信"));
+  assert(survey.actions.some(action=>action.state==="survey" && action.cue==="九十处洼地"));
+  assert(relocation.actions.some(action=>action.state==="homes" && action.cue==="十二户人家要搬"));
+  assert.equal(construction.spoken.find(line=>line.kind==="quote").text,story.quote.text);
+  assert(commission.actions.some(action=>action.name==="姜鹏"));
+  assert(commission.actions.findIndex(action=>action.state==="trial")<
+    commission.actions.findIndex(action=>action.state==="approved"));
+
+  const stage={window:{}};
+  runInNewContext(load("tour-nan-rendong-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="route")assert(action.approximate && action.paths.flat().every(place=>places[place]));
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="nan-rendong-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourNanRendongStage.cards));
+}
+
 {
   const id="emotion-modern-wang-wei";
   const previousId="emotion-exp-nan-rendong";
@@ -245,6 +2243,54 @@ const cues=new Map(scope.window.TERRITORY_GUIDE_SECTIONS.flatMap(section=>sectio
     }
   }
   assert.deepEqual(seen,Object.keys(stage.window.tourJiaYiStage.cards));
+}
+
+{
+  const id="emotion-early-tiying-petition";
+  const previousId="emotion-exp-jia-yi";
+  const nextId="emotion-horizon-chao-cuo";
+  const {frames,story}=library.byStory.get(id);
+  const [intro,charge,travel,petition,decree,later,ending]=frames.map(frame=>frame.shot);
+  const {places}=intro.scene;
+  assert.equal(story.year,-167);
+  assert.equal(library.nextStory.get(previousId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,nextId);
+  assert.equal(ending.relatedStories[0].id,nextId);
+  assert.equal(places.linzi.precision,"region");
+  assert.equal(places.changan.precision,"region");
+  assert(charge.actions.some(action=>action.state==="gaps"&&action.cue==="却没写明告的是哪一条罪"));
+  assert(travel.spoken.some(line=>line.text.includes("本传另记文帝四年")));
+  assert.deepEqual(travel.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[["linzi","changan"]]);
+  assert(travel.actions.filter(action=>action.type==="route").every(action=>action.approximate));
+  assert.equal(petition.spoken.find(line=>line.kind==="quote").text,petition.quote.text);
+  assert.match(petition.quote.by,/汉书·刑法志/);
+  assert.deepEqual(decree.actions.filter(action=>action.state?.startsWith("reform-")).map(action=>action.state),
+    ["reform-labor","reform-cane","reform-capital"]);
+  assert.deepEqual(later.actions.filter(action=>action.state?.endsWith("-reduction")).map(action=>action.state),
+    ["first-reduction","second-reduction"]);
+
+  const stage={window:{}};
+  runInNewContext(load("tour-tiying-stage.js"),stage);
+  const previous=library.byStory.get(previousId).frames.at(-1);
+  let prior=episodeAudio.shots.get(voiceKey(previousId,previous.order));
+  const seen=[];
+  for(const {shot,order} of frames){
+    const row=episodeAudio.shots.get(voiceKey(id,order));
+    assert.equal(row.start,prior.start+prior.length);
+    assert.deepEqual(row.cues.map(cue=>cue.text),shot.spoken.map(line=>line.text));
+    prior=row;
+    for(const action of shot.actions){
+      if(action.place)assert(places[action.place],action.place);
+      if(action.type==="character")assert(shot.characterArt.roles.includes(action.role),action.name);
+      if(action.type==="tiying-visual"){
+        assert(action.avoidPlaces.every(place=>places[place]));
+        seen.push(action.state);
+      }
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(row.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,row.cues,shot.cueWithinLine)<row.length,shot.heading);
+    }
+  }
+  assert.deepEqual(seen,Object.keys(stage.window.tourTiyingStage.cards));
 }
 
 const preQin = spine.units.find(unit=>unit.key==="pre-qin").frames[0].shot;
@@ -732,6 +2778,7 @@ const wujiangFrames=storyBranch(library,spine,wujiangId).frames;
   assert.equal(palace.lensPlaces[0],"palace");
   assert(palace.caption.includes("遗址区域")&&paths(palace).length===0);
   assert(records.spoken.some(({text})=>text.includes("没有案卷可复核")));
+  assert.equal(records.listenNext,"emotion-exp-jia-yi");
   for(const {shot,order} of frames){
     const recorded=episodeAudio.shots.get(voiceKey(id,order));
     assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
@@ -743,6 +2790,269 @@ const wujiangFrames=storyBranch(library,spine,wujiangId).frames;
       const regions=new Set(shot.contextMap?.references.map(region=>region.place));
       for(const place of referenced){
         assert(action.type==="territory-context" ? regions.has(place) : shot.scene.places[place],place);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-horizon-chao-cuo", prior="emotion-early-tiying-petition";
+  const frames=storyBranch(library,spine,id).frames;
+  const [fiefs,decree,revolt,execution,supply,aftermath]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  const previous=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,previous.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail.track===head.track && tail.start+tail.length===head.start);
+  assert(fiefs.actions.some(action=>action.highlight?.includes("liuJi")));
+  assert(fiefs.actions.some(action=>action.highlight?.includes("liuChang")));
+  assert(decree.spoken.some(line=>line.kind==="quote"&&line.text===library.byStory.get(id).story.quote.text));
+  assert.deepEqual(paths(revolt),[["guangling","huaiCross"],["huaiCross","suiyang"]]);
+  assert(revolt.actions.some(action=>action.rings?.includes("linzi")));
+  const partition=revolt.actions.find(action=>action.highlight?.includes("jiaodong"));
+  assert.deepEqual(partition.highlight,["jinan","zichuan","jiaoxi","jiaodong"]);
+  assert.deepEqual(partition.places.filter(place=>!["court","liang","qi"].includes(place)).sort(),
+    ["wu","chu","zhao","jinan","zichuan","jiaoxi","jiaodong"].sort());
+  assert.deepEqual(paths(execution),[["changan","suiyang"]]);
+  assert(supply.actions.some(action=>action.type==="break"&&action.paths[0].includes("sikou")));
+  assert.deepEqual(paths(aftermath),[["suiyang","dantu"]]);
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      const sites=[...(action.paths ?? []).flat(),...(action.places ?? []),...(action.rings ?? []),action.place].filter(Boolean);
+      const regionIds=new Set(shot.contextMap?.references.map(region=>region.place));
+      for(const site of sites){
+        assert(action.type==="territory-context" ? regionIds.has(site) : shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-exp-zhou-yafu", prior="emotion-horizon-chao-cuo";
+  const frames=storyBranch(library,spine,id).frames;
+  const [frontier,camps,detour,siege,court,charge,prison,memory]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  const previous=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,previous.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail.track===head.track && tail.start+tail.length===head.start);
+  assert(frontier.actions.some(action=>action.places?.includes("shangjun")&&action.places?.includes("yunzhong")));
+  assert.deepEqual(paths(camps),[["bashang","jimen"],["jimen","xiliu"]]);
+  const passage=camps.actions.find(action=>action.type==="local-passage");
+  assert.deepEqual([passage.place,passage.labels,passage.symbol],["xiliu",["营门","营内"],"cart"]);
+  assert(camps.spoken.some(line=>line.kind==="quote"&&line.text===library.byStory.get(id).story.quote.text));
+  assert.deepEqual(paths(detour),[["bashang","xiaomian","luoyang"],["bashang","lantian","wuguan","luoyang"]]);
+  assert(siege.actions.some(action=>action.type==="break"&&action.paths[0].includes("sikou")));
+  assert.deepEqual(paths(court),[["suiyang","changan"]]);
+  assert.deepEqual(charge.actions.filter(action=>action.type==="person-chain").map(action=>action.active),[0,1,2]);
+  assert(paths(prison).length===0&&prison.spoken.some(({text})=>text.includes("妻子把他拦住了")));
+  assert.equal(memory.map,"today");
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    const sites=action=>[...(action.paths??[]).flat(),...(action.places??[]),...(action.rings??[]),action.place].filter(Boolean);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const site of sites(action)) assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const id="civilian-han-ganfu", prior="emotion-exp-zhou-yafu";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,detained,westbound,journey,returning,report,memory]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  const previous=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,previous.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.equal(opening.map,"hexi-before");
+  assert.deepEqual(paths(detained),[["changan","longxi"]]);
+  assert(westbound.actions.filter(action=>action.paths).every(action=>action.type==="bearing"));
+  assert(westbound.actions.some(action=>action.type==="person-chain"&&action.rows[1].name==="甘父"));
+  assert.deepEqual(paths(journey),[["dayuan","kangju"],["kangju","yuezhi"],["yuezhi","daxia"]]);
+  assert(journey.spoken.some(({text})=>text.includes("王的儿子")&&text.includes("王的夫人")));
+  assert(returning.actions.filter(action=>action.paths).every(action=>action.type==="bearing"));
+  assert(returning.actions.some(action=>action.type==="person-chain"&&action.active===2));
+  assert(report.actions.some(action=>action.type==="person-chain"&&action.rows[0].event==="百余名随行人"));
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,"emotion-ed-ji-an");
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    const regions=new Set(shot.contextMap?.references.map(region=>region.place));
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      const sites=[...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean);
+      for(const site of sites){
+        assert(action.type==="territory-context" ? regions.has(site) : shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-ed-ji-an", prior="civilian-han-ganfu", next="guard-ancient-wei-qing";
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const priorFrames=storyBranch(library,spine,prior).frames;
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,dispute,relief,trial,posts,memory]=frames.map(({shot})=>shot);
+  const tail=episodeAudio.shots.get(voiceKey(prior,priorFrames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.deepEqual(paths(opening),[["changan","henei"]]);
+  assert(dispute.scene.places.henei.coords[1]>dispute.scene.places.huang.coords[1]);
+  assert(dispute.scene.places.huang.coords[1]>dispute.scene.places.henan.coords[1]);
+  assert.deepEqual(dispute.actions.filter(action=>action.type==="territory-context").map(action=>action.highlight),
+    [["henei"],["henan"],["henei"],["henei","henan"]]);
+  assert(!relief.actions.some(action=>action.type==="route"));
+  const decisions=relief.actions.filter(action=>action.type==="person-chain");
+  assert.deepEqual(decisions.map(action=>action.active),[0,1,2]);
+  assert.deepEqual(decisions[0].rows.map(row=>row.symbol),["staff","grain","bowl"]);
+  assert(trial.spoken.some(line=>line.kind==="quote" && line.text===library.byStory.get(id).story.quote.text));
+  assert.deepEqual(paths(trial),[["huang","changan"]]);
+  assert.deepEqual(paths(posts),[["xingyang","donghai"],["donghai","huaiyang"]]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+  for(const {shot,order} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="guard-ancient-wei-qing", prior="emotion-ed-ji-an", next="guard-ancient-huo-qu-bing";
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,campaign,annexation,settlement,border,memory]=frames.map(({shot})=>shot);
+  const last=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,last.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert(opening.actions.some(action=>action.type==="river-feature"&&action.river==="Huang"));
+  assert.deepEqual(paths(campaign),[["yunzhong","gaoque"],["gaoque","hetao"]]);
+  const change=annexation.actions.find(action=>action.type==="territory-context");
+  assert(annexation.initialTerritories.includes("hetao")&&!change.places.includes("hetao"));
+  assert.deepEqual(change.highlight,["after","shuofang","wuyuan"]);
+  assert(annexation.actions.some(action=>action.type==="stronghold"&&action.place==="shuofang"));
+  assert.deepEqual(paths(settlement),[["interior","shuofang"],["supplies","shuofang"]]);
+  assert.deepEqual(settlement.actions.filter(action=>action.type==="route").map(action=>action.traveler),["family","supply"]);
+  assert(border.actions.filter(action=>action.paths).every(action=>action.type==="bearing"));
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      const areaNames=shot.contextMap?.references.map(region=>region.place);
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(action.type==="territory-context" ? areaNames.includes(site) : shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="guard-ancient-huo-qu-bing", prior="guard-ancient-wei-qing", next="emotion-hero-li-guang";
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,spring,summer,autumn,settlement,commandery,memory]=frames.map(({shot})=>shot);
+  const last=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,last.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.equal(opening.map,"hexi-before");
+  const openingLeaders=opening.actions.filter(action=>action.type==="light").flatMap(action=>action.places);
+  assert(openingLeaders.includes("xiutu")&&openingLeaders.includes("hunye"));
+  assert(opening.scene.places.xiutu.coords[0]>opening.scene.places.hunye.coords[0]);
+  assert(opening.spoken.some(({text})=>text.includes("武威")&&text.includes("休屠王")&&text.includes("张掖")&&text.includes("浑邪王")));
+  assert.deepEqual(paths(spring),[["longxi","yanzhi"]]);
+  assert(summer.actions.some(action=>action.type==="light"&&action.places.includes("qilian")));
+  assert(summer.actions.some(action=>action.type==="light"&&action.places.includes("tianshan")));
+  assert(summer.actions.filter(action=>action.paths).every(action=>action.type==="bearing"));
+  assert(autumn.actions.some(action=>action.type==="focus"&&action.cue.includes("李息")));
+  assert(autumn.actions.some(action=>action.place==="xiutu"&&action.cue.includes("浑邪王杀了休屠王")));
+  assert(autumn.actions.some(action=>action.place==="changan"&&action.cue.includes("封他为侯")));
+  assert(autumn.spoken.some(({text})=>text.includes("四万余人")&&text.includes("号称十万")));
+  assert(autumn.actions.some(action=>action.traveler==="letter"&&action.paths[0].join()==="river,changan"));
+  assert(frames.every(({shot})=>!shot.contextMap?.references.some(region=>region.approximate)));
+  assert.equal(settlement.map,"hexi-before");
+  assert.equal(settlement.next_map,"hexi");
+  assert(settlement.afterCaption.includes("前50年"));
+  assert.deepEqual(paths(settlement),[["westHexi","frontierColonies"],["eastland","hetao"]]);
+  assert.deepEqual(settlement.actions.filter(action=>action.type==="route").map(action=>action.traveler),["family","resident"]);
+  assert.equal(commandery.map,"hexi");
+  assert.deepEqual(commandery.actions.filter(action=>action.type==="light").map(action=>action.places[0]),
+    ["wuwei","zhangye","jiuquan","dunhuang","xuanquan"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-hero-li-guang", prior="guard-ancient-huo-qu-bing";
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,suWuLiLingId);
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,request,detour,missed,report,people,memory]=frames.map(({shot})=>shot);
+  const tail=episodeAudio.shots.get(voiceKey(prior,storyBranch(library,spine,prior).frames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.equal(opening.map,"nanyue-before");
+  assert(opening.caption.includes("约前112年"));
+  assert.deepEqual(paths(opening),[["dingxiang","northWei"],["dai","northHuo"]]);
+  assert.deepEqual(paths(request),[["dingxiang","outside"]]);
+  assert.deepEqual(paths(detour),[["outside","northWei"],["outside","east"]]);
+  assert.deepEqual(paths(missed),[["outside","east"],["northWei","northWest"],["northWei","south"]]);
+  assert(frames.every(({shot})=>shot.actions.filter(action=>action.paths).every(action=>action.type==="bearing"&&action.approximate)));
+  assert(missed.caption.includes("迷路处与相遇处未详"));
+  assert(report.actions.some(action=>action.guidance?.includes("同行军士")));
+  assert(people.actions.some(action=>action.guidance?.includes("伤亡与归乡去向未单列")));
+  assert.equal(memory.relatedStories[0].id,suWuLiLingId);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
       }
     }
   }
@@ -785,6 +3095,606 @@ for(const [frames,timing] of [[suWuMain,audio],[suWuBranch,episodeAudio]]){
       assert(locations.every(place=>scene.places[place]),heading);
       assert(!action.paths||action.approximate,heading);
       assert(cueStart(action,record.cues)<record.length,heading);
+    }
+  }
+}
+
+{
+  const id="sima-qian-shiji", next="emotion-sent-juyan-clerks";
+  assert.equal(library.nextStory.get(suWuLiLingId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,travels,father,sentence,writing,legacy,border]=frames.map(({shot})=>shot);
+  const tail=episodeAudio.shots.get(voiceKey(suWuLiLingId,suWuBranch.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.equal(opening.map,"nanyue-commanderies");
+  assert.deepEqual(paths(opening),[["juyan","changan"]]);
+  assert.deepEqual(paths(travels),[["longmen","jianghuai"],["jianghuai","kuaiji"]]);
+  assert(frames.every(({shot})=>shot.actions.filter(action=>action.paths).every(action=>action.type==="bearing"&&action.approximate)));
+  assert(father.actions.some(action=>action.place==="heluo"&&action.title.includes("司马谈")));
+  assert(sentence.caption.includes("狱址未详"));
+  assert.deepEqual(writing.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert.deepEqual([writing.next_map,writing.nextSegment],["qin",2]);
+  assert.equal(legacy.next_map,"today");
+  assert.equal(border.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-sent-juyan-clerks", prior="sima-qian-shiji", next="emotion-hero-chen-tang";
+  const stop=stops.find(item=>item.story_id===id);
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,ration,people,post,shoes,letter,legacy]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const priorFrames=storyBranch(library,spine,prior).frames;
+  const tail=episodeAudio.shots.get(voiceKey(prior,priorFrames.at(-1).order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.deepEqual([stop.event_place.name,stop.event_place.coords,stop.year,stop.approximate],
+    ["悬泉置",post.scene.places.xuanquan.coords,-61,false]);
+  assert.notDeepEqual(opening.scene.places.fort.coords,opening.scene.places.xuanquan.coords);
+  const tally=ration.actions.find(action=>action.type==="tally");
+  assert.deepEqual([tally.place,tally.count,tally.total],["fort",22,22]);
+  assert(people.actions.some(action=>action.type==="focus"&&action.title.startsWith("尚武")));
+  assert(people.actions.some(action=>action.place==="huaiyang"&&action.title.includes("籍贯")));
+  assert.deepEqual(paths(people),[]);
+  assert(post.spoken.some(line=>line.text.includes("长罗侯常惠的部属")));
+  assert.deepEqual(shoes.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert.deepEqual([...paths(shoes),...paths(letter)],[]);
+  assert(letter.actions.some(action=>action.type==="person-chain"&&action.active===2));
+  assert.deepEqual([legacy.map,legacy.next_map,legacy.relatedStories[0].id],["today","hexi",next]);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    const phrases=[shot.cutCue,...shot.actions.flatMap(({cue,until})=>[cue,until])].filter(Boolean);
+    for(const phrase of phrases)assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+    for(const action of shot.actions){
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-hero-chen-tang", prior="emotion-sent-juyan-clerks", next="emotion-fl-wang-zhaojun";
+  const frames=storyBranch(library,spine,id).frames;
+  const [,orders,march,rescued,siege,report,exile,memory]=frames.map(({shot})=>shot);
+  const tailFrame=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,tailFrame.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  const stop=stops.find(item=>item.story_id===id);
+  assert.deepEqual([stop.year,stop.event_place.name,stop.event_place.precision,stop.event_place.coords],
+    [-36,"康居","region",siege.scene.places.talas.coords]);
+  assert(orders.actions.some(action=>action.cue==="假传皇帝命令"));
+  assert.deepEqual(paths(march),[["wensu","lake","east"],["congl","dayuan"]]);
+  assert(march.actions.filter(action=>action.paths).every(action=>action.approximate));
+  assert(rescued.actions.some(action=>action.title?.includes("470 人")));
+  assert(rescued.actions.some(action=>action.title?.startsWith("开牟")));
+  const city=siege.actions.find(action=>action.type==="stronghold");
+  assert.equal(city.layout,"double-wall");
+  assert.deepEqual(Object.keys(city.states),["siege","outerLost","breach"]);
+  assert(siege.actions.some(action=>action.title?.startsWith("杜勋")));
+  assert.match(siege.orientation.when,/前36年/u);
+  assert.match(report.orientation.when,/前35年/u);
+  assert.deepEqual(report.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert.deepEqual(paths(exile),[["changan","dunhuang"],["dunhuang","anding"],["anding","changan"]]);
+  assert.equal(memory.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    const beats=shot.actions.flatMap(action=>[action,...Object.values(action.states ?? {})]);
+    for(const action of beats){
+      for(const phrase of [action.cue,action.until].filter(Boolean))
+        assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-fl-wang-zhaojun", prior="emotion-hero-chen-tang", next="emotion-early-li-shan-care";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,palace,departure,petition,children,versions,heritage,handoff]=frames.map(({shot})=>shot);
+  const tailFrame=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,tailFrame.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert(opening.actions.some(action=>action.places?.includes("wuyuan")&&action.places?.includes("yunzhong")));
+  assert(palace.actions.some(action=>action.rows?.map(row=>row.name).join("/") === "汉书/后汉书"));
+  assert.deepEqual(paths(departure),[["changan","north"]]);
+  assert(departure.actions.some(action=>action.places?.includes("shanggu")));
+  assert(departure.actions.some(action=>action.places?.includes("dunhuang")));
+  assert(departure.actions.some(action=>action.title?.startsWith("侯应")));
+  assert.deepEqual(petition.actions.filter(action=>action.paths).map(action=>[action.paths,action.traveler]),
+    [[[["north","changan"]],"letter"]]);
+  assert(children.actions.some(action=>action.rows?.some(row=>row.event.includes("须卜居次"))));
+  assert.deepEqual(paths(children),[["north","changan"]]);
+  assert(versions.actions.some(action=>action.rows?.map(row=>row.name).join("/") === "史书/笔记/杂剧"));
+  assert.deepEqual(paths(versions),[]);
+  assert.equal(heritage.map,"today");
+  assert.deepEqual(heritage.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert(heritage.actions.some(action=>action.place==="grave"&&action.detail?.includes("有待确认")));
+  assert.deepEqual([handoff.map,handoff.next_map,handoff.relatedStories[0].id],["xin-breakup","eastern-han-founded",next]);
+  for(const {order,shot} of frames){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    const beats=shot.actions.flatMap(action=>[action,...Object.values(action.states ?? {})]);
+    for(const phrase of [shot.cutCue,...beats.flatMap(({cue,until})=>[cue,until])].filter(Boolean)){
+      assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+    }
+    for(const action of beats){
+      for(const site of [...(action.paths??[]).flat(),...(action.places??[]),action.place].filter(Boolean)){
+        assert(shot.scene.places[site],site);
+      }
+    }
+  }
+}
+
+{
+  const id="emotion-early-li-shan-care", prior="emotion-fl-wang-zhaojun", next="emotion-exp-ma-yuan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,departure,care,home,letter,grave,handoff]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const preceding=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert(opening.orientation.when.includes("事发年份未详"));
+  assert.deepEqual(opening.lensPlaces,["luoyang","yuyang"]);
+  assert.deepEqual(paths(departure),[["yuyang","xiaqiu"]]);
+  assert(departure.actions.some(action=>action.approximate&&action.traveler==="carry-child"));
+  assert(care.actions.some(action=>action.rows?.map(row=>row.name).join("/") === "李续/李善"));
+  assert(home.orientation.when.includes("十岁"));
+  assert.deepEqual(paths(home),[["xiaqiu","yuyang"]]);
+  assert(home.actions.some(action=>action.approximate&&action.traveler==="guardian-child"));
+  assert.deepEqual(paths(letter),[["xiaqiu","luoyang"]]);
+  assert(letter.actions.some(action=>action.approximate&&action.traveler==="letter"));
+  assert.deepEqual(paths(grave),[["luoyang","yuyang"]]);
+  assert(grave.actions.some(action=>action.place==="rinan"&&action.title?.includes("日南")));
+  assert(handoff.actions.some(action=>action.place==="hejian"&&action.title?.includes("河间相")));
+  assert(handoff.actions.some(action=>action.type==="person-chain-clear"));
+  assert.deepEqual(paths(handoff),[]);
+  assert.equal(handoff.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    assert(shot.sources.every(source=>Array.isArray(source)&&source.length===2&&source[0]&&/^https?:\/\//.test(source[1])));
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const id="emotion-exp-ma-yuan", prior="emotion-early-li-shan-care", next="emotion-early-meng-guang-home";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,departure,choice,siege,negotiation,charges,resolution]=frames.map(({shot})=>shot);
+  const preceding=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.deepEqual(preceding.shot.scene.places.hutou.coords,opening.scene.places.hutou.coords);
+  assert.deepEqual(opening.scene.places.hutou.coords,library.byStory.get(id).story.event_place.coords);
+  assert.equal(opening.map,"eastern-han-founded");
+  assert(opening.actions.some(action=>action.title?.includes("相单程")));
+  assert.deepEqual(departure.spoken.filter(({kind})=>kind==="quote").map(({text})=>text),[library.byStory.get(id).story.quote.text]);
+  assert.deepEqual(paths(choice),[["liEast","chong"],["yuanEast","hutou"]]);
+  assert(choice.actions.filter(action=>action.paths).every(action=>action.approximate&&!action.traveler));
+  assert(choice.actions.some(action=>action.place==="tianmen"&&action.title?.includes("另一说")));
+  assert.deepEqual(paths(siege),[["yuanDownstream","hutou"]]);
+  assert(siege.actions.some(action=>action.water&&action.traveler==="transport"&&action.approximate));
+  assert(siege.actions.some(action=>action.title?.includes("船到此受阻")));
+  assert(negotiation.actions.some(action=>action.title?.includes("宋均")));
+  assert(negotiation.actions.some(action=>action.label?.includes("吕种")));
+  assert.deepEqual(paths(charges),[["hutou","luoyang"]]);
+  assert(charges.actions.some(action=>action.traveler==="letter"));
+  assert(charges.actions.some(action=>action.title?.includes("暂葬")&&action.detail.includes("没有精确坐标")));
+  assert(resolution.spoken.some(({text})=>text.includes("二十九年")));
+  assert.equal(resolution.relatedStories[0].id,next);
+  assert.deepEqual(paths(resolution),[]);
+  for(const {order,shot} of frames){
+    assert(shot.sources.every(source=>Array.isArray(source)&&source.length===2&&source[0]&&/^https?:\/\//.test(source[1])));
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const id="emotion-early-meng-guang-home", prior="emotion-exp-ma-yuan", next=gengGongId;
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,farm,song,migration,daily,home,legacy,handoff]=frames.map(({shot})=>shot);
+  const previous=storyBranch(library,spine,prior).frames.at(-1);
+  const following=storyBranch(library,spine,next).frames[0];
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(previous.shot.scene.places.guanzhong.coords,opening.scene.places.pingling.coords);
+  for(const [left,leftId,right,rightId] of [[previous,prior,frames[0],id],[frames.at(-1),id,following,next]]){
+    const tail=episodeAudio.shots.get(voiceKey(leftId,left.order));
+    const head=episodeAudio.shots.get(voiceKey(rightId,right.order));
+    assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  }
+  assert(opening.orientation.when.includes("年份未详"));
+  assert.deepEqual(paths(farm),[["pingling","baling"]]);
+  assert.deepEqual(paths(song),[["baling","luoyang"],["luoyang","qilu"]]);
+  assert.deepEqual(paths(migration),[["qilu","wuzhong"]]);
+  assert.deepEqual(daily.actions.filter(action=>action.type==="household-work").map(({step,place,until})=>[step,place,until]),
+    [["pounding","wuzhong","做完活回来"],["serving","wuzhong","皋伯通看到"]]);
+  assert(daily.actions.some(action=>action.rows?.some(row=>row.name==="皋伯通")));
+  assert.deepEqual(paths(home),[["wuzhong","pingling"]]);
+  assert(home.actions.some(action=>action.traveler==="guardian-child"));
+  assert.equal(legacy.map,"today");
+  assert(legacy.actions.some(action=>action.place==="hongshan"&&action.detail?.includes("今日寻迹")));
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert.deepEqual(paths(handoff),[]);
+  for(const {order,shot} of frames){
+    assert(shot.sources.every(source=>Array.isArray(source)&&source.length===2&&source[0]&&/^https?:\/\//.test(source[1])));
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const id=fanQiangId, prior=gengGongId, next="garrison-ban-chao-return";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,merge,snow,gate,home,after,handoff]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const preceding=storyBranch(library,spine,prior).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(prior,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  for(const name of ["shule","dunhuang","liuzhong","yumen"]){
+    assert.deepEqual(opening.scene.places[name].coords,preceding.shot.scene.places[name].coords);
+  }
+  assert.deepEqual(paths(opening),[["shule","dunhuang"]]);
+  assert(opening.actions.some(action=>action.traveler==="garment"));
+  assert.deepEqual(paths(merge),[["zhangye","jiuquan","dunhuang","liuzhong"],["shanshan","liuzhong"]]);
+  assert.equal(new Set(merge.actions.filter(action=>action.paths).map(action=>action.tone)).size,2);
+  assert.deepEqual(paths(snow),[["liuzhong","range","shule"]]);
+  assert(snow.actions.some(action=>action.traveler==="garrison"&&action.approximate));
+  assert.deepEqual(gate.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert(gate.actions.some(action=>action.type==="stronghold-state"&&action.state==="relief"));
+  assert.deepEqual(home.actions.filter(action=>action.type==="tally").map(({place,count})=>[place,count]),[["shule",26],["yumen",13]]);
+  assert.deepEqual(paths(home),[["shule","yumen"]]);
+  assert(after.actions.some(action=>action.title?.includes("郑众")));
+  assert(after.actions.some(action=>action.place==="gong"&&action.title?.includes("县丞")));
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert.deepEqual(paths(handoff),[]);
+  for(const {order,shot} of frames){
+    assert(shot.sources.every(source=>Array.isArray(source)&&source.length===2&&source[0]&&/^https?:\/\//.test(source[1])));
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const id=banChaoId, next="emotion-early-bao-chu-family";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,stay,petition,family,handover,home,withdrawal,handoff]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(fanQiangId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const preceding=storyBranch(library,spine,fanQiangId).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(fanQiangId,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+  assert.deepEqual(petition.scene.places.qiuci.coords,preceding.shot.scene.places.qiuci.coords);
+  assert.deepEqual(opening.scene.places.yumen.coords,preceding.shot.scene.places.yumen.coords);
+  assert.notDeepEqual(opening.scene.places.shule.coords,opening.scene.places.qitai.coords);
+  assert.deepEqual(paths(opening),[["shanshan","yutian","shule"]]);
+  assert.deepEqual(paths(stay),[["shule","yutian"],["yutian","shule"]]);
+  assert(stay.actions.some(action=>action.place==="shule"&&action.title?.includes("黎弇")));
+  assert(stay.actions.some(action=>action.place==="yutian"&&action.title?.includes("于阗王侯")));
+  assert.deepEqual(paths(petition),[["qiuci","luoyang"]]);
+  assert.equal(petition.actions.find(action=>action.paths).traveler,"letter");
+  assert.deepEqual(petition.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[library.byStory.get(id).story.quote.text]);
+  assert.deepEqual(paths(family),[["qiuci","yumen"]]);
+  assert.equal(family.actions.find(action=>action.paths).traveler,"person");
+  assert(family.actions.some(action=>action.place==="luoyang"&&action.title?.includes("班昭上书")));
+  assert.deepEqual(handover.actions.filter(action=>action.type==="person-chain").map(action=>action.rows[action.active].name),
+    ["班超","任尚","吏士"]);
+  assert.deepEqual(paths(home),[["qiuci","luoyang"]]);
+  assert.equal(home.actions.find(action=>action.paths).traveler,"resident");
+  assert.deepEqual(paths(withdrawal),[["dunhuang","liuzhong"],["liuzhong","dunhuang"]]);
+  assert.equal(handoff.next_map,"han-breakup");
+  assert(handoff.spoken.some(line=>line.text.includes(handoff.cutCue)));
+  assert.equal(handoff.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    assert(shot.sources.every(source=>Array.isArray(source)&&source.length===2&&source[0]&&/^https?:\/\//.test(source[1])));
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+
+{
+  const watched=[
+    [baoChuId,banChaoId,guoZhouId],
+    [guoZhouId,baoChuId,caiYanId],
+    [caiYanId,guoZhouId,"guard-early-jiangling"],
+  ];
+  for(const [id,prior,next] of watched){
+    const branch=storyBranch(library,spine,id).frames;
+    const preceding=storyBranch(library,spine,prior).frames.at(-1);
+    assert.equal(library.nextStory.get(prior).story_id,id);
+    assert.equal(library.nextStory.get(id).story_id,next);
+    const tail=episodeAudio.shots.get(voiceKey(prior,preceding.order));
+    const head=episodeAudio.shots.get(voiceKey(id,0));
+    assert(tail && head && tail.track===head.track && tail.start+tail.length===head.start);
+    assert.equal(branch.at(-1).shot.relatedStories[0].id,next);
+    assert.deepEqual(paths(branch.at(-1).shot),[]);
+    const entry=branch[0].shot;
+    const shared={[baoChuId]:"xinfeng",[guoZhouId]:"xuchang",[caiYanId]:"chenliu"}[id];
+    assert.deepEqual(entry.scene.places[shared].coords,preceding.shot.scene.places[shared].coords);
+    for(const {order,shot} of branch){
+      const recorded=episodeAudio.shots.get(voiceKey(id,order));
+      assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+      for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+        for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+        if(routes)assert(approximate);
+        for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+      }
+    }
+  }
+  const staged=shot=>shot.actions.filter(action=>action.type==="person-chain").map(action=>action.rows[action.active].name);
+  const [baz,food,rescue,asylum,home]=storyBranch(library,spine,baoChuId).frames.map(({shot})=>shot);
+  assert.deepEqual(paths(baz),[["luoyang","changan"]]);
+  assert(baz.actions.some(action=>action.places?.includes("fengyi")));
+  assert(baz.actions.some(action=>action.places?.includes("fufeng")));
+  const foodPassage=food.actions.find(action=>action.type==="local-passage");
+  assert.deepEqual(foodPassage.labels,["采蓬实","回家做饭"]);
+  assert.deepEqual(foodPassage.icons,["stalk","house"]);
+  assert.equal(foodPassage.symbol,"grain");
+  assert.deepEqual(paths(food),[]);
+  assert.deepEqual(paths(rescue),[]);
+  assert.deepEqual(staged(rescue),["鲍出","母亲","邻家老人"]);
+  assert.deepEqual(paths(asylum),[["xinfeng","nanyang"]]);
+  assert.deepEqual(paths(home),[["nanyang","xinfeng"]]);
+  assert.equal(home.actions.find(action=>action.paths).traveler,"carry-elder");
+
+  const [opening,expedition,chibi,jiangling,plan,baqiu,transfer]=storyBranch(library,spine,guoZhouId).frames.map(({shot})=>shot);
+  assert(opening.contextMap.labelsOnly);
+  assert.deepEqual(paths(expedition),[["yi","yanshan","liucheng"],["liucheng","yi"]]);
+  assert(expedition.caption.includes("病逝确址未详"));
+  assert.deepEqual(expedition.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[catalog[guoZhouId].quote.text]);
+  assert.equal(chibi.map,"red-cliffs-geography");
+  assert.deepEqual(paths(jiangling),[["chibi","jiangling"]]);
+  assert(jiangling.actions.some(action=>action.title?.includes("江陵易手")));
+  assert.deepEqual(paths(plan),[["jiangling","jing"],["jiangling","chengdu"]]);
+  const planRoute=plan.actions.find(action=>action.tone==="planned");
+  assert.deepEqual(planRoute.paths,[["jiangling","chengdu"]]);
+  assert.equal(planRoute.tone,"planned");
+  assert.equal(planRoute.traveler,null);
+  assert.deepEqual(paths(baqiu),[["jing","baqiu"],["baqiu","wuhu"]]);
+  assert(baqiu.caption.includes("裴注"));
+  assert.deepEqual(staged(transfer),["周瑜","鲁肃","程普"]);
+  assert.deepEqual(paths(transfer),[["jiangling","lukou"]]);
+}
+
+
+{
+  const id=caiYanId;
+  const [entry,frontier,ransom,farewell,hearing,writing,memory,handoff]=storyBranch(library,spine,id).frames.map(({shot})=>shot);
+  assert.deepEqual(paths(entry),[]);
+  assert.deepEqual(paths(frontier),[["central","south"]]);
+  assert(frontier.actions.some(action=>action.places?.includes("meiji")));
+  assert(frontier.actions.some(action=>action.places?.includes("pingyang")));
+  assert.deepEqual(paths(ransom),[["central","south"]]);
+  assert.equal(ransom.actions.find(action=>action.paths).traveler,"jade-offering");
+  assert(ransom.actions.some(action=>action.type==="note"&&action.text.includes("归年未定")));
+  assert.deepEqual(farewell.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[catalog[id].quote.text]);
+  assert.deepEqual(farewell.actions.filter(action=>action.type==="note").map(action=>action.text.split(" · ")[0]),["诗篇","史传"]);
+  assert.deepEqual(paths(farewell),[["south","central"]]);
+  assert.deepEqual(paths(hearing),[]);
+  assert.deepEqual(hearing.actions.filter(action=>action.type==="person-chain").map(action=>action.rows[action.active].name),
+    ["董祀","蔡琰","曹操"]);
+  assert.equal(hearing.actions.find(action=>action.type==="local-passage").symbol,"letter");
+  assert.deepEqual(writing.actions.filter(action=>action.type==="person-chain").map(action=>action.rows[action.active].event),
+    ["父亲给过她四千来卷","还能背诵四百余篇","请纸笔，写成后送出"]);
+  assert.equal(writing.actions.find(action=>action.type==="local-passage").symbol,"pen");
+  assert.equal(memory.next_map,"today");
+  assert.equal(handoff.next_map,"jingzhou-hanzhong");
+  assert.equal(handoff.nextSegment,2);
+  for(const shot of [memory,handoff])assert(shot.spoken.some(line=>line.text.includes(shot.cutCue)));
+}
+
+
+{
+  const id=jianglingId, next="emotion-v4-cao-zhi";
+  const branch=storyBranch(library,spine,id).frames;
+  const [entry,front,change,households,messages,retreat,memory,handoff]=branch.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(caiYanId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const preceding=storyBranch(library,spine,caiYanId).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(caiYanId,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(id,0));
+  assert(tail&&head&&tail.track!==head.track&&head.start===0);
+  assert.deepEqual(entry.scene.places.jiangling.coords,preceding.shot.scene.places.jiangling.coords);
+  assert.equal(entry.map,preceding.shot.next_map);
+  assert.equal(entry.segment,1);
+  assert.deepEqual(entry.factions.map(({id})=>id),["cao","liu","sun"]);
+  assert(front.scene.places.fancheng.coords[1]>front.scene.places.xiangyang.coords[1]);
+  assert.deepEqual(paths(front),[["jiangling","fancheng"],["caoRelief","fancheng"],["fancheng","jiangling"],["caoRelief","fancheng"]]);
+  assert.deepEqual(change.actions.filter(action=>action.type==="city-control").map(({place,owner})=>[place,owner]),
+    [["gongan","liu"],["jiangling","liu"],["gongan","sun"],["jiangling","sun"]]);
+  assert.equal(change.nextSegment,2);
+  assert.equal(change.actions.find(action=>action.place==="jiangling"&&action.owner==="sun").cue,change.cutCue);
+  assert.deepEqual(paths(change),[["xunyang","gongan"]]);
+  const stages=shot=>shot.actions.filter(action=>action.type==="person-chain").map(action=>action.rows[action.active].name);
+  assert.deepEqual(stages(households),["老人","病人","缺衣粮"]);
+  assert.deepEqual(paths(messages),[["retreat","jiangling"],["jiangling","retreat"]]);
+  assert.deepEqual(messages.actions.filter(action=>action.paths).map(action=>action.traveler),["person","letter"]);
+  assert.equal(retreat.actions.find(action=>action.type==="local-passage").labels[1],"尚十余骑");
+  assert.deepEqual(paths(retreat),[["fancheng","maicheng"],["maicheng","zhang"]]);
+  assert.equal(memory.next_map,"today");
+  assert.equal(handoff.next_map,"three-kingdoms");
+  assert.equal(handoff.relatedStories[0].id,next);
+  for(const {order,shot} of branch){
+    const recorded=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recorded?.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const branch=storyBranch(library,spine,caoZhiId).frames;
+  const [entry,family,departure,poem,legacy,handoff]=branch.map(({shot})=>shot);
+  const next="guard-ancient-wuzhangyuan";
+  assert.equal(library.nextStory.get(jianglingId).story_id,caoZhiId);
+  assert.equal(library.nextStory.get(caoZhiId).story_id,next);
+  const preceding=storyBranch(library,spine,jianglingId).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(jianglingId,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(caoZhiId,0));
+  assert.equal(tail.track,head.track);
+  assert.equal(tail.start+tail.length,head.start);
+  assert.equal(preceding.shot.next_map,entry.map);
+  assert.deepEqual(entry.factions.map(({id})=>id),["cao","shu","wu"]);
+  assert(entry.caption.includes("250年例"));
+  assert(family.spoken.some(({text})=>text.includes("毒枣")&&text.includes("死因仍缺少确证")));
+  assert.deepEqual(paths(departure),[["luoyang","east"]]);
+  assert(departure.actions.some(({type})=>type==="split-lodging"));
+  assert(departure.caption.includes("分宿地点未详"));
+  assert.equal(poem.spoken.find(({kind})=>kind==="quote").text,catalog[caoZhiId].quote.text);
+  assert(poem.actions.some(({type,voice})=>type==="float"&&voice));
+  assert(legacy.actions.some(({place})=>place==="yushan") ||
+    legacy.actions.some(({places})=>places?.includes("yushan")));
+  assert.equal(handoff.relatedStories[0].id,next);
+  for(const {order,shot} of branch){
+    const recorded=episodeAudio.shots.get(voiceKey(caoZhiId,order));
+    assert.deepEqual(recorded?.cues.map(({text,kind})=>({text,kind})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const branch=storyBranch(library,spine,wuzhangId).frames;
+  const [entry,banks,farms,orders,report,retreat,memory,handoff]=branch.map(({shot})=>shot);
+  const next="emotion-sent-cao-mao";
+  assert.equal(library.nextStory.get(caoZhiId).story_id,wuzhangId);
+  assert.equal(library.nextStory.get(wuzhangId).story_id,next);
+  const preceding=storyBranch(library,spine,caoZhiId).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(caoZhiId,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(wuzhangId,0));
+  assert.equal(tail.track,head.track);
+  assert.equal(tail.start+tail.length,head.start);
+  assert.deepEqual(entry.factions.map(({id})=>id),["cao","shu","wu"]);
+  assert.deepEqual(paths(entry),[["hanzhong","bao","xie","wuzhang"]]);
+  const {weiRiver,wuzhang,weiLine}=entry.scene.places;
+  const geography={window:{}};
+  runInNewContext(load("../geography/basemap.js"),geography);
+  const mainRiver=geography.window.GEO_BASE.rivers.find(({name})=>name==="Wei").path;
+  for (const {coords:[lon,lat]} of [wuzhang,weiLine,entry.scene.places.farms]){
+    const i=mainRiver.findIndex(([next],j)=>j>0&&mainRiver[j-1][0]<=lon&&next>=lon);
+    assert(i>0);
+    const [[left,south],[right,north]]=mainRiver.slice(i-1,i+1);
+    assert(lat<south+(north-south)*(lon-left)/(right-left),"营地或屯田示意点误放到了渭水北侧");
+  }
+  assert(weiRiver.coords[1]>wuzhang.coords[1]);
+  assert.deepEqual(stops.find(({story_id})=>story_id===wuzhangId).event_place.coords,wuzhang.coords);
+  assert.deepEqual(preceding.shot.scene.places.wuzhang.coords,wuzhang.coords);
+  assert(banks.actions.some(({type,river})=>type==="river-feature"&&river==="Wei"));
+  assert.deepEqual(farms.actions.filter(({type})=>type==="river-farms").map(({state})=>state),
+    ["garrison","tillage","residents","discipline"]);
+  assert(orders.actions.some(({title})=>title?.includes("小说场面")));
+  assert.deepEqual(paths(report),[["wuzhang","xie"],["farms","weiLine"],["weiLine","xie"],["wuzhang","xie","bao"]]);
+  assert.deepEqual(paths(retreat),[["wuzhang","xie","bao","hanzhong"],["wuzhang","xie","bao","hanzhong"]]);
+  assert.equal(memory.next_map,"today");
+  assert.equal(handoff.relatedStories[0].id,next);
+  for(const {order,shot} of branch){
+    const recorded=episodeAudio.shots.get(voiceKey(wuzhangId,order));
+    assert.deepEqual(recorded?.cues.map(({text,kind})=>({text,kind})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
+    }
+  }
+}
+
+{
+  const branch=storyBranch(library,spine,caoMaoId).frames;
+  const [entry,meeting,decision,encounter,account,families,succession,handoff]=branch.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(wuzhangId).story_id,caoMaoId);
+  assert.equal(library.nextStory.get(caoMaoId).story_id,jiKangId);
+  const preceding=storyBranch(library,spine,wuzhangId).frames.at(-1);
+  const tail=episodeAudio.shots.get(voiceKey(wuzhangId,preceding.order));
+  const head=episodeAudio.shots.get(voiceKey(caoMaoId,0));
+  assert.equal(tail.track,head.track);
+  assert.equal(tail.start+tail.length,head.start);
+  assert.deepEqual(entry.factions.map(({id})=>id),["cao","shu","wu"]);
+  assert.deepEqual(entry.scene.places.luoyang.coords,preceding.shot.scene.places.luoyang.coords);
+  assert.deepEqual(stops.find(({story_id})=>story_id===caoMaoId).event_place.coords,entry.scene.places.luoyang.coords);
+  assert.equal(meeting.spoken.find(({kind})=>kind==="quote").text,catalog[caoMaoId].quote.text);
+  for(const [shot,layout] of [[decision,"decision"],[encounter,"encounter"]]){
+    const stages=shot.actions.filter(({type})=>type==="palace-sequence");
+    assert.deepEqual(stages.map(({step})=>step),[0,1,2,3]);
+    assert(stages.every(action=>action.layout===layout&&action.place==="luoyang"));
+    assert.equal(paths(shot).length,0,"宫城内外只用示意图，不画成实测路线");
+  }
+  assert(account.spoken.some(({text})=>text.includes("司马昭的奏表")||text.includes("司马昭在奏表里")));
+  assert(families.spoken.some(({text})=>text.includes("向雄在市中痛哭")));
+  assert.deepEqual(paths(succession),[["ye","luoyang"]]);
+  assert.equal(handoff.map,"today");
+  assert.equal(handoff.next_map,"three-kingdoms");
+  assert.equal(handoff.relatedStories[0].id,jiKangId);
+  for(const {order,shot} of branch){
+    const recorded=episodeAudio.shots.get(voiceKey(caoMaoId,order));
+    assert.deepEqual(recorded?.cues.map(({text,kind})=>({text,kind})),shot.spoken,shot.heading);
+    for(const {cue,until,paths:routes,places,place,approximate} of shot.actions){
+      for(const phrase of [cue,until].filter(Boolean))assert(recorded.cues.some(line=>line.text.includes(phrase)),phrase);
+      if(routes)assert(approximate);
+      for(const site of [...(routes??[]).flat(),...(places??[]),place].filter(Boolean))assert(shot.scene.places[site],site);
     }
   }
 }
@@ -1210,22 +4120,6 @@ for(const [frames,timing] of [[zuMain,audio],[zuBranch,episodeAudio]]){
   }
 }
 
-{
-  const stories=library.ordered.filter(story=>story.chapter_id==="wei-jin");
-  assert.equal(stories.length,17);
-  let previous;
-  for(const story of stories){
-    const frames=storyBranch(library,spine,story.story_id).frames;
-    for(const frame of frames){
-      const record=episodeAudio.shots.get(voiceKey(story.story_id,frame.order));
-      assert(record,story.story_id+" 缺少逐幕配音");
-      assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),spineLines(frame),story.story_id);
-      if(previous) assert(previous.track===record.track && previous.start+previous.length===record.start,
-        story.story_id+" 魏晋南北朝的下一幕必须接着上一幕播放");
-      previous=record;
-    }
-  }
-}
 
 {
   const id="emotion-sent-wang-bo";
@@ -2619,6 +5513,7 @@ for(const [frames,timing] of [[chanzhouMain.frames,audio],[chanzhouBranch,episod
     }
   }
 }
+
 {
   const id="emotion-ed-bi-sheng";
   const frames=storyBranch(library,spine,id).frames;
@@ -2650,6 +5545,7 @@ for(const [frames,timing] of [[chanzhouMain.frames,audio],[chanzhouBranch,episod
     }
   }
 }
+
 const fanGroup=spine.forStory.get(fanEstateId);
 assert.equal(spine.units[chanzhouMain.index+1],fanGroup.entry);
 const estateMain=[...fanGroup.entry.frames,...spine.units[fanGroup.entry.index+1].frames,...fanGroup.handoff.frames];
@@ -2684,6 +5580,7 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
     }
   }
 }
+
 {
   const id="emotion-exp-di-qing";
   const frames=storyBranch(library,spine,id).frames;
@@ -2716,6 +5613,8 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   }
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
+
+
 {
   const id="emotion-v4-su-shi-wang-fu";
   const next="su-shi-huangzhou-writing";
@@ -2756,6 +5655,8 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.equal(track.frames.filter(f=>f.key===next).length,nextFrames.length);
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
+
+
 {
   const id="su-shi-huangzhou-writing";
   const frames=storyBranch(library,spine,id).frames;
@@ -2789,6 +5690,7 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   }
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
+
 
 {
   const id="emotion-ed-bazi-army", before="su-shi-huangzhou-writing", next="li-qingzhao-jinshi";
@@ -2835,6 +5737,7 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
 
+
 {
   const id="li-qingzhao-jinshi";
   const frames=storyBranch(library,spine,id).frames;
@@ -2871,6 +5774,7 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
 
+
 {
   const id="emotion-treachery-qin-hui";
   const frames=storyBranch(library,spine,id).frames;
@@ -2906,6 +5810,7 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
   assert.match(load(opening.characterArt.src),/<svg\b/u);
 }
 
+
 {
   const id="emotion-hero-xin-qiji";
   const frames=storyBranch(library,spine,id).frames;
@@ -2936,6 +5841,138 @@ for(const [frames,timing] of [[estateMain,audio],[estateBranch,episodeAudio]]){
     }
   }
   assert.match(load(opening.characterArt.src),/<svg\b/u);
+}
+
+
+{
+  const id="emotion-v4-liang-zhu";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,6);
+  const [opening,retelling,gazetteer,local,stage,today]=frames.map(({shot})=>shot);
+  assert(opening.orientation.when.startsWith("1169")&&opening.evidenceLabel.includes("文献年代"));
+  assert.deepEqual(retelling.actions.filter(a=>a.owner==="retold").map(a=>a.place),["shangyu","kuaiji","mingzhou"]);
+  assert(retelling.spoken.some(line=>line.text.includes("仍有争议")));
+  assert(gazetteer.quote.text.startsWith(gazetteer.actions.find(a=>a.state==="quote").cue));
+  assert(gazetteer.spoken.some(line=>line.text.includes("没有写两人化蝶")));
+  assert(local.sources.some(([title])=>title.includes("咸淳毗陵志")));
+  assert(local.actions.some(a=>a.place==="shanjuan"&&a.owner==="folklore"));
+  assert.deepEqual(stage.actions.filter(a=>a.type==="liang-zhu-visual").map(a=>[a.place,a.state]),[
+    ["shanghai","yueStage"],["shanghai","farewell"],["shanghai","balcony"],["shanghai","butterflies"],["sichuan","sichuanStage"],["sichuan","birds"],
+  ]);
+  assert.deepEqual(local.actions.filter(a=>a.type==="liang-zhu-visual").map(a=>a.state),["inscription","comparison"]);
+  assert.equal(stage.map,"today");
+  assert.deepEqual(today.scene.places.park.coords,[121.480,29.911]);
+  assert.equal(today.relatedStories[0].id,"emotion-v4-lu-you-shen-garden");
+  for (const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    assert(!shot.actions.some(a=>a.type==="route"||a.type==="bearing"));
+    assert(shot.actions.filter(a=>a.type==="liang-zhu-visual").length>=2);
+    assert(shot.actions.filter(a=>a.type==="liang-zhu-visual").every(a=>a.cue && a.place));
+    for (const action of shot.actions) {
+      if(action.place)assert(actionPlaceExists(shot,action,action.place));
+      if(action.cue)assert(voice.cues.some(({text})=>text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-lu-you-shen-garden";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,5);
+  const [opening,accounts,returnVisit,poems,today]=frames.map(({shot})=>shot);
+  assert.deepEqual(opening.scene.places.garden.coords,[120.593,29.993]);
+  assert.equal(opening.map,"huai");
+  assert(accounts.evidenceLabel.includes("有异说"));
+  assert(accounts.sources.some(([title])=>title.includes("陈鹄、周密")));
+  assert.deepEqual(returnVisit.actions.filter(a=>a.type==="shen-garden-visual").map(a=>a.state),[
+    "return1192","changedGate","wallAgain","engraving",
+  ]);
+  assert(returnVisit.orientation.when.startsWith("1192"));
+  assert(poems.orientation.when.startsWith("1199"));
+  assert.equal(poems.spoken.find(line=>line.kind==="quote").text,poems.quote.text);
+  assert.equal(today.relatedStories[0].id,"emotion-exp-lu-you");
+  for (const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    const drawings=shot.actions.filter(a=>a.type==="shen-garden-visual");
+    assert(drawings.length>=3);
+    assert(!shot.actions.some(a=>a.type==="route" || a.type==="bearing"));
+    for (const action of drawings) {
+      assert(actionPlaceExists(shot,action,action.place),action.place);
+      assert(voice.cues.some(({text})=>text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="emotion-exp-lu-you";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,6);
+  const [opening,journey,relief,poem,printing,closing]=frames.map(({shot})=>shot);
+  assert.equal(opening.map,"huai");
+  assert.deepEqual(journey.actions.find(a=>a.type==="route").paths,[["kuizhou","nanzheng"]]);
+  const strategy=journey.actions.find(a=>a.type==="bearing");
+  assert.deepEqual(strategy.paths,[["longyou","changan"]]);
+  assert(strategy.approximate && !strategy.traveler && strategy.direction.endsWith("建议"));
+  assert.deepEqual(relief.actions.filter(a=>a.type==="shi-er-visual").map(a=>a.state),[
+    "flood","granary","distribute","recall",
+  ]);
+  assert.equal(poem.actions.find(a=>a.state==="shiErGrief").text,poem.spoken.find(l=>l.kind==="quote").text);
+  assert.equal(poem.spoken.filter(l=>l.kind==="quote").at(-1).text,poem.quote.text);
+  assert(printing.actions.some(a=>a.state==="eightyFive" && a.place==="jiangzhou"));
+  assert.equal(closing.relatedStories[0].id,"emotion-fl-yu-jie");
+  assert(storyBranch(library,spine,"emotion-fl-yu-jie").frames.every(({order})=>
+    episodeAudio.shots.has(voiceKey("emotion-fl-yu-jie",order))));
+  for (const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    const visuals=shot.actions.filter(a=>a.type==="shi-er-visual");
+    assert(visuals.length);
+    for (const action of visuals) {
+      assert(actionPlaceExists(shot,action,action.place),action.place);
+      assert(voice.cues.some(({text})=>text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+    }
+  }
+  const consecutiveQuotes=episodeAudio.shots.get(voiceKey(id,3)).cues.filter(c=>c.kind==="quote");
+  assert(consecutiveQuotes[1].start-consecutiveQuotes[0].end<=210);
+}
+
+{
+  const id="emotion-fl-yu-jie";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,7);
+  const [intro,invite,moveCity,network,daily,recall,ending]=frames.map(({shot})=>shot);
+  assert.equal(intro.map,"mongol-rise");
+  assert(intro.initialTerritories.includes("formerJin") && intro.caption.includes("示意"));
+  for (const key of intro.initialTerritories) {
+    const coords=intro.scene.places[key].coords;
+    assert(Array.isArray(coords) && coords.length===2 && coords.every(Number.isFinite),key);
+  }
+  assert.equal(invite.spoken.find(l=>l.kind==="quote").text,invite.quote.text);
+  assert.deepEqual(moveCity.actions.find(a=>a.type==="route").paths,[["oldTown","fort"]]);
+  assert.equal(moveCity.actions.find(a=>a.type==="route").traveler,"refugees");
+  assert.deepEqual(moveCity.scene.places.fort.coords,[106.310,29.990]);
+  assert.deepEqual(network.actions.filter(a=>a.type==="city-control").map(a=>a.place),["kuzhu","dahuo","qingju","fort"]);
+  assert.deepEqual(daily.actions.filter(a=>a.type==="yu-jie-visual").map(a=>a.state),[
+    "field","storeGrain","market","yamen","unnamed",
+  ]);
+  assert(recall.spoken.some(l=>l.text.includes("确切死因没有定论")));
+  assert.equal(ending.relatedStories[0].id,"emotion-exp-diaoyucheng");
+  const next=storyBranch(library,spine,"emotion-exp-diaoyucheng").frames[0];
+  assert(next.shot.spoken[0].text.startsWith("余玠篇里"));
+  for(const {shot,order} of frames) {
+    const voice=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(voice.cues.map(({kind,text})=>({kind,text})),shot.spoken);
+    for(const action of shot.actions.filter(a=>a.type==="yu-jie-visual")) {
+      assert(actionPlaceExists(shot,action,action.place),action.place);
+      assert(voice.cues.some(c=>c.text.includes(action.cue)),action.cue);
+      assert(cueStart(action,voice.cues,shot.cueWithinLine)<voice.length,action.cue);
+    }
+  }
 }
 
 const zhengMain=spine.units[fanGroup.handoff.index+1];
@@ -3473,6 +6510,171 @@ for(const {shot,order} of frames){
   }
 }
 {
+  const id="guard-middle-yu-qian-beijing", frames=storyBranch(library,spine,id).frames;
+  const [opening,tumu,decision,preparing,pass,city,withdrawal,ending]=frames.map(({shot})=>shot);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const illustrations=shot=>shot.actions.filter(action=>action.type==="beijing-defense-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get(fangXiaoruId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-treachery-duomen");
+  assert.deepEqual(opening.initialTerritories,["ming1449","oirat1449","joseon"]);
+  assert.deepEqual(routes(tumu).map(action=>action.paths[0]),[
+    ["beijing","juyong","xuanfu","datong"],["datong","xuanfu","tumu"],["tumu","juyong","beijing"],
+  ]);
+  assert(routes(decision).some(action=>action.direction.includes("拟向南迁")));
+  assert.deepEqual(routes(preparing).map(action=>[action.tone,action.paths[0]]),
+    [["supply",["tongzhou","beijing"]],["civilian",["suburb","beijing"]]]);
+  assert.deepEqual(routes(pass)[0].paths[0],["zijing","beijing"]);
+  assert.deepEqual(illustrations(city),["nine","northGate","westGate","oldGate","roof","relief","unknown"]);
+  assert.equal(city.scene.places.zhangyi.precision,"region");
+  assert.deepEqual(routes(withdrawal)[0].paths[0],["beijing","liangxiang","zijing"]);
+  assert(illustrations(withdrawal).includes("memorial"));
+  assert.deepEqual(illustrations(ending),["twoCourts","redeemed","next"]);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+{
+  const id="emotion-fl-wang-yangming", frames=storyBranch(library,spine,id).frames;
+  const [opening,south,west,care,hut,inquiry,burial,ending]=frames.map(({shot})=>shot);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const visuals=shot=>shot.actions.filter(action=>action.type==="longchang-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-treachery-duomen").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-gui-youguang");
+  assert(opening.actions.some(action=>action.type==="character"&&action.name==="王守仁"));
+  assert.deepEqual(routes(south)[0].paths[0],["beijing","hangzhou"]);
+  assert.deepEqual(routes(west).map(action=>action.paths[0]),[
+    ["hangzhou","quzhou"],["quzhou","guangxin"],["guangxin","pingxiang","liling"],
+    ["liling","changsha"],["changsha","dongting","yuanRiver","longchang"],
+  ]);
+  assert.deepEqual(visuals(care),["bush","caveHome","companions","water","porridge","song"]);
+  assert.equal(hut.spoken.find(line=>line.kind==="quote").text,hut.quote.text);
+  assert.deepEqual(visuals(hut),["visitors","localWords","build","newHut","students","name"]);
+  assert.deepEqual(visuals(inquiry),["question","night","practice","recollection","reading","laterStudy"]);
+  assert(burial.actions.filter(action=>action.type==="longchang-visual").every(action=>!action.locate));
+  assert.equal(ending.map,"today");
+  assert.equal(ending.relatedStories[0].id,"emotion-v4-gui-youguang");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+{
+  const id="emotion-v4-gui-youguang", frames=storyBranch(library,spine,id).frames;
+  const [opening,repair,mother,grandmother,wife,absence,tree]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="xiangji-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-fl-wang-yangming").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-yang-jisheng");
+  assert(opening.actions.some(action=>action.type==="guidance"&&action.cue==="把地图向东移"));
+  assert(opening.scene.places.kunshan.name.includes("旧屋确址未详"));
+  assert.deepEqual(visuals(repair),["darkRoom","rain","patch","windows","sunlight","garden","shelves"]);
+  assert.deepEqual(visuals(mother),["openYard","fence","wall","nurse","sister","knock","reply","tears"]);
+  assert.deepEqual(visuals(grandmother),["grandmother","closeDoor","tablet","handOver","oldThings"]);
+  assert.deepEqual(visuals(wife),["wife","talk","brush","sistersAsk","postscript"]);
+  assert.deepEqual(visuals(absence),["absence","twoYears","secondRepair","empty"]);
+  assert.deepEqual(visuals(tree),["museum","sapling","canopy","finalWords"]);
+  assert.equal(tree.map,"today");
+  assert.notDeepEqual(tree.scene.places.museum.coords,tree.scene.places.kunshan.coords);
+  assert.equal(tree.spoken.at(-1).text,tree.quote.text);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      if(action.place)assert(actionPlaceExists(shot,action,action.place),action.place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="xiangji-visual")assert.equal(action.locate,false);
+    }
+  }
+}
+{
+  const id="emotion-v4-yang-jisheng", frames=storyBranch(library,spine,id).frames;
+  const [opening,frontier,demotion,charges,court,family,will,ending]=frames.map(({shot})=>shot);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const visuals=shot=>shot.actions.filter(action=>action.type==="yang-jisheng-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-v4-gui-youguang").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"guard-mq-taizhou");
+  assert(opening.actions.some(action=>action.type==="guidance"&&action.cue==="把地图往北移"));
+  assert.deepEqual(routes(frontier)[0].paths[0],["gubeikou","miyun","beijing"]);
+  assert.equal(routes(frontier)[0].traveler,"rider");
+  assert(frontier.physical_map&&frontier.contextMap.labelsOnly);
+  assert.deepEqual(frontier.contextMap.references.map(reference=>reference.place),["tumer","mingSide"]);
+  assert.deepEqual(routes(demotion).map(action=>action.paths[0]),[
+    ["beijing","lintao"],["lintao","zhucheng"],["zhucheng","nanjing"],["nanjing","beijing"],
+  ]);
+  assert.deepEqual(visuals(charges),["charges","merit","soldiers","civilians","paperPath","princes"]);
+  assert.deepEqual(visuals(court),["inquiry","prison","sentence","objection","wait"]);
+  assert.deepEqual(visuals(family),["review","addName","support","plea","blocked"]);
+  assert.deepEqual(visuals(will),["will","care","yearbook","execution","poem"]);
+  assert.equal(will.scene.places.westMarket.precision,"region");
+  assert.equal(will.spoken.at(-1).text,will.quote.text);
+  assert.equal(ending.map,"today");
+  assert.equal(ending.relatedStories[0].id,"guard-mq-taizhou");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+{
+  const id="guard-mq-taizhou", frames=storyBranch(library,spine,id).frames;
+  const [opening,coast,muster,drill,raids,xinhe,huajie,aftermath,memory]=frames.map(({shot})=>shot);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const visuals=shot=>shot.actions.filter(action=>action.type==="taizhou-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-v4-yang-jisheng").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-fl-pan-jixun");
+  assert.deepEqual(visuals(opening),["pirates","shoreHomes"]);
+  assert.deepEqual(coast.lensPlaces,["taizhou","haimen","tao","xinhe"]);
+  assert.deepEqual(visuals(muster),["villages","gather","numbers","roll"]);
+  assert.deepEqual(visuals(drill),["teams","wetlands","signals","together","shields","branches","cooperate","ready"]);
+  assert.deepEqual(routes(raids).map(action=>action.paths[0]),[
+    ["haimen","ninghai"],["eastSea","tao"],["eastSea","xinhe"],
+  ]);
+  assert.deepEqual(visuals(xinhe),["wang","wall","watch","held","reinforce","helpers","provisions","loss"]);
+  assert.deepEqual(routes(xinhe)[0].paths[0],["huangyan","haimen","xinhe"]);
+  assert.deepEqual(routes(huajie).map(action=>action.paths[0]),[
+    ["tao","huajie"],["ninghai","taizhou"],["taizhou","huajie"],
+  ]);
+  assert.equal(huajie.scene.places.huajie.precision,"region");
+  assert.equal(xinhe.scene.places.wentai.precision,"region");
+  assert(visuals(huajie).includes("rescue"));
+  assert.deepEqual(visuals(aftermath),["nine","returns","food"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,"emotion-fl-pan-jixun");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+{
 const fangGroup=spine.forStory.get(fangXiaoruId);
 const [fangFeature]=fangGroup.preludes;
 const fangBranch=storyBranch(library,spine,fangXiaoruId).frames;
@@ -3607,6 +6809,2154 @@ for(const [frames,timing] of [[fangFeature.frames,audio],[fangBranch,episodeAudi
         }
         assert(cueStart(action,audioFrame.cues,shot.cueWithinLine)<audioFrame.length,shot.heading);
       }
+    }
+  }
+}
+
+{
+  const id="emotion-exp-hai-rui", frames=storyBranch(library,spine,id).frames;
+  const [arrival,career,decision,memorial,response,prison,release,service,legacy]=frames.map(({shot})=>shot);
+  const states=shot=>shot.actions.filter(action=>action.type==="hai-rui-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get(panJixunId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-horizon-zhang-juzheng");
+  assert(arrival.spoken[0].text.includes("潘季驯治河的清口"));
+  assert.deepEqual(career.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["qiongshan","nanping"],["nanping","chunan"],["chunan","beijing"],
+  ]);
+  assert.equal(career.scene.places.chunan.precision,"region");
+  assert.deepEqual(states(career),["home","teach","county","relay","report"]);
+  assert.deepEqual(states(decision),["ritual","praise","risk","coffin","farewell","submit"]);
+  assert(decision.spoken[1].text.includes("《明史》所载内侍黄锦的话"));
+  assert.deepEqual(states(memorial),["example","spending","households","silence","request","quote"]);
+  assert.equal(memorial.spoken.at(-1).text,memorial.quote.text);
+  assert.deepEqual(states(response),["discard","testimony","reread","held","response","order"]);
+  assert.deepEqual(states(prison),["prison","sentence","pending","plea","two"]);
+  assert.deepEqual(states(release),["meal","news","succession","release"]);
+  assert.deepEqual(states(service),["rivers","fields","belongings","market","farewellRiver"]);
+  assert.equal(legacy.map,"today");
+  assert.equal(legacy.relatedStories[0].id,"emotion-horizon-zhang-juzheng");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-horizon-zhang-juzheng", frames=storyBranch(library,spine,id).frames;
+  const [arrival,audit,accounts,land,mourning,charges,house,appeals,ending]=frames.map(({shot})=>shot);
+  const stages=shot=>shot.actions.filter(action=>action.type==="zhang-juzheng-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-exp-hai-rui").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-folk-ge-cheng");
+  assert(arrival.spoken[0].text.includes("海瑞")&&arrival.initialTerritories.includes("ming1564"));
+  assert.deepEqual(stages(audit),["dispatch","deadline","checkoff","registers","review"]);
+  assert.equal(accounts.spoken.at(-1).text,accounts.quote.text);
+  assert(land.actions.some(action=>action.type==="route"&&action.paths[0].at(-1)==="fuzhou"));
+  assert.deepEqual(stages(land),["survey","unlisted","arrears","receipts","merge","silver","continues"]);
+  assert.deepEqual(mourning.actions.find(action=>action.type==="route").paths[0],["jiangling","xiangyang","nanyang","beijing"]);
+  assert.deepEqual(charges.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[
+    ["beijing","nanjing"],["beijing","jiangling"],
+  ]);
+  assert.deepEqual(stages(house),["registerHouse","sealed","deaths","interrogation","son","different"]);
+  assert.equal(house.scene.places.jiangling.precision,"city");
+  assert.deepEqual(stages(appeals),["petition","allowance","exile","restored"]);
+  assert.equal(ending.map,"today");
+  assert.equal(ending.relatedStories[0].id,"emotion-folk-ge-cheng");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-folk-ge-cheng", frames=storyBranch(library,spine,id).frames;
+  const [arrival,work,stop,letters,surrender,memory,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="ge-cheng-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-horizon-zhang-juzheng").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-sent-xu-guangqi");
+  assert(arrival.spoken[0].text.includes("江陵")&&arrival.initialTerritories.includes("ming1588"));
+  assert.equal(work.spoken.at(-1).text,work.quote.text);
+  assert.equal(work.actions.find(action=>action.cueKind==="quote").text,work.quote.text);
+  assert.deepEqual(visuals(stop),["collect","extra","rumor","stop","wages"]);
+  assert(stop.spoken[0].text.includes("妄议")&&stop.spoken[1].text.includes("报给朝廷"));
+  assert.deepEqual(visuals(letters),["clash","close","sun","cao","dispersal"]);
+  assert.deepEqual(letters.actions.find(action=>action.type==="route").paths,[["suzhou","beijing"]]);
+  assert.equal(surrender.scene.places.suzhou.precision,"city");
+  assert.deepEqual(visuals(surrender),["surrender","responsibility","reply","prison"]);
+  assert.deepEqual(visuals(memory),["beside","years","stone","protected"]);
+  assert.equal(handoff.relatedStories[0].id,"emotion-sent-xu-guangqi");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-sent-xu-guangqi", frames=storyBranch(library,spine,id).frames;
+  const [arrival,translation,geometry,returnHome,farm,edition,calendar,memory,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="xu-guangqi-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-folk-ge-cheng").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"civilian-late-liaodong-refugees");
+  assert(arrival.spoken[0].text.includes("苏州山塘")&&arrival.initialTerritories.includes("ming1588"));
+  assert.deepEqual(translation.actions.find(action=>action.type==="route").paths,[["shanghai","beijing"]]);
+  assert.deepEqual(visuals(geometry),["baseline","arcs","meeting","triangle","proof","printed"]);
+  assert.deepEqual(returnHome.actions.find(action=>action.type==="route").paths,[["beijing","shanghai"]]);
+  assert.deepEqual(visuals(farm),["root","cut","save"]);
+  assert.equal(edition.spoken.find(line=>line.kind==="quote").text,edition.quote.text);
+  assert.equal(edition.actions.find(action=>action.cueKind==="quote").text,edition.quote.text);
+  assert.deepEqual(visuals(calendar),["eclipse","compare","office","observe","died","li"]);
+  assert.deepEqual(visuals(memory),["farmBook","chen","continued","memorial"]);
+  assert(handoff.actions.some(action=>action.place==="liaoyang")&&handoff.spoken[0].text.includes("把时间拨回"));
+  assert.equal(handoff.relatedStories[0].id,"civilian-late-liaodong-refugees");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="civilian-late-liaodong-refugees", frames=storyBranch(library,spine,id).frames;
+  const [opening,cities,frontier,flight,island,proposal,muster,aftermath,next]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="liaodong-refugees-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-sent-xu-guangqi").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-horizon-qin-liangyu");
+  assert.equal(opening.map,"later-jin-established");
+  assert.deepEqual(cities.actions.filter(action=>action.owner==="ld-jin").map(action=>action.place),["shenyang","liaoyang"]);
+  assert.deepEqual(frontier.lensPlaces,["zhenjiang","uiju"]);
+  assert(flight.actions.some(action=>action.type==="character"&&action.name==="朱世仲"));
+  assert.deepEqual(flight.actions.find(action=>action.type==="route").paths,[["coast","pidao"]]);
+  assert.deepEqual(visuals(island),["farm","recruit","supply","burden"]);
+  const shoreline=island.actions.find(action=>action.type==="landmark-outline");
+  assert.equal(shoreline.place,"pidao");
+  assert(shoreline.coordinates.every(([lon,lat])=>lon>124.59&&lon<124.70&&lat>39.53&&lat<39.58));
+  const seaRoute=proposal.actions.find(action=>action.type==="route");
+  assert.deepEqual(seaRoute.paths,[["pidao","offshore","dengzhou"]]);
+  assert(seaRoute.direction.includes("奏疏提案")&&seaRoute.traveler==="boat");
+  assert.match(proposal.spoken.at(-1).text,/送交有关部门商议/);
+  assert.deepEqual(visuals(muster),["muster","register","elsewhere","quote","twoRoles"]);
+  assert.equal(muster.spoken.find(line=>line.kind==="quote").text,"荷锄是民，受甲即兵。");
+  assert.equal(muster.actions.find(action=>action.cueKind==="quote").text,muster.quote.text);
+  assert(aftermath.initialTerritories.includes("qing1636"));
+  assert.equal(next.relatedStories[0].id,"emotion-horizon-qin-liangyu");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-horizon-qin-liangyu", frames=storyBranch(library,spine,id).frames;
+  const [home,levy,march,hun,winter,petition,chongqing,guizhou,guards,shizhu,memory,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="qin-liangyu-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("civilian-late-liaodong-refugees").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-treachery-late-ming");
+  assert.deepEqual(home.lensPlaces,["zhongzhou","shizhu"]);
+  assert.deepEqual(levy.actions.filter(action=>action.type==="character").map(action=>action.name),["秦邦屏","秦民屏"]);
+  assert.deepEqual(march.actions.find(action=>action.type==="route").paths,[["shizhu","shanhaiguan","shenyang"]]);
+  assert.deepEqual(visuals(hun),["northBank","southBank","casualties","out"]);
+  assert.deepEqual(visuals(winter),["sew","coats","handout","close","discipline"]);
+  assert(winter.spoken[0].text.includes("一千五百件冬衣")&&winter.spoken[1].text.includes("三千兵到榆关"));
+  assert.equal(petition.spoken.find(line=>line.kind==="quote").text,petition.quote.text);
+  assert.equal(petition.actions.find(action=>action.cueKind==="quote").text,petition.quote.text);
+  assert.deepEqual(chongqing.actions.find(action=>action.type==="route").paths,[["shizhu","zhongzhou","chongqing"]]);
+  assert(guizhou.caption.includes("大方标成阵亡点"));
+  assert(guards.orientation.when.includes("1630年"));
+  assert.deepEqual(visuals(shizhu),["request","defeat","hold","death"]);
+  assert(shizhu.actions.some(action=>action.place==="chengdu"&&action.label.includes("大西政权")));
+  assert.deepEqual(memory.lensPlaces,["grave","museum"]);
+  assert.equal(handoff.relatedStories[0].id,"emotion-treachery-late-ming");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-treachery-late-ming", frames=storyBranch(library,spine,id).frames;
+  const [context,accusation,crowd,escort,prison,tomb,songshan,gate,yangzhou,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="zhou-shunchang-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-horizon-qin-liangyu").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-xiong-tingbi");
+  assert.deepEqual(context.initialTerritories,["ming1626","jin1626","joseon1622"]);
+  assert.deepEqual(visuals(accusation),["appeal","farewell","charge"]);
+  assert.deepEqual(visuals(crowd),["coins","crowd","dispersed","report"]);
+  assert.deepEqual(escort.actions.filter(action=>action.type==="route").map(action=>[action.tone,action.traveler,action.paths]),[
+    ["retreat","escort",[["suzhou","beijing"]]],["planned","party",[["suzhou","beijing"]]],
+  ]);
+  assert.deepEqual(visuals(escort),["porridge","borrow"]);
+  assert.deepEqual(visuals(prison),["prison","zhuDeath","rehab"]);
+  assert.deepEqual(tomb.lensPlaces,["suzhou","tomb"]);
+  assert(tomb.spoken.some(line=>line.text.includes("一六二七年")&&line.text.includes("一六二六年")));
+  assert.equal(tomb.spoken.find(line=>line.kind==="quote").text,tomb.quote.text);
+  assert.equal(tomb.actions.find(action=>action.cueKind==="quote").text,tomb.quote.text);
+  assert.deepEqual(songshan.initialTerritories,["ming1636","qing1636","joseon1636"]);
+  assert.deepEqual(visuals(songshan),["cut","wait"]);
+  assert.equal(songshan.actions.find(action=>action.cue==="回守宁远").traveler,"column");
+  assert.deepEqual(gate.actions.filter(action=>action.place==="beijing"&&action.type==="city-control").map(action=>action.owner),[
+    "zs-ming","zs-shun","zs-qing",
+  ]);
+  assert.deepEqual(visuals(yangzhou),["aid","family"]);
+  assert.equal(handoff.relatedStories[0].id,"emotion-v4-xiong-tingbi");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-xiong-tingbi", frames=storyBranch(library,spine,id).frames;
+  const [entry,appointments,plans,fort,city,retreat,trial,family,burial,present,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="xiong-tingbi-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-treachery-late-ming").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"emotion-v4-zuo-shi");
+  assert.deepEqual(entry.initialTerritories,["ming1626","jin1626","joseon1622"]);
+  assert(entry.lensPlaces.includes("guangning"));
+  assert.deepEqual(appointments.actions.filter(action=>action.type==="character").map(action=>action.name),["熊廷弼","王化贞"]);
+  assert.deepEqual(visuals(plans),["riverCamps","crossingProposal","fragile","scouts","concentrate"]);
+  assert(plans.caption.includes("不对应实际营址"));
+  assert.deepEqual(visuals(fort),["fort","converge","failedRelief","fortLost"]);
+  assert.deepEqual(visuals(city),["rumor","depart","occupation"]);
+  assert.deepEqual(city.actions.filter(action=>action.type==="city-control").map(action=>action.owner),["xt-ming","xt-jin"]);
+  assert.deepEqual(retreat.actions.find(action=>action.type==="route").paths,[["dalinghe","shanhaiguan"]]);
+  assert.equal(retreat.actions.find(action=>action.type==="route").traveler,"refugees");
+  assert(retreat.actions.some(action=>action.type==="character"&&action.place==="qiantun"));
+  assert.deepEqual(visuals(trial),["jointVerdict","linkedCases","frontierEdict","differentYears"]);
+  assert(!trial.actions.some(action=>action.type==="route"),"传首地点没有逐一确认");
+  assert(family.actions.some(action=>action.name==="熊兆珪"));
+  assert.equal(burial.spoken.find(line=>line.kind==="quote").text,burial.quote.text);
+  assert.equal(burial.actions.find(action=>action.cueKind==="quote").text,burial.quote.text);
+  assert.deepEqual(burial.actions.filter(action=>action.type==="xiong-tingbi-visual").map(action=>action.cue),[
+    "下诏停止追缴","当时没有获准",burial.quote.text,"准许熊家把遗骸",
+  ]);
+  const burialTiming=episodeAudio.shots.get(voiceKey(id,frames[8].order));
+  const burialCues=burial.actions.filter(action=>action.type==="xiong-tingbi-visual")
+    .map(action=>cueStart(action,burialTiming.cues,burial.cueWithinLine));
+  assert(burialCues.every((ms,index)=>index===0 || ms>burialCues[index-1]));
+  assert.notDeepEqual(present.scene.places.park.coords,present.scene.places.jiangxia.coords);
+  assert.equal(handoff.relatedStories[0].id,"emotion-v4-zuo-shi");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,shot.heading);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-zuo-shi", frames=storyBranch(library,spine,id).frames;
+  const [entry,court,escort,rescue,cloak,visit,burial,yangzhou,modern,handoff]=frames.map(({shot})=>shot);
+  const visuals=shot=>shot.actions.filter(action=>action.type==="zuo-guangdou-visual"&&action.state!=="close").map(action=>action.state);
+  assert.equal(library.nextStory.get("emotion-v4-xiong-tingbi").story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,"civilian-ming-suzhou-five");
+  assert.deepEqual(entry.initialTerritories,["ming1626","jin1626","joseon1622"]);
+  assert.deepEqual(visuals(court),["memorial","dismissed","inquest"]);
+  assert.deepEqual(visuals(escort),["farewell","coerced"]);
+  assert.deepEqual(escort.actions.find(action=>action.type==="route").paths,[["tongcheng","beijing"]]);
+  assert.deepEqual(rescue.actions.filter(action=>action.type==="character").map(action=>action.name),["孙奇逢","鹿正"]);
+  assert.deepEqual(rescue.actions.find(action=>action.type==="route").paths,[["rongcheng","shanhaiguan"]]);
+  assert.deepEqual(visuals(rescue),["shelter","blocked","funds","tooLate"]);
+  assert.equal(cloak.evidenceLabel,"清初方苞的追述");
+  assert.equal(visit.evidenceLabel,"清初方苞的追述");
+  assert.deepEqual(visuals(visit),["gate","basket","encounter","quote","leave","died"]);
+  assert.equal(visit.spoken.find(line=>line.kind==="quote").text,visit.quote.text);
+  assert.equal(visit.actions.find(action=>action.cueKind==="quote").text,visit.quote.text);
+  assert.deepEqual(visuals(burial),["family","bones","awards","title"]);
+  assert.deepEqual(yangzhou.actions.filter(action=>action.place==="yangzhou"&&action.type==="city-control").map(action=>action.owner),["zg-ming","zg-qing"]);
+  assert.deepEqual(modern.lensPlaces,["shrine","memorial"]);
+  assert.equal(handoff.relatedStories[0].id,"civilian-ming-suzhou-five");
+  const nextOpening=storyBranch(library,spine,"civilian-ming-suzhou-five").frames[0];
+  assert.deepEqual(nextOpening.shot.actions.find(action=>action.type==="route").paths,[["yangzhou","zhenjiang","suzhou"]]);
+  assert(episodeAudio.shots.get(voiceKey(suzhouFiveId,nextOpening.order)).cues[0].text.includes("扬州往南看镇江"));
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    let last=-1;
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      const time=cueStart(action,recording.cues,shot.cueWithinLine);
+      assert(time<recording.length,shot.heading);
+      if(action.type==="zuo-guangdou-visual"){
+        assert(time>=last,action.cue);
+        last=time;
+      }
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const id="guard-mq-ningyuan";
+  const successor="emotion-folk-she-guardian";
+  const frames=storyBranch(library,spine,id).frames;
+  const [entry,withdrawal,march,defense,ice,aftermath,later,memorial]=frames.map(({shot})=>shot);
+  const stateNames=shot=>shot.actions.filter(action=>action.type==="ningyuan-visual").map(action=>action.state);
+  const routeAt=(shot,cue)=>shot.actions.find(action=>action.type==="route"&&action.cue===cue);
+  assert.equal(library.nextStory.get(suzhouFiveId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,successor);
+  assert.deepEqual(entry.initialTerritories,["ming1626","jin1626","joseon1622"]);
+  assert.deepEqual(withdrawal.actions.filter(action=>action.owner==="ny-withdrawn").map(action=>action.place),["jinzhou","youtun","daling"]);
+  assert.deepEqual(routeAt(march,"向西渡过辽河").paths,[["shenyang","liao","jinzhou","ningyuan"]]);
+  assert(defense.actions.some(({name,role})=>name==="罗立"&&role==="army"));
+  assert(defense.actions.some(({name})=>name==="金启倧"));
+  assert.deepEqual(entry.scene.places.juehua.coords,[120.796667,40.498333]);
+  assert(ice.fullMapContext?.initialTerritories.includes("jin1626"));
+  assert(ice.waterDetail?.landRings.length > 1,"宁远近景应有单独岛岸");
+  assert.deepEqual(routeAt(ice,"后金军踏冰到了岛上").paths,[["shore","juehua"]]);
+  assert.deepEqual(stateNames(ice),["store","ice","noAid"]);
+  assert.deepEqual(aftermath.actions.filter(action=>action.type==="city-control"&&action.place==="juehua").map(action=>action.owner),["ny-jin","ny-island"]);
+  assert.deepEqual(stateNames(later),["secondDefense","close","case"]);
+  assert.equal(memorial.map,"today");
+  assert.equal(memorial.relatedStories[0].id,successor);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    let last=-1;
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      const time=cueStart(action,recording.cues,shot.cueWithinLine);
+      assert(time<recording.length,shot.heading);
+      if(action.type==="ningyuan-visual"){
+        assert(time>=last,action.cue);
+        last=time;
+      }
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-folk-she-guardian";
+  const previous="guard-mq-ningyuan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [entry,oral,stele,retention,letters,contacts,repair,daughter,handoff]=frames.map(({shot})=>shot);
+  const visual=shot=>shot.actions.filter(action=>action.type==="she-guardian-visual").map(action=>action.state);
+  const preceding=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,xuJingwenId);
+  assert.deepEqual(entry.scene.places.tomb.coords,preceding.scene.places.donghuashi.coords);
+  assert.equal(entry.map,"today");
+  assert.deepEqual(entry.lensPlaces,["palace","guangqu","tomb"]);
+  assert(oral.evidenceLabel.startsWith("家族传述"));
+  assert(!oral.actions.some(action=>action.type==="route"),"首次收葬的路径未详");
+  assert(stele.evidenceLabel.startsWith("现场碑刻"));
+  assert.equal(stele.quote.text,"有明袁大将军墓");
+  assert.deepEqual(visual(stele),["dateOnStone","signedStone","reading","stoneLimits"]);
+  assert.equal(stele.actions.find(action=>action.cueKind==="quote").text,stele.quote.text);
+  assert.equal(stele.actions.find(action=>action.material).material,"she-guardian-stone");
+  assert.equal(retention.actions.at(-1).state,"restorationTablet");
+  assert(letters.actions.some(action=>action.name==="焦立江"));
+  assert.deepEqual(contacts.actions.filter(action=>action.type==="route").map(action=>action.paths),
+    [[["tomb","shijie"]],[["shijie","tomb"]]]);
+  assert.deepEqual(visual(repair),["repair","sweep","opening","movingOut","protection"]);
+  assert(daughter.actions.some(action=>action.name==="焦颖"));
+  assert.deepEqual(visual(daughter),["recorder","interview","flowers"]);
+  assert.equal(handoff.relatedStories[0].id,xuJingwenId);
+  assert.equal(handoff.map,"qing-before");
+  const nextOpening=storyBranch(library,spine,xuJingwenId).frames[0];
+  assert(episodeAudio.shots.get(voiceKey(xuJingwenId,nextOpening.order)).cues[0].text.includes("再向西北看长江边的江阴"));
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    let last=-1;
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const cue of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(cue)),cue);
+      const time=cueStart(action,recording.cues,shot.cueWithinLine);
+      assert(time<recording.length,shot.heading);
+      if(action.type==="she-guardian-visual"){
+        assert(time>=last,action.cue);
+        last=time;
+      }
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-sent-song-yingxing";
+  const next="emotion-hero-lu-xiangsheng";
+  const frames=storyBranch(library,spine,id).frames;
+  const [entry,preface,rice,cotton,porcelain,printed,editions,handoff]=frames.map(({shot})=>shot);
+  const stages=shot=>shot.actions.filter(action=>action.type==="song-yingxing-visual").map(action=>action.state);
+  const previousEnd=storyBranch(library,spine,xuJingwenId).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(xuJingwenId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(previousEnd.relatedStories[0].id,id);
+  assert.deepEqual(entry.scene.places.jizu.coords,previousEnd.scene.places.jizu.coords);
+  assert.deepEqual(entry.lensPlaces,["jizu","fengxin","fenyi"]);
+  assert(entry.initialTerritories.includes("ming1636"));
+  assert.equal(preface.actions.find(action=>action.cueKind==="quote").text,preface.quote.text);
+  assert.deepEqual(stages(rice),["soak","sprout","nursery","transplant","water"]);
+  assert.deepEqual(stages(cotton),["gin","bow","spin","weave"]);
+  assert.deepEqual(stages(porcelain),["wheel","shape","trim","glaze","saggar","kiln"]);
+  assert.equal(printed.actions.find(action=>action.state==="print").place,"nanchang");
+  assert(editions.actions.some(action=>action.approximate&&action.direction.includes("版本关系")));
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)));
+  for (const shot of [preface,rice,cotton,porcelain]) {
+    const material=materialFor(shot);
+    assert(material?.credit.includes("公共领域"),shot.heading);
+    assert(readFileSync(new URL("../../../docs/003-huaxia-yinanping/yinanping/"+material.file,import.meta.url)).length>0);
+  }
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    let previousStart=-1;
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      const time=cueStart(action,recording.cues,shot.cueWithinLine);
+      assert(time<recording.length,action.cue);
+      if(action.type==="song-yingxing-visual"){
+        assert(time>=previousStart,action.cue);
+        previousStart=time;
+      }
+    }
+  }
+}
+
+{
+  const previous="emotion-sent-song-yingxing";
+  const id="emotion-hero-lu-xiangsheng";
+  const next="civilian-ming-wu-youxing";
+  const frames=storyBranch(library,spine,id).frames;
+  const [entry,passes,commands,south,request,battle,recognition,petition,memory]=frames.map(({shot})=>shot);
+  const stage=shot=>shot.actions.filter(action=>action.type==="lu-xiangsheng-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(entry.scene.places.julu.coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places.julu.coords);
+  assert.deepEqual(entry.initialTerritories,["ming1636","qing1636","joseon1636"]);
+  assert.deepEqual(passes.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),
+    [["qiangzi","tongzhou"],["qingshan","tongzhou"],["tongzhou","zhuozhou"]]);
+  assert.deepEqual(stage(commands),["split","twoCommands"]);
+  assert.deepEqual(stage(south),["rations","elders","grain","dates"]);
+  assert.deepEqual(request.fullMapContext.initialTerritories,entry.initialTerritories);
+  assert.deepEqual(request.actions.filter(action=>action.type==="route").map(action=>action.paths[0]),[["jiazhuang","jize"]]);
+  assert.deepEqual(stage(request),["distance","unanswered","waiting"]);
+  assert.deepEqual(stage(battle),["formation","surrounded","exhausted","fell","survivors"]);
+  assert.equal(recognition.actions.find(action=>action.cueKind==="quote").text,recognition.quote.text);
+  assert.deepEqual(stage(petition),["wife","brothers","versions","granted","title"]);
+  assert.equal(memory.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)));
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.arrow&&action.approximate,action.direction);
+    }
+  }
+}
+
+{
+  const previous="emotion-hero-lu-xiangsheng";
+  const id="civilian-ming-wu-youxing";
+  const next="emotion-sent-chongzhen";
+  const frames=storyBranch(library,spine,id).frames;
+  const [entry,regions,households,diagnosis,theory,modern,writing,editions,handoff]=frames.map(({shot})=>shot);
+  const stage=shot=>shot.actions.filter(action=>action.type==="wu-youxing-visual").map(action=>action.state);
+  const previousEnd=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(entry.scene.places.yixing.coords,previousEnd.scene.places.yixing.coords);
+  assert.deepEqual(entry.scene.places.suzhou.coords,previousEnd.scene.places.suzhou.coords);
+  assert.deepEqual(entry.lensPlaces,["yixing","taihu","suzhou","dongshan"]);
+  assert.deepEqual(regions.actions.filter(action=>action.cueKind==="quote").map(action=>action.place),
+    ["shandong","zhejiang","nanzhili","beizhili"]);
+  assert(![regions,modern,editions].some(shot=>shot.actions.some(action=>action.type==="route")),
+    "疫病记录与刊本地不得画成已知传播线或行程");
+  assert.deepEqual(stage(households),["gazetteer","family","door","waiting","delayed"]);
+  assert.deepEqual(stage(diagnosis),["symptoms","differentCourses","oldCategory","separate"]);
+  assert.deepEqual(stage(theory),["historicalTheory","mouthNose","questions"]);
+  assert.deepEqual(stage(modern),["modernAgent","modernTransmission","modernLimits","records"]);
+  assert.deepEqual(stage(editions),["continued","siku","kyoto","backToPreface"]);
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)));
+  for(const [shot,beat] of [[regions,"wenyi-preface"],[writing,"wenyi-signature"],[editions,"wenyi-kyoto"]]){
+    assert.equal(materialFor(shot).beat,beat);
+    assert(materialFor(shot).credit.includes("早稻田大学图书馆"));
+  }
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      if(action.place)assert(actionPlaceExists(shot,action,action.place),action.place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="emotion-sent-chongzhen", previous="civilian-ming-wu-youxing", next="city-yangzhou";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,8);
+  const [entry,west,debate,approaches,city,fall,burial,handoff]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"chongzhen-visual").map(action=>action.state);
+  const previousEnd=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(entry.scene.places.beijing.coords,previousEnd.scene.places.beijing.coords);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)),"篇末自动接到扬州短讲");
+  assert.deepEqual(entry.initialTerritories,["ming1636","qing1636","joseon1636"]);
+  assert.deepEqual(city.initialTerritories,[]);
+  assert.deepEqual(city.fullMapContext.initialTerritories,entry.initialTerritories);
+  assert.deepEqual(actions(west,"route").map(a=>a.paths[0].join("/")),["xian/taiyuan","taiyuan/ningwu/datong","datong/xuanfu"]);
+  assert(!actions(debate,"route").some(a=>a.paths.flat().includes("nanjing")),"议迁从未成行");
+  assert.deepEqual(actions(approaches,"route").map(a=>a.paths[0].join("/")),["xuanfu/juyong","juyong/changping/beijing","ningyuan/shanhai"]);
+  assert.deepEqual(cards(city),["layout","shelter","rations","donation"]);
+  assert.deepEqual(cards(fall),["outerFall","innerFall","clothing","versions"]);
+  assert.deepEqual(cards(burial),["burial","sites"]);
+  assert.deepEqual(actions(handoff,"city-control").filter(a=>a.place==="beijing").map(a=>a.owner),["shun","qing"]);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.arrow&&action.approximate,action.direction);
+    }
+  }
+}
+
+{
+  const id="city-yangzhou", previous="emotion-sent-chongzhen", next="emotion-ed-jiading-1645";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,9);
+  const [open,advance,help,breach,family,relief,archive,memory,handoff]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const stage=shot=>actions(shot,"yangzhou-visual").map(action=>action.state);
+  const previousEnd=storyBranch(library,spine,previous).frames.at(-1).shot;
+  for(const site of ["nanjing","yangzhou"])assert.deepEqual(open.scene.places[site].coords,previousEnd.scene.places[site].coords);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)),"篇末自动接到嘉定短讲");
+  assert.equal(open.map,"qing-south");
+  assert.equal(open.segment,0);
+  assert.deepEqual(breach.cityPlan.map(({part})=>part),["old","new"]);
+  assert.deepEqual(actions(advance,"route").map(a=>a.paths[0].join("/")),["guidefu/sizhou","sizhou/yangzhou","wuchang/jiujiang/nanjing"]);
+  assert.deepEqual(actions(help,"route").map(a=>a.paths[0].join("/")),["gaoyou/yangzhou"]);
+  assert(![family,relief,archive].some(shot=>actions(shot,"route").length),"家宅、缺口关与避难路线没有确址");
+  assert.deepEqual(stage(family),["voice","family","water","missingFamily","helper"]);
+  assert.deepEqual(stage(relief),["notice","burial","grain","distribution","scarcity","survivors","brother"]);
+  assert.deepEqual(stage(archive),["militaryRecord","familyRecord","reported","comparison","edition"]);
+  assert.equal(memory.map,"today");
+  assert.deepEqual(actions(handoff,"city-control").filter(a=>a.place==="nanjing").map(a=>a.owner),["nanming","qing"]);
+  assert.deepEqual(actions(handoff,"route").map(a=>a.paths[0].join("/")),["guazhou/zhenjiang","zhenjiang/nanjing"]);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.arrow&&action.approximate,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-ed-jiading-1645", previous="city-yangzhou", next="emotion-exp-jiangyin";
+  const frames=storyBranch(library,spine,id).frames;
+  assert.equal(frames.length,9);
+  const [opening,boats,defense,loutang,loss,versions,returning,memory,handoff]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"jiading-visual").map(action=>action.state);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot;
+  for(const site of ["yangzhou","nanjing","jiading"])assert.deepEqual(opening.scene.places[site].coords,prior.scene.places[site].coords);
+  assert.equal(opening.segment,1);
+  assert.equal(handoff.relatedStories[0].id,next);
+  const upcoming=storyBranch(library,spine,next);
+  assert.deepEqual(handoff.scene.places.jiangyin.coords,upcoming.frames[0].shot.scene.places.jiangyin.coords);
+  assert(episodeAudio.shots.get(voiceKey(next,0)));
+  assert.deepEqual(actions(boats,"route").map(a=>a.paths[0]),[["eastGate","wushong"]]);
+  assert.deepEqual(actions(loutang,"route").map(a=>a.paths[0]),[["jiading","loutang"]]);
+  assert(![opening,loss,versions,returning].some(shot=>actions(shot,"route").length),"传闻、居民失散和死难异载不用路线补全");
+  assert.deepEqual(cards(boats),["edict","villages","boats","captive"]);
+  assert.deepEqual(cards(defense),["gates","levy","household"]);
+  assert.deepEqual(cards(loutang),["rumor","meal","confirmed","bricks"]);
+  assert.deepEqual(cards(loss),["notice","breach","escape","loss"]);
+  assert.deepEqual(cards(versions),["hou","versions","wallText","quote"]);
+  assert.equal(actions(versions,"jiading-visual").at(-1).text,versions.quote.text);
+  assert.deepEqual(cards(returning),["collect","coffins","returning","counting"]);
+  assert.equal(memory.map,"today");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(shot.sources.length>=2,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.arrow&&action.approximate,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-fl-gu-yanwu",previous="emotion-exp-jiangyin",next="emotion-hero-xia-wanchun";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,household,flight,letter,north,stones,book,printing,ending]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"gu-yanwu-visual").map(action=>action.state);
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(ending.relatedStories[0].id,next);
+  assert(episodeAudio.shots.get(voiceKey(next,0)),"夏完淳开篇须可自动接播");
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert(before.relatedStories.some(story=>story.id===id));
+  assert.deepEqual(opening.scene.places.jiangyin.coords,before.scene.places.jiangyin.coords);
+  assert.equal(cues.get(opening.map).segments[opening.segment].transition,"nanjing-1645-captured");
+  assert.deepEqual(cards(household),["adoption","daily","teaching","companion"]);
+  assert.deepEqual(actions(household,"character").map(({name})=>name),["王氏","曹氏"]);
+  assert.deepEqual(actions(flight,"route").map(a=>a.paths[0]),[["kunshan","changshu"]]);
+  assert.deepEqual(actions(flight,"city-control").filter(a=>a.owner==="qing").map(({place})=>place),["kunshan","changshu"]);
+  assert.deepEqual(cards(letter),["letter","refusal"]);
+  assert.deepEqual(north.lensPlaces,["kunshan","changbai","yanmen","huayin"]);
+  assert(![letter,north,ending].some(shot=>actions(shot,"route").length),"信件及相距多年的地点不连成行程");
+  assert.deepEqual(cards(stones),["stones","copy","compare","catalog"]);
+  assert.equal(actions(book,"float")[0].cue,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(cards(printing),["printing","later"]);
+  assert.equal(ending.map,"today");
+  assert(ending.actions.some(action=>action.beat==="夏完淳在狱中"&&action.place==="songjiang"));
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const phrase of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.arrow&&action.approximate,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-hero-xia-wanchun",previous="emotion-fl-gu-yanwu",next="emotion-hero-li-dingguo";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,family,arrest,mothers,wife,death,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"xia-wanchun-visual").map(action=>action.state);
+  assert.equal(frames.length,7);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(memory.relatedStories[0].id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  for(const name of ["songjiang","qiandeng"])assert.deepEqual(opening.scene.places[name].coords,before.scene.places[name].coords);
+  assert.equal(cues.get(opening.map).segments[opening.segment].transition,"nanjing-1645-captured");
+  assert.deepEqual(actions(opening,"city-control").filter(a=>a.owner==="qing").map(a=>a.place),["nanjing","suzhou","songjiang"]);
+  assert.deepEqual(actions(family,"character").map(a=>a.name),["夏允彝","陈子龙","夏完淳"]);
+  assert.deepEqual(actions(arrest,"route").map(a=>a.paths[0]),[["songjiang","nanjing"]]);
+  assert.match(arrest.caption,/方向.*未详/);
+  assert.deepEqual(cards(mothers),["twoMothers","care","olderSister","youngerSister","separated"]);
+  assert.deepEqual(cards(wife),["nephew","wife","expecting","heir","lamp","otherLetter"]);
+  assert(![mothers,wife,memory].some(shot=>actions(shot,"route").length),"家书与托付关系不画成实际行程");
+  assert.equal(actions(death,"float")[0].cue,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(cards(memory),["survival","edition","memorial"]);
+  assert.equal(memory.map,"today");
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean))assert(actionPlaceExists(shot,action,place),place);
+      for(const phrase of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-hero-li-dingguo",previous="emotion-hero-xia-wanchun",next="guard-mq-zeelandia";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,guilin,loss,alliance,coast,river,retreat,border,disband,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"li-dingguo-visual").map(action=>action.state);
+  const routes=shot=>actions(shot,"route").map(action=>action.paths[0]);
+  const owner=(shot,place)=>actions(shot,"city-control").filter(mark=>mark.place===place).map(mark=>mark.owner);
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(before.relatedStories[0].id,id);
+  assert.deepEqual(opening.scene.places.songjiang.coords,before.scene.places.songjiang.coords);
+  assert.deepEqual(owner(guilin,"guilin"),["qing","guard"]);
+  assert.deepEqual(owner(loss,"guilin"),["guard","qing"]);
+  assert(routes(guilin).some(route=>route.includes("yanguan")));
+  assert.deepEqual(routes(loss).slice(-2),[["guilin","liuzhou"],["wuzhou","guilin"]]);
+  assert.deepEqual(routes(alliance),[["xiamen","xinhui"],["anlong","kunming"]]);
+  assert.match(actions(alliance,"route")[0].direction,/未会师/);
+  assert.deepEqual(owner(coast,"zhoushan"),["guard","qing"]);
+  assert.deepEqual(routes(river),[["chongming","guazhou"],["zhenjiang","nanjing"],["nanjing","wuhu"]]);
+  assert.deepEqual(cards(retreat),["cutoff","scattered"]);
+  assert.deepEqual(owner(border,"kunming"),["guard","qing","qing"]);
+  assert.equal(actions(border,"float")[0].cue,library.byStory.get(id).story.quote.text);
+  assert.match(disband.scene.places.nantian.description,/另列/);
+  assert.deepEqual(routes(disband),[["ningbo","hangzhou"]],"有异说的悬岙不画精确押解起点");
+  assert.deepEqual(cards(disband),["luoLun","luDeath","dismiss","companions"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean))assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="guard-mq-zeelandia",previous="emotion-hero-li-dingguo",next="emotion-v4-huang-zongxi";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,island,crossing,landing,forts,villages,siege,surrender,settlement,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"zeelandia-visual").map(action=>action.state);
+  const routes=shot=>actions(shot,"route").map(action=>action.paths[0]);
+  const owners=(shot,place)=>actions(shot,"city-control").filter(mark=>mark.place===place).map(mark=>mark.owner);
+
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.ningbo.coords,before.scene.places.ningbo.coords);
+  assert.deepEqual(cards(opening),["base","chart"]);
+  assert.deepEqual(routes(opening),[["nanjing","estuary"]]);
+  assert(island.contextMap.labelsOnly);
+  assert.equal(Object.keys(island.contextMap.territories).length,0,"用已知据点说明各方格局");
+  assert.deepEqual(routes(crossing),[["liaoluo","penghu"],["penghu","dongji"],["dongji","penghu"],["penghu","luermen"]]);
+  assert.deepEqual(routes(landing),[["luermen","taijiang"],["taijiang","heliao"]]);
+  assert.match(landing.caption,/旧港为约位/);
+  assert.deepEqual(owners(forts,"chihkan"),["dutch","guard"]);
+  assert.deepEqual(owners(forts,"anping"),["dutch"]);
+  for(const place of ["xingang","shanhua","madou","jiali"]){
+    assert.deepEqual(owners(villages,place),["resident"],place);
+  }
+  assert.deepEqual(cards(villages),["elders","grain","plots"]);
+  assert.deepEqual(cards(siege),["relief","reliefFails","outwork","negotiation"]);
+  assert.deepEqual(owners(siege,"outwork"),["dutch","guard"]);
+  assert.deepEqual(owners(surrender,"anping"),["dutch","guard"]);
+  assert.deepEqual(cards(surrender),["treaty","handover","peopleLeave","supplies","departure"]);
+  assert.deepEqual(cards(settlement),["county","land","rule","hunting"]);
+  assert.equal(memory.map,"today");
+  assert(!memory.contextMap);
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-huang-zongxi",previous="guard-mq-zeelandia",next="emotion-v4-liu-rushi";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,retreat,draft,finish,ruler,school,readers,print,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"huang-zongxi-visual").map(action=>action.state);
+  const owners=(shot,place)=>actions(shot,"city-control").filter(mark=>mark.place===place).map(mark=>mark.owner);
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.anping.coords,before.scene.places.anping.coords);
+  assert.deepEqual(opening.scene.places.yuyao.coords,before.scene.places.yuyao.coords);
+  assert.deepEqual(owners(opening,"nanjing"),["guard","qing"]);
+  assert.deepEqual(owners(retreat,"qiantang"),["guard","qing"]);
+  assert.deepEqual(actions(retreat,"route").map(action=>action.paths[0]),[["shaoxing","coast"],["yuyao","siming"]]);
+  assert.deepEqual(cards(draft),["draft","fire","baggage","hull","son"]);
+  assert.equal(actions(draft,"route").length,0,"题辞未记停舟地，古稿不上精确线路");
+  assert.equal(actions(finish,"float")[0].cue,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(cards(finish),["rain","classic","mingyi","book"]);
+  assert.deepEqual(cards(ruler),["ruler","private","law"]);
+  assert.deepEqual(cards(school),["school","discuss","contents"]);
+  assert.deepEqual(cards(readers),["reader","editors"]);
+  assert.deepEqual(owners(readers,"banpu"),["reference"]);
+  assert.deepEqual(cards(print),["reprint","newspaper","price"]);
+  assert.equal(actions(print,"route").length,0,"版本传播节点各自标示");
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-liu-rushi",previous="emotion-v4-huang-zongxi",next="emotion-v4-zhang-huangyan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,visit,fall,legend,hearing,letter,aid,campaign,family,house,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"liu-rushi-visual").map(action=>action.state);
+  const owners=(shot,place)=>actions(shot,"city-control").filter(mark=>mark.place===place).map(mark=>mark.owner);
+
+  assert.equal(frames.length,11);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.yuyao.coords,before.scene.places.yuyao.coords);
+  assert.deepEqual(opening.scene.places.changshu.coords,before.scene.places.changshu.coords);
+  assert.deepEqual(cards(visit),["visit","gift","reply","marriage"]);
+  assert.deepEqual(owners(fall,"nanjing"),["guard","guard","qing"]);
+  assert.deepEqual(actions(fall,"route").map(action=>action.paths[0]),[["yangzhou","nanjing"],["nanjing","beijing"]]);
+  assert.deepEqual(cards(legend),["biography","anecdote","compare"]);
+  assert.equal(actions(legend,"route").length,0,"尚湖只定位后出笔记的地点");
+  assert.deepEqual(actions(hearing,"route").map(action=>action.paths[0]),[["changshu","nanjing"],["nanjing","changshu"]]);
+  assert.deepEqual(cards(hearing),["arrest","witness"]);
+  assert.deepEqual(cards(letter),["courier","strategy"]);
+  assert.equal(actions(letter,"route").length,0,"信使路线未详");
+  assert.equal(actions(aid,"float")[0].cue,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(cards(aid),["fire","villa","funds","yao"]);
+  assert.equal(actions(aid,"route").length,0,"诗注未记助募物资线路");
+  assert.deepEqual(actions(campaign,"route").map(action=>action.paths[0]),[["chongming","zhenjiang","nanjing"]]);
+  assert.deepEqual(cards(family),["family","servants","demand","will","petition"]);
+  assert.deepEqual(cards(house),["divided","bean"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-zhang-huangyan",previous="emotion-v4-liu-rushi",next="emotion-v4-nalan-lushi";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,riverDefense,advance,withdraw,returnEast,supply,disband,island,custody,poems,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const routes=shot=>actions(shot,"route").map(action=>action.paths[0]);
+  const cards=shot=>actions(shot,"zhang-huangyan-visual").map(action=>action.state);
+
+  assert.equal(frames.length,11);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.hangzhou.coords,before.scene.places.hangzhou.coords);
+  assert.deepEqual(routes(opening),[["ningbo","tiantai"],["tiantai","shaoxing"]]);
+  assert.deepEqual(routes(riverDefense),[["zhoushan","kinmen"]]);
+  assert.deepEqual(routes(advance),[["chongming","guazhou"],["zhenjiang","nanjing"],["nanjing","wuhu"]]);
+  assert.deepEqual(routes(withdraw),[["nanjing","zhenjiang","chongming"],["wuhu","tongling"]]);
+  assert.deepEqual(routes(returnEast),[["gaohou","zongyang"],["zongyang","qimen","xiuning"],["xiuning","yanzhou"],["yanzhou","tiantai","coast"]]);
+  assert.deepEqual(cards(returnEast),["shelter","house","riceBoat","restStop"]);
+  assert.deepEqual(cards(supply),["regroup","dike","relocate","supplies"]);
+  assert.deepEqual(cards(disband),["losses","ports","disband","letter"]);
+  assert.deepEqual(cards(island),["hermit","capture","disputed","escaped"]);
+  assert.equal(routes(island).length,0,"悬岙只标区域，不能画成已知的押解起点");
+  assert.deepEqual(routes(custody),[["ningbo","hangzhou"]]);
+  assert.deepEqual(cards(custody),["hometownPoem","refusal","family"]);
+  assert.deepEqual(cards(poems),["companions","graveNames","westLakePoem","tombs"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-nalan-lushi",previous="emotion-v4-zhang-huangyan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,inscription,dream,burial,elegy,printing,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"nalan-lushi-visual").map(action=>action.state);
+
+  assert.equal(frames.length,7);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,daiMingshiId);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.nanping.coords,before.scene.places.nanping.coords);
+  assert.equal(actions(opening,"route").length,0,"从西湖到北京只是导览转场");
+  assert.deepEqual(actions(inscription,"character").map(action=>action.name),["卢氏"]);
+  assert.deepEqual(cards(inscription),["inscription","household","death","grieving"]);
+  assert.deepEqual(cards(dream),["dreamDate","dreamHands","dreamMoon","sunset","awake"]);
+  assert.deepEqual(actions(burial,"route").map(action=>action.paths[0]),[["beijing","zaojia"]]);
+  assert.equal(library.byStory.get(id).story.quote.text,elegy.spoken.find(line=>line.kind==="quote").text);
+  assert.equal(elegy.actions.find(action=>action.cueKind==="quote").text,elegy.spoken.find(line=>line.kind==="quote").text);
+  assert.deepEqual(cards(elegy),["jinluTitle","jinlu","steps","threeYears","imaginedLetter","ash"]);
+  assert.equal(actions(elegy,"route").length,0,"忌日词中假想的寄信没有地图路线");
+  assert.deepEqual(cards(printing),["collect","tongzhi","handwritten","editions"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,daiMingshiId);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="emotion-v4-cao-xueqin",next="civilian-qing-chen-yun";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,west,fiction,copies,afterCao,chengjia,chengyi,dispute,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"cao-xueqin-visual").map(action=>action.state);
+
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get(daiMingshiId).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,daiMingshiId).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.tongcheng.coords,before.scene.places.tongcheng.coords);
+  assert(!before.spoken.some(line=>line.text.includes("镜头会移到珠江口")));
+  assert.deepEqual(actions(opening,"route").map(action=>action.paths[0]),[["jiangning","beijing"]]);
+  assert.deepEqual(cards(west),["duncheng","yellowLeaves","dunmin","painting"]);
+  assert.deepEqual(cards(fiction),["archive","fiction","storyPeople","evidence"]);
+  assert.equal(actions(fiction,"route").length,0,"小说场景无对应历史路线");
+  assert.deepEqual(cards(copies),["copy","jiaxu","quote","gengchen","margins"]);
+  assert.equal(actions(copies,"cao-xueqin-visual").find(action=>action.cueKind==="quote").text,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(cards(afterCao),["mourning","death","jiachen","beforePrint"]);
+  assert.deepEqual(cards(chengjia),["collect","types","chengjia"]);
+  assert.deepEqual(cards(chengyi),["chengyi","chapter67","fromEditors"]);
+  assert.deepEqual(cards(dispute),["gaoe","otherDraft","byline"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const labels=action.type==="territory-context"?new Set(shot.contextMap.references.map(reference=>reference.place)):null;
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(labels?.has(place)||actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="civilian-qing-chen-yun",previous="emotion-v4-cao-xueqin",next="emotion-qing-xie-hailu";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,needle,marriage,neighbors,hardship,leave,moveNorth,death,memory]=frames.map(({shot})=>shot);
+  const actions=(shot,type)=>shot.actions.filter(action=>action.type===type);
+  const cards=shot=>actions(shot,"chen-yun-visual").map(action=>action.state);
+  const routes=shot=>actions(shot,"route").map(action=>action.paths[0]);
+
+  assert.equal(frames.length,9);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const before=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.deepEqual(opening.scene.places.xishan.coords,before.scene.places.memorial.coords);
+  assert.equal(routes(opening).length,0,"西山到苏州是导览转场");
+  assert.deepEqual(cards(needle),["household","needle","school","recognize"]);
+  assert.deepEqual(cards(marriage),["wedding","pavilion","mend"]);
+  assert.deepEqual(cards(neighbors),["rentedRoom","fish","refuse","shoes","rod","garden"]);
+  assert.deepEqual(cards(hardship),["lu","store","sutra","tenDays","debt"]);
+  assert.deepEqual(actions(leave,"character").map(action=>action.name),["租屋老妇","华夫人（夏氏）"]);
+  assert.deepEqual(routes(leave),[["suzhou","eastHill"]]);
+  assert.deepEqual(routes(moveNorth),[["eastHill","yangzhou"]]);
+  assert.deepEqual(cards(death),["lastWords","death","funeral","burial"]);
+  assert.deepEqual(cards(memory),["finder","afterword","press","missing","english","evidence"]);
+  assert.equal(memory.map,"today");
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {shot,order} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow,action.direction);
+    }
+  }
+}
+
+{
+  const previous="civilian-qing-chen-yun",id="emotion-qing-xie-hailu",next="emotion-exp-lin-zexu";
+  const frames=storyBranch(library,spine,id).frames;
+  const [intro,rescue,sea,ship,shore,book,last]=frames.map(({shot})=>shot);
+  const values=(shot,type,key)=>shot.actions.filter(action=>action.type===type).map(action=>action[key]);
+  const panels=shot=>values(shot,"xie-hailu-visual","state");
+
+  assert.equal(frames.length,7);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(intro.scene.places.suzhou.coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places.canglang.coords);
+  assert.equal(values(intro,"route","paths").length,0,"苏州到澳门是导览转场");
+  assert.equal(values(rescue,"route","paths").length,0,"海难地点未详");
+  assert.deepEqual(values(sea,"route","paths"),[[["wanshan","qizhou","lingshui","vietnamCoast"]]]);
+  assert.deepEqual(panels(sea),["southwest","northeast","close","chart"]);
+  assert.deepEqual(panels(ship),["deck","compass","rudder","cargo","crew"]);
+  assert.deepEqual(panels(shore),["interpreter","store","debt","uncertain"]);
+  assert.deepEqual(panels(book),["meeting","dictation","book","pronunciation"]);
+  assert.deepEqual(values(book,"character","name"),["李秋田","谢清高","杨炳南"]);
+  assert.equal(last.relatedStories[0].id,next);
+
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&action.direction.includes("书载走向示意"));
+    }
+  }
+}
+
+{
+  const previous="emotion-qing-xie-hailu",id="emotion-exp-lin-zexu",next="emotion-hero-guan-chen";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,delivery,pools,fishers,war,detour,family,west,letter,memory]=frames.map(({shot})=>shot);
+  const values=(shot,type,key)=>shot.actions.filter(action=>action.type===type).map(action=>action[key]);
+  const panels=shot=>values(shot,"lin-zexu-visual","state");
+  const routes=shot=>values(shot,"route","paths").map(([path])=>path);
+
+  assert.equal(frames.length,10);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const handoff=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  for(const key of ["macao","humen"])assert.deepEqual(opening.scene.places[key].coords,handoff[key].coords);
+  assert(values(delivery,"city-control","place").includes("shajiao"));
+  assert.deepEqual(panels(pools),["pools","brine","lime","drain","workers","memorial","stone"]);
+  assert.deepEqual(routes(fishers),[["humen","estuary"]]);
+  assert.deepEqual(routes(war).map(path=>[path[0],path.at(-1)]),[["coast","dinghai"],["dinghai","dagu"]]);
+  assert.deepEqual(routes(detour),[["zhenhai","zhenjiang"],["zhenjiang","huaian","kaifeng"],["kaifeng","xian"]]);
+  assert.equal(family.spoken.find(line=>line.kind==="quote").text,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(routes(west),[["xian","lanzhou","jiayu","hami"],["hami","qitai","dihua"],["dihua","huiyuan"]]);
+  assert.deepEqual(routes(letter),[["aksu","xian"]]);
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.places||[]),...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&/示意|大致方向/.test(action.direction));
+    }
+  }
+}
+
+{
+  const previous="emotion-hero-guan-chen",id="civilian-late-zhenjiang-1842",next="emotion-ed-wei-yuan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,gate,escape,family,flood,fall,aftermath,memory]=frames.map(({shot})=>shot);
+  const values=(shot,type,key)=>shot.actions.filter(action=>action.type===type).map(action=>action[key]);
+  const panels=shot=>values(shot,"zhenjiang-refugee-visual","state");
+  const routes=shot=>values(shot,"route","paths").map(([path])=>path);
+  const handoff=storyBranch(library,spine,previous).frames.at(-1).shot;
+
+  assert.equal(frames.length,8);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert(handoff.relatedStories.some(story=>story.id===id));
+  assert(handoff.actions.some(action=>action.beat==="next-zhenjiang-refugees"));
+  for(const key of ["wusong","zhenjiang"])assert.deepEqual(opening.scene.places[key].coords,handoff.scene.places[key].coords);
+  assert.deepEqual(routes(opening).map(path=>[path[0],path.at(-1)]),[["wusong","jiaoshan"]]);
+  assert.deepEqual(values(gate,"character","name"),["海龄","法芝瑞"]);
+  assert.deepEqual(routes(escape),[["zhenjiang","dantu"]]);
+  assert.deepEqual(routes(family),[["dantu","jinsha"]]);
+  assert.deepEqual(routes(flood),[["jinsha","nandu"]]);
+  assert.deepEqual(panels(flood),["bridge","kin","close","flood","bamboo","night"]);
+  assert.deepEqual(panels(fall),["fall","families","accounts","reunion"]);
+  assert(panels(aftermath).includes("relief"));
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      for(const phrase of [action.cue,action.until].filter(Boolean)){
+        assert(recording.cues.some(line=>line.text.includes(phrase)),phrase);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&/示意|水路未详/.test(action.direction));
+    }
+  }
+}
+
+{
+  const previous="civilian-late-zhenjiang-1842",id="emotion-ed-wei-yuan",next="emotion-folk-wu-xun";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,translation,world,print,arrival,revised,abridged,memory]=frames.map(({shot})=>shot);
+  const panels=shot=>shot.actions.filter(action=>action.type==="wei-yuan-visual").map(action=>action.state);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.zhenjiang.coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places.zhenjiang.coords);
+  assert.deepEqual(opening.actions.filter(action=>action.type==="character").map(action=>action.name),["林则徐","魏源"]);
+  assert.deepEqual(routes(opening)[0].paths,[["zhenjiang","yangzhou"]]);
+  assert(panels(translation).includes("sources")&&panels(world).includes("world"));
+  assert.equal(world.actions.find(action=>action.state==="originalWords").text,library.byStory.get(id).story.quote.text);
+  assert.deepEqual(panels(print).slice(0,2),["fifty","sixty"]);
+  assert.deepEqual(routes(arrival)[0].paths,[["yangzhou","nagasaki"]]);
+  assert(arrival.scene.places.nagasaki.description.includes("实际航迹未定"));
+  assert(panels(revised).includes("mapVolumes")&&panels(abridged).includes("pronunciation"));
+  assert.equal(memory.relatedStories[0].id,next);
+
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&action.traveler==="book");
+    }
+  }
+}
+
+{
+  const previous="emotion-ed-wei-yuan",id="emotion-folk-wu-xun",next="emotion-v4-yuanmingyuan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,savings,building,classes,cooperation,linqing,legacy,ending]=frames.map(({shot})=>shot);
+  const panels=shot=>shot.actions.filter(action=>action.type==="wu-xun-visual").map(action=>action.state);
+  const roads=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  const places=opening.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const key of ["yangzhou","liulin"]){
+    assert.deepEqual(places[key].coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places[key].coords);
+  }
+  assert.deepEqual(places.liulin.coords,library.byStory.get(id).story.event_place.coords);
+  assert(places.yangerzhuang.coords[0]<places.liulin.coords[0]&&places.yangerzhuang.coords[1]>places.liulin.coords[1]);
+  assert(places.linqing.coords[0]>places.yangerzhuang.coords[0]&&places.linqing.coords[1]>places.yangerzhuang.coords[1]);
+  assert.deepEqual(roads(opening),[["yangzhou","tangyi"]]);
+  assert.deepEqual(roads(cooperation),[["liulin","yangerzhuang"]]);
+  assert.deepEqual(roads(linqing),[["yangerzhuang","linqing"]]);
+  assert(panels(savings).includes("rent")&&panels(building).includes("managers"));
+  assert(panels(classes).includes("free")&&panels(cooperation).includes("yangDate")&&panels(linqing).includes("primer"));
+  assert.equal(classes.actions.find(action=>action.state==="wordsAtDoor").text,library.byStory.get(id).story.quote.text);
+  assert(legacy.actions.some(action=>action.name==="杨然狄"));
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow&&/示意|导览转场/.test(action.direction));
+    }
+  }
+}
+
+{
+  const previous="emotion-folk-wu-xun",id="emotion-v4-yuanmingyuan",next="emotion-v4-shi-dakai";
+  const frames=storyBranch(library,spine,id).frames;
+  const [arrival,coast,approach,flight,guards,fire,paris,recovery,stones,keepers,ending]=frames.map(({shot})=>shot);
+  const states=shot=>shot.actions.filter(action=>action.type==="yuanmingyuan-visual").map(action=>action.state);
+  const roads=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  const people=shot=>shot.actions.filter(action=>action.type==="character").map(action=>action.name);
+  const priorEnd=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(arrival.scene.places.liulin.coords,priorEnd.liulin.coords);
+  assert.deepEqual(arrival.scene.places.garden.coords,priorEnd.beijing.coords);
+  assert.deepEqual(roads(coast),[["bay","beitang"],["beitang","dagu"],["dagu","tianjin"]]);
+  assert.deepEqual(roads(approach),[["tianjin","zhangjiawan"],["zhangjiawan","baliqiao"]]);
+  assert.deepEqual(roads(flight),[["garden","miyun","chengde"]]);
+  assert.deepEqual(people(guards),["任亮","文丰"]);
+  assert.deepEqual(states(fire),["andal","captives","fire","treaty"]);
+  const receiving=paris.actions.find(action=>action.type==="journey-inset");
+  assert.deepEqual([receiving.from,receiving.to,receiving.connect],["garden","paris",false]);
+  assert.deepEqual(roads(recovery),[["changping","shouhuang"]]);
+  assert.deepEqual(roads(stones),[["cuiyuan","garden"]]);
+  assert.deepEqual(people(keepers),["董监"]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const places=[action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean);
+      for(const place of places)assert(actionPlaceExists(shot,action,place),place);
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const previous="emotion-v4-yuanmingyuan",id="emotion-v4-shi-dakai",next="emotion-ed-guo-songtao";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,tianjing,journey,approach,crossing,siege,parley,outcome,ending]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const priorEnd=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.deepEqual(opening.scene.places.zizda.coords,priorEnd.anshun.coords);
+  assert.deepEqual(opening.scene.places.garden.coords,priorEnd.garden.coords);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  assert.deepEqual(routes(tianjing),[["tianjing","anqing"]]);
+  assert.deepEqual(routes(journey).at(-1),["yunnan","jinsha","xichang"]);
+  assert.deepEqual(routes(approach).at(-1),["mianning","zizda"]);
+  assert.deepEqual(routes(crossing),[["launch","crossing"]]);
+  assert.deepEqual(routes(siege),[["zizda","songlin"]]);
+  const waters=shot=>shot.actions.filter(action=>action.type==="river-feature");
+  for(const shot of [crossing,siege,parley,ending]){
+    const [dadu,songlin]=waters(shot);
+    assert.deepEqual([dadu.place,songlin.place],["dadu","songlin"]);
+    assert(dadu.coordinates.some(coords=>coords.every((value,i)=>value===songlin.coordinates.at(-1)[i])));
+  }
+  assert.deepEqual(routes(outcome),[["zizda","chengdu"]]);
+  const panels=shot=>shot.actions.filter(action=>action.type==="shi-dakai-visual").map(action=>action.state);
+  assert.deepEqual(panels(parley),["letter","accounts","detained"]);
+  assert.deepEqual(panels(outcome),["countsStart","countsEnd","survivors"]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const previous="emotion-v4-shi-dakai",id="emotion-ed-guo-songtao",next="emotion-fl-zuogong-willow";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,coast,asia,europe,dispatch,oxford,returning,ending]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.anshun.coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places.anshun.coords);
+  assert.deepEqual(coast.actions.find(action=>action.type==="route").paths[0],["shanghai","eastSea","taiwanStrait","guangdongSea","hongkong"]);
+  const journeys=shot=>shot.actions.filter(action=>action.type==="journey-inset").map(({from,to})=>[from,to]);
+  assert.deepEqual(journeys(asia),[["hongkong","singapore"],["singapore","ceylon"],["ceylon","aden"]]);
+  assert.deepEqual(journeys(europe),[["aden","suez"],["portSaid","malta"],["malta","gibraltar"],["gibraltar","london"]]);
+  assert.deepEqual(journeys(dispatch),[["london","beijing"],["beijing","london"]]);
+  assert.deepEqual(journeys(oxford),[["paddington","oxford"]]);
+  assert(oxford.spoken.some(line=>line.kind==="quote"));
+  assert(returning.spoken.some(line=>line.kind==="resolution"));
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      if(action.type==="journey-inset"){
+        const [west,south,east,north]=shot.insetAtlas.bounds;
+        const points=[action.from,action.to,...(action.points||[]),...(action.labels||[]).map(label=>label.place)];
+        for(const point of points){
+          const [lon,lat]=Array.isArray(point)?point:shot.scene.places[point].coords;
+          assert(lon>=west&&lon<=east&&lat>=south&&lat<=north,action.title);
+        }
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-ed-guo-songtao",id="emotion-fl-zuogong-willow",next="guard-mq-western-campaign";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,background,supply,planting,poem,repair,protection,survey,ending]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.lanzhou.coords,storyBranch(library,spine,previous).frames.at(-1).shot.scene.places.lanzhou.coords);
+  assert(background.actions.some(action=>action.place==="ili"&&action.owner==="russia"));
+  assert(background.actions.some(action=>action.place==="kashgar"&&action.cue.includes("阿古柏")));
+  const routes=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  assert.deepEqual(routes(supply),[["wuwei","zhangye","suzhou"],["suzhou","jiayuguan","anxi","hami"]]);
+  assert.deepEqual(planting.actions.filter(action=>action.symbol==="willow").map(action=>action.place),["changwu","jingchuan","huining"]);
+  assert(poem.spoken.some(line=>line.kind==="quote"&&line.text.includes("新栽杨柳三千里")));
+  assert(repair.actions.some(action=>action.state==="replant"));
+  assert.deepEqual(protection.actions.filter(action=>action.type==="zuogong-willow-visual").map(action=>action.state),["register","duties","enforce"]);
+  assert.equal(survey.map,"today");
+  assert.deepEqual(routes(ending)[0].slice(-2),["zhangye","suzhou"]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const previous="emotion-fl-zuogong-willow",id="guard-mq-western-campaign",next="emotion-late-qing-iron-tears";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,funding,grain,relay,north,south,release,advance,treaty,ending]=frames.map(({shot})=>shot);
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.deepEqual(opening.scene.places.suzhou.coords,prior.suzhou.coords);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  assert.deepEqual(routes(funding),[["jiangsu","lanzhou"],["shanghai","lanzhou","suzhou"]]);
+  assert.deepEqual(routes(grain),[["suzhou","anxi","hami","barkol"],["guihua","baotou","barkol"]]);
+  assert.deepEqual(routes(relay),[["hami","barkol","gucheng"]]);
+  assert(relay.actions.some(action=>action.state==="relay"&&action.cue.includes("各有四回")));
+  assert.deepEqual(routes(north),[["gucheng","gumudi","dihua"],["dihua","manas"]]);
+  assert.deepEqual(routes(south),[["dihua","daban","toqsun"],["hami","shanshan","turpan"],["barkol","mulei","shanshan","turpan"]]);
+  assert(release.actions.some(action=>action.place==="daban"&&action.state==="released"));
+  assert(release.actions.some(action=>action.place==="manas"&&action.state==="households"));
+  assert(advance.actions.some(action=>action.place==="ili"&&action.owner==="russia"));
+  assert.deepEqual([treaty.map,treaty.next_map,treaty.cutCue],["northwest-occupied","northwest","接收伊犁主要地区"]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const place of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+      if(action.type==="route")assert(action.approximate&&action.arrow);
+    }
+  }
+}
+
+{
+  const previous="guard-mq-western-campaign",id="emotion-late-qing-iron-tears",next="emotion-v4-chinese-exclusion";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,famine,reports,press,plate,donations,letters,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.suzhouWest.coords,previousPlaces.suzhou.coords);
+  assert.deepEqual(opening.scene.places.henan.coords,previousPlaces.henan.coords);
+  assert.deepEqual(opening.scene.places.taohuawu.coords,previousPlaces.taohuawu.coords);
+  const stages=shot=>shot.actions.filter(action=>action.type==="iron-tears-visual").map(({state})=>state);
+  assert.deepEqual(stages(famine),["memorial"]);
+  assert.deepEqual(stages(press),["workshop","printed"]);
+  assert.deepEqual(stages(plate),["first","pawn","house","reading"]);
+  assert.deepEqual(stages(donations),["appeal","collection","close","ledger"]);
+  assert.deepEqual(stages(letters),["witness","mountains","limits"]);
+  assert.deepEqual([plate,donations,ending].map(shot=>materialFor(shot).beat),
+    ["iron-tears-first","iron-tears-last","iron-tears-london"]);
+  const routes=shot=>shot.actions.filter(action=>action.type==="route").map(action=>action.paths[0]);
+  assert.deepEqual(routes(reports),[["kaifeng","jiyuan"],["jiyuan","taohuawu"],["jiyuan","shanghai"]]);
+  assert.deepEqual(routes(donations),[["taohuawu","shanghai"]]);
+  assert.deepEqual(routes(letters),[["kaifeng","jiyuan"]]);
+  assert.equal(ending.actions.find(action=>action.type==="journey-inset").to,"london");
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-late-qing-iron-tears",id="emotion-v4-chinese-exclusion",next="guard-mq-zhennan";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,crossing,rail,strike,law,permit,denied,family,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.taohuawu.coords,previousPlaces.taohuawu.coords);
+  assert.equal(opening.actions.find(action=>action.cue==="香港岛已割给英国").owner,"britain");
+  assert.equal(crossing.insetAtlas.wrapLongitude,true);
+  const journeys=shot=>shot.actions.filter(action=>action.type==="journey-inset").map(({from,to})=>[from,to]);
+  assert.deepEqual(journeys(crossing),[["hongkong","sanfrancisco"]]);
+  const crossingPoints=crossing.actions.find(action=>action.type==="journey-inset").points;
+  assert(crossingPoints.some(point=>Array.isArray(point)&&point[0]>180));
+  assert.deepEqual(journeys(rail),[["sanfrancisco","sacramento"],["sacramento","summit"],["summit","promontory"]]);
+  assert.deepEqual(journeys(strike),[["sacramento","summit"]]);
+  assert.deepEqual(journeys(permit),[["hongkong","sanfrancisco"]]);
+  assert.deepEqual(journeys(family),[["sanfrancisco","angel"]]);
+  assert.deepEqual([law,permit,family].map(shot=>materialFor(shot).beat),
+    ["exclusion-act-1882","exclusion-return-certificate","exclusion-lee-inquiry"]);
+  const stages=shot=>shot.actions.filter(action=>action.type==="chinese-exclusion-visual").map(({state})=>state);
+  assert.deepEqual(stages(denied),["void","denied","decision"]);
+  assert.deepEqual(stages(family),["inquiry","family","close","repeal","memory"]);
+  assert.deepEqual(ending.actions.find(action=>action.type==="route").paths,[["hongkong","zhennan"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-v4-chinese-exclusion",id="guard-mq-zhennan",next="emotion-exp-zuo-baogui";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,approach,recruit,defense,battle,locals,withdrawal,terms,memory,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["hongkong","zhennan"]){
+    assert.deepEqual(opening.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  assert.deepEqual(routes(approach).map(action=>action.paths[0]),[["bacninh","langson"],["dongdang","zhennan"]]);
+  assert.deepEqual(routes(recruit).map(action=>action.paths[0]),[["qinzhou","longzhou"],["longzhou","pingxiang","zhennan"]]);
+  assert(defense.scene.places.qianai.coords[1]>defense.scene.places.zhennan.coords[1]);
+  assert.deepEqual(battle.localRelief,defense.localRelief);
+  const [west,south,east,north]=defense.localRelief.bounds;
+  assert(defense.localRelief.file.endsWith(".webp"));
+  assert(readFileSync(new URL(defense.localRelief.file,site)).length>0);
+  for(const name of ["zhennan","qianai"]){
+    const [lon,lat]=defense.scene.places[name].coords;
+    assert(lon>west&&lon<east&&lat>south&&lat<north);
+  }
+  assert.deepEqual(routes(battle).map(action=>action.paths[0]),
+    [["dongdang","zhennan","qianai"],["qianai","dongdang","langson"]]);
+  assert.deepEqual(routes(withdrawal)[0].paths,[["langson","dongdang","zhennan","longzhou"]]);
+  const states=shot=>shot.actions.filter(action=>action.type==="zhennan-visual"&&action.state!=="close").map(({state})=>state);
+  assert.deepEqual([defense,battle,locals,withdrawal,terms].map(states),[
+    ["passTerrain","coordination"],["assist","loss"],["supplyLocals"],["ceasefire","follow","request"],["treaty","delimit","crossings"],
+  ]);
+  assert.equal(materialFor(memory).beat,"zhennan-1887-map");
+  assert.deepEqual(routes(ending).at(-1).paths,[["fengtian","yalu","pyongyang"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(routes(shot).every(action=>action.direction&&action.arrow&&action.approximate&&action.traveler),shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="guard-mq-zhennan",id="emotion-exp-zuo-baogui",next="emotion-hero-deng-shichang";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,clash,march,civilians,city,battle,withdrawal,memory,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["zhennan","fengtian","yalu","pyongyang"]){
+    assert.deepEqual(opening.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  assert.deepEqual(routes(march).map(action=>action.paths[0]),
+    [["fengtian","fenghuang","yalu","uiju"],["uiju","dingzhou","pyongyang"]]);
+  assert.deepEqual(routes(withdrawal)[0].paths,[["pyongyang","dingzhou","uiju","yalu"]]);
+  assert.deepEqual(routes(battle).map(action=>action.paths[0]),[["hanseong","pyongyang"],["won","pyongyang"]]);
+  const sceneStates=shot=>shot.actions.filter(action=>action.type==="zuo-baogui-visual"&&action.state!=="close").map(({state})=>state);
+  assert.deepEqual([clash,civilians,city,withdrawal].map(sceneStates),[
+    ["seaLoss","declaration"],["localGrain","requisition","leave"],["city","choice"],["whiteFlag","casualties","print"],
+  ]);
+  assert(city.scene.places.xuanwu.coords[1]>city.scene.places.pyongyang.coords[1]);
+  assert(city.waterways.flat().some(([lon,lat])=>lon===city.scene.places.taedong.coords[0]&&lat===city.scene.places.taedong.coords[1]));
+  assert(city.mapAttribution[1].includes("openstreetmap.org/copyright"));
+  assert.equal(new Set(city.actions.filter(a=>a.type==="character").map(a=>a.role)).size,3);
+  assert.equal(materialFor(withdrawal).beat,"zuo-pyongyang-print");
+  assert(memory.actions.some(action=>action.name==="石玉林"&&action.place==="home"));
+  assert.deepEqual(memory.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[memory.quote.text]);
+  assert.deepEqual(routes(ending)[0].paths,[["pyongyang","dadong"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(routes(shot).every(action=>action.direction&&action.arrow&&action.approximate&&action.traveler),shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-exp-zuo-baogui",id="emotion-hero-deng-shichang",next="emotion-ed-taiwan-1895";
+  const frames=storyBranch(library,spine,id).frames;
+  const [escort,meeting,flag,accounts,loss,returning,identify,names,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["pyongyang","dadong"]){
+    assert.deepEqual(escort.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const naval=shot=>routes(shot).filter(action=>action.traveler==="boat");
+  assert.deepEqual(naval(escort).map(action=>action.paths[0]),[
+    ["daku","bohai","dalian"],["dalian","daliansea","dadong"],
+  ]);
+  assert.deepEqual(naval(meeting)[0].paths,[["taedong","approach","dadong"]]);
+  assert.deepEqual(naval(returning).map(action=>action.paths[0]),[["dadong","daliansea","lushun"],["lushun","liugong"]]);
+  assert.equal(routes(accounts).length,0,"有争议的撞击对象不作为确定的航线");
+  const states=shot=>shot.actions.filter(action=>action.type==="deng-shichang-visual").map(({state})=>state);
+  assert.deepEqual([flag,accounts,loss,identify,names].map(states),[
+    ["photo","flagDown","flagUp","hit"],
+    ["sinking","accountQing","accountWitness","accountStudy","openQuestion"],
+    ["death","crew","rescue","counts"],
+    ["survey","plate","identified"],["telescope","display","limits"],
+  ]);
+  assert.deepEqual(flag.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[flag.quote.text]);
+  assert.equal(materialFor(flag).beat,"deng-zhiyuan-photo");
+  assert(loss.actions.some(action=>action.name==="刘应霖"));
+  assert.deepEqual(routes(ending)[0].paths,[["dadong","changhua"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(routes(shot).every(action=>action.direction&&action.approximate&&action.arrow),shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-hero-deng-shichang",id="emotion-ed-taiwan-1895",next="emotion-sent-zhang-jian";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,landing,advance,recruit,relief,bagua,accounts,south,memory,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["dadong","changhua"]){
+    assert.deepEqual(opening.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const paths=shot=>routes(shot).flatMap(action=>action.paths);
+  assert.deepEqual(paths(landing),[["lushun","seaNorth","landing"]]);
+  assert.deepEqual(paths(advance),[["landing","ruifang","keelung"],["keelung","taipei"]]);
+  assert(recruit.actions.some(action=>action.name==="吴汤兴"&&action.place==="tongluo"));
+  assert(recruit.actions.some(action=>action.name==="徐骧"&&action.place==="toufen"));
+  assert.deepEqual(paths(relief),[["toufen","xishan"],["gongguan","xishan"],["stonewall","xishan"]]);
+  assert(relief.actions.some(action=>action.name==="赖襄臣"&&action.place==="gongguan"));
+  assert(relief.actions.some(action=>action.name==="陈捷顺"&&action.place==="stonewall"));
+  assert.deepEqual(paths(bagua),[["dadu","bagua"],["bagua","yunlin"]]);
+  assert.equal(routes(accounts).length,0,"徐骧遇难的两种地望以独立点标出");
+  assert.deepEqual(accounts.actions.filter(action=>action.owner==="disputed").map(action=>action.place),["dounan","zengwen"]);
+  assert.deepEqual(paths(south),[["yunlin","tainan"],["budai","tainan"],["fangliao","tainan"]]);
+  assert.equal(memory.map,"taiwan");
+  assert.equal(materialFor(memory).beat,"taiwan-baguashan-museum");
+  assert.deepEqual(memory.spoken.filter(line=>line.kind==="quote").map(line=>line.text),[memory.quote.text]);
+  assert.deepEqual(paths(ending),[["bagua","nantong"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(routes(shot).every(action=>action.direction&&action.approximate&&action.arrow),shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+
+
+{
+  const previous="emotion-ed-taiwan-1895",id="emotion-sent-zhang-jian",next="guard-mq-liugongdao";
+  const frames=storyBranch(library,spine,id).frames;
+  const [intro,capital,machines,cotton,trade,school,learning,archives,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["bagua","nantong"]){
+    assert.deepEqual(intro.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const routes=shot=>shot.actions.filter(action=>action.type==="route");
+  const paths=shot=>routes(shot).flatMap(action=>action.paths);
+  const states=shot=>shot.actions.filter(action=>action.type==="dasheng-visual").map(({state})=>state);
+  assert.deepEqual(paths(intro),[["bagua","nantong"]]);
+  assert.deepEqual(states(capital),["raise","official","shares"]);
+  assert.deepEqual(paths(machines),[["shanghai","wusong","estuary","tiansheng"],["tiansheng","tangzha"]]);
+  assert.deepEqual(states(cotton),["clean","carding","drawing","roving","spinning","pack"]);
+  assert.equal(materialFor(machines).beat,"dasheng-coal-pass");
+  assert.equal(materialFor(trade).beat,"dasheng-mill-photo");
+  assert.deepEqual(paths(school),[["tangzha","school"]]);
+  assert.equal(routes(school)[0].tone,"dasheng-fund");
+  assert(learning.spoken.some(line=>line.kind==="quote"&&line.text===learning.quote.text));
+  assert.equal(archives.map,"today");
+  assert.deepEqual(paths(ending),[["tangzha","liugong"]]);
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    assert(routes(shot).every(action=>action.direction&&action.approximate&&action.arrow),shot.heading);
+    for(const action of shot.actions){
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+
+
+{
+  const previous="emotion-sent-zhang-jian",id="guard-mq-liugongdao",next="emotion-horizon-tan-sitong";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,defense,landing,retreat,surround,night,ridao,terms,home,memory,ending]=frames.map(({shot})=>shot);
+  const previousPlaces=storyBranch(library,spine,previous).frames.at(-1).shot.scene.places;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const name of ["tangzha","liugong"]){
+    assert.deepEqual(opening.scene.places[name].coords,previousPlaces[name].coords);
+  }
+  const paths=shot=>shot.actions.filter(action=>action.type==="route").flatMap(action=>action.paths);
+  const states=shot=>shot.actions.filter(action=>action.type==="weihai-visual").map(({state})=>state);
+  assert.equal(defense.localRelief.file,"assets/tour/sources/weihai-modern-coast.svg");
+  assert(defense.mapAttribution[0].includes("OpenStreetMap"));
+  assert.equal(materialFor(defense).beat,"weihai-harbor-chart");
+  assert.equal(materialFor(night).beat,"weihai-fleet-photo");
+  assert.deepEqual(paths(landing),[["rongcheng","longxu"],["longxu","gushan","baichi"],["longxu","qiaotou","wenquan","fenglin"]]);
+  assert.deepEqual(paths(retreat),[["bay","fenglin"],["fenglin","inland"]]);
+  assert.deepEqual(paths(surround),[["offBay","northMouth"],["offBay","southMouth"],["zhaobeizui","bay"]]);
+  assert.deepEqual(paths(night),[["southMouth","bay"],["bay","dongcun"]]);
+  assert.deepEqual(paths(ridao),[["ridao","headquarters"]]);
+  assert.equal(paths(terms).length,0,"条约准许家属迁出，不画尚无材料可证的各家路线");
+  assert.deepEqual(states(terms),["signed","handover","troops","families","residents"]);
+  assert.deepEqual(paths(home),[["liugong","northMouth","westSea","yantai"]]);
+  assert.equal(memory.map,"today");
+  assert.equal(ending.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      if(action.type==="route")assert(action.direction&&action.approximate&&action.arrow);
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+
+
+{
+  const previous="guard-mq-liugongdao",id="emotion-horizon-tan-sitong",next="emotion-sent-guangxu";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,book,lecture,arrival,council,coup,trial,editions,ending]=frames.map(({shot})=>shot);
+  const last=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.liugong.coords,last.scene.places.liugong.coords);
+  assert.equal(ending.relatedStories[0].id,next);
+  const routes=shot=>shot.actions.filter(({type})=>type==="route");
+  const cards=shot=>shot.actions.filter(({type,state})=>type==="tan-sitong-visual"&&state!=="close").map(({state})=>state);
+  assert.deepEqual(routes(opening)[0].paths,[["liugong","liuyang"]]);
+  assert.deepEqual(routes(arrival)[0].paths,[["changsha","beijing"]]);
+  assert.deepEqual(routes(ending)[0].paths,[["council","yingtai"]]);
+  assert.equal(materialFor(book).beat,"tan-sitong-photo");
+  assert.deepEqual(cards(lecture),["school","society","paper"]);
+  assert.deepEqual(cards(council),["appointments","memorials"]);
+  assert.deepEqual(cards(coup),["coup","handover","choice"]);
+  assert.deepEqual(cards(trial),["attribution","variants","six"]);
+  assert.equal(routes(trial).length,0,"不画未经证实的押送路线");
+  assert(!trial.spoken.some(({kind})=>kind==="quote"));
+  assert.deepEqual(coup.spoken.filter(({kind})=>kind==="quote").map(({text})=>text),
+    ["不有行者，无以图将来；不有死者，无以酬圣主。"]);
+  assert.deepEqual(cards(editions),["yokohamaPrint","versions"]);
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      if(action.type==="route")assert(action.approximate&&action.arrow&&action.direction);
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-horizon-tan-sitong",id="emotion-sent-guangxu",next="emotion-ed-zhan-tianyou";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,edict,reversal,classes,reopen,death,evidence,renamed,sites,ending]=frames.map(({shot})=>shot);
+  const last=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const place of ["caishikou","yingtai"]){
+    assert.deepEqual(opening.scene.places[place].coords,last.scene.places[place].coords);
+  }
+  assert.equal(opening.localRelief.file,last.localRelief.file);
+  assert.equal(ending.relatedStories[0].id,next);
+  const paths=shot=>shot.actions.filter(({type})=>type==="route").flatMap(({paths})=>paths);
+  const states=shot=>shot.actions.filter(({type,state})=>type==="guangxu-visual"&&state!=="close").map(({state})=>state);
+  assert.deepEqual(paths(opening),[["caishikou","yingtai"]]);
+  assert.deepEqual(states(opening),["regency","island","sealed"]);
+  assert.deepEqual(states(edict),["edict","charter"]);
+  assert.deepEqual(states(reversal),["restored","exam","retain","reason"]);
+  assert.deepEqual(states(classes),["work","admissions","subjects"]);
+  assert.deepEqual(states(reopen),["closure","resumed","halls"]);
+  assert.deepEqual(states(death),["dates"]);
+  assert.deepEqual(states(evidence),["samples","findings","limits"]);
+  assert.deepEqual(paths(evidence),[["yingtai","chongling"]]);
+  assert(!evidence.actions.some(({type})=>type==="character"),"死因检测与人名猜测分开呈现");
+  assert.deepEqual(states(renamed),["rename","red"]);
+  assert.equal(materialFor(sites).beat,"guangxu-university-site");
+  assert(edict.spoken.some(({kind,text})=>kind==="quote"&&text==="又须博采西学之切于时务者，实力讲求。"));
+  for(const {order,shot} of frames){
+    const recording=episodeAudio.shots.get(voiceKey(id,order));
+    assert(recording,shot.heading);
+    assert.deepEqual(recording.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      if(action.type==="route")assert(action.direction&&action.approximate&&action.arrow);
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,recording.cues,shot.cueWithinLine)<recording.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-sent-guangxu",id="emotion-ed-zhan-tianyou",next="emotion-horizon-qiu-jin";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,survey,grade,tunnel,train,joined,inspection,modern,ending]=frames.map(({shot})=>shot);
+  const last=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.xizhimen.coords,last.scene.places.xizhimen.coords);
+  assert.equal(ending.relatedStories[0].id,next);
+  const paths=shot=>shot.actions.filter(({type})=>type==="route").flatMap(({paths})=>paths);
+  const cards=shot=>shot.actions.filter(({type,state})=>type==="jingzhang-visual"&&state!=="close").map(({state})=>state);
+  assert.deepEqual(paths(opening)[0],["xizhimen","liucun"]);
+  assert.deepEqual(paths(survey).slice(1),[
+    ["liucun","guangan","xizhimen","qinghe","nankou"],
+    ["nankou","juyong","qinglong","badaling","chadao"],
+    ["chadao","huailai","xuanhua","zhangjiakou"],
+  ]);
+  assert.deepEqual(cards(grade),["grade","choose"]);
+  assert.deepEqual(cards(tunnel),["portals","shafts","faces","tools","through"]);
+  assert.deepEqual(cards(train),["inbound","stopped","reversed","outbound"]);
+  assert.equal(paths(train).length,0,"车站换向在示意图内演示");
+  assert.deepEqual(cards(joined),["parallel","dates"]);
+  assert.equal(materialFor(inspection).beat,"jingzhang-qinglong-photo");
+  assert(inspection.actions.some(({type,traveler})=>type==="route"&&traveler==="rail"));
+  assert.notDeepEqual(modern.scene.places.newZhang.coords,modern.scene.places.zhangjiakou.coords);
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      if(action.type==="route")assert(action.direction&&action.approximate&&action.arrow);
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-ed-zhan-tianyou",id="emotion-horizon-qiu-jin",next="emotion-sent-qiaopi";
+  const frames=storyBranch(library,spine,id).frames;
+  const [intro,first,second,school,anqing,verdict,memorial,outro]=frames.map(({shot})=>shot);
+  const preceding=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(intro.scene.places.shaoxing.coords,preceding.scene.places.shaoxing.coords);
+  assert.equal(outro.relatedStories[0].id,next);
+  const cards=shot=>shot.actions.filter(({type,state})=>type==="qiu-jin-visual"&&state!=="close").map(({state})=>state);
+  assert.deepEqual(cards(second),["delay","second","song","masthead"]);
+  assert.deepEqual(cards(school),["school","parallel"]);
+  assert.deepEqual(cards(verdict),["end","variants","printed"]);
+  assert.deepEqual(cards(memorial),["friends","rebuilt","preserved"]);
+  assert.equal(materialFor(first).beat,"qiu-jin-first-issue");
+  assert.equal(materialFor(memorial).beat,"qiu-jin-museum-copy");
+  assert.deepEqual(first.actions.filter(({type})=>type==="character").map(({name})=>name),["秋瑾","陈伯平","徐双韵"]);
+  assert(anqing.actions.some(({type,tone,traveler,paths})=>type==="route"&&tone==="qiu-dispatch"&&
+    traveler==="letter"&&paths[0].join(",")==="anqing,hangzhou"));
+  assert(anqing.actions.some(({type,name,place})=>type==="character"&&name==="程毅"&&place==="school"));
+  const quotes=frames.flatMap(({shot})=>shot.spoken.filter(({kind})=>kind==="quote"));
+  assert.equal(quotes.length,1);
+  assert.equal(quotes[0].text,first.actions.find(({voice})=>voice).cue);
+  assert(!verdict.actions.some(({voice})=>voice),"题字异说只能放在对照卡，不作为原声");
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      if(action.type==="route")assert(action.direction&&action.approximate&&action.arrow);
+      for(const name of [action.place,...(action.paths?.flat()||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,name),name);
+      }
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-horizon-qiu-jin",id="emotion-sent-qiaopi",next="emotion-v3-wu-liande";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,xie,huang,outbound,reply,archive,handoff]=frames.map(({shot})=>shot);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  for(const key of ["shanghai","thailand"]){
+    assert.deepEqual(opening.scene.places[key].coords,prior.scene.places[key].coords);
+  }
+  assert.equal(handoff.relatedStories[0].id,next);
+  assert(xie.actions.some(({type,paths,traveler,approximate})=>type==="route"&&
+    paths[0].join(",")==="thailand,quanzhou"&&traveler==="letter"&&approximate));
+  assert.equal(materialFor(xie).beat,"qiaopi-xie");
+  assert.equal(materialFor(outbound).beat,"qiaopi-li");
+  assert.equal(materialFor(huang),null,"黄氏报平安只据回信转述，不把其他纸页认作她的原件");
+  for(const [start,end,shot] of [["taishan","havana",outbound],["havana","taishan",reply]]){
+    const trip=shot.actions.find(({type,connect})=>type==="journey-inset"&&connect);
+    assert.deepEqual([trip.from,trip.to],[start,end]);
+    assert.equal(trip.traveler,"letter");
+    assert.equal(trip.points,undefined,"航线不详，只示两端方向");
+    assert(trip.caption.includes("航线不详"));
+    assert.equal(trip.person.place,"havana");
+    assert.equal(shot.insetAtlas.wrapLongitude,true);
+    const [west,south,east,north]=shot.insetAtlas.bounds;
+    for(const location of [start,end]){
+      let [lon,lat]=shot.scene.places[location].coords;
+      if(lon<west)lon+=360;
+      assert(lon>=west&&lon<=east&&lat>=south&&lat<=north);
+    }
+  }
+  assert.deepEqual(reply.actions.filter(({type})=>type==="qiaopi-visual").map(({state})=>state),["silver","supplies","liUnknown"]);
+  assert(archive.actions.some(({place})=>place==="archiveQuanzhou"));
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-sent-qiaopi",id="emotion-v3-wu-liande",next="emotion-hero-lin-juemin";
+  const frames=storyBranch(library,spine,id).frames;
+  const [rail,city,arrival,ward,winter,conference,legacy,outro]=frames.map(({shot})=>shot);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(rail.scene.places.fuchiatien.coords,prior.scene.places.harbin.coords);
+  assert.equal(outro.relatedStories[0].id,next);
+  assert.deepEqual(rail.actions.filter(({type})=>type==="route").map(({paths})=>paths[0]),[
+    ["manzhouli","hailar","fuchiatien"],["fuchiatien","changchun","fengtian"],
+  ]);
+  assert.deepEqual(arrival.actions.find(({type})=>type==="route").paths[0],["tianjin","fengtian","changchun","fuchiatien"]);
+  assert.notDeepEqual(city.scene.places.daoli.coords,city.scene.places.fuchiatien.coords);
+  const cards=shot=>shot.actions.filter(({type,state})=>type==="wu-liande-visual"&&state!=="close").map(({state})=>state);
+  assert.deepEqual(cards(city),["jurisdictions","chamber","houseCalls"]);
+  assert.deepEqual(cards(ward),["checks","carriage","station","families","mesny"]);
+  assert.deepEqual(cards(winter),["coordination","burial","spring","record"]);
+  assert.equal(materialFor(ward).beat,"wu-liande-station");
+  assert.equal(materialFor(conference).beat,"wu-liande-conference");
+  assert(arrival.actions.some(({type,name})=>type==="character"&&name==="林家瑞"));
+  assert(legacy.actions.some(({type,name})=>type==="character"&&name==="林家瑞"));
+  assert(legacy.spoken.some(({kind})=>kind==="quote")&&legacy.actions.some(({voice})=>voice));
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-hero-lin-juemin",id="emotion-v4-angel-island",next="emotion-v4-song-jiaoren";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,review,arrival,detention,poems,preservation,outro]=frames.map(({shot})=>shot);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.fuzhou.coords,prior.scene.places.fuzhou.coords);
+  assert(prior.relatedStories.some(({id:story})=>story===id));
+  assert.equal(outro.relatedStories[0].id,next);
+  assert.equal(opening.map,"qing-ending","移民站开站仍在晚清");
+  assert.equal(review.actions.find(({type,connect})=>type==="journey-inset"&&connect).to,"angel");
+  for(const [shot,from,to] of [[arrival,"hongkong","sanfrancisco"],[detention,"sanfrancisco","hongkong"]]){
+    const direction=shot.actions.find(action=>action.type==="journey-inset"&&action.from===from&&action.to===to);
+    assert(direction?.caption.includes("航线不详"));
+    assert.equal(direction.points,undefined,"未补写跨洋停靠点");
+    assert.equal((direction.atlas ?? shot.insetAtlas).wrapLongitude,true);
+  }
+  assert.equal(materialFor(arrival).beat,"angel-island-lee-letter");
+  assert.equal(materialFor(poems).beat,"angel-island-wall");
+  for(const [shot,attribution] of [[detention,"晚年回忆"],[poems,"作者不详"]]){
+    assert(shot.quote.by.includes(attribution));
+    assert.deepEqual(shot.spoken.filter(({kind})=>kind==="quote").map(({text})=>text),[shot.quote.text]);
+    assert(shot.actions.some(action=>action.voice&&action.cue===shot.quote.text));
+  }
+  assert(!preservation.actions.some(action=>action.voice));
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,action.from,action.to,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-v4-song-jiaoren",id="emotion-republic-shen-embroidery",next="emotion-v4-wang-guowei";
+  const frames=storyBranch(library,spine,id).frames;
+  const [arrival,travel,school,stitches,draft,publish,remember]=frames.map(({shot})=>shot);
+  const prior=storyBranch(library,spine,previous).frames.at(-1).shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(arrival.scene.places.shanghai.coords,prior.scene.places.zhabeiPark.coords);
+  assert(prior.relatedStories.some(({id:story})=>story===id));
+  assert.equal(remember.relatedStories[0].id,next);
+  const routes=[...arrival.actions,...travel.actions,...school.actions,...publish.actions,...remember.actions].filter(({type})=>type==="route");
+  assert(routes.every(({approximate,directionOverall})=>approximate&&directionOverall));
+  assert.deepEqual(routes.flatMap(({paths})=>paths),[["shanghai","suzhou"],["suzhou","beijing"],["beijing","tianjin"],
+    ["tianjin","nantong"],["nantong","press"],["site","summerPalace"]]);
+  assert.deepEqual(stitches.actions.map(({state})=>state).filter(Boolean),["light","first","stitch","shading","embroidery"]);
+  assert.equal(stitches.quote.text,stitches.spoken.find(({kind})=>kind==="quote").text);
+  assert.deepEqual(draft.actions.map(({state})=>state).filter(Boolean),["dictation","pace","proof","tools","rest"]);
+  for(const [shot,beat] of [[arrival,"shen-shou-portrait"],[stitches,"shen-shou-flower-bird"],[publish,"shen-shou-manual"]]){
+    assert.equal(materialFor(shot).beat,beat);
+  }
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const previous="emotion-republic-shen-embroidery",id="emotion-v4-wang-guowei",next="emotion-horizon-palace-relics";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,teaching,evidence,graduation,letter,household,outro]=frames.map(({shot})=>shot);
+  const incoming=storyBranch(library,spine,previous).frames.at(-1).shot;
+  const following=storyBranch(library,spine,next).frames[0].shot;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.deepEqual(opening.scene.places.summerPalace.coords,incoming.scene.places.summerPalace.coords);
+  assert.deepEqual(outro.scene.places.palace.coords,following.scene.places.palace.coords);
+  assert.equal(outro.relatedStories[0].id,next);
+  assert.deepEqual(opening.actions.filter(({type})=>type==="city-control").map(({place})=>place),["summerPalace","beijing","wuhan","nanjing"]);
+  assert(opening.physical_map && opening.contextMap.replaceTerritories);
+  assert.deepEqual(evidence.actions.map(({state})=>state).filter(Boolean),["bone","oracleName","compare","result","work"]);
+  assert(evidence.spoken[1].text.includes("《史记》却写成振"));
+  assert.equal(letter.quote.text,letter.spoken.find(({kind})=>kind==="quote").text);
+  assert.equal(materialFor(letter).beat,"wang-guowei-letter");
+  assert.equal(materialFor(outro).beat,"wang-guowei-stele");
+  assert(household.actions.some(({name})=>name==="钱妈"));
+  assert(household.actions.some(({name})=>name==="赵万里"));
+  const routes=[teaching,evidence,letter,outro].flatMap(({actions})=>actions.filter(({type})=>type==="route"));
+  assert(routes.every(({approximate,directionOverall})=>approximate&&directionOverall));
+  assert.deepEqual(routes.flatMap(({paths})=>paths),[["summerPalace","tsinghua"],["tsinghua","yinxu"],["tsinghua","summerPalace"],["stele","palace"]]);
+  assert(graduation.spoken.some(({text})=>text.includes("戴家祥和谢国桢")));
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
+    }
+  }
+}
+
+{
+  const id="emotion-exp-ji-hongchang",previous="emotion-horizon-palace-relics",next="emotion-exp-fang-zhimin";
+  const frames=storyBranch(library,spine,id).frames;
+  const [opening,chabei,tianjin,rescue,letter,outro]=frames.map(({shot})=>shot);
+  const incoming=storyBranch(library,spine,previous).frames;
+  assert.equal(library.nextStory.get(previous).story_id,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(incoming.at(-1).shot.relatedStories[0].id,id);
+  assert.deepEqual(opening.scene.places.palace.coords,incoming[0].shot.scene.places.palace.coords);
+  assert.deepEqual(chabei.actions.filter(({type})=>type==="city-control").map(({place})=>place),
+    ["zhangjiakou","kangbao","baochang","guyuan","duolun"]);
+  assert(tianjin.actions.some(({name})=>name==="胡红霞"));
+  const routes=rescue.actions.filter(({type})=>type==="route");
+  assert.deepEqual(routes.map(({tone,paths})=>[tone,paths[0]]),
+    [["ji-help",["tianjin","taian"]],["ji-danger",["tianjin","jail"]]]);
+  assert(routes.every(({approximate})=>approximate));
+  assert.equal(letter.quote.text,catalog[id].quote.text);
+  assert.equal(materialFor(letter).beat,"ji-hongchang-letter");
+  assert.equal(outro.relatedStories[0].id,next);
+  for(const {order,shot} of frames){
+    const audio=episodeAudio.shots.get(voiceKey(id,order));
+    assert(audio,shot.heading);
+    assert.deepEqual(audio.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      const sites=[action.place,...(action.paths?.flat()||[])].filter(Boolean);
+      assert(sites.every(name=>actionPlaceExists(shot,action,name)),shot.heading);
+      assert(cueStart(action,audio.cues,shot.cueWithinLine)<audio.length,action.cue);
     }
   }
 }
@@ -3882,7 +9232,10 @@ for(const [id,next,phases] of [
   const main=[...group.entry.frames,...unit.frames,...group.handoff.frames];
   const branch=storyBranch(library,spine,liandaId).frames;
   assert.equal(main.length,10);
-  assert.deepEqual(main.map(({shot})=>shot.spoken),branch.map(({shot})=>shot.spoken));
+  assert.deepEqual(main.slice(0,-1).map(({shot})=>shot.spoken),branch.slice(0,-1).map(({shot})=>shot.spoken));
+  assert.deepEqual(main.at(-1).shot.spoken.slice(0,-1),branch.at(-1).shot.spoken.slice(0,-1));
+  assert.match(main.at(-1).shot.spoken.at(-1).text,/东极岛/);
+  assert.match(branch.at(-1).shot.spoken.at(-1).text,/台儿庄/);
   assert.equal(spine.units[group.entry.index-1].key,"emotion-horizon-palace-relics-link");
   assert.equal(spine.units[group.handoff.index+2].key,"emotion-folk-lisbon-maru");
   const [opening,changsha,roads,walk,neighbors,rooms,alarm,reopening,cargo,legacy]=branch.map(({shot})=>shot);
@@ -3925,7 +9278,10 @@ for(const [id,next,phases] of [
   const main=[...group.entry.frames,...unit.frames,...group.handoff.frames];
   const branch=storyBranch(library,spine,lisbonMaruId).frames;
   assert.equal(main.length,8);
-  assert.deepEqual(main.map(({shot})=>shot.spoken),branch.map(({shot})=>shot.spoken));
+  assert.deepEqual(main.slice(0,-1).map(({shot})=>shot.spoken),branch.slice(0,-1).map(({shot})=>shot.spoken));
+  assert.deepEqual(main.at(-1).shot.spoken.slice(0,-1),branch.at(-1).shot.spoken.slice(0,-1));
+  assert(main.at(-1).shot.relatedStories.some(link=>link.id==="civilian-modern-dachen"));
+  assert(branch.at(-1).shot.relatedStories.some(link=>link.id==="expedition-burma"));
   assert.equal(spine.units[group.entry.index-1].key,"emotion-ed-burma-road-link");
   assert.equal(spine.units[group.handoff.index+1].key,"republic-end");
   const [opening,sinking,rescue,ashore,cave,boats,inland,legacy]=branch.map(({shot})=>shot);
@@ -3951,7 +9307,7 @@ for(const [id,next,phases] of [
   assert(inland.actions.some(action=>action.type==="bearing"&&action.paths[0].join("/")==="yunhe/chongqing"));
   assert(inland.actions.some(action=>action.beat==="chongqing-radio-broadcast"));
   assert(legacy.actions.some(action=>action.beat==="dongji-1948-archive-roll"));
-  assert(legacy.related.some(link=>link.id==="civilian-modern-dachen"));
+  assert(legacy.relatedStories.some(link=>link.id==="expedition-burma"));
   for(const [frames,timing] of [[main,audio],[branch,episodeAudio]]){
     for(const {unit,order,shot} of frames){
       const voice=timing.shots.get(voiceKey(unit.key,order));
@@ -4396,6 +9752,54 @@ for(const {category,name,description,source} of endingFrames.at(-1).shot.visitSi
   guide.push("- **"+category+" · "+name+"** "+description+" ["+source[0]+"]("+source[1]+")");
 }
 guide.push("");
+{
+  const prior="emotion-horizon-sichuan-army", id="emotion-v4-tong-zhao-nanyuan", next="guard-modern-sihang";
+  const frames=storyBranch(library,spine,id).frames;
+  const from=storyBranch(library,spine,prior).frames.at(-1), to=storyBranch(library,spine,next).frames[0];
+  const audio=({order},key)=>episodeAudio.shots.get(voiceKey(key,order));
+  assert.equal(library.nextStory.get(prior).story_id,id);
+  assert.equal(from.shot.listenNext,id);
+  assert.equal(library.nextStory.get(id).story_id,next);
+  assert.equal(frames.at(-1).shot.listenNext,next);
+  for(const [a,b] of [[audio(from,prior),audio(frames[0],id)],[audio(frames.at(-1),id),audio(to,next)]]){
+    assert(a.track===b.track && a.start+a.length===b.start,id);
+  }
+  const stage={window:{}};
+  runInNewContext(load("tour-nanyuan-stage.js"),stage);
+  const states=new Set();
+  const characters=new Set();
+  const paths=[];
+  for(const frame of frames){
+    const {shot}=frame;
+    const record=audio(frame,id);
+    assert.deepEqual(record.cues.map(({kind,text})=>({kind,text})),shot.spoken,shot.heading);
+    for(const action of shot.actions){
+      for(const cue of [action.cue,action.until].filter(Boolean)){
+        assert(record.cues.some(line=>line.text.includes(cue)),cue);
+        assert(cueStart({cue},record.cues)<record.length,cue);
+      }
+      for(const place of [action.place,...(action.paths?.flat()||[]),...(action.avoidPlaces||[])].filter(Boolean)){
+        assert(actionPlaceExists(shot,action,place),place);
+      }
+      if(action.type==="nanyuan-visual"){
+        assert(stage.window.tourNanyuanStage.cards[action.state],action.state);
+        states.add(action.state);
+      }
+      if(action.type==="character"){
+        assert(shot.characterArt.roles.includes(action.role),action.name);
+        characters.add(action.name);
+      }
+      if(action.paths){
+        assert(action.approximate && action.arrow,action.cue);
+        paths.push(action.paths[0].join(","));
+      }
+    }
+  }
+  assert.deepEqual([...states],Object.keys(stage.window.tourNanyuanStage.cards));
+  assert.deepEqual([...characters],["佟麟阁","军训团学员","赵登禹","乔德林"]);
+  assert.deepEqual(paths,["tuanhe,nanyuan","nanyuan,southCity","nanyuan,dahongmen,southCity","beiping,baoding"]);
+}
+
 const manuscript=guide.join("\n");
 const target=new URL("guide-script.md",import.meta.url);
 if(process.argv.includes("--write-guide"))writeFileSync(target,manuscript);

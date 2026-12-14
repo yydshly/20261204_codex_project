@@ -22,6 +22,7 @@ const legacy = ["西南联大博物馆 · 师范学院留昆及联大旧址","ht
 const song = ["云南师范大学 · 西南联大校歌的编定与传承","https://www.ynnu.edu.cn/info/1049/10198.htm"];
 
 const scene = {places:{
+  xuzhou:place("徐州",117.2,34.263),
   palace:place("北平故宫 · 今北京",116.397,39.916),
   pku:place("北大红楼一带",116.407,39.925),
   tsinghua:place("清华园",116.323,40.002),
@@ -133,7 +134,7 @@ function frame({phase="action",map="wartime-control",segment=0,caption="1936年�
   };
 }
 
-export function liandaEpisode(quote) {
+export function liandaEpisode(quote,{chronological=true}={}) {
   return [
     frame({
       phase:"opening",heading:"故宫往南运箱，平津往哪里搬学校？",
@@ -367,7 +368,7 @@ export function liandaEpisode(quote) {
         words("北平和天津各自开了课，昆明也没有空下来。联大的师范学院整建制留下，成为国立昆明师范学院，后来发展为云南师范大学。","memory"),
         words("今天到昆明的联大旧址，还能看到当年的教室和纪念碑。校歌开头，记着最早那次离开平津。"),
         ...(quote?.text?[words(quote.text,"quote")]:[]),
-        words("在昆明，靠许多人的接应，课堂得以继续。接下来把地图拨回战时，沿长江往海边走，去看舟山东极岛的渔民，怎样把落水的人接到自己家里。"),
+        chronological ? words("在昆明，靠许多人的接应，课堂得以继续。接下来，回到师生西迁的那个春天，往东北看徐州。运河边的台儿庄，为什么成了守城的关键？") : words("在昆明，靠许多人的接应，课堂得以继续。接下来把地图拨回战时，沿长江往海边走，去看舟山东极岛的渔民，怎样把落水的人接到自己家里。"),
       ],
       actions:[
         label(["pku","nankai","kunming"]),
@@ -375,11 +376,12 @@ export function liandaEpisode(quote) {
         steer("从北返路线上回看昆明，在地图上为仍开课的旧校园留一个位置。",[103.8,25.5,1.33],at("师范学院整建制留下",6600)),
         focus("kunming","kunming-campus-remembers-lianda","stele","西南联大旧址 · 原教室和纪念碑","今天在云南师范大学一二一校区可寻访",at("当年的教室和纪念碑",15400),"civilian"),
         ...(quote?.text?[{type:"float",voice:true,...at(quote.text,20400),...until("在昆明，靠许多人",26400)}]:[]),
-        steer("拉回全国方向，把昆明与东海岸重新放在同一张图上。",[113.15,29.48,1.08],at("沿长江往海边走",33600)),
+        chronological ? steer("从昆明往东北看徐州，只表示地图转场。",[110.7,30.5,1.05],at("往东北看徐州",33000)) : steer("拉回全国方向，把昆明与东海岸重新放在同一张图上。",[113.15,29.48,1.08],at("沿长江往海边走",33600)),
+        ...(chronological?[{type:"city-control",place:"xuzhou",owner:"taier-hub",label:"徐州 · 接着看台儿庄",...at("往东北看徐州",33000)}]:[]),
       ],
       sources:[legacy,song,reopening],
       related:[{id:"emotion-horizon-palace-relics",label:"回看 · 故宫文物南迁"},
-        {id:"emotion-folk-lisbon-maru",label:"接续故事 · 东极岛渔民"}],
+        chronological ? {id:"guard-modern-taierzhuang",label:"接着看 · 台儿庄与徐州"} : {id:"emotion-folk-lisbon-maru",label:"接续故事 · 东极岛渔民"}],
     }),
   ];
 }

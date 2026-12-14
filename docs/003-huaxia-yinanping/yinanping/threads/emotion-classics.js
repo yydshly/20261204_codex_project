@@ -297,7 +297,7 @@ window.HUAXIA_EMOTION_STORIES.push(
   {
     record: "guard-modern-sihang", tones: ["admiration", "grief", "anger"], motifs: ["last-stand", "loyalty-injustice"],
     protagonists: [{ name: "谢晋元", role: "将领", gender: "male", group: "民国" }, { name: "杨瑞符", role: "将领", gender: "male", group: "民国" }, { name: "杨惠敏", role: "平民", gender: "female", group: "民国" }],
-    visit: [{ name: "上海四行仓库", coords: [121.473, 31.243], note: "相关遗址、馆藏或纪念地。图点按所在区域标示。", source: "mSihangArchive" }],
+    visit: [{ name: "上海四行仓库", coords: [121.467, 31.242], note: "光复路四行仓库抗战旧址，现有纪念馆。", source: "mSihangMemory" }],
     month: 10, day: 26,
     rehabilitated: { year: 1941, deathYear: 1941, by: "国民政府", what: "谢晋元遇害后追赠陆军少将", source: "v33SihangAward" },
     question: "楼顶的旗大家都看见了，撤出的官兵为什么还是不能自由离开？",
