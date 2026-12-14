@@ -1890,7 +1890,7 @@
   function enableSpeech(create) {
     const folders = ["spine-voice","voice","episode-voice"];
     if (previewMode) folders.push("preview-voice");
-    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=jia-yi-release-1","json")))
+    Promise.all(folders.map(folder => request("overview/"+folder+"/manifest.json?v=changshan-audio-1","json")))
       .then(([main, branches, complete, preview]) => {
         speech = create({main,branches,complete,preview}, {
           media,
