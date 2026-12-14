@@ -3731,7 +3731,8 @@ for(const [id,next,phases] of [
   const main=[...group.entry.frames,...unit.frames,...group.handoff.frames];
   const branch=storyBranch(library,spine,guanChenId).frames;
   assert.equal(main.length,9);
-  assert.deepEqual(main.map(({shot})=>shot.spoken),branch.map(({shot})=>shot.spoken));
+  assert.deepEqual(main.slice(0,-1).map(({shot})=>shot.spoken),branch.slice(0,-1).map(({shot})=>shot.spoken));
+  assert(main.at(-1).shot.relatedStories.some(story=>story.id===linJueminId));
   assert.equal(spine.units[group.entry.index-1].key,"emotion-v4-nalan-lushi-link");
   assert.equal(spine.units[group.handoff.index+2].key,"emotion-hero-lin-juemin");
   const [humen,coast,outer,inner,confluence,defense,battle,burial,ending]=branch.map(({shot})=>shot);

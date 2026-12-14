@@ -32,6 +32,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     folkWuArchive: ["《故宫学术季刊》· 清史馆武训传稿及参用文献", "https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3693#page=30"],
     folkWuMemorial: ["1909年《申报》· 山东巡抚袁树勋为武训请奖奏折", "https://zh.wikisource.org/zh-hant/申報/1909/07/23"],
     folkWuSchools: ["上海师范大学校史资料 · 武训三处义学及后续办学", "https://xzx.shnu.edu.cn/99/a6/c18435a498086/page.htm"],
+    folkWuSite: ["《京杭运河聊城卷》· 武训墓、祠与纪念馆", "https://shandong-chorography.org/database/f063/section/37/article/38/"],
     folkWuFilm: ["清华大学校史馆 · 孙瑜与《武训传》的批判", "https://xsg.tsinghua.edu.cn/info/1004/1540.htm"],
     folkLisbonTrial: ["香港大学图书馆 · 里斯本丸战后审判档案 WO235/1114", "https://hkwctc.lib.hku.hk/items/show/84"],
     folkLisbonSketch: ["英国国家陆军博物馆 · 战俘约翰逊的沉船速写及留存经过", "https://collection.nam.ac.uk/detail.php?acc=1994-01-1-65-1"],
@@ -198,7 +199,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: { label: "乡里办学记录、史馆传稿和晚清奏折", text: "几处义塾的筹资、帮手和续办可见不同记载。晚年病中诵读的情节据传记。", sources: ["folkWuArchive", "folkWuMemorial", "folkWuSchools"] },
       emotion: {
         protagonists: [{ name: "武训", role: "平民", gender: "male", group: "清朝" }, { name: "杨树坊", role: "平民", gender: "male", group: "清朝" }],
-        visit: [{ name: "山东冠县柳林一带", coords: [115.574, 36.564], note: "事件或人物活动所涉今地的区域约位，现存纪念点待查。", source: "folkWuDraft" }],
+        visit: [{ name: "冠县武训纪念馆", coords: [115.684, 36.661], note: "以柳林镇武训纪念馆标第一所义塾旧址一带。", source: "folkWuSite" }],
         tones: ["admiration", "relief", "grief"], motifs: ["ordinary-courage", "unsung-devotion"], question: "攒了几十年钱才能开一所义塾，学校开了又靠谁把门继续开下去？", stakes: "穷人需要读书机会，学校也要有教师、经费和常年经营的人。", value: "武训把对读书不得的遗憾做成别人进得去的书房。了证、武茂林等人后来继续办学和修校。", memory: "1951年围绕《武训传》的批判让评价发生明显转折，义塾及地方学校还可循地方材料了解。", debate: "晚清请奖资料、清史馆传稿和现代电影评价来自不同语境。武训家境、田亩和个别情节的传记版本也有出入。",
         quote: { text: "我乞者，不敢与师抗礼也！", by: "《清史稿》武训传所录开塾时语", source: "folkWuDraft" },
         legacy: { honors: "山东巡抚张曜奏请旌奖，朝廷准给乐善好施字样。武训去世后，袁树勋等续为其请旌。", laterVoices: "清史馆冷家骥纂武训传稿时据家传、地方志和碑文并录。孙瑜后来把武训兴学拍成电影，创作及其遭遇又进入二十世纪电影史。", impact: "柳林、馆陶和临清有了面向贫户子弟的义塾，部分校址后来继续用于地方教育。", appraisal: "晚清将筹资兴义学列入孝义记述，1951年电影批判则把活动置于不同的社会评价中。读者还能回到学校怎样运行这层事实。", actions: "了证与武训在馆陶筹办育英堂义塾，武茂林又在武训去世后扩建柳林义塾。后任地方教育人员继续使用旧校址办学。", sources: ["folkWuDraft", "folkWuArchive", "folkWuMemorial", "folkWuSchools", "folkWuFilm"] },

@@ -289,7 +289,7 @@ export function linJueminEpisode(quote) {
       ],
       people:[chen,secondSon],sources:[donation,collection,house,provincialHistory],
       relatedStories:[{id:"emotion-hero-guan-chen",label:"前一篇 · 从虎门与吴淞看晚清海防"},
-        {id:"emotion-v4-song-jiaoren",label:"接续故事 · 民国初年的宋教仁"}],
+        {id:"emotion-v4-angel-island",label:"接续故事 · 天使岛的诗壁"}],
     }),
   ];
 }

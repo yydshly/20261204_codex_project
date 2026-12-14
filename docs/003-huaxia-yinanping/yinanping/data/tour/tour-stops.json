@@ -4053,11 +4053,11 @@
     "event_place": {
       "name": "堂邑柳林",
       "coords": [
-        115.574,
-        36.564
+        115.684,
+        36.661
       ],
       "precision": "region",
-      "basis": "《清史稿》卷四九九 · 武训传（folkWuDraft）。以篇目对应地点的现有坐标定位。",
+      "basis": "《聊城地区志》载崇贤义塾在柳林镇东门外。以柳林武训纪念馆定位旧义塾一带（folkWuSite）。",
       "off_map": false
     },
     "stop": false,
@@ -4099,11 +4099,11 @@
     "event_place": {
       "name": "大渡河安顺场",
       "coords": [
-        102.218,
-        29.233
+        102.285,
+        29.273
       ],
       "precision": "region",
-      "basis": "四川大学学报《太平军在四川的战斗》引清代禀稿、方志和纪实碑（v4ShiRecords）。以篇目对应地点的现有坐标定位。",
+      "basis": "何雅伦、王笛《石达开覆没大渡河考察记》（v4ShiDadu）及 OpenStreetMap 今河道。取大渡河、松林河汇合处南岸约位，紫打地旧场具体位置有异说。",
       "off_map": false
     },
     "stop": false,

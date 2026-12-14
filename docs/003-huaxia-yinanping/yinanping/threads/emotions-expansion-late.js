@@ -13,7 +13,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
     lateExpJiangyinStudy: ["台湾国立暨南国际大学明史研究资料·江阴之役文献异同", "https://ming.cnhis.ncnu.edu.tw/wp-content/uploads/2007/10/Pt33.pdf#page=10"],
     lateExpLinQing: ["《清史稿》卷三六九·林则徐、邓廷桢传", "https://zh.wikisource.org/zh-hans/清史稿/卷369"],
     lateExpLinPoem: ["中国邮政邮票印制局·费孝通抄录赴戍诗联与纪念邮票", "https://stampprint.chinapost.com.cn/ypc/report/1909/4514-1.html"],
-    lateExpLinFamily: ["中央纪委国家监委网站文物说史·林则徐纪念馆藏第六十一号家书", "https://www.ccdi.gov.cn/yaowenn/202205/t20220520_193820.html"],
+    lateExpLinFamily: ["林念轩文物说史·林则徐纪念馆藏第六十一号家书（中国科学院过程工程研究所转载）", "https://ipe.cas.cn/dzqk/2022/201601_146989/mtsm/202205/t20220524_6452960.html"],
     lateExpZuoQing: ["《清史稿》卷四六〇·左宝贵传", "https://zh.wikisource.org/zh-hans/清史稿/卷460#左宝贵"],
     lateExpZuoStele: ["山东省地方志·平邑左宝贵衣冠冢与华表铭文", "https://shandong-chorography.org/database/a/section/70/article/436/"],
     lateExpZuoMuseum: ["《故宫博物院院刊》·回族爱国将领左宝贵", "https://www.dpm.org.cn/Uploads/pdf/1574/T00059_00.pdf#page=1"],
@@ -124,7 +124,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       sections: [
         { title: "北京问他怎样办，广州已经有人在堵走私", text: "围绕鸦片是否严禁，清廷向内外大臣征询意见，林则徐上奏主张重禁。道光帝召他面谈多次，委他为钦差。1839年春，他到广州，与已在当地严禁鸦片的邓廷桢、水师提督关天培分头办事。在他要求交出烟土后，英方官员义律交出大批鸦片，林则徐到虎门验收并主持销毁。及至有人提议禁渔船出海，他仍上疏指出，粤民以海为生，禁绝出洋无法持久。", sources: ["lateExpLinQing"] },
         { title: "军舰北上，他请赴浙江，来的却是撤换诏令", text: "1840年，英国发动战争，军舰北上，清军在浙江失守。林则徐请朝廷治自己的罪，又请求戴罪赴浙参加防务。义律到了天津，向直隶总督琦善申诉广东交缴鸦片的事。清廷改派琦善接手，林则徐先被革职，又一度获命到镇海协防，继而被发往伊犁。黄河在开封决口，他奉命折回参与治河，工程完成以后，朝廷仍令他西行。", sources: ["lateExpLinQing"] },
-        { title: "到了西安，去伊犁的人和留下的人要分别", text: "1842年，林则徐离开西安，三子聪黎与四子拱枢随他出关。留在后方的家人则收到他在赴戍之际写下的两首诗。他把自己的疲惫和对祸福的取舍写给家人。到了新疆，朝廷又让他随同勘察，往来南疆各处。他一度路过玉子满回庄，仍惦记家里的子弟，写了长信寄给暂留西安的家人。先前的处分没有让他们免于奔波，所幸还有信可以往返。", sources: ["lateExpLinQing", "lateExpLinPoem", "lateExpLinFamily"] },
+        { title: "到了西安，去伊犁的人和留下的人要分别", text: "1842年，林则徐离开西安，三子聪彝与四子拱枢随他出关。留在后方的家人则收到他在赴戍之际写下的两首诗。他把自己的疲惫和对祸福的取舍写给家人。到了新疆，朝廷又让他随同勘察，往来南疆各处。他一度路过玉子满回庄，仍惦记家里的子弟，写了长信寄给暂留西安的家人。先前的处分没有让他们免于奔波，所幸还有信可以往返。", sources: ["lateExpLinQing", "lateExpLinPoem", "lateExpLinFamily"] },
       ],
       memory: { label: "赴戍诗与纪念馆家书", text: "赴戍诗随诗集和题联传播。林则徐纪念馆还保存他在新疆写给家人的第六十一号家书，由其后人捐赠。", sources: ["lateExpLinPoem", "lateExpLinFamily"] },
       emotion: {

@@ -106,7 +106,7 @@ window.HUAXIA_ADD_EMOTION_THREAD({
       memory: {"label":"后来的见证","text":"调查者比对地方志和实地形势，人们据以继续追索原场与移建后的地名。","sources":["v4ShiDadu","v4ShiRecords"]},
       emotion: {
         protagonists: [{"name":"石达开","role":"将领","gender":"male","group":"太平天国"},{"name":"紫打地被围士卒","role":"士卒","gender":"unknown","group":"太平天国"}],
-        visit: [{"name":"四川石棉安顺场一带","coords":[102.218,29.233],"note":"紫打地近地，旧场在晚清水患后移建。","source":"v4ShiRecords"}],
+        visit: [{"name":"四川石棉安顺场一带","coords":[102.283,29.274],"note":"今安顺场镇。旧场在晚清水患后移建，旧场具体位置有异说。","source":"v4ShiRecords"}],
         tones: ["grief","dilemma"],
         motifs: ["last-stand","unfulfilled"],
         question: "到河边的人以为还有路能走，为什么会困在看得见对岸的地方？",
