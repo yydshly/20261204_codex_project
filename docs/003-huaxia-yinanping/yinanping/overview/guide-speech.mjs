@@ -19,40 +19,59 @@ function subtitlePhrases(cues) {
 }
 
 export function guideSpeech({main, branches, complete, preview, quick}, {onFrame, onNext, onCue, onState, onError, onComplete, media}) {
-  const guide = voiceTiming(main, "spine-voice");
-  const archive = voiceTiming(branches, "voice");
-  const episodes = voiceTiming(complete, "episode-voice");
+  let guide, archive, episodes;
+  function setStoryAudio({main,branches,complete}) {
+    if (episodes) return;
+    guide = voiceTiming(main,"spine-voice");
+    archive = voiceTiming(branches,"voice");
+    episodes = voiceTiming(complete,"episode-voice");
+  }
+  if (complete) setStoryAudio({main,branches,complete});
   const summary = preview && voiceTiming(preview,"preview-voice");
   const highlights = quick && voiceTiming(quick,"quick-voice");
   const player = voicePlayer(finish, fail, media, {stream:true});
   const subtitles = new WeakMap();
   const bookmarks = new WeakMap();
   let steps = [], index = -1, running = false, loading = false, handle = 0, version = 0;
-  let previousCue, elapsed = null;
+  let previousCue, pendingNext, elapsed = null;
   const matches = (step, row) => row && (!step.shot.spoken ||
     (step.shot.spoken.length === row.cues.length &&
       step.shot.spoken.every((line,i)=>line.text === row.cues[i].text && line.kind === row.cues[i].kind)));
   const recording = step => {
     const key = voiceKey(step.voiceKey, step.voiceShot);
     const row = step.kind === "summary" ? (highlights?.shots.get(key) || summary?.shots.get(key)) :
-      step.onBranch && !step.shot.mainVoice ? episodes.shots.get(key) : guide.shots.get(key);
+      step.onBranch && !step.shot.mainVoice ? episodes?.shots.get(key) : guide?.shots.get(key);
     if (matches(step,row)) return row;
-    if (step.onBranch && !step.shot.spoken) return archive.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));
+    if (step.onBranch && !step.shot.spoken) return archive?.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));
     return undefined;
   };
   const episodeReady = frames => frames?.length > 0 && frames.every(({unit, shot, order}) => {
     const track = shot.mainVoice ? guide : episodes;
-    return matches({shot}, track.shots.get(voiceKey(unit.key, order)));
+    return matches({shot}, track?.shots.get(voiceKey(unit.key, order)));
   });
 
   function enterFrame(step) {
     onFrame(step);
     if (index !== steps.length - 1) return;
     const upcoming = onNext?.(step);
-    if (!upcoming?.length) return;
-    steps = steps.concat(upcoming);
-    const first = recording(upcoming[0]);
-    if (first && first.track !== recording(step).track) player.warm(first.track).catch(() => {});
+    function append(frames) {
+      if (!frames?.length) return;
+      steps = steps.concat(frames);
+      const first = recording(frames[0]);
+      if (first && first.track !== recording(step).track) player.warm(first.track).catch(() => {});
+    }
+    if (!upcoming?.then) {
+      append(upcoming);
+      return;
+    }
+    const request = version;
+    pendingNext = upcoming.then(frames => {
+      if (request === version) append(frames);
+    }).catch(error => {
+      if (request === version) fail(error);
+    }).finally(() => {
+      if (request === version) pendingNext = undefined;
+    });
   }
 
   function stopped() {
@@ -118,8 +137,18 @@ export function guideSpeech({main, branches, complete, preview, quick}, {onFrame
     handle = requestAnimationFrame(update);
   }
 
-  function finish() {
+  async function finish() {
     if (!running) return;
+    if (pendingNext) {
+      const request = version;
+      // A seek can reach the boundary before the next episode's script arrives.
+      // Hold the audio here so the next narration never precedes its map.
+      player.pause();
+      loading = true;
+      onState(true);
+      await pendingNext;
+      if (request !== version || !running) return;
+    }
     const next = steps[index + 1];
     if (next) start(steps, next);
     else {
@@ -133,6 +162,7 @@ export function guideSpeech({main, branches, complete, preview, quick}, {onFrame
     const pausedAt = resume ? (steps[index] === step ? elapsed ?? 0 : bookmarks.get(step) ?? 0) : 0;
     bookmarks.delete(step);
     const request = ++version;
+    pendingNext = undefined;
     cancelAnimationFrame(handle);
     player.pause();
     steps = list;
@@ -177,7 +207,8 @@ export function guideSpeech({main, branches, complete, preview, quick}, {onFrame
       }
     },
     isCurrent: step => steps[index] === step,
-    recording, episodeReady,
-    complete: step => episodes.shots.has(voiceKey(step.voiceKey, 0)),
+    recording, episodeReady, setStoryAudio,
+    hasEpisode: id => episodes?.shots.has(voiceKey(id,0)) || guide?.shots.has(voiceKey(id,0)),
+    complete: step => episodes?.shots.has(voiceKey(step.voiceKey, 0)),
   };
 }

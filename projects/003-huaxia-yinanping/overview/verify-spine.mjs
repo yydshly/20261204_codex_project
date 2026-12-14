@@ -5,7 +5,10 @@ import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {runInNewContext} from "node:vm";
 import {buildSeries,yearText} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series.mjs";
-import {buildSpine,storyBranch} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine.mjs";
+import {buildSpine,spineEpisodeIds,storyBranch} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine.mjs";
+import {buildSeries as buildStartupSeries,setStoryDirector} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-core.mjs";
+import {loadDirectors} from "../../../docs/003-huaxia-yinanping/yinanping/overview/episode-directors.mjs";
+import {storyCatalog} from "../../../docs/003-huaxia-yinanping/yinanping/overview/series-catalog.mjs";
 import {spineLines} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-narration.mjs";
 import {directVisual,cueStart} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-visuals.mjs";
 import {stageView,orientShot} from "../../../docs/003-huaxia-yinanping/yinanping/overview/spine-camera.mjs";
@@ -86,6 +89,25 @@ const catalog=json("overview/catalog.json");
 const library=buildSeries(json("data/tour/tour-chapters.json"),stops,
   json("data/tour/tour-scenes.json").scenes,catalog);
 const spine=buildSpine(library);
+{
+  const definition = json("data/tour/tour-chapters.json");
+  const scenes = json("data/tour/tour-scenes.json").scenes;
+  const index = storyCatalog(definition.chapters,stops,scenes,catalog);
+  assert.deepEqual(index.ordered.map(story=>story.story_id),library.ordered.map(story=>story.story_id));
+  assert.deepEqual([...index.forStory].map(([id,group])=>[id,group.id]),
+    [...spine.forStory].map(([id,group])=>[id,group.id]));
+  const directors = await loadDirectors(spineEpisodeIds());
+  const startup = buildStartupSeries(definition,stops,scenes,catalog,undefined,{directors});
+  const startupSpine = buildSpine(startup);
+  const shots = ({frames}) => frames.map(({unit,shot,order})=>[unit.key,order,unit.caseTitle,shot]);
+  assert.deepEqual(shots(startupSpine),shots(spine),"按需加载不能改变地图主线");
+  const id = "emotion-horizon-chai-rong";
+  assert(!directors.has(id),"柴荣应按需载入");
+  const full = await loadDirectors([id]);
+  setStoryDirector(startup,id,full.get(id));
+  assert.deepEqual(shots(storyBranch(startup,startupSpine,id)),shots(storyBranch(library,spine,id)),
+    "按需载入后必须还原完整故事");
+}
 const manifest=json("overview/spine-voice/manifest.json");
 const audio=voiceTiming(manifest,"spine-voice");
 const episodeAudio=voiceTiming(json("overview/episode-voice/manifest.json"),"episode-voice");
