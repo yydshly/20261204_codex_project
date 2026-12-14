@@ -55,3 +55,4 @@
 - 独立故事在指定的 `--cache` 目录下按时代保存一份 `episode-masters` 无损 FLAC 母带和校验信息。后续沿用同一缓存目录，文件名和母带摘要匹配才复用，避免逐篇追加时反复转码。首次遇到只有 MP3 的旧录音，会按幕检查人声电平，补偿偏低的音量。缓存留在本地，网页只加载成品 MP3。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series.mjs` 核对 252 篇覆盖、时代线索、分镜底图和派生索引。
 - 运行 `node projects/003-huaxia-yinanping/overview/verify-series-audio.mjs` 核对音轨、实际录音时长、字幕与声音覆盖。音轨与配音清单在 `overview/voice/`。改稿后用 `python projects/003-huaxia-yinanping/overview/build_series_audio.py --provider minimax --env-file <现有配置> --cache <缓存目录> --batch 6` 合成。批次使用 MiniMax 的停顿标记，再按测得的音频组装字幕时间。旁白和可选原声从现有导览与故事资料派生。[MiniMax 合成接口](https://platform.minimax.io/docs/api-reference/speech-t2a-http)
+- 历史主线速览的选幕和补叙在 `yinanping/overview/chronology-preview.mjs`。语音构建命令加 `--quick` 会沿用完整概览的已录段落，合成补叙并组装为一条独立的音轨，输出至 `yinanping/overview/quick-voice/`。`verify-spine.mjs` 核对九个时代的地图节点顺序、语音连续性及地图动作的旁白提示。

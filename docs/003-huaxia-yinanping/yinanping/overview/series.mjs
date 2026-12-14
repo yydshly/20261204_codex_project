@@ -247,7 +247,7 @@ import {caoYijinEpisode,caoYijinId,caoYijinTitle} from "./cao-yijin-episode.mjs"
 import {dunhuangScribesEpisode,dunhuangScribesId,dunhuangScribesTitle} from "./dunhuang-scribes-episode.mjs";
 import {jianzhou945Episode,jianzhou945Id,jianzhou945Title} from "./jianzhou-945-episode.mjs";
 import {dunhuangWomenEpisode,dunhuangWomenId,dunhuangWomenTitle} from "./dunhuang-women-episode.mjs";
-import {chaiRongEpisode,chaiRongId,chaiRongTitle} from "./chai-rong-episode.mjs";
+import {chaiRongEpisode,chaiRongId,chaiRongTitle} from "./chai-rong-episode.mjs?v=full-episodes-1";
 import {scenePeople} from "./spine-context.mjs";
 
 const motifs={

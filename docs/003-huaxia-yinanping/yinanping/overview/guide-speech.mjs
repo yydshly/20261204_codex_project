@@ -18,11 +18,12 @@ function subtitlePhrases(cues) {
   });
 }
 
-export function guideSpeech({main, branches, complete, preview}, {onFrame, onNext, onCue, onState, onError, onComplete, media}) {
+export function guideSpeech({main, branches, complete, preview, quick}, {onFrame, onNext, onCue, onState, onError, onComplete, media}) {
   const guide = voiceTiming(main, "spine-voice");
   const archive = voiceTiming(branches, "voice");
   const episodes = voiceTiming(complete, "episode-voice");
   const summary = preview && voiceTiming(preview,"preview-voice");
+  const highlights = quick && voiceTiming(quick,"quick-voice");
   const player = voicePlayer(finish, fail, media);
   const subtitles = new WeakMap();
   const bookmarks = new WeakMap();
@@ -33,7 +34,7 @@ export function guideSpeech({main, branches, complete, preview}, {onFrame, onNex
       step.shot.spoken.every((line,i)=>line.text === row.cues[i].text && line.kind === row.cues[i].kind)));
   const recording = step => {
     const key = voiceKey(step.voiceKey, step.voiceShot);
-    const row = step.kind === "summary" ? summary?.shots.get(key) :
+    const row = step.kind === "summary" ? (highlights?.shots.get(key) || summary?.shots.get(key)) :
       step.onBranch && !step.shot.mainVoice ? episodes.shots.get(key) : guide.shots.get(key);
     if (matches(step,row)) return row;
     if (step.onBranch && !step.shot.spoken) return archive.shots.get(voiceKey(step.voiceKey,step.shot.originalOrder));

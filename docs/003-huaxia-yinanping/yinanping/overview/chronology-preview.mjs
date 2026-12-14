@@ -6,6 +6,7 @@ import {panTerritories} from "./pan-territories.mjs";
 import {epilogueSites} from "./epilogue.mjs";
 import {dachenWater} from "./dachen-water.mjs";
 import {eurasiaInset} from "./eurasia-inset.mjs";
+import {feishuiTerritories,feishuiMapCredit} from "./feishui-territories.mjs";
 
 const yinxu = ["联合国教科文组织 · 殷墟","https://whc.unesco.org/en/list/1114/"];
 const fenghao = ["中国社会科学网 · 丰镐遗址考古","https://www.cssn.cn/lsx/lsx_kgx/202210/t20221024_5552703.shtml"];
@@ -329,6 +330,7 @@ const scene = {places:{
   middleYangtze:place("长江中游",114.30,30.59),
   xuZhou:place("徐州一带",117.28,34.27),
   ye:place("邺城 · 今临漳一带",114.62,36.33),
+  feishui:{...place("淝水 · 今寿县附近",116.77,32.57),precision:"region"},
   luoyang:place("洛阳 · 东汉都城",112.62,34.73),
   wuwei:place("武威",102.64,37.93),
   zhangye:place("张掖",100.46,38.93),
@@ -364,6 +366,7 @@ const scene = {places:{
   youzhou:place("幽州 · 今北京一带",116.39,39.91),
   yunzhou:{...place("云州 · 今大同一带",113.30,40.08),labelSide:"left"},
   taiyuan:place("太原 · 今山西太原一带",112.48,37.73),
+  waqiao:place("瓦桥关 · 今河北雄县一带",116.107,38.990),
   yanmen:{...place("雁门关",112.85,39.18),labelSide:"left"},
   shuozhou:{coords:[112.43,39.33]},
   chenValley:{...place("陈家谷 · 地望约位",112.15,39.27),precision:"region",labelSide:"left"},
@@ -2243,5 +2246,162 @@ export function chronologyPreview(chapters) {
   return sections.flatMap(({key,era,frames})=>{
     const unit = {key,size:frames.length,kind:"summary",chapter:byId.get(era)};
     return frames.map(({shot},order)=>({unit,shot,order}));
+  });
+}
+
+const quickTransitions = {
+  easternHan: shot({
+    map:"hexi",next_map:"eastern-han-founded",cutCue:"随后定都洛阳",
+    heading:"长安的新朝覆亡，汉廷在洛阳重建",when:"9—25年 · 西汉、新、东汉",area:"长安 → 河北 → 洛阳 · 西域",
+    bounds:[85,29,122,46],start:[107,36.5,1.36],
+    caption:"西汉河西年例 · 用于寻找长安和通向西域的旧路",
+    afterCaption:"东汉初年格局 · 后来耿恭在西域守城",
+    lines:[
+      "西汉末年，王莽在长安建立新朝。新朝覆亡后，刘秀在河北即位，随后定都洛阳。东汉的政治中心从关中移到了洛阳。",
+      "东汉也经营西域。耿恭守疏勒，等到范羌带援军赶来。出城二十六人，走到玉门关只剩十三人。",
+    ],
+    actions:[
+      site("changan","fort","长安 · 王莽建立新朝","西汉旧都仍是新朝的中心。","王莽在长安"),
+      named(["changan","luoyang"],"随后定都洛阳"),
+      slide("从洛阳往西，看疏勒和玉门关。",[94.5,41.9,1.65],"东汉也经营西域"),
+      site("shule","fort","疏勒 · 耿恭与守军","城址地望约示。","耿恭守疏勒"),
+      route(["shule","yumen"],"return","往玉门关退回 · 方向示意",at("出城二十六人"),{traveler:"party"}),
+      site("yumen","person","走到玉门关 · 十三人","《后汉书》记抵关时只剩十三人。","走到玉门关"),
+    ],
+    sources:[["《汉书》卷九十九下 · 王莽败亡","https://zh.wikisource.org/zh-hans/漢書/卷099下"],
+      ["《后汉书》卷一上 · 光武帝即位、定都洛阳","https://zh.wikisource.org/zh-hans/後漢書/卷1上"],defense],
+    related:[stories.defense],
+  }),
+  feishui: shot({
+    map:"yongjia",physical_map:true,heading:"前秦统一北方，东晋守住江淮",
+    when:"376—383年 · 前秦与东晋",area:"长安 → 淮河 · 建康",bounds:[99,24,125,44],start:[112,34.1,1.05],
+    caption:"383年战前概形 · 淮河两岸为战事方位",
+    contextMap:{
+      replaceTerritories:true,territories:feishuiTerritories,principal:"qinBattle",
+      references:[
+        {place:"qinBattle",coords:[112.28,37.55],name:"前秦",color:"#b16348"},
+        {place:"jinBattle",coords:[114.97,28.65],name:"东晋",color:"#497e88"},
+      ],
+    },
+    lines:[
+      "东晋据守江南，北方几个主要政权陆续被苻坚的前秦兼并。三八三年，秦军由北向江淮进兵。",
+      "看今天安徽寿县一带的淝水。谢玄等率晋军渡河，秦军在退阵时溃败。东晋守住了建康和江南，前秦此后迅速瓦解。",
+    ],
+    actions:[
+      named(["changan","jiankang"],"东晋据守江南"),
+      route(["changan","feishui"],"army","秦军南下 · 只示方向",at("秦军由北向江淮进兵"),{traveler:"column"}),
+      site("feishui","fort","淝水 · 谢玄等率晋军渡河","战场与渡口仅标寿县一带方位。","谢玄等率晋军渡河"),
+      named(["jiankang"],"东晋守住了建康"),
+    ],
+    sources:[["《资治通鉴》卷一〇五 · 淝水之战","https://zh.wikisource.org/wiki/資治通鑑/卷105"],feishuiMapCredit],
+    related:[["guard-ancient-feishui","淝水两岸"]],
+  }),
+  northSplit: shot({
+    map:"northern-zhou-qi",segment:0,next_map:"northern-zhou-qi",nextSegment:1,cutCue:"北周灭北齐",
+    heading:"东魏与西魏之后，北周先合并北方",when:"534—577年 · 由东西对峙到北方合并",
+    area:"关中 · 邺城 · 建康",bounds:heartland,start:[113.6,35.2,1.2],
+    caption:"底色是576年北周、北齐与陈 · 东西魏只标各自所在方向",
+    afterCaption:"577年 · 北周灭北齐，南陈仍都建康",
+    lines:[
+      "北魏裂成两边，东魏以邺城为都，西魏以关中的长安为都。此后，东边改朝为北齐，西边改朝为北周。",
+      "北齐将领斛律光曾在西边守边。他被杀后没过几年，北周灭北齐。向南看，陈还在，朝廷仍在建康。",
+    ],
+    actions:[
+      site("ye","fort","邺城 · 东魏、北齐先后建都","东侧的政权中心沿用邺城。","东魏以邺城为都"),
+      site("guanzhong","fort","关中 · 西魏、北周的中心","西侧的政权中心在长安一带。","西魏以关中的长安为都"),
+      site("ye","person","邺城 · 斛律光被召回后遇害","斛律光曾领兵守卫北齐西边，后来被召回邺城。","北齐将领斛律光"),
+      slide("关中向东，北周合并北齐。",[113.6,35.2,1.2],"北周灭北齐"),
+      named(["jiankang"],"朝廷仍在建康"),
+    ],
+    sources:[weiAnnals,zhouAnnals,["《北齐书》卷十七 · 斛律光","https://zh.wikisource.org/wiki/北齊書/卷17"],
+      ["北魏分裂与南北政权 · 兴衰更替","../transitions/index.html#handover-northern-wei-divides"]],
+    related:[["emotion-hero-hulu-guang","斛律光守边与遇害"]],
+  }),
+  tangWest: shot({
+    map:"tang-reunites",next_map:"tang-west",cutCue:"再看天宝年间",
+    heading:"从长安到西域，盛唐沿绿洲经营西边",when:"唐初至天宝年间",area:"长安 · 河西 · 高昌 · 龟兹",
+    bounds:[76,28,114,48],start:[96.7,38,1.25],
+    caption:"唐初格局 · 玄奘沿河西、西域向西求法",
+    afterCaption:"750年例 · 只标河西与安西的交通节点",
+    lines:[
+      "唐初，玄奘从长安向西，经河西与高昌去天竺，后来把佛典带回长安。",
+      "再看天宝年间。沿河西到敦煌，再经高昌旧地的西州往西，就是安西驻军所在的龟兹。唐把这条路上的军镇和绿洲连了起来。",
+    ],
+    actions:[
+      named(["changan","gaochang"],"玄奘从长安向西"),
+      route(["changan","wuwei","dunhuang","gaochang"],"journey","玄奘西行 · 这里只示长安至高昌",at("向西，经河西"),{traveler:"party",until:"再看天宝年间"}),
+      named(["dunhuang","gaochang","anxi"],"沿河西到敦煌"),
+      route(["dunhuang","gaochang","anxi"],"message","从河西经西州到龟兹 · 交通节点示意",at("西州往西")),
+      site("anxi","fort","龟兹 · 安西驻军","地图用750年例看盛唐西域的交通节点。","安西驻军所在的龟兹"),
+    ],
+    sources:[xuanzang,["中国疆域变迁 · 唐经营西域","../geography/#chapter/tang-west"]],related:[stories.xuanzang],
+  }),
+  fiveDynasties: shot({
+    map:"five-dynasties",segment:1,next_map:"yanyun-transfer",nextSegment:1,cutCue:"燕云诸州转入契丹",
+    heading:"中原先后五朝，燕云此后留在辽手",when:"923—959年 · 从后唐到后周",area:"洛阳 · 开封 · 幽州 · 云州",
+    bounds:[101,28,124,46],start:[113.2,37.0,1.18],
+    caption:"923年 · 后唐接替后梁，南方仍分立",
+    afterCaption:"以960年例对照燕云归属 · 后汉、后周仅标开封",
+    lines:[
+      "后梁之后是后唐。石敬瑭借契丹兵力建立后晋，幽州、云州等燕云诸州转入契丹。它们在开封的北面。",
+      "后晋亡后，开封先归后汉，再归后周。周世宗柴荣北上取了几处关城，仍未打到幽州。",
+    ],
+    actions:[
+      named(["tangLuoyang","bianjing"],"后梁之后是后唐"),
+      named(["youzhou","yunzhou"],"燕云诸州转入契丹"),
+      site("bianjing","fort","开封 · 先后为后汉、后周都城","沿用燕云交割后的地图年例，开封点标示都城接替。","开封先归后汉"),
+      route(["bianjing","waqiao"],"army","后周北进至瓦桥关 · 方向示意",at("柴荣北上"),{traveler:"column"}),
+      site("youzhou","fort","幽州 · 仍在辽手","后周世宗没有攻到这里。","仍未打到幽州"),
+    ],
+    sources:[fiveStates,yanYun,["《资治通鉴》卷二九四 · 柴荣北进","https://zh.wikisource.org/wiki/資治通鑑/卷294"],
+      ["后周取代后汉 · 兴衰更替","../transitions/index.html#handover-later-han-to-zhou-handover"]],
+    related:[["emotion-horizon-chai-rong","柴荣北进，守到哪里"]],
+  }),
+  songNeighbors: shot({
+    map:"kaifeng",heading:"北宋的西北还有西夏，江南仍能置田办义庄",
+    when:"北宋中期 · 宋、辽、西夏并立",area:"兴庆 · 燕京 · 开封 · 苏州",
+    bounds:[101,27,125,44],start:[113.7,35.6,1.15],
+    caption:"1100年例 · 西北是西夏，北面是辽",
+    lines:[
+      "北宋以开封为都。北面燕云归辽，西北的党项人建立西夏，以兴庆为都。兴庆在今天的银川。",
+      "沿地图往东南看苏州。范仲淹在家乡置田，用田租接济族人，这处义庄后来由子孙接着管。",
+    ],
+    actions:[
+      named(["bianjing"],"北宋以开封为都"),named(["youzhou"],"北面燕云归辽"),
+      site("xingqing","fort","兴庆 · 西夏都城","今银川一带。","以兴庆为都"),
+      slide("离开西北边地，沿图往江南看。",[117.4,33.6,1.25],"往东南看苏州"),
+      site("suzhou","grain","苏州 · 范氏义庄","田租用来接济族人，子孙继续管理。","范仲淹在家乡置田"),
+    ],
+    sources:[southernSongMap,fanSources],related:[stories.fan],
+  }),
+};
+
+// Numbers refer to the existing overview frames in each era, starting at 1.
+// Named transitions fill gaps in those recordings without changing the overview.
+const quickSequence = {
+  "pre-qin":[1,2,3,4],
+  "qin-han":[1,2,3,"easternHan",5],
+  "wei-jin":[1,2,3,4,"feishui",5,"northSplit",7],
+  "sui-tang-five":[1,2,"tangWest",4,5,6,7,"fiveDynasties",8],
+  "song-liao-jin-yuan":[1,2,"songNeighbors",4,5,6,7,8,9,10,12],
+  ming:[1,2,3,4,8,11,12,13],
+  qing:[1,2,3,4,6,8,9,10,11,12,14,15,17],
+  republic:[1,4,5,7,14,16,17],
+  modern:[1,2,5,7,9,11,12,13,15,16],
+};
+
+export function chronologyQuickPreview(chapters, overview = chronologyPreview(chapters)) {
+  return chapters.filter(chapter=>chapter.eras).flatMap(chapter=>{
+    const originals = overview.filter(({unit})=>unit.chapter.id===chapter.id);
+    const selection = quickSequence[chapter.id];
+    const unit = {key:"quick-"+chapter.id, size:selection.length, kind:"summary", chapter};
+    return selection.map((entry,order)=>{
+      if (typeof entry === "string") return {unit,order,shot:quickTransitions[entry].shot};
+      const {unit:original,order:originalOrder,shot} = originals[entry-1];
+      const mapShot = chapter.id==="republic" && entry===4 ? {
+        ...shot,physical_map:true,caption:"地理底图 · 箭头标示北伐方向，色块不用于表示1926—1928年各方实控范围",
+      } : shot;
+      return {unit,order,shot:mapShot,recordedAs:{key:original.key,shot:originalOrder}};
+    });
   });
 }

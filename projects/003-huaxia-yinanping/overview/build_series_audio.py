@@ -253,7 +253,8 @@ def recover_episode_level(chunk, frame):
     return np.rint(samples * 32767).astype("<i2").tobytes()
 
 
-def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False, rerecord=(), cache=None):
+def chapter_track(chapter, recordings, build_dir, output, previous=None, episodes=False, rerecord=(), cache=None,
+                  overview_source=None):
     rng = np.random.default_rng(46706)
     target = build_dir / (chapter["chapter"] + ".mp3")
     args = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE),
@@ -295,6 +296,23 @@ def chapter_track(chapter, recordings, build_dir, output, previous=None, episode
             end = elapsed + frame["length"]
             reused[frame_key(frame)] = (samples[at(elapsed)*2:at(end)*2], frame)
             elapsed = end
+    if overview_source:
+        source_dir, overview = overview_source
+        audio = subprocess.check_output(
+            ["ffmpeg", "-v", "error", "-i", str(source_dir / overview["file"]),
+             "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-"]
+        )
+        excerpts = {}
+        elapsed = 0
+        for frame in overview["frames"]:
+            end = elapsed + frame["length"]
+            excerpts[frame_key(frame)] = (audio[at(elapsed)*2:at(end)*2], frame)
+            elapsed = end
+        for frame in chapter["frames"]:
+            if not frame.get("recordedAs"):
+                continue
+            chunk, original = excerpts[frame_key(frame["recordedAs"])]
+            reused[frame_key(frame)] = (chunk, {**original, "key":frame["key"], "shot":frame["shot"]})
     with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
         plan = chapter["frames"]
         for index, frame in enumerate(plan):
@@ -352,6 +370,7 @@ def main():
     output_kind = parser.add_mutually_exclusive_group()
     output_kind.add_argument("--spine", action="store_true", help="Record the map-led overview")
     output_kind.add_argument("--preview", action="store_true", help="Record the short chronology preview")
+    output_kind.add_argument("--quick", action="store_true", help="Record the chronology highlights")
     output_kind.add_argument("--episodes", action="store_true", help="Record the complete story episodes")
     parser.add_argument("--cached-only", action="store_true", help="Assemble only episodes with every cue cached")
     parser.add_argument("--env-file", type=Path)
@@ -375,13 +394,17 @@ def main():
         parser.error("Use --story to update an episode")
     if args.cached_only and (args.chapter or args.story):
         parser.error("--cached-only applies to a full episode rebuild")
-    directory = "preview-voice" if args.preview else "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
+    if args.quick and (args.chapter or args.provider != "minimax"):
+        parser.error("--quick requires a full MiniMax build")
+    directory = "quick-voice" if args.quick else "preview-voice" if args.preview else "spine-voice" if args.spine else "episode-voice" if args.episodes else "voice"
     output = OUTPUT.with_name(directory)
     output.mkdir(parents=True, exist_ok=True)
-    plan_script = "preview-voice-plan.mjs" if args.preview else "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
+    plan_script = "preview-voice-plan.mjs" if args.preview or args.quick else "spine-voice-plan.mjs" if args.spine else "voice-plan.mjs"
     command = ["node", str(HERE / plan_script)]
     if args.episodes:
         command.append("--episodes")
+    if args.quick:
+        command.append("--quick")
     plan = json.loads(subprocess.check_output(command, encoding="utf-8"))
     previous_tracks = {}
     if args.chapter or args.story:
@@ -406,6 +429,26 @@ def main():
         plan = cached_episode_plan(plan, args.cache)
         print(f"Complete cached stories: {len({frame['key'] for part in plan for frame in part['frames']})}", flush=True)
     previous_frames = {frame_key(frame): frame for part in previous_tracks.values() for frame in part["frames"]}
+    overview_source = None
+    if args.quick:
+        source_dir = output.with_name("preview-voice")
+        existing = json.loads((source_dir / "manifest.json").read_text(encoding="utf-8"))
+        if (existing["provider"], existing["model"], existing["voice"]) != ("MiniMax", MODEL, VOICE):
+            parser.error("The complete overview uses a different voice")
+        overview, = existing["tracks"]
+        overview_source = source_dir, overview
+        current_manifest = output / "manifest.json"
+        if current_manifest.is_file():
+            current = json.loads(current_manifest.read_text(encoding="utf-8"))
+            previous_tracks = {track["chapter"]: track for track in current["tracks"]}
+            previous_frames.update({frame_key(frame): frame for track in previous_tracks.values() for frame in track["frames"]})
+        excerpts = {frame_key(frame): frame for frame in overview["frames"]}
+        for frame in plan[0]["frames"]:
+            if frame.get("recordedAs"):
+                original = excerpts[frame_key(frame["recordedAs"])]
+                if not matches(frame, original):
+                    raise ValueError(f"Overview excerpt no longer matches {frame_key(frame)}")
+                previous_frames[frame_key(frame)] = original
     rerecord = set(args.story) if args.rerecord else set()
     order = dict.fromkeys((line["text"], pace(line)) for part in plan for frame in part["frames"]
                           if frame["key"] in rerecord or not matches(frame, previous_frames.get(frame_key(frame)))
@@ -423,7 +466,7 @@ def main():
             recordings = minimax_recordings(order, authorization, args.cache, args.workers, args.batch)
         rebuilt = {part["chapter"]: chapter_track(part, recordings, stage, output,
                                                   previous_tracks.get(part["chapter"]), episodes=args.episodes,
-                                                  rerecord=rerecord, cache=args.cache)
+                                                  rerecord=rerecord, cache=args.cache, overview_source=overview_source)
                    for part in plan}
         tracks = list((previous_tracks | rebuilt).values())
     manifest = {"provider": provider, "model": model, "voice": voice,
