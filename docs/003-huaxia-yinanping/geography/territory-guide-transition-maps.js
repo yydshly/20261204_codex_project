@@ -35,6 +35,18 @@
   const huining = place("会宁", 126.97, 45.52, "女真与金的兴起", "今哈尔滨阿城一带，点位标明金的兴起和上京所在地区。");
   const yanjing = place("燕京", 116.36, 39.88, "辽南京", "燕云南缘的重镇，位于燕山与河北平原之间。");
   const kaifeng = place("开封", 114.34, 34.8, "北宋都城", "北宋的政治中心，至靖康之变陷落。");
+  const chanzhou = place("澶州", 115.03, 35.77, "宋辽议和地点", "今河南濮阳一带。1004年辽军抵达，次年初双方订盟。");
+  const xiongzhou = place("雄州", 116.10, 38.98, "北宋边城 · 岁币交割地点", "今河北雄县一带，按宋境城点标示。年图经过概化，色块边缘不用于判断此城归属。");
+  const xingqing = place("兴庆府", 106.23, 38.49, "西夏都城", "今宁夏银川。1038年李元昊称帝，国号大夏。");
+  const cly = { title:"Cliopatria v0.2.1 · 年图数据", url:"https://doi.org/10.1038/s41597-025-04516-9" };
+  const covenant = { title:"《契丹国志》卷二十 · 澶渊誓书", url:"https://zh.wikisource.org/wiki/契丹國志/卷二十" };
+  const xiongzhouRecord = { title:"《宋史》卷八十六 · 河北路雄州", url:"https://zh.wikisource.org/wiki/宋史/卷086" };
+  const xiaFounding = { title:"故宫博物院 · 西夏", url:"https://www.dpm.org.cn/lemmas/244478.html" };
+  const earlySongMap = (year, label, tangut, places, description) => ({
+    ...map(year, label, [northernSong, liao, tangut, songNeighbors[1]], places, description,
+      [northernSong.id, liao.id, tangut.id]),
+    useContextShapes: true
+  });
   const taiyuan = place("太原", 112.55, 37.87, "1126年失守", "北宋山西重镇，陷落后西路金军继续南下。");
   const shangqiu = place("商丘", 115.65, 34.39, "南宋初立", "宋高宗赵构于1127年在应天府即位。");
   const yangzhou = place("扬州", 119.42, 32.39, "宋廷停驻点", "宋高宗即位后曾驻扬州，后来继续渡江南下。");
@@ -71,6 +83,19 @@
   window.TERRITORY_GUIDE_TRANSITION_MAPS = {
     ...window.TERRITORY_AMUR_GUIDE_MAPS,
     ...window.TERRITORY_NORTHWEST_GUIDE_MAPS,
+    "chanyuan-1005": {
+      map: earlySongMap(1005, "1005年 · 澶渊之盟", { ...songNeighbors[0], name:"党项李氏辖区" },
+        [kaifeng, yanjing, chanzhou, xiongzhou],
+        "主图和周边采用1005年概化年图。澶州标议和所在。雄州按史料标为宋境交割点，城点归属以史料为准。"),
+      hud: { centre:"北宋 · 开封 / 辽 · 南京", trend:"澶渊订盟", tone:"treaty", extent:"幽州仍由辽控制 · 北宋在雄州交送银、绢" },
+      sources: [covenant, xiongzhouRecord, cly]
+    },
+    "xia-founded-1038": {
+      map: { ...earlySongMap(1038, "1038年 · 西夏建立（1040年例）", songNeighbors[0], [kaifeng, yanjing, xingqing],
+        "用建国两年后的1040年例回看兴庆府与河西走廊。前景与周边采用同一年例。"), contextYear:"1040" },
+      hud: { centre:"北宋 · 开封 / 辽 · 南京 / 西夏 · 兴庆", trend:"宋辽夏并立", tone:"split", extent:"西夏以兴庆为都，向西连通河西走廊" },
+      sources: [xiaFounding, cly]
+    },
     "jin-before": {
       map: beforeJin,
       hud: { centre: "晋 · 新田", trend: "诸侯国与卿族", extent: "同一晋国之内，公室与卿族各有政治重地。" }
@@ -115,15 +140,15 @@
       hud: { centre: "金 · 东北与燕山 / 北宋 · 开封", trend: "北邻易手", tone: "expansion", extent: "斜纹对照辽、金两张年图相叠的范围。" }
     },
     "jingkang-events": {
-      map: map("1127-events", "1126—1127年 · 靖康战事（浅色为北宋旧域）",
+      map: { ...map("1127-events", "1126—1127年 · 靖康战事（浅色为北宋旧域）",
         [reference(northernSong, 1126, "北宋旧域 · 1126"), ...earlyJinBackground],
-        [taiyuan, { ...kaifeng, owner: "北宋旧都 · 1127年失守" }], "保留金与失守前的北宋轮廓，顺太原与开封点位辨认战局。", ["Great Jin"]),
+        [taiyuan, { ...kaifeng, owner: "北宋旧都 · 1127年失守" }], "保留金与失守前的北宋轮廓，顺太原与开封点位辨认战局。", ["Great Jin"]), contextYear: "1126" },
       hud: { centre: "太原 → 开封", trend: "北宋覆亡", tone: "retreat", extent: "以北宋旧域说明金军从北方进入中原。" }
     },
     "song-south-route": {
       map: { ...map("1127-southern-route", "1127—1129年 · 宋廷南渡与江南立足", earlyJinBackground,
         [{ ...kaifeng, owner: "北宋旧都" }, shangqiu, yangzhou], "北方为1126年金的参考轮廓，虚边色块示意南宋后来稳定的江南核心。", ["Great Jin"]),
-        controlZones: [southernBase] },
+        contextYear: "1126", controlZones: [southernBase] },
       hud: { centre: "南宋 · 商丘 → 扬州", trend: "宋廷南渡", tone: "retreat", extent: "从北方参考色块经停驻点读到江南立足区。" }
     },
     "linan-stabilized": {

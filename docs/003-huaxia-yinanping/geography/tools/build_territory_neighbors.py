@@ -17,7 +17,7 @@ from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
 from build_late_territories import MAP_UNITS_HASH, verify
-from build_territories import LABELS, SOURCE_HASH, polygons
+from build_territories import LABELS, SOURCE_HASH, align_aigun, correct_strait_maps, polygons
 
 
 # Same coverage as territory-asia.webp. Runtime clips to the visible portion.
@@ -25,7 +25,7 @@ BASEMAP = box(-20, -5, 180, 80)
 YEARS = [
     -1200, -950, -550, -460, -400, -250, -221, -210, -203, -202, -200, -112, -110, -50,
     22, 37, 180, 208, 214, 215, 219, 250, 265, 283, 310, 318, 450, 576, 577, 587, 600,
-    617, 623, 628, 750, 754, 800, 905, 923, 960, 979, 1100, 1115, 1126, 1127, 1139, 1142,
+    617, 623, 628, 750, 754, 800, 905, 923, 960, 979, 980, 1005, 1040, 1100, 1115, 1126, 1127, 1139, 1142,
     1206, 1272, 1300, 1420, 1619, 1630, 1636, 1644, 1645, 1700, 1740, 1759, 1790, 1820,
     1855, 1858, 1860, 1864, 1870, 1871, 1881, 1885, 1894, 1900, 1910, 1912, 1936, 1944, 1945, 1946, 1948,
     1949, 1950, 1955, 1996, 1998, 2000,
@@ -132,6 +132,8 @@ def pack(years, modern_names):
                 label = "柬埔寨王国"
             if name == "Eastern Wu" and year < 221:
                 label = "孙权势力"
+            if name == "Western Xia" and year < 1038:
+                label = "党项李氏辖区"
             if name == "French Indochina" and year < 1887:
                 label = "法国在交趾支那等地的管辖"
             # The same geometry often applies to multiple selected years.
@@ -144,9 +146,10 @@ def pack(years, modern_names):
                 anchor = regions[0].representative_point()
                 rings = [[[round(x, 3), round(y, 3)] for x, y in ring.coords]
                          for region in regions for ring in (region.exterior, *region.interiors)]
+                area = merged.area + align_aigun(rings, year, name)
                 ids[key] = len(features)
                 features.append({"id": name, "label": label, "anchor": [round(anchor.x, 3), round(anchor.y, 3)],
-                                 "bounds": [round(value, 3) for value in merged.bounds], "area": round(merged.area, 4),
+                                 "bounds": [round(value, 3) for value in merged.bounds], "area": round(area, 4),
                                  "rings": rings})
             slices[year].append(ids[key])
         slices[year].sort(key=lambda index: -features[index]["area"])
@@ -157,11 +160,12 @@ def main(cliopatria, natural_earth):
     verify(cliopatria, SOURCE_HASH)
     verify(natural_earth, MAP_UNITS_HASH)
     years = historical(cliopatria)
+    correct_strait_maps(years)
     years["contemporary"], modern_names = contemporary(natural_earth)
     output = pack(years, modern_names)
     path = Path(__file__).resolve().parents[1] / "territory-neighbor-shapes.js"
     path.write_text(
-        "// Cliopatria v0.2.1, CC BY 4.0. Present-day map units: Natural Earth 5.1.1, public domain.\n"
+        "// Cliopatria v0.2.1, CC BY 4.0. Penghu, map units and Amur bend: Natural Earth, public domain.\n"
         + "window.TERRITORY_NEIGHBOR_ATLAS="
         + json.dumps(output, ensure_ascii=False, separators=(",", ":"))
         + ";\n", encoding="utf-8",

@@ -48,7 +48,7 @@
     "ming-qing": [119.76, 40.01, "清军由山海关入关"],
     "qing-northwest": [80.75, 44.00, "伊犁军政驻地"],
     "high-qing-frontiers": [81.30, 43.92, "盛清西北军政枢纽"],
-    "amur-frontier": [134.60, 48.17, "黑龙江和乌苏里江界段"],
+    "amur-frontier": [135.04, 48.49, "黑龙江和乌苏里江界段"],
     "late-qing-northwest": [81.30, 43.92, "伊犁交还与西北划界"],
     "taiwan-penghu": [120.53, 23.48, "台澎管辖更替"],
     "strait-government": [119.47, 24.76, "海峡两岸分治"],
@@ -131,6 +131,7 @@
     const frames = window.getTerritoryGuideFrames(cue).map((frame, position) => window.withTerritoryGuideReferences(cue, frame, position));
     return { ...cue, index, year, siteMap, transition, baseline, frames };
   }) }));
+  const guidesById = new Map(guideSections.flatMap(section => section.cues.map(cue => [cue.id, cue])));
   const voiceGuide = window.TerritoryVoiceGuide.create({
     sections: guideSections, assets: window.TERRITORY_GUIDE_AUDIO, onCue: showGuideCue, onFrame: showGuideFrame,
     onExit: () => exitGuide()
@@ -197,7 +198,47 @@
     return control;
   }
 
-  function routeFor(chapter) { return "#chapter/" + chapter.id; }
+  function mapRouteYear(map) { return String(map.routeYear ?? map.year); }
+  function routeFor(chapter, map) { return "#chapter/" + chapter.id + (map ? "/" + mapRouteYear(map) : ""); }
+  function guideRoute(cue, frameIndex) { return "#guide/" + cue.id + "/" + (frameIndex + 1); }
+  const film = window.TERRITORY_FILM;
+  const filmEntry = byId("film-entry");
+  const filmUrl = filmEntry.href;
+  const resumeAt = Number(new URLSearchParams(location.search).get("film"));
+  if (resumeAt > 0 && resumeAt < film.duration) {
+    filmEntry.textContent = "回到视频";
+    filmEntry.title = "从 " + film.clock(resumeAt) + " 继续观看";
+    filmEntry.href = filmUrl + "?t=" + resumeAt;
+  }
+
+  const stageShare = byId("stage-share");
+  let shareTimer;
+
+  function updateShareLabel() {
+    const label = guideCue ? "分享分镜" : wipe ? "分享右图" : "分享年图";
+    stageShare.setAttribute("aria-label", "复制" + label.slice(2) + "链接");
+    stageShare.title = "复制" + label.slice(2) + "链接";
+    if (!shareTimer) stageShare.textContent = label;
+  }
+
+  stageShare.addEventListener("click", async () => {
+    const chapter = chapters[active];
+    const target = guideCue ? guideRoute(guideCue, guideCue.frameIndex) :
+      routeFor(chapter, chapter.maps[wipe ? pair[1] : yearIndex]);
+    // 影片返回进度仅服务于当前阅读，不传给收到年图链接的人。
+    const shared = new URL(target, location.href);
+    shared.searchParams.delete("film");
+    const url = shared.href;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt("复制此链接", url);
+      return;
+    }
+    stageShare.textContent = "已复制";
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => { shareTimer = undefined; updateShareLabel(); }, 1500);
+  });
   function yearLabel(map) { return map.label.split("·")[0].trim(); }
   function actLabel(act) { return "第" + "一二三四五六"[act.id - 1] + "幕"; }
 
@@ -261,16 +302,17 @@
     byId("stage-mode").textContent = enabled ? "语音导览中" : "疆域主线";
   }
 
-  function enterGuide(chapterId, trigger = guideToggle) {
+  function enterGuide(chapterId, trigger = guideToggle, moment) {
     exitCityLens({ focus: false });
-    guideReturnState = { ...suspendStory(), trigger };
+    guideReturnState = { ...suspendStory(), trigger, changes: byId("layer-changes").checked };
+    byId("layer-changes").checked = true;
     setGuideMode(true);
     flow.hidden = true;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    voiceGuide.open(chapterId);
+    voiceGuide.open(chapterId, moment);
   }
 
-  function exitGuide({ focus = true } = {}) {
+  function exitGuide({ focus = true, updateRoute = true } = {}) {
     if (!guideReturnState) return;
     const state = guideReturnState;
     guideReturnState = undefined;
@@ -280,7 +322,12 @@
     guideCue = undefined;
     voiceGuide.close();
     setGuideMode(false);
+    byId("layer-changes").checked = state.changes;
     restoreStory(state);
+    if (updateRoute && location.hash.startsWith("#guide/")) {
+      const chapter = chapters[state.active];
+      history.replaceState(null, "", routeFor(chapter, chapter.maps[state.yearIndex]));
+    }
     if (focus) state.trigger.focus({ preventScroll: true });
   }
 
@@ -618,6 +665,7 @@
       maps: guideMap ? [map] : chapter.maps.map(item => item.panorama ? { ...item, ...item.panorama } : item)
     };
     const dates = wipe ? pair.map(index => yearLabel(chapter.maps[index])).join(" / ") : yearLabel(map);
+    updateShareLabel();
     updateMapZoom();
     drawHud(chapter, guideMap?.hud);
     byId("stage-year").textContent = wipe ? dates : map.label;
@@ -665,6 +713,8 @@
       yearIndex > (chapter.comparisonStart ?? 0) && !wipe && location ?
       [{ coordinates: location.slice(0, 2), label: location[2] }] : [];
     const inset = (!step?.overview && (step?.inset || guideMap?.inset)) ||
+      (guideCue && chapter.id === "amur-frontier" ?
+        { bounds: [118,40,144,57], anchor: [135.04,48.49], label: "东北两江", showChanges: true, polityIds: ["Qing Dynasty","Russian Empire"] } : undefined) ||
       (guideCue && chapter.id === "taiwan-penghu" && guideCue.id !== "postwar-sea-islands" ?
         { bounds: [116.3,21,123,26.2], anchor: [120.75,23.75], label: "台湾海峡" } : undefined) ||
       (!focused && chapter.id === "hong-kong-macao" ?
@@ -731,7 +781,15 @@
     viewModes.replaceChildren(...chapter.maps.map((map, i) => {
       const year = yearLabel(map);
       const compactYear = map.shortYear || (chapter.id === "pre-qin-foundations" ? year.replace(/^约(前\d+)年$/, "$1") : year);
-      const control = button(compactYear, () => { pausePlayback(); stopDemo(); yearIndex = i; wipe = false; drawStage(); });
+      const control = button(compactYear, () => {
+        pausePlayback();
+        stopDemo();
+        yearIndex = i;
+        wipe = false;
+        const hash = routeFor(chapter, map);
+        if (hash !== location.hash) history.pushState(null, "", hash);
+        drawStage();
+      });
       if (compactYear !== year) control.setAttribute("aria-label", year);
       control.value = i;
       return control;
@@ -740,7 +798,7 @@
     if (!deferDraw) drawStage();
   }
 
-  function jump(index, { push = true, focus = false, playback } = {}) {
+  function jump(index, { push = true, focus = false, playback, year } = {}) {
     if (!chapters[index]) return;
     const eraWasExpanded = canvas.classList.contains("is-era-open");
     if (eraWasExpanded) setMapErasExpanded(false);
@@ -749,9 +807,9 @@
     restoredAt = undefined;
     chapterInView = true;
     const redraw = ((!playback && takeControl()) || eraWasExpanded) && index === active;
-    const hash = routeFor(chapters[index]);
+    const hash = routeFor(chapters[index], chapters[index].maps[year]);
     if (push && location.hash !== hash) history.pushState(null, "", hash);
-    activate(index, playback);
+    activate(index, playback ?? (year === undefined ? undefined : { year }));
     if (redraw) drawStage();
     alignChapter(index);
     if (focus) beats[index].querySelector("h2").focus({ preventScroll: true });
@@ -944,13 +1002,35 @@
     const result = element("section", "", "chapter-shift");
     result.append(element("h3", "中国因此变成什么"), element("p", context.shift || chapter.chinaShift));
     const people = context.people || window.TERRITORY_CHAPTER_HIGHLIGHTS[chapter.id];
+    if (chapter.id === "song-jin") {
+      const bridge = element("div", "", "chapter-bridge");
+      bridge.append(
+        link("1005年 · 澶渊之盟", guideRoute(guidesById.get("chanyuan-covenant"), 0)),
+        link("1038年 · 西夏建国", guideRoute(guidesById.get("western-xia-founded"), 0))
+      );
+      regional.append(bridge);
+    } else if (chapter.id === "amur-frontier") {
+      const bridge = element("div", "", "chapter-bridge");
+      bridge.append(
+        link("1858年 · 北部划归，东部共管", guideRoute(guidesById.get("amur"), 0)),
+        link("1860年 · 东部划归", guideRoute(guidesById.get("amur"), 1))
+      );
+      regional.append(bridge);
+    }
     const keyPeople = element("p", "", "chapter-people");
     if (people?.length) {
       keyPeople.append(element("strong", "关键人物"));
       keyPeople.append(document.createTextNode(" " + people.map(person => person.name + " · " + person.role).join("　")));
     }
+    const heading = element("div", "", "chapter-meta-line");
+    const start = film.related[chapter.id];
+    const section = film.sections.findLast(([seconds]) => seconds <= start);
+    const clip = link("▶ " + section[2] + " " + film.clock(start), filmUrl + "?t=" + start);
+    clip.title = "观看相关片段 · " + section[1];
+    clip.setAttribute("aria-label", clip.title + " " + film.clock(start));
+    heading.append(element("p", chapter.date, "chapter-date"), clip);
     card.append(
-      element("p", chapter.date, "chapter-date"), title,
+      heading, title,
       element("p", context.change || chapter.changeSummary, "chapter-change"), regional, result, ...(people?.length ? [keyPeople] : []), actions
     );
     if (index === chapters.length - 1) {
@@ -1470,12 +1550,18 @@
   function route() {
     const hash = location.hash;
     exitCityLens({ focus: false, updateRoute: false });
-    exitGuide({ focus: false });
+    exitGuide({ focus: false, updateRoute: false });
     if (legacyWaterChapters.some(id => hash === "#chapter/" + id) || hash === "#lenses" || /^#lens\/[1-6]$/.test(hash)) {
       location.replace("water.html" + hash);
       return;
     }
-    const index = chapters.findIndex(chapter => routeFor(chapter) === hash);
+    const [, chapterId, requestedYear] = hash.match(/^#chapter\/([\w-]+)(?:\/([\w-]+))?$/) || [];
+    const index = chapterIndices.get(chapterId) ?? -1;
+    const yearIndexFromRoute = requestedYear === undefined ? undefined :
+      chapters[index]?.maps.findIndex(map => mapRouteYear(map) === requestedYear);
+    const [, cueId, frameNumber] = hash.match(/^#guide\/([\w-]+)(?:\/([1-9]\d*))?$/) || [];
+    const cue = guidesById.get(cueId);
+    const frameIndex = Number(frameNumber ?? 1) - 1;
     if (readingState) {
       cancelAnimationFrame(restoreFrame);
       readingState.trigger.setAttribute("aria-expanded", "false");
@@ -1489,8 +1575,14 @@
     if (city && (year === undefined || entryIndex >= 0)) {
       if (active < 0) activate(city.entries[entryIndex]?.chapterIndex ?? 0);
       enterCityLens({ city, entryIndex, fromRoute: true });
+    } else if (cue && cue.frames[frameIndex]) {
+      jump(cue.index, { push: false, year: cue.year });
+      enterGuide(cue.chapter, guideToggle, { cueId, frameIndex });
     } else if (index >= 0 || !hash) {
-      jump(Math.max(0, index), { push: false });
+      const target = Math.max(0, index);
+      const chapter = chapters[target];
+      const snapshot = yearIndexFromRoute >= 0 ? yearIndexFromRoute : chapter.defaultYear ?? chapter.maps.length - 1;
+      jump(target, { push: false, year: snapshot });
     } else if (active < 0) {
       activate(0);
     } else if (takeControl()) {

@@ -59,6 +59,7 @@
   const shenyang = point("沈阳",123.43,41.81,"九一八事变所在地","1931年事变后，日军侵占沈阳。");
   const changchun = point("长春",125.32,43.9,"伪满洲国政治中心","日本扶植的伪满洲国以此为中心。");
   const nanjing = point("南京",118.80,32.05,"1937年被日军占领","1945年9月9日举行中国战区受降仪式。");
+  const postwarNanjing = { ...nanjing,owner:"国民政府接管",note:"1945年9月9日，国民政府在南京接受中国战区日军投降。" };
   const beiping = point("北平",116.39,39.91,"今北京","1937年7月失守。");
   const taipei = point("台北",121.52,25.04,"台湾、澎湖受降","1945年10月25日陈仪在台北代表国民政府受降。","中国战区受降",blue);
   const penghu = point("澎湖",119.56,23.57,"国民政府接收","1945年接管澎湖，1946年澎湖县政府成立。");
@@ -67,7 +68,7 @@
   const surrenderNanjing = { ...nanjing, owner:"9月9日中国战区南京受降",group:"中国战区受降",color:blue };
   const surrenderBeiping = { ...beiping, owner:"10月10日平津区受降",note:"孙连仲在故宫太和殿接受日本平津区投降。",group:"中国战区受降",color:blue };
   const surrenderHongKong = point("香港",114.16,22.29,"9月16日驻港日军向英方投降","日本占领结束，英国恢复管治。","英方受降",gold);
-  const lushun = point("旅顺",121.24,38.81,"中苏共同使用的海军基地","1946年苏军仍留驻。1955年撤军并移交基地设施。","苏军留驻基地",purple);
+  const lushun = point("旅顺",121.24,38.81,"中苏共同使用的海军基地","苏军按单独协议留驻旅顺基地，1955年撤离并移交基地设施。圆点只标示基地驻军。","苏军留驻基地",purple);
   const partyShenyang = { ...shenyang, owner:"3月国民党军进驻",note:"1946年3月苏军撤离沈阳后，国民党军进入。",group:"国民党军进驻",color:blue };
   const partyHarbin = point("哈尔滨",126.64,45.75,"4月28日东北民主联军进驻","位于松花江畔。中共领导的东北民主联军在苏军撤离后进入。","东北民主联军进驻",red);
   const reference = (polity, shapeYear, name, shortName = name) => ({
@@ -79,19 +80,24 @@
   const warPolities = [roc, occupation, japaneseTaiwan, outside];
   const war1936 = map("1936","1936年 · 全面抗战前的控制格局",warPolities,[shenyang,changchun,{ ...nanjing,owner:"国民政府驻地",note:"南京于次年失守。" }],
     "东北大片地区已在日本与伪满政权控制下。台澎殖民管治单列。",{ neighbors:wartimeNeighbors });
+  // The 1944 auxiliary CPC outline extends into Xinjiang and overlaps the ROC
+  // layer almost entirely. Do not use it to infer wartime control or surrender.
   const war1944 = map("1944","1944年 · 日军占领的阶段性年例",warPolities,[beiping,nanjing,point("武汉",114.3,30.58,"1938年被日军占领"),shenyang],
-    "斜纹对照大陆、海南扩大的日军控制范围。日占据点、交通线和敌后区域交错。",{ neighbors:wartimeNeighbors });
+    "斜纹对照大陆、海南扩大的日军控制范围。日占据点、交通线和敌后区域交错。",{ neighbors:wartimeNeighbors,contextExclude:[cpc.id] });
   const surrenderPlaces = [sovietShenyang,sovietChangchun,surrenderNanjing,surrenderHongKong,surrenderBeiping,taipei];
   const eventMap = (year, label, polities, places, description, localNeighbors = neighbors) =>
     map(year,label,polities,places,description,{ eventPoints:true, incomplete:true, neighbors:localNeighbors });
-  const surrenderMap = (year, label, placeCount) => eventMap(year,label,[oldRoc,oldOccupied,oldTaiwan],
-    surrenderPlaces.slice(0,placeCount),"虚边色块保留受降前的管辖参照，圆点对应各区的受降地点。");
+  const surrenderMap = (year, label, placeCount) => ({
+    ...eventMap(year,label,[oldRoc,oldOccupied,oldTaiwan,{...outside,shapeYear:"1944"}],
+      surrenderPlaces.slice(0,placeCount),"虚边色块保留受降前的管辖参照，圆点对应各区的受降地点。"),
+    contextYear:war1944.year,contextExclude:war1944.contextExclude
+  });
   const surrender1945 = surrenderMap("1945-surrender","1945年 · 各地分别受降",surrenderPlaces.length);
   const postwar1946 = map("1946","1946年 · 东北各地接管",
     [reference(roc,"1946","国民政府控制区（1946年例）","国民政府年例"),
       reference(cpc,"1946","中共控制区（1946年例）","中共年例")],
-    [partyShenyang,partyHarbin,lushun,nanjing,penghu],"东北三城落在这份1946年例的色面之外。沈阳、哈尔滨的接管和旅顺的驻军按史料城点标示。",
-    { eventPoints:true, incomplete:true, neighbors, legendNote:"东北三城未被年例色面覆盖，归属按圆点读。" });
+    [partyShenyang,partyHarbin,lushun,postwarNanjing,penghu],"1946年春，苏军陆续撤出东北多数城市。三地在年图色面之外，沈阳、哈尔滨标接管部队，旅顺单标苏军留驻的海军基地。",
+    { eventPoints:true, incomplete:true, neighbors, legendNote:"沈阳、哈尔滨标接管，旅顺标基地驻军。" });
   const civilAreas = window.TERRITORY_GUIDE_CIVIL_AREAS;
   const occupationAreas = window.TERRITORY_GUIDE_WAR_AREAS.map(area => ({ ...area, kind:"occupation" }));
   const [civil1948,civil1949,strait1955] = strait.maps;
@@ -114,6 +120,7 @@
   const civilBackground1949 = civilBackground(civil1949,"1949年较早取样");
   const datedCityMap = (year,label,background,places) => ({
     ...eventMap(year,label,background,places,"浅色虚边为辅助定位的旧图。着色圆点记录截至讲解日期已知的城市接管。"),
+    contextYear:background[0].shapeYear,
     legendNote:"圆点按事件日期，虚边色面沿用较早年图。"
   });
   strait1955.places = [...strait1955.places,
@@ -152,7 +159,7 @@
       "台北 · 陈仪","台澎受降","split","隔福建看台湾本岛和澎湖。",{ inset:straitInset,sources:[taipeiRecord,order,cliopatria] }),
     "taiwan-administration-1946":guideStage({ ...taiwan.maps[2],polities:[roc,administeredTaiwan] },
       "国民政府 · 台湾与澎湖","台澎接管","split","本岛和澎湖的换色沿用斜纹标识。",{ decoration:islandTransfers(administeredTaiwan.id),inset:straitInset }),
-    "postwar-1946":guideStage(postwar1946,"沈阳、哈尔滨、旅顺","分期接管","split","沈阳与哈尔滨分别易手，旅顺仍有驻军。",{
+    "postwar-1946":guideStage(postwar1946,"沈阳、哈尔滨、旅顺","分期接管","split","沈阳、哈尔滨先后接管，苏军按协议留驻旅顺基地。",{
       previousMap:{ ...war1944,coreIds:[occupation.id] },
       inset:{ bounds:[118,37.1,132,48],anchor:[124,42],label:"东北三城",polityIds:[roc.id,cpc.id] },
       sources:[sovietAgreement,sovietWithdrawal,ne1946,harbinRecord,lushunRecord,cliopatria]
@@ -180,10 +187,13 @@
     "civil-war-outcome":guideStage(early1950,"北京 / 台北","两岸分治","split","年初取样用来对照大陆、海南与台澎。",{
       sources:[source("1949年外交照会 · 中华民国政府机构迁台","https://history.state.gov/historicaldocuments/frus1949v08/d852"),southRecord,cliopatria]
     }),
-    "hainan-1950":guideStage(eventMap("1950-hainan","1950年5月 · 海南易手",
-      [earlyMainland,hainan,{...administeredTaiwan,name:"中华民国政府 · 台澎",shortName:"台澎"}],
-      [point("海南岛",109.75,19.25,"中华人民共和国管辖","1950年5月全岛解放。")],
-      "海南岛按5月的结果着色，其他大陆范围采用1950年初取样。",[vietnam,philippines]),
+    "hainan-1950":guideStage({
+      ...eventMap("1950-hainan","1950年5月 · 海南易手",
+        [earlyMainland,hainan,{...administeredTaiwan,name:"中华民国政府 · 台澎",shortName:"台澎"}],
+        [point("海南岛",109.75,19.25,"中华人民共和国管辖","1950年5月全岛解放。")],
+        "海南岛按5月的结果着色，其他大陆范围采用1950年初取样。",[vietnam,philippines]),
+      contextExclude:[roc.id]
+    },
       "海南 · 琼州海峡","海南易手","split","琼州海峡两侧同色，斜纹标海南新变化。",{
         decoration:islandTransfers(hainan.id),
         inset:{ bounds:[106,17,113,23],anchor:[109.75,19.25],label:"海南与琼州海峡",showChanges:true,polityIds:[earlyMainland.id,hainan.id] }
@@ -214,7 +224,7 @@
     views:{
       0:context("国民政府 · 南京 / 伪满洲国 · 长春","全面抗战前","split","东北已见日占色块，台湾、澎湖由日本殖民管治。"),
       2:context("东北、南京、香港、北平、台北","分区受降","split","虚边为战时参照，地点标受降方。"),
-      3:context("沈阳、哈尔滨、旅顺","分期接管","split","苏军撤离大部分东北城市，旅顺仍有驻军。")
+      3:context("沈阳、哈尔滨、旅顺","分期接管","split","苏军撤离东北多数城市，按协议留驻旅顺基地。")
     },
     neighbors
   };

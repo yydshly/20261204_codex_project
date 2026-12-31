@@ -381,7 +381,7 @@
     });
 
     return {
-      open(chapterId) {
+      open(chapterId, moment) {
         active = true;
         offeredCheckpoint = checkpoint;
         const asset = assets[offeredCheckpoint?.id];
@@ -390,7 +390,9 @@
           offeredCheckpoint.seconds >= asset.ms / 1000;
         panel.hidden = false;
         mapFocus.hidden = false;
-        select(Math.max(0, cues.findIndex(cue => cue.chapter === chapterId)), true);
+        const position = cues.findIndex(cue => moment ? cue.id === moment.cueId : cue.chapter === chapterId);
+        select(Math.max(0, position), !moment);
+        if (moment && position >= 0) jumpToFrame(moment.frameIndex);
         byId("title").focus({ preventScroll: true });
       },
       close() {

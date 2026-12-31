@@ -94,7 +94,7 @@
   };
   window.TERRITORY_NORTHWEST_GUIDE_MAPS = {
     "northwest-1864": {
-      map:{...beforeIli,contextYear:"1864",label:"1864年 · 塔城界约与西北外缘",
+      map:{...beforeIli,contextYear:beforeIli.year,label:"1864年 · 塔城界约与西北外缘",
         description:"底图取1860年例，红纹用较早旧外缘与后期年图对照概示退缩方向。"},
       decoration:{areas:[oldLoss]},
       hud:{centre:"清 · 北京 / 俄国 · 圣彼得堡",trend:"塔城议界",tone:"treaty",extent:"向巴尔喀什湖东南对照旧外缘。"},

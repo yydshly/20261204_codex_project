@@ -8,54 +8,55 @@
   <title>中国疆域变迁 · 华夏纪事</title>
   <link rel="icon" href="../assets/seal.svg">
   <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="territory.css?v=38">
+  <link rel="stylesheet" href="territory.css?v=4563227b4">
   <link rel="stylesheet" href="territory-map.css?v=20">
   <script defer src="basemap.js"></script>
-  <script defer src="territory-shapes.js"></script>
-  <script defer src="territory-neighbor-shapes.js?v=3"></script>
+  <script defer src="territory-shapes.js?v=1ec856d68"></script>
+  <script defer src="territory-neighbor-shapes.js?v=f0ec61919"></script>
   <script defer src="estuary-shapes.js"></script>
   <script defer src="territory-qin-shapes.js?v=2"></script>
   <script defer src="territory-era-northern-song-shapes.js"></script>
-  <script defer src="territory-era-northwest-shapes.js?v=2"></script>
-  <script defer src="territory-chapters.js?v=8"></script>
-  <script defer src="territory-amur-shapes.js"></script>
-  <script defer src="territory-modern.js?v=10"></script>
+  <script defer src="territory-era-northwest-shapes.js?v=2e8a72810"></script>
+  <script defer src="territory-chapters.js?v=9"></script>
+  <script defer src="territory-amur-shapes.js?v=95d345711"></script>
+  <script defer src="territory-modern.js?v=5325b96e5"></script>
   <script defer src="chapters.js"></script>
-  <script defer src="territory-events.js?v=10"></script>
+  <script defer src="territory-events.js?v=2b2d5122a"></script>
   <script defer src="territory-climate.js"></script>
   <script defer src="territory-physical.js?v=5"></script>
-  <script defer src="territory-changes.js?v=2"></script>
+  <script defer src="territory-changes.js?v=2707b1908"></script>
   <script defer src="territory-era-early-shapes.js"></script>
   <script defer src="territory-era-early.js?v=9"></script>
-  <script defer src="territory-era-late-shapes.js?v=6"></script>
+  <script defer src="territory-era-late-shapes.js?v=79000b625"></script>
   <script defer src="territory-era-late.js?v=4"></script>
   <script defer src="territory-story.js?v=7"></script>
-  <script defer src="territory-context.js?v=15"></script>
+  <script defer src="territory-context.js?v=396720acf"></script>
   <script defer src="territory-visuals.js?v=12"></script>
   <script defer src="territory-modern-reference.js"></script>
-  <script defer src="territory-era-northern-song.js?v=8"></script>
-  <script defer src="territory-era-northwest.js?v=11"></script>
-  <script defer src="territory-map.js?v=42"></script>
+  <script defer src="territory-era-northern-song.js?v=9"></script>
+  <script defer src="territory-era-northwest.js?v=5454613a4"></script>
+  <script defer src="territory-map.js?v=17aff3923"></script>
   <script defer src="cities-timeline.js"></script>
   <script defer src="territory-city-panel.js?v=2"></script>
-  <script defer src="territory-guide-transition-shapes.js?v=6"></script>
-  <script defer src="territory-guide-transition-maps.js?v=5"></script>
-  <script defer src="territory-milestones.js?v=13"></script>
-  <script defer src="territory-postwar.js?v=8"></script>
-  <script defer src="territory-guide-data.js?v=20"></script>
-  <script defer src="territory-guide-context.js?v=7"></script>
-  <script defer src="territory-guide-audio.js?v=17"></script>
+  <script defer src="territory-guide-transition-shapes.js?v=c8315179e"></script>
+  <script defer src="territory-guide-transition-maps.js?v=6"></script>
+  <script defer src="territory-milestones.js?v=1d22f0d98"></script>
+  <script defer src="territory-postwar.js?v=37aa3a218"></script>
+  <script defer src="territory-guide-data.js?v=865c3fd01"></script>
+  <script defer src="territory-guide-context.js?v=9a83c5194"></script>
+  <script defer src="territory-guide-audio.js?v=18"></script>
   <script defer src="territory-guide-references.js?v=1"></script>
   <script defer src="territory-guide-focus.js?v=15"></script>
-  <script defer src="territory-guide.js?v=14"></script>
-  <script defer src="territory.js?v=39"></script>
+  <script defer src="territory-guide.js?v=15"></script>
+  <script defer src="territory-film.js"></script>
+  <script defer src="territory.js?v=294a4a6cc"></script>
 </head>
 <body>
   <a class="skip" href="#timeline">跳到疆域时间线</a>
   <header class="site-head"><div class="top-row">
     <a class="brand" href="../index.html"><span class="seal" aria-hidden="true">史</span>华夏纪事</a>
     <span id="header-act" class="brand-part"></span>
-    <nav aria-label="历史地理导航"><button type="button" id="chapter-index-toggle" aria-haspopup="dialog">历史节点</button><button type="button" id="voice-guide-toggle" aria-expanded="false" aria-controls="voice-guide">语音导览</button><a id="sources-link" href="#sources">地图出处</a><a class="site-water-link" href="water.html">水系专题</a></nav>
+    <nav aria-label="历史地理导航"><a id="film-entry" href="../../015-huaxia-geography/overview.html">视频总览</a><button type="button" id="chapter-index-toggle" aria-haspopup="dialog">历史节点</button><button type="button" id="voice-guide-toggle" aria-expanded="false" aria-controls="voice-guide">语音导览</button><a id="sources-link" href="#sources">地图出处</a><a class="site-water-link" href="water.html">水系专题</a></nav>
   </div></header>
   <main>
     <section id="timeline" class="story-layout" aria-label="中国疆域时间线">
@@ -66,6 +67,7 @@
             <div class="stage-context">
               <span id="stage-mode" class="stage-mode">疆域主线</span>
               <p id="stage-year"></p>
+              <button id="stage-share" class="stage-share" type="button" aria-live="polite">分享年图</button>
             </div>
           </div>
           <div class="stage-controls">

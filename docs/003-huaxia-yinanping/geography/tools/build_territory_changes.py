@@ -60,16 +60,20 @@ def polygons(geometry):
 OUTPUT = {}
 
 
-def change(chapter, pair, label, after, *, before=None, difference=False, region=None, min_area=.025):
+def change(chapter, pair, label, after, *, before=None, via=None, difference=False, region=None, min_area=.025):
     if after[0] not in GEOMETRY or (before and before[0] not in GEOMETRY):
         return
     result = shape(*after)
     if before:
         other = shape(*before)
         result = result.difference(other) if difference else result.intersection(other)
+    if via:
+        # A return to the starting side is only a change if the middle snapshot also covers it.
+        result = result.intersection(shape(*via))
     if region:
         result = result.intersection(box(*region))
-    tolerance = .002 if chapter == "hong-kong-macao" else .025
+    # Keep the shared river bend by Aigun intact in the change mask.
+    tolerance = {"hong-kong-macao": .002, "amur-frontier": 0}.get(chapter, .025)
     for polygon in polygons(result.simplify(tolerance, preserve_topology=True)):
         if polygon.area < min_area:
             continue
@@ -112,7 +116,7 @@ change("taiwan-penghu", "0-1", "台湾本岛转入日本管辖", of(1900, "Empir
 change("taiwan-penghu", "1-2", "台湾本岛由中华民国政府接收", of(1946, "Republic of China"),
        before=of(1900, "Empire of Japan"), region=strait)
 change("taiwan-penghu", "0-2", "对读年份间经历两次管辖更替的台湾本岛", of(1946, "Republic of China"),
-       before=of(1894, "Qing Dynasty"), region=strait)
+       before=of(1894, "Qing Dynasty"), via=of(1900, "Empire of Japan"), region=strait)
 change("strait-government", "0-1", "1948 年国民政府在大陆的辖区中转入中华人民共和国管辖的部分",
        of(1955, "People's Republic of China"), before=of(1948, "Republic of China"))
 change("hong-kong-macao", "0-1", "香港 · 1997 年交接", of("estuary", "HKG"), min_area=.00008)

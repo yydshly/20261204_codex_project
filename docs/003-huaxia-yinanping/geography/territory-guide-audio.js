@@ -308,6 +308,22 @@ window.TERRITORY_GUIDE_AUDIO = {
       8463
     ]
   },
+  "chanyuan-covenant": {
+    "file": "chanyuan-covenant-41ee06e9bb50.mp3",
+    "ms": 29811,
+    "frameMs": [
+      0,
+      13789
+    ]
+  },
+  "western-xia-founded": {
+    "file": "western-xia-founded-027d2752c998.mp3",
+    "ms": 27903,
+    "frameMs": [
+      0,
+      12817
+    ]
+  },
   "kaifeng": {
     "file": "kaifeng-97e32a183a1e.mp3",
     "ms": 14472,

@@ -4,8 +4,8 @@
   const japan = {id:"Empire of Japan",name:"日本",color:"#bc8864"};
   const republic = {id:"Republic of China",name:"中华民国政府管辖区",shortName:"国民政府",color:"#7b9daf"};
   const northeast = [
-    {name:"瑷珲",lon:127.50,lat:49.98,owner:"清 · 黑龙江右岸新瑷珲城",note:"1858年签约地是江右岸的新瑷珲城。对岸是旧城一带，江东六十四屯另有居住、管辖安排。"},
-    {name:"乌苏里江口",lon:134.99,lat:48.45,owner:null,note:"乌苏里江在此汇入黑龙江。1860年条约沿江划界，汇合处及江中岛屿的详细界线应读专门界图。",mobileDetailOnly:true},
+    {name:"瑷珲",lon:127.49,lat:49.978,owner:"清 · 黑龙江右岸新瑷珲城",note:"1858年签约地是江右岸的新瑷珲城。对岸是旧城一带，江东六十四屯另有居住、管辖安排。"},
+    {name:"乌苏里江口",lon:135.04,lat:48.49,owner:null,note:"乌苏里江在此汇入黑龙江。1860年条约沿江划界，汇合处及江中岛屿的详细界线应读专门界图。",mobileDetailOnly:true},
     {name:"兴凯湖",lon:132.40,lat:45.02,owner:null,note:"1860年条约以湖及相连水系作为分界依据之一，湖区分界宜结合条约及附图阅读。",mobileDetailOnly:true},
     {name:"海参崴",lon:131.88,lat:43.12}
   ];
@@ -19,10 +19,14 @@
   const eastJoint = {kind:"joint",label:"乌苏里江以东 · 中俄暂共管",rings:east,
     note:"按1858年《瑷珲条约》暂列中俄共管。范围由条约和前后年图概示。"};
   const eastTransfer = {...eastJoint,kind:"loss",label:"乌苏里江以东 · 1860年划归俄方",
-    note:"《中俄北京条约》把原定共管的东部地带划归俄方。底图用1870年例表示两约后的管辖。"};
+    note:"《中俄北京条约》把原定共管的东部地带划归俄方。底图用1860年例表示两约后的管辖。"};
   window.TERRITORY_AMUR_GUIDE_MAPS = {
     "amur-1858": {
-      map: {year:"1858",label:"1858年 · 黑龙江以北划归俄方，东部暂共管",places:northeast,
+      map: {year:"1858",contextYear:"1855",label:"1858年 · 黑龙江以北划归俄方，东部暂共管",
+        // 底色仍为1855年，沿海地点需读条约约定，不能由底色推算归属。
+        places:northeast.map(place=>place.name==="海参崴" ? {
+          ...place,owner:"中俄暂共管（1858年约定）",note:"按今天的海湾定位。这里在蓝纹区，1860年才由条约划归俄国。"
+        } : place),
         polities:[qing,russia].map(polity=>({...polity,shapeYear:"1855"})),
         coreIds:[qing.id,russia.id],description:"以1855年为底，红纹标出黑龙江以北划归俄方的区域，蓝纹标示乌苏里江以东暂共管。"},
       decoration:{areas:[northTransfer,eastJoint]},
@@ -30,9 +34,9 @@
       sources:[aigun,aihui,riverSources]
     },
     "amur-1860": {
-      map: {year:"1860",label:"1860年 · 乌苏里江以东划归俄方",places:northeast,
-        polities:[qing,russia].map(polity=>({...polity,shapeYear:"1870"})),
-        coreIds:[qing.id,russia.id],description:"红纹仅标这一步划归俄方的东部地区。底图以1870年例呈现条约后的管辖。"},
+      map: {year:"1860",contextYear:"1860",label:"1860年 · 乌苏里江以东划归俄方",places:northeast,
+        polities:[qing,russia],
+        coreIds:[qing.id,russia.id],description:"红纹仅标这一步划归俄方的东部地区。底图以1860年例呈现条约后的管辖。"},
       decoration:{areas:[eastTransfer]},
       hud:{centre:"清 · 北京 / 俄国 · 圣彼得堡",trend:"第二次划界",tone:"treaty",extent:"原共管区域转归俄方 · 乌苏里江成为界河"},
       sources:[peking,aihui,riverSources]
@@ -49,7 +53,7 @@
     const mainland = {id:"People's Republic of China", name:"中华人民共和国政府管辖区", shortName:"中华人民共和国", color:"#38725b", shapeYear};
     const taipeiArea = { ...republic, name:"台北方面实际管辖区", shortName:"台湾、澎湖", shapeYear };
     return {
-      year:"estuary", label:date + "年 · " + title, polities, places:local, description,
+      year:"estuary", routeYear:String(date), label:date + "年 · " + title, polities, places:local, description,
       panorama:{polities:[mainland, taipeiArea, ...polities]}
     };
   };
@@ -61,12 +65,12 @@
       bounds:[118,41,142,56],
       maps:[
         {year:"1855",label:"1855年 · 条约前的东北",polities:[qing,russia],places:northeast,description:"黑龙江下游两岸以及乌苏里江以东的沿海地区，在年图上均处于清朝疆域内。海参崴的点位用来定位今天的海湾。"},
-        {year:"1870",label:"1870年 · 两次划界之后",polities:[qing,russia],places:northeast,description:"黑龙江北岸和乌苏里江以东的大片区域已划入俄国。顺乌苏里江向南，经松阿察河、兴凯湖，边界再转向图们江口一带。"}
+        {year:"1870",label:"1870年 · 两次划界之后",polities:[qing,russia],places:northeast,description:"黑龙江北岸和乌苏里江以东的大片区域已划入俄国。顺乌苏里江向南，经松阿察河、兴凯湖，边界再转向图们江口一带。西北色块另受当地战事影响，与东北两约无关。"}
       ],
-      cause:"1858年俄国迫使清朝签订《瑷珲条约》，取得黑龙江以北、外兴安岭以南的大片土地，乌苏里江以东一度改为两国共管。1860年《中俄北京条约》又将这片共管地区划归俄国。",
+      cause:"1858年俄国迫使清方签订《瑷珲条约》，约定黑龙江以北、外兴安岭以南的大片地区划归俄国，乌苏里江以东至海暂由两国共管。1860年《中俄北京条约》确认前约，又将原共管区划归俄国。",
       effect:"原在清朝疆域内的河流成为界河，越江往来有了新的管辖问题。1858年的条约还对江东六十四屯居民的居住和管辖作了单独安排，这类例外在大比例范围对照中很难看出。",
       aside:{label:"河流与勘界",text:"条约用汇流处、湖泊和分水岭描述边界。兴凯湖以南有一部分沿山岭走，读条文时可以看到河道与山脊怎样共同构成一条界线。"},
-      limits:"这里只放大东北。1855、1870年分别提供条约前后的观察点。边村、各江中岛屿及后来另行勘定的细部，需要专门的界图。",
+      limits:"在全图上对照东北的变化。1855、1870年分别提供条约前后的观察点。边村、各江中岛屿及后来另行勘定的细部，需要专门的界图。",
       sources:[aigun,peking,aihui,riverSources],
       related:{title:"海兰泡惨案与江东六十四屯居民逃难",href:"../index.html#story/late-amur-1900-expulsion"}
     },

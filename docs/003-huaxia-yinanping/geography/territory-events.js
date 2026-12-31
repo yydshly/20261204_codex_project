@@ -37,7 +37,7 @@
   const ussuri = [
     [134.04,46.77],[134.07,46.98],[134.23,47.12],[134.15,47.26],[134.18,47.33],
     [134.31,47.42],[134.56,47.47],[134.77,47.71],[134.59,47.93],[134.57,48.04],
-    [134.68,48.14],[134.70,48.25],[135.07,48.41],[135.04,48.48]
+    [134.68,48.14],[134.70,48.25],[135.07,48.41],[135.04,48.49]
   ];
   const pass = (name, coordinates, label, chapters, citation) => ({name, coordinates, label, chapters, sources:[citation]});
   const yumenSource = source("联合国教科文组织 · 玉门关遗址位置", "https://whc.unesco.org/en/list/1442/maps/");
@@ -137,7 +137,7 @@
     }),
     "amur-frontier":change(null,{
       lines:[{coordinates:amur,label:"黑龙江至乌苏里江口（今河道参考）"},{coordinates:ussuri,label:"乌苏里江下游局部（今河道参考）"}],
-      points:[point([127.50,49.98],"瑷珲，1858年订约地"),{...point([132.40,45.02],"兴凯湖，1860年条约界标"),mobileDetailOnly:true}],
+      points:[point([127.49,49.978],"瑷珲，1858年订约地"),{...point([132.40,45.02],"兴凯湖，1860年条约界标"),mobileDetailOnly:true}],
       note:"1858、1860年两约分别涉及黑龙江、乌苏里江及以东地区。高亮节选两江汇合前的现代河道，兴凯湖以南另循山岭等地标定界，江中岛屿须查专门界图。",
       sources:[source("故宫博物院 · 《中俄瑷珲条约》","https://www.dpm.org.cn/lemmas/241746.html"),source("北京大学 · 《中俄北京条约》第一条","https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257940.html"),rivers]
     }),

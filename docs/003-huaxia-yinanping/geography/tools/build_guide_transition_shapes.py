@@ -50,13 +50,33 @@ def overlap(maps, before, after, label):
     return [{"label": label, "rings": matched["rings"], "kind": "transfer"}]
 
 
+def rendered_area(item):
+    """Match the map's even-odd fill, including islands and interior holes."""
+    return symmetric_difference_all([make_valid(Polygon(ring)) for ring in item["rings"]])
+
+
+def occupation_change(shapes):
+    # Both dates already use the same mainland/Hainan coastal clip. Subtract
+    # the outlines as rendered, without simplifying their shared edges again.
+    def outline(year, key):
+        return rendered_area(next(item for item in shapes[year] if item["id"] == key))
+
+    occupied = outline(1944, "Occupation in China").difference(outline(1936, "Occupation in China"))
+    gained = occupied.intersection(outline(1936, "Republic of China"))
+    # Preserve intersections between already rounded outlines. A second grid
+    # snap could move vertices across the edge of the occupation layer.
+    parts = sorted(polygons(gained), key=lambda p: p.area, reverse=True)
+    rings = [list(r.coords) for part in parts for r in (part.exterior, *part.interiors)]
+    return [{"label": "1936—1944年例显示的新增日军控制范围", "rings": rings, "kind": "transfer"}]
+
+
 def postwar_shapes(maps, shapes, geography):
     # The coastlines group the published wartime polygons by geographic area.
     # They do not supply historical borders or front lines.
     text = geography.read_text(encoding="utf-8").split("Object.assign(window.TERRITORY_SHAPES,", 1)[1]
     geographies = json.loads(text.strip().removesuffix(");"))["contemporary"]
     units = {
-        item["id"]: symmetric_difference_all([make_valid(Polygon(ring)) for ring in item["rings"]])
+        item["id"]: rendered_area(item)
         for item in geographies if item["id"] in {"CHN", "TWN"}
     }
     mainland = units["CHN"]
@@ -98,16 +118,9 @@ def main(source):
         "liao": overlap(maps, (1115, "Liao Dynasty"), (1126, "Great Jin"), "年图对照：转入金的辽旧地"),
         "song": overlap(maps, (1126, "Northern Song"), (1139, "Great Jin"), "年图对照：转入金的北宋旧境"),
     }
-    japan_before, japan_during = (
-        unary_union([make_valid(g) for g in maps[year]["Empire of Japan"]])
-        for year in (1936, 1944)
-    )
-    china_before = unary_union([make_valid(g) for g in maps[1936]["Republic of China"]])
-    occupied = japan_during.difference(japan_before).intersection(china_before)
-    wartime = convert([occupied], "wartime-change", 1944, label="1936—1944年例显示的新增日军控制范围")
-    war_areas = [{"label": wartime["label"], "rings": wartime["rings"], "kind": "transfer"}]
     root = Path(__file__).resolve().parents[1]
     civil_areas = postwar_shapes(maps, shapes, root / "territory-era-late-shapes.js")
+    war_areas = occupation_change(shapes)
     destination = root / "territory-guide-transition-shapes.js"
     compact = json.dumps(shapes, ensure_ascii=False, separators=(",", ":"))
     changes = json.dumps(areas, ensure_ascii=False, separators=(",", ":"))

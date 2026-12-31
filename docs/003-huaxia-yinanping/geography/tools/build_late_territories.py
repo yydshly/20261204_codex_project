@@ -13,7 +13,7 @@ from zipfile import ZipFile
 import shapefile
 from shapely.geometry import shape
 
-from build_territories import SOURCE_HASH, convert
+from build_territories import SOURCE_HASH, convert, correct_strait_maps
 
 
 MAP_UNITS_HASH = "45bebe2aaf8bf42b9daf4428594925bcb11eabd32fe9dc6e0acf681438053eb5"
@@ -62,7 +62,7 @@ def as_feature(geometries, name, label, year):
     return convert(geometries, name, year, label=label)
 
 
-def historical_maps(archive):
+def historical_maps(archive, contemporary):
     records = {year: {name: [] for name in labels} for year, labels in HISTORICAL.items()}
     with ZipFile(archive) as source, source.open(source.namelist()[0]) as rows:
         for row in rows:
@@ -77,6 +77,7 @@ def historical_maps(archive):
                 geometry = shape(json.loads(row.rstrip().rstrip(b","))["geometry"])
                 for year in years:
                     records[year][name].append(geometry)
+    correct_strait_maps(records, contemporary)
     maps = {}
     for year, labels in HISTORICAL.items():
         if not all(records[year].values()):
@@ -98,12 +99,13 @@ def contemporary_map(archive):
 def main(cliopatria, natural_earth):
     verify(cliopatria, SOURCE_HASH)
     verify(natural_earth, MAP_UNITS_HASH)
-    maps = historical_maps(cliopatria)
-    maps["contemporary"] = contemporary_map(natural_earth)
+    contemporary = contemporary_map(natural_earth)
+    maps = historical_maps(cliopatria, contemporary)
+    maps["contemporary"] = contemporary
     destination = Path(__file__).resolve().parents[1] / "territory-era-late-shapes.js"
     records = json.dumps(maps, ensure_ascii=False, separators=(",", ":"))
     destination.write_text(
-        "// Dated outlines: Cliopatria v0.2.1, CC BY 4.0. Contemporary land: Natural Earth 5.1.1, public domain.\n"
+        "// Dated outlines: Cliopatria v0.2.1, CC BY 4.0. Penghu and contemporary land: Natural Earth 5.1.1, public domain.\n"
         "// Data and transformations are documented in territory-data.md.\n"
         f"Object.assign(window.TERRITORY_SHAPES,{records});\n",
         encoding="utf-8",

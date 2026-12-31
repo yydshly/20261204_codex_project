@@ -381,11 +381,13 @@
     function resolvePolities(map) {
       const allIds = [...new Set(currentChapter.maps.flatMap(m=>(m.polities || []).map(p=>p.id)))];
       const polities=map.polities || [];
+      const atlas=window.TERRITORY_NEIGHBOR_ATLAS;
+      const atlasFeatures=map.useContextShapes ? atlas.slices[map.contextYear ?? map.year].map(index=>atlas.features[index]) : undefined;
       return polities.map(p=>{
         const color=scene?.palette?.[p.colorId || p.id] || p.color || colors[Math.max(0,allIds.indexOf(p.id))%colors.length];
         const legendPolity=polities.find(item=>item.id===p.legendId) || p;
         return {...p,color,key:[legendPolity.id,legendPolity.name,color].join("|"),legendHidden:legendPolity!==p,
-          features:(window.TERRITORY_SHAPES?.[p.shapeYear || map.year] || []).filter(f=>f.id===p.id)};
+          features:(atlasFeatures ?? window.TERRITORY_SHAPES?.[p.shapeYear || map.year] ?? []).filter(f=>f.id===p.id)};
       });
     }
 
@@ -413,10 +415,52 @@
       return {
         title:feature.label || feature.id,
         year:modern?"当代":year.startsWith("-")?"前"+year.slice(1)+"年图":year+"年图",
-        kind:modern?"周边实际行政范围":"同期控制范围",
+        kind:feature.contextKind || (modern?"周边实际行政范围":"同期控制范围"),
         note:feature.note || (modern ? "据 Natural Earth 实际行政制图单元概化。" :
           "据 Cliopatria 同年资料绘制，范围经过概化。")
       };
+    }
+
+    // Cliopatria 的美国条目合绘了属地、占领区和跨年残留面。只选取完整轮廓，
+    // 不裁切边界。已有本地年图的日本、韩国、越南等地不再叠加旧占领色。
+    function regionalContext(feature,year) {
+      if(year==="1946" && feature.id==="Union of Soviet Socialist Republics") {
+        return [{...feature,label:"苏联（含驻军区）",contextKind:"战后驻军参照",
+          note:"年图将苏联本土和部分驻军区合绘。东北的苏军驻留未改变中国主权。苏军分批撤出后，沈阳、哈尔滨分别接管，旅顺另按基地协定驻军。"}];
+      }
+      if(year==="1955" && feature.id==="French Indochina") {
+        return [{...feature,label:"印度支那（原法属）",contextKind:"地理参照",rings:feature.rings.filter(ring=>ring.every(([x])=>x>100)),
+          note:"此处合绘越南、老挝和柬埔寨，仅示地理范围。1954年日内瓦会议后，越南暂时分区，三地已各有政府。"}];
+      }
+      if(feature.id!=="United States of America" && !(feature.id==="Japan" && year==="1955")) return [feature];
+      const within=(west,south,east,north)=>ring=>ring.every(([x,y])=>x>=west && x<=east && y>=south && y<=north);
+      const ryukyu=within(123,24,130,year==="1955"?27:29);
+      if(feature.id==="Japan" && year==="1955") {
+        // 此年例中部分美管岛屿也列在日本条目里。奄美群岛已交还，保留日本色。
+        return [{...feature,rings:feature.rings.filter(ring=>!ryukyu(ring))}];
+      }
+      const regions=[];
+      const part=(id,label,select,note,anchor)=>{
+        const rings=feature.rings.filter(select);
+        if(rings.length) regions.push({id,label,rings,note,anchor});
+      };
+      part("Aleutians","阿留申群岛（美国）",within(170,50,180,55));
+      part("Guam","关岛（美属）",within(144,13,146,14));
+      if(year>=1900 && year<=1946) {
+        const label=year<1935?"菲律宾（美治）":year<1946?"菲律宾（美属自治邦）":"菲律宾";
+        part("Philippines",label,within(116,4,127,21),year==="1900"?
+          "美菲战争仍在进行，群岛的概略轮廓不表示美军已控制全境。":
+          "菲律宾于1935年成立自治邦，1946年7月4日独立。",[120.735,15.49]);
+      }
+      if(year>=1946 && year<=1950) {
+        part("Japan","日本（盟军占领）",within(128,30,146,46),
+          "1945年日本投降后，由美国主导的盟军占领日本，至1952年结束。",[138.373,36.32]);
+        if(year==="1946") part("Southern Korea","朝鲜半岛南部（美军管治）",
+          ring=>within(124,33,130,39)(ring) && ring.some(([x])=>x<128),"战后美军在三八线以南受降并实施军政管治。");
+      }
+      if(year>=1945 && year<=1955) part("Ryukyu","琉球诸岛（美军管治）",ryukyu,
+        "冲绳等岛屿在战后一段时期由美国管治，行政权于1972年交还日本。");
+      return regions;
     }
 
     function neighboringContext(map,polities) {
@@ -426,17 +470,24 @@
       const year=neighborYear(map);
       const plotted=new Set(polities.map(polity=>polity.id));
       if(plotted.has("Japan outside mainland and Taiwan")) plotted.add("Empire of Japan");
+      for(const id of map.contextExclude || []) plotted.add(id);
       const atlas=window.TERRITORY_NEIGHBOR_ATLAS;
-      const samples=(atlas?.slices[year] || []).map(index=>atlas.features[index]).filter(feature=>!plotted.has(feature.id));
+      const samples=(atlas?.slices[year] || []).map(index=>atlas.features[index])
+        .filter(feature=>!plotted.has(feature.id)).flatMap(feature=>regionalContext(feature,year));
       const background=polities.filter(polity=>polity.contextOnly).flatMap(polity=>polity.features.map(feature=>({
         ...feature,label:polity.name,note:polity.note
       })));
       const outlines=[...samples,...background].map(feature=>({
         ...feature,info:neighborInfo(feature,year || String(map.year))
       }));
-      const points=compactOverview()?authored.filter(neighbor=>neighbor.capital ||
+      const local=year>=1946 && year<=1950 ? authored.map(neighbor=>{
+        if(neighbor.name!=="日本" && neighbor.name!=="苏联") return neighbor;
+        const range=samples.find(feature=>feature.note && baseName(feature.label)===neighbor.name);
+        return range?{...neighbor,name:range.label,note:range.note}:neighbor;
+      }):authored;
+      const points=compactOverview()?local.filter(neighbor=>neighbor.capital ||
         (!neighbor.site && outlines.some(feature=>neighbor.rangeIds?.includes(feature.id) ||
-          baseName(feature.label)===baseName(neighbor.name)))):authored;
+          baseName(feature.label)===baseName(neighbor.name)))):local;
       const named=new Set(points.map(point=>baseName(point.name)));
       const namedRanges=new Set(points.flatMap(point=>point.rangeIds || []));
       const additional=outlines.filter(feature=>feature.label && feature.anchor &&
@@ -884,7 +935,8 @@
 
     function visiblePlaces(map) {
       const places=(map.places || []).filter(visibleAtScale);
-      if(!compactOverview()) return places;
+      // On a site map the finds themselves carry the story, even on a narrow screen.
+      if(!compactOverview() || !(map.polities?.length || map.zones?.length || map.controlZones?.length)) return places;
       return places.filter(place=>{
         const name=baseName(place.name).split("·").at(-1);
         return place.capital || /都城|国都|王都|首都|[秦楚燕赵魏齐韩宋辽金吴晋隋唐元明清]都$/.test(place.owner || "") ||

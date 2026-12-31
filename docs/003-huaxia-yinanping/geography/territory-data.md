@@ -16,6 +16,10 @@
 
 `territory-guide-data.js` 中已发布的分镜 `id` 是对外接口。003 的地图导览按 `linan`、`huai`、`yuan-linan` 等 ID 调用图层。可新增分镜，已有 ID 须保留。确需变更名称时，保留旧 ID 作为别名，确保旧调用仍解析到对应的分镜、语音与地图。
 
+分享年图使用 `#chapter/章ID/年图标识`。同一年有两个时点时各有稳定标识，例如 `923-april` 和 `923-end`。导览链接 `#guide/段落ID/镜头序号` 使用从 1 开始的编号，更新既有段落时应保留已可分享镜头的顺序。
+
+宋金章的前情用 1005 年图解释澶渊之盟。雄州是宋境交割点，以史料的城点归属为准。1038 年西夏建国用 1040 年图回看兴庆府与河西走廊，当地政权范围和周边层使用同一取样。979 年末前景和周边都使用 980 年例。923 年内易手用城点表达，周边层也排除源库不能区分月内先后的后梁与河东晋色块。[《契丹国志》澶渊誓书](https://zh.wikisource.org/wiki/契丹國志/卷二十) · [《宋史》河北路](https://zh.wikisource.org/wiki/宋史/卷086) · [故宫博物院 · 西夏](https://www.dpm.org.cn/lemmas/244478.html)
+
 嵌入页面按分镜取单张地图。语音开头使用较早的图时，可用 `embedYear` 保留嵌入页面原用的章节年图。`yuan-linan` 在 015 依次播放 1272 年和 1300 年图，在 003 使用 1300 年图。
 
 - 殷墟小窗依据遗址资料表现洹河南岸的宫殿宗庙区与北岸的王陵区。河线用于读图定位，经过概化。关中标记表示秦岭北侧、渭河沿线的平原方位。渭河、汾河和额尔古纳河采用站内 Natural Earth 的现代河线。[联合国教科文组织 · 殷墟记录](https://whc.unesco.org/en/list/1114) · [殷墟报告](https://whc.unesco.org/document/217627#page=3) · [西安自然地理](https://www.xa.gov.cn/sq/csgk/zrdl/1.html)
@@ -44,7 +48,8 @@
 
 - 一个政权在源库中可能有多行记录。每行有生效起止年；例如 1300 年的元取自独立的 Yuan Dynasty 记录，同年另外有察合台汗国的记录。
 - 主色突出与章节直接相关的控制范围，淡色显示同年资料可定位的周边范围。管辖强弱、朝贡、军事据点和所主张的范围需要结合章节文字解读。
-- **东北划界分镜**以 1855 年与 1870 年的控制面差异作参照。1858 年帧用 Natural Earth 5.0.0 黑龙江下游中心线辅助区分北侧划归与东侧暂共管的示意面。1860 年帧只高亮东侧转归俄方的区域，底色沿用 1870 年例。条约、河道和特殊管辖安排分别核对。[《瑷珲条约》](https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257900.html) · [《中俄北京条约》](https://www.dpm.org.cn/lemmas/241744.html) · [Natural Earth 河流](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) · [生成程序](tools/build_amur_treaty.py)
+- **东北划界分镜**以 1855 年与 1870 年的控制面差异作参照。1858 年帧用 Natural Earth 5.0.0 黑龙江下游中心线辅助区分北侧划归与东侧暂共管的示意面。1860 年帧直接取 1860 年底图，只高亮东侧原共管区。末帧才用 1870 年底图合看两约结果。西北同时期的战事另计。海参崴一带只在东侧，新瑷珲城在黑龙江右岸。生成时按站内河道修正贯穿新城附近的概化折线，分区闭合线从变化区以外绕行。[新瑷珲城资料](https://www.ljjgdj.gov.cn/system/202311/123609.html) · [两区生成程序](tools/build_amur_treaty.py)。条约、河道和特殊管辖安排分别核对。[《瑷珲条约》](https://www.russiancenter.pku.edu.cn/yjcg/kywj/50110russiancenter257900.html) · [《中俄北京条约》](https://www.dpm.org.cn/lemmas/241744.html) · [Natural Earth 河流](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) · [生成程序](tools/build_amur_treaty.py)
+- **管辖范围复核**。台湾首尾对读只高亮 1894、1900、1946 三个年图共同覆盖的台湾本岛，澎湖另以马公定位。1936 至 1944 年的占领变化斜纹限于站内占领面。1950 年初与 5 月接管海南的画面分别取样。1955 年及其后的台北侧色面剔除过时的海南、舟山等岛面，并用 Natural Earth 的台湾地理单元补充澎湖。周边占领地按所在地与年代另标，例如[盟军占领日本](https://history.state.gov/milestones/1945-1952/japan-reconstruction)。
 - **伊犁占领分镜**对照 1860、1871 年的俄方轮廓，将新增范围与清代旧外缘及伊犁河谷取样区相交。赭色斜纹表示占领年例，红纹表示较早西北外缘的退缩。1870 年例若只能可靠定位阿古柏势力的据点，使用喀什噶尔点标。[国家民委历史资料](https://www.neac.gov.cn/seac/ztzl/xbz/lsyg.shtml) · [生成程序](tools/build_northwest_treaty.py)
 - 古代和近代轮廓采用大陆尺度概化。19 世纪海兰泡和黑河的距离、台湾海峡一些小岛的尺度，都比这套图的可靠分辨率更小。条约和行政变更的日期与原始文书请见各章引用。
 - 清代的一些年份，源库给清朝和西藏地方各自提供轮廓。这样的分层记录不包含清廷与西藏地方之间的完整制度关系。

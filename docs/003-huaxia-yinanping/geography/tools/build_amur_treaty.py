@@ -35,10 +35,32 @@ def lower_amur(archive):
 
 
 def rings(geometry):
-    parts = [geometry] if geometry.geom_type == "Polygon" else list(geometry.geoms)
-    return [[[round(x, 3), round(y, 3)] for x, y in ring.coords]
-            for part in parts if part.geom_type == "Polygon" and part.area > 0.035
-            for ring in (part.exterior, *part.interiors)]
+    # Preserve the precision of the source outline and both common endpoints.
+    return [list(ring.coords) for ring in (geometry.exterior, *geometry.interiors)]
+
+
+def treaty_areas(transfer, river):
+    west, south, east, _ = transfer.bounds
+    # Extend the river across the generalized junction and out to sea. Close
+    # the mask beyond the entire transfer area so the Primorye coast is intact.
+    approach = (133.9, 47.6)
+    mask = Polygon([(west - 1, south - 1), (west - 1, approach[1]), approach,
+                    *river, (east + 1, river[-1][1]), (east + 1, south - 1)])
+    crossings = mask.boundary.intersection(transfer.boundary)
+    if crossings.geom_type != "MultiPoint" or len(crossings.geoms) != 2:
+        raise ValueError("The Amur divider must cross the transfer outline exactly twice")
+    north_bank = transfer.difference(mask)
+    coast = transfer.intersection(mask)
+    if any(part.geom_type != "Polygon" or not part.is_valid or part.area < 10
+           for part in (north_bank, coast)):
+        raise ValueError("Expected two connected treaty areas")
+    if (north_bank.intersection(coast).area > 0 or
+            north_bank.union(coast).symmetric_difference(transfer).area > 1e-10):
+        raise ValueError("Treaty areas must partition the original transfer area")
+    # Opposite bank from Aigun, and the coast at Vladivostok (Haishenwai).
+    if not (north_bank.contains(Point(127.5, 51)) and coast.contains(Point(131.88, 43.12))):
+        raise ValueError("The northern bank and the southern coast must be on opposite sides")
+    return {"north": rings(north_bank), "east": rings(coast)}
 
 
 def main(archive):
@@ -47,16 +69,7 @@ def main(archive):
     transfer = Polygon()
     for ring in shapes["amur-frontier"]["0-1"][0]["rings"]:
         transfer = transfer.symmetric_difference(make_valid(Polygon(ring)))
-    river = lower_amur(archive)
-    # The clipping envelope closes away from the east-bank change; its river edge
-    # follows the lower Amur from the Ussuri junction to the estuary.
-    east_bank = Polygon([(131, 39), (132, 45), (133.9, 47.6), *river,
-                         (150, river[-1][1]), (151, 39)])
-    east = transfer.intersection(east_bank)
-    north = transfer.difference(east_bank)
-    if east.area < 10 or north.area < 10:
-        raise ValueError("Both treaty areas must have a substantial mapped extent")
-    output = {"north": rings(north), "east": rings(east)}
+    output = treaty_areas(transfer, lower_amur(archive))
     (ROOT / "territory-amur-shapes.js").write_text(
         "// Generalized treaty illustration. See tools/build_amur_treaty.py and territory-data.md.\n"
         "window.TERRITORY_AMUR_EVIDENCE=" + json.dumps(output, separators=(",", ":")) + ";\n",

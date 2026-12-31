@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#22473c">
-  <meta name="description" content="《华夏纪事》的历史地理子项目。沿六幕、31 个节点和同一张东亚地图，看历代疆域、周边格局与政治中心怎么变。">
+  <meta name="description" content="《华夏纪事》的历史地理子项目。先看 6 分 51 秒的视频总览，再进入 31 章交互地图，追踪疆域分合、都城迁移与陆海划界。">
   <title>中国疆域变迁 · 项目导读</title>
   <link rel="icon" href="../003-huaxia-yinanping/assets/seal.svg">
   <link rel="stylesheet" href="../003-huaxia-yinanping/geography/atlas.css">
@@ -14,6 +14,9 @@
     .guide-hero h1 { margin-block: .35rem .65rem; font-size: clamp(2.3rem, 5vw, 4.4rem); }
     .guide-hero figcaption { margin-top: .4rem; color: var(--muted); font-size: .8rem; }
     .guide-hero img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+    .film-cover { display: block; position: relative; }
+    .film-cover span { position: absolute; left: 4%; bottom: 8%; background: #ffdf9e; color: #172e2b; padding: .3em .95em; border-radius: 4px; font-weight: 700; font-size: clamp(.78rem, 1.35vw, 1.1rem); }
+    .film-cover:hover span { background: var(--white); }
     .guide-hero .eyeline { letter-spacing: .045em; }
     .guide-count { margin-top: .6rem; color: var(--muted); font-size: .86rem; }
     .guide-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: 1.15rem; }
@@ -46,17 +49,21 @@
       <div>
         <p class="eyeline">《华夏纪事》历史地理子项目</p>
         <h1 id="title">中国疆域变迁</h1>
-        <p>用同一张东亚地图，从二里头和商周都邑读到当代陆海格局。沿年代看哪片地方易手、界线怎样改变、政治中心移往何处。开启「周边格局」，可在同一画幅内查看当时的邻国、地方势力和占领范围。</p>
-        <p class="guide-count">六幕 · 31 个主线节点 · 90 段语音导览 · 12 座城市</p>
+        <p>从开封去杭州，同样要渡过淮河，为什么到了 1142 年就要跨过宋金边界？以今天的陆地轮廓为参照，先用一张地图看完从夏商周到当代的疆域分合，再沿时间线细读每一次变化。</p>
+        <p class="guide-count">六幕 · 31 个主线节点 · 92 段语音导览 · 12 座城市</p>
         <div class="guide-actions">
-          <a class="primary" href="../003-huaxia-yinanping/geography/index.html#timeline">打开疆域时间线</a>
+          <a class="primary" href="overview.html">▶ 视频总览 · 06:51</a>
+          <a href="../003-huaxia-yinanping/geography/index.html#timeline">进入交互地图</a>
           <a href="#approach">我们的理解</a>
           <a href="#updates">定稿说明</a>
         </div>
       </div>
       <figure>
-        <img src="assets/song-jin-map.jpg" width="807" height="584" alt="宋金淮河分界的地图实图，显示金、南宋、西夏和大理等政权的范围">
-        <figcaption>1142 年地图年例。斜纹标示管辖易手区域，箭头示意宋廷政治中心南移。</figcaption>
+        <a class="film-cover" href="overview.html">
+          <img src="assets/overview.jpg" width="1920" height="1080" alt="一张地图，看懂中国疆域变迁">
+          <span>▶ 观看总览</span>
+        </a>
+        <figcaption>可按时代选看。片中随时打开对应年图或分镜，再从地图回到刚才的进度。</figcaption>
       </figure>
     </section>
     <div class="guide-content">
@@ -83,6 +90,7 @@
       <section id="updates" aria-labelledby="updates-title">
         <h2 id="updates-title">定稿说明</h2>
         <ul class="related" role="list">
+          <li><strong>让影片和地图接得上。</strong>从<a href="overview.html?t=204.542">宋金段</a>的 1100 年出发，沿着女真建金、宋廷南渡、宋金议和的先后看淮河两岸。地图中还可补听<a href="../003-huaxia-yinanping/geography/index.html#guide/chanyuan-covenant/1">澶渊之盟</a>与<a href="../003-huaxia-yinanping/geography/index.html#guide/western-xia-founded/1">西夏建国</a>。</li>
           <li><strong>补齐地图之间的衔接。</strong>串起三家分晋、田氏代齐和战国格局，标出番禺在秦、南越与汉之间的归属变化。隋章增补 576、577 年对照，显示北方先合，再渡江灭陈。收束章补明外蒙古自立、外交承认、中蒙建交与条约定界的先后。</li>
           <li><strong>看清元宋之间实际改变的区域。</strong>1272 年用橙色显示南宋、紫灰虚边合绘蒙古诸政权。1300 年用绿斜纹标出归元的南宋旧境，开京用地点标记显示延续的高丽王廷。<a href="../003-huaxia-yinanping/geography/index.html#chapter/yuan-unification">看元宋对照</a></li>
           <li><strong>把边界变化分步画出来。</strong>东北界线导览分步显示 1858 年黑龙江以北易手、乌苏里江以东暂共管，以及 1860 年东部界线再变。<a href="../003-huaxia-yinanping/geography/index.html#chapter/amur-frontier">看东北界线</a></li>

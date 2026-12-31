@@ -1,15 +1,21 @@
 # 015 · 中国疆域变迁
 
-《中国疆域变迁》是[《华夏纪事》](../005-huaxia-chronicle/)的历史地理子项目。它沿六幕、31 个主线节点，追踪从二里头和商周都邑到当代陆海格局的变化。读者可以沿时间滚动、对照前后年图，开启周边格局查看同期范围，并通过语音分镜核对地方易手、划界和接管的先后。
+《中国疆域变迁》是[《华夏纪事》](../005-huaxia-chronicle/)的历史地理子项目。以今天中国的陆地轮廓为参照，在同一张东亚地图上追踪从二里头和商周都邑到当代陆海格局的变化。视频讲述历代疆域怎样分合，交互地图沿六幕、31 个主线节点展开，能对照前后年图，查看周边势力，核对地方易手、划界和接管的先后。
 
-[打开疆域时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) · [在线项目导读](https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/#approach) · [研究库索引](https://yydshly.github.io/20261204_codex_project/#project-015)
+[视频总览 · 6 分 51 秒](https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/overview.html) · [打开疆域时间线](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#timeline) · [在线项目导读](https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/#approach) · [研究库索引](https://yydshly.github.io/20261204_codex_project/#project-015)
+
+## 从影片走进地图
+
+总览影片分为 16 段。开头快速演示从夏商周到今天的版图变化，再从二里头开始按时间讲解。播放时可打开当前画面对应的年图或导览分镜，浏览地图时也能跳回相关片段。
+
+**开封和杭州之间，淮河何时成了分界？** 从[影片 03:24](https://yydshly.github.io/20261204_codex_project/015-huaxia-geography/overview.html?t=204.542)进入宋金段，先在[1100 年图](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#chapter/song-jin/1100)上找到北宋都城开封。跟着[淮河分界导览](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#guide/huai/1)找到东段界线，再对照[1142 年图](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#chapter/song-jin/1142)，辨认金治下的开封和南宋的临安（今杭州）。
 
 ## 我们的理解
 
 - **把各时代放回同一张地图。** 东亚全图提供固定参照，河流、山岭和海岸把不同年代联在一起。沿时间看易手区域、界线与都城变化，也可以打开同期周边范围，读出各方如何相接。
 - **先辨认各方范围，再看地方怎么易手。** 从原有格局到要地易手，再到实际接管或条约划界，地图与语音按事件先后推进。卡片交代动因，深入细读保留地方影响和史料。
 - **让地图表达与证据相称。** 史事日期与地图取样年分开记录。管辖、占领、接管、从属关系和条约界线用对应的图例和说明；有史料支持的地点可作定位，概化年图的精度随材料而定。
-- **给同一个问题提供不同入口。** 主线随滚动切图，卡片先说变化与动因。90 段语音按分镜更新范围、地名和解释，可暂停或跳段。「一城看两千年」从 12 座城市回看它们在历代版图中的归属与角色。原图年份、史料、对照与地方影响可以展开细读。
+- **给同一个问题提供不同入口。** 主线随滚动切图，卡片先说变化与动因。92 段语音按分镜更新范围、地名和解释，可暂停或跳段。「一城看两千年」从 12 座城市回看它们在历代版图中的归属与角色。原图年份、史料、对照与地方影响可以展开细读。
 
 ## 本次定稿的优化
 
@@ -34,6 +40,6 @@
 
 ## 发布与维护
 
-GitHub Pages 从 `main` 分支的 `/docs` 发布。子项目导读位于 `docs/015-huaxia-geography/`，地图正文、数据、90 段 MP3 和水系专题共用既有 `docs/003-huaxia-yinanping/geography/`。原有章节和城市直链继续使用，例如 [宋金淮河分界](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#chapter/song-jin) 和 [1300 年的大都](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#city/beijing/1300)。
+GitHub Pages 从 `main` 分支的 `/docs` 发布。子项目导读和视频总览位于 `docs/015-huaxia-geography/`，播放器入口为 `overview.html`。地图正文、数据、92 段 MP3 和水系专题共用既有 `docs/003-huaxia-yinanping/geography/`。原有章节和城市直链继续使用，例如 [宋金淮河分界](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#chapter/song-jin) 和 [1300 年的大都](https://yydshly.github.io/20261204_codex_project/003-huaxia-yinanping/geography/#city/beijing/1300)。
 
 地图署名和变更记录随正文发布。导览网页播放预生成的中文语音文件，可查同一段的文字稿与地图依据。维护方法见[地图站点说明](../../docs/003-huaxia-yinanping/geography/README.md)。

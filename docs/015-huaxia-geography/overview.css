@@ -1,0 +1,65 @@
+.top-row nav a:first-child { display: inline; }
+.top-row nav a:last-child { font-weight: 700; }
+.brand-part { font: .86rem var(--sans); color: var(--muted); }
+.headline, .rail-heading, .cue-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.headline { justify-content: flex-start; margin: clamp(16px, 3.4vh, 36px) 0 16px; }
+.headline h1 { font-size: clamp(1.65rem, 3vw, 2.65rem); }
+.headline span, #counter { color: var(--red); font-variant-numeric: tabular-nums; font-weight: 600; font-size: .91rem; }
+.theatre { display: grid; grid-template-columns: minmax(0, 1fr) clamp(265px, 24vw, 335px); gap: clamp(16px, 2.1vw, 36px); }
+.stage, .directory { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--white); }
+.screen { position: relative; background: #11211f; }
+video { width: 100%; height: auto; aspect-ratio: 16/9; display: block; max-height: 69svh; }
+#start span, #open-map { font-weight: 700; border-radius: 4px; white-space: nowrap; padding: .56em 1em; }
+#start { position: absolute; inset: 0; width: 100%; }
+#start:focus-visible { outline-offset: -4px; }
+#start span { position: absolute; bottom: 7%; left: 4%; background: #ffdf9e; color: #172e2b; }
+#start:hover span { background: #fff1c7; }
+.cue-bar { padding: clamp(13px, 1.5vw, 22px); }
+.cue-bar h2 { font-size: clamp(1.05rem, 1.65vw, 1.6rem); }
+#cue { margin-top: 5px; color: var(--muted); font-size: .91rem; }
+#open-map { background: var(--forest); color: var(--white); }
+#open-map:hover { background: #355f50; text-decoration: none; }
+#problem { padding: 12px; color: var(--red); }
+.directory { display: flex; flex-direction: column; }
+.rail-heading { padding: 15px 18px; border-bottom: 1px solid var(--line); }
+.rail-heading h2 { font-size: 1.2rem; }
+#sections { flex: 1 0 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #bfc8ba transparent; margin: 0; padding: 4px 0; list-style: none; }
+#sections button { width: 100%; min-height: 43px; display: flex; align-items: center; gap: 18px; text-align: left; padding: 7px 16px; font-size: .94rem; border-left: 3px solid transparent; }
+#sections button:hover { background: #f0f2e9; }
+#sections button:focus-visible { outline-offset: -3px; }
+#sections button[aria-current] { border-color: var(--red); color: var(--forest); background: #e2ebdf; font-weight: 700; }
+#sections time { font-size: .83rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#sections button[aria-current] time { color: var(--red); }
+.notes { margin: 20px 0 32px; }
+.key { color: var(--muted); font-size: .91rem; margin-bottom: 14px; }
+.notes details { border-top: 1px solid var(--line); padding: 12px 0; }
+.notes summary { font-weight: 700; }
+#reading-label { font-weight: 400; font-size: .9rem; color: var(--red); margin-left: .65em; }
+.notes details p { max-width: 52em; line-height: 1.9; margin: 12px 0; }
+.notes a, #problem a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+footer.wrap { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+@media (min-width: 821px) {
+  #sections { display: grid; grid-template-rows: repeat(16, minmax(31px, 1fr)); }
+  #sections button { min-height: 0; height: 100%; padding-block: 2px; }
+}
+@media (max-width: 820px) {
+  .wrap { width: calc(100% - 28px); }
+  .brand-part { display: none; }
+  .headline { margin: 13px 0; justify-content: space-between; }
+  .headline span, #counter { font-size: .81rem; }
+  .theatre { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cue-bar { gap: 8px; padding: 12px 10px; min-height: 98px; }
+  #start span, #open-map { font-size: .82rem; padding: .67em .72em; }
+  #start span { left: auto; right: 5%; }
+  #cue { font-size: .8rem; }
+  .rail-heading { padding: 10px 12px; }
+  .rail-heading h2 { font-size: 1.05rem; }
+  #sections { display: grid; grid-template-columns: 1fr 1fr; flex: none; }
+  #sections button { padding: 6px 8px; min-height: 44px; gap: 9px; font-size: .87rem; }
+  #sections time { font-size: .76rem; }
+  .notes { margin-top: 14px; }
+}
+@media (max-width: 365px) {
+  #sections button { font-size: .8rem; padding-inline: 4px; gap: 5px; }
+  .headline h1 { font-size: 1.42rem; }
+}

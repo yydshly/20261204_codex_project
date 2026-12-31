@@ -255,7 +255,7 @@
   const jingzhouTaken = { ...jingzhouWest, name: "孙权 · 江陵一带", color: jiangdong.color,
     note: "219年孙权夺取江陵、公安等原由关羽方面控制的据点，示意区域以江陵一带定位。" };
   const jingAt = (year, label, west, north, places, description) => ({
-    map: { ...map(year,label,[],places,description), controlZones:[northChina,jiangdong,liuBeiYizhou,north,west,jingzhouEast] },
+    map: { ...map(year,label,[],places,description), contextExclude:["Han Dynasty","Cao Cao","Eastern Wu"], controlZones:[northChina,jiangdong,liuBeiYizhou,north,west,jingzhouEast] },
     hud: { centre:"汉中、荆州决定巴蜀与江东的接壤", trend:"州郡易手", extent:description }
   });
   const northZhou = polity("Northern Zhou","北周","#596d94");
@@ -265,7 +265,7 @@
   const jiankang = point("建康",118.8,32.05,"陈朝都城");
   const northSplit = map(576,"576年 · 北周、北齐与陈",[northZhou,northQi,chen],[changan,ye,jiankang],
     "北周在西，北齐在东，陈以建康为都，仍在南方。");
-  const northUnited = map(577,"577年 · 北周灭齐后的格局",[northZhou,chen],[changan,ye,jiankang],
+  const northUnited = map(577,"577年 · 北周灭齐后的格局",[northZhou,chen],[changan,{...ye,owner:"北周 · 北齐旧都"},jiankang],
     "北齐并入北周，南方的陈仍在。旧线只对照北齐轮廓。");
   const suiReunion = find("sui-reunion");
   suiReunion.maps.unshift(northSplit, { ...northUnited, previousPolities: ["Northern Qi"] });
@@ -283,7 +283,7 @@
     [point("北京",116.39,39.91,"清在北京建都"),point("南京",118.8,32.05,"弘光政权治所")],
     "用1645年例说明清与弘光政权并立，另一步以南京城点表现易手。");
   const cityTransfer = (year,label,from,city,owner,color,note) => ({
-    ...from,year,label,coreIds:[],places:[
+    ...from,year,label,contextYear:from.contextYear ?? from.year,coreIds:[],places:[
       { ...city, name: city.name+" · "+owner, owner, color, note }
     ],
     polities:from.polities.map(item => ({ ...item, name:item.name+"（前情）", shapeYear:from.year, guideReference:true })),
@@ -298,7 +298,7 @@
     "five-923-before": { map:fiveBefore,
       hud:{centre:"中原、四川与江南诸政权",trend:"唐亡后分立",extent:"中原先后换朝，四川和江南仍有各自的政治中心。"} },
     "qin-seven-states": { map:qinStates, hud:{centre:"秦与东方六国",trend:"七国并立",extent:"关中是秦向东方扩张的起点。"} },
-    "qin-after-six": { map:qinUnited, previousMap:qinStates, showFullPrevious:true,
+    "qin-after-six": { map:{ ...qinUnited, contextExclude:["Qin","Qi"] }, previousMap:qinStates, showFullPrevious:true,
       hud:{centre:"秦 · 咸阳",trend:"六国并入",tone:"unification",extent:"同色示意并六国主体，淡线保留七国旧界。"} },
     "qin-after-lingnan": { map:qinLingnan, previousMap:qinUnited,
       hud:{centre:"岭南 · 南海与桂林",trend:"越岭设郡",tone:"expansion",extent:"以南岭为参照，比较六国统一与岭南扩展。"} },
@@ -316,6 +316,7 @@
       inset: redCliffsInset,
       map: { ...map("208-events", "208年 · 赤壁前后各方势力示意", [], redPlaces,
         "色块示意各方核心与争夺地带。赤壁具体战场位置有不同说法。"),
+        contextExclude: ["Han Dynasty","Cao Cao","Eastern Wu"],
         controlZones: [northChina, jiangdong, yizhou, jingzhou] },
       hud: { centre: "曹操 · 北方／孙权 · 江东／刘璋 · 益州", trend: "东汉末年", extent: "曹军进入荆州北部，孙刘联军在长江中游拒曹。" }
     },
@@ -324,6 +325,7 @@
       map: { ...map("214-yizhou", "214年 · 益州核心易手示意", [],
         [point("成都", 104.07, 30.66, "刘璋出降，刘备取得成都")],
         "建安十九年刘璋出降。四川盆地示意易手核心，荆州带提示仍有争夺。"),
+        contextExclude: ["Han Dynasty","Cao Cao","Eastern Wu"],
         controlZones: [northChina, jiangdong, liuBeiYizhou, jingzhou] },
       hud: { centre: "刘备 · 成都", trend: "益州易手", extent: "刘备有了西部立足地，荆州归属仍反复变化。" }
     },
@@ -336,6 +338,7 @@
       {...hanzhong,name:"刘备 · 汉中",color:liuBeiYizhou.color},
       [point("江陵",112.23,30.33,"孙权取得关羽在荆州的主要据点之一"),point("公安",112.23,30.06,"219年转入孙权控制"),point("南郑一带",107.03,33.07,"刘备控制下的汉中")],
       "刘备仍据巴蜀与汉中，孙权取得江陵、公安等原由刘备一方控制的据点。"),
+    "sui-before-crossing": { map:suiReunion.maps[2], hud:{centre:"隋 · 长安 / 陈 · 建康",trend:"隔江对峙",extent:"587年例 · 隋在北，陈据江南"} },
     "north-split-576": { map:northSplit, hud:{centre:"长安 · 北周／邺 · 北齐／建康 · 陈",trend:"三方并立",extent:"北方东西分立，陈在长江下游。"} },
     "north-united-577": { map:northUnited, previousMap:{...northSplit,coreIds:["Northern Qi"]},showFullPrevious:true,
       hud:{centre:"北周 · 长安／陈 · 建康",trend:"北方先统一",extent:"北齐并入北周，南方陈仍在。"} },

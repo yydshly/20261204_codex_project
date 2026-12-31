@@ -41,7 +41,7 @@
     description:"960年初，后周控制中原与淮南，北汉仍守太原，南方还有后蜀、荆南、南唐、南汉、吴越等。宋在开封取代后周，最初接续其主要辖区。辽已经接管幽、云等燕云重镇。"
   };
   const after = {
-    year:"979", label:"979年末 · 北宋并北汉，辽仍据燕云多数州",
+    year:"979", contextYear:"980", label:"979年末 · 北宋并北汉，辽仍据燕云多数州",
     spreadPlaceLabels:true,
     polities:[northernSong,liao,dali],
     places:[kaifeng,taiyuan,{ ...beijing, labelSide:"east" },datong,
